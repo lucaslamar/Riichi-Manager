@@ -601,8 +601,10 @@
 /*
  * Empilhado (proporção até 0,8: celulares e iPad em pé): foto em cima (até 45%
  * da altura, ou a altura natural se for deitada), resultado e a barra, numa
- * coluna de no máximo 560px. Faltando espaço, encolhe primeiro a foto, depois o
- * mascote (pela altura) e por fim os pontos.
+ * coluna de no máximo 560px. A foto é a última a encolher e nunca fica abaixo
+ * de 36% da altura útil (ou da altura natural dela, se for menor). Antes dela
+ * cedem o carimbo, a barra (compacta abaixo de 720px), os cartões de yaku, o
+ * mascote e os pontos.
  */
 @container tela (aspect-ratio <= 4 / 5) {
   .historia-mao-previa-corpo {
@@ -615,7 +617,7 @@
 
   .historia-mao-foto {
     height: min(45cqh, calc(var(--largura-util) / var(--razao-foto, 0.75)));
-    min-height: 20cqh;
+    min-height: min(36cqh, calc(var(--largura-util) / var(--razao-foto, 0.75)));
     flex: 0 1000 auto;
   }
 
@@ -633,10 +635,21 @@
   }
 
   /*
-   * A mão com carimbo reserva 76px embaixo dos yaku: a foto cede essa altura e
-   * o carimbo cabe invadindo a lista em até 35%.
+   * A mão com carimbo reserva 76px embaixo dos yaku, para o carimbo caber
+   * invadindo a lista em até 35%. A reserva só existe enquanto a foto fica com
+   * 36% ou mais (`reservaCarimbo.ts`).
    */
-  .historia-mao-painel--com-carimbo .historia-mao-carimbo-area {
+  /* Com 6 ou mais yaku, os cartões descem para 30px antes de a foto encolher. */
+  .historia-mao-yaku:has(li:nth-child(6)) {
+    gap: 3px;
+  }
+
+  .historia-mao-yaku:has(li:nth-child(6)) li {
+    min-height: 30px;
+    padding: 4px 12px;
+  }
+
+  .historia-mao-painel--reserva-carimbo .historia-mao-carimbo-area {
     min-height: 76px;
   }
 
@@ -828,6 +841,77 @@
     padding: 6px 12px;
     border-radius: 999px;
     background: #2a2438;
+  }
+}
+
+/*
+ * Empilhado em telas baixas (altura útil abaixo de 720px, como o iPhone SE):
+ * antes de a foto encolher, a barra vira uma linha só (Refazer, Salvar e
+ * Descartar só com ícone, 44px de toque, e o Compartilhar largo ocupando o
+ * resto), os cartões de yaku ficam com 30px e o mascote e os pontos diminuem.
+ */
+@container tela (aspect-ratio <= 4 / 5) and (height < 720px) {
+  .historia-mao-previa .historia-mao-barra-acoes {
+    grid-template-columns: repeat(3, 44px) minmax(0, 1fr);
+    padding: 6px;
+  }
+
+  .historia-mao-previa .historia-mao-barra-acoes .historia-mao-icone {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .historia-mao-previa .historia-mao-barra-acoes .historia-mao-icone .historia-mao-rotulo {
+    display: none;
+  }
+
+  .historia-mao-previa .historia-mao-barra-acoes .historia-mao-compartilhar {
+    width: auto;
+    grid-column: auto;
+    min-height: 44px;
+    margin-top: 0;
+    padding: 0 12px;
+  }
+
+  .historia-mao-previa .historia-mao-barra-acoes .historia-mao-compartilhar .historia-mao-rotulo {
+    display: block;
+  }
+
+  .historia-mao-yaku {
+    gap: 3px;
+  }
+
+  .historia-mao-yaku li {
+    min-height: 30px;
+    padding: 4px 12px;
+  }
+
+  .historia-mao-painel .historia-mao-mascote {
+    --largura-mascote: min(calc(var(--largura-util) * 0.36), 19cqh, 160px);
+  }
+
+  .historia-mao-pontos {
+    font-size: clamp(30px, 5cqh, 64px);
+  }
+
+  .historia-mao-painel {
+    row-gap: 6px;
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+
+  .historia-mao-painel-texto {
+    row-gap: 4px;
+  }
+
+  .historia-mao-patamar {
+    font-size: 1.25rem;
+  }
+
+  .historia-mao-yaku,
+  .historia-mao-yaku:has(li:nth-child(6)) {
+    gap: 2px;
   }
 }
 

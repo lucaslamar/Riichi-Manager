@@ -8,6 +8,7 @@ import HanCarimbo from './HanCarimbo'
 import { tintaDoCarimbo } from './carimbo'
 import { usePosicaoCarimbo } from './posicaoCarimbo'
 import { useEncaixeFoto } from './encaixeFoto'
+import { useReservaCarimbo } from './reservaCarimbo'
 import {
   comporHistoria,
   nomeDoArquivo,
@@ -59,6 +60,7 @@ export default function TelaPrevia({
   const colunaFotoRef = useRef<HTMLDivElement>(null)
   const encaixeFoto = useEncaixeFoto(colunaFotoRef, !!enderecoFoto)
   const posicaoCarimbo = usePosicaoCarimbo(painelRef, !!dados.carimbo)
+  const reservaCarimbo = useReservaCarimbo(painelRef, colunaFotoRef, !!dados.carimbo)
 
   // A imagem fica pronta antes do toque: o iOS só abre a folha se o share vier direto do toque.
   useEffect(() => {
@@ -154,7 +156,7 @@ export default function TelaPrevia({
             ref={painelRef}
             className={[
               'historia-mao-painel',
-              dados.carimbo && 'historia-mao-painel--com-carimbo',
+              dados.carimbo && reservaCarimbo && 'historia-mao-painel--reserva-carimbo',
               posicaoCarimbo && 'historia-mao-painel--carimbado',
             ]
               .filter(Boolean)
