@@ -4,7 +4,7 @@
 
 ### Adicionado
 
-- **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e a Estratégia do Aprender ganhou a página Para estudar mais (12.13). As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, o botão e o QR para o GitHub da edição e os créditos pedidos pela licença CC BY-NC 3.0.
+- **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, o botão e o QR para o GitHub da edição e os créditos pedidos pela licença CC BY-NC 3.0. No Aprender a capa vem grande, com o QR impresso na área branca dela.
 - **Dora flamejante no Guia de bolso**: verbete novo na seção Dora, logo depois do Aka dora.
 - **Você × outro jogador**: no detalhe do jogador do Ranking, quem marcou "Este sou eu" vê os dois lado a lado (posição, pontuação, média, partidas e como costumam terminar), o confronto direto nas mesas em que jogaram juntos, com os rons de um no outro, e quanto falta para alcançar ou para ser alcançado. Fica numa aba ao lado de Distância para o próximo.
 - **Exportar ou transferir no menu do torneio**: virou um grupo próprio no menu ⋮, com Copiar e Transferir para outro aparelho. A folha de exportar já abre na opção escolhida.

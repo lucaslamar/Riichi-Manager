@@ -584,7 +584,7 @@ export default function BlocosGuia({
             )
           case 'riichiBook':
             // biome-ignore lint/suspicious/noArrayIndexKey: blocos fixos
-            return <CartaoRiichiBook key={indice} />
+            return <CartaoRiichiBook key={indice} qrNaCapa={bloco.qrNaCapa} />
           case 'fans':
             // biome-ignore lint/suspicious/noArrayIndexKey: blocos fixos
             return <BlocoFansMcr key={indice} ids={bloco.ids} />

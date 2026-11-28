@@ -444,6 +444,7 @@ export default function GuiaAprender({
       case 'capaModulo':
         return alvo.modulo.title
       case 'pagina':
+      case 'leitura':
         return alvo.pagina.title
       case 'quiz':
         return `${nomeQuiz(alvo)}: ${alvo.modulo.title}`
@@ -560,6 +561,7 @@ export default function GuiaAprender({
           </div>
         )
       case 'pagina':
+      case 'leitura':
         return (
           <>
             <h1 className="guia-titulo">{pagina.pagina.title}</h1>

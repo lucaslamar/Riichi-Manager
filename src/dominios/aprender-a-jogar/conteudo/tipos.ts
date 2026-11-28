@@ -121,8 +121,11 @@ export type TutorialBlock =
   | { type: 'differences'; label: string; items: string[] }
   /** Dica em cinza, como as das ajudas "?" (ex.: onde achar o assunto no app). */
   | { type: 'tip'; md: string }
-  /** Indicação do Riichi Book (capa, QR e créditos), a mesma do Guia de bolso. */
-  | { type: 'riichiBook' }
+  /**
+   * Indicação do Riichi Book (capa, QR e créditos), a mesma do Guia de bolso.
+   * `qrNaCapa`: capa grande com o QR impresso nela.
+   */
+  | { type: 'riichiBook'; qrNaCapa?: boolean }
 
 export interface TutorialPage {
   id: string
@@ -212,4 +215,6 @@ export interface ConteudoTutorial {
   dicaRank?: string
   /** Idem, para `learn.conclusionText`. */
   textoConclusao?: string
+  /** Página depois do último quiz, antes da conclusão (ex.: o Riichi Book). */
+  leitura?: TutorialPage
 }

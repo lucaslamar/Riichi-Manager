@@ -2073,12 +2073,6 @@ const topicosRegras: TopicoRegras[] = [
       },
     ],
   },
-  {
-    id: 'riichi-book',
-    section: 'estrategia',
-    title: 'Daugiau mokytis',
-    blocks: [{ type: 'riichiBook' }],
-  },
 ]
 
 const moduloRegras = criarModuloRegras(topicosRegras)
@@ -2269,6 +2263,12 @@ const glossary: TermoGlossarioGuia[] = [
 
 export const conteudoLt: ConteudoTutorial = {
   tutorialParts,
+  leitura: {
+    id: 'riichi-book',
+    number: '',
+    title: 'Daugiau mokytis',
+    blocks: [{ type: 'riichiBook', qrNaCapa: true }],
+  },
   glossary,
   ranks: ['Naujokas', 'Įgudęs', 'Veteranas', 'Ekspertas', '1-asis dan'],
   ilustracoes: {

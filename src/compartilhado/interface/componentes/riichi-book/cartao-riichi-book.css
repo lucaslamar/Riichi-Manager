@@ -86,3 +86,40 @@
     width: 120px;
   }
 }
+
+/*
+ * Capa grande, sozinha em cima, com o QR impresso na área branca entre a
+ * autora e "1ª Ed. Brasileira". A posição é medida na capa: o QR tem margem
+ * branca própria, então começa um pouco antes da margem do texto da capa.
+ */
+.cartao-riichi-book--qr-na-capa .cartao-riichi-book__topo {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.cartao-riichi-book__livro {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+}
+
+.cartao-riichi-book__livro .cartao-riichi-book__capa {
+  width: 100%;
+}
+
+.cartao-riichi-book__qr-capa {
+  position: absolute;
+  top: 76.5%;
+  left: 7.4%;
+  width: 24%;
+  height: auto;
+}
+
+.cartao-riichi-book--qr-na-capa .cartao-riichi-book__texto {
+  justify-items: center;
+  text-align: center;
+}
+
+.cartao-riichi-book--qr-na-capa .cartao-riichi-book__abrir {
+  justify-self: center;
+}

@@ -19,6 +19,8 @@ export type PaginaLivro =
   | { tipo: 'pagina'; id: string; modulo: TutorialModule; pagina: TutorialPage }
   /** Uma pergunta do quiz do módulo por tela; `pergunta` a partir de 0. */
   | { tipo: 'quiz'; id: string; modulo: TutorialModule; pergunta: number }
+  /** Leitura indicada depois do último quiz (ex.: o Riichi Book). */
+  | { tipo: 'leitura'; id: string; pagina: TutorialPage }
   | { tipo: 'conclusao'; id: string }
 
 const ID_CAPA_GUIA = 'capa-guia'
@@ -43,6 +45,9 @@ export function montarLivro(conteudo: ConteudoTutorial): PaginaLivro[] {
         paginas.push({ tipo: 'quiz', id: idQuizModulo(modulo, pergunta), modulo, pergunta })
       })
     }
+  }
+  if (conteudo.leitura) {
+    paginas.push({ tipo: 'leitura', id: conteudo.leitura.id, pagina: conteudo.leitura })
   }
   paginas.push({ tipo: 'conclusao', id: 'conclusao' })
   return paginas

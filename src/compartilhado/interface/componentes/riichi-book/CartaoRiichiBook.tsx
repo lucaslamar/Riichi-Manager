@@ -7,6 +7,8 @@ import './cartao-riichi-book.css'
 const LINK_EDICAO_BR = 'https://github.com/pvlira/Riichi-Book-PTBR'
 const LINK_ORIGINAL = 'https://github.com/dainachiba/RiichiBooks'
 const LINK_LICENCA = 'https://creativecommons.org/licenses/by-nc/3.0/'
+/** QR impresso na capa, no azul dela. */
+const AZUL_DA_CAPA = { dark: '#1a52d9', light: '#ffffff' }
 
 /** Créditos como estão na página de rosto da 1ª edição brasileira. */
 const TRADUCAO = ['Henrique Antero', 'Joseph Hansen', 'Flying Dragon']
@@ -20,31 +22,54 @@ const DIAGRAMACAO = [
 /**
  * Indicação do Riichi Book I, de Daina Chiba, na 1ª edição brasileira: capa,
  * link e QR para o GitHub da edição e os créditos pedidos pela licença
- * (CC BY-NC 3.0). Aparece no Guia de bolso e na parte de Estratégia do guia.
+ * (CC BY-NC 3.0). Aparece no Guia de bolso e no fim do Aprender a jogar.
+ *
+ * Com `qrNaCapa`, a capa vem grande, com o QR impresso na área branca dela, no
+ * azul da capa, e a capa inteira leva ao GitHub.
  */
-export default function CartaoRiichiBook() {
+export default function CartaoRiichiBook({ qrNaCapa = false }: { qrNaCapa?: boolean }) {
   const { t } = useI18n()
   const [qr, setQr] = useState<string | null>(null)
 
   useEffect(() => {
     let vivo = true
-    void gerarQr(LINK_EDICAO_BR, 360).then((imagem) => vivo && setQr(imagem))
+    void gerarQr(LINK_EDICAO_BR, 360, qrNaCapa ? AZUL_DA_CAPA : undefined).then(
+      (imagem) => vivo && setQr(imagem),
+    )
     return () => {
       vivo = false
     }
-  }, [])
+  }, [qrNaCapa])
+
+  const capa = (
+    <img
+      className="cartao-riichi-book__capa"
+      src={`${import.meta.env.BASE_URL}livros/riichi-book-1-capa.jpg`}
+      alt={t('riichiBook.coverAlt')}
+      width={288}
+      height={512}
+      loading="lazy"
+    />
+  )
 
   return (
-    <div className="cartao-riichi-book">
+    <div className={`cartao-riichi-book${qrNaCapa ? ' cartao-riichi-book--qr-na-capa' : ''}`}>
       <div className="cartao-riichi-book__topo">
-        <img
-          className="cartao-riichi-book__capa"
-          src={`${import.meta.env.BASE_URL}livros/riichi-book-1-capa.jpg`}
-          alt={t('riichiBook.coverAlt')}
-          width={288}
-          height={512}
-          loading="lazy"
-        />
+        {qrNaCapa ? (
+          <a
+            className="cartao-riichi-book__livro"
+            href={LINK_EDICAO_BR}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {capa}
+            {qr && (
+              <img className="cartao-riichi-book__qr-capa" src={qr} alt={t('riichiBook.qrAlt')} />
+            )}
+          </a>
+        ) : (
+          capa
+        )}
         <div className="cartao-riichi-book__texto">
           <p>{t('riichiBook.text')}</p>
           <a
@@ -55,7 +80,7 @@ export default function CartaoRiichiBook() {
           >
             <i className="fab fa-github" aria-hidden="true" /> {t('riichiBook.open')}
           </a>
-          {qr && (
+          {qr && !qrNaCapa && (
             <figure className="cartao-riichi-book__qr">
               <img src={qr} alt={t('riichiBook.qrAlt')} width={120} height={120} />
               <figcaption>{t('riichiBook.qrCaption')}</figcaption>
