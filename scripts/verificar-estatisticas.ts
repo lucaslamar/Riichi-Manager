@@ -212,7 +212,7 @@ async function principal() {
     const forma = (id: string) => (id === 'eu' ? 32000 : 32000)
     const itens = ladoALado(linhas, 'eu', 'ela', forma)!
     const melhor = Object.fromEntries(itens.map((item) => [item.id, item.melhor]))
-    assert.deepEqual(melhor, { posicao: 'outro', pontos: 'outro', media: 'outro', partidas: null, forma: null })
+    assert.deepEqual(melhor, { posicao: 'outro', pontos: 'outro', media: 'outro', partidas: 'eu', forma: null })
     assert.equal(itens.find((item) => item.id === 'media')?.eu, 1)
     assert.equal(ladoALado(linhas, 'eu', 'ela', () => null)!.some((item) => item.id === 'forma'), false, 'sem forma no MCR')
     assert.equal(ladoALado(linhas, 'eu', 'fora', forma), null, 'fora do ranking')

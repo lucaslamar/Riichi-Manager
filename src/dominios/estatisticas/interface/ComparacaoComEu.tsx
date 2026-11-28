@@ -48,14 +48,13 @@ export default function ComparacaoComEu({
     )
   }
 
-  const titulo = <h4 className="est-titulo">{t('stats.vs.title', { name: outro })}</h4>
+
   const itens = ladoALado(linhas, euId, jogadorId, formaDe)
   const minha = linhas.find((linha) => linha.jogadorId === euId)
   const dele = linhas.find((linha) => linha.jogadorId === jogadorId)
   if (!itens || !minha || !dele) {
     return (
       <section className="est-vs">
-        {titulo}
         <p className="est-apoio">{t('stats.vs.missing')}</p>
       </section>
     )
@@ -89,7 +88,6 @@ export default function ComparacaoComEu({
 
   return (
     <section className="est-vs" aria-label={t('stats.vs.title', { name: outro })}>
-      {titulo}
       <p className="est-projecao est-vs-resumo">{resumo}</p>
 
       <table className="est-vs-tabela">

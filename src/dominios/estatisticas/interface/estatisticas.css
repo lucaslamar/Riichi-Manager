@@ -232,6 +232,18 @@ button.est-linha {
 }
 
 /* Você × outro jogador: o lado a lado, o confronto e o quanto falta. */
+.est-abas {
+  margin-top: 8px;
+}
+
+.est-abas .ptd-segmento {
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 .est-vs {
   display: flex;
   flex-direction: column;

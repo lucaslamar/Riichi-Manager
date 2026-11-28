@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import { useTextosDistancia } from '@/dominios/torneio/interface/hooks/useTextosDistancia'
 import {
   compararCom,
@@ -42,6 +44,9 @@ export default function EstatisticasJogador({
   aoMarcarEu?: () => void
 }) {
   const { t, idioma } = useI18n()
+  const { euId } = useEu()
+  // Você × outro e a distância em abas, para não misturar. Começa na comparação.
+  const [aba, setAba] = useState<'voce' | 'distancia'>('voce')
   const { visao, nome, regras } = useVisaoDoEscopo(escopo)
   const textos = useTextosDistancia(regras, unidade, nome)
   const { linhas, partidas, viradas } = visao
@@ -89,10 +94,29 @@ export default function EstatisticasJogador({
         ? t(`tournament.podiumGap.approx.${regras.modo}`)
         : t('stats.onlySum')
 
+  const tituloDistancia = t(viradas.tipo === 'projecao' ? 'stats.projection.title' : 'stats.turn.title')
+  const comAbas = !compacto && !!aoMarcarEu && euId !== jogadorId
+  const abaAtual = comAbas ? aba : 'distancia'
+
   return (
     <div className="est-jogador">
       {!compacto && numeros}
-      {!compacto && aoMarcarEu && (
+      {comAbas && (
+        <div className="ptd-segmentos est-abas" role="group" aria-label={t('stats.title')}>
+          {(['voce', 'distancia'] as const).map((opcao) => (
+            <button
+              key={opcao}
+              type="button"
+              className={`ptd-segmento${abaAtual === opcao ? ' ptd-segmento--ativo' : ''}`}
+              aria-pressed={abaAtual === opcao}
+              onClick={() => setAba(opcao)}
+            >
+              {opcao === 'voce' ? t('stats.vs.title', { name: nome(jogadorId) }) : tituloDistancia}
+            </button>
+          ))}
+        </div>
+      )}
+      {abaAtual === 'voce' && aoMarcarEu && (
         <ComparacaoComEu
           jogadorId={jogadorId}
           linhas={linhas}
@@ -103,13 +127,9 @@ export default function EstatisticasJogador({
           aoMarcarEu={aoMarcarEu}
         />
       )}
-      {!compacto && (
-        <h4 className="est-titulo">
-          {t(viradas.tipo === 'projecao' ? 'stats.projection.title' : 'stats.turn.title')}
-        </h4>
-      )}
-      {textoPrazo && <p className="est-apoio">{textoPrazo}</p>}
-      {viradas.tipo === 'projecao' ? (
+      {!compacto && !comAbas && <h4 className="est-titulo">{tituloDistancia}</h4>}
+      {abaAtual === 'distancia' && textoPrazo && <p className="est-apoio">{textoPrazo}</p>}
+      {abaAtual === 'voce' ? null : viradas.tipo === 'projecao' ? (
         <ProjecaoProximo linhas={linhas} jogadorId={jogadorId} nome={nome} regras={regras} />
       ) : (
         <div aria-live="polite">

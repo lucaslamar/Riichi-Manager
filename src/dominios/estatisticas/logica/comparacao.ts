@@ -17,7 +17,7 @@ export interface ItemComparado {
   id: 'posicao' | 'pontos' | 'media' | 'partidas' | 'forma'
   eu: number
   outro: number
-  /** Quem vai melhor nesta linha. null no empate e em Partidas, que não é melhor nem pior. */
+  /** Quem vai melhor nesta linha (em Partidas, quem jogou mais). null no empate. */
   melhor: Lado | null
 }
 
@@ -41,7 +41,7 @@ export function ladoALado(
     { id: 'posicao', eu: eu.posicao, outro: outro.posicao, melhor: quemVaiMelhor(eu.posicao, outro.posicao, true) },
     { id: 'pontos', eu: eu.pontos, outro: outro.pontos, melhor: quemVaiMelhor(eu.pontos, outro.pontos) },
     { id: 'media', eu: media(eu), outro: media(outro), melhor: quemVaiMelhor(media(eu), media(outro)) },
-    { id: 'partidas', eu: eu.partidas, outro: outro.partidas, melhor: null },
+    { id: 'partidas', eu: eu.partidas, outro: outro.partidas, melhor: quemVaiMelhor(eu.partidas, outro.partidas) },
   ]
   const formaEu = formaDe(euId)
   const formaOutro = formaDe(outroId)
