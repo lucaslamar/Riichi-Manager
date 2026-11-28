@@ -4,8 +4,9 @@
  * - black-rosa (tema escuro): o amarelo, o vermelho do 5 vermelho e o branco dos
  *   ventos e do dragão verde viram o rosa do botão Kan (--cor-destaque). O Leste
  *   vermelho (Ton-Vermelho) continua vermelho, para se destacar dos outros.
- * - black-azul (tema claro): só o amarelo vira o azul do tema (--primario). O 5
- *   vermelho continua vermelho e os ventos, brancos.
+ * - black-azul (tema claro): o amarelo e o vermelho do 5 vermelho (Aka dora) viram
+ *   o azul do tema (--primario). O resto do vermelho (Chun, detalhes das pedras)
+ *   continua vermelho e os ventos, brancos.
  *
  * Rodar da raiz do projeto: npx tsx scripts/gerar-pedras-rosa.ts
  */
@@ -21,12 +22,17 @@ interface Variante {
   destino: string
   /** Também pinta o vermelho do 5 vermelho e o branco dos ventos. */
   tudo: boolean
+  /** Pinta o vermelho só das pedras de Aka dora (o 5 vermelho). */
+  aka: boolean
 }
 
 const VARIANTES: Variante[] = [
-  { cor: '#e06ab0', destino: 'black-rosa', tudo: true },
-  { cor: '#2196f3', destino: 'black-azul', tudo: false },
+  { cor: '#e06ab0', destino: 'black-rosa', tudo: true, aka: true },
+  { cor: '#2196f3', destino: 'black-azul', tudo: false, aka: true },
 ]
+
+/** As pedras de Aka dora: Man5-Dora, Pin5-Dora e Sou5-Dora. */
+const ehAka = (nome: string) => nome.endsWith('-Dora')
 
 /** Pedras em que o traço branco também muda de cor: os ventos e o dragão verde. */
 const VENTOS = new Set(['Ton', 'Nan', 'Shaa', 'Pei', 'Hatsu'])
@@ -54,7 +60,17 @@ function hslParaRgb(h: number, s: number, l: number): [number, number, number] {
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
   const m = l - c / 2
   const [r, g, b] =
-    h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]
+    h < 60
+      ? [c, x, 0]
+      : h < 120
+        ? [x, c, 0]
+        : h < 180
+          ? [0, c, x]
+          : h < 240
+            ? [0, x, c]
+            : h < 300
+              ? [x, 0, c]
+              : [c, 0, x]
   return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)]
 }
 
@@ -76,6 +92,7 @@ function recolorir(
   g: number,
   b: number,
   vento: boolean,
+  vermelho: boolean,
   { cor, tudo }: Variante,
 ): [number, number, number] | null {
   const [HC, SC, LC] = rgbParaHsl(...hex(cor))
@@ -83,10 +100,10 @@ function recolorir(
   if (s > 0.3 && h >= 18 && h <= 58) {
     return hslParaRgb(HC, Math.min(1, (s * SC) / SA), Math.min(0.92, (l * LC) / LA))
   }
-  if (!tudo) return null
-  if (s > 0.35 && (h >= 345 || h <= 12)) {
+  if (vermelho && s > 0.35 && (h >= 345 || h <= 12)) {
     return hslParaRgb(HC, Math.min(1, (s * SC) / SV), Math.min(0.92, (l * LC) / LV))
   }
+  if (!tudo) return null
   // Ventos: o traço branco muda de cor, e o cinza das bordas suavizadas fica mais escuro.
   if (vento && s < 0.2 && l > 0.3) {
     const forca = Math.min(1, (l - 0.15) / 0.85)
@@ -100,9 +117,9 @@ function gerarSvg(arquivo: string, variante: Variante) {
   let svg = fs.readFileSync(path.join(ORIGEM, arquivo), 'utf8')
   if (!SEM_MUDANCA.has(nome)) {
     svg = svg.replace(/#f0a023/gi, variante.cor)
-    if (variante.tudo) {
-      svg = svg.replace(/#d71e1e/gi, variante.cor)
-      if (VENTOS.has(nome)) svg = svg.replace(/fill:#ffffff/gi, `fill:${variante.cor}`)
+    if (variante.tudo || (variante.aka && ehAka(nome))) svg = svg.replace(/#d71e1e/gi, variante.cor)
+    if (variante.tudo && VENTOS.has(nome)) {
+      svg = svg.replace(/fill:#ffffff/gi, `fill:${variante.cor}`)
     }
   }
   fs.writeFileSync(path.join('public/tiles', variante.destino, arquivo), svg)
@@ -120,12 +137,23 @@ function gerarPng(arquivo: string, variante: Variante) {
         if (png.data[i + 3] === 0) continue
         const dentro = x > margem && x < png.width - margem && y > margem && y < png.height - margem
         const vento = VENTOS.has(nome) && dentro
-        const novo = recolorir(png.data[i], png.data[i + 1], png.data[i + 2], vento, variante)
+        const vermelho = variante.tudo || (variante.aka && ehAka(nome))
+        const novo = recolorir(
+          png.data[i],
+          png.data[i + 1],
+          png.data[i + 2],
+          vento,
+          vermelho,
+          variante,
+        )
         if (novo) [png.data[i], png.data[i + 1], png.data[i + 2]] = novo
       }
     }
   }
-  fs.writeFileSync(path.join('public/tiles', `${variante.destino}-png-240`, arquivo), PNG.sync.write(png))
+  fs.writeFileSync(
+    path.join('public/tiles', `${variante.destino}-png-240`, arquivo),
+    PNG.sync.write(png),
+  )
 }
 
 for (const variante of VARIANTES) {
@@ -137,5 +165,10 @@ for (const variante of VARIANTES) {
   for (const arquivo of fs.readdirSync(ORIGEM_PNG).filter((nome) => nome.endsWith('.png'))) {
     gerarPng(arquivo, variante)
   }
-  console.log('Pedras geradas em', `public/tiles/${variante.destino}`, 'e', `${variante.destino}-png-240`)
+  console.log(
+    'Pedras geradas em',
+    `public/tiles/${variante.destino}`,
+    'e',
+    `${variante.destino}-png-240`,
+  )
 }

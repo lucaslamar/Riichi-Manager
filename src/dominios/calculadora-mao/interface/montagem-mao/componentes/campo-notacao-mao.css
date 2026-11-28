@@ -94,8 +94,8 @@
 }
 
 /* Número sem naipe (na mão e nos grupos): rosa no tema escuro, o rosa do Kan e
-   das pedras pretas desse tema, e amarelo no claro, o das pedras pretas. Em
-   pedra branca no tema claro, um amarelo mais escuro para ler na face clara. */
+   das pedras pretas desse tema, e azul no claro com pedras pretas, o azul delas. Em
+   pedra branca no tema claro, um amarelo escuro para ler na face clara. */
 :root[data-tema='escuro'] .pedra-pendente-notacao:not(.vermelha),
 :root[data-tema='escuro'] .meld-tile.pendente:not(.vermelha) {
   color: var(--cor-destaque, #e06ab0);
@@ -108,7 +108,7 @@
 
 :root[data-tema='claro'][data-pedras='pretas'] .pedra-pendente-notacao:not(.vermelha),
 :root[data-tema='claro'][data-pedras='pretas'] .meld-tile.pendente:not(.vermelha) {
-  color: #f0a023;
+  color: #2196f3;
 }
 
 .mensagem-campo-notacao-mao {
@@ -582,7 +582,8 @@
   }
 
   /* Mão completa: só as teclas que ainda fazem algo, com folga. */
-  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida) .campo-notacao-mao {
+  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida)
+    .campo-notacao-mao {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: repeat(2, 48px);
     grid-template-areas:
@@ -590,7 +591,8 @@
       'chi chi chi pon pon pon kan kan kan kanf kanf kanf';
   }
 
-  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida) .teclado-notacao-mao {
+  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida)
+    .teclado-notacao-mao {
     display: none;
   }
 
@@ -671,7 +673,8 @@
     padding-block: 2px;
   }
 
-  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida) .teclado-notacao-mao {
+  .construtor-mao.com-notacao:has(.rodape-teclado-finalizacao):not(.selecionando-batida)
+    .teclado-notacao-mao {
     display: none;
   }
 }

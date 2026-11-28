@@ -118,7 +118,7 @@ export function urlPedra(
 ): string {
   const base = cor === 'pretas' ? (temaEscuro ? 'black-rosa' : 'black-azul') : 'regular'
   const pasta = formato === 'png' ? `${base}-png-240` : base
-  return `${import.meta.env.BASE_URL}tiles/${pasta}/${nomeArquivo}.${formato}?v=3`
+  return `${import.meta.env.BASE_URL}tiles/${pasta}/${nomeArquivo}.${formato}?v=4`
 }
 
 const CHAVES_HONRAS: Record<string, string> = {
