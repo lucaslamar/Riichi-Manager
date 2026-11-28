@@ -62,3 +62,19 @@
   top: calc(var(--modal-espaco) * -0.5);
   z-index: 3;
 }
+
+/* `recolheAoRolar`: o topo sobe a altura das abas (o transform vem do componente). */
+.abas-modal__topo {
+  transition: transform 0.2s ease-out;
+}
+
+.abas-modal__topo--recolhida .abas-modal__lista {
+  visibility: hidden;
+  transition: visibility 0s 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abas-modal__topo {
+    transition: none;
+  }
+}

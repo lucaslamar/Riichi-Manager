@@ -40,17 +40,13 @@ function areaRolavel(alvo: Element, dialogo: HTMLElement): HTMLElement | null {
   return null
 }
 
-/** `1` = dedo descendo (precisa estar no topo); `-1` = subindo (precisa estar no fim). */
-function noLimite(rolavel: HTMLElement | null, direcao: 1 | -1): boolean {
-  if (!rolavel) return true
-  if (direcao > 0) return rolavel.scrollTop <= 0
-  return rolavel.scrollTop + rolavel.clientHeight >= rolavel.scrollHeight - 1
+function noTopo(rolavel: HTMLElement | null): boolean {
+  return !rolavel || rolavel.scrollTop <= 0
 }
 
 /** Resistência leve (rubber band): acompanha o dedo e fica mais firme quanto mais longe. */
 function elastico(distancia: number, limite: number): number {
-  const absoluta = Math.abs(distancia)
-  return Math.sign(distancia) * limite * (1 - 1 / ((absoluta * 0.9) / limite + 1))
+  return limite * (1 - 1 / ((distancia * 0.9) / limite + 1))
 }
 
 /** O modal.css encosta a modal na direita no celular deitado. */
@@ -63,16 +59,17 @@ function movimentoReduzido(): boolean {
 }
 
 /**
- * Fechar a modal arrastando, como a sheet do iPhone (e igual no Android, que
- * não tem o bounce nativo):
- * - no topo da rolagem, arrastar para baixo fecha; no fim, arrastar para cima;
- * - sem rolagem (conteúdo cabe na tela) ou tocando no cabeçalho/rodapé, os dois;
- * - fora do limite a rolagem funciona normal, e gesto horizontal fica para as abas;
+ * Fechar a modal arrastando para baixo, como a sheet do iPhone (e igual no
+ * Android, que não tem o bounce nativo):
+ * - só arrastar para baixo fecha, e só com a rolagem no topo;
+ * - arrastar para cima nunca fecha: no cabeçalho/rodapé, rola o corpo (no
+ *   Guia de bolso isso recolhe as abas e mostra mais texto);
+ * - gesto horizontal fica para as abas;
  * - com `paraOLado`, o painel da direita também fecha arrastando para a direita.
  *
  * A modal acompanha o dedo e o fundo clareia; ao soltar, fecha se passou de
- * ~120 px ou foi rápido (> 1000 px/s), saindo na direção do gesto, ou volta
- * com mola. Só toque: no mouse ficam o X, o Esc e o clique fora.
+ * ~120 px ou foi rápido (> 1000 px/s), saindo pela borda, ou volta com mola.
+ * Só toque: no mouse ficam o X, o Esc e o clique fora.
  *
  * Mexe direto no estilo do diálogo e do fundo (sem render a cada quadro). O
  * fundo usa `--modal-escurecido-opacidade` (ver modal.css).
@@ -100,8 +97,6 @@ export function useDeslizeParaFechar(
       rolavel: HTMLElement | null
       decidido: boolean
       ativo: boolean
-      /** Direção que ativou o gesto; `0` = sem rolagem, vale para os dois lados. */
-      direcao: 1 | -1 | 0
       origem: number
       amostras: { posicao: number; tempo: number }[]
       reduzido: boolean
@@ -142,7 +137,7 @@ export function useDeslizeParaFechar(
       limpeza = window.setTimeout(limparEstilos, duracao + 20)
     }
 
-    const fechar = (direcao: 1 | -1, reduzido: boolean, eixo: 'x' | 'y') => {
+    const fechar = (reduzido: boolean, eixo: 'x' | 'y') => {
       fechando = true
       const duracao = reduzido ? DURACAO_FADE : DURACAO_SAIDA
       transicao(duracao, 'ease-in', reduzido)
@@ -150,11 +145,11 @@ export function useDeslizeParaFechar(
         dialogo.style.opacity = '0'
         fundo.style.setProperty('--modal-escurecido-opacidade', '0')
       } else {
-        // Sai pela borda da tela na direção do gesto.
-        const { top, bottom, left } = dialogo.getBoundingClientRect()
+        // Sai pela borda de baixo (ou da direita, no painel lateral).
+        const { top, left } = dialogo.getBoundingClientRect()
         const { m41, m42 } = new DOMMatrixReadOnly(getComputedStyle(dialogo).transform)
         if (eixo === 'x') aplicar(m41 + window.innerWidth - left, false, eixo)
-        else aplicar(m42 + direcao * (direcao > 0 ? window.innerHeight - top : bottom), false, eixo)
+        else aplicar(m42 + window.innerHeight - top, false, eixo)
         fundo.style.setProperty('--modal-escurecido-opacidade', '0')
       }
       window.clearTimeout(limpeza)
@@ -181,7 +176,6 @@ export function useDeslizeParaFechar(
         rolavel: areaRolavel(evento.target as Element, dialogo),
         decidido: false,
         ativo: false,
-        direcao: 0,
         origem: 0,
         amostras: [],
         reduzido: movimentoReduzido(),
@@ -210,7 +204,6 @@ export function useDeslizeParaFechar(
           }
           gesto.eixo = 'x'
           gesto.ativo = true
-          gesto.direcao = 1
           gesto.origem = gesto.inicioX
           window.clearTimeout(limpeza)
           transicao(0, '', gesto.reduzido)
@@ -221,12 +214,19 @@ export function useDeslizeParaFechar(
         const passo = y - gesto.ultimoY
         gesto.ultimoY = y
         if (passo === 0) return
-        const direcao = passo > 0 ? 1 : -1
-        // Fora do limite a rolagem segue normal; o gesto assume quando ela
-        // chega ao limite na direção do arrasto (se o navegador deixar cancelar).
-        if (!noLimite(gesto.rolavel, direcao) || !evento.cancelable) return
+        if (passo < 0) {
+          // Para cima fora do corpo (cabeçalho, rodapé): rola o corpo no lugar de fechar.
+          const corpo = dialogo.querySelector<HTMLElement>('.modal-corpo')
+          if (!gesto.rolavel && corpo && evento.cancelable) {
+            evento.preventDefault()
+            corpo.scrollTop -= passo
+          }
+          return
+        }
+        // Fora do topo a rolagem segue normal; o gesto assume quando ela
+        // chega ao topo (se o navegador deixar cancelar).
+        if (!noTopo(gesto.rolavel) || !evento.cancelable) return
         gesto.ativo = true
-        gesto.direcao = gesto.rolavel ? direcao : 0
         gesto.origem = y
         window.clearTimeout(limpeza)
         transicao(0, '', gesto.reduzido)
@@ -234,10 +234,8 @@ export function useDeslizeParaFechar(
 
       evento.preventDefault()
       const posicao = gesto.eixo === 'x' ? x : y
-      let distancia = posicao - gesto.origem
-      // Com rolagem, só anda para o lado do limite (voltar o dedo não empurra o conteúdo).
-      if (gesto.direcao > 0) distancia = Math.max(0, distancia)
-      if (gesto.direcao < 0) distancia = Math.min(0, distancia)
+      // Só anda para baixo (ou para a direita): voltar o dedo não empurra a modal.
+      const distancia = Math.max(0, posicao - gesto.origem)
       const limite = gesto.eixo === 'x' ? window.innerWidth : window.innerHeight
       aplicar(elastico(distancia, limite), gesto.reduzido, gesto.eixo)
 
@@ -260,12 +258,11 @@ export function useDeslizeParaFechar(
       const distancia = (ultima?.posicao ?? atual.origem) - atual.origem
       const intervalo = ultima && primeira ? (ultima.tempo - primeira.tempo) / 1000 : 0
       const velocidade = intervalo > 0 ? (ultima.posicao - primeira.posicao) / intervalo : 0
-      const direcao = distancia >= 0 ? 1 : -1
-      const longe = Math.abs(distancia) > LIMIAR_DISTANCIA
-      const rapido = Math.abs(velocidade) > LIMIAR_VELOCIDADE && Math.sign(velocidade) === direcao
+      const longe = distancia > LIMIAR_DISTANCIA
+      const rapido = velocidade > LIMIAR_VELOCIDADE
 
-      if (evento.type === 'touchend' && distancia !== 0 && (longe || rapido)) {
-        fechar(direcao, atual.reduzido, atual.eixo)
+      if (evento.type === 'touchend' && distancia > 0 && (longe || rapido)) {
+        fechar(atual.reduzido, atual.eixo)
       } else {
         voltar(atual.reduzido, atual.eixo)
       }

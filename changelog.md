@@ -47,6 +47,8 @@
 
 ### Alterado
 
+- **Modais só fecham para baixo**: arrastar para cima não fecha mais a modal. No Guia de bolso, rolar o texto esconde as abas para mostrar mais conteúdo, e elas voltam ao rolar para cima.
+
 - **Resultado em silêncio sem a Narração**: a calculadora do Riichi e a do Chinês só falam o resultado quando a Narração por voz está ligada.
 
 - **Card do jogador no ranking do torneio**: o compartilhar foi para o topo e o Comparar com vem antes da lista.

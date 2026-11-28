@@ -166,6 +166,7 @@ function ModalGuiaMcr({ aoFechar }: { aoFechar: () => void }) {
         aoEscolher={escolherAba}
         rotulo={t('pocketGuide.tabsLabel')}
         colunas={4}
+        recolheAoRolar
         fixo={<CampoBuscaGuiaMcr valor={busca} aoMudar={setBusca} />}
       >
         <ConteudoGuiaMcr aba={aba} busca={busca} aoIrPara={irPara} />
@@ -214,6 +215,7 @@ function ModalGuiaRiichi({ aoFechar }: { aoFechar: () => void }) {
         aoEscolher={escolherAba}
         rotulo={t('pocketGuide.tabsLabel')}
         colunas={4}
+        recolheAoRolar
         fixo={<CampoBuscaGuia valor={busca} aoMudar={setBusca} />}
       >
         {busca.trim() ? (

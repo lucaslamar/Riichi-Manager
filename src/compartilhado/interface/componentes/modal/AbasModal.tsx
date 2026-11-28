@@ -1,10 +1,12 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import './abas-modal.css'
 
 /** Distância mínima do dedo, em px, para trocar de aba. */
 const DISTANCIA_MINIMA = 60
 /** O movimento tem que ser bem mais horizontal que vertical (não briga com a rolagem). */
 const PROPORCAO_HORIZONTAL = 1.5
+/** Rolagem mínima, em px, para recolher ou mostrar as abas (`recolheAoRolar`). */
+const FOLGA_ROLAGEM = 6
 
 export interface AbaModal<Chave extends string> {
   chave: Chave
@@ -16,6 +18,8 @@ export interface AbaModal<Chave extends string> {
  * conteúdo rola, e deslizar o dedo para o lado passa para a aba vizinha (da
  * última volta para a primeira).
  * Ao trocar de aba o conteúdo volta para o topo.
+ * Com `recolheAoRolar`, as abas sobem para fora da tela quando o texto rola
+ * para baixo e voltam quando ele rola para cima (o `fixo` continua preso).
  */
 export default function AbasModal<Chave extends string>({
   abas,
@@ -25,6 +29,7 @@ export default function AbasModal<Chave extends string>({
   colunas = abas.length,
   fixo,
   fixoAcima = false,
+  recolheAoRolar = false,
   className,
   children,
 }: {
@@ -39,11 +44,15 @@ export default function AbasModal<Chave extends string>({
   fixo?: ReactNode
   /** `fixo` acima das abas, no lugar de abaixo. */
   fixoAcima?: boolean
+  /** Esconde a fileira de abas enquanto o conteúdo rola para baixo. */
+  recolheAoRolar?: boolean
   className?: string
   children: ReactNode
 }) {
   const id = useId()
   const raizRef = useRef<HTMLDivElement>(null)
+  const listaRef = useRef<HTMLDivElement>(null)
+  const [recolhida, setRecolhida] = useState(false)
   const indiceAtivo = abas.findIndex((aba) => aba.chave === ativa)
   const navegar = useRef<(passo: number) => void>(() => {})
   // Em círculo: depois da última aba volta para a primeira, e vice-versa.
@@ -55,6 +64,23 @@ export default function AbasModal<Chave extends string>({
   useEffect(() => {
     raizRef.current?.closest('.modal-corpo')?.scrollTo({ top: 0 })
   }, [ativa])
+
+  useEffect(() => {
+    const corpo = raizRef.current?.closest<HTMLElement>('.modal-corpo')
+    if (!recolheAoRolar || !corpo) return
+    let anterior = corpo.scrollTop
+    const aoRolar = () => {
+      const atual = corpo.scrollTop
+      const altura = listaRef.current?.offsetHeight ?? 0
+      if (atual <= altura) setRecolhida(false)
+      else if (atual - anterior > FOLGA_ROLAGEM) setRecolhida(true)
+      else if (anterior - atual > FOLGA_ROLAGEM) setRecolhida(false)
+      else return
+      anterior = atual
+    }
+    corpo.addEventListener('scroll', aoRolar, { passive: true })
+    return () => corpo.removeEventListener('scroll', aoRolar)
+  }, [recolheAoRolar])
 
   useEffect(() => {
     const raiz = raizRef.current
@@ -89,9 +115,17 @@ export default function AbasModal<Chave extends string>({
   return (
     <div ref={raizRef} className={['abas-modal', className].filter(Boolean).join(' ')}>
       {/* Topo preso: as abas e o que vier em `fixo` (ex.: a busca) logo abaixo. */}
-      <div className="abas-modal__topo">
+      <div
+        className={`abas-modal__topo${recolhida ? ' abas-modal__topo--recolhida' : ''}`}
+        style={
+          recolhida
+            ? { transform: `translateY(-${(listaRef.current?.offsetHeight ?? 0) + 8}px)` }
+            : undefined
+        }
+      >
         {fixo && fixoAcima && <div className="abas-modal__fixo abas-modal__fixo--acima">{fixo}</div>}
         <div
+          ref={listaRef}
           className="abas-modal__lista"
           role="tablist"
           aria-label={rotulo}
