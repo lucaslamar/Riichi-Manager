@@ -60,6 +60,7 @@ export type IdSecaoGlossario =
   | 'pontuacao'
   | 'patamares'
   | 'mesa'
+  | 'sanma'
   | 'regras'
 
 interface TextosYaku {

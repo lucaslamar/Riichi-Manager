@@ -469,26 +469,15 @@ export const conteudo: ConteudoGuiaBolso = {
         tobi: {
           nome: '토비',
           leitura: 'tobi',
-          texto: '누군가 점수가 마이너스가 되면 마지막 국 전이라도 그 자리에서 대국이 끝납니다. WRC 룰처럼 쓰지 않고 계속하는 룰도 있습니다.',
+          texto:
+            '누군가 점수가 마이너스가 되면 마지막 국 전이라도 그 자리에서 대국이 끝납니다. WRC 룰처럼 쓰지 않고 계속하는 룰도 있습니다.',
           aliases: ['토비', 'tobi'],
         },
       },
     },
-    regras: {
-      titulo: '규칙과 단체',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            '유럽 마작 협회(European Mahjong Association). 유럽의 경기 마작을 운영하는 단체입니다. RCR(Riichi Competition Rules)을 발표하며, 일본 밖의 많은 클럽이 이 리치 마작 규칙을 기준으로 씁니다.',
-          aliases: ['EMA', 'RCR', '유럽 마작 협회'],
-        },
-        'm-league': {
-          nome: 'M리그',
-          texto:
-            '2018년에 시작된 일본의 프로 리치 마작 리그. 기업이 후원하는 팀에 여러 단체의 프로 선수가 모이고, 해설과 각 선수의 손패를 보여 주는 카메라와 함께 생중계됩니다. 높은 수준의 대국을 보기에 가장 좋은 곳입니다.',
-          aliases: ['M리그', 'M.League'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -508,6 +497,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: '규칙과 단체',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            '유럽 마작 협회(European Mahjong Association). 유럽의 경기 마작을 운영하는 단체입니다. RCR(Riichi Competition Rules)을 발표하며, 일본 밖의 많은 클럽이 이 리치 마작 규칙을 기준으로 씁니다.',
+          aliases: ['EMA', 'RCR', '유럽 마작 협회'],
+        },
+        'm-league': {
+          nome: 'M리그',
+          texto:
+            '2018년에 시작된 일본의 프로 리치 마작 리그. 기업이 후원하는 팀에 여러 단체의 프로 선수가 모이고, 해설과 각 선수의 손패를 보여 주는 카메라와 함께 생중계됩니다. 높은 수준의 대국을 보기에 가장 좋은 곳입니다.',
+          aliases: ['M리그', 'M.League'],
         },
       },
     },

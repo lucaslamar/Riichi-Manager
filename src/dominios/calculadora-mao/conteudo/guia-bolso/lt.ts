@@ -539,26 +539,15 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         tobi: {
           nome: 'Tobi',
-          texto: 'Kai kas nors lieka su neigiamais taškais, partija baigiasi iš karto, net prieš paskutinį ratą. Kai kurios taisyklės, pvz. WRC, jo nenaudoja ir leidžia žaisti toliau.',
+          texto:
+            'Kai kas nors lieka su neigiamais taškais, partija baigiasi iš karto, net prieš paskutinį ratą. Kai kurios taisyklės, pvz. WRC, jo nenaudoja ir leidžia žaisti toliau.',
           aliases: ['tobi'],
         },
       },
     },
-    regras: {
-      titulo: 'Taisyklės ir organizacijos',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            'European Mahjong Association, organizacija, kuri rūpinasi varžybiniu mahjongu Europoje. Ji leidžia RCR (Riichi Competition Rules), Riichi taisyklių rinkinį, kuriuo remiasi daugelis klubų už Japonijos ribų.',
-          aliases: ['ema', 'rcr'],
-        },
-        'm-league': {
-          nome: 'M.League',
-          texto:
-            'Japonijos profesionalų Riichi lyga, įkurta 2018 m. Remiamos komandos suburia profesionalus iš įvairių asociacijų, o rungtynės transliuojamos tiesiogiai su komentarais ir kameromis, rodančiomis kiekvieno žaidėjo ranką. Tai geriausia vieta pamatyti aukšto lygio žaidimą.',
-          aliases: ['m.league', 'm league', 'mleague'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -578,6 +567,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: 'Taisyklės ir organizacijos',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            'European Mahjong Association, organizacija, kuri rūpinasi varžybiniu mahjongu Europoje. Ji leidžia RCR (Riichi Competition Rules), Riichi taisyklių rinkinį, kuriuo remiasi daugelis klubų už Japonijos ribų.',
+          aliases: ['ema', 'rcr'],
+        },
+        'm-league': {
+          nome: 'M.League',
+          texto:
+            'Japonijos profesionalų Riichi lyga, įkurta 2018 m. Remiamos komandos suburia profesionalus iš įvairių asociacijų, o rungtynės transliuojamos tiesiogiai su komentarais ir kameromis, rodančiomis kiekvieno žaidėjo ranką. Tai geriausia vieta pamatyti aukšto lygio žaidimą.',
+          aliases: ['m.league', 'm league', 'mleague'],
         },
       },
     },

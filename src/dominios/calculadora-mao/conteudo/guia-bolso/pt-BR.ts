@@ -392,7 +392,8 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         eclipse: {
           nome: 'Dora Eclipse / Sombra',
-          texto: 'Modo de mesa com mais dora e um castigo para quem guarda a própria pedra indicadora.',
+          texto:
+            'Modo de mesa com mais dora e um castigo para quem guarda a própria pedra indicadora.',
           topicos: [
             'Pontuação inicial: 50.000.',
             '3 indicadores de dora abertos desde o início (máximo 5 com kans).',
@@ -521,26 +522,15 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         tobi: {
           nome: 'Tobi',
-          texto: 'Quando alguém fica com pontos negativos, a partida acaba na hora, mesmo antes da última rodada. Algumas regras, como a da WRC, não usam e deixam o jogo continuar.',
+          texto:
+            'Quando alguém fica com pontos negativos, a partida acaba na hora, mesmo antes da última rodada. Algumas regras, como a da WRC, não usam e deixam o jogo continuar.',
           aliases: ['tobi', 'pontos negativos', 'negativado'],
         },
       },
     },
-    regras: {
-      titulo: 'Regras e entidades',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            'European Mahjong Association, entidade que organiza o mahjong competitivo na Europa. Publica o RCR (Riichi Competition Rules), regulamento de Riichi usado como referência por muitos clubes fora do Japão.',
-          aliases: ['ema', 'rcr'],
-        },
-        'm-league': {
-          nome: 'M.League',
-          texto:
-            'Liga profissional de Riichi do Japão, criada em 2018. Times patrocinados reúnem jogadores profissionais de várias associações, e as partidas são transmitidas ao vivo, com narração e câmeras mostrando a mão de cada um. É a melhor vitrine para ver jogo de alto nível.',
-          aliases: ['m.league', 'm league', 'mleague'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -560,6 +550,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'No Sanma, separar um Norte ao lado da mão e comprar uma reposição. Cada Kita vale 1 dora (nukidora) e não conta como chamada: a mão continua fechada.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: 'Regras e entidades',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            'European Mahjong Association, entidade que organiza o mahjong competitivo na Europa. Publica o RCR (Riichi Competition Rules), regulamento de Riichi usado como referência por muitos clubes fora do Japão.',
+          aliases: ['ema', 'rcr'],
+        },
+        'm-league': {
+          nome: 'M.League',
+          texto:
+            'Liga profissional de Riichi do Japão, criada em 2018. Times patrocinados reúnem jogadores profissionais de várias associações, e as partidas são transmitidas ao vivo, com narração e câmeras mostrando a mão de cada um. É a melhor vitrine para ver jogo de alto nível.',
+          aliases: ['m.league', 'm league', 'mleague'],
         },
       },
     },

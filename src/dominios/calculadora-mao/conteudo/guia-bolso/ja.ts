@@ -551,26 +551,15 @@ export const conteudo: ConteudoGuiaBolso = {
         tobi: {
           nome: '飛び',
           leitura: 'とび',
-          texto: '誰かの持ち点がマイナスになると、最終局の前でもその場で対局が終わる。WRCルールなど、採用せず続行するルールもある。',
+          texto:
+            '誰かの持ち点がマイナスになると、最終局の前でもその場で対局が終わる。WRCルールなど、採用せず続行するルールもある。',
           aliases: ['飛び', 'トビ', 'tobi'],
         },
       },
     },
-    regras: {
-      titulo: 'ルールと団体',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            '欧州麻雀協会（European Mahjong Association）。ヨーロッパの競技麻雀を運営する団体。RCR（Riichi Competition Rules）を公開しており、日本国外の多くのクラブが基準にしている。',
-          aliases: ['EMA', 'RCR', '欧州麻雀協会'],
-        },
-        'm-league': {
-          nome: 'Mリーグ',
-          texto:
-            '2018年に始まった日本のプロ麻雀リーグ。企業がスポンサーのチームに各団体のプロ雀士が所属し、実況と各選手の手牌を映すカメラ付きで生配信される。トップレベルの対局を見るのに最適。',
-          aliases: ['Mリーグ', 'M.League'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -590,6 +579,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: 'ルールと団体',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            '欧州麻雀協会（European Mahjong Association）。ヨーロッパの競技麻雀を運営する団体。RCR（Riichi Competition Rules）を公開しており、日本国外の多くのクラブが基準にしている。',
+          aliases: ['EMA', 'RCR', '欧州麻雀協会'],
+        },
+        'm-league': {
+          nome: 'Mリーグ',
+          texto:
+            '2018年に始まった日本のプロ麻雀リーグ。企業がスポンサーのチームに各団体のプロ雀士が所属し、実況と各選手の手牌を映すカメラ付きで生配信される。トップレベルの対局を見るのに最適。',
+          aliases: ['Mリーグ', 'M.League'],
         },
       },
     },

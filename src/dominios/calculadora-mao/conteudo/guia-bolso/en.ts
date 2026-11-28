@@ -506,26 +506,15 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         tobi: {
           nome: 'Tobi',
-          texto: 'When someone goes below zero points, the game ends right away, even before the last round. Some rules, such as the WRC, do not use it and let play continue.',
+          texto:
+            'When someone goes below zero points, the game ends right away, even before the last round. Some rules, such as the WRC, do not use it and let play continue.',
           aliases: ['tobi', 'bust', 'busted'],
         },
       },
     },
-    regras: {
-      titulo: 'Rules and organizations',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            'European Mahjong Association, the body that runs competitive mahjong in Europe. It publishes the RCR (Riichi Competition Rules), a Riichi rulebook used as a reference by many clubs outside Japan.',
-          aliases: ['ema', 'rcr'],
-        },
-        'm-league': {
-          nome: 'M.League',
-          texto:
-            "Japan's professional Riichi league, founded in 2018. Sponsored teams bring together pro players from several associations, and matches are streamed live, with commentary and cameras showing each player's hand. It is the best showcase for high-level play.",
-          aliases: ['m.league', 'm league', 'mleague'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -545,6 +534,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: 'Rules and organizations',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            'European Mahjong Association, the body that runs competitive mahjong in Europe. It publishes the RCR (Riichi Competition Rules), a Riichi rulebook used as a reference by many clubs outside Japan.',
+          aliases: ['ema', 'rcr'],
+        },
+        'm-league': {
+          nome: 'M.League',
+          texto:
+            "Japan's professional Riichi league, founded in 2018. Sponsored teams bring together pro players from several associations, and matches are streamed live, with commentary and cameras showing each player's hand. It is the best showcase for high-level play.",
+          aliases: ['m.league', 'm league', 'mleague'],
         },
       },
     },

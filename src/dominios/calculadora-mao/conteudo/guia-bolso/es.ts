@@ -520,26 +520,15 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         tobi: {
           nome: 'Tobi',
-          texto: 'Cuando alguien queda con puntos negativos, la partida termina en el acto, incluso antes de la última ronda. Algunas reglas, como la de la WRC, no lo usan y dejan seguir el juego.',
+          texto:
+            'Cuando alguien queda con puntos negativos, la partida termina en el acto, incluso antes de la última ronda. Algunas reglas, como la de la WRC, no lo usan y dejan seguir el juego.',
           aliases: ['tobi', 'puntos negativos'],
         },
       },
     },
-    regras: {
-      titulo: 'Reglas y entidades',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            'European Mahjong Association, entidad que organiza el mahjong competitivo en Europa. Publica el RCR (Riichi Competition Rules), reglamento de Riichi usado como referencia por muchos clubes fuera de Japón.',
-          aliases: ['ema', 'rcr'],
-        },
-        'm-league': {
-          nome: 'M.League',
-          texto:
-            'Liga profesional de Riichi de Japón, creada en 2018. Equipos patrocinados reúnen a jugadores profesionales de varias asociaciones, y las partidas se transmiten en vivo, con narración y cámaras que muestran la mano de cada uno. Es la mejor vitrina para ver juego de alto nivel.',
-          aliases: ['m.league', 'm league', 'mleague'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -559,6 +548,23 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'En Sanma, apartar un Norte al lado de la mano y robar una reposición. Cada Kita vale 1 dora (nukidora) y no es una llamada: la mano sigue cerrada.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: 'Reglas y entidades',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            'European Mahjong Association, entidad que organiza el mahjong competitivo en Europa. Publica el RCR (Riichi Competition Rules), reglamento de Riichi usado como referencia por muchos clubes fuera de Japón.',
+          aliases: ['ema', 'rcr'],
+        },
+        'm-league': {
+          nome: 'M.League',
+          texto:
+            'Liga profesional de Riichi de Japón, creada en 2018. Equipos patrocinados reúnen a jugadores profesionales de varias asociaciones, y las partidas se transmiten en vivo, con narración y cámaras que muestran la mano de cada uno. Es la mejor vitrina para ver juego de alto nivel.',
+          aliases: ['m.league', 'm league', 'mleague'],
         },
       },
     },

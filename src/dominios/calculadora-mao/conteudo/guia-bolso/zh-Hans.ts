@@ -452,27 +452,15 @@ export const conteudo: ConteudoGuiaBolso = {
         tobi: {
           nome: '击飞',
           leitura: 'tobi',
-          texto: '有人点数变成负数时，即使还没到最后一局，牌局也当场结束。WRC 等规则不采用，继续对局。',
+          texto:
+            '有人点数变成负数时，即使还没到最后一局，牌局也当场结束。WRC 等规则不采用，继续对局。',
           aliases: ['击飞', '被飞', 'tobi'],
         },
       },
     },
-    regras: {
-      titulo: '规则与组织',
+    sanma: {
+      titulo: 'Sanma',
       itens: {
-        ema: {
-          nome: 'EMA',
-          texto:
-            '欧洲麻将协会（European Mahjong Association），组织欧洲竞技麻将的机构。发布RCR（Riichi Competition Rules），这套立直麻将规则被日本以外的许多俱乐部作为参考。',
-          aliases: ['EMA', 'RCR', '欧洲麻将协会'],
-        },
-        'm-league': {
-          nome: 'M联赛',
-          leitura: 'M.League',
-          texto:
-            '日本的职业立直麻将联赛，创立于2018年。由企业赞助的队伍汇集了多个协会的职业选手，比赛全程直播，配有解说和显示每位选手手牌的镜头。是观看高水平对局的最佳窗口。',
-          aliases: ['M联赛', 'M.League'],
-        },
         sanma: {
           nome: 'Sanma',
           leitura: 'sanma',
@@ -492,6 +480,24 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
+        },
+      },
+    },
+    regras: {
+      titulo: '规则与组织',
+      itens: {
+        ema: {
+          nome: 'EMA',
+          texto:
+            '欧洲麻将协会（European Mahjong Association），组织欧洲竞技麻将的机构。发布RCR（Riichi Competition Rules），这套立直麻将规则被日本以外的许多俱乐部作为参考。',
+          aliases: ['EMA', 'RCR', '欧洲麻将协会'],
+        },
+        'm-league': {
+          nome: 'M联赛',
+          leitura: 'M.League',
+          texto:
+            '日本的职业立直麻将联赛，创立于2018年。由企业赞助的队伍汇集了多个协会的职业选手，比赛全程直播，配有解说和显示每位选手手牌的镜头。是观看高水平对局的最佳窗口。',
+          aliases: ['M联赛', 'M.League'],
         },
       },
     },
