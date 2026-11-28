@@ -16,6 +16,10 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 - **Shuffle do Spotify**: inspiração do "aleatório mitigado", aleatório com regras para espalhar repetições, porque o aleatório puro parece viciado.
 - **Planos afins de ordem 3 e 4**: matemática pública por trás de 9 jogadores em 4 rodadas e 16 em 5 sem repetição.
 
+## Estratégia
+
+- **Riichi Book I, de Daina Chiba, 1ª edição brasileira** ([GitHub da edição](https://github.com/pvlira/Riichi-Book-PTBR), [original em inglês](https://github.com/dainachiba/RiichiBooks)): indicado no Guia de bolso (seção Riichi Book BR) e na página 12.13 do Aprender, com a capa e um QR para o GitHub. A licença é CC BY-NC 3.0, então a capa só aparece com os créditos da página de rosto (autor, tradução e diagramação) e sem uso comercial. Se o app passar a ter anúncio ou cobrança, rever o uso da capa. O texto do livro não foi copiado para o app.
+
 ## Interface
 
 - **Apple Human Interface Guidelines**: base do DESIGN.md.

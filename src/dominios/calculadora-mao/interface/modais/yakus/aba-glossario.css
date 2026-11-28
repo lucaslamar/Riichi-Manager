@@ -51,3 +51,8 @@
   border-radius: 3px;
   outline: 2px solid var(--primario);
 }
+
+/* Indicação do Riichi Book no fim do glossário. */
+.aba-glossario__livro {
+  padding: 2px 0 12px;
+}

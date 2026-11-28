@@ -1,11 +1,15 @@
 import { useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import CartaoRiichiBook from '@/compartilhado/interface/componentes/riichi-book/CartaoRiichiBook'
 import { secoesGlossario, type SecaoGlossario } from '../../../logica/glossario'
 import BlocoGlossario from '../glossario/BlocoGlossario'
 import './aba-glossario.css'
 
 /** Respiro entre a fileira de abas (presa no topo) e o título do assunto. */
 const RESPIRO_ROLAGEM = 8
+/** Depois de "Regras e entidades": a indicação do Riichi Book (nome próprio, igual em todo idioma). */
+const SECAO_LIVRO = 'riichi-book'
+const TITULO_LIVRO = 'Riichi Book BR'
 
 /**
  * Glossário por assunto (pedras, formação da mão, chamadas, vitória, dora,
@@ -23,6 +27,8 @@ export default function AbaGlossario({
 } = {}) {
   const { t, idioma } = useI18n()
   const secoes = secoesDoModo ?? secoesGlossario(idioma)
+  // O livro é de estratégia do Riichi: fica fora do glossário de outros modos.
+  const comLivro = !secoesDoModo
   const raizRef = useRef<HTMLDivElement>(null)
 
   const irPara = (secao: string) => {
@@ -54,10 +60,23 @@ export default function AbaGlossario({
             {secao.titulo}
           </button>
         ))}
+        {comLivro && (
+          <button type="button" onClick={() => irPara(SECAO_LIVRO)}>
+            {TITULO_LIVRO}
+          </button>
+        )}
       </nav>
       {secoes.map((secao) => (
         <BlocoGlossario key={secao.id} secao={secao} />
       ))}
+      {comLivro && (
+        <section className="glossario-bloco glossario-bloco--cartao" data-secao={SECAO_LIVRO}>
+          <h3 className="glossario-bloco__titulo">{TITULO_LIVRO}</h3>
+          <div className="aba-glossario__livro">
+            <CartaoRiichiBook />
+          </div>
+        </section>
+      )}
     </div>
   )
 }

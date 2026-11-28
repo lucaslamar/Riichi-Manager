@@ -121,6 +121,8 @@ export type TutorialBlock =
   | { type: 'differences'; label: string; items: string[] }
   /** Dica em cinza, como as das ajudas "?" (ex.: onde achar o assunto no app). */
   | { type: 'tip'; md: string }
+  /** Indicação do Riichi Book (capa, QR e créditos), a mesma do Guia de bolso. */
+  | { type: 'riichiBook' }
 
 export interface TutorialPage {
   id: string

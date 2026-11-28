@@ -11,6 +11,7 @@ import {
 } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import ModalTermo from '@/dominios/calculadora-mao/interface/modais/glossario/ModalTermo'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
+import CartaoRiichiBook from '@/compartilhado/interface/componentes/riichi-book/CartaoRiichiBook'
 import { CartaoYakuLocal } from '@/dominios/calculadora-mao/interface/modais/yakus/AbaYakusEspeciais'
 import { YAKU_LOCAL_POR_ID } from '@/dominios/calculadora-mao/logica/yakusLocais'
 import BotaoTutorialHanFu from '@/dominios/calculadora-han-fu/interface/modais/tutorial-han-fu/BotaoTutorialHanFu'
@@ -581,6 +582,9 @@ export default function BlocosGuia({
                 <i className="fas fa-arrow-right" aria-hidden="true" />
               </button>
             )
+          case 'riichiBook':
+            // biome-ignore lint/suspicious/noArrayIndexKey: blocos fixos
+            return <CartaoRiichiBook key={indice} />
           case 'fans':
             // biome-ignore lint/suspicious/noArrayIndexKey: blocos fixos
             return <BlocoFansMcr key={indice} ids={bloco.ids} />

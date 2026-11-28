@@ -3716,5 +3716,16 @@
     "rotuloSalvar": "保存",
     "descartar": "写真を破棄",
     "rotuloDescartar": "破棄"
+  },
+  "riichiBook": {
+    "text": "Daina Chiba の『Riichi Book I』は、ルールを覚えた人向けの戦略ガイドです。Cerrado Mahjong Club のブラジル版初版は、ポルトガル語の無料 PDF です。英語の原書は著者の GitHub にあります。",
+    "open": "GitHub で開く",
+    "qrCaption": "別の端末で QR を読み取ることもできます。",
+    "qrAlt": "ポルトガル語版 Riichi Book の GitHub の QR コード",
+    "coverAlt": "『Riichi Book I』ブラジル版初版の表紙",
+    "original": "英語の原書",
+    "translation": "翻訳：{{names}}",
+    "layout": "組版：{{names}}",
+    "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   }
 }

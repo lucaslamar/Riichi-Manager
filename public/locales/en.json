@@ -3758,5 +3758,16 @@
     "rotuloSalvar": "Save",
     "descartar": "Discard photo",
     "rotuloDescartar": "Discard"
+  },
+  "riichiBook": {
+    "text": "Riichi Book I, by Daina Chiba, is a strategy guide for players who already know the rules. The 1st Brazilian edition, with the Cerrado Mahjong Club seal, is a free PDF in Portuguese. The English original is on the author's GitHub.",
+    "open": "Open on GitHub",
+    "qrCaption": "Or scan the QR on another device.",
+    "qrAlt": "QR code for the Portuguese Riichi Book on GitHub",
+    "coverAlt": "Cover of Riichi Book I, 1st Brazilian edition",
+    "original": "English original",
+    "translation": "Translation: {{names}}.",
+    "layout": "Layout: {{names}}.",
+    "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   }
 }

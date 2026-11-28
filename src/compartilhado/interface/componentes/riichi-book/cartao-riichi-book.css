@@ -1,0 +1,88 @@
+.cartao-riichi-book {
+  display: grid;
+  gap: 12px;
+}
+
+.cartao-riichi-book__topo {
+  display: grid;
+  grid-template-columns: minmax(96px, 132px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+/* A capa como um livro na estante: cantos discretos e sombra curta. */
+.cartao-riichi-book__capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cor-borda, #dbeafe);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%);
+}
+
+.cartao-riichi-book__texto {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cartao-riichi-book__texto p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cartao-riichi-book__abrir {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+/* O QR fica claro nos dois temas: a câmera precisa do fundo branco. */
+.cartao-riichi-book__qr {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 0;
+}
+
+.cartao-riichi-book__qr img {
+  width: 104px;
+  height: 104px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.cartao-riichi-book__qr figcaption,
+.cartao-riichi-book__creditos {
+  color: var(--cor-texto-suave, #607080);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.cartao-riichi-book__creditos {
+  display: grid;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cor-borda, #dbeafe);
+}
+
+.cartao-riichi-book__creditos p {
+  margin: 0;
+}
+
+.cartao-riichi-book__creditos a {
+  color: inherit;
+}
+
+/* Tela estreita: capa em cima, menor, e o resto embaixo. */
+@media (max-width: 359px) {
+  .cartao-riichi-book__topo {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-riichi-book__capa {
+    width: 120px;
+  }
+}

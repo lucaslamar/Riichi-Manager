@@ -2075,6 +2075,12 @@ const topicosRegras: TopicoRegras[] = [
       },
     ],
   },
+  {
+    id: 'riichi-book',
+    section: 'estrategia',
+    title: 'Para estudiar más',
+    blocks: [{ type: 'riichiBook' }],
+  },
 ]
 
 const moduloRegras = criarModuloRegras(topicosRegras)
