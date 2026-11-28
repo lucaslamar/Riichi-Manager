@@ -30,11 +30,12 @@ const arquivoDaFlor = (flor: Flor) => (flor <= 4 ? `Flor${flor}` : `Estacao${flo
  */
 /**
  * Endereço da arte chinesa na cor das pedras escolhida, como no Riichi: brancas
- * (bege) ou pretas, e as pretas do tema escuro com o rosa
+ * (bege) ou pretas, com o rosa no tema escuro e o azul no claro
  * (scripts/gerar-pedras-chinesas-pretas.ts).
  */
 export function urlPedraChinesa(arquivo: string, cor: 'brancas' | 'pretas', temaEscuro: boolean) {
-  const pasta = cor === 'pretas' ? (temaEscuro ? 'chines-black-rosa' : 'chines-black') : 'chines'
+  const pasta =
+    cor === 'pretas' ? (temaEscuro ? 'chines-black-rosa' : 'chines-black-azul') : 'chines'
   return `${import.meta.env.BASE_URL}tiles/${pasta}/${arquivo}.svg?v=3`
 }
 

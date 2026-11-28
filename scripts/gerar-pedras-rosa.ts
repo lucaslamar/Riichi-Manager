@@ -1,8 +1,11 @@
 /**
- * Gera as pedras pretas do tema escuro (public/tiles/black-rosa e
- * black-rosa-png-240) a partir das pretas: o amarelo, o vermelho do 5 vermelho e
- * o branco dos ventos e do dragão verde viram o rosa do botão Kan no tema escuro (--cor-destaque).
- * O Leste vermelho (Ton-Vermelho) continua vermelho, para se destacar dos outros.
+ * Gera as pedras pretas de cada tema a partir das pretas (public/tiles/black e
+ * black-png-240), na cor de destaque do tema:
+ * - black-rosa (tema escuro): o amarelo, o vermelho do 5 vermelho e o branco dos
+ *   ventos e do dragão verde viram o rosa do botão Kan (--cor-destaque). O Leste
+ *   vermelho (Ton-Vermelho) continua vermelho, para se destacar dos outros.
+ * - black-azul (tema claro): só o amarelo vira o azul do tema (--primario). O 5
+ *   vermelho continua vermelho e os ventos, brancos.
  *
  * Rodar da raiz do projeto: npx tsx scripts/gerar-pedras-rosa.ts
  */
@@ -10,13 +13,22 @@ import fs from 'fs'
 import path from 'path'
 import { PNG } from 'pngjs'
 
-const ROSA = '#e06ab0'
 const ORIGEM = 'public/tiles/black'
-const DESTINO = 'public/tiles/black-rosa'
 const ORIGEM_PNG = 'public/tiles/black-png-240'
-const DESTINO_PNG = 'public/tiles/black-rosa-png-240'
 
-/** Pedras em que o traço branco também vira rosa: os ventos e o dragão verde. */
+interface Variante {
+  cor: string
+  destino: string
+  /** Também pinta o vermelho do 5 vermelho e o branco dos ventos. */
+  tudo: boolean
+}
+
+const VARIANTES: Variante[] = [
+  { cor: '#e06ab0', destino: 'black-rosa', tudo: true },
+  { cor: '#2196f3', destino: 'black-azul', tudo: false },
+]
+
+/** Pedras em que o traço branco também muda de cor: os ventos e o dragão verde. */
 const VENTOS = new Set(['Ton', 'Nan', 'Shaa', 'Pei', 'Hatsu'])
 const SEM_MUDANCA = new Set(['Ton-Vermelho'])
 
@@ -52,38 +64,51 @@ const hex = (cor: string): [number, number, number] => [
   parseInt(cor.slice(5, 7), 16),
 ]
 
-const [HR, SR, LR] = rgbParaHsl(...hex(ROSA))
 const [, SA, LA] = rgbParaHsl(...hex('#f0a023'))
 const [, SV, LV] = rgbParaHsl(...hex('#d71e1e'))
 
-/** Amarelo ou vermelho (com as bordas suavizadas) viram rosa, mantendo a proporção de cor e luz. */
-function recolorir(r: number, g: number, b: number, vento: boolean): [number, number, number] | null {
+/**
+ * Amarelo (e, com `tudo`, vermelho e o branco dos ventos), com as bordas
+ * suavizadas, vira a cor da variante, mantendo a proporção de cor e luz.
+ */
+function recolorir(
+  r: number,
+  g: number,
+  b: number,
+  vento: boolean,
+  { cor, tudo }: Variante,
+): [number, number, number] | null {
+  const [HC, SC, LC] = rgbParaHsl(...hex(cor))
   const [h, s, l] = rgbParaHsl(r, g, b)
   if (s > 0.3 && h >= 18 && h <= 58) {
-    return hslParaRgb(HR, Math.min(1, (s * SR) / SA), Math.min(0.92, (l * LR) / LA))
+    return hslParaRgb(HC, Math.min(1, (s * SC) / SA), Math.min(0.92, (l * LC) / LA))
   }
+  if (!tudo) return null
   if (s > 0.35 && (h >= 345 || h <= 12)) {
-    return hslParaRgb(HR, Math.min(1, (s * SR) / SV), Math.min(0.92, (l * LR) / LV))
+    return hslParaRgb(HC, Math.min(1, (s * SC) / SV), Math.min(0.92, (l * LC) / LV))
   }
-  // Ventos: o traço branco vira rosa; o cinza das bordas suavizadas, um rosa mais escuro.
+  // Ventos: o traço branco muda de cor, e o cinza das bordas suavizadas fica mais escuro.
   if (vento && s < 0.2 && l > 0.3) {
     const forca = Math.min(1, (l - 0.15) / 0.85)
-    return hslParaRgb(HR, SR, Math.min(0.92, LR * forca + 0.13 * (1 - forca)))
+    return hslParaRgb(HC, SC, Math.min(0.92, LC * forca + 0.13 * (1 - forca)))
   }
   return null
 }
 
-function gerarSvg(arquivo: string) {
+function gerarSvg(arquivo: string, variante: Variante) {
   const nome = path.basename(arquivo, '.svg')
   let svg = fs.readFileSync(path.join(ORIGEM, arquivo), 'utf8')
   if (!SEM_MUDANCA.has(nome)) {
-    svg = svg.replace(/#f0a023/gi, ROSA).replace(/#d71e1e/gi, ROSA)
-    if (VENTOS.has(nome)) svg = svg.replace(/fill:#ffffff/gi, `fill:${ROSA}`)
+    svg = svg.replace(/#f0a023/gi, variante.cor)
+    if (variante.tudo) {
+      svg = svg.replace(/#d71e1e/gi, variante.cor)
+      if (VENTOS.has(nome)) svg = svg.replace(/fill:#ffffff/gi, `fill:${variante.cor}`)
+    }
   }
-  fs.writeFileSync(path.join(DESTINO, arquivo), svg)
+  fs.writeFileSync(path.join('public/tiles', variante.destino, arquivo), svg)
 }
 
-function gerarPng(arquivo: string) {
+function gerarPng(arquivo: string, variante: Variante) {
   const nome = path.basename(arquivo, '.png')
   const png = PNG.sync.read(fs.readFileSync(path.join(ORIGEM_PNG, arquivo)))
   if (!SEM_MUDANCA.has(nome)) {
@@ -94,16 +119,23 @@ function gerarPng(arquivo: string) {
         const i = (png.width * y + x) * 4
         if (png.data[i + 3] === 0) continue
         const dentro = x > margem && x < png.width - margem && y > margem && y < png.height - margem
-        const novo = recolorir(png.data[i], png.data[i + 1], png.data[i + 2], VENTOS.has(nome) && dentro)
+        const vento = VENTOS.has(nome) && dentro
+        const novo = recolorir(png.data[i], png.data[i + 1], png.data[i + 2], vento, variante)
         if (novo) [png.data[i], png.data[i + 1], png.data[i + 2]] = novo
       }
     }
   }
-  fs.writeFileSync(path.join(DESTINO_PNG, arquivo), PNG.sync.write(png))
+  fs.writeFileSync(path.join('public/tiles', `${variante.destino}-png-240`, arquivo), PNG.sync.write(png))
 }
 
-fs.mkdirSync(DESTINO, { recursive: true })
-fs.mkdirSync(DESTINO_PNG, { recursive: true })
-for (const arquivo of fs.readdirSync(ORIGEM).filter((nome) => nome.endsWith('.svg'))) gerarSvg(arquivo)
-for (const arquivo of fs.readdirSync(ORIGEM_PNG).filter((nome) => nome.endsWith('.png'))) gerarPng(arquivo)
-console.log('Pedras rosa geradas em', DESTINO, 'e', DESTINO_PNG)
+for (const variante of VARIANTES) {
+  fs.mkdirSync(path.join('public/tiles', variante.destino), { recursive: true })
+  fs.mkdirSync(path.join('public/tiles', `${variante.destino}-png-240`), { recursive: true })
+  for (const arquivo of fs.readdirSync(ORIGEM).filter((nome) => nome.endsWith('.svg'))) {
+    gerarSvg(arquivo, variante)
+  }
+  for (const arquivo of fs.readdirSync(ORIGEM_PNG).filter((nome) => nome.endsWith('.png'))) {
+    gerarPng(arquivo, variante)
+  }
+  console.log('Pedras geradas em', `public/tiles/${variante.destino}`, 'e', `${variante.destino}-png-240`)
+}

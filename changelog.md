@@ -51,6 +51,7 @@
 
 ### Alterado
 
+- **Pedras pretas no tema claro**: o amarelo virou o azul do tema, como o rosa do tema escuro. O 5 vermelho continua vermelho e os ventos, brancos. Vale no Riichi e no Chinês.
 - **Dora Eclipse no Guia de bolso**: saiu de Regras e entidades e foi para a seção Dora, logo depois do Dora flamejante.
 - **Modais só fecham para baixo**: arrastar para cima não fecha mais a modal. No Guia de bolso, rolar o texto esconde as abas para mostrar mais conteúdo, e elas voltam ao rolar para cima.
 

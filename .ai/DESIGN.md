@@ -69,6 +69,10 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 
 - Nunca branco puro: creme, para não chocar com o fundo (pedido do usuário). `--pedra-face` é #F2EFE6 no Dark e #FAFAE8 no Azul, igual no Riichi e no Chinês.
 
+## Pedras pretas
+
+- O amarelo da arte segue a cor do tema: rosa (`--cor-destaque`) no escuro e azul (`--primario`, #2196f3) no claro (pedido do usuário em 28/11/2026). No claro, o 5 vermelho continua vermelho e os ventos, brancos. No escuro, eles também ficam rosa. As pastas `black-rosa` e `black-azul` (e as do Chinês) saem de `scripts/gerar-pedras-rosa.ts` e `scripts/gerar-pedras-chinesas-pretas.ts`.
+
 ## Dragão Branco (pedido do usuário em 22/11/2026)
 
 - No Riichi é liso, só a cor da pedra: sem moldura nem linha interna, em qualquer cor de pedra.
