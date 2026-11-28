@@ -55,31 +55,23 @@ export default function CartaoRiichiBook({ qrNaCapa = false }: { qrNaCapa?: bool
   return (
     <div className={`cartao-riichi-book${qrNaCapa ? ' cartao-riichi-book--qr-na-capa' : ''}`}>
       <div className="cartao-riichi-book__topo">
-        {qrNaCapa ? (
-          <a
-            className="cartao-riichi-book__livro"
-            href={LINK_EDICAO_BR}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {capa}
-            {qr && (
-              <img className="cartao-riichi-book__qr-capa" src={qr} alt={t('riichiBook.qrAlt')} />
-            )}
-          </a>
-        ) : (
-          capa
-        )}
+        {/* A capa é o link para o GitHub da edição. */}
+        <a
+          className="cartao-riichi-book__livro"
+          href={LINK_EDICAO_BR}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={t('riichiBook.open')}
+        >
+          {capa}
+          {qr && qrNaCapa && <img className="cartao-riichi-book__qr-capa" src={qr} alt="" />}
+          <span className="cartao-riichi-book__selo" aria-hidden="true">
+            <i className="fab fa-github" />
+          </span>
+        </a>
         <div className="cartao-riichi-book__texto">
           <p>{t('riichiBook.text')}</p>
-          <a
-            className="btn-primario cartao-riichi-book__abrir"
-            href={LINK_EDICAO_BR}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className="fab fa-github" aria-hidden="true" /> {t('riichiBook.open')}
-          </a>
+          <p className="cartao-riichi-book__dica">{t('riichiBook.coverHint')}</p>
           {qr && !qrNaCapa && (
             <figure className="cartao-riichi-book__qr">
               <img src={qr} alt={t('riichiBook.qrAlt')} width={120} height={120} />

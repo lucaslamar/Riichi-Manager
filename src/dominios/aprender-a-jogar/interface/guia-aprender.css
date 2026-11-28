@@ -136,8 +136,7 @@ body.guia-barra-app-visivel .barra-navegacao-inferior {
   color: inherit;
 }
 
-/* Links do texto. Link com cara de botão (ex.: o do Riichi Book) fica com a cor do botão. */
-.guia-coluna a:not(.termo-glossario):not(.btn-primario) {
+.guia-coluna a:not(.termo-glossario) {
   color: var(--guia-destaque);
   font-weight: 700;
 }

@@ -3857,6 +3857,7 @@
   },
   "riichiBook": {
     "text": "Daina Chiba knyga „Riichi Book I“ yra strategijos vadovas tiems, kurie jau moka taisykles. Pirmasis brazilų leidimas su Cerrado Mahjong Club ženklu yra nemokamas PDF portugalų kalba. Originalas anglų kalba yra autoriaus GitHub.",
+    "coverHint": "Palieskite viršelį, kad atidarytumėte PDF GitHub.",
     "open": "Atidaryti GitHub",
     "qrCaption": "Arba nuskaitykite QR kitu įrenginiu.",
     "qrAlt": "Portugališko Riichi Book GitHub QR kodas",

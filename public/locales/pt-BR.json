@@ -3761,6 +3761,7 @@
   },
   "riichiBook": {
     "text": "Riichi Book I, de Daina Chiba, é um guia de estratégia para quem já conhece as regras. A 1ª edição brasileira, com o selo do Cerrado Mahjong Club, é gratuita em PDF.",
+    "coverHint": "Toque na capa para abrir o PDF no GitHub.",
     "open": "Abrir no GitHub",
     "qrCaption": "Ou leia o QR em outro aparelho.",
     "qrAlt": "QR code do GitHub do Riichi Book em português",

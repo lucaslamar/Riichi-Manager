@@ -35,11 +35,18 @@ export default function IndiceGuia({
   const moduloAtual = atual && 'modulo' in atual ? atual.modulo.id : undefined
 
   const indiceDe = (id: string) => livro.findIndex((pagina) => pagina.id === id)
+  const { leitura } = conteudo
+  const ultimaParte = conteudo.tutorialParts[conteudo.tutorialParts.length - 1]
+  const ultimoModulo = ultimaParte?.modules[ultimaParte.modules.length - 1]
 
   const moduloNoIndice = (modulo: TutorialModule) => {
     const concluido = concluidos.includes(modulo.id)
     return (
-      <details key={modulo.id} className="guia-indice__modulo" open={modulo.id === moduloAtual}>
+      <details
+        key={modulo.id}
+        className="guia-indice__modulo"
+        open={modulo.id === moduloAtual || (atual?.tipo === 'leitura' && modulo === ultimoModulo)}
+      >
         <summary>
           <span className="guia-indice__numero">{modulo.number}</span>
           <span className="guia-indice__titulo">{modulo.title}</span>
@@ -81,6 +88,21 @@ export default function IndiceGuia({
                   <i className="fas fa-question" aria-hidden="true" />
                 </span>
                 {t('learn.quiz')}
+              </button>
+            </li>
+          )}
+          {/* A leitura indicada vem depois do quiz do último módulo, como no livro. */}
+          {leitura && modulo === ultimoModulo && (
+            <li>
+              <button
+                type="button"
+                aria-current={atual?.tipo === 'leitura' ? 'page' : undefined}
+                onClick={() => aoIrPara(indiceDe(leitura.id))}
+              >
+                <span className="guia-indice__numero">
+                  <i className="fas fa-book-open" aria-hidden="true" />
+                </span>
+                {leitura.title}
               </button>
             </li>
           )}

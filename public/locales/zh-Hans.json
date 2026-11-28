@@ -3719,6 +3719,7 @@
   },
   "riichiBook": {
     "text": "Daina Chiba 的《Riichi Book I》是写给已经懂规则的人的战术指南。Cerrado Mahjong Club 推出的巴西第一版是免费的葡萄牙语 PDF。英文原版在作者的 GitHub 上。",
+    "coverHint": "点击封面即可在 GitHub 打开 PDF。",
     "open": "在 GitHub 打开",
     "qrCaption": "也可以用另一台设备扫码。",
     "qrAlt": "葡萄牙语版 Riichi Book 的 GitHub 二维码",
