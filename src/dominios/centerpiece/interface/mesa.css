@@ -131,7 +131,9 @@
 .mesa-painel {
   position: relative;
   width: 100%;
-  height: 100%;
+  /* Altura pela largura: o Safari do iPad media `height: 100%` sem descontar o
+     padding do feltro e o painel saía por baixo dele. */
+  aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--mesa-painel-borda);
   border-radius: 8%;
