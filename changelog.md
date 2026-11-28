@@ -4,7 +4,7 @@
 
 ### Adicionado
 
-- **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, o QR para o GitHub da edição e os créditos pedidos pela licença CC BY-NC 3.0. Tocar na capa abre o GitHub. No Aprender a capa vem grande, com o QR impresso na área branca dela, e a página aparece no índice depois do Quiz da Estratégia.
+- **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, e os créditos pedidos pela licença CC BY-NC 3.0. Tocar na capa, com o selo do GitHub, abre o GitHub da edição. No Aprender a capa vem grande, com o QR impresso na área branca dela, e a página aparece no índice depois do Quiz da Estratégia. No Guia de bolso não há QR.
 - **Dora flamejante no Guia de bolso**: verbete novo na seção Dora, logo depois do Aka dora.
 - **Você × outro jogador**: no detalhe do jogador do Ranking, quem marcou "Este sou eu" vê os dois lado a lado (posição, pontuação, média, partidas e como costumam terminar), o confronto direto nas mesas em que jogaram juntos, com os rons de um no outro, e quanto falta para alcançar ou para ser alcançado. Fica numa aba ao lado de Distância para o próximo.
 - **Exportar ou transferir no menu do torneio**: virou um grupo próprio no menu ⋮, com Copiar e Transferir para outro aparelho. A folha de exportar já abre na opção escolhida.
@@ -50,6 +50,10 @@
 - **Sorteio que espalha as repetições**: o Torneio evita, nesta ordem, Leste repetido, dupla 3 vezes junta, trio repetido e repetições concentradas numa pessoa. Com os ventos na mesa, eles não pesam. Com 16 jogadores, o Pontos corridos rápido faz 5 rodadas sem repetir adversário.
 
 ### Alterado
+
+- **Sanma no Guia de bolso**: virou um assunto próprio do glossário (Sanma e Kita), antes de Regras e entidades.
+- **Pedras pretas no tema claro**: o 5 vermelho (Aka dora) e o número digitado ainda sem naipe também ficam no azul do tema.
+- **Compartilhar a mão nos temas claros**: a prévia, que é sempre escura, usa versões claras da cor do tema nos pontos, nos yaku e no Compartilhar, e o boné e a placa do mascote vão para a cor do tema. No iPhone SE e em celulares baixos, a foto não fica abaixo de 36% da tela, a barra de ações vira uma linha só e o carimbo nunca cobre os valores de han.
 
 - **Pedras pretas no tema claro**: o amarelo virou o azul do tema, como o rosa do tema escuro. O 5 vermelho continua vermelho e os ventos, brancos. Vale no Riichi e no Chinês.
 - **Dora Eclipse no Guia de bolso**: saiu de Regras e entidades e foi para a seção Dora, logo depois do Dora flamejante.
