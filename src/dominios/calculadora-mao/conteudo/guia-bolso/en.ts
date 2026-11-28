@@ -368,6 +368,27 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: 'Each red 5 is worth 1 dora. Only counts with the Aka dora rule on.',
           aliases: ['aka dora', 'aka-dora', 'akadora', 'red 5', 'red 5s', 'red five', 'red fives'],
         },
+        'dora-flamejante': {
+          nome: 'Flaming dora',
+          texto:
+            'Local rule: when the dora indicator is a red 5, each dora from that indicator is worth 2 han. Only with Aka dora on.',
+          aliases: ['flaming dora', 'flaming'],
+        },
+        eclipse: {
+          nome: 'Dora Eclipse / Shadow',
+          texto: 'Table mode with more dora and a penalty for holding the indicator tile itself.',
+          topicos: [
+            'Starting score: 50,000.',
+            '3 dora indicators open from the start (up to 5 with kans).',
+            'Dora +2 han.',
+            'Shadow −1 han (a tile equal to the indicator).',
+            'Ura dora and the ura Shadow count with riichi.',
+            'Dora and Shadow do not count as yaku.',
+            'The Shadow never takes the hand below 1 han.',
+            'Example: Riichi + Tsumo + Pinfu + 2 ura dora − 1 Shadow = 4 han 20 fu = 5,200.',
+          ],
+          aliases: ['dora eclipse', 'eclipse', 'shadow'],
+        },
       },
     },
     pontuacao: {
@@ -524,21 +545,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
-        },
-        eclipse: {
-          nome: 'Dora Eclipse / Shadow',
-          texto: 'Table mode with more dora and a penalty for holding the indicator tile itself.',
-          topicos: [
-            'Starting score: 50,000.',
-            '3 dora indicators open from the start (up to 5 with kans).',
-            'Dora +2 han.',
-            'Shadow −1 han (a tile equal to the indicator).',
-            'Ura dora and the ura Shadow count with riichi.',
-            'Dora and Shadow do not count as yaku.',
-            'The Shadow never takes the hand below 1 han.',
-            'Example: Riichi + Tsumo + Pinfu + 2 ura dora − 1 Shadow = 4 han 20 fu = 5,200.',
-          ],
-          aliases: ['dora eclipse', 'eclipse', 'shadow'],
         },
       },
     },

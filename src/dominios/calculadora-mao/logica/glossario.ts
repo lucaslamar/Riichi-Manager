@@ -159,6 +159,8 @@ const SECOES_BASE: SecaoBase[] = [
       { id: 'kan-dora' },
       { id: 'ura-dora', kanji: '裏ドラ' },
       { id: 'aka-dora', kanji: '赤ドラ', pedras: exemplo('0m0p0s') },
+      { id: 'dora-flamejante' },
+      { id: 'eclipse' },
     ],
   },
   {
@@ -200,7 +202,6 @@ const SECOES_BASE: SecaoBase[] = [
       { id: 'm-league', semLink: ['riichi', 'yaku:riichi'] },
       { id: 'sanma', kanji: '三麻' },
       { id: 'kita', kanji: '北抜き', sub: true },
-      { id: 'eclipse' },
     ],
   },
 ]

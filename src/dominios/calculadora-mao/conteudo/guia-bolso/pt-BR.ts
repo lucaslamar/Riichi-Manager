@@ -384,6 +384,27 @@ export const conteudo: ConteudoGuiaBolso = {
             'cincos vermelhos',
           ],
         },
+        'dora-flamejante': {
+          nome: 'Dora flamejante',
+          texto:
+            'Regra local: quando o indicador de dora é um 5 vermelho, cada dora daquele indicador vale 2 han. Só vale com o Aka dora ligado.',
+          aliases: ['dora flamejante', 'flamejante'],
+        },
+        eclipse: {
+          nome: 'Dora Eclipse / Sombra',
+          texto: 'Modo de mesa com mais dora e um castigo para quem guarda a própria pedra indicadora.',
+          topicos: [
+            'Pontuação inicial: 50.000.',
+            '3 indicadores de dora abertos desde o início (máximo 5 com kans).',
+            'Dora +2 han.',
+            'Sombra −1 han (pedra igual ao indicador).',
+            'Ura-dora e Sombra do ura valem com riichi.',
+            'Dora e Sombra não contam como Yaku.',
+            'A Sombra não reduz a mão abaixo de 1 han.',
+            'Exemplo: Riichi + Tsumo + Pinfu + 2 Ura-dora − 1 Sombra = 4 han 20 fu = 5.200.',
+          ],
+          aliases: ['dora eclipse', 'eclipse', 'sombra'],
+        },
       },
     },
     pontuacao: {
@@ -539,21 +560,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'No Sanma, separar um Norte ao lado da mão e comprar uma reposição. Cada Kita vale 1 dora (nukidora) e não conta como chamada: a mão continua fechada.',
           aliases: ['kita', 'nukidora'],
-        },
-        eclipse: {
-          nome: 'Dora Eclipse / Sombra',
-          texto: 'Modo de mesa com mais dora e um castigo para quem guarda a própria pedra indicadora.',
-          topicos: [
-            'Pontuação inicial: 50.000.',
-            '3 indicadores de dora abertos desde o início (máximo 5 com kans).',
-            'Dora +2 han.',
-            'Sombra −1 han (pedra igual ao indicador).',
-            'Ura-dora e Sombra do ura valem com riichi.',
-            'Dora e Sombra não contam como Yaku.',
-            'A Sombra não reduz a mão abaixo de 1 han.',
-            'Exemplo: Riichi + Tsumo + Pinfu + 2 Ura-dora − 1 Sombra = 4 han 20 fu = 5.200.',
-          ],
-          aliases: ['dora eclipse', 'eclipse', 'sombra'],
         },
       },
     },

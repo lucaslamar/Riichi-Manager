@@ -4,6 +4,7 @@
 
 ### Adicionado
 
+- **Dora flamejante no Guia de bolso**: verbete novo na seção Dora, logo depois do Aka dora.
 - **Você × outro jogador**: no detalhe do jogador do Ranking, quem marcou "Este sou eu" vê os dois lado a lado (posição, pontuação, média, partidas e como costumam terminar), o confronto direto nas mesas em que jogaram juntos, com os rons de um no outro, e quanto falta para alcançar ou para ser alcançado. Fica numa aba ao lado de Distância para o próximo.
 - **Exportar ou transferir no menu do torneio**: virou um grupo próprio no menu ⋮, com Copiar e Transferir para outro aparelho. A folha de exportar já abre na opção escolhida.
 - **Compartilhar a mão**: no Resultado, o ícone de compartilhar abre a câmera para fotografar a mão na mesa (ou escolher da galeria). O app monta uma imagem no formato dos Stories, com a foto inteira, o resultado e o mascote segurando o QR do app, e abre a folha do sistema. Mãos de Mangan para cima ganham um carimbo de borracha com o nome do app, o nível, o han/fu e patinhas de cachorro. No iPad deitado, em tablets e no computador, a prévia vira um card centralizado que abraça a foto, com as ações numa cápsula de vidro. A foto não sai do aparelho.
@@ -49,6 +50,7 @@
 
 ### Alterado
 
+- **Dora Eclipse no Guia de bolso**: saiu de Regras e entidades e foi para a seção Dora, logo depois do Dora flamejante.
 - **Modais só fecham para baixo**: arrastar para cima não fecha mais a modal. No Guia de bolso, rolar o texto esconde as abas para mostrar mais conteúdo, e elas voltam ao rolar para cima.
 
 - **Resultado em silêncio sem a Narração**: a calculadora do Riichi e a do Chinês só falam o resultado quando a Narração por voz está ligada.

@@ -343,6 +343,27 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: '빨간 5는 1장당 도라 1. 적도라 규칙이 켜져 있을 때만 계산합니다.',
           aliases: ['적도라', '아카도라', '빨간 5'],
         },
+        'dora-flamejante': {
+          nome: '불꽃 도라',
+          texto:
+            '로컬 룰: 도라 표시패가 빨간 5이면 그 표시패의 도라는 장당 2판입니다. 적도라가 켜져 있을 때만 적용됩니다.',
+          aliases: ['불꽃 도라', 'flaming dora'],
+        },
+        eclipse: {
+          nome: 'Dora Eclipse / Shadow',
+          texto: 'Table mode with more dora and a penalty for holding the indicator tile itself.',
+          topicos: [
+            'Starting score: 50,000.',
+            '3 dora indicators open from the start (up to 5 with kans).',
+            'Dora +2 han.',
+            'Shadow −1 han (a tile equal to the indicator).',
+            'Ura dora and the ura Shadow count with riichi.',
+            'Dora and Shadow do not count as yaku.',
+            'The Shadow never takes the hand below 1 han.',
+            'Example: Riichi + Tsumo + Pinfu + 2 ura dora − 1 Shadow = 4 han 20 fu = 5,200.',
+          ],
+          aliases: ['dora eclipse', 'eclipse', 'shadow'],
+        },
       },
     },
     pontuacao: {
@@ -487,21 +508,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'In Sanma, setting a North aside next to the hand and drawing a replacement. Each Kita is worth 1 dora (nukidora) and is not a call: the hand stays closed.',
           aliases: ['kita', 'nukidora'],
-        },
-        eclipse: {
-          nome: 'Dora Eclipse / Shadow',
-          texto: 'Table mode with more dora and a penalty for holding the indicator tile itself.',
-          topicos: [
-            'Starting score: 50,000.',
-            '3 dora indicators open from the start (up to 5 with kans).',
-            'Dora +2 han.',
-            'Shadow −1 han (a tile equal to the indicator).',
-            'Ura dora and the ura Shadow count with riichi.',
-            'Dora and Shadow do not count as yaku.',
-            'The Shadow never takes the hand below 1 han.',
-            'Example: Riichi + Tsumo + Pinfu + 2 ura dora − 1 Shadow = 4 han 20 fu = 5,200.',
-          ],
-          aliases: ['dora eclipse', 'eclipse', 'shadow'],
         },
       },
     },
