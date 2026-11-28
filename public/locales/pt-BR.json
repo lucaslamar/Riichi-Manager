@@ -3700,6 +3700,30 @@
         "one": "em {{count}} mesa finalizada",
         "other": "nas últimas {{count}} mesas"
       }
+    },
+    "vs": {
+      "title": "Você × {{name}}",
+      "ahead": "Você está {{value}} à frente de {{name}}.",
+      "behind": "Você está {{value}} atrás de {{name}}.",
+      "tied": "Vocês estão empatados.",
+      "position": "Posição no ranking",
+      "total": "Pontuação total",
+      "games": "Partidas jogadas",
+      "better": "melhor",
+      "duel": "Confronto direto",
+      "never": "Vocês ainda não jogaram na mesma mesa.",
+      "together": "Mesas juntos",
+      "above": "Quem terminou acima mais vezes",
+      "score": "Você {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Rons de um no outro",
+      "rons": "Você bateu em {{name}} {{mine}}× · {{name}} bateu em você {{theirs}}×",
+      "ronsPartial": "Rons contados em {{count}} de {{total}} mesas, as que têm mão a mão.",
+      "needs": "Quanto falta",
+      "lead": "Sua vantagem: o que falta para {{name}} te alcançar",
+      "missing": "Para comparar, os dois precisam aparecer no Ranking com os filtros atuais.",
+      "mark": "Marque quem é você para se comparar com {{name}}.",
+      "markHow": "Abra o seu nome no Ranking e toque em Este sou eu.",
+      "markButton": "Ir para o Ranking"
     }
   },
   "historiaMao": {

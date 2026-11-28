@@ -3796,6 +3796,30 @@
         "many": "paskutiniai stalai: {{count}}",
         "other": "paskutiniai stalai: {{count}}"
       }
+    },
+    "vs": {
+      "title": "Jūs × {{name}}",
+      "ahead": "Jūs lenkiate {{name}} {{value}}.",
+      "behind": "Jūs atsiliekate nuo {{name}} {{value}}.",
+      "tied": "Jūs lygūs.",
+      "position": "Vieta reitinge",
+      "total": "Bendri taškai",
+      "games": "Sužaista partijų",
+      "better": "geriau",
+      "duel": "Tarpusavyje",
+      "never": "Dar nežaidėte prie to paties stalo.",
+      "together": "Stalai kartu",
+      "above": "Kas dažniau baigė aukščiau",
+      "score": "Jūs {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Ron vienas kitam",
+      "rons": "Jūs → {{name}} {{mine}}× · {{name}} → jūs {{theirs}}×",
+      "ronsPartial": "Ron suskaičiuoti {{count}} iš {{total}} stalų, kur yra kiekviena ranka.",
+      "needs": "Kiek trūksta",
+      "lead": "Jūsų persvara: ko reikia {{name}}, kad pavytų",
+      "missing": "Kad palygintumėte, abu turite būti reitinge su dabartiniais filtrais.",
+      "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
+      "markHow": "Atidarykite savo vardą reitinge ir bakstelėkite „Tai aš esu“.",
+      "markButton": "Į reitingą"
     }
   },
   "historiaMao": {

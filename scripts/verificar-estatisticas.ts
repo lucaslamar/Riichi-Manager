@@ -28,6 +28,7 @@ import {
   estatisticasDoJogador,
   maiorMaoDoEscopo,
 } from '../src/dominios/estatisticas/logica/estatisticas'
+import { ladoALado, ronsEntre } from '../src/dominios/estatisticas/logica/comparacao'
 import { projetarUltrapassagem, proximoAcima } from '../src/dominios/estatisticas/logica/projecao'
 import { criarTemporada, novoEncontro } from '../src/dominios/torneio/logica/temporada'
 import { criarRascunho } from '../src/dominios/torneio/logica/torneio'
@@ -192,6 +193,29 @@ async function principal() {
     assert.equal(resultado([10, 10], [20, 10]), 'mediaMenor')
     assert.equal(resultado([10, 10], [20, 20]), 'mediaMenor', 'média igual')
     assert.equal(resultado([10, 10], [110, 111]), 'longeDemais')
+  })
+
+  await teste('rons de um no outro só nas mesas com mão a mão', () => {
+    const partidas = [comMaos('p1'), manual('m1', '2026-11-11T20:00:00.000Z')]
+    // Haneman de a em c e o ron duplo: c paga a e d.
+    assert.deepEqual(ronsEntre(partidas, 'a', 'c'), { mesas: 2, mesasComMaos: 1, euNoOutro: 2, outroEmMim: 0 })
+    assert.deepEqual(ronsEntre(partidas, 'c', 'd'), { mesas: 2, mesasComMaos: 1, euNoOutro: 0, outroEmMim: 1 })
+    assert.deepEqual(ronsEntre(partidas, 'a', 'b'), { mesas: 2, mesasComMaos: 1, euNoOutro: 0, outroEmMim: 0 })
+    assert.equal(ronsEntre(partidas, 'a', 'x').mesas, 0, 'nunca jogaram juntos')
+  })
+
+  await teste('lado a lado marca quem vai melhor', () => {
+    const linhas = [
+      { jogadorId: 'eu', posicao: 3, pontos: 10, partidas: 10 },
+      { jogadorId: 'ela', posicao: 1, pontos: 40, partidas: 5 },
+    ]
+    const forma = (id: string) => (id === 'eu' ? 32000 : 32000)
+    const itens = ladoALado(linhas, 'eu', 'ela', forma)!
+    const melhor = Object.fromEntries(itens.map((item) => [item.id, item.melhor]))
+    assert.deepEqual(melhor, { posicao: 'outro', pontos: 'outro', media: 'outro', partidas: null, forma: null })
+    assert.equal(itens.find((item) => item.id === 'media')?.eu, 1)
+    assert.equal(ladoALado(linhas, 'eu', 'ela', () => null)!.some((item) => item.id === 'forma'), false, 'sem forma no MCR')
+    assert.equal(ladoALado(linhas, 'eu', 'fora', forma), null, 'fora do ranking')
   })
 
   await teste('o próximo é o mais perto acima', () => {

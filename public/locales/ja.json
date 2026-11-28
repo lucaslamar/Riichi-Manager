@@ -3658,6 +3658,30 @@
       "basedOn": {
         "other": "直近{{count}}卓"
       }
+    },
+    "vs": {
+      "title": "あなた × {{name}}",
+      "ahead": "あなたは{{name}}より{{value}}上です。",
+      "behind": "あなたは{{name}}より{{value}}下です。",
+      "tied": "同点です。",
+      "position": "順位",
+      "total": "合計スコア",
+      "games": "対局数",
+      "better": "上",
+      "duel": "直接対決",
+      "never": "まだ同卓していません。",
+      "together": "同卓数",
+      "above": "上位で終えた回数",
+      "score": "あなた {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "互いへのロン",
+      "rons": "あなた→{{name}} {{mine}}回 · {{name}}→あなた {{theirs}}回",
+      "ronsPartial": "ロンは{{total}}卓中、記録のある{{count}}卓で集計。",
+      "needs": "あとどれだけ",
+      "lead": "あなたのリード:{{name}}が追いつくには",
+      "missing": "比較するには、二人とも現在のフィルターでランキングに入っている必要があります。",
+      "mark": "自分を設定すると{{name}}と比較できます。",
+      "markHow": "ランキングで自分の名前を開き「これは自分」をタップ。",
+      "markButton": "ランキングへ"
     }
   },
   "historiaMao": {

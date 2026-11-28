@@ -3658,6 +3658,30 @@
       "basedOn": {
         "other": "最近{{count}}桌"
       }
+    },
+    "vs": {
+      "title": "你 × {{name}}",
+      "ahead": "你领先{{name}} {{value}}。",
+      "behind": "你落后{{name}} {{value}}。",
+      "tied": "你们打平。",
+      "position": "排名",
+      "total": "总分",
+      "games": "对局数",
+      "better": "更好",
+      "duel": "直接对抗",
+      "never": "你们还没有同桌过。",
+      "together": "同桌次数",
+      "above": "谁更常排在前面",
+      "score": "你 {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "互相荣和",
+      "rons": "你荣和{{name}} {{mine}}次 · {{name}}荣和你 {{theirs}}次",
+      "ronsPartial": "荣和按{{total}}桌中有逐局记录的{{count}}桌统计。",
+      "needs": "还差多少",
+      "lead": "你的领先:{{name}}追上你还需要",
+      "missing": "要比较,两人都需要在当前筛选的排名中。",
+      "mark": "标记你是谁,即可与{{name}}比较。",
+      "markHow": "在排名中打开你的名字,点击“这是我”。",
+      "markButton": "前往排名"
     }
   },
   "historiaMao": {

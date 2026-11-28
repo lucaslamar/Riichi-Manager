@@ -3700,6 +3700,30 @@
         "one": "over {{count}} finished table",
         "other": "over the last {{count}} tables"
       }
+    },
+    "vs": {
+      "title": "You × {{name}}",
+      "ahead": "You're {{value}} ahead of {{name}}.",
+      "behind": "You're {{value}} behind {{name}}.",
+      "tied": "You're tied.",
+      "position": "Ranking position",
+      "total": "Total score",
+      "games": "Games played",
+      "better": "better",
+      "duel": "Head to head",
+      "never": "You haven't played at the same table yet.",
+      "together": "Tables together",
+      "above": "Who finished higher more often",
+      "score": "You {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Rons on each other",
+      "rons": "You ron'd {{name}} {{mine}}× · {{name}} ron'd you {{theirs}}×",
+      "ronsPartial": "Rons counted in {{count}} of {{total}} tables, the ones with hand-by-hand records.",
+      "needs": "How far to go",
+      "lead": "Your lead: what {{name}} needs to catch you",
+      "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
+      "mark": "Mark who you are to compare yourself with {{name}}.",
+      "markHow": "Open your name in the Ranking and tap This is me.",
+      "markButton": "Go to the Ranking"
     }
   },
   "historiaMao": {

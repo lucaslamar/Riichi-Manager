@@ -231,6 +231,66 @@ button.est-linha {
   font-size: 0.95rem;
 }
 
+/* Você × outro jogador: o lado a lado, o confronto e o quanto falta. */
+.est-vs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.est-vs-resumo {
+  font-weight: 700;
+}
+
+.est-vs-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.est-vs-tabela th,
+.est-vs-tabela td {
+  border-bottom: 1px solid var(--linha-divisoria);
+  padding: 7px 4px;
+  text-align: right;
+}
+
+.est-vs-tabela thead th {
+  overflow: hidden;
+  max-width: 0;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.est-vs-tabela tbody th {
+  width: 44%;
+  color: var(--texto-apoio);
+  font-weight: 600;
+  text-align: left;
+}
+
+.est-vs-tabela td {
+  font-weight: 700;
+}
+
+/* O melhor da linha: só a cor de acento, sem seta. */
+.est-vs-melhor {
+  color: var(--primario);
+}
+
+.est-vs-subtitulo {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+}
+
+.est-vs-marcar {
+  align-items: flex-start;
+}
+
 .est-proximo {
   display: flex;
   flex-direction: column;

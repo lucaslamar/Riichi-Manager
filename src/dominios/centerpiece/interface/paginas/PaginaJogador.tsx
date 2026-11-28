@@ -192,7 +192,12 @@ export default function PaginaJogador({
           <i className="fas fa-chart-simple" aria-hidden="true" />
           <h3>{t('stats.title')}</h3>
         </header>
-        <EstatisticasJogador escopo={{ tipo: 'geral' }} jogadorId={jogadorId} semPosicoes />
+        <EstatisticasJogador
+          escopo={{ tipo: 'geral' }}
+          jogadorId={jogadorId}
+          semPosicoes
+          aoMarcarEu={aoVoltar}
+        />
       </section>
 
       <section className="anl-card">

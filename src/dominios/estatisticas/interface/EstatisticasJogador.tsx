@@ -8,6 +8,7 @@ import {
 import type { FiltrosRankingTorneio } from '@/dominios/torneio/logica/filtrosRankingTorneio'
 import type { EscopoEstatisticas } from '../logica/escopo'
 import { formaDoJogador } from '../logica/forma'
+import ComparacaoComEu from './ComparacaoComEu'
 import ListaViradas from './ListaViradas'
 import NumerosJogador from './NumerosJogador'
 import ProjecaoProximo from './ProjecaoProximo'
@@ -26,6 +27,7 @@ export default function EstatisticasJogador({
   unidade = 'pontos',
   semPosicoes = false,
   semMaiorDeTodos = false,
+  aoMarcarEu,
 }: {
   escopo: EscopoEstatisticas
   jogadorId: string
@@ -36,6 +38,8 @@ export default function EstatisticasJogador({
   semPosicoes?: boolean
   /** A tela do torneio já mostra a maior mão no topo. */
   semMaiorDeTodos?: boolean
+  /** Com ele, o detalhe do Ranking compara "Este sou eu" com este jogador. */
+  aoMarcarEu?: () => void
 }) {
   const { t, idioma } = useI18n()
   const { visao, nome, regras } = useVisaoDoEscopo(escopo)
@@ -88,6 +92,17 @@ export default function EstatisticasJogador({
   return (
     <div className="est-jogador">
       {!compacto && numeros}
+      {!compacto && aoMarcarEu && (
+        <ComparacaoComEu
+          jogadorId={jogadorId}
+          linhas={linhas}
+          partidas={partidas}
+          formaDe={(id) => formaDe(id)?.pontosNaMesa ?? null}
+          nome={nome}
+          regras={regras}
+          aoMarcarEu={aoMarcarEu}
+        />
+      )}
       {!compacto && (
         <h4 className="est-titulo">
           {t(viradas.tipo === 'projecao' ? 'stats.projection.title' : 'stats.turn.title')}

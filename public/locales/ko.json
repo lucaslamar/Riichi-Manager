@@ -3658,6 +3658,30 @@
       "basedOn": {
         "other": "최근 {{count}}테이블"
       }
+    },
+    "vs": {
+      "title": "나 × {{name}}",
+      "ahead": "{{name}}보다 {{value}} 앞서 있습니다.",
+      "behind": "{{name}}보다 {{value}} 뒤져 있습니다.",
+      "tied": "동점입니다.",
+      "position": "순위",
+      "total": "총점",
+      "games": "대국 수",
+      "better": "우세",
+      "duel": "맞대결",
+      "never": "아직 같은 테이블에서 둔 적이 없습니다.",
+      "together": "함께한 테이블",
+      "above": "더 자주 위로 끝낸 사람",
+      "score": "나 {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "서로에게 한 론",
+      "rons": "나→{{name}} {{mine}}회 · {{name}}→나 {{theirs}}회",
+      "ronsPartial": "론은 {{total}}개 중 기록이 있는 {{count}}개 테이블에서 집계.",
+      "needs": "남은 차이",
+      "lead": "내 리드: {{name}}이(가) 따라잡으려면",
+      "missing": "비교하려면 두 사람 모두 현재 필터로 랭킹에 있어야 합니다.",
+      "mark": "나를 지정하면 {{name}}와(과) 비교할 수 있습니다.",
+      "markHow": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
+      "markButton": "랭킹으로"
     }
   },
   "historiaMao": {
