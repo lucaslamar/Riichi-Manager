@@ -25,16 +25,19 @@ const TEMPO_QR_MS = 1600
  */
 export default function FolhaExportar({
   torneio,
+  modoInicial = 'copia',
   aoFechar,
 }: {
   torneio: Torneio
+  /** O menu do torneio já abre em Copiar ou em Transferir. */
+  modoInicial?: ModoExportacao
   aoFechar: () => void
 }) {
   const { t } = useI18n()
   const { partidas } = usePartidasDoTorneio()
   const { jogadores } = useJogadores()
   const { temporadas, marcarTransferido } = useTorneios()
-  const [modo, setModo] = useState<ModoExportacao>('copia')
+  const [modo, setModo] = useState<ModoExportacao>(modoInicial)
   const [vendoQr, setVendoQr] = useState(false)
   const [aviso, setAviso] = useState('')
 

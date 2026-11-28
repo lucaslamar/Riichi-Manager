@@ -10,7 +10,7 @@ import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
 import { usePartidasDoTorneio } from '@/dominios/torneio/interface/hooks/usePartidasDoTorneio'
 import { CHAVE_VENTO, KANJI_VENTO, ORDEM_VENTOS, type Partida } from '@/dominios/centerpiece/logica/partida'
 import { estatisticaDoTorneio } from '../../logica/estatisticaGrade'
-import { deveLembrarBackup } from '../../logica/exportacao'
+import { deveLembrarBackup, type ModoExportacao } from '../../logica/exportacao'
 import { ACRESCIMO_SEGUNDOS } from '../../logica/configuracao'
 import { proximaRodada, rodadaFechada } from '../../logica/formatos'
 import { ehMesaFinal } from '../../logica/formatos/eliminatorio'
@@ -105,7 +105,7 @@ export default function PaginaMesasTorneio({
   const [anterior, setAnterior] = useState<{ rodadas: RodadaTorneio[]; substituidoPor: string } | null>(null)
   const [comparacao, setComparacao] = useState<Comparacao | null>(null)
   const [abortando, setAbortando] = useState(false)
-  const [exportando, setExportando] = useState(false)
+  const [exportando, setExportando] = useState<ModoExportacao | null>(null)
   const [menu, setMenu] = useState(false)
   const [compartilhando, setCompartilhando] = useState(false)
   const [compartilhandoResultado, setCompartilhandoResultado] = useState(false)
@@ -540,7 +540,7 @@ export default function PaginaMesasTorneio({
           aria-description={t('tournament.tables.backupReminder')}
           onClick={() => {
             setLembreteDispensado(torneio.rodadas.length)
-            setExportando(true)
+            setExportando('copia')
           }}
         >
           <i className="fas fa-floppy-disk" aria-hidden="true" /> {t('tournament.tables.backupAction')}
@@ -610,15 +610,30 @@ export default function PaginaMesasTorneio({
                 <span>{t('tournament.tables.menuImage')}</span>
               </button>
             </li>
-            <li>
-              <button type="button" onClick={() => {
-                setMenu(false)
-                setExportando(true)
-              }}>
-                <i className="fas fa-file-export" aria-hidden="true" />
-                <span>{t('tournament.export.button')}</span>
-              </button>
-            </li>
+          </ul>
+          {/* As mesmas duas opções da folha de exportar, que já abre na escolhida. */}
+          <h3 id="trn-menu-exportar" className="trn-menu-titulo">
+            {t('tournament.export.button')}
+          </h3>
+          <ul className="trn-menu trn-menu-grupo" aria-labelledby="trn-menu-exportar">
+            {([
+              ['copia', 'fa-copy', 'tournament.export.menuCopy'],
+              ['transferencia', 'fa-right-left', 'tournament.export.menuTransfer'],
+            ] as const).map(([modo, icone, rotulo]) => (
+              <li key={modo}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setMenu(false)
+                    setExportando(modo)
+                  }}
+                >
+                  <i className={`fas ${icone}`} aria-hidden="true" />
+                  <span>{t(rotulo)}</span>
+                </button>
+              </li>
+            ))}
           </ul>
           {(podeEncerrar(torneio) || podeRefazer || (torneio.status === 'em_andamento' && !somenteLeitura)) && (
           <>
@@ -751,7 +766,7 @@ export default function PaginaMesasTorneio({
               ajuda: t('tournament.share.transferHelp'),
               aoTocar: () => {
                 setCompartilhando(false)
-                setExportando(true)
+                setExportando('copia')
               },
             },
           ]}
@@ -767,7 +782,9 @@ export default function PaginaMesasTorneio({
         />
       )}
 
-      {exportando && <FolhaExportar torneio={torneio} aoFechar={() => setExportando(false)} />}
+      {exportando && (
+        <FolhaExportar torneio={torneio} modoInicial={exportando} aoFechar={() => setExportando(null)} />
+      )}
 
       {abortando && (
         <ModalConfirmacao

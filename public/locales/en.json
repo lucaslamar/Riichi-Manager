@@ -2000,7 +2000,7 @@
       "undoShort": "Undo",
       "menuMetrics": "Metrics",
       "menuActions": "Tournament actions",
-      "menuShare": "Share and export",
+      "menuShare": "Share",
       "menuText": "Round as text",
       "menuImage": "Round as image"
     },
@@ -2049,7 +2049,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "Copy to another device",
+      "menuTransfer": "Transfer to another device"
     },
     "import": {
       "title": "Import tournament",

@@ -2000,7 +2000,7 @@
       "undoShort": "Desfazer",
       "menuMetrics": "Métricas",
       "menuActions": "Ações do torneio",
-      "menuShare": "Compartilhar e exportar",
+      "menuShare": "Compartilhar",
       "menuText": "Rodada em texto",
       "menuImage": "Rodada em imagem"
     },
@@ -2049,7 +2049,9 @@
       "qrPause": "Pausar a sequência",
       "qrPlay": "Continuar a sequência",
       "qrScanHelp": "No outro aparelho: Torneio e o ícone Importar torneio, no topo da lista. Os QRs passam sozinhos, em loop. Deixe a câmera apontada até o contador fechar: ela guarda os que já leu, em qualquer ordem, e o que escapar aparece de novo na próxima volta. Se um QR demorar, pause e use as setas para ficar parado nele.",
-      "qrDone": "Concluído"
+      "qrDone": "Concluído",
+      "menuCopy": "Copiar para outro aparelho",
+      "menuTransfer": "Transferir para outro aparelho"
     },
     "import": {
       "title": "Importar torneio",
