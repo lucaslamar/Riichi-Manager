@@ -1978,7 +1978,7 @@
       "undoShort": "Undo",
       "menuMetrics": "지표",
       "menuActions": "대회 관리",
-      "menuShare": "공유 및 내보내기",
+      "menuShare": "공유",
       "menuText": "라운드 텍스트",
       "menuImage": "라운드 이미지"
     },
@@ -2027,7 +2027,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "다른 기기로 복사",
+      "menuTransfer": "다른 기기로 옮기기"
     },
     "import": {
       "title": "Import tournament",
@@ -3658,6 +3660,30 @@
       "basedOn": {
         "other": "최근 {{count}}테이블"
       }
+    },
+    "vs": {
+      "title": "나 × {{name}}",
+      "ahead": "{{name}}보다 {{value}} 앞서 있습니다.",
+      "behind": "{{name}}보다 {{value}} 뒤져 있습니다.",
+      "tied": "동점입니다.",
+      "position": "순위",
+      "total": "총점",
+      "games": "대국 수",
+      "better": "우세",
+      "duel": "맞대결",
+      "never": "아직 같은 테이블에서 둔 적이 없습니다.",
+      "together": "함께한 테이블",
+      "above": "더 자주 위로 끝낸 사람",
+      "score": "나 {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "서로에게 한 론",
+      "rons": "나→{{name}} {{mine}}회 · {{name}}→나 {{theirs}}회",
+      "ronsPartial": "론은 {{total}}개 중 기록이 있는 {{count}}개 테이블에서 집계.",
+      "needs": "남은 차이",
+      "lead": "내 리드: {{name}}이(가) 따라잡으려면",
+      "missing": "비교하려면 두 사람 모두 현재 필터로 랭킹에 있어야 합니다.",
+      "mark": "나를 지정하면 {{name}}와(과) 비교할 수 있습니다.",
+      "markHow": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
+      "markButton": "랭킹으로"
     }
   },
   "historiaMao": {
@@ -3690,5 +3716,15 @@
     "rotuloSalvar": "저장",
     "descartar": "사진 버리기",
     "rotuloDescartar": "버리기"
+  },
+  "riichiBook": {
+    "text": "Daina Chiba의 『Riichi Book I』는 규칙을 아는 사람을 위한 전략 가이드입니다. Cerrado Mahjong Club의 브라질 초판은 포르투갈어 무료 PDF입니다. 영어 원서는 저자의 GitHub에 있습니다.",
+    "coverHint": "표지를 누르면 GitHub에서 PDF를 열 수 있습니다.",
+    "open": "GitHub에서 열기",
+    "coverAlt": "『Riichi Book I』 브라질 초판 표지",
+    "original": "영어 원서",
+    "translation": "번역: {{names}}",
+    "layout": "편집 디자인: {{names}}",
+    "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   }
 }

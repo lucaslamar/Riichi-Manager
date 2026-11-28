@@ -1978,7 +1978,7 @@
       "undoShort": "Undo",
       "menuMetrics": "データ",
       "menuActions": "大会の操作",
-      "menuShare": "共有と書き出し",
+      "menuShare": "共有",
       "menuText": "ラウンドをテキストで",
       "menuImage": "ラウンドを画像で"
     },
@@ -2027,7 +2027,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "別の端末にコピー",
+      "menuTransfer": "別の端末に移す"
     },
     "import": {
       "title": "Import tournament",
@@ -3658,6 +3660,30 @@
       "basedOn": {
         "other": "直近{{count}}卓"
       }
+    },
+    "vs": {
+      "title": "あなた × {{name}}",
+      "ahead": "あなたは{{name}}より{{value}}上です。",
+      "behind": "あなたは{{name}}より{{value}}下です。",
+      "tied": "同点です。",
+      "position": "順位",
+      "total": "合計スコア",
+      "games": "対局数",
+      "better": "上",
+      "duel": "直接対決",
+      "never": "まだ同卓していません。",
+      "together": "同卓数",
+      "above": "上位で終えた回数",
+      "score": "あなた {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "互いへのロン",
+      "rons": "あなた→{{name}} {{mine}}回 · {{name}}→あなた {{theirs}}回",
+      "ronsPartial": "ロンは{{total}}卓中、記録のある{{count}}卓で集計。",
+      "needs": "あとどれだけ",
+      "lead": "あなたのリード:{{name}}が追いつくには",
+      "missing": "比較するには、二人とも現在のフィルターでランキングに入っている必要があります。",
+      "mark": "自分を設定すると{{name}}と比較できます。",
+      "markHow": "ランキングで自分の名前を開き「これは自分」をタップ。",
+      "markButton": "ランキングへ"
     }
   },
   "historiaMao": {
@@ -3690,5 +3716,15 @@
     "rotuloSalvar": "保存",
     "descartar": "写真を破棄",
     "rotuloDescartar": "破棄"
+  },
+  "riichiBook": {
+    "text": "Daina Chiba の『Riichi Book I』は、ルールを覚えた人向けの戦略ガイドです。Cerrado Mahjong Club のブラジル版初版は、ポルトガル語の無料 PDF です。英語の原書は著者の GitHub にあります。",
+    "coverHint": "表紙をタップすると GitHub で PDF を開けます。",
+    "open": "GitHub で開く",
+    "coverAlt": "『Riichi Book I』ブラジル版初版の表紙",
+    "original": "英語の原書",
+    "translation": "翻訳：{{names}}",
+    "layout": "組版：{{names}}",
+    "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   }
 }

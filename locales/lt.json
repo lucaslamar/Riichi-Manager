@@ -2056,7 +2056,7 @@
       "undoShort": "Undo",
       "menuMetrics": "Rodikliai",
       "menuActions": "Turnyro veiksmai",
-      "menuShare": "Dalytis ir eksportuoti",
+      "menuShare": "Dalintis",
       "menuText": "Ratas tekstu",
       "menuImage": "Ratas paveikslėliu"
     },
@@ -2105,7 +2105,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "Kopijuoti į kitą įrenginį",
+      "menuTransfer": "Perkelti į kitą įrenginį"
     },
     "import": {
       "title": "Import tournament",
@@ -3796,6 +3798,30 @@
         "many": "paskutiniai stalai: {{count}}",
         "other": "paskutiniai stalai: {{count}}"
       }
+    },
+    "vs": {
+      "title": "Jūs × {{name}}",
+      "ahead": "Jūs lenkiate {{name}} {{value}}.",
+      "behind": "Jūs atsiliekate nuo {{name}} {{value}}.",
+      "tied": "Jūs lygūs.",
+      "position": "Vieta reitinge",
+      "total": "Bendri taškai",
+      "games": "Sužaista partijų",
+      "better": "geriau",
+      "duel": "Tarpusavyje",
+      "never": "Dar nežaidėte prie to paties stalo.",
+      "together": "Stalai kartu",
+      "above": "Kas dažniau baigė aukščiau",
+      "score": "Jūs {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Ron vienas kitam",
+      "rons": "Jūs → {{name}} {{mine}}× · {{name}} → jūs {{theirs}}×",
+      "ronsPartial": "Ron suskaičiuoti {{count}} iš {{total}} stalų, kur yra kiekviena ranka.",
+      "needs": "Kiek trūksta",
+      "lead": "Jūsų persvara: ko reikia {{name}}, kad pavytų",
+      "missing": "Kad palygintumėte, abu turite būti reitinge su dabartiniais filtrais.",
+      "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
+      "markHow": "Atidarykite savo vardą reitinge ir bakstelėkite „Tai aš esu“.",
+      "markButton": "Į reitingą"
     }
   },
   "historiaMao": {
@@ -3828,5 +3854,15 @@
     "rotuloSalvar": "Išsaugoti",
     "descartar": "Atmesti nuotrauką",
     "rotuloDescartar": "Atmesti"
+  },
+  "riichiBook": {
+    "text": "Daina Chiba knyga „Riichi Book I“ yra strategijos vadovas tiems, kurie jau moka taisykles. Pirmasis brazilų leidimas su Cerrado Mahjong Club ženklu yra nemokamas PDF portugalų kalba. Originalas anglų kalba yra autoriaus GitHub.",
+    "coverHint": "Palieskite viršelį, kad atidarytumėte PDF GitHub.",
+    "open": "Atidaryti GitHub",
+    "coverAlt": "„Riichi Book I“ pirmojo brazilų leidimo viršelis",
+    "original": "originalas anglų kalba",
+    "translation": "Vertimas: {{names}}.",
+    "layout": "Maketavimas: {{names}}.",
+    "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   }
 }

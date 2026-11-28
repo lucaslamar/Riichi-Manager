@@ -1978,7 +1978,7 @@
       "undoShort": "Undo",
       "menuMetrics": "数据",
       "menuActions": "比赛操作",
-      "menuShare": "分享与导出",
+      "menuShare": "分享",
       "menuText": "本轮文字",
       "menuImage": "本轮图片"
     },
@@ -2027,7 +2027,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "复制到其他设备",
+      "menuTransfer": "转移到其他设备"
     },
     "import": {
       "title": "Import tournament",
@@ -3658,6 +3660,30 @@
       "basedOn": {
         "other": "最近{{count}}桌"
       }
+    },
+    "vs": {
+      "title": "你 × {{name}}",
+      "ahead": "你领先{{name}} {{value}}。",
+      "behind": "你落后{{name}} {{value}}。",
+      "tied": "你们打平。",
+      "position": "排名",
+      "total": "总分",
+      "games": "对局数",
+      "better": "更好",
+      "duel": "直接对抗",
+      "never": "你们还没有同桌过。",
+      "together": "同桌次数",
+      "above": "谁更常排在前面",
+      "score": "你 {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "互相荣和",
+      "rons": "你荣和{{name}} {{mine}}次 · {{name}}荣和你 {{theirs}}次",
+      "ronsPartial": "荣和按{{total}}桌中有逐局记录的{{count}}桌统计。",
+      "needs": "还差多少",
+      "lead": "你的领先:{{name}}追上你还需要",
+      "missing": "要比较,两人都需要在当前筛选的排名中。",
+      "mark": "标记你是谁,即可与{{name}}比较。",
+      "markHow": "在排名中打开你的名字,点击“这是我”。",
+      "markButton": "前往排名"
     }
   },
   "historiaMao": {
@@ -3690,5 +3716,15 @@
     "rotuloSalvar": "保存",
     "descartar": "丢弃照片",
     "rotuloDescartar": "丢弃"
+  },
+  "riichiBook": {
+    "text": "Daina Chiba 的《Riichi Book I》是写给已经懂规则的人的战术指南。Cerrado Mahjong Club 推出的巴西第一版是免费的葡萄牙语 PDF。英文原版在作者的 GitHub 上。",
+    "coverHint": "点击封面即可在 GitHub 打开 PDF。",
+    "open": "在 GitHub 打开",
+    "coverAlt": "《Riichi Book I》巴西第一版封面",
+    "original": "英文原版",
+    "translation": "翻译：{{names}}",
+    "layout": "排版：{{names}}",
+    "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   }
 }

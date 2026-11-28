@@ -2000,7 +2000,7 @@
       "undoShort": "Desfazer",
       "menuMetrics": "Métricas",
       "menuActions": "Ações do torneio",
-      "menuShare": "Compartilhar e exportar",
+      "menuShare": "Compartilhar",
       "menuText": "Rodada em texto",
       "menuImage": "Rodada em imagem"
     },
@@ -2049,7 +2049,9 @@
       "qrPause": "Pausar a sequência",
       "qrPlay": "Continuar a sequência",
       "qrScanHelp": "No outro aparelho: Torneio e o ícone Importar torneio, no topo da lista. Os QRs passam sozinhos, em loop. Deixe a câmera apontada até o contador fechar: ela guarda os que já leu, em qualquer ordem, e o que escapar aparece de novo na próxima volta. Se um QR demorar, pause e use as setas para ficar parado nele.",
-      "qrDone": "Concluído"
+      "qrDone": "Concluído",
+      "menuCopy": "Copiar para outro aparelho",
+      "menuTransfer": "Transferir para outro aparelho"
     },
     "import": {
       "title": "Importar torneio",
@@ -3700,6 +3702,30 @@
         "one": "em {{count}} mesa finalizada",
         "other": "nas últimas {{count}} mesas"
       }
+    },
+    "vs": {
+      "title": "Você × {{name}}",
+      "ahead": "Você está {{value}} à frente de {{name}}.",
+      "behind": "Você está {{value}} atrás de {{name}}.",
+      "tied": "Vocês estão empatados.",
+      "position": "Posição no ranking",
+      "total": "Pontuação total",
+      "games": "Partidas jogadas",
+      "better": "melhor",
+      "duel": "Confronto direto",
+      "never": "Vocês ainda não jogaram na mesma mesa.",
+      "together": "Mesas juntos",
+      "above": "Quem terminou acima mais vezes",
+      "score": "Você {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Rons de um no outro",
+      "rons": "Você bateu em {{name}} {{mine}}× · {{name}} bateu em você {{theirs}}×",
+      "ronsPartial": "Rons contados em {{count}} de {{total}} mesas, as que têm mão a mão.",
+      "needs": "Quanto falta",
+      "lead": "Sua vantagem: o que falta para {{name}} te alcançar",
+      "missing": "Para comparar, os dois precisam aparecer no Ranking com os filtros atuais.",
+      "mark": "Marque quem é você para se comparar com {{name}}.",
+      "markHow": "Abra o seu nome no Ranking e toque em Este sou eu.",
+      "markButton": "Ir para o Ranking"
     }
   },
   "historiaMao": {
@@ -3732,5 +3758,15 @@
     "rotuloSalvar": "Salvar",
     "descartar": "Descartar foto",
     "rotuloDescartar": "Descartar"
+  },
+  "riichiBook": {
+    "text": "Riichi Book I, de Daina Chiba, é um guia de estratégia para quem já conhece as regras. A 1ª edição brasileira, com o selo do Cerrado Mahjong Club, é gratuita em PDF.",
+    "coverHint": "Toque na capa para abrir o PDF no GitHub.",
+    "open": "Abrir no GitHub",
+    "coverAlt": "Capa do Riichi Book I, 1ª edição brasileira",
+    "original": "original em inglês",
+    "translation": "Tradução: {{names}}.",
+    "layout": "Diagramação: {{names}}.",
+    "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   }
 }

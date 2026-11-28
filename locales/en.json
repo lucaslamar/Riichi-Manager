@@ -2000,7 +2000,7 @@
       "undoShort": "Undo",
       "menuMetrics": "Metrics",
       "menuActions": "Tournament actions",
-      "menuShare": "Share and export",
+      "menuShare": "Share",
       "menuText": "Round as text",
       "menuImage": "Round as image"
     },
@@ -2049,7 +2049,9 @@
       "qrPause": "Pause the sequence",
       "qrPlay": "Resume the sequence",
       "qrScanHelp": "On the other device: Tournament and the Import tournament icon at the top of the list. The QRs cycle on their own. Keep the camera pointed at them until the counter is complete: it keeps the ones already read, in any order, and any it misses come back on the next loop. If one QR takes too long, pause and use the arrows to stay on it.",
-      "qrDone": "Done"
+      "qrDone": "Done",
+      "menuCopy": "Copy to another device",
+      "menuTransfer": "Transfer to another device"
     },
     "import": {
       "title": "Import tournament",
@@ -3700,6 +3702,30 @@
         "one": "over {{count}} finished table",
         "other": "over the last {{count}} tables"
       }
+    },
+    "vs": {
+      "title": "You × {{name}}",
+      "ahead": "You're {{value}} ahead of {{name}}.",
+      "behind": "You're {{value}} behind {{name}}.",
+      "tied": "You're tied.",
+      "position": "Ranking position",
+      "total": "Total score",
+      "games": "Games played",
+      "better": "better",
+      "duel": "Head to head",
+      "never": "You haven't played at the same table yet.",
+      "together": "Tables together",
+      "above": "Who finished higher more often",
+      "score": "You {{mine}} × {{theirs}} {{name}}",
+      "ronsTitle": "Rons on each other",
+      "rons": "You ron'd {{name}} {{mine}}× · {{name}} ron'd you {{theirs}}×",
+      "ronsPartial": "Rons counted in {{count}} of {{total}} tables, the ones with hand-by-hand records.",
+      "needs": "How far to go",
+      "lead": "Your lead: what {{name}} needs to catch you",
+      "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
+      "mark": "Mark who you are to compare yourself with {{name}}.",
+      "markHow": "Open your name in the Ranking and tap This is me.",
+      "markButton": "Go to the Ranking"
     }
   },
   "historiaMao": {
@@ -3732,5 +3758,15 @@
     "rotuloSalvar": "Save",
     "descartar": "Discard photo",
     "rotuloDescartar": "Discard"
+  },
+  "riichiBook": {
+    "text": "Riichi Book I, by Daina Chiba, is a strategy guide for players who already know the rules. The 1st Brazilian edition, with the Cerrado Mahjong Club seal, is a free PDF in Portuguese. The English original is on the author's GitHub.",
+    "coverHint": "Tap the cover to open the PDF on GitHub.",
+    "open": "Open on GitHub",
+    "coverAlt": "Cover of Riichi Book I, 1st Brazilian edition",
+    "original": "English original",
+    "translation": "Translation: {{names}}.",
+    "layout": "Layout: {{names}}.",
+    "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   }
 }
