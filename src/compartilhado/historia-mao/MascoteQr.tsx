@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MASCOTE_AREA_QR, MASCOTE_QR_SRC } from './mascote'
+import { MASCOTE_AREA_QR } from './mascote'
 
 /** Caminho SVG dos módulos do QR, nível M, sem margem (a placa já tem a branca). */
 function useCaminhoQr(url: string) {
@@ -28,11 +28,20 @@ function useCaminhoQr(url: string) {
  * (`mascote.ts`). A largura e a inclinação vêm de fora (CSS); nunca aplicar
  * perspectiva, skew nem filtro.
  */
-export default function MascoteQr({ url, rotulo }: { url: string; rotulo: string }) {
+export default function MascoteQr({
+  url,
+  rotulo,
+  src,
+}: {
+  url: string
+  rotulo: string
+  /** A arte, já na cor do tema (`enderecoDoMascote`). */
+  src: string
+}) {
   const qr = useCaminhoQr(url)
   return (
     <div className="historia-mao-mascote">
-      <img src={MASCOTE_QR_SRC} alt="" draggable={false} />
+      <img src={src} alt="" draggable={false} />
       <div
         className="historia-mao-mascote-qr"
         style={{

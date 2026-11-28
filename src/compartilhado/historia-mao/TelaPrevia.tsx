@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { baixarArquivo, salvarArquivo } from '@/compartilhado/adaptadores/arquivo'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { URL_DO_APP } from '@/compartilhado/marca/url-app'
-import { MASCOTE_QR_SRC } from './mascote'
+import { enderecoDoMascote, MASCOTE_QR_SRC } from './mascote'
 import MascoteQr from './MascoteQr'
 import HanCarimbo from './HanCarimbo'
 import { tintaDoCarimbo } from './carimbo'
@@ -68,8 +68,22 @@ export default function TelaPrevia({
     if (pontos) setDestaque(getComputedStyle(pontos).color)
   }, [])
 
+  // Nos temas claros, o boné e a placa do mascote vão para a cor do tema, na prévia e na imagem.
+  const [mascoteSrc, setMascoteSrc] = useState<string | null>(null)
+  useEffect(() => {
+    let ativo = true
+    const claro = document.documentElement.dataset.tema === 'claro'
+    void enderecoDoMascote(claro ? temaAtual().primario : null).then(
+      (endereco) => ativo && setMascoteSrc(endereco),
+    )
+    return () => {
+      ativo = false
+    }
+  }, [])
+
   // A imagem fica pronta antes do toque: o iOS só abre a folha se o share vier direto do toque.
   useEffect(() => {
+    if (!mascoteSrc) return
     let ativo = true
     setArquivo(null)
     setAviso('')
@@ -77,7 +91,7 @@ export default function TelaPrevia({
     comporHistoria(foto, dados, {
       tema: temaAtual(),
       url: URL_DO_APP,
-      mascoteSrc: MASCOTE_QR_SRC,
+      mascoteSrc,
     })
       .then((blob) => {
         if (ativo) setArquivo(new File([blob], nomeDoArquivo(agora), { type: 'image/jpeg' }))
@@ -86,7 +100,7 @@ export default function TelaPrevia({
     return () => {
       ativo = false
     }
-  }, [foto, dados, t])
+  }, [foto, dados, t, mascoteSrc])
 
   // A foto tirada vira um endereço para a tela.
   useEffect(() => {
@@ -187,7 +201,11 @@ export default function TelaPrevia({
             )}
             {/* Espaço embaixo dos yaku; o carimbo é posicionado por cima, à esquerda do mascote. */}
             <div className="historia-mao-carimbo-area" />
-            <MascoteQr url={URL_DO_APP} rotulo={t('historiaMao.convite')} />
+            <MascoteQr
+              url={URL_DO_APP}
+              rotulo={t('historiaMao.convite')}
+              src={mascoteSrc ?? MASCOTE_QR_SRC}
+            />
             {dados.carimbo && (
               <HanCarimbo
                 dados={dados.carimbo}
