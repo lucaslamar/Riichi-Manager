@@ -106,6 +106,14 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Maior mão: valor até o Mangan, depois patamar e múltiplos de Yakuman. Empate fica com a primeira. No Chinês, os fan.
 - Média de pontos: pontos do ranking por jogo. O WO de quem não apareceu fica fora das estatísticas. Partida com W.O. entra, com opção de tirar.
 
+### Você × outro jogador (pedido do usuário em 28/11/2026)
+
+- No detalhe do jogador do Ranking, quem marcou "Este sou eu" se compara com o jogador aberto. No próprio detalhe não aparece. Sem "eu" marcado, um aviso leva ao Ranking para marcar.
+- Segue os filtros do Ranking. Os dois precisam estar no ranking filtrado, senão a tela diz isso.
+- Lado a lado: posição, pontuação total, média por jogo, partidas e "costuma terminar com" (só no Riichi). O melhor de cada linha fica na cor de acento. Partidas não tem melhor (decisão nossa, a confirmar).
+- Confronto direto: só as mesas em que os dois jogaram. "Terminou acima" compara a colocação na mesa. Rons de um no outro só saem das mesas com mão a mão, porque a mesa resumida, a registrada à mão e a de torneio guardam só os totais. No ron duplo, conta para cada vencedor. Quando só parte das mesas tem mão a mão, a tela diz em quantas a conta foi feita.
+- Quanto falta: a mesma conta da distância para o próximo (`projetarUltrapassagem`), com o ron direto em dobro. À frente, a mesma conta invertida, o que falta para o outro alcançar.
+
 ### Inscrição e premiação
 
 - Desligada por padrão, em todos os formatos e modos. Padrões: 100, 5 parcelas, clube 25%, divisão automática, mínimo 16.
