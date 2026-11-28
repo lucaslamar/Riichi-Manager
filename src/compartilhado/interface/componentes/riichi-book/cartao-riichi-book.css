@@ -81,22 +81,6 @@
   font-size: 0.85rem;
 }
 
-/* O QR ao lado do texto fica claro nos dois temas: a câmera precisa do fundo branco. */
-.cartao-riichi-book__qr {
-  display: grid;
-  justify-items: start;
-  gap: 4px;
-  margin: 0;
-}
-
-.cartao-riichi-book__qr img {
-  width: 104px;
-  height: 104px;
-  border-radius: 6px;
-  background: #ffffff;
-}
-
-.cartao-riichi-book__qr figcaption,
 .cartao-riichi-book__creditos {
   color: var(--cor-texto-suave, #607080);
   font-size: 0.75rem;

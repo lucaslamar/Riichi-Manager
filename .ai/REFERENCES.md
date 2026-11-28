@@ -18,7 +18,7 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 ## Estratégia
 
-- **Riichi Book I, de Daina Chiba, 1ª edição brasileira** ([GitHub da edição](https://github.com/pvlira/Riichi-Book-PTBR), [original em inglês](https://github.com/dainachiba/RiichiBooks)): indicado no Guia de bolso (seção Riichi Book BR) e na página Para estudar mais do Aprender, depois do último quiz, com a capa e um QR para o GitHub. A licença é CC BY-NC 3.0, então a capa só aparece com os créditos da página de rosto (autor, tradução e diagramação) e sem uso comercial. Se o app passar a ter anúncio ou cobrança, rever o uso da capa. O texto do livro não foi copiado para o app.
+- **Riichi Book I, de Daina Chiba, 1ª edição brasileira** ([GitHub da edição](https://github.com/pvlira/Riichi-Book-PTBR), [original em inglês](https://github.com/dainachiba/RiichiBooks)): indicado no Guia de bolso (seção Riichi Book BR) e na página Para estudar mais do Aprender, depois do último quiz. A capa, com o selo do GitHub, é o link para a edição. No Aprender, o QR vai impresso na capa. No Guia de bolso não há QR, só a capa (pedido do usuário em 28/11/2026). A licença é CC BY-NC 3.0, então a capa só aparece com os créditos da página de rosto (autor, tradução e diagramação) e sem uso comercial. Se o app passar a ter anúncio ou cobrança, rever o uso da capa. O texto do livro não foi copiado para o app.
 
 ## Interface
 

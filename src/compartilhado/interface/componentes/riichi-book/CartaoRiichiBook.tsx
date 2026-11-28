@@ -20,22 +20,21 @@ const DIAGRAMACAO = [
 ]
 
 /**
- * Indicação do Riichi Book I, de Daina Chiba, na 1ª edição brasileira: capa,
- * link e QR para o GitHub da edição e os créditos pedidos pela licença
+ * Indicação do Riichi Book I, de Daina Chiba, na 1ª edição brasileira: a capa
+ * (com o selo do GitHub) leva à edição, e os créditos pedidos pela licença
  * (CC BY-NC 3.0). Aparece no Guia de bolso e no fim do Aprender a jogar.
  *
  * Com `qrNaCapa`, a capa vem grande, com o QR impresso na área branca dela, no
- * azul da capa, e a capa inteira leva ao GitHub.
+ * azul da capa. Sem ele (Guia de bolso), não há QR: a capa já é o link.
  */
 export default function CartaoRiichiBook({ qrNaCapa = false }: { qrNaCapa?: boolean }) {
   const { t } = useI18n()
   const [qr, setQr] = useState<string | null>(null)
 
   useEffect(() => {
+    if (!qrNaCapa) return
     let vivo = true
-    void gerarQr(LINK_EDICAO_BR, 360, qrNaCapa ? AZUL_DA_CAPA : undefined).then(
-      (imagem) => vivo && setQr(imagem),
-    )
+    void gerarQr(LINK_EDICAO_BR, 360, AZUL_DA_CAPA).then((imagem) => vivo && setQr(imagem))
     return () => {
       vivo = false
     }
@@ -72,12 +71,6 @@ export default function CartaoRiichiBook({ qrNaCapa = false }: { qrNaCapa?: bool
         <div className="cartao-riichi-book__texto">
           <p>{t('riichiBook.text')}</p>
           <p className="cartao-riichi-book__dica">{t('riichiBook.coverHint')}</p>
-          {qr && !qrNaCapa && (
-            <figure className="cartao-riichi-book__qr">
-              <img src={qr} alt={t('riichiBook.qrAlt')} width={120} height={120} />
-              <figcaption>{t('riichiBook.qrCaption')}</figcaption>
-            </figure>
-          )}
         </div>
       </div>
       <div className="cartao-riichi-book__creditos">
