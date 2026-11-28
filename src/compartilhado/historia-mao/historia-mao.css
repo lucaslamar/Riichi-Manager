@@ -291,11 +291,26 @@
  * empilhado até 0,8, card dividido entre 0,8 e 1,6 e lado a lado acima de 1,6.
  * A imagem exportada é montada à parte.
  */
+/*
+ * A prévia é sempre escura (#141019), em qualquer tema. As cores do tema entram
+ * por estas três: no tema escuro são as do app, e nos claros (verde, azul) viram
+ * versões claras da cor do tema, porque o --primario deles é escuro e o
+ * --cor-primario-suave é claro, feitos para fundo claro.
+ */
 .historia-mao-previa {
+  --historia-destaque: var(--primario, #b39ddb);
+  --historia-cartao: var(--cor-primario-suave, #2a2438);
+  --historia-perigo: var(--cor-perigo, #ef5350);
   height: 100dvh;
   background: #141019;
   overflow: hidden;
   container: tela / size;
+}
+
+:root[data-tema='claro'] .historia-mao-previa {
+  --historia-destaque: color-mix(in oklab, var(--primario) 45%, #fff);
+  --historia-cartao: color-mix(in oklab, var(--primario) 28%, #141019);
+  --historia-perigo: #ff6b6b;
 }
 
 .historia-mao-previa-corpo {
@@ -390,8 +405,8 @@
 .historia-mao-forma {
   padding: 2px 12px;
   border-radius: 999px;
-  background: var(--cor-primario-suave, #2a2438);
-  color: var(--primario, #b39ddb);
+  background: var(--historia-cartao);
+  color: var(--historia-destaque);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -402,7 +417,7 @@
 }
 
 .historia-mao-pontos {
-  color: var(--primario, #b39ddb);
+  color: var(--historia-destaque);
   font-size: clamp(36px, 7dvh, 64px);
   font-weight: 900;
   line-height: 1.05;
@@ -429,7 +444,7 @@
   gap: 8px;
   padding: 7px 12px;
   border-radius: 8px;
-  background: var(--cor-primario-suave, #2a2438);
+  background: var(--historia-cartao);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -443,7 +458,7 @@
 
 .historia-mao-yaku .historia-mao-yaku-valor {
   flex: none;
-  color: var(--primario, #b39ddb);
+  color: var(--historia-destaque);
   font-weight: 900;
 }
 
@@ -585,12 +600,12 @@
 
 /* Lixeira: descarta a foto e volta ao Resultado. Vermelha, como a do Resultado. */
 .historia-mao-previa .historia-mao-barra-acoes .historia-mao-descartar {
-  color: var(--cor-perigo, #ef5350);
+  color: var(--historia-perigo);
 }
 
 /* A ação principal, em lilás. */
 .historia-mao-previa .historia-mao-barra-acoes .historia-mao-compartilhar {
-  background: var(--primario, #b39ddb);
+  background: var(--historia-destaque);
   color: #141019;
 }
 
@@ -1103,8 +1118,8 @@
 
   /* O Compartilhar é o único destaque da cápsula: pílula do roxo do app a 18%, em roxo claro. */
   .historia-mao-previa .historia-mao-barra-acoes .historia-mao-compartilhar {
-    background: color-mix(in srgb, var(--primario, #b39ddb) 18%, transparent);
-    color: color-mix(in srgb, var(--primario, #b39ddb) 70%, #fff);
+    background: color-mix(in srgb, var(--historia-destaque) 18%, transparent);
+    color: color-mix(in srgb, var(--historia-destaque) 70%, #fff);
   }
 
   .historia-mao-previa .historia-mao-rotulo {

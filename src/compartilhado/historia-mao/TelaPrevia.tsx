@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { baixarArquivo, salvarArquivo } from '@/compartilhado/adaptadores/arquivo'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { URL_DO_APP } from '@/compartilhado/marca/url-app'
@@ -61,6 +61,12 @@ export default function TelaPrevia({
   const encaixeFoto = useEncaixeFoto(colunaFotoRef, !!enderecoFoto)
   const posicaoCarimbo = usePosicaoCarimbo(painelRef, !!dados.carimbo)
   const reservaCarimbo = useReservaCarimbo(painelRef, colunaFotoRef, !!dados.carimbo)
+  // A cor de destaque da prévia já resolvida (nos temas claros é a versão clara da do tema).
+  const [destaque, setDestaque] = useState<string | null>(null)
+  useLayoutEffect(() => {
+    const pontos = painelRef.current?.querySelector('.historia-mao-pontos')
+    if (pontos) setDestaque(getComputedStyle(pontos).color)
+  }, [])
 
   // A imagem fica pronta antes do toque: o iOS só abre a folha se o share vier direto do toque.
   useEffect(() => {
@@ -185,7 +191,7 @@ export default function TelaPrevia({
             {dados.carimbo && (
               <HanCarimbo
                 dados={dados.carimbo}
-                tinta={tintaDoCarimbo(dados.carimbo.nivel, temaAtual().primario)}
+                tinta={tintaDoCarimbo(dados.carimbo.nivel, destaque ?? temaAtual().primario)}
                 fundo={FUNDO_DO_PAINEL}
                 posicao={posicaoCarimbo}
               />

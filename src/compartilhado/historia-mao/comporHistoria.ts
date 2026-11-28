@@ -159,15 +159,27 @@ function desenharHistoria(
     const raio = DIAMETRO_CARIMBO / 2
     contexto.save()
     contexto.translate(LARGURA - larguraMascoteVisivel - raio, LIMITE_BAIXO - raio - 4)
-    // Como na prévia: tinta a 85% em tela, para os yaku continuarem legíveis por baixo.
+    // Tinta a 85%, para os yaku continuarem legíveis por baixo: em tela sobre fundo
+    // escuro, como na prévia, e multiplicada sobre fundo claro (temas claros).
     contexto.globalAlpha = 0.85
-    contexto.globalCompositeOperation = 'screen'
+    contexto.globalCompositeOperation = ehClara(opcoes.tema.superficie) ? 'multiply' : 'screen'
     contexto.drawImage(opcoes.carimbo, -raio, -raio, DIAMETRO_CARIMBO, DIAMETRO_CARIMBO)
     contexto.restore()
   }
   // O QR (56% a 88% da altura da arte) termina dentro da área segura.
   const yMascote = LIMITE_BAIXO - ALTURA_MASCOTE * 0.92
   desenharMascote(contexto, opcoes, LARGURA - larguraMascoteVisivel, yMascote)
+}
+
+/** Se a cor (#rrggbb ou #rgb) é clara, pela luminância percebida. Outro formato conta como escura. */
+function ehClara(cor: string): boolean {
+  let hex = cor.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)?.[1]
+  if (!hex) return false
+  if (hex.length === 3) hex = [...hex].map((digito) => digito + digito).join('')
+  const [vermelho, verde, azul] = [0, 2, 4].map((inicio) =>
+    parseInt(hex.slice(inicio, inicio + 2), 16),
+  )
+  return 0.299 * vermelho + 0.587 * verde + 0.114 * azul > 150
 }
 
 /** O carimbo em imagem, no dobro do tamanho em que é desenhado. */
