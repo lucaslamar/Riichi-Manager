@@ -156,7 +156,7 @@ const modulos: TutorialModule[] = [
             items: [
               'Espalhem as pedras no centro da mesa e embaralhem bem, todos juntos, do jeito que elas caírem. Depois virem para baixo as que ficaram com a face para cima e embaralhem de leve, para nenhuma virar de novo.',
               {
-                md: 'Cada jogador monta à sua frente uma fileira de **17 pedras de comprimento e 2 de altura** (34 pedras).',
+                md: 'Cada jogador monta à sua frente um muro de ==duas camadas==, com 17 colunas (34 pedras).',
                 image: 'muroFileira',
                 alt: 'Fileira de 17 colunas de pedras viradas para baixo, cada coluna com 2 pedras empilhadas.',
               },
@@ -278,7 +278,7 @@ const modulos: TutorialModule[] = [
                 image: 'mesaCompra',
                 alt: 'Mesa vista de cima. O muro do Leste está aberto. Do lado do canto fica o muro morto, com contorno vermelho, dobrando para o muro do Sul. Do outro lado da abertura sai uma seta vermelha que segue pelo muro do Leste e depois pelo do Norte, no sentido horário.',
               },
-              'O oya pega primeiro, depois quem está à direita dele, e assim por diante. Cada um pega **4 pedras por vez** (2 colunas), até todos terem 12.',
+              'Na ordem da vez, a partir do oya, cada jogador tira 2 colunas (4 pedras) de uma vez. Depois de três voltas, todos estão com 12.',
               'Cada jogador pega mais **1 pedra** e fica com 13.',
               'O oya fica com a **14ª pedra** e abre o jogo com o primeiro descarte.',
             ],
@@ -287,6 +287,26 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Sempre de frente para o muro, como quem o montou:\n- **Dados**: da ponta direita para a esquerda.\n- **Muro morto e indicador**: da abertura para a direita.\n- **Compras**: da abertura para a esquerda.',
+          },
+        ],
+      },
+      {
+        id: 'mesa-pronta',
+        number: '2.6',
+        title: 'A mesa pronta',
+        blocks: [
+          {
+            type: 'text',
+            md: 'Depois da abertura e das compras, a mesa fica assim. Estes nomes aparecem no resto do guia.',
+          },
+          {
+            type: 'image',
+            image: 'mesaMapa',
+            alt: 'Mesa vista de cima, com tudo nomeado. Embaixo fica a sua mão: 13 pedras de pé, viradas para você. Os quatro muros ficam em volta do centro da mesa, com o Leste (東). No canto de baixo à direita, o muro morto, com contorno vermelho, e o indicador de dora virado, também em vermelho. Na frente de cada muro, os descartes em fileiras de 6. À direita da sua mão, um pon aberto, com a pedra pegada de lado.',
+          },
+          {
+            type: 'text',
+            md: '- **Sua mão**: as 13 pedras de pé, viradas para você.\n- **Muro**: de onde se compra.\n- **Muro morto**: 14 pedras fora das compras, com o **indicador de dora** virado.\n- **Descartes**: à sua frente, em fileiras de 6.\n- **Chamadas**: os grupos de pon, chi e kan, abertos à sua direita.',
           },
         ],
       },
@@ -501,7 +521,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'text',
-            md: 'Depois do pon, sua mão fica **aberta**. Enquanto você não pega nenhum descarte de outro jogador, ela é **fechada**.',
+            md: 'Depois do pon, sua mão fica **aberta**. Enquanto você não pega nenhum descarte de outro jogador, ela é **fechada**. Mais sobre isso na {{onde:yakus}}.',
           },
         ],
       },
@@ -587,8 +607,36 @@ const modulos: TutorialModule[] = [
         ],
       },
       {
-        id: 'yakus-iniciantes',
+        id: 'aberta-fechada',
         number: '6.2',
+        title: 'Mão aberta e mão fechada',
+        termos: ['menzen'],
+        blocks: [
+          { type: 'text', md: 'Muitos yakus pedem a mão **fechada**. Por isso vale saber bem a diferença.' },
+          {
+            type: 'text',
+            md: '- **Fechada** (menzen): você não pegou nenhum descarte de outro jogador para formar grupo.\n- **Aberta**: você fez pon, chi ou kan aberto. O grupo fica à vista na mesa.',
+          },
+          {
+            type: 'melds',
+            items: [
+              { mpsz: '777s', deLado: 1, caption: 'Pon: abre a mão' },
+              { mpsz: '1111m', viradas: [0, 3], caption: 'Kan fechado: continua fechada' },
+            ],
+          },
+          {
+            type: 'tip',
+            md: 'Vencer por **ron** não abre a mão: a última pedra pode vir do descarte e a mão continua fechada para os yakus.',
+          },
+          {
+            type: 'text',
+            md: 'Nos cartões a seguir, o selo mostra se o yaku vale **só fechada** ou **aberta ou fechada**.',
+          },
+        ],
+      },
+      {
+        id: 'yakus-iniciantes',
+        number: '6.3',
         title: 'Yakus para começar',
         termos: [
           'riichi',
@@ -2159,7 +2207,7 @@ export const tutorialParts: TutorialPart[] = [
     cover: 'Quanto vale cada mão, com dora e kan.',
     milestone: {
       title: 'Jogue de novo!',
-      md: 'Antes dos pontos, ==jogue uma partida== já valendo o yaku. Ainda sem contar pontos: anote quem vence cada mão, como no placar de uma canastra, e no fim vence quem ganhou mais mãos.',
+      md: 'Antes dos pontos, ==jogue uma partida== já valendo o yaku. Ainda sem contar pontos: anote quem vence cada mão e, no fim, vence quem ganhou mais mãos.',
     },
     modules: ['pontos', 'dora', 'kan'].map(modulo),
   },
@@ -2351,5 +2399,9 @@ export const conteudoPtBR: ConteudoTutorial = {
     colunasLeste: '5 colunas no Leste',
     colunasSul: '+ 2 no Sul ↘',
     seusDescartes: 'seus descartes: fileiras de 6',
+    suaMao: 'sua mão',
+    muro: 'muro',
+    chamadas: 'chamadas',
+    descartes: 'descartes',
   },
 }

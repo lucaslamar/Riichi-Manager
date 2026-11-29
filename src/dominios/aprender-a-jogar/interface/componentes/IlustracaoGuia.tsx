@@ -696,6 +696,11 @@ interface OpcoesMesa {
   chamada?: boolean
   /** Centerpiece no meio, com os números dos dados de cada muro virados para cada jogador. */
   centerpiece?: boolean
+  /**
+   * A mesa pronta com tudo nomeado: a mão de baixo (13 pedras de pé), um pon à
+   * direita dela e 6 rótulos com linha de chamada, sem os nomes dos ventos.
+   */
+  mapa?: boolean
   /** Textos extras dentro da mesa. */
   rotulos?: {
     x: number
@@ -1036,65 +1041,144 @@ function Mesa({ padroes, id, alt, textos, opcoes }: PropsDesenho & { opcoes: Opc
     )
   }
 
-  return (
-    <Quadro largura={380} altura={346} id={id} alt={alt}>
-      {SENTIDO_COMPRA.map(muro)}
-      {/* Contorno vermelho do muro morto, por cima dos contornos pretos dos muros. */}
-      {abertura &&
-        opcoes.muroMorto &&
-        abertura.morto.map((coluna) => {
-          const retangulo = retanguloColuna(coluna.vento, coluna.k)
+  /*
+   * Mapa da mesa pronta. Os rótulos ficam fora da mesa, cada um na sua faixa:
+   * muro e descartes em cima, muro morto no vão embaixo do muro do Sul,
+   * chamadas à direita do pon, a mão e o indicador embaixo. As linhas do
+   * indicador e da mão descem na vertical, pelo vão entre a mão e o pon, sem
+   * cruzar outro desenho. O muro morto e o indicador ficam em vermelho.
+   */
+  const mapa = () => {
+    const xMao = 92
+    const yMao = 322
+    const indicadorAqui = centroColuna({ vento: 'leste', k: 3 })
+    const rotulo = (
+      x: number,
+      y: number,
+      texto: string,
+      ancora: 'start' | 'middle' | 'end',
+      destaque = false,
+    ) => (
+      <Texto x={x} y={y} ancora={ancora} tamanho={12.5} peso={800} destaque={destaque}>
+        {texto}
+      </Texto>
+    )
+    return (
+      <g>
+        {/* A sua mão: 13 pedras de pé, vistas de cima, com a face virada para você. */}
+        {Array.from({ length: 13 }, (_, indice) => {
+          const x = xMao + indice * 10.4
           return (
-            <rect
-              key={chave(coluna)}
-              x={retangulo.x}
-              y={retangulo.y}
-              width={retangulo.largura}
-              height={retangulo.altura}
-              stroke={VERMELHO}
-              strokeWidth={1.8}
-            />
+            <g key={indice}>
+              <rect
+                x={x}
+                y={yMao}
+                width={9.6}
+                height={7}
+                rx={1}
+                fill="var(--guia-papel)"
+                strokeWidth={1}
+              />
+              <path d={`M${x + 1.2} ${yMao + 5.2} h7.2`} strokeWidth={1.2} />
+            </g>
           )
         })}
-      {opcoes.abertura && corte()}
-      {opcoes.contarColunas && numerosColunas()}
-      {opcoes.compra && setaCompra()}
-      {opcoes.descartes && descartes()}
-      {opcoes.chamada && (
-        <g>
-          {/* Um pouco maior que os descartes, para a chamada aparecer: a de lado
-              (15 de largura) e mais duas em pé (11), com 1 de folga. */}
-          <g transform={`translate(${CENTRO.x + 60} ${FORA.base + 3}) scale(1.3)`}>
-            <Descarte x={0} y={4} deLado />
-            <Descarte x={16} y={0} />
-            <Descarte x={28} y={0} />
-          </g>
-          <Texto x={CENTRO.x + 85} y={FORA.base + 36} tamanho={10} destaque>
-            {textos.ponChamada}
-          </Texto>
+        {/* Pon à direita da mão, a pedra pegada de lado. */}
+        <g transform="translate(300 300) scale(1.3)">
+          <Descarte x={0} y={4} deLado />
+          <Descarte x={16} y={0} />
+          <Descarte x={28} y={0} />
         </g>
-      )}
-      {opcoes.centerpiece && centerpiece()}
-      {opcoes.dados && !opcoes.descartes && !opcoes.centerpiece && (
-        <>
-          <Dado cx={CENTRO.x - 14} cy={CENTRO.y + 2} giro={-12} valor={opcoes.dados[0]} />
-          <Dado cx={CENTRO.x + 14} cy={CENTRO.y - 6} giro={16} valor={opcoes.dados[1]} />
-        </>
-      )}
-      {(['leste', 'sul', 'oeste', 'norte'] as Vento[]).map(rotuloVento)}
-      {opcoes.rotulos?.map((rotulo) => (
-        <Texto
-          key={rotulo.texto}
-          x={rotulo.x}
-          y={rotulo.y}
-          ancora={rotulo.ancora}
-          destaque={rotulo.destaque}
-          tamanho={11.5}
-          peso={700}
-        >
-          {rotulo.texto}
-        </Texto>
-      ))}
+
+        <LinhaGuia x1={46} y1={-3} x2={115} y2={50} />
+        {rotulo(30, -7, textos.muro, 'start')}
+        <LinhaGuia x1={322} y1={-3} x2={254} y2={145} />
+        {rotulo(350, -7, textos.descartes, 'end')}
+        <LinhaGuia x1={321} y1={279} x2={307} y2={263} destaque />
+        {rotulo(316, 291, textos.muroMortoCurto, 'start', true)}
+        <LinhaGuia x1={345} y1={342} x2={331} y2={321} />
+        {rotulo(396, 355, textos.chamadas, 'end')}
+        <LinhaGuia x1={130} y1={350} x2={130} y2={331} />
+        {rotulo(130, 363, textos.suaMao, 'middle')}
+        <LinhaGuia
+          x1={indicadorAqui.x}
+          y1={388}
+          x2={indicadorAqui.x}
+          y2={indicadorAqui.y + 4}
+          destaque
+        />
+        {rotulo(indicadorAqui.x, 402, textos.indicadorDora, 'middle', true)}
+      </g>
+    )
+  }
+
+  // O mapa precisa de margem em volta da mesa para os rótulos.
+  const quadro = opcoes.mapa
+    ? { largura: 412, altura: 440, dx: 10, dy: 30 }
+    : { largura: 380, altura: 346, dx: 0, dy: 0 }
+
+  return (
+    <Quadro largura={quadro.largura} altura={quadro.altura} id={id} alt={alt}>
+      <g transform={`translate(${quadro.dx} ${quadro.dy})`}>
+        {SENTIDO_COMPRA.map(muro)}
+        {/* Contorno vermelho do muro morto, por cima dos contornos pretos dos muros. */}
+        {abertura &&
+          opcoes.muroMorto &&
+          abertura.morto.map((coluna) => {
+            const retangulo = retanguloColuna(coluna.vento, coluna.k)
+            return (
+              <rect
+                key={chave(coluna)}
+                x={retangulo.x}
+                y={retangulo.y}
+                width={retangulo.largura}
+                height={retangulo.altura}
+                stroke={VERMELHO}
+                strokeWidth={1.8}
+              />
+            )
+          })}
+        {opcoes.abertura && corte()}
+        {opcoes.contarColunas && numerosColunas()}
+        {opcoes.compra && setaCompra()}
+        {opcoes.descartes && descartes()}
+        {opcoes.chamada && (
+          <g>
+            {/* Um pouco maior que os descartes, para a chamada aparecer: a de lado
+              (15 de largura) e mais duas em pé (11), com 1 de folga. */}
+            <g transform={`translate(${CENTRO.x + 60} ${FORA.base + 3}) scale(1.3)`}>
+              <Descarte x={0} y={4} deLado />
+              <Descarte x={16} y={0} />
+              <Descarte x={28} y={0} />
+            </g>
+            <Texto x={CENTRO.x + 85} y={FORA.base + 36} tamanho={10} destaque>
+              {textos.ponChamada}
+            </Texto>
+          </g>
+        )}
+        {opcoes.centerpiece && centerpiece()}
+        {opcoes.dados && !opcoes.descartes && !opcoes.centerpiece && (
+          <>
+            <Dado cx={CENTRO.x - 14} cy={CENTRO.y + 2} giro={-12} valor={opcoes.dados[0]} />
+            <Dado cx={CENTRO.x + 14} cy={CENTRO.y - 6} giro={16} valor={opcoes.dados[1]} />
+          </>
+        )}
+        {!opcoes.mapa && (['leste', 'sul', 'oeste', 'norte'] as Vento[]).map(rotuloVento)}
+        {opcoes.mapa && mapa()}
+        {opcoes.rotulos?.map((rotulo) => (
+          <Texto
+            key={rotulo.texto}
+            x={rotulo.x}
+            y={rotulo.y}
+            ancora={rotulo.ancora}
+            destaque={rotulo.destaque}
+            tamanho={11.5}
+            peso={700}
+          >
+            {rotulo.texto}
+          </Texto>
+        ))}
+      </g>
     </Quadro>
   )
 }
@@ -1341,6 +1425,12 @@ const ILUSTRACOES: Record<IdIlustracao, (props: PropsDesenho) => ReactNode> = {
         chamada: true,
         rotulos: [{ x: CENTRO.x, y: DENTRO.base - 4, texto: props.textos.seusDescartes }],
       }}
+    />
+  ),
+  mesaMapa: (props) => (
+    <Mesa
+      {...props}
+      opcoes={{ dados: DADOS_EXEMPLO, muroMorto: true, descartes: true, mapa: true }}
     />
   ),
   ...ILUSTRACOES_MCR,

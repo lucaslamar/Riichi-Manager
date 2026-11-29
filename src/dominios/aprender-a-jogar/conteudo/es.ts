@@ -143,7 +143,7 @@ const modulos: TutorialModule[] = [
             items: [
               'Esparzan las fichas en el centro de la mesa y mézclenlas bien, todos juntos, como vayan cayendo. Después pongan boca abajo las que quedaron boca arriba y mezclen suavemente, para que ninguna se dé vuelta otra vez.',
               {
-                md: 'Cada jugador arma frente a sí una fila de **17 fichas de largo y 2 de alto** (34 fichas).',
+                md: 'Cada jugador arma frente a sí un muro de ==dos capas==, con 17 columnas (34 fichas).',
                 image: 'muroFileira',
                 alt: 'Fila de 17 columnas de fichas boca abajo, cada columna con 2 fichas apiladas.',
               },
@@ -266,7 +266,7 @@ const modulos: TutorialModule[] = [
                 image: 'mesaCompra',
                 alt: 'Mesa vista desde arriba. El muro del Este está abierto; del lado de la esquina está el muro muerto, con contorno rojo, doblando hacia el muro del Sur. Del otro lado de la apertura sale una flecha roja que sigue por el muro del Este y después por el del Norte, en sentido horario.',
               },
-              'El oya toma primero, después quien está a su derecha, y así sucesivamente. Cada uno toma **4 fichas por vez** (2 columnas), hasta que todos tengan 12.',
+              'En el orden de turno, empezando por el oya, cada jugador toma 2 columnas (4 fichas) de una vez. Después de tres vueltas, todos tienen 12.',
               'Cada jugador toma **1 ficha** más y queda con 13.',
               'El oya se queda con la **14.ª ficha** y abre el juego con el primer descarte.',
             ],
@@ -275,6 +275,26 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Siempre de frente al muro, como quien lo armó:\n- **Dados**: del extremo derecho hacia la izquierda.\n- **Muro muerto e indicador**: de la apertura hacia la derecha.\n- **Robos**: de la apertura hacia la izquierda.',
+          },
+        ],
+      },
+      {
+        id: 'mesa-pronta',
+        number: '2.6',
+        title: 'La mesa lista',
+        blocks: [
+          {
+            type: 'text',
+            md: 'Después de la apertura y los robos, la mesa queda así. Estos nombres aparecen en el resto de la guía.',
+          },
+          {
+            type: 'image',
+            image: 'mesaMapa',
+            alt: 'Mesa vista desde arriba, con todo nombrado. Abajo está tu mano: 13 fichas de pie, mirando hacia ti. Los cuatro muros rodean el centro de la mesa, con el Este (東). En la esquina inferior derecha, el muro muerto, con borde rojo, y el indicador de dora volteado, también en rojo. Delante de cada muro, los descartes en filas de 6. A la derecha de tu mano, un pon abierto, con la ficha tomada de lado.',
+          },
+          {
+            type: 'text',
+            md: '- **Tu mano**: las 13 fichas de pie, mirando hacia ti.\n- **Muro**: de donde se roba.\n- **Muro muerto**: 14 fichas fuera de los robos, con el **indicador de dora** volteado.\n- **Descartes**: delante de ti, en filas de 6.\n- **Llamadas**: los grupos de pon, chi y kan, abiertos a tu derecha.',
           },
         ],
       },
@@ -489,7 +509,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'text',
-            md: 'Después del pon, tu mano queda **abierta**. Una mano sin ningún descarte de otro jugador es **cerrada**.',
+            md: 'Después del pon, tu mano queda **abierta**. Una mano sin ningún descarte de otro jugador es **cerrada**. Más sobre esto en {{onde:yakus}}.',
           },
         ],
       },
@@ -575,8 +595,36 @@ const modulos: TutorialModule[] = [
         ],
       },
       {
-        id: 'yakus-iniciantes',
+        id: 'aberta-fechada',
         number: '6.2',
+        title: 'Mano abierta y mano cerrada',
+        termos: ['menzen'],
+        blocks: [
+          { type: 'text', md: 'Muchos yakus piden la mano **cerrada**. Por eso conviene conocer bien la diferencia.' },
+          {
+            type: 'text',
+            md: '- **Cerrada** (menzen): no tomaste ningún descarte de otro jugador para formar un grupo.\n- **Abierta**: hiciste pon, chi o kan abierto. El grupo queda a la vista en la mesa.',
+          },
+          {
+            type: 'melds',
+            items: [
+              { mpsz: '777s', deLado: 1, caption: 'Pon: abre la mano' },
+              { mpsz: '1111m', viradas: [0, 3], caption: 'Kan cerrado: sigue cerrada' },
+            ],
+          },
+          {
+            type: 'tip',
+            md: 'Ganar por **ron** no abre la mano: la última ficha puede venir del descarte y la mano sigue cerrada para los yakus.',
+          },
+          {
+            type: 'text',
+            md: 'En las tarjetas que siguen, el sello muestra si el yaku vale **solo cerrada** o **abierta o cerrada**.',
+          },
+        ],
+      },
+      {
+        id: 'yakus-iniciantes',
+        number: '6.3',
         title: 'Yakus para empezar',
         termos: [
           'riichi',
@@ -2149,7 +2197,7 @@ const tutorialParts: TutorialPart[] = [
     cover: 'Cuánto vale cada mano, con dora y kan.',
     milestone: {
       title: '¡Juega otra vez!',
-      md: 'Antes de los puntos, ==juega una partida== ya con el yaku en juego. Todavía sin contar puntos: anota quién gana cada mano, como en el marcador de una canasta, y al final gana quien ganó más manos.',
+      md: 'Antes de los puntos, ==juega una partida== ya con el yaku en juego. Todavía sin contar puntos: anota quién gana cada mano y, al final, gana quien ganó más manos.',
     },
     modules: ['pontos', 'dora', 'kan'].map(modulo),
   },
@@ -2341,5 +2389,9 @@ export const conteudoEs: ConteudoTutorial = {
     colunasLeste: '5 columnas en el Este',
     colunasSul: '+ 2 en el Sur ↘',
     seusDescartes: 'tus descartes: filas de 6',
+    suaMao: 'tu mano',
+    muro: 'muro',
+    chamadas: 'llamadas',
+    descartes: 'descartes',
   },
 }

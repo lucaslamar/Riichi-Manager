@@ -144,7 +144,7 @@ const modulos: TutorialModule[] = [
             items: [
               'Paskleiskite akmenis stalo centre ir visi kartu gerai išmaišykite, kaip jie begulėtų. Tada apverskite tuos, kurie liko veidu į viršų, ir švelniai pamaišykite, kad nė vienas vėl neapsiverstų.',
               {
-                md: 'Kiekvienas žaidėjas prieš save pastato eilę, **17 akmenų ilgio ir 2 aukščio** (34 akmenys).',
+                md: 'Kiekvienas žaidėjas priešais save pastato ==dviejų sluoksnių== sieną iš 17 stulpelių (34 akmenys).',
                 image: 'muroFileira',
                 alt: '17 stulpelių apverstų akmenų eilė, kiekviename stulpelyje 2 akmenys vienas ant kito.',
               },
@@ -266,7 +266,7 @@ const modulos: TutorialModule[] = [
                 image: 'mesaCompra',
                 alt: 'Stalas iš viršaus. Rytų siena atverta; kampo pusėje yra raudonai apvesta mirusi siena, pereinanti į Pietų sieną. Iš kitos angos pusės raudona rodyklė eina Rytų siena, paskui Šiaurės siena, pagal laikrodžio rodyklę.',
               },
-              'Pirmas ima oya, paskui žaidėjas jam iš dešinės ir taip toliau. Kiekvienas ima **po 4 akmenis** (2 stulpelius), kol visi turi po 12.',
+              'Ėjimo tvarka, pradedant nuo oya, kiekvienas žaidėjas iš karto paima 2 stulpelius (4 akmenis). Po trijų ratų visi turi po 12.',
               'Kiekvienas žaidėjas paima dar **1 akmenį** ir turi 13.',
               'Oya paima **14-ąjį akmenį** ir pradeda žaidimą pirmuoju išmetimu.',
             ],
@@ -275,6 +275,26 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Visada žiūrint į sieną kaip ją pastatęs žaidėjas:\n- **Kauliukai**: nuo dešiniojo galo į kairę.\n- **Mirusi siena ir indikatorius**: nuo angos į dešinę.\n- **Traukimas**: nuo angos į kairę.',
+          },
+        ],
+      },
+      {
+        id: 'mesa-pronta',
+        number: '2.6',
+        title: 'Paruoštas stalas',
+        blocks: [
+          {
+            type: 'text',
+            md: 'Po atidarymo ir traukimo stalas atrodo taip. Šie pavadinimai pasikartos visame vadove.',
+          },
+          {
+            type: 'image',
+            image: 'mesaMapa',
+            alt: 'Stalas iš viršaus, visos dalys pavadintos. Apačioje jūsų ranka: 13 pastatytų akmenų, atsuktų į jus. Keturios sienos supa stalo vidurį su Rytais (東). Apatiniame dešiniajame kampe – mirusi siena raudonu kontūru ir atverstas dora indikatorius, taip pat raudonas. Priešais kiekvieną sieną – išmesti akmenys eilėmis po 6. Dešinėje nuo jūsų rankos – atviras pon, paimtas akmuo paguldytas.',
+          },
+          {
+            type: 'text',
+            md: '- **Jūsų ranka**: 13 pastatytų akmenų, atsuktų į jus.\n- **Siena**: iš jos traukiama.\n- **Mirusi siena**: 14 akmenų, kurie netraukiami, su atverstu **dora indikatoriumi**.\n- **Išmesti akmenys**: priešais jus, eilėmis po 6.\n- **Šaukimai**: pon, chi ir kan grupės, atviros jūsų dešinėje.',
           },
         ],
       },
@@ -487,7 +507,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'text',
-            md: 'Po pon jūsų ranka tampa **atvira**. Ranka be kitų žaidėjų išmestų akmenų yra **uždara**.',
+            md: 'Po pon jūsų ranka tampa **atvira**. Ranka be kitų žaidėjų išmestų akmenų yra **uždara**. Daugiau apie tai – {{onde:yakus}}.',
           },
         ],
       },
@@ -576,8 +596,36 @@ const modulos: TutorialModule[] = [
         ],
       },
       {
-        id: 'yakus-iniciantes',
+        id: 'aberta-fechada',
         number: '6.2',
+        title: 'Atvira ir uždara ranka',
+        termos: ['menzen'],
+        blocks: [
+          { type: 'text', md: 'Daugeliui yaku reikia **uždaros** rankos. Todėl verta gerai žinoti skirtumą.' },
+          {
+            type: 'text',
+            md: '- **Uždara** (menzen): grupei sudaryti nepaėmėte nė vieno kito žaidėjo išmesto akmens.\n- **Atvira**: padarėte pon, chi arba atvirą kan. Grupė guli ant stalo, visiems matoma.',
+          },
+          {
+            type: 'melds',
+            items: [
+              { mpsz: '777s', deLado: 1, caption: 'Pon: ranka tampa atvira' },
+              { mpsz: '1111m', viradas: [0, 3], caption: 'Uždaras kan: lieka uždara' },
+            ],
+          },
+          {
+            type: 'tip',
+            md: 'Laimėjimas **ron** būdu ranką palieka uždarą: paskutinis akmuo gali būti išmestas, o yaku atžvilgiu ranka vis tiek uždara.',
+          },
+          {
+            type: 'text',
+            md: 'Tolesnėse kortelėse ženklelis rodo, ar yaku galioja **tik uždara** ar **atvira arba uždara**.',
+          },
+        ],
+      },
+      {
+        id: 'yakus-iniciantes',
+        number: '6.3',
         title: 'Yaku pradžiai',
         termos: [
           'riichi',
@@ -2338,5 +2386,9 @@ export const conteudoLt: ConteudoTutorial = {
     colunasLeste: '5 st. Rytuose',
     colunasSul: '+ 2 Pietuose ↘',
     seusDescartes: 'jūsų išmesti: eilės po 6',
+    suaMao: 'jūsų ranka',
+    muro: 'siena',
+    chamadas: 'šaukimai',
+    descartes: 'išmesti akmenys',
   },
 }

@@ -24,6 +24,7 @@ export type IlustracaoGuia =
   | 'muroMortoCurto'
   | 'mesaCompra'
   | 'mesaDescartes'
+  | 'mesaMapa'
   | 'mcrEmbaralhar'
   | 'mcrPilhas'
   | 'mcrQuadrado'
@@ -202,6 +203,11 @@ export interface TextosIlustracoes {
   colunasLeste: string
   colunasSul: string
   seusDescartes: string
+  /** Rótulos da mesa pronta (mesaMapa). */
+  suaMao: string
+  muro: string
+  chamadas: string
+  descartes: string
 }
 
 export interface ConteudoTutorial {

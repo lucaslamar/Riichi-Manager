@@ -144,7 +144,7 @@ const modulos: TutorialModule[] = [
             items: [
               'Spread the tiles in the center of the table and shuffle them well, all together, however they land. Then turn face down any that ended up face up and shuffle gently, so none flip over again.',
               {
-                md: 'Each player builds a row in front of them, **17 tiles long and 2 high** (34 tiles).',
+                md: 'Each player builds a wall in front of them, ==two tiles high==, with 17 columns (34 tiles).',
                 image: 'muroFileira',
                 alt: 'Row of 17 columns of face-down tiles, each column with 2 stacked tiles.',
               },
@@ -266,7 +266,7 @@ const modulos: TutorialModule[] = [
                 image: 'mesaCompra',
                 alt: 'Table seen from above. The East wall is open; on the corner side is the dead wall, with a red outline, turning into the South wall. From the other side of the break, a red arrow runs along the East wall and then the North wall, clockwise.',
               },
-              'The oya takes first, then the player on their right, and so on. Each takes **4 tiles at a time** (2 columns), until everyone has 12.',
+              'In turn order, starting with the oya, each player takes 2 columns (4 tiles) at a time. After three rounds, everyone has 12.',
               'Each player takes **1 more tile** and has 13.',
               'The oya takes the **14th tile** and opens play with the first discard.',
             ],
@@ -275,6 +275,26 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Always facing the wall, like whoever built it:\n- **Dice**: from the right end to the left.\n- **Dead wall and indicator**: from the break to the right.\n- **Draws**: from the break to the left.',
+          },
+        ],
+      },
+      {
+        id: 'mesa-pronta',
+        number: '2.6',
+        title: 'The table, ready',
+        blocks: [
+          {
+            type: 'text',
+            md: 'After the opening and the draws, the table looks like this. These names show up in the rest of the guide.',
+          },
+          {
+            type: 'image',
+            image: 'mesaMapa',
+            alt: 'Table seen from above, with everything named. At the bottom is your hand: 13 tiles standing, facing you. The four walls sit around the center of the table, with East (東). In the bottom right corner, the dead wall, outlined in red, with the dora indicator turned face up, also in red. In front of each wall, the discards in rows of 6. To the right of your hand, an open pon, with the claimed tile turned sideways.',
+          },
+          {
+            type: 'text',
+            md: '- **Your hand**: the 13 standing tiles, facing you.\n- **Wall**: where you draw from.\n- **Dead wall**: 14 tiles left out of the draws, with the **dora indicator** turned up.\n- **Discards**: in front of you, in rows of 6.\n- **Calls**: the pon, chi and kan groups, open on your right.',
           },
         ],
       },
@@ -489,7 +509,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'text',
-            md: 'After a pon, your hand is **open**. A hand with no discards from other players is **closed**.',
+            md: 'After a pon, your hand is **open**. A hand with no discards from other players is **closed**. More on this in {{onde:yakus}}.',
           },
         ],
       },
@@ -578,8 +598,36 @@ const modulos: TutorialModule[] = [
         ],
       },
       {
-        id: 'yakus-iniciantes',
+        id: 'aberta-fechada',
         number: '6.2',
+        title: 'Open and closed hands',
+        termos: ['menzen'],
+        blocks: [
+          { type: 'text', md: 'Many yaku require a **closed** hand. So it pays to know the difference well.' },
+          {
+            type: 'text',
+            md: '- **Closed** (menzen): you have not taken any discard from another player to make a group.\n- **Open**: you called pon, chi or an open kan. The group is shown on the table.',
+          },
+          {
+            type: 'melds',
+            items: [
+              { mpsz: '777s', deLado: 1, caption: 'Pon: opens the hand' },
+              { mpsz: '1111m', viradas: [0, 3], caption: 'Closed kan: stays closed' },
+            ],
+          },
+          {
+            type: 'tip',
+            md: 'Winning by **ron** does not open the hand: the last tile can come from a discard and the hand still counts as closed for yaku.',
+          },
+          {
+            type: 'text',
+            md: 'In the cards that follow, the badge shows whether the yaku counts **closed only** or **open or closed**.',
+          },
+        ],
+      },
+      {
+        id: 'yakus-iniciantes',
+        number: '6.3',
         title: 'Yaku to start with',
         termos: [
           'riichi',
@@ -2152,7 +2200,7 @@ const tutorialParts: TutorialPart[] = [
     cover: 'What each hand is worth, with dora and kan.',
     milestone: {
       title: 'Play again!',
-      md: 'Before points, ==play a game== where the yaku counts. Still without counting points: write down who wins each hand on a score sheet, and at the end whoever won the most hands wins.',
+      md: 'Before points, ==play a game== where the yaku counts. Still without counting points: write down who wins each hand, and at the end whoever won the most hands wins.',
     },
     modules: ['pontos', 'dora', 'kan'].map(modulo),
   },
@@ -2341,5 +2389,9 @@ export const conteudoEn: ConteudoTutorial = {
     colunasLeste: '5 columns on East',
     colunasSul: '+ 2 on South ↘',
     seusDescartes: 'your discards: rows of 6',
+    suaMao: 'your hand',
+    muro: 'wall',
+    chamadas: 'calls',
+    descartes: 'discards',
   },
 }
