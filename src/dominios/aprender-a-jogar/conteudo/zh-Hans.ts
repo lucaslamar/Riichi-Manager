@@ -447,6 +447,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: '是。它听筒子的6或9来完成7-8。',
       },
+      {
+        type: 'quiz',
+        question: '哪张牌能让这手牌和牌？',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '索子6或9', mpsz: '69s' },
+          { label: '索子7', mpsz: '7s', correct: true },
+          { label: '白', mpsz: '5z' },
+        ],
+        answer: '只有索子7。8-9是边张听牌：9后面没有10。',
+      },
     ],
   },
   {
@@ -566,6 +577,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: '否。只能吃上家（左边的人）打出的牌。',
+      },
+      {
+        type: 'quiz',
+        question: '对家打出万子3，你有两张万子3。可以碰吗？',
+        hand: '33m',
+        options: simNao(true),
+        answer: '可以。碰可以用任何玩家打出的牌。',
+      },
+      {
+        type: 'quiz',
+        question: '同一张舍牌，一个人喊碰，另一个人喊吃。谁拿到这张牌？',
+        options: [
+          { label: '喊吃的人' },
+          { label: '先开口的人' },
+          { label: '喊碰的人', correct: true },
+        ],
+        answer: '喊碰的人。顺序是荣和 > 碰 > 吃，和谁先开口无关。',
       },
     ],
   },
@@ -824,6 +852,31 @@ const modulos: TutorialModule[] = [
         answer:
           '否。它有老头牌（没有断幺九），已副露（没有立直、门前清自摸和、平和），也没有役牌刻子。',
       },
+      {
+        type: 'quiz',
+        question: '吃过一次的副露手牌。它有什么役？',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: '平和' },
+          { label: '断幺九', correct: true },
+          { label: '没有' },
+        ],
+        answer: '断幺九：只有2到8的牌，副露也成立。平和只有门清才成立。',
+      },
+      {
+        type: 'quiz',
+        question: '你在东场坐南家，碰了北。这个碰能给役吗？',
+        hand: '444z',
+        options: simNao(false),
+        answer: '不能。北既不是场风（东）也不是你的自风（南）。只有三元牌和这两种风才算役牌。',
+      },
+      {
+        type: 'quiz',
+        question: '门清，只有顺子，两面听牌，雀头是白。这是平和吗？',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: '不是。平和的雀头不能是三元牌，也不能是有役的风牌。',
+      },
     ],
   },
   {
@@ -1062,6 +1115,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: '白：中 → 白。',
       },
+      {
+        type: 'quiz',
+        question: '指示牌是筒子9。宝牌是哪张？',
+        hand: '9p',
+        options: [
+          { label: '筒子8', mpsz: '8p' },
+          { label: '筒子1', mpsz: '1p', correct: true },
+          { label: '没有：9后面没有牌' },
+        ],
+        answer: '筒子1。到了花色的最后就回到开头：9 → 1。',
+      },
     ],
   },
   {
@@ -1155,6 +1219,16 @@ const modulos: TutorialModule[] = [
         question: '我暗杠了。手牌还是门清吗？',
         options: simNao(true),
         answer: '是。暗杠只用自己手上的牌，没有用其他玩家的舍牌。',
+      },
+      {
+        type: 'quiz',
+        question: '你开了杠。补进手牌的那张牌从哪里来？',
+        options: [
+          { label: '从牌山，像平常摸牌一样' },
+          { label: '从舍牌' },
+          { label: '从王牌', correct: true },
+        ],
+        answer: '从王牌。开任何杠之后都从那里摸补牌，并翻开一张新的宝牌指示牌。',
       },
     ],
   },

@@ -449,6 +449,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: 'はい。7-8を完成させる筒子の6か9を待っています。',
       },
+      {
+        type: 'quiz',
+        question: 'この手を完成させる牌はどれですか？',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '索子の6か9', mpsz: '69s' },
+          { label: '索子の7', mpsz: '7s', correct: true },
+          { label: '白', mpsz: '5z' },
+        ],
+        answer: '索子の7だけです。8-9は辺張待ち：9の次に10はありません。',
+      },
     ],
   },
   {
@@ -569,6 +580,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: 'いいえ。チーができるのは上家（左の人）の捨て牌だけです。',
+      },
+      {
+        type: 'quiz',
+        question: '対面が萬子の3を捨てました。あなたは萬子の3を2枚持っています。ポンできますか？',
+        hand: '33m',
+        options: simNao(true),
+        answer: 'はい。ポンは誰の捨て牌でもできます。',
+      },
+      {
+        type: 'quiz',
+        question: '同じ捨て牌に、ひとりがポン、もうひとりがチーを宣言しました。誰が取りますか？',
+        options: [
+          { label: 'チーした人' },
+          { label: '先に言った人' },
+          { label: 'ポンした人', correct: true },
+        ],
+        answer: 'ポンした人です。優先順位はロン > ポン > チーで、先に言ったかどうかは関係ありません。',
       },
     ],
   },
@@ -827,6 +855,31 @@ const modulos: TutorialModule[] = [
         answer:
           'いいえ。老頭牌があり（断幺九なし）、副露で（立直・門前清自摸和・平和なし）、役牌の刻子もありません。',
       },
+      {
+        type: 'quiz',
+        question: 'チーをした副露の手。どの役がありますか？',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: '平和' },
+          { label: '断幺九', correct: true },
+          { label: 'なし' },
+        ],
+        answer: '断幺九です。2から8の牌だけで、副露でも成立します。平和は門前のみ。',
+      },
+      {
+        type: 'quiz',
+        question: 'あなたは東場の南家で、北をポンしました。このポンで役はつきますか？',
+        hand: '444z',
+        options: simNao(false),
+        answer: 'いいえ。北は場風（東）でも自風（南）でもありません。役牌になるのは三元牌とその2つの風だけです。',
+      },
+      {
+        type: 'quiz',
+        question: '門前で順子だけ、両面待ち、雀頭は白。平和ですか？',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: 'いいえ。平和の雀頭は三元牌や役になる風ではいけません。',
+      },
     ],
   },
   {
@@ -1066,6 +1119,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: '白です：中 → 白。',
       },
+      {
+        type: 'quiz',
+        question: '表示牌は筒子の9です。ドラはどれですか？',
+        hand: '9p',
+        options: [
+          { label: '筒子の8', mpsz: '8p' },
+          { label: '筒子の1', mpsz: '1p', correct: true },
+          { label: 'なし：9の次の牌はない' },
+        ],
+        answer: '筒子の1です。色の終わりまで来たら最初に戻ります：9 → 1。',
+      },
     ],
   },
   {
@@ -1159,6 +1223,16 @@ const modulos: TutorialModule[] = [
         question: '暗槓をしました。手は門前のままですか？',
         options: simNao(true),
         answer: 'はい。暗槓は手の中の牌だけで作るので、他家の捨て牌を使っていません。',
+      },
+      {
+        type: 'quiz',
+        question: 'カンをしました。手を補う牌はどこから取りますか？',
+        options: [
+          { label: '山から、ふつうのツモと同じ' },
+          { label: '捨て牌から' },
+          { label: '王牌から', correct: true },
+        ],
+        answer: '王牌からです。どのカンのあとも嶺上牌をそこから取り、新しいドラ表示牌をめくります。',
       },
     ],
   },

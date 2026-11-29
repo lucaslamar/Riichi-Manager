@@ -452,6 +452,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: 'Yes. It waits on the 6 or the 9 of Pin to complete the 7-8.',
       },
+      {
+        type: 'quiz',
+        question: 'Which tile completes this hand?',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '6 or 9 of Sou', mpsz: '69s' },
+          { label: '7 of Sou', mpsz: '7s', correct: true },
+          { label: 'White', mpsz: '5z' },
+        ],
+        answer: 'Only the 7 of Sou. The 8-9 waits on the edge: there is no 10 after the 9.',
+      },
     ],
   },
   {
@@ -573,6 +584,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: 'No. Chi only works with the discard of the player on your left.',
+      },
+      {
+        type: 'quiz',
+        question: 'The player across from you discarded the 3 of Man and you have two 3 of Man. Can you call pon?',
+        hand: '33m',
+        options: simNao(true),
+        answer: 'Yes. Pon works with any player’s discard.',
+      },
+      {
+        type: 'quiz',
+        question: 'On the same discard, one player calls pon and another calls chi. Who gets the tile?',
+        options: [
+          { label: 'The one who called chi' },
+          { label: 'Whoever spoke first' },
+          { label: 'The one who called pon', correct: true },
+        ],
+        answer: 'The one who called pon. The order is ron > pon > chi, no matter who spoke first.',
       },
     ],
   },
@@ -834,6 +862,31 @@ const modulos: TutorialModule[] = [
         answer:
           "No. It has terminals (no Tan'yao), it is open (no Riichi, Menzen Tsumo or Pinfu) and it has no value triplet (no Yakuhai).",
       },
+      {
+        type: 'quiz',
+        question: 'Open hand, with a chi. Which yaku does it have?',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: 'Pinfu' },
+          { label: "Tan'yao", correct: true },
+          { label: 'None' },
+        ],
+        answer: "Tan'yao: only tiles from 2 to 8, and it counts with an open hand. Pinfu only counts closed.",
+      },
+      {
+        type: 'quiz',
+        question: 'You are South, in the East round, and you called pon on North. Does that pon give a yaku?',
+        hand: '444z',
+        options: simNao(false),
+        answer: 'No. North is neither the round wind (East) nor yours (South). Only dragons and those two winds count as Yakuhai.',
+      },
+      {
+        type: 'quiz',
+        question: 'Closed hand, only sequences, a two-sided wait, and the pair is White Dragon. Is it Pinfu?',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: 'No. In Pinfu the pair cannot be a dragon or a value wind.',
+      },
     ],
   },
   {
@@ -1073,6 +1126,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: 'The White Dragon: Red → White.',
       },
+      {
+        type: 'quiz',
+        question: 'The indicator is the 9 of Pin. Which tile is the dora?',
+        hand: '9p',
+        options: [
+          { label: '8 of Pin', mpsz: '8p' },
+          { label: '1 of Pin', mpsz: '1p', correct: true },
+          { label: 'None: there is no tile after the 9' },
+        ],
+        answer: 'The 1 of Pin. At the end of the suit the count goes back to the start: 9 → 1.',
+      },
     ],
   },
   {
@@ -1168,6 +1232,16 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer:
           'Yes. A closed kan is made only with tiles from your hand, with no discards from other players.',
+      },
+      {
+        type: 'quiz',
+        question: 'You made a kan. Where does the tile that refills your hand come from?',
+        options: [
+          { label: 'The wall, like a normal draw' },
+          { label: 'The discards' },
+          { label: 'The dead wall', correct: true },
+        ],
+        answer: 'The dead wall. After any kan you draw the replacement there and a new dora indicator is turned up.',
       },
     ],
   },

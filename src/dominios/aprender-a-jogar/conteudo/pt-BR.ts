@@ -464,6 +464,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: 'Sim. Ela espera o 6 ou o 9 de Pin para completar o 7-8.',
       },
+      {
+        type: 'quiz',
+        question: 'Qual pedra completa esta mão?',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '6 ou 9 de Sou', mpsz: '69s' },
+          { label: '7 de Sou', mpsz: '7s', correct: true },
+          { label: 'Branco', mpsz: '5z' },
+        ],
+        answer: 'Só o 7 de Sou. O 8-9 espera na ponta: depois do 9 não há 10.',
+      },
     ],
   },
   {
@@ -585,6 +596,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: 'Não. Chi só vale com o descarte de quem está à sua esquerda.',
+      },
+      {
+        type: 'quiz',
+        question: 'O jogador à sua frente descartou o 3 de Man e você tem dois 3 de Man. Pode chamar pon?',
+        hand: '33m',
+        options: simNao(true),
+        answer: 'Sim. Pon vale com o descarte de qualquer jogador.',
+      },
+      {
+        type: 'quiz',
+        question: 'No mesmo descarte, um jogador chama pon e outro chama chi. Quem leva a pedra?',
+        options: [
+          { label: 'Quem chamou chi' },
+          { label: 'Quem chamou primeiro' },
+          { label: 'Quem chamou pon', correct: true },
+        ],
+        answer: 'Quem chamou pon. A ordem é ron > pon > chi, não importa quem falou primeiro.',
       },
     ],
   },
@@ -843,6 +871,31 @@ const modulos: TutorialModule[] = [
         answer:
           "Não. Tem terminais (sem Tan'yao), está aberta (sem Riichi, Menzen Tsumo e Pinfu) e não tem trinca de valor (sem Yakuhai).",
       },
+      {
+        type: 'quiz',
+        question: 'Mão aberta, com um chi. Qual yaku ela tem?',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: 'Pinfu' },
+          { label: "Tan'yao", correct: true },
+          { label: 'Nenhum' },
+        ],
+        answer: "Tan'yao: só pedras de 2 a 8, e ele vale com a mão aberta. Pinfu só vale fechada.",
+      },
+      {
+        type: 'quiz',
+        question: 'Você é o Sul, na rodada do Leste, e fez pon do Norte. Esse pon dá yaku?',
+        hand: '444z',
+        options: simNao(false),
+        answer: 'Não. O Norte não é o vento da rodada (Leste) nem o seu (Sul). Só dragões e esses dois ventos valem Yakuhai.',
+      },
+      {
+        type: 'quiz',
+        question: 'Mão fechada, só sequências, espera de dois lados e o par é de Dragão branco. É Pinfu?',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: 'Não. No Pinfu o par não pode ser de dragão nem de vento de valor.',
+      },
     ],
   },
   {
@@ -1082,6 +1135,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: 'O Dragão branco: Vermelho → Branco.',
       },
+      {
+        type: 'quiz',
+        question: 'O indicador é o 9 de Pin. Qual é a dora?',
+        hand: '9p',
+        options: [
+          { label: '8 de Pin', mpsz: '8p' },
+          { label: '1 de Pin', mpsz: '1p', correct: true },
+          { label: 'Nenhuma: depois do 9 não há pedra' },
+        ],
+        answer: 'O 1 de Pin. No fim do naipe a contagem volta ao começo: 9 → 1.',
+      },
     ],
   },
   {
@@ -1176,6 +1240,16 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer:
           'Sim. O kan fechado é feito só com pedras da sua mão, sem nenhum descarte de outro jogador.',
+      },
+      {
+        type: 'quiz',
+        question: 'Você fez kan. De onde vem a pedra que repõe a sua mão?',
+        options: [
+          { label: 'Do muro, como uma compra normal' },
+          { label: 'Dos descartes' },
+          { label: 'Do muro morto', correct: true },
+        ],
+        answer: 'Do muro morto. Depois de qualquer kan você compra a reposição lá e um novo indicador de dora é virado.',
       },
     ],
   },

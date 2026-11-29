@@ -454,6 +454,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: '예. 6통이나 9통을 기다려 7-8을 완성합니다.',
       },
+      {
+        type: 'quiz',
+        question: '이 손패를 완성하는 패는 무엇일까요?',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '6삭이나 9삭', mpsz: '69s' },
+          { label: '7삭', mpsz: '7s', correct: true },
+          { label: '백', mpsz: '5z' },
+        ],
+        answer: '7삭뿐입니다. 8-9는 변짱 대기: 9 다음에는 10이 없습니다.',
+      },
     ],
   },
   {
@@ -575,6 +586,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: '아니요. 치는 내 왼쪽 사람의 버림패로만 할 수 있습니다.',
+      },
+      {
+        type: 'quiz',
+        question: '맞은편 사람이 3만을 버렸고, 나는 3만을 두 장 갖고 있습니다. 퐁할 수 있을까요?',
+        hand: '33m',
+        options: simNao(true),
+        answer: '네. 퐁은 누구의 버림패로든 할 수 있습니다.',
+      },
+      {
+        type: 'quiz',
+        question: '같은 버림패에 한 사람은 퐁, 다른 사람은 치를 외쳤습니다. 누가 가져갈까요?',
+        options: [
+          { label: '치한 사람' },
+          { label: '먼저 말한 사람' },
+          { label: '퐁한 사람', correct: true },
+        ],
+        answer: '퐁한 사람입니다. 순서는 론 > 퐁 > 치이고, 누가 먼저 말했는지는 상관없습니다.',
       },
     ],
   },
@@ -833,6 +861,31 @@ const modulos: TutorialModule[] = [
         answer:
           '아니요. 노두패가 있어서 탕야오가 아니고, 울었으니 리치, 멘젠쯔모, 핑후도 없으며, 역이 되는 커쯔도 없습니다(역패 없음).',
       },
+      {
+        type: 'quiz',
+        question: '치를 한 울은 손패. 어떤 역이 있을까요?',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: '핑후' },
+          { label: '탕야오', correct: true },
+          { label: '없음' },
+        ],
+        answer: '탕야오: 2부터 8까지의 패만 있고, 울어도 인정됩니다. 핑후는 멘젠만.',
+      },
+      {
+        type: 'quiz',
+        question: '동장에서 나는 남가이고, 북을 퐁했습니다. 이 퐁으로 역이 붙을까요?',
+        hand: '444z',
+        options: simNao(false),
+        answer: '아니요. 북은 장풍(동)도 자풍(남)도 아닙니다. 역패는 삼원패와 그 두 바람뿐입니다.',
+      },
+      {
+        type: 'quiz',
+        question: '멘젠에 슌쯔만 있고 양면 대기, 머리는 백. 핑후일까요?',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: '아니요. 핑후의 머리는 삼원패나 역이 되는 바람이면 안 됩니다.',
+      },
     ],
   },
   {
@@ -1072,6 +1125,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: '백입니다: 중 → 백.',
       },
+      {
+        type: 'quiz',
+        question: '표시패는 9통입니다. 도라는 무엇일까요?',
+        hand: '9p',
+        options: [
+          { label: '8통', mpsz: '8p' },
+          { label: '1통', mpsz: '1p', correct: true },
+          { label: '없음: 9 다음 패는 없다' },
+        ],
+        answer: '1통입니다. 수패의 끝에 오면 처음으로 돌아갑니다: 9 → 1.',
+      },
     ],
   },
   {
@@ -1166,6 +1230,16 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer:
           '예. 암깡은 다른 사람의 버림패 없이 내 손의 패만으로 합니다.',
+      },
+      {
+        type: 'quiz',
+        question: '깡을 했습니다. 손패를 보충하는 패는 어디서 가져올까요?',
+        options: [
+          { label: '패산에서, 보통 쯔모처럼' },
+          { label: '버림패에서' },
+          { label: '왕패에서', correct: true },
+        ],
+        answer: '왕패에서입니다. 어떤 깡을 하든 보충패를 거기서 가져오고, 새 도라 표시패를 뒤집습니다.',
       },
     ],
   },

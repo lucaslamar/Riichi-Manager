@@ -452,6 +452,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: 'Sí. Espera el 6 o el 9 de Pin para completar el 7-8.',
       },
+      {
+        type: 'quiz',
+        question: '¿Qué ficha completa esta mano?',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: '6 o 9 de Sou', mpsz: '69s' },
+          { label: '7 de Sou', mpsz: '7s', correct: true },
+          { label: 'Blanco', mpsz: '5z' },
+        ],
+        answer: 'Solo el 7 de Sou. El 8-9 espera en el borde: después del 9 no hay 10.',
+      },
     ],
   },
   {
@@ -573,6 +584,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: 'No. El chi solo vale con el descarte de quien está a tu izquierda.',
+      },
+      {
+        type: 'quiz',
+        question: 'El jugador de enfrente descartó el 3 de Man y tienes dos 3 de Man. ¿Puedes llamar pon?',
+        hand: '33m',
+        options: simNao(true),
+        answer: 'Sí. El pon vale con el descarte de cualquier jugador.',
+      },
+      {
+        type: 'quiz',
+        question: 'En el mismo descarte, un jugador llama pon y otro llama chi. ¿Quién se lleva la ficha?',
+        options: [
+          { label: 'Quien llamó chi' },
+          { label: 'Quien habló primero' },
+          { label: 'Quien llamó pon', correct: true },
+        ],
+        answer: 'Quien llamó pon. El orden es ron > pon > chi, sin importar quién habló primero.',
       },
     ],
   },
@@ -831,6 +859,31 @@ const modulos: TutorialModule[] = [
         answer:
           "No. Tiene terminales (sin Tan'yao), está abierta (sin Riichi, Menzen Tsumo ni Pinfu) y no tiene trío de valor (sin Yakuhai).",
       },
+      {
+        type: 'quiz',
+        question: 'Mano abierta, con un chi. ¿Qué yaku tiene?',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: 'Pinfu' },
+          { label: "Tan'yao", correct: true },
+          { label: 'Ninguno' },
+        ],
+        answer: "Tan'yao: solo fichas del 2 al 8, y vale con la mano abierta. El Pinfu solo vale cerrada.",
+      },
+      {
+        type: 'quiz',
+        question: 'Eres el Sur, en la ronda del Este, e hiciste pon del Norte. ¿Ese pon da yaku?',
+        hand: '444z',
+        options: simNao(false),
+        answer: 'No. El Norte no es el viento de la ronda (Este) ni el tuyo (Sur). Solo los dragones y esos dos vientos valen Yakuhai.',
+      },
+      {
+        type: 'quiz',
+        question: 'Mano cerrada, solo secuencias, espera de dos lados y la pareja es de Dragón blanco. ¿Es Pinfu?',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: 'No. En el Pinfu la pareja no puede ser de dragón ni de viento de valor.',
+      },
     ],
   },
   {
@@ -1070,6 +1123,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: 'El Dragón blanco: Rojo → Blanco.',
       },
+      {
+        type: 'quiz',
+        question: 'El indicador es el 9 de Pin. ¿Cuál es la dora?',
+        hand: '9p',
+        options: [
+          { label: '8 de Pin', mpsz: '8p' },
+          { label: '1 de Pin', mpsz: '1p', correct: true },
+          { label: 'Ninguna: después del 9 no hay ficha' },
+        ],
+        answer: 'El 1 de Pin. Al final del palo la cuenta vuelve al principio: 9 → 1.',
+      },
     ],
   },
   {
@@ -1165,6 +1229,16 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer:
           'Sí. El kan cerrado se hace solo con fichas de tu mano, sin ningún descarte de otro jugador.',
+      },
+      {
+        type: 'quiz',
+        question: 'Hiciste kan. ¿De dónde sale la ficha que repone tu mano?',
+        options: [
+          { label: 'Del muro, como un robo normal' },
+          { label: 'De los descartes' },
+          { label: 'Del muro muerto', correct: true },
+        ],
+        answer: 'Del muro muerto. Después de cualquier kan robas la reposición ahí y se voltea un nuevo indicador de dora.',
       },
     ],
   },

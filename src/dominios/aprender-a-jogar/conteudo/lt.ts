@@ -450,6 +450,17 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer: 'Taip. Ji laukia Pin 6 arba 9, kad užbaigtų 7-8.',
       },
+      {
+        type: 'quiz',
+        question: 'Koks akmuo užbaigia šią ranką?',
+        hand: '345m 678p 222s 55z 89s',
+        options: [
+          { label: 'Sou 6 arba 9', mpsz: '69s' },
+          { label: 'Sou 7', mpsz: '7s', correct: true },
+          { label: 'Baltas', mpsz: '5z' },
+        ],
+        answer: 'Tik Sou 7. 8-9 laukia krašte: po 9 nėra 10.',
+      },
     ],
   },
   {
@@ -571,6 +582,23 @@ const modulos: TutorialModule[] = [
         hand: '57p',
         options: simNao(false),
         answer: 'Ne. Chi galima tik su žaidėjo jums iš kairės išmestu akmeniu.',
+      },
+      {
+        type: 'quiz',
+        question: 'Priešais sėdintis žaidėjas išmetė Man 3, o jūs turite du Man 3. Ar galite šaukti pon?',
+        hand: '33m',
+        options: simNao(true),
+        answer: 'Taip. Pon galima su bet kurio žaidėjo išmestu akmeniu.',
+      },
+      {
+        type: 'quiz',
+        question: 'Tą patį išmestą akmenį vienas žaidėjas šaukia pon, kitas – chi. Kas jį gauna?',
+        options: [
+          { label: 'Kas šaukė chi' },
+          { label: 'Kas pirmas pasakė' },
+          { label: 'Kas šaukė pon', correct: true },
+        ],
+        answer: 'Kas šaukė pon. Tvarka yra ron > pon > chi, nesvarbu, kas pasakė pirmas.',
       },
     ],
   },
@@ -832,6 +860,31 @@ const modulos: TutorialModule[] = [
         answer:
           "Ne. Ji turi kraštinių (nėra Tan'yao), yra atvira (nėra Riichi, Menzen Tsumo ir Pinfu) ir neturi vertingo trejeto (nėra Yakuhai).",
       },
+      {
+        type: 'quiz',
+        question: 'Atvira ranka su chi. Kokį yaku ji turi?',
+        hand: '234m 567m 345p 678s 55s',
+        options: [
+          { label: 'Pinfu' },
+          { label: "Tan'yao", correct: true },
+          { label: 'Jokio' },
+        ],
+        answer: "Tan'yao: tik akmenys nuo 2 iki 8, ir jis galioja su atvira ranka. Pinfu galioja tik uždara.",
+      },
+      {
+        type: 'quiz',
+        question: 'Jūs esate Pietūs, Rytų rate, ir padarėte pon su Šiaure. Ar šis pon duoda yaku?',
+        hand: '444z',
+        options: simNao(false),
+        answer: 'Ne. Šiaurė nėra nei rato vėjas (Rytai), nei jūsų (Pietūs). Yakuhai galioja tik drakonai ir šie du vėjai.',
+      },
+      {
+        type: 'quiz',
+        question: 'Uždara ranka, tik sekos, laukimas iš dviejų pusių, o pora yra Baltasis drakonas. Ar tai Pinfu?',
+        hand: '123m 456p 789p 23s 55z',
+        options: simNao(false),
+        answer: 'Ne. Pinfu pora negali būti drakonas ar vertingas vėjas.',
+      },
     ],
   },
   {
@@ -1071,6 +1124,17 @@ const modulos: TutorialModule[] = [
         ],
         answer: 'Baltas drakonas: Raudonas → Baltas.',
       },
+      {
+        type: 'quiz',
+        question: 'Indikatorius yra Pin 9. Kuris akmuo yra dora?',
+        hand: '9p',
+        options: [
+          { label: 'Pin 8', mpsz: '8p' },
+          { label: 'Pin 1', mpsz: '1p', correct: true },
+          { label: 'Joks: po 9 akmens nėra' },
+        ],
+        answer: 'Pin 1. Rūšies gale skaičiavimas grįžta į pradžią: 9 → 1.',
+      },
     ],
   },
   {
@@ -1166,6 +1230,16 @@ const modulos: TutorialModule[] = [
         options: simNao(true),
         answer:
           'Taip. Uždaras kan daromas tik iš jūsų rankos akmenų, be kitų žaidėjų išmestų akmenų.',
+      },
+      {
+        type: 'quiz',
+        question: 'Padarėte kan. Iš kur imamas akmuo, kuris papildo jūsų ranką?',
+        options: [
+          { label: 'Iš sienos, kaip įprastas traukimas' },
+          { label: 'Iš išmestų akmenų' },
+          { label: 'Iš mirusios sienos', correct: true },
+        ],
+        answer: 'Iš mirusios sienos. Po bet kurio kan pakaitinį akmenį traukiate ten, ir atverčiamas naujas dora indikatorius.',
       },
     ],
   },
