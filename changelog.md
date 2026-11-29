@@ -6,10 +6,6 @@
 
 - **Sorteio do All Leste sem repetir adversário**: de 16 a 172 jogadores, ninguém enfrenta a mesma pessoa duas vezes nas 4 rodadas, e com 8 e 12 a repetição fica no mínimo possível. O sorteio sai na hora: antes levava até alguns segundos com 20 a 40 jogadores.
 
-### Adicionado
-
-- **Brasileirão gira os adversários na temporada**: o sorteio de cada encontro, inclusive a 1ª rodada, prefere juntar quem se enfrentou menos nos encontros anteriores, sem piorar as repetições da noite.
-
 ### Corrigido
 
 - **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
@@ -18,6 +14,7 @@
 
 ### Adicionado
 
+- **Brasileirão gira os adversários na temporada**: o sorteio de cada encontro, inclusive a 1ª rodada, prefere juntar quem se enfrentou menos nos encontros anteriores, sem piorar as repetições da noite.
 - **A mesa pronta (2.6)**: página nova no fim do módulo A mesa, com um desenho da mesa de cima e seis nomes apontados: a sua mão, o muro, o muro morto, o indicador de dora, os descartes e as chamadas.
 - **Mão aberta e mão fechada (6.2)**: página nova antes dos yakus para começar, com o pon que abre a mão, o kan fechado que não abre e o ron que também não abre.
 - **Quizzes do Aprender**: oito perguntas novas nos módulos Mão completa, O turno, Mão válida, Dora e Kan, e três no módulo 7, que não tinha nenhuma.
