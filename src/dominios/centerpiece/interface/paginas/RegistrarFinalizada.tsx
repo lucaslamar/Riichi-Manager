@@ -767,10 +767,16 @@ export default function RegistrarFinalizada({
               .find((lugar) => assentos[lugar])
             if (vizinho !== undefined) setCalculando(vizinho as Cadeira)
           }}
-          aoConfirmar={(valor, saiu) => {
+          aoConfirmar={(valor, saiu, peloEnter) => {
             mudarSaida(calculando, saiu)
             mudarPontos(calculando, valor === null ? '' : String(valor))
-            setCalculando(null)
+            // Enter no teclado físico já abre o próximo lugar ainda sem pontos.
+            const proximo = peloEnter
+              ? [1, 2, 3]
+                  .map((volta) => (calculando + volta) % 4)
+                  .find((lugar) => assentos[lugar] && !pontos[lugar])
+              : undefined
+            setCalculando(proximo === undefined ? null : (proximo as Cadeira))
           }}
         />
       )}

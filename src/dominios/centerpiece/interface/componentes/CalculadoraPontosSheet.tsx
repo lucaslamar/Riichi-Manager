@@ -62,7 +62,8 @@ export default function CalculadoraPontosSheet({
   textoSoma?: (pontos: number | null, saiu: boolean) => ReactNode
   /** W.O. do jogador. Ausente: a folha não oferece W.O. (MCR). */
   saiu?: boolean
-  aoConfirmar: (pontos: number | null, saiu: boolean) => void
+  /** `peloEnter`: veio do teclado físico, e quem chama pode já abrir o próximo jogador. */
+  aoConfirmar: (pontos: number | null, saiu: boolean, peloEnter?: boolean) => void
   /**
    * Deslizar para o lado (ou ‹ ›) passa para o jogador vizinho na ordem dos ventos.
    * `pontos` vem só quando a conta foi mexida: aí ela é gravada antes de passar.
@@ -140,7 +141,7 @@ export default function CalculadoraPontosSheet({
     if (evento.key === 'Enter') {
       if (evento.repeat || (focoPorTab.current && alvo.closest('button'))) return
       evento.preventDefault()
-      if (!faltamPontos) aoConfirmar(resultado, saiu)
+      if (!faltamPontos) aoConfirmar(resultado, saiu, true)
       return
     }
     // No campo do visor quem trata os caracteres é o onChange.
