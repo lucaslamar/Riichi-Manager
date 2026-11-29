@@ -19,12 +19,14 @@ export interface OpcoesDoSorteio {
   aleatorio?: InteiroAleatorio
   /** Sortear de novo: entre sorteios tão bons quanto, prefere mesas diferentes destas. */
   evitar?: RodadaDoSorteio['mesas']
+  /** Brasileirão: os encontros anteriores, para desempatar a favor de quem se enfrentou menos. */
+  temporada?: readonly RodadaDoSorteio[]
 }
 
 export function sortearRodada(
   jogadores: readonly string[],
   anteriores: readonly RodadaDoSorteio[],
-  { porMesa = 4, comVentos = true, aleatorio = inteiroAleatorioSeguro, evitar }: OpcoesDoSorteio = {},
+  { porMesa = 4, comVentos = true, aleatorio = inteiroAleatorioSeguro, evitar, temporada = [] }: OpcoesDoSorteio = {},
 ): MesaDaRodada[] {
   const semRepetir = () => rodadaSemRepetir(jogadores, anteriores, porMesa, comVentos, aleatorio)
   let perfeita = semRepetir()
@@ -33,7 +35,7 @@ export function sortearRodada(
   }
   if (perfeita) return perfeita
 
-  const avaliador = criarAvaliador(jogadores, anteriores, porMesa, comVentos)
+  const avaliador = criarAvaliador(jogadores, anteriores, porMesa, comVentos, temporada)
   const indices = jogadores.map((_, indice) => indice)
   const mesasNaRodada = Math.max(1, Math.floor(jogadores.length / porMesa))
   const tentativas = Math.max(

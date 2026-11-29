@@ -9,6 +9,8 @@ import { proximaRodadaEliminatoria } from './eliminatorio'
 import { proximaRodadaSuica } from './suico'
 import { rodadaAleatoria } from './rodadaAleatoria'
 import { gerarRodizio } from './rodizio/rodizio'
+import type { RodadaDoSorteio } from '@/compartilhado/sorteio/contagens'
+import { sortearRodada } from '@/compartilhado/sorteio/rodada'
 
 /**
  * Rodízio de Sanma: cada rodada evita repetir adversários e põe de Leste quem ainda
@@ -24,7 +26,13 @@ export function gerarRodizioSanma(jogadorIds: readonly string[], totalRodadas: n
 }
 
 /** Rodadas que já saem no sorteio da Lista. */
-export function rodadasIniciais(torneio: Torneio, jogadorIds: readonly string[], agora: string): RodadaTorneio[] {
+export function rodadasIniciais(
+  torneio: Torneio,
+  jogadorIds: readonly string[],
+  agora: string,
+  /** Brasileirão: os encontros anteriores (`historicoDaTemporada`). */
+  temporada: readonly RodadaDoSorteio[] = [],
+): RodadaTorneio[] {
   const { formato } = torneio
   const porMesa = jogadoresPorMesa(torneio)
   // Sanma: o Rodízio sai rodada a rodada, com cada um Leste uma vez (mesas de 3).
@@ -37,7 +45,15 @@ export function rodadasIniciais(torneio: Torneio, jogadorIds: readonly string[],
       fase: 0,
     }))
   }
-  const primeira = rodadaAleatoria(jogadorIds, 1, agora, undefined, porMesa)
+  // Brasileirão com encontros antes: a 1ª rodada já evita quem se enfrentou mais.
+  const primeira =
+    temporada.length > 0
+      ? {
+          numero: 1,
+          geradaEm: agora,
+          mesas: sortearRodada(jogadorIds, [], { porMesa, comVentos: sorteiaVentos(torneio), temporada }),
+        }
+      : rodadaAleatoria(jogadorIds, 1, agora, undefined, porMesa)
   return [formato.tipo === 'eliminatorio' ? { ...primeira, fase: 0 } : primeira]
 }
 
@@ -59,6 +75,7 @@ export function proximaRodada(
   agora: string,
   /** Sortear de novo: as mesas que acabaram de sair. */
   evitar?: RodadaTorneio['mesas'],
+  temporada: readonly RodadaDoSorteio[] = [],
 ): RodadaTorneio | null {
   if (!rodadaFechada(torneio, partidas)) return null
   const { formato } = torneio
@@ -72,7 +89,7 @@ export function proximaRodada(
       torneio.rodadas,
       torneio.rodadas.length + 1,
       agora,
-      { porMesa: jogadoresPorMesa(torneio), comVentos: sorteiaVentos(torneio), evitar },
+      { porMesa: jogadoresPorMesa(torneio), comVentos: sorteiaVentos(torneio), evitar, temporada },
     )
   }
   return null

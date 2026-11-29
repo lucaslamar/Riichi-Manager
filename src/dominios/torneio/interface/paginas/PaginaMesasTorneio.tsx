@@ -45,6 +45,7 @@ import { useTorneios } from '../hooks/useTorneios'
 import '@/dominios/centerpiece/interface/clube.css'
 import '../torneio.css'
 import { useNomeNoTorneio } from '../hooks/useNomeNoTorneio'
+import { historicoDaTemporada } from '../../logica/temporada'
 import { regrasWoDe } from '../../logica/wo'
 import FolhaAusencia from '../componentes/FolhaAusencia'
 import { useEnviarRelatorio } from '../hooks/useEnviarRelatorio'
@@ -91,7 +92,7 @@ export default function PaginaMesasTorneio({
   aoAbrirEstatisticas: () => void
 } & AcoesMesa) {
   const { t, idioma, numero } = useI18n()
-  const { salvar, definirLista, finalizar, marcarTransferido } = useTorneios()
+  const { salvar, definirLista, finalizar, marcarTransferido, torneios } = useTorneios()
   const { partidas, descartarDoTorneio, adicionar, descartar } = usePartidasDoTorneio()
   /** Número da mesa com a folha de ausência aberta. */
   const [mesaAusencia, setMesaAusencia] = useState<number | null>(null)
@@ -187,7 +188,10 @@ export default function PaginaMesasTorneio({
     })
 
   const fechada = rodadaFechada(torneio, partidas) && rodada.numero === torneio.rodadas.length
-  const proxima = fechada && !somenteLeitura ? proximaRodada(torneio, partidas, new Date().toISOString()) : null
+  // Brasileirão: os encontros anteriores desempatam o sorteio a favor de quem se enfrentou menos.
+  const temporada = () => historicoDaTemporada(torneio, torneios, partidas)
+  const proxima =
+    fechada && !somenteLeitura ? proximaRodada(torneio, partidas, new Date().toISOString(), undefined, temporada()) : null
 
   const regrasWo = regrasWoDe(torneio)
   const mesaDaAusencia = rodada.mesas.find((mesa) => mesa.numero === mesaAusencia)
@@ -745,7 +749,7 @@ export default function PaginaMesasTorneio({
           aoFechar={() => setReiniciando(false)}
           aoConfirmar={() => {
             descartarDoTorneio(torneio.id)
-            salvar(reiniciarSorteio(torneio, new Date().toISOString()))
+            salvar(reiniciarSorteio(torneio, new Date().toISOString(), temporada()))
             setAbaRodada(1)
             setReiniciando(false)
           }}
@@ -809,7 +813,7 @@ export default function PaginaMesasTorneio({
           rotuloConfirmar={t('tournament.tables.redraw')}
           aoFechar={() => setRefazendo(false)}
           aoConfirmar={() => {
-            const refeito = sortearDeNovo(torneio, partidas, new Date().toISOString())
+            const refeito = sortearDeNovo(torneio, partidas, new Date().toISOString(), temporada())
             const nova = estatisticaDoTorneio(refeito, rodada.numero)
             setAnterior({ rodadas: torneio.rodadas, substituidoPor: assinaturaDoSorteio(refeito.rodadas) })
             if (nova && estatistica) setComparacao(compararSorteios(nova, estatistica))

@@ -6,6 +6,7 @@ import { KANJI_VENTO, ORDEM_VENTOS, type Partida, type Vento } from '@/dominios/
 import { proximaRodada, rodadasIniciais } from './formatos'
 import { comRegrasDoFormato, relogioParado, statusDaMesa, type StatusMesa } from './torneio'
 import type { MesaTorneio, Relogio, RodadaTorneio, Torneio } from './tipos'
+import type { RodadaDoSorteio } from '@/compartilhado/sorteio/contagens'
 
 export function relogioDaRodada(torneio: Torneio, rodada: RodadaTorneio): Relogio {
   return rodada.relogio ?? relogioParado(torneio.timers.rodadaSegundos)
@@ -91,15 +92,20 @@ function sorteiaCadaRodada({ formato }: Torneio): boolean {
  * Sorteia de novo a rodada atual. Sem nenhuma partida no torneio, refaz o sorteio
  * inicial (no Rodízio, a grade inteira). Senão, refaz só a última rodada.
  */
-export function sortearDeNovo(torneio: Torneio, partidas: readonly Partida[], agora: string): Torneio {
+export function sortearDeNovo(
+  torneio: Torneio,
+  partidas: readonly Partida[],
+  agora: string,
+  temporada: readonly RodadaDoSorteio[] = [],
+): Torneio {
   const temPartida = partidas.some((partida) => partida.vinculoTorneio?.torneioId === torneio.id)
   if (!temPartida) {
     const doZero = comRegrasDoFormato(torneio)
-    return { ...doZero, rodadas: rodadasIniciais(doZero, doZero.jogadorIds, agora) }
+    return { ...doZero, rodadas: rodadasIniciais(doZero, doZero.jogadorIds, agora, temporada) }
   }
   const semUltima = { ...torneio, rodadas: torneio.rodadas.slice(0, -1) }
   const evitar = torneio.rodadas[torneio.rodadas.length - 1]?.mesas
-  const nova = proximaRodada(semUltima, partidas, agora, evitar)
+  const nova = proximaRodada(semUltima, partidas, agora, evitar, temporada)
   return nova ? { ...semUltima, rodadas: [...semUltima.rodadas, nova] } : torneio
 }
 
@@ -107,9 +113,9 @@ export function sortearDeNovo(torneio: Torneio, partidas: readonly Partida[], ag
  * Reinicia o sorteio do zero com os mesmos jogadores: as rodadas iniciais saem de
  * novo (no Rodízio, a grade inteira). Os resultados do torneio saem junto, por fora.
  */
-export function reiniciarSorteio(torneio: Torneio, agora: string): Torneio {
+export function reiniciarSorteio(torneio: Torneio, agora: string, temporada: readonly RodadaDoSorteio[] = []): Torneio {
   const doZero = comRegrasDoFormato(torneio)
-  return { ...doZero, rodadas: rodadasIniciais(doZero, doZero.jogadorIds, agora), atualizadoEm: agora }
+  return { ...doZero, rodadas: rodadasIniciais(doZero, doZero.jogadorIds, agora, temporada), atualizadoEm: agora }
 }
 
 /** "南2": rodada do vento e número da mão em jogo. */

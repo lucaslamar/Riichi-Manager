@@ -22,6 +22,8 @@ import { formatoValido } from '../../logica/configuracao'
 import { analisarLista, entradasDoTorneio, limparColagem, type StatusLista } from '../../logica/listaTorneio'
 import FolhaImportar from '../componentes/FolhaImportar'
 import FolhaListasSalvas from '../componentes/FolhaListasSalvas'
+import { historicoDaTemporada } from '../../logica/temporada'
+import { usePartidasDoTorneio } from '../hooks/usePartidasDoTorneio'
 import { comRegrasDoFormato, iniciarTorneio, jogadoresPorMesa } from '../../logica/torneio'
 import type { Torneio } from '../../logica/tipos'
 import ConfigTorneioSheet from '../componentes/ConfigTorneioSheet'
@@ -60,6 +62,7 @@ export default function PaginaListaTorneio({
     .filter((item) => item.status === 'em_andamento' && !item.transferidoEm && item.id !== torneio.id)
     .sort((um, outro) => outro.atualizadoEm.localeCompare(um.atualizadoEm))[0]
   const { aviso, mostrar } = useAviso()
+  const { partidas } = usePartidasDoTorneio()
   const raiz = useRef<HTMLElement | null>(null)
   const campo = useRef<HTMLTextAreaElement | null>(null)
 
@@ -137,7 +140,8 @@ export default function PaginaListaTorneio({
     const { ids, convidados } = entradasDoTorneio(analise.nomes, jogadores, gerarId)
     const nomes = Object.fromEntries(ids.map((id, indice) => [id, analise.nomes[indice]]))
     const pronto = comRegrasDoFormato({ ...torneio, convidados, nomes })
-    salvar(iniciarTorneio(pronto, ids, rodadasIniciais(pronto, ids, agora), agora))
+    const temporada = historicoDaTemporada(pronto, torneios, partidas)
+    salvar(iniciarTorneio(pronto, ids, rodadasIniciais(pronto, ids, agora, temporada), agora))
     aoSortear()
   }
 

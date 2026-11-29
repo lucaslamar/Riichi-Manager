@@ -3,6 +3,7 @@
  * período. Cada encontro é um Torneio com formato `temporada`, com a própria lista
  * e o próprio sorteio. O ranking da temporada junta as partidas de todos.
  */
+import type { RodadaDoSorteio } from '@/compartilhado/sorteio/contagens'
 import type { Partida } from '@/dominios/centerpiece/logica/partida'
 import { configPadraoTorneio, criarRascunho } from './torneio'
 import type { CriterioTemporada, LinhaTemporada, Temporada, Torneio } from './tipos'
@@ -42,6 +43,29 @@ export function novoEncontro(temporada: Temporada, contexto: { id: string; agora
 }
 
 const arredondar = (valor: number) => Math.round(valor * 10) / 10
+
+/**
+ * Quem jogou com quem nos outros encontros do mesmo Brasileirão, para o sorteio deste
+ * desempatar a favor de quem se enfrentou menos. Só mesas jogadas (sem WO).
+ */
+export function historicoDaTemporada(
+  torneio: Pick<Torneio, 'id' | 'formato'>,
+  torneios: readonly Torneio[],
+  partidas: readonly Partida[],
+): RodadaDoSorteio[] {
+  const { formato } = torneio
+  if (formato.tipo !== 'temporada') return []
+  const outros = new Set(
+    encontrosDaTemporada(torneios, formato.temporadaId)
+      .filter((encontro) => encontro.id !== torneio.id)
+      .map((encontro) => encontro.id),
+  )
+  return partidas.flatMap(({ status, wo, vinculoTorneio, resultado }) =>
+    status === 'finalizada' && !wo && vinculoTorneio && outros.has(vinculoTorneio.torneioId) && resultado
+      ? [{ mesas: [{ assentos: resultado.map((linha) => linha.jogadorId) }] }]
+      : [],
+  )
+}
 
 /**
  * Ranking acumulado: soma total, média por partida (com mínimo de partidas) ou
