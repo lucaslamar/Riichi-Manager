@@ -47,6 +47,8 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 - Ranking a partir de 768px, em pé ou deitado: uma linha por jogador, com as métricas em colunas alinhadas. A tabela do torneio vai até 960px.
 - Controle escondido numa largura precisa existir em outro lugar dela (o Guia de bolso sumia no PC).
 
+- Barra lateral com mouse (pedido do usuário em 29/11/2026, seguir o Mac): segue `sidebars.md` do macOS, como Finder e Mail. Largura em `--largura-sidebar` (256px com mouse, 280px no toque), material translúcido com fundo sólido quando o sistema pede menos transparência, linhas sem borda, hover leve, item atual num destaque arredondado sem faixa à esquerda, títulos de seção menores e subitens sem quebra. Só vale em `(hover: hover) and (pointer: fine)`.
+
 ### iPads de 10.2" a 11" (7.12.1)
 
 Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais comum nas mesas de clube) quebrou sem ninguém ver. Ajustes em `estilos/ipad-11.css`.

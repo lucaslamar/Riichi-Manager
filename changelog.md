@@ -4,6 +4,7 @@
 
 ### Alterado
 
+- **Barra lateral no computador**: com mouse, ela fica como a do Mac, mais estreita, translúcida, com itens mais baixos e o item atual num destaque arredondado. Os subitens cabem numa linha só. No iPad e em telas de toque nada muda.
 - **Sorteio do All Leste sem repetir adversário**: de 16 a 172 jogadores, ninguém enfrenta a mesma pessoa duas vezes nas 4 rodadas, e com 8 e 12 a repetição fica no mínimo possível. O sorteio sai na hora: antes levava até alguns segundos com 20 a 40 jogadores.
 
 ### Corrigido
