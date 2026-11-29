@@ -636,11 +636,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -662,17 +662,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: '그것만으로 손패가 화료 가능해집니다. 선언한 뒤에는 손패를 더 바꿀 수 없습니다.',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: '멘젠쯔모',
-                badge: '멘젠 한정',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: '**멘젠**인 손패로 쯔모(직접 가져온 패)로 화료하는 것.',
                   },
                 ],
               },
@@ -736,6 +725,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: '멘젠쯔모',
+                badge: '멘젠 한정',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: '**멘젠**인 손패로 쯔모(직접 가져온 패)로 화료하는 것.',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: '다음 단계로' },
@@ -759,15 +759,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: '찬타',
-                badge: '울어도 됨',
+                id: 'chiitoitsu',
+                title: '치또이쯔',
+                badge: '멘젠 한정',
                 blocks: [
                   {
                     type: 'text',
-                    md: '모든 몸통 **과 머리**에 노두패(1 또는 9)나 자패가 들어 있습니다. 슌쯔가 최소 하나 있어야 합니다.',
+                    md: '서로 다른 **또이쯔 일곱 개**. 국사무쌍(역만)과 함께, 몸통 4개 + 머리 1개 공식을 따르지 않는 두 손패 중 하나입니다.',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: '또이쯔는 모두 달라야 합니다: 같은 패 네 장은 또이쯔 두 개로 치지 않습니다.',
+                  },
                 ],
               },
               {
@@ -795,31 +799,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: '청일색',
+                id: 'sanshoku-doujun',
+                title: '삼색동순',
                 badge: '울어도 됨',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '손패 전체가 **한 가지 수패**로만, ==자패 없이== 되어 있습니다.',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: '==같은 슌쯔==를 세 가지 수패로 모읍니다.' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: '멘젠이면 2판, 울면 1판입니다.' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: '치또이쯔',
-                badge: '멘젠 한정',
+                id: 'ittsuu',
+                title: '일기통관',
+                badge: '울어도 됨',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '서로 다른 **또이쯔 일곱 개**. 국사무쌍(역만)과 함께, 몸통 4개 + 머리 1개 공식을 따르지 않는 두 손패 중 하나입니다.',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: '또이쯔는 모두 달라야 합니다: 같은 패 네 장은 또이쯔 두 개로 치지 않습니다.',
-                  },
+                  { type: 'text', md: '같은 수패로 **1-2-3, 4-5-6, 7-8-9**. 1부터 9까지 한 줄입니다.' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: '멘젠이면 2판, 울면 1판입니다.' },
                 ],
               },
             ],

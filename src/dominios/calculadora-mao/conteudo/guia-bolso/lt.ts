@@ -146,8 +146,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**Kazoe yakuman** nėra yaku: tai ranka, surinkusi 13 han ar daugiau (yaku ir dora), kuri skaičiuojama kaip Yakuman. Ne prie kiekvieno stalo jis naudojamas: be jo ranka sustoja ties Sanbaiman.',
 
   iniciante: [
-    { titulo: 'Būtiniausi 1 han yaku', subtitulo: 'Pradėkite nuo šių' },
-    { titulo: 'Lengvi 2+ han yaku', subtitulo: 'Kitam žingsniui' },
+    { titulo: 'Būtiniausi yaku', subtitulo: 'Pradėkite nuo šių' },
+    { titulo: 'Kitam žingsniui', subtitulo: 'Dažnai pasitaiko prie stalo' },
   ],
 
   ciclosDora: {

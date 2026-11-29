@@ -436,10 +436,14 @@ export const YAKU = yakusDoIdioma('pt-BR')
 /** Nota da aba Yakuman: o kazoe não é um yaku, é a soma que chega lá. */
 export const KAZOE_NOTE = conteudoGuiaBolso('pt-BR').notaKazoe
 
-/** Aba Yaku para iniciantes: os yakus de cada grupo (títulos no conteúdo do idioma). */
+/**
+ * Yakus para iniciantes: a aba do Guia de bolso e os cartões da página "Yakus
+ * para começar" do Aprender (o `test:guia` confere que são os mesmos, na mesma
+ * ordem). Títulos dos grupos no conteúdo do idioma.
+ */
 export const GRUPOS_INICIANTE: IdYaku[][] = [
   ['riichi', 'tanyao', 'yakuhai', 'pinfu', 'menzen-tsumo'],
-  ['chiitoitsu', 'toitoi', 'sanshoku-doujun', 'ittsuu', 'honitsu', 'chinitsu'],
+  ['iipeikou', 'chiitoitsu', 'toitoi', 'honitsu', 'sanshoku-doujun', 'ittsuu'],
 ]
 
 /** Ordem das abas de categoria (yakumans ficam numa aba própria). */

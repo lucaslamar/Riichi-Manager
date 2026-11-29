@@ -194,8 +194,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**数え役満**は役ではない：役とドラで13翻以上になった手が役満として扱われる。採用しない卓もあり、その場合は三倍満止まり。',
 
   iniciante: [
-    { titulo: 'まず覚えたい1翻役', subtitulo: 'ここから始めよう' },
-    { titulo: '狙いやすい2翻以上の役', subtitulo: '次のステップ' },
+    { titulo: '基本の役', subtitulo: 'まずはここから' },
+    { titulo: '次のステップ', subtitulo: '卓でよく見かける役' },
   ],
 
   ciclosDora: {

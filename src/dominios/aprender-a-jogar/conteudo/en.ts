@@ -637,11 +637,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -663,17 +663,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: 'On its own it makes your hand valid. After declaring, you can no longer change your hand.',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: 'Menzen Tsumo',
-                badge: 'closed only',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: 'Winning by tsumo (with the tile you drew) with a **closed** hand.',
                   },
                 ],
               },
@@ -737,6 +726,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: 'Menzen Tsumo',
+                badge: 'closed only',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: 'Winning by tsumo (with the tile you drew) with a **closed** hand.',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: 'For the next step' },
@@ -760,15 +760,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: 'Chanta',
-                badge: 'open or closed',
+                id: 'chiitoitsu',
+                title: 'Chiitoitsu',
+                badge: 'closed only',
                 blocks: [
                   {
                     type: 'text',
-                    md: 'All groups **and the pair** have a terminal (1 or 9) or an honor. It needs at least one sequence.',
+                    md: "**Seven different pairs**. Along with Kokushi (a yakuman), it is one of the two hands that don't follow the 4 groups + 1 pair formula.",
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: "The pairs must be different: four identical tiles don't count as two pairs.",
+                  },
                 ],
               },
               {
@@ -796,31 +800,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: "Chin'itsu",
+                id: 'sanshoku-doujun',
+                title: 'Sanshoku doujun',
                 badge: 'open or closed',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: 'The whole hand in **one suit**, ==no honors==.',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: 'The ==same sequence== in all three suits.' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: 'Worth 2 han with a closed hand and 1 when open.' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: 'Chiitoitsu',
-                badge: 'closed only',
+                id: 'ittsuu',
+                title: 'Ittsu',
+                badge: 'open or closed',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: "**Seven different pairs**. Along with Kokushi (a yakuman), it is one of the two hands that don't follow the 4 groups + 1 pair formula.",
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: "The pairs must be different: four identical tiles don't count as two pairs.",
-                  },
+                  { type: 'text', md: '**1-2-3, 4-5-6 and 7-8-9** of the same suit: the whole straight.' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: 'Worth 2 han with a closed hand and 1 when open.' },
                 ],
               },
             ],

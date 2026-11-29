@@ -635,11 +635,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -661,17 +661,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: 'Vien jis jau padaro ranką galiojančią. Paskelbus ranka nebegali būti keičiama.',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: 'Menzen Tsumo',
-                badge: 'tik uždara',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: 'Laimėjimas tsumo būdu (su ištrauktu akmeniu) turint **uždarą** ranką.',
                   },
                 ],
               },
@@ -735,6 +724,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: 'Menzen Tsumo',
+                badge: 'tik uždara',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: 'Laimėjimas tsumo būdu (su ištrauktu akmeniu) turint **uždarą** ranką.',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: 'Kitam žingsniui' },
@@ -758,15 +758,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: 'Chanta',
-                badge: 'atvira arba uždara',
+                id: 'chiitoitsu',
+                title: 'Chiitoitsu',
+                badge: 'tik uždara',
                 blocks: [
                   {
                     type: 'text',
-                    md: 'Visose grupėse **ir poroje** yra kraštinis (1 ar 9) arba garbės akmuo. Reikia bent vienos sekos.',
+                    md: '**Septynios skirtingos poros**. Kartu su Kokushi (yakuman) tai viena iš dviejų rankų, nesilaikančių 4 grupių + 1 poros formulės.',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: 'Poros turi būti skirtingos: keturi vienodi akmenys nėra dvi poros.',
+                  },
                 ],
               },
               {
@@ -794,31 +798,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: "Chin'itsu",
+                id: 'sanshoku-doujun',
+                title: 'Sanshoku doujun',
                 badge: 'atvira arba uždara',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: 'Visa ranka iš **vienos rūšies**, ==be garbės akmenų==.',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: '==Ta pati seka== visose trijose rūšyse.' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: 'Su uždara ranka verta 2 han, su atvira – 1.' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: 'Chiitoitsu',
-                badge: 'tik uždara',
+                id: 'ittsuu',
+                title: 'Ittsu',
+                badge: 'atvira arba uždara',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '**Septynios skirtingos poros**. Kartu su Kokushi (yakuman) tai viena iš dviejų rankų, nesilaikančių 4 grupių + 1 poros formulės.',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: 'Poros turi būti skirtingos: keturi vienodi akmenys nėra dvi poros.',
-                  },
+                  { type: 'text', md: '**1-2-3, 4-5-6 ir 7-8-9** tos pačios rūšies: visa seka nuo 1 iki 9.' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: 'Su uždara ranka verta 2 han, su atvira – 1.' },
                 ],
               },
             ],

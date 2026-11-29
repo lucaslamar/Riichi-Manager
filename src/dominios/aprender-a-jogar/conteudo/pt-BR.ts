@@ -646,11 +646,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -672,17 +672,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: 'Sozinho já torna sua mão válida. Depois de declarar, você não pode mais alterar a mão.',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: 'Menzen Tsumo',
-                badge: 'só fechada',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: 'Vencer por tsumo (com a pedra que você comprou) com a mão **fechada**.',
                   },
                 ],
               },
@@ -746,6 +735,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: 'Menzen Tsumo',
+                badge: 'só fechada',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: 'Vencer por tsumo (com a pedra que você comprou) com a mão **fechada**.',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: 'Para o próximo passo' },
@@ -769,15 +769,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: 'Chanta',
-                badge: 'aberta ou fechada',
+                id: 'chiitoitsu',
+                title: 'Chiitoitsu',
+                badge: 'só fechada',
                 blocks: [
                   {
                     type: 'text',
-                    md: 'Todos os grupos **e o par** têm um terminal (1 ou 9) ou uma honra. Precisa ter pelo menos uma sequência.',
+                    md: '**Sete pares** diferentes. Junto com o Kokushi (um yakuman), é uma das duas mãos que não seguem a fórmula de 4 grupos + 1 par.',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: 'Os pares precisam ser diferentes: quatro pedras iguais não contam como dois pares.',
+                  },
                 ],
               },
               {
@@ -805,31 +809,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: "Chin'itsu",
+                id: 'sanshoku-doujun',
+                title: 'Sanshoku doujun',
                 badge: 'aberta ou fechada',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: 'A mão inteira de **um naipe só**, ==sem honras==.',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: 'A ==mesma sequência== nos três naipes.' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: 'Vale 2 han com a mão fechada e 1 com ela aberta.' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: 'Chiitoitsu',
-                badge: 'só fechada',
+                id: 'ittsuu',
+                title: 'Ittsu',
+                badge: 'aberta ou fechada',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '**Sete pares** diferentes. Junto com o Kokushi (um yakuman), é uma das duas mãos que não seguem a fórmula de 4 grupos + 1 par.',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: 'Os pares precisam ser diferentes: quatro pedras iguais não contam como dois pares.',
-                  },
+                  { type: 'text', md: '**1-2-3, 4-5-6 e 7-8-9** do mesmo naipe: a escada inteira.' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: 'Vale 2 han com a mão fechada e 1 com ela aberta.' },
                 ],
               },
             ],

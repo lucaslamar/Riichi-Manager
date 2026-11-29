@@ -143,8 +143,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**Kazoe yakuman** is not a yaku: it is a hand that adds up to 13 han or more (yaku and dora) and counts as a Yakuman. Not every table uses it: without it, the hand stops at Sanbaiman.',
 
   iniciante: [
-    { titulo: 'Essential 1-han yaku', subtitulo: 'Start with these' },
-    { titulo: 'Easy 2+ han yaku', subtitulo: 'For the next step' },
+    { titulo: 'Essential yaku', subtitulo: 'Start with these' },
+    { titulo: 'For the next step', subtitulo: 'They show up a lot at the table' },
   ],
 
   ciclosDora: {

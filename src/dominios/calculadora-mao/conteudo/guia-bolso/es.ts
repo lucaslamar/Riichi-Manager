@@ -147,8 +147,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**Kazoe yakuman** no es un yaku: es la mano que suma 13 han o más (yakus y doras) y pasa a valer un Yakuman. No todas las mesas lo usan: sin él, la mano se queda en Sanbaiman.',
 
   iniciante: [
-    { titulo: 'Yakus esenciales de 1 han', subtitulo: 'Empieza por estos' },
-    { titulo: 'Yakus fáciles de 2+ han', subtitulo: 'Para el siguiente paso' },
+    { titulo: 'Yakus esenciales', subtitulo: 'Empieza por estos' },
+    { titulo: 'Para el siguiente paso', subtitulo: 'Aparecen mucho en la mesa' },
   ],
 
   ciclosDora: {

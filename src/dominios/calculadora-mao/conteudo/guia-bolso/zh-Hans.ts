@@ -129,8 +129,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**累计役满**不是役：役和宝牌加起来达到13番以上的手牌按役满计算。并非所有牌桌都采用；不采用时最多到三倍满。',
 
   iniciante: [
-    { titulo: '必学的1番役', subtitulo: '从这些开始' },
-    { titulo: '容易做的2番以上役', subtitulo: '下一步' },
+    { titulo: '基本役', subtitulo: '先从这些开始' },
+    { titulo: '下一步', subtitulo: '牌桌上很常见' },
   ],
 
   ciclosDora: {

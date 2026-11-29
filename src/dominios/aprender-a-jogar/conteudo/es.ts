@@ -634,11 +634,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -660,17 +660,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: 'Por sí solo ya hace válida tu mano. Después de declararlo, ya no puedes cambiar la mano.',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: 'Menzen Tsumo',
-                badge: 'solo cerrada',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: 'Ganar por tsumo (con la ficha que robaste) con la mano **cerrada**.',
                   },
                 ],
               },
@@ -734,6 +723,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: 'Menzen Tsumo',
+                badge: 'solo cerrada',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: 'Ganar por tsumo (con la ficha que robaste) con la mano **cerrada**.',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: 'Para el siguiente paso' },
@@ -757,15 +757,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: 'Chanta',
-                badge: 'abierta o cerrada',
+                id: 'chiitoitsu',
+                title: 'Chiitoitsu',
+                badge: 'solo cerrada',
                 blocks: [
                   {
                     type: 'text',
-                    md: 'Todos los grupos **y la pareja** tienen un terminal (1 o 9) o un honor. Necesita al menos una secuencia.',
+                    md: '**Siete parejas** diferentes. Junto con el Kokushi (un yakuman), es una de las dos manos que no siguen la fórmula de 4 grupos + 1 pareja.',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: 'Las parejas tienen que ser diferentes: cuatro fichas iguales no cuentan como dos parejas.',
+                  },
                 ],
               },
               {
@@ -793,31 +797,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: "Chin'itsu",
+                id: 'sanshoku-doujun',
+                title: 'Sanshoku doujun',
                 badge: 'abierta o cerrada',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: 'Toda la mano de **un solo palo**, ==sin honores==.',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: 'La ==misma secuencia== en los tres palos.' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: 'Vale 2 han con la mano cerrada y 1 con ella abierta.' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: 'Chiitoitsu',
-                badge: 'solo cerrada',
+                id: 'ittsuu',
+                title: 'Ittsu',
+                badge: 'abierta o cerrada',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '**Siete parejas** diferentes. Junto con el Kokushi (un yakuman), es una de las dos manos que no siguen la fórmula de 4 grupos + 1 pareja.',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: 'Las parejas tienen que ser diferentes: cuatro fichas iguales no cuentan como dos parejas.',
-                  },
+                  { type: 'text', md: '**1-2-3, 4-5-6 y 7-8-9** del mismo palo: la escalera completa.' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: 'Vale 2 han con la mano cerrada y 1 con ella abierta.' },
                 ],
               },
             ],

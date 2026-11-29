@@ -136,8 +136,8 @@ export const conteudo: ConteudoGuiaBolso = {
     '**헤아림 역만**은 역이 아닙니다. 역과 도라를 합쳐 13판 이상인 손패를 역만으로 칩니다. 쓰지 않는 테이블도 있으며, 그 경우 삼배만에서 멈춥니다.',
 
   iniciante: [
-    { titulo: '꼭 알아야 할 1판 역', subtitulo: '여기서 시작하세요' },
-    { titulo: '쉬운 2판 이상 역', subtitulo: '다음 단계' },
+    { titulo: '기본 역', subtitulo: '여기부터 시작' },
+    { titulo: '다음 단계', subtitulo: '테이블에서 자주 나오는 역' },
   ],
 
   ciclosDora: {

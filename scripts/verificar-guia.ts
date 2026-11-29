@@ -11,6 +11,7 @@ import { conteudoKo } from '../src/dominios/aprender-a-jogar/conteudo/ko'
 import { conteudoLt } from '../src/dominios/aprender-a-jogar/conteudo/lt'
 import { conteudoPtBR } from '../src/dominios/aprender-a-jogar/conteudo/pt-BR'
 import { conteudoZhHans } from '../src/dominios/aprender-a-jogar/conteudo/zh-Hans'
+import { GRUPOS_INICIANTE } from '../src/dominios/calculadora-mao/logica/yakus'
 
 /** Campos de texto corrido viram `*`; estes são dados e precisam ser iguais. */
 const DADOS = new Set([
@@ -73,6 +74,22 @@ for (const [idioma, conteudo] of Object.entries({
     erros.push(`${idioma}: referência {{onde:…}} sem trocar`)
   }
 }
+
+// Os cartões de "Yakus para começar" são os da aba Iniciante do Guia de bolso.
+const paginaIniciantes = conteudoPtBR.tutorialParts
+  .flatMap((parte) => parte.modules)
+  .flatMap((modulo) => modulo.pages)
+  .find((pagina) => pagina.id === 'yakus-iniciantes')
+const cartoes = (paginaIniciantes?.blocks ?? []).flatMap((bloco) =>
+  bloco.type === 'cards' ? [bloco.items.map((cartao) => cartao.id)] : [],
+)
+GRUPOS_INICIANTE.forEach((grupo, indice) => {
+  if (JSON.stringify(cartoes[indice]) !== JSON.stringify(grupo)) {
+    erros.push(
+      `yakus-iniciantes, bloco ${indice + 1}: ${String(cartoes[indice])} × GRUPOS_INICIANTE ${grupo}`,
+    )
+  }
+})
 
 if (erros.length) {
   console.error(`Guia com problema (${erros.length}):\n${erros.join('\n')}`)

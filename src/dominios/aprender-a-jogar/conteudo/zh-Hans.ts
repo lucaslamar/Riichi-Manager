@@ -627,11 +627,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -653,17 +653,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: '它本身就能让手牌有效。宣言后就不能再改变手牌。',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: '门前清自摸和',
-                badge: '仅门清',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: '手牌**门清**时，用自己摸到的牌（自摸）和牌。',
                   },
                 ],
               },
@@ -727,6 +716,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: '门前清自摸和',
+                badge: '仅门清',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: '手牌**门清**时，用自己摸到的牌（自摸）和牌。',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: '下一步' },
@@ -750,15 +750,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: '混全带幺九',
-                badge: '可副露',
+                id: 'chiitoitsu',
+                title: '七对子',
+                badge: '仅门清',
                 blocks: [
                   {
                     type: 'text',
-                    md: '所有组**和雀头**都有老头牌（1或9）或字牌。至少要有一组顺子。',
+                    md: '**七组不同的对子**。和国士无双（役满）一样，是两种不遵循4组面子 + 1组雀头公式的手牌之一。',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: '对子必须各不相同：四张相同的牌不算两组对子。',
+                  },
                 ],
               },
               {
@@ -786,31 +790,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: '清一色',
+                id: 'sanshoku-doujun',
+                title: '三色同顺',
                 badge: '可副露',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '整手牌只有**一种花色**，==没有字牌==。',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: '三种花色都有==同样的顺子==。' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: '门清2番，副露1番。' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: '七对子',
-                badge: '仅门清',
+                id: 'ittsuu',
+                title: '一气通贯',
+                badge: '可副露',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '**七组不同的对子**。和国士无双（役满）一样，是两种不遵循4组面子 + 1组雀头公式的手牌之一。',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: '对子必须各不相同：四张相同的牌不算两组对子。',
-                  },
+                  { type: 'text', md: '同一花色的**1-2-3、4-5-6、7-8-9**，从1到9连成一条。' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: '门清2番，副露1番。' },
                 ],
               },
             ],

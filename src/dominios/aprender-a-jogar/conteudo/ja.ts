@@ -630,11 +630,11 @@ const modulos: TutorialModule[] = [
           'yaku:pinfu',
           'ryanmen',
           'yaku:iipeikou',
-          'yaku:chanta',
           'yaku:toitoi',
-          'yaku:chinitsu',
           'yaku:honitsu',
           'yaku:chiitoitsu',
+          'yaku:sanshoku-doujun',
+          'yaku:ittsuu',
         ],
         blocks: [
           {
@@ -656,17 +656,6 @@ const modulos: TutorialModule[] = [
                   {
                     type: 'text',
                     md: 'これだけで和了できます。宣言したあとは手を変えられません。',
-                  },
-                ],
-              },
-              {
-                id: 'menzen-tsumo',
-                title: '門前清自摸和',
-                badge: '門前のみ',
-                blocks: [
-                  {
-                    type: 'text',
-                    md: '**門前**のまま、自分で引いた牌（ツモ）で和了すること。',
                   },
                 ],
               },
@@ -730,6 +719,17 @@ const modulos: TutorialModule[] = [
                   },
                 ],
               },
+              {
+                id: 'menzen-tsumo',
+                title: '門前清自摸和',
+                badge: '門前のみ',
+                blocks: [
+                  {
+                    type: 'text',
+                    md: '**門前**のまま、自分で引いた牌（ツモ）で和了すること。',
+                  },
+                ],
+              },
             ],
           },
           { type: 'heading', text: '次のステップ' },
@@ -753,15 +753,19 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chanta',
-                title: '混全帯幺九',
-                badge: '副露も可',
+                id: 'chiitoitsu',
+                title: '七対子',
+                badge: '門前のみ',
                 blocks: [
                   {
                     type: 'text',
-                    md: 'すべての組**と雀頭**に老頭牌（1か9）か字牌が入っている。順子が1つ以上必要です。',
+                    md: '**異なる7つの対子**。国士無双（役満）と並んで、4面子 + 雀頭の形に従わない2つの手のひとつです。',
                   },
-                  { type: 'hand', mpsz: '123m 789p 999s 111z 77z' },
+                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
+                  {
+                    type: 'tip',
+                    md: '対子はすべて異なる必要があります。同じ牌4枚は2つの対子になりません。',
+                  },
                 ],
               },
               {
@@ -789,31 +793,23 @@ const modulos: TutorialModule[] = [
                 ],
               },
               {
-                id: 'chinitsu',
-                title: '清一色',
+                id: 'sanshoku-doujun',
+                title: '三色同順',
                 badge: '副露も可',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '手全体が**1色**だけで、==字牌なし==。',
-                  },
-                  { type: 'hand', mpsz: '123p 456p 345p 789p 99p' },
+                  { type: 'text', md: '==同じ順子==を3色そろえます。' },
+                  { type: 'hand', mpsz: '234m 234p 234s 678m 55p' },
+                  { type: 'tip', md: '門前で2翻、副露すると1翻。' },
                 ],
               },
               {
-                id: 'chiitoitsu',
-                title: '七対子',
-                badge: '門前のみ',
+                id: 'ittsuu',
+                title: '一気通貫',
+                badge: '副露も可',
                 blocks: [
-                  {
-                    type: 'text',
-                    md: '**異なる7つの対子**。国士無双（役満）と並んで、4面子 + 雀頭の形に従わない2つの手のひとつです。',
-                  },
-                  { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
-                  {
-                    type: 'tip',
-                    md: '対子はすべて異なる必要があります。同じ牌4枚は2つの対子になりません。',
-                  },
+                  { type: 'text', md: '同じ色で**1-2-3、4-5-6、7-8-9**。1から9までひと続きです。' },
+                  { type: 'hand', mpsz: '123p 456p 789p 345s 11z' },
+                  { type: 'tip', md: '門前で2翻、副露すると1翻。' },
                 ],
               },
             ],
