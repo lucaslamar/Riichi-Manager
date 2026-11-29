@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { SELETOR_CAMADAS } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
 import {
   gerarNotacaoCompleta,
   interpretarNotacaoCompleta,
@@ -222,6 +223,29 @@ export default function ConstrutorMao({
     // O texto só acompanha a mão; reagir a `notacao` aqui desfaria o que está sendo digitado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assinaturaMao, entradaPorNotacao])
+
+  // Teclado físico com a grade de pedras à vista: número ou naipe abre o MPSZ e a
+  // mesma tecla é repassada ao campo depois que ele monta, para nada se perder.
+  const podeAbrirNotacaoPeloTeclado =
+    contexto === 'montagem' && !entradaNotacao && !!aoMudarEntradaNotacao && !entradaFixa
+  const abrirNotacaoRef = useRef(abrirNotacao)
+  abrirNotacaoRef.current = abrirNotacao
+  useEffect(() => {
+    if (!podeAbrirNotacaoPeloTeclado) return
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.ctrlKey || evento.metaKey || evento.altKey) return
+      if (!/^[0-9mpsz]$/i.test(evento.key)) return
+      const alvo = evento.target
+      if (alvo instanceof Element && alvo.closest('input, textarea, select, [contenteditable="true"]')) return
+      if (document.querySelector(SELETOR_CAMADAS)) return
+      evento.preventDefault()
+      abrirNotacaoRef.current()
+      const tecla = evento.key
+      window.setTimeout(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: tecla })))
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [podeAbrirNotacaoPeloTeclado])
 
   /**
    * Converte indicadores escolhidos em doras reais para destacar o teclado.
