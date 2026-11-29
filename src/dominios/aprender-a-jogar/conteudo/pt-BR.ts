@@ -917,7 +917,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: 'Honba e empate',
+        title: 'Honba, empate e chombo',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -927,6 +927,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Se o muro acaba sem vencedor, quem não está em tenpai paga 3.000 no total para quem está.',
+          },
+          { type: 'heading', text: 'Multa do chombo' },
+          {
+            type: 'text',
+            md: 'A multa mais comum é pagar um Mangan como num tsumo. Se quem errou é ko, paga 4.000 ao oya e 2.000 a cada um dos outros. Se é o oya, paga 4.000 a cada jogador. Torneios costumam cobrar mais, e mesas casuais podem nem cobrar. Combine antes de jogar.',
           },
         ],
       },
@@ -1151,7 +1156,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: 'Contando pontos, quem não está em tenpai paga quem está. Você vai ver isso em Honba e empate, na {{onde:pontos}}.',
+            md: 'Contando pontos, quem não está em tenpai paga quem está. Você vai ver isso em Honba, empate e chombo, na {{onde:pontos}}.',
           },
         ],
       },
@@ -1213,7 +1218,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: 'Furiten',
     termos: ['furiten'],
     blocks: [
@@ -1405,7 +1410,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: 'A mão é anulada e jogada de novo, com o mesmo número de honba, e quem declarou Riichi nela pega a aposta de volta. A penalidade mais comum é pagar um Mangan como num tsumo. Se quem errou é ko, paga 4.000 ao oya e 2.000 a cada um dos outros. Se é o oya, paga 4.000 a cada jogador. Torneios costumam cobrar mais, e mesas casuais podem nem cobrar. Combine antes de jogar.',
+        md: 'A mão é anulada e jogada de novo, com o mesmo número de honba, e quem declarou Riichi nela pega a aposta de volta.',
+      },
+      {
+        type: 'tip',
+        md: 'Quem erra também paga uma multa. Quanto, você vê na {{onde:pontos}}.',
       },
     ],
   },
@@ -2103,14 +2112,44 @@ export const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Para ir além',
     cover:
-      'Yaku, chombo e honba: as regras do jogo de verdade, ainda sem contar pontos.',
+      'Yaku, furiten, chombo e honba: as regras do jogo de verdade, ainda sem contar pontos.',
     milestone: {
       title: 'Você já pode jogar!',
       md: 'Antes de seguir, ==jogue uma rodada== (um tonpuusen). Por enquanto, sem yaku e sem contar pontos: quem completa a mão ganha, e o Leste passa adiante como você acabou de ver.\nO que você viu até aqui é a **base**. O jogo completo vai além, e os próximos módulos mostram o resto.',
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, 'Chombo e honba', 'O erro que anula a mão e a mão que se repete.'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        'Furiten, chombo e honba',
+        'Quando não dá para vencer por ron, o erro que anula a mão e a mão que se repete.',
+        [
+          {
+            type: 'quiz',
+            question: 'Você espera o 1 ou o 4 de Man e já descartou um 4 de Man. Alguém descarta o 1 de Man. Pode declarar ron?',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: 'Não. O 4 de Man nos seus descartes deixa você em furiten, e o furiten vale para todas as esperas, inclusive o 1.',
+          },
+          {
+            type: 'quiz',
+            question: 'Em furiten, você compra do muro a pedra que completa a mão. Pode vencer?',
+            options: simNao(true),
+            answer: 'Sim. O furiten só impede o ron. Por tsumo você vence normalmente.',
+          },
+          {
+            type: 'quiz',
+            question: 'Você declarou ron, mas a mão não tem nenhum yaku. O que acontece?',
+            options: [
+              { label: 'Vence mesmo assim, valendo só a dora' },
+              { label: 'É chombo: a mão é anulada', correct: true },
+              { label: 'Nada, o jogo segue' },
+            ],
+            answer: 'É chombo. Sem yaku a mão não pode vencer, e declarar vitória assim anula a mão.',
+          },
+        ],
+      ),
     ],
   },
   {

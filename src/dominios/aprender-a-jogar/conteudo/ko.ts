@@ -907,7 +907,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: '본장과 유국',
+        title: '본장, 유국, 촌보',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -917,6 +917,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: '화료한 사람 없이 패산이 다 떨어지면, 노텐인 사람이 텐파이인 사람에게 합계 3,000점을 냅니다.',
+          },
+          { type: 'heading', text: '촌보 벌칙' },
+          {
+            type: 'text',
+            md: '가장 흔한 벌칙은 만관 쯔모만큼 내는 것입니다. 자라면 친에게 4,000점, 다른 자에게 2,000점씩 냅니다. 친이라면 모두에게 4,000점씩 냅니다. 대회에서는 더 무거운 경우가 많고, 가볍게 치는 자리에서는 받지 않기도 합니다. 치기 전에 정해 두세요.',
           },
         ],
       },
@@ -1141,7 +1146,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: '점수를 셀 때는 노텐인 사람이 텐파이인 사람에게 냅니다. {{onde:pontos}}의 본장과 유국에서 봅니다.',
+            md: '점수를 셀 때는 노텐인 사람이 텐파이인 사람에게 냅니다. {{onde:pontos}}의 본장, 유국, 촌보에서 봅니다.',
           },
         ],
       },
@@ -1203,7 +1208,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: '후리텐',
     termos: ['furiten'],
     blocks: [
@@ -1386,7 +1391,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: '그 국은 무효가 되고 같은 본장으로 다시 합니다. 그 국에서 리치한 사람은 공탁을 돌려받습니다. 가장 흔한 벌칙은 만관 쯔모만큼 내는 것입니다. 자라면 친에게 4,000점, 다른 자에게 2,000점씩 냅니다. 친이라면 모두에게 4,000점씩 냅니다. 대회에서는 더 무거운 경우가 많고, 가볍게 치는 자리에서는 받지 않기도 합니다. 치기 전에 정해 두세요.',
+        md: '그 국은 무효가 되고 같은 본장으로 다시 합니다. 그 국에서 리치한 사람은 공탁을 돌려받습니다.',
+      },
+      {
+        type: 'tip',
+        md: '실수한 사람은 벌칙으로 점수도 냅니다. 얼마인지는 {{onde:pontos}}에서 봅니다.',
       },
     ],
   },
@@ -2084,14 +2093,44 @@ export const tutorialParts: TutorialPart[] = [
     number: 2,
     title: '한 걸음 더',
     cover:
-      '역, 촌보, 본장: 점수는 아직 세지 않고 실제 게임의 규칙을.',
+      '역, 후리텐, 촌보, 본장: 점수는 아직 세지 않고 실제 게임의 규칙을.',
     milestone: {
       title: '이제 칠 수 있습니다!',
       md: '계속하기 전에 ==한 판 쳐 보세요==(동풍전). 지금은 역도 점수 계산도 없이: 손패를 완성한 사람이 이기고, 방금 본 대로 동이 넘어갑니다.\n지금까지 본 것은 **기초**입니다. 완전한 게임은 더 넓고, 다음 모듈들이 나머지를 보여 줍니다.',
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, '촌보와 본장', '화료를 무효로 만드는 실수와 반복되는 국.'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        '후리텐, 촌보와 본장',
+        '론으로 화료할 수 없을 때, 화료를 무효로 만드는 실수, 그리고 반복되는 국.',
+        [
+          {
+            type: 'quiz',
+            question: '1만이나 4만을 기다리는데, 이미 4만을 버렸습니다. 누군가 1만을 버렸습니다. 론할 수 있을까요?',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: '아니요. 버림패에 있는 4만 때문에 후리텐이고, 후리텐은 1만을 포함한 모든 대기에 적용됩니다.',
+          },
+          {
+            type: 'quiz',
+            question: '후리텐 상태에서 손패를 완성하는 패를 패산에서 쯔모했습니다. 화료할 수 있을까요?',
+            options: simNao(true),
+            answer: '네. 후리텐은 론만 막습니다. 쯔모라면 평소처럼 화료합니다.',
+          },
+          {
+            type: 'quiz',
+            question: '론을 선언했지만 손패에 역이 하나도 없습니다. 어떻게 될까요?',
+            options: [
+              { label: '그래도 화료, 도라만 계산' },
+              { label: '촌보: 그 국은 무효', correct: true },
+              { label: '아무 일 없이 계속' },
+            ],
+            answer: '촌보입니다. 역이 없으면 화료할 수 없고, 그 상태로 화료를 선언하면 국이 무효가 됩니다.',
+          },
+        ],
+      ),
     ],
   },
   {

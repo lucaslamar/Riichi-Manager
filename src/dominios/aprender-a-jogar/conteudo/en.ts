@@ -908,7 +908,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: 'Honba and draws',
+        title: 'Honba, draws and chombo',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -918,6 +918,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'If the wall runs out with no winner, those not in tenpai pay 3,000 in total to those who are.',
+          },
+          { type: 'heading', text: 'Chombo penalty' },
+          {
+            type: 'text',
+            md: "The most common penalty is paying a Mangan as if it were a tsumo. If the offender is a ko, they pay 4,000 to the oya and 2,000 to each of the others. If it's the oya, they pay 4,000 to each player. Tournaments usually charge more, and casual tables may not charge at all. Agree on it before you play.",
           },
         ],
       },
@@ -1143,7 +1148,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: "When counting points, those not in tenpai pay those who are. You'll see this in Honba and draws, in {{onde:pontos}}.",
+            md: "When counting points, those not in tenpai pay those who are. You'll see this in Honba, draws and chombo, in {{onde:pontos}}.",
           },
         ],
       },
@@ -1205,7 +1210,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: 'Furiten',
     termos: ['furiten'],
     blocks: [
@@ -1398,7 +1403,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: 'The hand is voided and replayed with the same honba count, and anyone who declared Riichi in it takes their bet back. The most common penalty is paying a Mangan as if it were a tsumo. If the offender is a ko, they pay 4,000 to the oya and 2,000 to each of the others. If it\'s the oya, they pay 4,000 to each player. Tournaments usually charge more, and casual tables may not charge at all. Agree on it before you play.',
+        md: 'The hand is voided and replayed with the same honba count, and anyone who declared Riichi in it takes their bet back.',
+      },
+      {
+        type: 'tip',
+        md: "The offender also pays a penalty. How much, you'll see in {{onde:pontos}}.",
       },
     ],
   },
@@ -2096,14 +2105,44 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Going further',
     cover:
-      'Yaku, chombo and honba: the rules of the real game, still without counting points.',
+      'Yaku, furiten, chombo and honba: the rules of the real game, still without counting points.',
     milestone: {
       title: 'You can play now!',
       md: "Before moving on, ==play a round== (a tonpuusen). For now, with no yaku and no point counting: whoever completes a hand wins, and East passes on as you just saw.\nWhat you've seen so far is the **foundation**. The full game goes further, and the next modules show the rest.",
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, 'Chombo and honba', 'The mistake that voids a hand and the hand that repeats.'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        'Furiten, chombo and honba',
+        "When you can't win by ron, the mistake that voids a hand and the hand that repeats.",
+        [
+          {
+            type: 'quiz',
+            question: 'You are waiting on the 1 or 4 of Man and have already discarded a 4 of Man. Someone discards the 1 of Man. Can you declare ron?',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: 'No. The 4 of Man in your discards puts you in furiten, and furiten applies to all your waits, including the 1.',
+          },
+          {
+            type: 'quiz',
+            question: 'In furiten, you draw the tile that completes your hand from the wall. Can you win?',
+            options: simNao(true),
+            answer: 'Yes. Furiten only stops ron. By tsumo you win as usual.',
+          },
+          {
+            type: 'quiz',
+            question: 'You declared ron, but the hand has no yaku. What happens?',
+            options: [
+              { label: 'You win anyway, worth only the dora' },
+              { label: "It's chombo: the hand is voided", correct: true },
+              { label: 'Nothing, play goes on' },
+            ],
+            answer: "It's chombo. Without yaku the hand can't win, and declaring a win like that voids the hand.",
+          },
+        ],
+      ),
     ],
   },
   {

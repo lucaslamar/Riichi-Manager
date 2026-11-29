@@ -906,7 +906,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: 'Honba ir lygiosios',
+        title: 'Honba, lygiosios ir chombo',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -916,6 +916,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Jei siena baigiasi be laimėtojo, ne tenpai žaidėjai iš viso sumoka 3 000 tenpai žaidėjams.',
+          },
+          { type: 'heading', text: 'Chombo bauda' },
+          {
+            type: 'text',
+            md: 'Dažniausia bauda yra sumokėti Mangan kaip per tsumo. Jei suklydo ko, jis moka 4 000 oya ir po 2 000 kitiems. Jei suklydo oya, jis moka po 4 000 kiekvienam. Turnyruose bauda paprastai didesnė, o laisvai žaidžiant jos gali ir nebūti. Susitarkite prieš žaisdami.',
           },
         ],
       },
@@ -1141,7 +1146,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: 'Skaičiuojant taškus, ne tenpai žaidėjai moka tenpai žaidėjams. Žr. „Honba ir lygiosios“, {{onde:pontos}}.',
+            md: 'Skaičiuojant taškus, ne tenpai žaidėjai moka tenpai žaidėjams. Žr. „Honba, lygiosios ir chombo“, {{onde:pontos}}.',
           },
         ],
       },
@@ -1202,7 +1207,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: 'Furiten',
     termos: ['furiten'],
     blocks: [
@@ -1393,7 +1398,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: 'Ranka panaikinama ir žaidžiama iš naujo su tuo pačiu honba skaičiumi, o kas joje paskelbė Riichi, atsiima statymą. Dažniausia bauda yra sumokėti Mangan kaip per tsumo. Jei suklydo ko, jis moka 4 000 oya ir po 2 000 kitiems. Jei suklydo oya, jis moka po 4 000 kiekvienam. Turnyruose bauda paprastai didesnė, o laisvai žaidžiant jos gali ir nebūti. Susitarkite prieš žaisdami.',
+        md: 'Ranka panaikinama ir žaidžiama iš naujo su tuo pačiu honba skaičiumi, o kas joje paskelbė Riichi, atsiima statymą.',
+      },
+      {
+        type: 'tip',
+        md: 'Suklydęs žaidėjas dar ir moka baudą. Kiek – pamatysite {{onde:pontos}}.',
       },
     ],
   },
@@ -2091,14 +2100,44 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Toliau',
     cover:
-      'Yaku, chombo ir honba: tikro žaidimo taisyklės, dar neskaičiuojant taškų.',
+      'Yaku, furiten, chombo ir honba: tikro žaidimo taisyklės, dar neskaičiuojant taškų.',
     milestone: {
       title: 'Jau galite žaisti!',
       md: 'Prieš tęsdami ==sužaiskite raundą== (tonpuusen). Kol kas be yaku ir neskaičiuojant taškų: laimi užbaigęs ranką, o Rytai pereina taip, kaip ką tik matėte.\nTai, ką matėte iki šiol, yra **pagrindas**. Visas žaidimas yra platesnis, o kiti moduliai parodo likusią dalį.',
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, 'Chombo ir honba', 'Klaida, kuri panaikina ranką, ir ranka, kuri kartojasi.'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        'Furiten, chombo ir honba',
+        'Kada negalima laimėti ron būdu, klaida, kuri panaikina ranką, ir ranka, kuri kartojasi.',
+        [
+          {
+            type: 'quiz',
+            question: 'Laukiate Man 1 arba 4 ir jau išmetėte Man 4. Kažkas išmeta Man 1. Ar galite skelbti ron?',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: 'Ne. Man 4 tarp jūsų išmestų akmenų sukelia furiten, o furiten galioja visiems laukiamiems akmenims, įskaitant 1.',
+          },
+          {
+            type: 'quiz',
+            question: 'Esant furiten, iš sienos ištraukiate akmenį, kuris užbaigia ranką. Ar galite laimėti?',
+            options: simNao(true),
+            answer: 'Taip. Furiten draudžia tik ron. Tsumo būdu laimite kaip įprasta.',
+          },
+          {
+            type: 'quiz',
+            question: 'Paskelbėte ron, bet ranka neturi nė vieno yaku. Kas nutinka?',
+            options: [
+              { label: 'Laimite vis tiek, skaičiuojant tik dora' },
+              { label: 'Tai chombo: ranka panaikinama', correct: true },
+              { label: 'Nieko, žaidimas tęsiasi' },
+            ],
+            answer: 'Tai chombo. Be yaku ranka negali laimėti, o paskelbus pergalę taip ranka panaikinama.',
+          },
+        ],
+      ),
     ],
   },
   {

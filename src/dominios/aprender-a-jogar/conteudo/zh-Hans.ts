@@ -897,7 +897,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: '本场和流局',
+        title: '本场、流局和错和',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -907,6 +907,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: '如果牌山摸完没有人和牌，没听牌的人一共付3,000点给听牌的人。',
+          },
+          { type: 'heading', text: '错和的罚则' },
+          {
+            type: 'text',
+            md: '最常见的罚则是按满贯自摸支付。犯规的是闲家，就付给庄家4,000点、其他闲家各2,000点。犯规的是庄家，就付给每人4,000点。比赛通常罚得更重，休闲牌局也可以不罚。开始前先约定好。',
           },
         ],
       },
@@ -1130,7 +1135,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: '计点时，没听牌的人付给听牌的人。这会在{{onde:pontos}}的“本场和流局”中介绍。',
+            md: '计点时，没听牌的人付给听牌的人。这会在{{onde:pontos}}的“本场、流局和错和”中介绍。',
           },
         ],
       },
@@ -1190,7 +1195,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: '振听',
     termos: ['furiten'],
     blocks: [
@@ -1365,7 +1370,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: '这一局作废并重打，本场数不变，在这一局立直的人拿回押注。最常见的罚则是按满贯自摸支付。犯规的是闲家，就付给庄家4,000点、其他闲家各2,000点。犯规的是庄家，就付给每人4,000点。比赛通常罚得更重，休闲牌局也可以不罚。开始前先约定好。',
+        md: '这一局作废并重打，本场数不变，在这一局立直的人拿回押注。',
+      },
+      {
+        type: 'tip',
+        md: '犯规的人还要付罚分。多少，你会在{{onde:pontos}}中看到。',
       },
     ],
   },
@@ -2063,14 +2072,44 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: '更进一步',
     cover:
-      '役、错和与本场：真正的游戏规则，但还不计点数。',
+      '役、振听、错和与本场：真正的游戏规则，但还不计点数。',
     milestone: {
       title: '你已经可以玩了！',
       md: '继续之前，先==玩一局==（东风战）。现在不用役，也不计点数：谁先完成手牌谁赢，东按你刚看到的方式传下去。\n到这里是**基础**。完整的游戏还有更多，接下来的模块会介绍其余内容。',
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, '错和与本场', '让手牌作废的失误，以及重复的一局。'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        '振听、错和与本场',
+        '不能荣和的时候、让手牌作废的失误，以及重复的一局。',
+        [
+          {
+            type: 'quiz',
+            question: '你听万子1或4，并且已经打出过一张万子4。有人打出万子1。可以荣和吗？',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: '不可以。你的牌河里有万子4，所以你处于振听，而振听对所有听牌都有效，包括1。',
+          },
+          {
+            type: 'quiz',
+            question: '振听时，你从牌山摸到了和牌的那张牌。可以和牌吗？',
+            options: simNao(true),
+            answer: '可以。振听只禁止荣和。自摸照常可以和牌。',
+          },
+          {
+            type: 'quiz',
+            question: '你宣布荣和，但手牌没有任何役。会怎样？',
+            options: [
+              { label: '照样和牌，只算宝牌' },
+              { label: '是错和：这一局作废', correct: true },
+              { label: '什么都不会发生，继续打' },
+            ],
+            answer: '是错和。没有役就不能和牌，这样宣布和牌会让这一局作废。',
+          },
+        ],
+      ),
     ],
   },
   {

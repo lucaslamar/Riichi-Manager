@@ -905,7 +905,7 @@ const modulos: TutorialModule[] = [
       {
         id: 'honba-empate',
         number: '8.6',
-        title: 'Honba y empate',
+        title: 'Honba, empate y chombo',
         termos: ['honba', 'empate'],
         blocks: [
           {
@@ -915,6 +915,11 @@ const modulos: TutorialModule[] = [
           {
             type: 'text',
             md: 'Si el muro se acaba sin ganador, quien no está en tenpai paga 3.000 en total a quien sí lo está.',
+          },
+          { type: 'heading', text: 'Multa del chombo' },
+          {
+            type: 'text',
+            md: 'La penalización más común es pagar un Mangan como en un tsumo. Si quien se equivocó es ko, paga 4.000 al oya y 2.000 a cada uno de los otros. Si es el oya, paga 4.000 a cada jugador. Los torneos suelen cobrar más, y las mesas casuales pueden no cobrar nada. Acuérdenlo antes de jugar.',
           },
         ],
       },
@@ -1140,7 +1145,7 @@ const modulos: TutorialModule[] = [
           },
           {
             type: 'tip',
-            md: 'Contando puntos, quien no está en tenpai le paga a quien sí. Lo verás en Honba y empate, en {{onde:pontos}}.',
+            md: 'Contando puntos, quien no está en tenpai le paga a quien sí. Lo verás en Honba, empate y chombo, en {{onde:pontos}}.',
           },
         ],
       },
@@ -1202,7 +1207,7 @@ const modulos: TutorialModule[] = [
 const topicosRegras: TopicoRegras[] = [
   {
     id: 'furiten',
-    section: 'regras',
+    section: 'chombo-honba',
     title: 'Furiten',
     termos: ['furiten'],
     blocks: [
@@ -1395,7 +1400,11 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'text',
-        md: 'La mano se anula y se juega de nuevo, con el mismo número de honba, y quien declaró Riichi en ella recupera su apuesta. La penalización más común es pagar un Mangan como en un tsumo. Si quien se equivocó es ko, paga 4.000 al oya y 2.000 a cada uno de los otros. Si es el oya, paga 4.000 a cada jugador. Los torneos suelen cobrar más, y las mesas casuales pueden no cobrar nada. Acuérdenlo antes de jugar.',
+        md: 'La mano se anula y se juega de nuevo, con el mismo número de honba, y quien declaró Riichi en ella recupera su apuesta.',
+      },
+      {
+        type: 'tip',
+        md: 'Quien se equivoca también paga una multa. Cuánto, lo verás en {{onde:pontos}}.',
       },
     ],
   },
@@ -2093,14 +2102,44 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Para ir más allá',
     cover:
-      'Yaku, chombo y honba: las reglas del juego de verdad, todavía sin contar puntos.',
+      'Yaku, furiten, chombo y honba: las reglas del juego de verdad, todavía sin contar puntos.',
     milestone: {
       title: '¡Ya puedes jugar!',
       md: 'Antes de seguir, ==juega una ronda== (un tonpuusen). Por ahora, sin yaku y sin contar puntos: quien completa la mano gana, y el Este pasa como acabas de ver.\nLo que viste hasta aquí es la **base**. El juego completo va más allá, y los próximos módulos muestran el resto.',
     },
     modules: [
       modulo('yakus'),
-      moduloRegras('chombo-honba', 7, 'Chombo y honba', 'El error que anula la mano y la mano que se repite.'),
+      moduloRegras(
+        'chombo-honba',
+        7,
+        'Furiten, chombo y honba',
+        'Cuándo no se puede ganar por ron, el error que anula la mano y la mano que se repite.',
+        [
+          {
+            type: 'quiz',
+            question: 'Esperas el 1 o el 4 de Man y ya descartaste un 4 de Man. Alguien descarta el 1 de Man. ¿Puedes declarar ron?',
+            hand: '23m 456p 789s 111z 55p',
+            options: simNao(false),
+            answer: 'No. El 4 de Man en tus descartes te deja en furiten, y el furiten vale para todas las esperas, incluido el 1.',
+          },
+          {
+            type: 'quiz',
+            question: 'En furiten, robas del muro la ficha que completa la mano. ¿Puedes ganar?',
+            options: simNao(true),
+            answer: 'Sí. El furiten solo impide el ron. Por tsumo ganas normalmente.',
+          },
+          {
+            type: 'quiz',
+            question: 'Declaraste ron, pero la mano no tiene ningún yaku. ¿Qué pasa?',
+            options: [
+              { label: 'Ganas igual, valiendo solo la dora' },
+              { label: 'Es chombo: la mano se anula', correct: true },
+              { label: 'Nada, el juego sigue' },
+            ],
+            answer: 'Es chombo. Sin yaku la mano no puede ganar, y declarar victoria así anula la mano.',
+          },
+        ],
+      ),
     ],
   },
   {
