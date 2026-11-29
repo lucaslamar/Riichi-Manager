@@ -1,0 +1,122 @@
+/*
+ * iPads de 10.2" a 11" (810–834px em pé, 1080–1210px deitado).
+ * As faixas deixam de fora o iPad mini (744) e o iPad Pro 13" (1032), que são
+ * referências travadas: nada aqui pode alcançar essas larguras.
+ * O :root repetido vence as regras de cada domínio, que carregam depois.
+ */
+
+/* ─── Deitado (a altura deixa o mini, 1133×744, de fora) ──────────────── */
+@media (min-width: 1060px) and (max-width: 1220px) and (min-height: 780px) and (max-height: 860px) and (orientation: landscape) {
+  :root:root .modal {
+    max-height: min(
+      var(--modal-altura, 100dvh),
+      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px),
+      100%
+    );
+  }
+
+  :root:root:root:root .cfg-opcoes button {
+    padding-inline: 4px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Em pé ─────────────────────────────────────────────────────────────── */
+@media (min-width: 800px) and (max-width: 860px) and (orientation: portrait) {
+  /* A barra inferior soma a área do indicador de início (~20px no iPad).
+     Sem isso, o que se apoia nela (Iniciar mesa, rodapés, mesa) fica atrás dela. */
+  :root:root {
+    --altura-barra-inferior: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Estes já somavam a área segura por conta própria: não contar duas vezes. */
+  :root:root .guia-aprender--capa .guia-palco {
+    padding-bottom: var(--altura-barra-inferior);
+  }
+
+  :root:root .pagina-regras {
+    padding-bottom: calc(var(--altura-barra-inferior) + 16px);
+  }
+
+  :root:root .trn-seguido-fixo {
+    bottom: calc(var(--altura-barra-inferior) + 6px);
+  }
+
+  /* Aviso de instalar: acima da barra e da dica da mesa, centralizado, e some
+     quando uma folha abre. */
+  :root:root .mesa-sugestao-instalar {
+    right: 0;
+    bottom: calc(var(--altura-barra-inferior) + 88px);
+    left: 0;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  body:has(.modal-fundo) .mesa-sugestao-instalar {
+    display: none;
+  }
+
+  /* Folhas: cabem na altura visível (sem a área segura) e rolam por dentro. */
+  :root:root .modal {
+    max-height: min(
+      var(--modal-altura, 100dvh),
+      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px),
+      100%
+    );
+  }
+
+  :root:root .modal.folha-cfg {
+    max-width: 640px;
+  }
+
+  /* Opções lado a lado (timer, pedras, tema): o texto de 17px do tablet cortava
+     "Desligado" na folha da mesa. */
+  :root:root:root:root .cfg-opcoes button {
+    padding-inline: 4px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  /* Mesa da partida até ~15% maior: o feltro segue limitado pela altura livre. */
+  :root:root .mesa-tela:not(.mesa-tela--simples) {
+    width: min(100%, 680px);
+  }
+
+  /* Nova partida: os quatro assentos não empurram o Iniciar para fora da tela. */
+  :root:root .ptd-assentos {
+    max-height: min(560px, 45dvh);
+  }
+  /* Han e Fu: controles mais baixos e resultado do tamanho do conteúdo. */
+  :root:root .controle-han-fu {
+    min-height: 0;
+    gap: 4px;
+    padding-block: 10px;
+  }
+
+  :root:root .resultado-han-fu {
+    grid-row: 1;
+    align-self: start;
+    min-height: 0;
+  }
+
+  /* Honba sobe para baixo do resultado e libera altura para a tabela. */
+  :root:root .controle-honba-linha-han-fu {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  /* Calculadora de Mão: pedras maiores, 10 por linha na largura toda. */
+  :root:root .construtor-mao-montagem .teclado-pedras {
+    --largura-pedra: 75px;
+    --gap-pedra: 3px;
+  }
+
+  /* Tabela rápida: Ron e Tsumo lado a lado em cada célula. */
+  :root:root .pagamentos-referencia-han-fu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+}

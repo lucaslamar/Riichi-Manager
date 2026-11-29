@@ -34,6 +34,7 @@
 - react-dom na versão ^18.2.0
 - riichi na versão github:1Computer1/riichi
 - use-immer na versão ^0.9.0
+- @playwright/test na versão ^1.49.1
 - @types/d3-force na versão ^3.0.10
 - @types/node na versão ^25.6.2
 - @types/qrcode na versão ^1.5.6

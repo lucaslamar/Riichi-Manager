@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+### Corrigido
+
+- **iPads de 10.2" a 11"**: Iniciar mesa, o rodapé do Registrar partida finalizada e os botões da mesa não ficam mais atrás da barra de abas. As folhas de Configurações e da Mesa cabem na tela e rolam por dentro, e "Desligado" no timer não é mais cortado. A Han e Fu mostra o resultado do tamanho do valor, o Honba ao lado de Han e Fu e quatro linhas da Tabela rápida, com Ron e Tsumo lado a lado. As pedras da Calculadora de Mão e a mesa da partida ficaram maiores. O aviso de instalar fica acima da dica da mesa e some quando uma folha abre.
+
 ### Adicionado
 
 - **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, e os créditos pedidos pela licença CC BY-NC 3.0. Tocar na capa, com o selo do GitHub, abre o GitHub da edição. No Aprender a capa vem grande, com o QR impresso na área branca dela, e a página aparece no índice depois do Quiz da Estratégia. No Guia de bolso não há QR.

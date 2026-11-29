@@ -9,6 +9,7 @@
 @import './dominios/calculadoras/index.css';
 @import './responsivo.css';
 @import './textos-tablet.css';
+@import './ipad-11.css';
 @import '../../tema/tema-escuro.css';
 @import '../../tema/tema-claro.css';
 @import '../../tema/tema-azul.css';

@@ -1,6 +1,6 @@
 {
   "name": "riichi-manager",
-  "version": "7.12.0",
+  "version": "7.12.1",
   "private": true,
   "type": "module",
   "description": "Um app feito para ajudar jogadores e clubes de Riichi Mahjong a calcular mãos, organizar partidas e testar ideias de torneio, levando Riichi Mahjong para todos.",
@@ -51,7 +51,8 @@
     "test:forma": "tsx scripts/verificar-forma.ts",
     "test:fan-mcr": "tsx scripts/verificar-fan-mcr.ts",
     "test:placar-mcr": "tsx scripts/verificar-placar-mcr.ts",
-    "test:tutorial-mcr": "tsx scripts/verificar-tutorial-mcr.ts"
+    "test:tutorial-mcr": "tsx scripts/verificar-tutorial-mcr.ts",
+    "test:ipad": "playwright test"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.5.2",
@@ -67,6 +68,7 @@
     "use-immer": "^0.9.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
     "@types/d3-force": "^3.0.10",
     "@types/node": "^25.6.2",
     "@types/qrcode": "^1.5.6",

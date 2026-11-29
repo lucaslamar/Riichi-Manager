@@ -47,6 +47,34 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 - Ranking a partir de 768px, em pé ou deitado: uma linha por jogador, com as métricas em colunas alinhadas. A tabela do torneio vai até 960px.
 - Controle escondido numa largura precisa existir em outro lugar dela (o Guia de bolso sumia no PC).
 
+### iPads de 10.2" a 11" (7.12.1)
+
+Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais comum nas mesas de clube) quebrou sem ninguém ver. Ajustes em `estilos/ipad-11.css`.
+
+| Aparelho | Em pé | Deitado | Situação |
+|---|---|---|---|
+| iPad mini 6/7 (8.3") | 744×1133 | 1133×744 | referência travada |
+| iPad 9ª geração (10.2") | 810×1080 | 1080×810 | ajustado |
+| iPad 10ª/11ª geração (10.9"/11") | 820×1180 | 1180×820 | ajustado |
+| iPad Air 11" (M2/M3) | 820×1180 | 1180×820 | ajustado |
+| iPad Pro 11" (M1/M2) | 834×1194 | 1194×834 | ajustado |
+| iPad Pro 11" (M4) | 834×1210 | 1210×834 | ajustado |
+| iPad Air 13" | 1024×1366 | 1366×1024 | conferir |
+| iPad Pro 13" (M4) | 1032×1376 | 1376×1032 | referência travada |
+
+- Altura visível real, em 820×1180 em pé: Safari (abas compactas) ~1080, Chrome do iPadOS ~1030, app instalado ~1156. **820×1030 é o piso**: toda ação principal aparece inteira nela.
+- Faixas: em pé `(min-width: 800px) and (max-width: 860px) and (orientation: portrait)`. Deitado `(min-width: 1060px) and (max-width: 1220px) and (min-height: 780px) and (max-height: 860px) and (orientation: landscape)`. A altura deixa de fora o mini deitado (1133×744), que cai na mesma largura.
+- iPad mini e Pro 13 não podem mudar: compare com as capturas de referência antes de commitar (`npm run test:ipad`).
+- No iPad, a barra inferior soma a área do indicador de início (~20px). Na faixa de 11" em pé, `--altura-barra-inferior` já inclui `env(safe-area-inset-bottom)`. Sem isso, Iniciar mesa, o rodapé do Registrar e a mesa ficavam atrás da barra no aparelho, mesmo certos no simulador (que não tem área segura).
+- Folhas: altura máxima pela altura visível menos as áreas seguras e 32px, com rolagem interna. Configurações com até 640px de largura.
+- Opções lado a lado (timer, tema, pedras) nunca cortam texto: 15px e `nowrap` nessa faixa.
+- Aviso de instalar na mesa: acima da barra e da dica, com até 520px, centralizado, e some com uma folha aberta.
+- Han e Fu em pé: resultado do tamanho do conteúdo, Honba embaixo dele, Ron e Tsumo lado a lado nas células da Tabela rápida. Quatro linhas da tabela à vista em 820×1030.
+- Calculadora de Mão em pé: pedras de 75px (10 por linha na largura toda). 80px não cabe com 10 por linha em 820px. A área da mão continua ocupando o que sobra, com o teclado preso embaixo, ao alcance do polegar.
+- Mesa da partida em pé até 620px (+16%), limitada pela altura livre. Assentos da Nova partida com até 45% da altura visível.
+- Toque: 44×44pt no mínimo, como no resto do app.
+- Split View (678, 507 e 375px) cai no layout de tablet estreito ou de celular, sem rolagem lateral.
+
 ## Seleção de pedras
 
 - Não escolhida não é desabilitada: a pedra fica com a aparência cheia (opacidade, face e cor das Pedras). Escolhida ganha só um contorno por sombra na cor `--cor-destaque` (a do botão Gang, rosa no tema escuro), com `aria-pressed` e sem mudar de tamanho. No Alto contraste o contorno engrossa. O foco fica por fora dele. Exemplo: Flores e Estações do MCR.

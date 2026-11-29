@@ -37,6 +37,11 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - O sorteio mitigado (custos, ventos, tentativas) fica em `src/compartilhado/sorteio/`, usado pelo Torneio e pelo Clube. Não crie custo por formato nem por tela.
 - Antes de oferecer "sortear de novo", confirme que o resultado pode mudar (sorteio, e não classificação ou grade pronta).
 - Texto novo entra nos 7 idiomas: o `test:i18n` falha se faltar uma chave.
+- Altura de tela e de folha usa `dvh`, nunca `vh`: no iPad e no celular, `100vh` é maior que a área visível com a barra do navegador. Troque só em contêineres de tela e folhas, não em busca e troca global.
+- Ação principal presa embaixo: `position: fixed` (ou `sticky`) com `bottom: var(--altura-barra-inferior)` e fundo sólido. Na faixa de iPad 11" a variável já soma a área segura. Fora dela, some `env(safe-area-inset-bottom)` uma vez só.
+- Folha com conteúdo longo: cabeçalho fixo e corpo com `overflow-y: auto` e `overscroll-behavior: contain`, com altura máxima pela altura visível.
+- Aviso passageiro (como o de instalar) fica acima da barra inferior e das dicas, nunca por cima de botão principal, e some quando uma folha abre.
+- Ajuste para uma classe de iPad entra numa faixa de media query própria, que não alcance as referências travadas (iPad mini e Pro 13). Nada de detectar aparelho pelo navegador.
 
 ## Modos de jogo
 

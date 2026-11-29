@@ -174,6 +174,8 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 
 ## Privacidade e acessibilidade
 
+Os iPads de 10.2" a 11" são os aparelhos mais comuns nas mesas de clube. Toda ação da mesa (Iniciar, Descarte, Tsumo, Registrar) precisa ficar à vista neles, em pé, inclusive no Chrome, que deixa a menor altura visível.
+
 Na checagem de furiten da mesa, as esperas são informação privada do jogador. Não as anuncie automaticamente ou exponha à mesa. O modo falado ainda não está implementado; suas possíveis funcionalidades não são regras atuais. Consulte [acessibilidade](../docs/acessibilidade.md).
 
 ## Modo Chinês (MCR / Guobiao)
