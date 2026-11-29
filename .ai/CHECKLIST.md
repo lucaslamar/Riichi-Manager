@@ -14,7 +14,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 
 - Partidas, ranking e clubes: `npm run test:partida`, `npm run test:ranking` e `npm run test:clube`.
 - Torneios e formatos: `npm run test:torneio` e `npm run test:formatos`.
-- Sorteio e grade: `npm run test:formatos` (8, 12, 16 e Sanma de 9), `npm run test:grades` (todas as grades All Leste de 8 a 172: cada um uma vez por rodada e uma vez em cada vento, duplas repetidas no mínimo, tempo) e `npm run test:clube`. Ao refazer as grades prontas, rode `npm run gerar:grades` e depois `npm run test:grades`. Ao mexer na busca, meça o tempo de 8 a 172 jogadores: no PC ficou abaixo de 100 ms por rodada.
+- Sorteio e grade: `npm run test:formatos` (8, 12, 16 e Sanma de 9), `npm run test:sorteio-temporada` (Brasileirão: noite no mínimo e temporada mais equilibrada), `npm run test:grades` (todas as grades All Leste de 8 a 172: cada um uma vez por rodada e uma vez em cada vento, duplas repetidas no mínimo, tempo) e `npm run test:clube`. Ao refazer as grades prontas, rode `npm run gerar:grades` e depois `npm run test:grades`. Ao mexer na busca, meça o tempo de 8 a 172 jogadores: no PC ficou abaixo de 100 ms por rodada.
 - Ranking do torneio: `npm run test:torneio` (setas, confirmação e placares MCR convertidos). Confira as cores das setas no navegador.
 - Distância para o pódio e relatórios da disputa: `npm run test:distancia-podio`. No navegador, leia o QR da imagem gerada (jsqr) e confira os dois temas.
 - Premiação: `npm run test:premiacao`. WO, remontagem e atraso: `npm run test:wo`, e confira que o WO não entra no histórico nem no Ranking geral.
