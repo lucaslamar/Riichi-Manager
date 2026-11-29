@@ -75,7 +75,7 @@ export const conteudo: ConteudoGuiaBolso = {
     chiitoitsu: {
       nome: 'Septynios poros',
       descricao:
-        'Lygiai 7 poros, tik su uždara ranka. Atminkite, kad dvi vienodos poros nesiskaičiuoja.',
+        'Septynios skirtingos poros. Tik uždara ranka. Keturi vienodi akmenys nesiskaičiuoja kaip dvi poros.',
       dica: 'Verta bandyti, kai pradinėje rankoje jau yra 4 poros. Geriausia pradėti nuo 5. Priklausomai nuo rankos, gali būti geriau siekti Toitoi.',
     },
     toitoi: { nome: 'Vien trejetai', descricao: '4 trejetai (arba ketvertai) + 1 pora.' },
@@ -233,7 +233,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: 'Rankos sudėtis',
-      intro: 'Įprasta ranka turi 4 grupes (sekas ar trejetus) + 1 porą.',
+      intro: 'Įprasta ranka turi 4 grupes (sekas ar trejetus) + 1 porą. Šios formulės nesilaiko tik Chiitoitsu ir Kokushi.',
       rotulosExemplo: ['Seka', 'Seka', 'Trejetas', 'Trejetas', 'Pora'],
       itens: {
         sequencia: {

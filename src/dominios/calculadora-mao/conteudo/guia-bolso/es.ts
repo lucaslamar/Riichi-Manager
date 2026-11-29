@@ -75,7 +75,7 @@ export const conteudo: ConteudoGuiaBolso = {
     chiitoitsu: {
       nome: 'Siete parejas',
       descricao:
-        'Exactamente 7 parejas, solo vale si la mano está cerrada. Recuerda que dos parejas iguales no cuentan.',
+        'Siete parejas diferentes. Solo mano cerrada. Cuatro fichas iguales no cuentan como dos parejas.',
       dica: 'Vale la pena intentarlo cuando la mano inicial ya tiene 4 parejas. Lo ideal es empezar con 5. Según la mano, puede ser mejor ir a Toitoi.',
     },
     toitoi: { nome: 'Todo tríos', descricao: '4 tríos (o cuartetos) + 1 pareja.' },
@@ -217,7 +217,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: 'Formación de la mano',
-      intro: 'La mano común tiene 4 grupos (secuencias o tríos) + 1 pareja.',
+      intro: 'La mano común tiene 4 grupos (secuencias o tríos) + 1 pareja. Solo el Chiitoitsu y el Kokushi se salen de esta fórmula.',
       rotulosExemplo: ['Secuencia', 'Secuencia', 'Trío', 'Trío', 'Pareja'],
       itens: {
         sequencia: {

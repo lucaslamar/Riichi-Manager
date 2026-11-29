@@ -775,7 +775,7 @@ const modulos: TutorialModule[] = [
                 blocks: [
                   {
                     type: 'text',
-                    md: '**Sete pares** diferentes. É a única mão que não segue a fórmula de 4 grupos + 1 par.',
+                    md: '**Sete pares** diferentes. Junto com o Kokushi (um yakuman), é uma das duas mãos que não seguem a fórmula de 4 grupos + 1 par.',
                   },
                   { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
                   {

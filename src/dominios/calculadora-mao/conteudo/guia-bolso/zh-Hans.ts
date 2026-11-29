@@ -74,7 +74,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     chiitoitsu: {
       titulo: '七对子',
-      descricao: '正好7组对子，仅限门清。注意两组相同的对子不算。',
+      descricao: '七组不同的对子。仅限门清。四张相同的牌不算两组对子。',
       dica: '起手已有4组对子时值得一试，最好有5组。视手牌而定，有时做对对和更好。',
     },
     toitoi: { titulo: '对对和', descricao: '4组刻子（或杠子）+ 1组雀头。' },
@@ -196,7 +196,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: '手牌构成',
-      intro: '一般的和牌型是4组面子（顺子或刻子）+ 1组雀头。',
+      intro: '一般的和牌型是4组面子（顺子或刻子）+ 1组雀头。只有七对子和国士无双不符合这个公式。',
       rotulosExemplo: ['顺子', '顺子', '刻子', '刻子', '雀头'],
       itens: {
         sequencia: {

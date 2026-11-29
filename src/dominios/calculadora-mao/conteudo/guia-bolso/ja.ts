@@ -90,7 +90,7 @@ export const conteudo: ConteudoGuiaBolso = {
     chiitoitsu: {
       titulo: '七対子',
       nome: 'チートイツ',
-      descricao: 'ちょうど7組の対子。門前のみ。同じ対子2組は認められない。',
+      descricao: '異なる7組の対子。門前のみ。同じ牌4枚は対子2組と数えない。',
       dica: '配牌に対子が4組あれば狙う価値あり。理想は5組から。手によっては対々和のほうが良いことも。',
       apelidos: ['チートイ'],
     },
@@ -263,7 +263,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: '手の形',
-      intro: '基本の和了形は4面子（順子か刻子）＋雀頭1つ。',
+      intro: '基本の和了形は4面子（順子か刻子）＋雀頭1つ。この形に当てはまらないのは七対子と国士無双だけ。',
       rotulosExemplo: ['順子', '順子', '刻子', '刻子', '雀頭'],
       itens: {
         sequencia: {

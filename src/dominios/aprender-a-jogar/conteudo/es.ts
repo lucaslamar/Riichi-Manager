@@ -763,7 +763,7 @@ const modulos: TutorialModule[] = [
                 blocks: [
                   {
                     type: 'text',
-                    md: '**Siete parejas** diferentes. Es la única mano que no sigue la fórmula de 4 grupos + 1 pareja.',
+                    md: '**Siete parejas** diferentes. Junto con el Kokushi (un yakuman), es una de las dos manos que no siguen la fórmula de 4 grupos + 1 pareja.',
                   },
                   { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
                   {

@@ -72,7 +72,7 @@ export const conteudo: ConteudoGuiaBolso = {
     chiitoitsu: {
       nome: 'Seven pairs',
       descricao:
-        'Exactly 7 pairs, only with a closed hand. Keep in mind that two identical pairs do not count.',
+        'Seven different pairs. Closed hand only. Four identical tiles do not count as two pairs.',
       dica: 'Worth trying when your starting hand already has 4 pairs. Ideally start with 5. Depending on the hand, going for Toitoi may be better.',
     },
     toitoi: { nome: 'All triplets', descricao: '4 triplets (or quads) + 1 pair.' },
@@ -212,7 +212,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: 'Hand shape',
-      intro: 'A standard hand has 4 groups (sequences or triplets) + 1 pair.',
+      intro: 'A standard hand has 4 groups (sequences or triplets) + 1 pair. Only Chiitoitsu and Kokushi break this formula.',
       rotulosExemplo: ['Sequence', 'Sequence', 'Triplet', 'Triplet', 'Pair'],
       itens: {
         sequencia: {

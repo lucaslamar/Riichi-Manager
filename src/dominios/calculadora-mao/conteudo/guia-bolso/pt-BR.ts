@@ -72,7 +72,7 @@ export const conteudo: ConteudoGuiaBolso = {
     chiitoitsu: {
       nome: 'Sete pares',
       descricao:
-        'Exatamente 7 pares, só vale se a mão estiver fechada. Vale lembrar que dois pares iguais não contam.',
+        'Sete pares diferentes. Só mão fechada. Quatro pedras iguais não contam como dois pares.',
       dica: 'Vale tentar quando a mão inicial já tem 4 pares. O ideal é começar com 5. Dependendo da mão, pode ser melhor ir para Toitoi.',
     },
     toitoi: { nome: 'Todas trincas', descricao: '4 trincas (ou quads) + 1 par.' },
@@ -213,7 +213,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: 'Formação da mão',
-      intro: 'A mão comum tem 4 grupos (sequências ou trincas) + 1 par.',
+      intro: 'A mão comum tem 4 grupos (sequências ou trincas) + 1 par. Só o Chiitoitsu e o Kokushi fogem dessa fórmula.',
       rotulosExemplo: ['Sequência', 'Sequência', 'Trinca', 'Trinca', 'Par'],
       itens: {
         sequencia: {

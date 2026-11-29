@@ -764,7 +764,7 @@ const modulos: TutorialModule[] = [
                 blocks: [
                   {
                     type: 'text',
-                    md: '**Septynios skirtingos poros**. Tai vienintelė ranka, nesilaikanti 4 grupių + 1 poros formulės.',
+                    md: '**Septynios skirtingos poros**. Kartu su Kokushi (yakuman) tai viena iš dviejų rankų, nesilaikančių 4 grupių + 1 poros formulės.',
                   },
                   { type: 'hand', mpsz: '22m 55m 88p 33s 66s 11z 77z' },
                   {

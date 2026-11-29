@@ -66,7 +66,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     chiitoitsu: {
       titulo: '치또이쯔',
-      descricao: '정확히 또이쯔 7개. 멘젠일 때만 인정. 같은 또이쯔 2개는 인정되지 않습니다.',
+      descricao: '서로 다른 또이쯔 7개. 멘젠만 인정. 같은 패 4장은 또이쯔 2개로 치지 않습니다.',
       dica: '배패에 또이쯔가 이미 4개 있으면 노려볼 만합니다. 5개로 시작하면 이상적. 손패에 따라 또이또이가 더 나을 수도 있습니다.',
       apelidos: ['치또이'],
     },
@@ -205,7 +205,7 @@ export const conteudo: ConteudoGuiaBolso = {
     },
     mao: {
       titulo: '손패 구성',
-      intro: '기본 화료형은 몸통 4개(슌쯔 또는 커쯔) + 머리 1개입니다.',
+      intro: '기본 화료형은 몸통 4개(슌쯔 또는 커쯔) + 머리 1개입니다. 이 공식에서 벗어나는 건 치또이쯔와 국사무쌍뿐입니다.',
       rotulosExemplo: ['슌쯔', '슌쯔', '커쯔', '커쯔', '머리'],
       itens: {
         sequencia: {
