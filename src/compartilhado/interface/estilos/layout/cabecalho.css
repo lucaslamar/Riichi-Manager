@@ -312,7 +312,7 @@
   .cabecalho-principal {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 280px;
+    width: var(--largura-sidebar, 280px);
     height: 100dvh;
     padding: 0;
     border-right: 1px solid var(--cor-borda, #d7dee8);
@@ -914,5 +914,68 @@ body.teclado-aberto .barra-navegacao-inferior {
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.3;
+  }
+}
+
+/*
+ * Barra lateral no Mac e no PC (mouse): como a do Finder e do Mail. Mais
+ * estreita, material translúcido sobre o fundo, linhas baixas sem borda e
+ * o item atual num destaque arredondado, sem a faixa colorida à esquerda.
+ */
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  :root {
+    --largura-sidebar: 256px;
+  }
+
+  .cabecalho-principal {
+    background: color-mix(in srgb, var(--cor-superficie, #ffffff) 82%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+  }
+
+  .barra-marca-aplicacao {
+    padding: 16px 10px;
+  }
+
+  .sidebar-navegacao-desktop .drawer-secao h2 {
+    padding-inline: 10px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .sidebar-navegacao-desktop .item-menu-global {
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .sidebar-navegacao-desktop .item-menu-global:hover {
+    background: color-mix(in srgb, var(--cor-texto, #000000) 6%, transparent);
+  }
+
+  .sidebar-navegacao-desktop .item-menu-global.ativo {
+    background: color-mix(in srgb, var(--cor-primario, #2196f3) 18%, transparent);
+  }
+
+  .sidebar-navegacao-desktop .item-menu-global:focus-visible {
+    outline: 2px solid var(--cor-primario, #2196f3);
+    outline-offset: -2px;
+  }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (prefers-reduced-transparency: reduce) {
+  .cabecalho-principal {
+    background: var(--cor-superficie, #ffffff);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  .sidebar-navegacao-desktop .item-menu-global.item-menu-sub {
+    margin-left: 14px;
+    white-space: nowrap;
   }
 }

@@ -66,7 +66,7 @@ main {
   main {
     width: auto;
     max-width: none;
-    margin: 0 0 0 280px;
+    margin: 0 0 0 var(--largura-sidebar, 280px);
     padding: 24px clamp(24px, 3vw, 44px) 44px;
   }
 }

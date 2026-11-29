@@ -1837,8 +1837,8 @@
 @media (min-width: 1024px) and (orientation: landscape) {
   body:has(.card-mao-completa.etapa-finalizacao) .conteudo-principal,
   body:has(.card-mao-completa.etapa-finalizacao) main {
-    width: calc(100% - 280px);
-    max-width: calc(100% - 280px);
+    width: calc(100% - var(--largura-sidebar, 280px));
+    max-width: calc(100% - var(--largura-sidebar, 280px));
   }
 }
 
