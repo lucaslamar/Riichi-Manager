@@ -37,6 +37,7 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - O sorteio mitigado (custos, ventos, tentativas) fica em `src/compartilhado/sorteio/`, usado pelo Torneio e pelo Clube. Não crie custo por formato nem por tela.
 - Antes de oferecer "sortear de novo", confirme que o resultado pode mudar (sorteio, e não classificação ou grade pronta).
 - Texto novo entra nos 7 idiomas: o `test:i18n` falha se faltar uma chave.
+- O glossário do Aprender usa `doGlossario(id)` sempre que o termo existe no Guia de bolso, para as duas telas dizerem a mesma coisa. Texto próprio só para termos que são só do guia (como Genbutsu e Suji).
 - Altura de tela e de folha usa `dvh`, nunca `vh`: no iPad e no celular, `100vh` é maior que a área visível com a barra do navegador. Troque só em contêineres de tela e folhas, não em busca e troca global.
 - Ação principal presa embaixo: `position: fixed` (ou `sticky`) com `bottom: var(--altura-barra-inferior)` e fundo sólido. Na faixa de iPad 11" a variável já soma a área segura. Fora dela, some `env(safe-area-inset-bottom)` uma vez só.
 - Folha com conteúdo longo: cabeçalho fixo e corpo com `overflow-y: auto` e `overscroll-behavior: contain`, com altura máxima pela altura visível.

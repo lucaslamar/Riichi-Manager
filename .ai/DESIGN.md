@@ -106,6 +106,11 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - No Riichi é liso, só a cor da pedra: sem moldura nem linha interna, em qualquer cor de pedra.
 - No Chinês o desenho mistura as cores da arte: verde com vermelho, e verde com rosa nas pretas do tema escuro. A versão de uma cor só foi testada e o usuário preferiu esta (22/11/2026).
 
+## Ilustrações do Aprender
+
+- Desenhadas no app em SVG, em preto e branco como um mangá, com vermelho só no que a pessoa precisa achar (muro morto, indicador, corte, contagem). Nada de imagem de fora.
+- Rótulos com linha de chamada (`LinhaGuia`): no máximo 6 por desenho, cada um na sua faixa fora do desenho, sem cruzar outro texto. Legíveis a 360px de largura, nos dois temas. Exemplo: `mesaMapa` (2.6 A mesa pronta), a mesa de cima com a mão, o muro, o muro morto, o indicador, os descartes e as chamadas.
+
 ## Escrita
 
 - Rótulos dizem o que vai acontecer ("Salvar partida", não "OK").

@@ -4,10 +4,16 @@
 
 ### Corrigido
 
+- **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
+- **Parte 2 sem pontos de verdade**: a multa do chombo saiu do módulo 7 e foi para o 8.6, já na Parte 3, que é a dos pontos.
 - **iPads de 10.2" a 11"**: Iniciar mesa, o rodapé do Registrar partida finalizada e os botões da mesa não ficam mais atrás da barra de abas. As folhas de Configurações e da Mesa cabem na tela e rolam por dentro, e "Desligado" no timer não é mais cortado. A Han e Fu mostra o resultado do tamanho do valor, o Honba ao lado de Han e Fu e quatro linhas da Tabela rápida, com Ron e Tsumo lado a lado. As pedras da Calculadora de Mão e a mesa da partida ficaram maiores. O aviso de instalar fica acima da dica da mesa e some quando uma folha abre.
 
 ### Adicionado
 
+- **A mesa pronta (2.6)**: página nova no fim do módulo A mesa, com um desenho da mesa de cima e seis nomes apontados: a sua mão, o muro, o muro morto, o indicador de dora, os descartes e as chamadas.
+- **Mão aberta e mão fechada (6.2)**: página nova antes dos yakus para começar, com o pon que abre a mão, o kan fechado que não abre e o ron que também não abre.
+- **Quizzes do Aprender**: oito perguntas novas nos módulos Mão completa, O turno, Mão válida, Dora e Kan, e três no módulo 7, que não tinha nenhuma.
+- **Verbetes novos no Guia de bolso**: Mão fechada / aberta (em Chamadas), e Muro, Muro morto, Descartes, Tonpuusen e Hanchan (em Mesa). O glossário do Aprender passa a usar esses mesmos textos.
 - **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, e os créditos pedidos pela licença CC BY-NC 3.0. Tocar na capa, com o selo do GitHub, abre o GitHub da edição. No Aprender a capa vem grande, com o QR impresso na área branca dela, e a página aparece no índice depois do Quiz da Estratégia. No Guia de bolso não há QR.
 - **Dora flamejante no Guia de bolso**: verbete novo na seção Dora, logo depois do Aka dora.
 - **Você × outro jogador**: no detalhe do jogador do Ranking, quem marcou "Este sou eu" vê os dois lado a lado (posição, pontuação, média, partidas e como costumam terminar), o confronto direto nas mesas em que jogaram juntos, com os rons de um no outro, e quanto falta para alcançar ou para ser alcançado. Fica numa aba ao lado de Distância para o próximo.
@@ -55,6 +61,10 @@
 
 ### Alterado
 
+- **Furiten na Parte 2 do Aprender**: virou a primeira página do módulo 7, agora Furiten, chombo e honba, porque o Chombo já citava o ron em furiten. Saiu de Mais regras.
+- **Uma lista só de yakus para iniciantes**: a página Yakus para começar (6.3) e a aba Iniciante do Guia de bolso mostram os mesmos yakus, na mesma ordem: Riichi, Tan'yao, Yakuhai, Pinfu e Menzen Tsumo, e depois Iipeikou, Chiitoitsu, Toitoi, Hon'itsu, Sanshoku doujun e Ittsu. Os títulos da aba viraram Yakus essenciais e Para o próximo passo.
+- **Guia de bolso**: Chamada não diz mais que o kan fechado é uma chamada (ele não usa descarte). Furiten diz que vale para todas as esperas e que o ron em furiten é chombo. Chombo diz que a mão é anulada e qual é a multa comum. Riichi cita os 1.000 pontos e diz que as 4 pedras no muro são a regra mais comum.
+- **Textos da montagem do muro e da compra (2.2 e 2.5) e o marco da Parte 3**: reescritos com frases próprias do app, sem comparação com jogo de cartas.
 - **Sanma no Guia de bolso**: virou um assunto próprio do glossário (Sanma e Kita), antes de Regras e entidades.
 - **Pedras pretas no tema claro**: o 5 vermelho (Aka dora) e o número digitado ainda sem naipe também ficam no azul do tema.
 - **Compartilhar a mão nos temas claros**: a prévia, que é sempre escura, usa versões claras da cor do tema nos pontos, nos yaku e no Compartilhar, e o boné e a placa do mascote vão para a cor do tema. No iPhone SE e em celulares baixos, a foto não fica abaixo de 36% da tela, a barra de ações vira uma linha só e o carimbo nunca cobre os valores de han.

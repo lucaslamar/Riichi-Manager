@@ -20,6 +20,12 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **Riichi Book I, de Daina Chiba, 1ª edição brasileira** ([GitHub da edição](https://github.com/pvlira/Riichi-Book-PTBR), [original em inglês](https://github.com/dainachiba/RiichiBooks)): indicado no Guia de bolso (seção Riichi Book BR) e na página Para estudar mais do Aprender, depois do último quiz. A capa, com o selo do GitHub, é o link para a edição. No Aprender, o QR vai impresso na capa. No Guia de bolso não há QR, só a capa (pedido do usuário em 28/11/2026). A licença é CC BY-NC 3.0, então a capa só aparece com os créditos da página de rosto (autor, tradução e diagramação) e sem uso comercial. Se o app passar a ter anúncio ou cobrança, rever o uso da capa. O texto do livro não foi copiado para o app.
 
+## Aprender a jogar e Guia de bolso (revisão 7.13.0)
+
+- **Regra geral**: arquivos que o usuário traz para o projeto (PDFs, fotos, planilhas, guias de outros grupos) são inspiração. Todo texto do app é escrito do zero, com a voz do app. Regras do jogo são fatos e podem ser explicadas, sempre com frase própria. Nenhuma frase, exemplo de mão, quiz, layout, foto ou ilustração dessas fontes entra no app, e por isso elas não ganham crédito na tela.
+- **Guia de bolso "Mahjong" do Cerrado Mahjong Club** (Isabella Oliveira, CC BY-NC-ND 4.0): lido só como inspiração. Ajudou a escolher assuntos que faltavam (a mesa pronta, mão aberta e fechada, os yakus mais comuns) e a ordem de ensinar. Nenhum texto, foto ou ilustração dele foi usado, inclusive as ilustrações da Irasutoya que ele traz.
+- **Manual do Feljong** (Fel Barros, Samba Estudios): lido só como inspiração geral. Nada do que é próprio dele entra no app: os níveis numerados e a "graduação", as piadas do texto, a pontuação simplificada (han fixo por vitória, tabela própria, bônus em porcentagem), a liberação de yakus por nível, a comparação com jogos de cartas e o vocabulário de cartas.
+
 ## Interface
 
 - **Apple Human Interface Guidelines**: base do DESIGN.md.
