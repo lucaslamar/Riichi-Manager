@@ -2177,6 +2177,7 @@
       "seatEmpty": "{{wind}}, {{name}}, be taškų",
       "seatFilled": "{{wind}}, {{name}}, taškai: {{points}}",
       "swapHint": "Bakstelėkite kortelę taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
+      "swapHintMouse": "Spustelėkite kortelę taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
       "ok": "OK",
       "limits": "Limito vertės",
       "nonDealer": "Ne dalintojas",

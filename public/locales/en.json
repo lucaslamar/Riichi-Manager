@@ -2121,6 +2121,7 @@
       "seatEmpty": "{{wind}}, {{name}}, no points",
       "seatFilled": "{{wind}}, {{name}}, {{points}} points",
       "swapHint": "Tap a card to enter points. Long press swaps the player.",
+      "swapHintMouse": "Click a card to enter points. Right-click swaps the player.",
       "ok": "OK",
       "limits": "Limit values",
       "nonDealer": "Non-dealer",

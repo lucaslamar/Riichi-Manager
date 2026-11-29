@@ -2128,6 +2128,7 @@
       "seatEmpty": "{{wind}}, {{name}}, sin puntos",
       "seatFilled": "{{wind}}, {{name}}, {{points}} puntos",
       "swapHint": "Toca la tarjeta para anotar los puntos. Mantén pulsado para cambiar el jugador.",
+      "swapHintMouse": "Haz clic en la tarjeta para anotar los puntos. Clic derecho para cambiar el jugador.",
       "ok": "OK",
       "limits": "Valores límite",
       "nonDealer": "No dealer",

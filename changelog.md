@@ -16,6 +16,7 @@
 
 ### Adicionado
 
+- **Torneio no notebook**: o clique direito num card troca o jogador, como o toque longo, e a dica fala em clique quando há mouse. A calculadora de pontos cabe inteira em telas de 720px, sem rolar.
 - **Digitar a mão direto no computador**: na Calculadora de Mão, apertar um número ou m, p, s, z no teclado já abre o MPSZ com a tecla digitada, sem precisar tocar no botão antes.
 - **Brasileirão gira os adversários na temporada**: o sorteio de cada encontro, inclusive a 1ª rodada, prefere juntar quem se enfrentou menos nos encontros anteriores, sem piorar as repetições da noite.
 - **A mesa pronta (2.6)**: página nova no fim do módulo A mesa, com um desenho da mesa de cima e seis nomes apontados: a sua mão, o muro, o muro morto, o indicador de dora, os descartes e as chamadas.

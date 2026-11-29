@@ -61,7 +61,19 @@ export default function CardAssento({
       onPointerUp={aoTocarLongo ? cancelar : undefined}
       onPointerLeave={aoTocarLongo ? cancelar : undefined}
       onPointerCancel={aoTocarLongo ? cancelar : undefined}
-      onContextMenu={aoTocarLongo ? (evento) => evento.preventDefault() : undefined}
+      // Clique direito (mouse) troca o jogador, como o toque longo. No toque, o
+      // menu de contexto vem junto do toque longo: só conta se ele ainda não disparou.
+      onContextMenu={
+        aoTocarLongo
+          ? (evento) => {
+              evento.preventDefault()
+              if (disparouLongo.current) return
+              cancelar()
+              disparouLongo.current = true
+              aoTocarLongo()
+            }
+          : undefined
+      }
       onClick={() => {
         // O toque longo já abriu a troca: o clique que vem junto não conta.
         if (disparouLongo.current) {

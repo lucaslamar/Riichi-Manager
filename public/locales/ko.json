@@ -2099,6 +2099,7 @@
       "seatEmpty": "{{wind}}, {{name}}, 점수 없음",
       "seatFilled": "{{wind}}, {{name}}, {{points}}점",
       "swapHint": "카드를 눌러 점수를 입력하세요. 길게 누르면 플레이어를 바꿉니다.",
+      "swapHintMouse": "카드를 클릭해 점수를 입력하세요. 오른쪽 클릭으로 플레이어를 바꿉니다.",
       "ok": "OK",
       "limits": "만관 이상 점수",
       "nonDealer": "자",

@@ -3,6 +3,7 @@ import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import SeletorJogador from '@/dominios/jogadores/interface/componentes/SeletorJogador'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
@@ -408,6 +409,7 @@ export default function RegistrarFinalizada({
 
   /** Torneio e mesa sorteada: quem senta vem do sorteio e fica. */
   const lugaresDoSorteio = !!(torneio || encontro || mesaMcr)
+  const comMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
   const temAlgo =
     pontos.some(Boolean) ||
     cadeirasQueSairam.length > 0 ||
@@ -498,7 +500,7 @@ export default function RegistrarFinalizada({
         {!retomada && (
           <p className="fin-dica">
             <i className="fas fa-hand-pointer" aria-hidden="true" />
-            <span>{t(lugaresDoSorteio ? 'tournament.points.swapHint' : 'match.manual.tapHint')}</span>
+            <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
           </p>
         )}
         <div className="ptd-assentos trn-mesa-assentos">

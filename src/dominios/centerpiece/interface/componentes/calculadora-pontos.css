@@ -455,3 +455,24 @@
     white-space: normal;
   }
 }
+
+/* Notebook com mouse: visor e teclas mais baixos para a folha caber sem rolar.
+   Os pontos também entram pelo teclado físico. */
+@media (hover: hover) and (pointer: fine) and (max-height: 860px) {
+  .cpt-visor {
+    min-height: 64px;
+  }
+
+  .cpt-teclado {
+    grid-auto-rows: minmax(38px, auto);
+  }
+
+  body:not(.toque-ampliado) .cpt-teclado .cpt-tecla:not(#_),
+  body:not(.toque-ampliado) .cpt-calcular:not(#_) {
+    min-height: 38px;
+  }
+
+  .cpt-calcular {
+    margin-bottom: 8px;
+  }
+}

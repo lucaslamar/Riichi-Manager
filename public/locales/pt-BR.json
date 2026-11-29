@@ -2121,6 +2121,7 @@
       "seatEmpty": "{{wind}}, {{name}}, sem pontos",
       "seatFilled": "{{wind}}, {{name}}, {{points}} pontos",
       "swapHint": "Toque no card para lançar os pontos. Toque longo troca o jogador.",
+      "swapHintMouse": "Clique no card para lançar os pontos. Clique com o botão direito para trocar o jogador.",
       "ok": "OK",
       "limits": "Valores de limite",
       "nonDealer": "Não-dealer",

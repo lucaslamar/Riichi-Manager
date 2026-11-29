@@ -2099,6 +2099,7 @@
       "seatEmpty": "{{wind}}、{{name}}、点数なし",
       "seatFilled": "{{wind}}、{{name}}、{{points}}点",
       "swapHint": "カードをタップして点数を入力。長押しでプレイヤーを交代。",
+      "swapHintMouse": "カードをクリックして点数を入力。右クリックでプレイヤーを交代。",
       "ok": "OK",
       "limits": "満貫以上の点数",
       "nonDealer": "子",

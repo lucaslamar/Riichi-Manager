@@ -2099,6 +2099,7 @@
       "seatEmpty": "{{wind}}，{{name}}，无点数",
       "seatFilled": "{{wind}}，{{name}}，{{points}} 点",
       "swapHint": "点击卡片输入点数。长按更换玩家。",
+      "swapHintMouse": "点击卡片输入点数。右键更换玩家。",
       "ok": "OK",
       "limits": "满贯以上点数",
       "nonDealer": "闲家",
