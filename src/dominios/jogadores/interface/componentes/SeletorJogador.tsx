@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { usePartidas } from '@/dominios/centerpiece/interface/hooks/usePartidas'
@@ -50,6 +50,23 @@ export default function SeletorJogador({
   const { euId } = useEu()
   const [busca, setBusca] = useState('')
   const [criando, setCriando] = useState(false)
+
+  // Selo novo (ou tirado) muda a altura do topo fixo e empurrava a lista: a rolagem
+  // compensa a diferença, e a linha tocada fica no mesmo lugar da tela.
+  const topoRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const topo = topoRef.current
+    const rolagem = topo?.closest<HTMLElement>('.modal-corpo')
+    if (!topo || !rolagem) return
+    let altura = topo.offsetHeight
+    const observador = new ResizeObserver(() => {
+      const nova = topo.offsetHeight
+      rolagem.scrollTop += nova - altura
+      altura = nova
+    })
+    observador.observe(topo)
+    return () => observador.disconnect()
+  }, [criando])
 
   const visiveis = useMemo(
     () =>
@@ -159,7 +176,7 @@ export default function SeletorJogador({
       ) : (
         <>
           {/* Fixos ao rolar a lista: quem já está na mesa e a busca. */}
-          <div className="topo-seletor-jogador">
+          <div className="topo-seletor-jogador" ref={topoRef}>
             {escolhidos.length > 0 && (
               <ul className="selos-escolhidos" aria-label={t('players.chosen')}>
                 {escolhidos.map((jogador) => {

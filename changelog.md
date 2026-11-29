@@ -10,6 +10,7 @@
 
 ### Corrigido
 
+- **Lista de jogadores não pula mais**: ao escolher alguém para a mesa, o selo novo no topo empurrava a lista e você perdia onde estava. Agora a lista fica parada no lugar.
 - **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
 - **Parte 2 sem pontos de verdade**: a multa do chombo saiu do módulo 7 e foi para o 8.6, já na Parte 3, que é a dos pontos.
 - **iPads de 10.2" a 11"**: Iniciar mesa, o rodapé do Registrar partida finalizada e os botões da mesa não ficam mais atrás da barra de abas. As folhas de Configurações e da Mesa cabem na tela e rolam por dentro, e "Desligado" no timer não é mais cortado. A Han e Fu mostra o resultado do tamanho do valor, o Honba ao lado de Han e Fu e quatro linhas da Tabela rápida, com Ron e Tsumo lado a lado. As pedras da Calculadora de Mão e a mesa da partida ficaram maiores. O aviso de instalar fica acima da dica da mesa e some quando uma folha abre.
