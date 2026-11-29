@@ -68,6 +68,12 @@ main {
     max-width: none;
     margin: 0 0 0 var(--largura-sidebar, 280px);
     padding: 24px clamp(24px, 3vw, 44px) 44px;
+    /* Janelas largas (iMac, monitor externo): o conteúdo para em 1360px e
+       fica centralizado no espaço ao lado da barra, sem esticar até a borda. */
+    padding-inline: max(
+      clamp(24px, 3vw, 44px),
+      calc((100vw - var(--largura-sidebar, 280px) - 1360px) / 2)
+    );
   }
 }
 

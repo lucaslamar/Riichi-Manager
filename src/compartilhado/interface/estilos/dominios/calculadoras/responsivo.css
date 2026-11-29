@@ -5573,3 +5573,12 @@
     padding-bottom: 0;
   }
 }
+
+/* Janelas largas (iMac, monitor externo): a calculadora também para em 1360px,
+   centralizada ao lado da barra, como as outras telas (ver reset.css). */
+@media (min-width: 1700px) and (orientation: landscape) {
+  body:has(.card-mao-completa.etapa-montagem) main.conteudo-principal,
+  body:has(.card-mao-completa.etapa-finalizacao) main.conteudo-principal {
+    padding-inline: calc((100vw - var(--largura-sidebar, 280px) - 1360px) / 2);
+  }
+}
