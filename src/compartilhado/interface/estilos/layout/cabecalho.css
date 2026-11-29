@@ -974,6 +974,10 @@ body.teclado-aberto .barra-navegacao-inferior {
 }
 
 @media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  .sidebar-navegacao-desktop {
+    overflow-x: hidden;
+  }
+
   .sidebar-navegacao-desktop .item-menu-global.item-menu-sub {
     margin-left: 14px;
     white-space: nowrap;
