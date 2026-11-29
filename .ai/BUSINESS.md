@@ -42,6 +42,9 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Suíço e cortes: a ordem é a classificação, com trocas entre vizinhos pelas mesmas regras.
 - 16 jogadores em mesas de 4 fecham 5 rodadas sem repetir, e 9 em mesas de 3 fecham 4: o sorteio por rodada só aceita rodadas que ainda deixam fechar (lista fixa).
 - Mínimo de duplas repetidas em 2, 3 e 4 rodadas, provado por busca exaustiva: 8 jogadores = 4, 12, 24. 12 jogadores = 3, 9, 18. Sanma de 6 = 2, 6, 12. Com 12 e 3 rodadas, ninguém precisa repetir mais de 2 adversários.
+- All Leste com 4 rodadas: sem nenhuma dupla repetida de 16 a 172 jogadores (múltiplos de 4), e no mínimo possível com 8 (24) e 12 (18). Conferido pelo `npm run test:grades` em todos os tamanhos.
+- Transformações permitidas numa grade pronta ou construída: trocar quem é quem (bijeção entre jogadores), a ordem das mesas e a ordem das rodadas. Nunca mudar a ordem dentro da mesa: é ela que dá o vento de cada um.
+- Rodada a rodada (Pontos corridos rápido, Brasileirão, Suíço) segue o sorteio mitigado de sempre. Um planejamento das próximas rodadas foi testado em 29/11/2026 e ficou de fora: ganhava menos de uma repetição e dobrava o tempo.
 - Rodadas ideais: 12 jogadores até 3 (a 4ª só se todos precisarem ser Leste uma vez), 8 repete sempre a partir da 2ª, 16 até 5 sem repetir.
 - Nota: perfeita (sem repetição), ótima (no mínimo), boa (até 20% acima), regular (acima), ruim (dupla 3x, trio evitável ou Leste desequilibrado). No Eliminatório, vale só para a classificatória. Com uma mesa só não há nota.
 - Sortear de novo: antes da primeira partida do torneio, em qualquer formato. Depois, só a última rodada do Pontos corridos rápido e do Brasileirão, sem mesa iniciada: a grade do All Leste sai inteira, e o Suíço e os cortes saem da classificação (refazer devolve as mesmas mesas). O sorteio anterior fica só em memória, para voltar.

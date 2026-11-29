@@ -35,6 +35,8 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 
 - Relatórios para compartilhar saem de funções puras que devolvem `Relatorio` (`src/compartilhado/relatorio`). Tela nova que compartilha cria uma função `relatorioDe…` em vez de montar imagem na interface.
 - O sorteio mitigado (custos, ventos, tentativas) fica em `src/compartilhado/sorteio/`, usado pelo Torneio e pelo Clube. Não crie custo por formato nem por tela.
+- Grade de torneio pronta ou construída: varie só por bijeção de jogadores e ordem de mesas e rodadas. Nunca permute assentos dentro da mesa, que é o que equilibra os ventos. Dados de grade são calculados por este app (`npm run gerar:grades`), não copiados de terceiros.
+- Busca que roda no celular tem prazo em `performance.now()`, além do orçamento: o tempo do aparelho manda.
 - Antes de oferecer "sortear de novo", confirme que o resultado pode mudar (sorteio, e não classificação ou grade pronta).
 - Texto novo entra nos 7 idiomas: o `test:i18n` falha se faltar uma chave.
 - O glossário do Aprender usa `doGlossario(id)` sempre que o termo existe no Guia de bolso, para as duas telas dizerem a mesma coisa. Texto próprio só para termos que são só do guia (como Genbutsu e Suji).

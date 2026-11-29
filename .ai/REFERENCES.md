@@ -13,6 +13,10 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 ## Sorteio
 
+- **Miller, Barr, Kavanagh, Valkov e Purchase, "Breakout Group Allocation Schedules and the Social Golfer Problem with Adjacent Group Sizes"**, Symmetry, 2020: inspiração da busca local em várias rodadas (`buscaLocal.ts`). Só a ideia do método, sem dados.
+- **Lester, "Scheduling Reach Mahjong Tournaments Using Pseudoboolean Constraints"**, SAT 2021: o problema de mesas com ventos equilibrados no Riichi. Só a formulação, sem dados.
+- **Quadrados latinos ortogonais e desenhos transversais**: matemática pública por trás de `gradeSemRepeticao` (k mesas, k sem fator 2 nem 3).
+
 - **Shuffle do Spotify**: inspiração do "aleatório mitigado", aleatório com regras para espalhar repetições, porque o aleatório puro parece viciado.
 - **Planos afins de ordem 3 e 4**: matemática pública por trás de 9 jogadores em 4 rodadas e 16 em 5 sem repetição.
 
