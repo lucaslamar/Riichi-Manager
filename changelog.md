@@ -16,6 +16,7 @@
 
 ### Adicionado
 
+- **Digitar a mão direto no computador**: na Calculadora de Mão, apertar um número ou m, p, s, z no teclado já abre o MPSZ com a tecla digitada, sem precisar tocar no botão antes.
 - **Brasileirão gira os adversários na temporada**: o sorteio de cada encontro, inclusive a 1ª rodada, prefere juntar quem se enfrentou menos nos encontros anteriores, sem piorar as repetições da noite.
 - **A mesa pronta (2.6)**: página nova no fim do módulo A mesa, com um desenho da mesa de cima e seis nomes apontados: a sua mão, o muro, o muro morto, o indicador de dora, os descartes e as chamadas.
 - **Mão aberta e mão fechada (6.2)**: página nova antes dos yakus para começar, com o pon que abre a mão, o kan fechado que não abre e o ron que também não abre.
