@@ -16,6 +16,7 @@ import {
   type IdiomaSuportado,
 } from './idiomas'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { definirTradutorGlobal } from './tradutorGlobal'
 import {
   formatarNumero,
@@ -125,19 +126,25 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
   }, [idioma])
 
+  // Com mouse, um texto que diz "toque" pode ter a versão `<chave>Mouse` ("clique").
+  // Ela vale só se existir no mesmo idioma: sem ela, fica o texto normal desse idioma.
+  const comMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
   const traduzir = useCallback(
     (chave: string, parametros?: Parametros) => {
+      const chaves = comMouse ? [`${chave}Mouse`, chave] : [chave]
       for (const codigo of [idioma, ...CADEIA_RESERVA]) {
         const dicionario = dicionarios[codigo]
         if (!dicionario) continue
-        const texto =
-          textoDaChave(dicionario, `modo.${modo}.${chave}`, codigo, parametros) ??
-          textoDaChave(dicionario, chave, codigo, parametros)
-        if (texto !== undefined) return interpolar(texto, idioma, parametros)
+        for (const alvo of chaves) {
+          const texto =
+            textoDaChave(dicionario, `modo.${modo}.${alvo}`, codigo, parametros) ??
+            textoDaChave(dicionario, alvo, codigo, parametros)
+          if (texto !== undefined) return interpolar(texto, idioma, parametros)
+        }
       }
       return chave
     },
-    [dicionarios, idioma, modo],
+    [dicionarios, idioma, modo, comMouse],
   )
 
   // Antes dos filhos renderizarem: funções fora de componentes já usam o idioma novo.
