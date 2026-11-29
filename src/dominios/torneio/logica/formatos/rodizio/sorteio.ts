@@ -5,18 +5,41 @@
  * minimizando repetições de pares e garantindo que cada jogador
  * jogue exatamente uma vez como Leste.
  *
- * Estratégia:
- * 1. Embaralha a lista de jogadores.
- * 2. Tenta gerar a grade várias vezes (MAX_TENTATIVAS_SORTEIO).
- * 3. Guarda a melhor grade encontrada (critérios de qualidade em ordem).
+ * Com 8, 12, 16 ou 24 jogadores usa a grade pronta (`gradesProntas.ts`), com os
+ * jogadores sorteados. Nos outros tamanhos, até achar uma grade perfeita ou acabar o prazo:
+ * 1. Embaralha a lista e divide em 4 grupos de vento: na rodada r o grupo g senta em
+ *    VENTOS[(r + g) % 4], então cada um é Leste uma vez.
+ * 2. Com mesas em número sem fator 2 nem 3 (20, 28, 44…), monta a grade sem nenhum
+ *    encontro repetido por construção (quadrados latinos ortogonais).
+ * 3. Senão, alterna a busca local na grade inteira (`buscarRodadas`) e a montagem
+ *    gulosa rodada a rodada.
+ * 4. Guarda a melhor grade encontrada (critérios de qualidade em ordem).
  */
 
 import { MAX_TENTATIVAS_SORTEIO, RODADAS_PADRAO, VENTOS } from './constantes'
 import { avaliarGrade, chavePar } from './qualidade'
 import { embaralhar } from './aleatorio'
+import { buscarRodadas, gradeSemRepeticao } from '@/compartilhado/sorteio/buscaLocal'
+import { gradePronta } from './gradesProntas'
 import type { CandidatoGrade, Mesa, Rodada, Assento, Vento } from './tipos'
 
 type ChavePar = string
+
+/** Tempo máximo do sorteio da grade: num celular médio, o All Leste não pode travar a tela. */
+const PRAZO_MS = 150
+/** Trocas avaliadas por busca local, antes de recomeçar de outro sorteio. */
+const ORCAMENTO_DA_BUSCA = 2_000
+
+/** Grade no formato do Rodízio a partir das vagas da busca (mesa a mesa, na ordem do vento). */
+function gradeDasVagas(lugares: readonly Int32Array[], ordem: readonly string[]): Rodada[] {
+  return lugares.map((lugar, indiceRodada) => ({
+    id: indiceRodada + 1,
+    mesas: Array.from({ length: lugar.length / VENTOS.length }, (_, mesa) => ({
+      id: mesa + 1,
+      assentos: VENTOS.map((vento, indice) => ({ vento, jogador: ordem[lugar[mesa * VENTOS.length + indice]] })),
+    })),
+  }))
+}
 
 /** Penalidade de par: quanto maior a repetição, mais cara fica a combinação. */
 function penalPar(jogadores: string[], contagem: Map<ChavePar, number>): number {
@@ -120,9 +143,50 @@ export function gerarGrade(
   totalRodadas: number = RODADAS_PADRAO,
   equilibrarVentos = true,
 ): CandidatoGrade {
+  const pronta = gradePronta(jogadores, totalRodadas)
+  if (pronta) {
+    const rodadas = pronta.map((mesas, indice) => ({
+      id: indice + 1,
+      mesas: mesas.map((mesa, numero) => ({
+        id: numero + 1,
+        assentos: mesa.map((jogador, vento) => ({ vento: VENTOS[vento], jogador })),
+      })),
+    }))
+    const candidato = { rodadas, qualidade: avaliarGrade(rodadas, jogadores.length) }
+    return equilibrarVentos ? candidato : sortearVentos(candidato, jogadores.length)
+  }
+
   let melhorCandidato: CandidatoGrade | null = null
+  const prazo = performance.now() + PRAZO_MS
+  const guardar = (rodadas: Rodada[]) => {
+    const qualidade = avaliarGrade(rodadas, jogadores.length)
+    if (melhorCandidato === null || ehMelhor(qualidade.criterios, melhorCandidato.qualidade.criterios)) {
+      melhorCandidato = { rodadas, qualidade }
+    }
+    return qualidade.criterios.every((valor) => valor === 0)
+  }
 
   for (let tentativa = 0; tentativa < MAX_TENTATIVAS_SORTEIO; tentativa++) {
+    if (tentativa > 0 && performance.now() > prazo) break
+    // A montagem gulosa acerta 8, 12 e 16 rápido: a busca entra a cada 4 tentativas.
+    if (jogadores.length % VENTOS.length === 0 && tentativa % 4 === 0) {
+      const ordem = embaralhar(jogadores)
+      const grupoDe = ordem.map((_, indice) => indice % VENTOS.length)
+      const posicaoNoGrupo = ordem.map((_, indice) => Math.floor(indice / VENTOS.length))
+      const lugares =
+        gradeSemRepeticao(grupoDe, posicaoNoGrupo, totalRodadas) ??
+        buscarRodadas({
+          jogadores: ordem.length,
+          rodadas: totalRodadas,
+          porMesa: VENTOS.length,
+          classe: (rodada, jogador) => (rodada + grupoDe[jogador]) % VENTOS.length,
+          orcamento: ORCAMENTO_DA_BUSCA,
+          prazo,
+        }).rodadas
+      if (guardar(gradeDasVagas(lugares, ordem))) break
+      continue
+    }
+
     // Cada jogador recebe um "offset" que determina em qual vento ele começa.
     // Dividir igualmente garante que exatamente 1/4 começa em cada vento.
     const ordemEmbaralhada = embaralhar(jogadores)
@@ -137,15 +201,7 @@ export function gerarGrade(
       rodadas.push(construirRodada(indiceRodada, jogadores, offsetPorJogador, contagemPares))
     }
 
-    const qualidade = avaliarGrade(rodadas, jogadores.length)
-    const candidato: CandidatoGrade = { rodadas, qualidade }
-
-    if (melhorCandidato === null || ehMelhor(qualidade.criterios, melhorCandidato.qualidade.criterios)) {
-      melhorCandidato = candidato
-    }
-
-    // Se a grade for perfeita, para cedo.
-    if (qualidade.criterios.every((valor) => valor === 0)) break
+    if (guardar(rodadas)) break
   }
 
   return equilibrarVentos ? melhorCandidato! : sortearVentos(melhorCandidato!, jogadores.length)

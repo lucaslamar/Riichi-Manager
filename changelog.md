@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+### Alterado
+
+- **Sorteio do All Leste sem repetir adversário**: de 16 a 172 jogadores, ninguém enfrenta a mesma pessoa duas vezes nas 4 rodadas, e com 8 e 12 a repetição fica no mínimo possível. O sorteio sai na hora: antes levava até alguns segundos com 20 a 40 jogadores.
+
 ### Corrigido
 
 - **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
