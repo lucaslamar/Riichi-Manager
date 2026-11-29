@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
@@ -322,7 +322,11 @@ export default function PaginaMesasTorneio({
       )}
 
       {torneio.status !== 'finalizado' && (
-        <div className="trn-timer-geral">
+        <div
+          className="trn-timer-geral"
+          // Barra do visor no relógio de xadrez do PC: quanto do tempo ainda resta.
+          style={{ '--fracao': fracaoRestante(relogioGeral, agora) } as CSSProperties}
+        >
           {/* O anel inteiro inicia e pausa (o ícone no meio mostra o que o toque faz). */}
           <button
             type="button"
@@ -342,6 +346,7 @@ export default function PaginaMesasTorneio({
               className="trn-anel"
             >
               <span className="trn-anel-conteudo" aria-hidden="true">
+                <span className="trn-relogio-rodada">{t('tournament.tables.round', { round: rodada.numero })}</span>
                 <span>{formatarRelogio(segundosRestantes(relogioGeral, agora))}</span>
                 <i className={`fas ${estaRodando(relogioGeral) ? 'fa-pause' : 'fa-play'}`} />
               </span>

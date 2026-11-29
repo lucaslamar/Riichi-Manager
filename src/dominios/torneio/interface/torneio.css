@@ -1644,3 +1644,153 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     background: color-mix(in srgb, var(--primario) 12%, transparent);
   }
 }
+
+/* Rodada no visor: só o relógio de xadrez do PC mostra. */
+.trn-relogio-rodada {
+  display: none;
+}
+
+/*
+ * PC com mouse: o timer da rodada vira um relógio de xadrez. Corpo escuro,
+ * visor de LCD claro (a rodada, os dígitos e uma barra do tempo que resta) e o
+ * +5 min como uma tecla rosa ao lado. O visor inteiro inicia e pausa, como o
+ * anel. As abas de rodada viram um controle segmentado retangular.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .trn-abas-rodadas {
+    width: fit-content;
+    max-width: 100%;
+    gap: 2px;
+    margin-inline: auto;
+    border-radius: 10px;
+    padding: 3px;
+    background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+  }
+
+  .trn-abas-rodadas > button {
+    min-height: 30px;
+    border: 0;
+    border-radius: 7px;
+    padding: 0 14px;
+    background: transparent;
+  }
+
+  .trn-abas-rodadas > button:hover {
+    color: var(--texto-principal);
+  }
+
+  .trn-abas-rodadas > button.ativo {
+    color: var(--texto-principal);
+    background: var(--superficie);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+
+  .trn-mesas .trn-timer-geral:not(#_) {
+    width: fit-content;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+    margin-inline: auto;
+    border: 0;
+    border-radius: 20px 20px 14px 14px;
+    padding: 12px;
+    background: linear-gradient(#2a3140, #1b2029);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 6px 18px rgb(0 0 0 / 0.35);
+  }
+
+  .trn-timer-geral .trn-anel-botao {
+    position: relative;
+    min-width: 300px;
+    border-radius: 8px;
+    padding: 10px 22px 16px;
+    color: #1f2a1c;
+    background: linear-gradient(#cfd8bf, #b9c4a6);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+
+  .trn-timer-geral .trn-anel-botao::after {
+    position: absolute;
+    right: 22px;
+    bottom: 8px;
+    left: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(currentColor, currentColor) left / calc(var(--fracao, 1) * 100%) 100% no-repeat,
+      rgb(31 42 28 / 0.15);
+    content: "";
+  }
+
+  .trn-timer-geral .trn-anel-botao:not(:disabled):hover {
+    filter: brightness(1.04);
+  }
+
+  .trn-mesas .trn-timer-geral .trn-anel:not(#_) {
+    width: auto;
+    height: auto;
+    color: inherit;
+  }
+
+  .trn-timer-geral .trn-anel > svg {
+    display: none;
+  }
+
+  .trn-timer-geral .trn-anel-conteudo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2px 16px;
+  }
+
+  .trn-timer-geral .trn-relogio-rodada {
+    display: block;
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .trn-timer-geral .trn-anel-conteudo > span:not(.trn-relogio-rodada) {
+    font-size: 3.25rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .trn-timer-geral .trn-anel-conteudo > i {
+    margin-bottom: 6px;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+
+  .trn-timer-geral .mesa-timer--esgotado {
+    color: #7a1414;
+  }
+
+  .trn-timer-geral .trn-anel-botao:has(.mesa-timer--esgotado) {
+    background: linear-gradient(#e6c3bd, #d4a9a1);
+  }
+
+  .trn-mesas .trn-timer-geral .trn-mais-tempo:not(#_) {
+    width: 72px;
+    height: auto;
+    border: 0;
+    border-radius: 8px;
+    color: #3b0d22;
+    background: linear-gradient(var(--led-timer, #f49ac1), color-mix(in srgb, var(--led-timer, #f49ac1) 80%, #000));
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+    font-size: 1.25rem;
+  }
+
+  .trn-timer-geral .trn-mais-tempo small {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .trn-timer-geral .trn-mais-tempo:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+}
