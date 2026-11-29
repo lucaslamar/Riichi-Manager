@@ -4,6 +4,7 @@
 
 ### Alterado
 
+- **Registrar partida lado a lado em telas largas**: no computador a partir de 1400px, os 4 lugares ficam à esquerda e a dica, as regras e o botão Registrar ficam à direita, à vista. Em notebooks menores, no iPad e no celular segue em uma coluna.
 - **"Clique" em vez de "toque" no computador**: com mouse, as dicas da Calculadora de Mão, do Registrar partida finalizada, da lista do clube, do Aprender e de outras telas dizem "clique", e o toque longo vira clique com o botão direito. No celular e no iPad continuam dizendo "toque".
 - **Sorteador de Ventos no computador**: o seletor de 4 ou 3 jogadores fica compacto e centralizado, em vez de esticar pela tela, e o gato pede para clicar em vez de tocar.
 - **Ações da tela com nome no computador**: com mouse, os ícones pequenos no topo da barra lateral (como Encerrar torneio, Ranking e Compartilhar) viraram uma lista com ícone e nome. Na inscrição do Torneio e do Clube, Limpar lista, Configurações e Jogadores cadastrados também mostram o nome. No celular e no iPad seguem como ícones.

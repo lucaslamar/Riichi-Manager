@@ -476,3 +476,33 @@
     margin-bottom: 8px;
   }
 }
+
+/*
+ * Registrar partida no PC largo (ultrawide, monitor grande), com mouse: lado a
+ * lado. Os 4 lugares à esquerda na altura da janela; dica, regras e o rodapé
+ * com Registrar à direita, no alto e à vista. Abaixo de 1400px segue a coluna.
+ */
+@media (min-width: 1400px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
+  .ptd-modulo > .fin-tela {
+    display: grid;
+    width: min(100%, 1360px);
+    grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
+    grid-auto-rows: min-content;
+    align-content: start;
+    column-gap: 24px;
+  }
+
+  .fin-tela > .trn-mesa-assentos {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    height: calc(100dvh - 80px);
+  }
+
+  .fin-tela > :not(.trn-mesa-assentos) {
+    grid-column: 2;
+  }
+
+  .fin-tela > .fin-rodape:not(#_) {
+    position: static;
+  }
+}
