@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { MudancaRanking } from '../../logica/ranking'
@@ -37,6 +38,21 @@ export default function ConfirmarRegistro({
   const linhas = [...resultado].sort((uma, outra) => uma.colocacao - outra.colocacao)
   // Sem oka na partida, a coluna Oka (sempre 0) não aparece.
   const comOka = linhas.some((linha) => linha.oka !== 0)
+
+  // Return aciona o botão principal, como num diálogo do macOS. Com o foco num botão
+  // (chegou pelo Tab), o Enter fica com ele: Cancelar continua cancelando.
+  const confirmar = useRef(aoConfirmar)
+  confirmar.current = aoConfirmar
+  useEffect(() => {
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.key !== 'Enter' || evento.repeat || evento.defaultPrevented) return
+      if (evento.target instanceof Element && evento.target.closest('button, a, input, textarea, select')) return
+      evento.preventDefault()
+      confirmar.current()
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [])
 
   return (
     <Modal

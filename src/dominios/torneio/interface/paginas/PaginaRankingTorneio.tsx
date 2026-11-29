@@ -517,7 +517,7 @@ export default function PaginaRankingTorneio({
           aoConfirmar={() => {
             finalizar(torneio.id)
             setEncerrando(false)
-            aoVoltar()
+            // Fica na classificação, que agora é a final.
           }}
         />
       )}

@@ -32,11 +32,6 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 - Marcar no menu lateral o subitem aberto (hoje marca só Mesa partida ou Ranking).
 - Proposta aguardando aprovação: lista de presença em duas áreas no iPad deitado e PC (nomes de um lado, contagem e Sortear do outro).
 - Han e Fu em monitor grande: o limite de 1360px de 29/11/2026 foi conferido só na Calculadora de Mão.
-- Torneio no notebook (revisão de 29/11/2026 em 1366×768, propostas aguardando decisão):
-  - Enter na tela Confirmar resultado aciona Registrar, como o Return no botão principal de um diálogo do macOS. Hoje não faz nada.
-  - Com todas as mesas da rodada finalizadas, "Gerar a rodada N" fica abaixo da dobra. A opção é rolar até ele ou compactar o timer no desktop.
-  - Ao encerrar o torneio, o app cai em "Em andamento" vazio, sem mostrar a classificação final.
-  - "Encerrar torneio" quebra em duas linhas na confirmação (folha pequena).
 - Conferir num iPad de verdade (Safari, teclado do sistema, Split View).
 
 

@@ -1926,3 +1926,12 @@ body:has(.ptd-modulo) {
     border-bottom: 0;
   }
 }
+
+/* Com mouse, os botões do rodapé das folhas medem pelo texto e não quebram
+   ("Encerrar torneio" quebrava em duas linhas na folha pequena). */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .ptd-acoes-folha > button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+}

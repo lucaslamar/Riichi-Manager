@@ -136,6 +136,18 @@ export default function PaginaMesasTorneio({
     if (emJogo) setAbaRodada(emJogo.numero)
   }, [emJogo?.numero]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Rodada atual fechada: rola até Gerar a rodada (ou Encerrar), que em notebook
+  // ficava abaixo da dobra.
+  const ultimaFechada =
+    !!rodada && rodada.numero === torneio.rodadas.length && rodadaFechada(torneio, partidas)
+  useEffect(() => {
+    if (!ultimaFechada) return
+    const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document
+      .querySelector('.trn-proxima')
+      ?.scrollIntoView({ block: 'nearest', behavior: semAnimacao ? 'auto' : 'smooth' })
+  }, [ultimaFechada])
+
   // Os mesmos Texto e Imagem do ícone Compartilhar, chamados direto do menu.
   const envio = useEnviarRelatorio({
     relatorio: () => relatorio(),
@@ -736,7 +748,8 @@ export default function PaginaMesasTorneio({
           aoConfirmar={() => {
             finalizar(torneio.id)
             setEncerrando(false)
-            aoVoltar()
+            // Encerrado, vai para a classificação final em vez da lista vazia.
+            aoAbrirRanking()
           }}
         />
       )}
