@@ -150,6 +150,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: 'Embaralhar e montar o muro',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -221,7 +222,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: 'O muro morto',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1220,6 +1221,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: 'Tonpuusen',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1482,6 +1484,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: Leste e Sul',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2337,15 +2340,13 @@ export const glossary: TermoGlossarioGuia[] = [
     definition: 'Pedra que o jogador em Riichi já descartou: segura contra ele.',
   },
   { term: 'Han', definition: doGlossario('han') },
-  { term: 'Hanchan', definition: 'Partida padrão, com as rodadas do Leste e do Sul.' },
+  { term: 'Hanchan', definition: doGlossario('hanchan') },
   { term: 'Honba', definition: doGlossario('honba') },
   { term: 'Ko', definition: doGlossario('ko') },
-  { term: 'Menzen', definition: 'Mão fechada: sem nenhum descarte de outro jogador.' },
+  { term: 'Menzen', definition: doGlossario('menzen') },
   {
     term: 'Muro morto',
-    definition:
-      '14 pedras separadas depois da abertura, que não são compradas normalmente. Nele ficam o indicador de dora e as reposições do kan.',
-  },
+    definition: doGlossario('muro-morto') },
   { term: 'Oya', definition: doGlossario('oya') },
   {
     term: 'Suji',
@@ -2353,7 +2354,7 @@ export const glossary: TermoGlossarioGuia[] = [
       'Números de 3 em 3 no mesmo naipe (1-4-7, 2-5-8, 3-6-9). Mais seguros contra espera de dois lados.',
   },
   { term: 'Tenpai', definition: doGlossario('tenpai') },
-  { term: 'Tonpuusen', definition: 'Partida curta, só com a rodada do Leste.' },
+  { term: 'Tonpuusen', definition: doGlossario('tonpuusen') },
   { term: 'Yaku', definition: doGlossario('yaku') },
 ]
 

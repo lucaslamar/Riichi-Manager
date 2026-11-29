@@ -137,6 +137,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: '牌を混ぜて山を作る',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -208,7 +209,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: '王牌',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1203,6 +1204,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: '東風戦',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1455,6 +1457,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: '半荘：東場と南場',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2298,22 +2301,20 @@ const glossary: TermoGlossarioGuia[] = [
     definition: '立直した人がすでに捨てた牌。その人に対して安全です。',
   },
   { term: '翻', definition: doGlossario('han') },
-  { term: '半荘', definition: '標準的な対局で、東場と南場があります。' },
+  { term: '半荘', definition: doGlossario('hanchan') },
   { term: '本場', definition: doGlossario('honba') },
   { term: '子', definition: doGlossario('ko') },
-  { term: '門前', definition: '他家の捨て牌を使っていない手。' },
+  { term: '門前', definition: doGlossario('menzen') },
   {
     term: '王牌',
-    definition:
-      '切れ目の後ろに分ける14枚で、通常はツモりません。ドラ表示牌とカンの嶺上牌があります。',
-  },
+    definition: doGlossario('muro-morto') },
   { term: '親', definition: doGlossario('oya') },
   {
     term: '筋',
     definition: '同じ色の3つ違いの数（1-4-7、2-5-8、3-6-9）。両面待ちに対してより安全です。',
   },
   { term: '聴牌', definition: doGlossario('tenpai') },
-  { term: '東風戦', definition: '東場だけの短い対局。' },
+  { term: '東風戦', definition: doGlossario('tonpuusen') },
   { term: '役', definition: doGlossario('yaku') },
 ]
 

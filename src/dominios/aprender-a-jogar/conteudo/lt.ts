@@ -138,6 +138,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: 'Maišymas ir sienos statymas',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -209,7 +210,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: 'Mirusi siena',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1210,6 +1211,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: 'Tonpuusen',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1470,6 +1472,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: Rytai ir Pietūs',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2324,15 +2327,13 @@ const glossary: TermoGlossarioGuia[] = [
     definition: 'Akmuo, kurį Riichi žaidėjas jau išmetė: prieš jį saugus.',
   },
   { term: 'Han', definition: doGlossario('han') },
-  { term: 'Hanchan', definition: 'Standartinė partija su Rytų ir Pietų raundais.' },
+  { term: 'Hanchan', definition: doGlossario('hanchan') },
   { term: 'Honba', definition: doGlossario('honba') },
   { term: 'Ko', definition: doGlossario('ko') },
-  { term: 'Menzen', definition: 'Uždara ranka: be kitų žaidėjų išmestų akmenų.' },
+  { term: 'Menzen', definition: doGlossario('menzen') },
   {
     term: 'Mirusi siena',
-    definition:
-      '14 akmenų, atskirtų už angos, kurie įprastai netraukiami. Joje yra dora indikatorius ir kan pakaitiniai akmenys.',
-  },
+    definition: doGlossario('muro-morto') },
   { term: 'Oya', definition: doGlossario('oya') },
   {
     term: 'Suji',
@@ -2340,7 +2341,7 @@ const glossary: TermoGlossarioGuia[] = [
       'Tos pačios rūšies skaičiai kas 3 (1-4-7, 2-5-8, 3-6-9). Saugesni prieš dvipusį laukimą.',
   },
   { term: 'Tenpai', definition: doGlossario('tenpai') },
-  { term: 'Tonpuusen', definition: 'Trumpa partija, tik su Rytų raundu.' },
+  { term: 'Tonpuusen', definition: doGlossario('tonpuusen') },
   { term: 'Yaku', definition: doGlossario('yaku') },
 ]
 

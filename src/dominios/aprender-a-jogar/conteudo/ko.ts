@@ -140,6 +140,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: '패 섞기와 패산 쌓기',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -211,7 +212,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: '왕패',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1210,6 +1211,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: '동풍전',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1463,6 +1465,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: '반장전: 동장과 남장',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2318,15 +2321,13 @@ export const glossary: TermoGlossarioGuia[] = [
     definition: '리치한 사람이 이미 버린 패: 그 사람에게 안전합니다.',
   },
   { term: '판', definition: doGlossario('han') },
-  { term: '반장전', definition: '동장과 남장이 있는 기본 대국.' },
+  { term: '반장전', definition: doGlossario('hanchan') },
   { term: '본장', definition: doGlossario('honba') },
   { term: '자', definition: doGlossario('ko') },
-  { term: '멘젠', definition: '닫힌 손패: 다른 사람의 버림패를 하나도 쓰지 않은 손패.' },
+  { term: '멘젠', definition: doGlossario('menzen') },
   {
     term: '왕패',
-    definition:
-      '가른 자리 뒤로 따로 떼어 둔 14장으로, 평소에는 가져오지 않습니다. 도라 표시패와 깡의 영상패가 여기에 있습니다.',
-  },
+    definition: doGlossario('muro-morto') },
   { term: '친', definition: doGlossario('oya') },
   {
     term: '스지',
@@ -2334,7 +2335,7 @@ export const glossary: TermoGlossarioGuia[] = [
       '같은 수패에서 3씩 차이 나는 숫자(1-4-7, 2-5-8, 3-6-9). 양면 대기에 대해 더 안전합니다.',
   },
   { term: '텐파이', definition: doGlossario('tenpai') },
-  { term: '동풍전', definition: '동장만 치는 짧은 대국.' },
+  { term: '동풍전', definition: doGlossario('tonpuusen') },
   { term: '역', definition: doGlossario('yaku') },
 ]
 

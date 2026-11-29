@@ -137,6 +137,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: '洗牌和砌牌山',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -208,7 +209,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: '王牌',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1199,6 +1200,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: '东风战',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1442,6 +1444,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: '半庄：东场和南场',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2283,21 +2286,20 @@ const glossary: TermoGlossarioGuia[] = [
     definition: '立直者已经打过的牌：对他是安全的。',
   },
   { term: '番', definition: doGlossario('han') },
-  { term: '半庄', definition: '标准牌局，有东场和南场。' },
+  { term: '半庄', definition: doGlossario('hanchan') },
   { term: '本场', definition: doGlossario('honba') },
   { term: '子家', definition: doGlossario('ko') },
-  { term: '门清', definition: '没有用过其他玩家舍牌的手牌。' },
+  { term: '门清', definition: doGlossario('menzen') },
   {
     term: '王牌',
-    definition: '开门后分出的14张牌，通常不摸。宝牌指示牌和杠的岭上牌都在这里。',
-  },
+    definition: doGlossario('muro-morto') },
   { term: '庄家', definition: doGlossario('oya') },
   {
     term: '筋',
     definition: '同一花色相隔3的数字（1-4-7、2-5-8、3-6-9）。对两面听更安全。',
   },
   { term: '听牌', definition: doGlossario('tenpai') },
-  { term: '东风战', definition: '较短的牌局，只有东场。' },
+  { term: '东风战', definition: doGlossario('tonpuusen') },
   { term: '役', definition: doGlossario('yaku') },
 ]
 

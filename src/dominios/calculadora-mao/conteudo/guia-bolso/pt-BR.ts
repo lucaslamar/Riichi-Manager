@@ -236,7 +236,7 @@ export const conteudo: ConteudoGuiaBolso = {
           nome: 'Chamada',
           leitura: 'naki',
           texto:
-            'Pegar o descarte de outro jogador para formar uma combinação com chi, pon ou kan. Toda chamada abre a mão, exceto o kan fechado.',
+            'Pegar o descarte de outro jogador para formar uma combinação com chi, pon ou kan. Toda chamada abre a mão.',
           aliases: [
             'chamada',
             'chamadas',
@@ -247,6 +247,18 @@ export const conteudo: ConteudoGuiaBolso = {
             'chamados',
             'naki',
           ],
+        },
+        menzen: {
+          nome: 'Mão fechada / aberta',
+          leitura: 'menzen',
+          texto:
+            'A mão é **fechada** enquanto você não pega nenhum descarte para formar grupo. Uma chamada a deixa **aberta**.',
+          topicos: [
+            'O **kan fechado** usa só pedras suas e não abre a mão.',
+            'Vencer por **ron** não abre a mão.',
+            'Riichi, Menzen Tsumo, Pinfu e Iipeikou só valem com a mão fechada.',
+          ],
+          aliases: ['menzen', 'menzenchin', 'mão fechada', 'mão aberta', 'mao fechada', 'mao aberta'],
         },
         chi: {
           nome: 'Chi',
@@ -313,7 +325,7 @@ export const conteudo: ConteudoGuiaBolso = {
         riichi: {
           nome: 'Riichi',
           texto:
-            'Declarar tenpai com a mão fechada, apostando 1.000 pontos. Vale 1 han. Só pode declarar com 4 pedras ou mais no muro.',
+            'Declarar tenpai com a mão fechada, apostando 1.000 pontos. Vale 1 han. Precisa ter pelo menos 1.000 pontos e, na regra mais comum, 4 pedras ou mais no muro.',
           aliases: ['riichi'],
         },
         ippatsu: { nome: 'Ippatsu', aliases: ['ippatsu', 'ipatsu'] },
@@ -337,11 +349,12 @@ export const conteudo: ConteudoGuiaBolso = {
         furiten: {
           nome: 'Furiten',
           texto:
-            'Se você já descartou uma das suas esperas, não pode vencer por ron, só por tsumo.',
+            'Se uma das suas esperas está entre os seus descartes, você não pode vencer por ron, só por tsumo. Vale para **todas** as esperas, não só para a pedra descartada.',
           topicos: [
             '**Pelos descartes**: uma pedra que completaria sua mão está entre os seus descartes.',
             '**Temporário**: você deixou passar uma pedra que completaria sua mão. Dura até o seu próximo descarte.',
             '**De Riichi**: depois do Riichi, você deixou passar uma pedra que completaria sua mão. Dura até o fim da rodada.',
+            'Declarar ron em furiten é chombo.',
           ],
           aliases: ['furiten'],
         },
@@ -464,6 +477,26 @@ export const conteudo: ConteudoGuiaBolso = {
     mesa: {
       titulo: 'Mesa',
       itens: {
+        muro: {
+          nome: 'Muro',
+          texto:
+            'As pedras viradas para baixo, em duas camadas, de onde todos compram.',
+          aliases: ['muro', 'muros', 'parede'],
+        },
+        'muro-morto': {
+          nome: 'Muro morto',
+          leitura: 'wanpai',
+          texto:
+            '14 pedras separadas na abertura, fora das compras normais. Nele ficam os indicadores de dora e as reposições do kan.',
+          aliases: ['muro morto', 'wanpai'],
+        },
+        descartes: {
+          nome: 'Descartes',
+          leitura: 'kawa',
+          texto:
+            'As pedras que cada jogador joga fora, viradas para cima à sua frente, em fileiras de 6.',
+          aliases: ['descartes', 'kawa'],
+        },
         oya: {
           nome: 'Oya',
           texto:
@@ -517,7 +550,11 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         chombo: {
           nome: 'Chombo',
-          texto: 'Penalidade por erro grave, como vencer sem yaku ou dar ron em furiten.',
+          texto: 'Erro grave que anula a mão: vencer sem yaku, sem a mão completa ou em furiten, Riichi sem tenpai, derrubar o muro. A mão é jogada de novo com o mesmo honba.',
+          topicos: [
+            'Multa mais comum: um Mangan pago como num tsumo. O ko paga 4.000 ao oya e 2.000 aos outros, e o oya paga 4.000 a cada um.',
+            'Torneios costumam cobrar mais. Combine antes de jogar.',
+          ],
           aliases: ['chombo'],
         },
         tobi: {
@@ -525,6 +562,18 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'Quando alguém fica com pontos negativos, a partida acaba na hora, mesmo antes da última rodada. Algumas regras, como a da WRC, não usam e deixam o jogo continuar.',
           aliases: ['tobi', 'pontos negativos', 'negativado'],
+        },
+        tonpuusen: {
+          nome: 'Tonpuusen',
+          texto:
+            'Partida curta, só com a rodada do Leste: cada jogador é oya pelo menos uma vez.',
+          aliases: ['tonpuusen', 'tonpu', 'east only'],
+        },
+        hanchan: {
+          nome: 'Hanchan',
+          texto:
+            'Partida padrão de clubes e torneios: rodada do Leste e depois do Sul.',
+          aliases: ['hanchan'],
         },
       },
     },

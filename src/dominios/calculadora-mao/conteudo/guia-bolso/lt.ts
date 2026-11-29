@@ -261,8 +261,20 @@ export const conteudo: ConteudoGuiaBolso = {
           nome: 'Šaukimas',
           leitura: 'naki',
           texto:
-            'Paimti kito žaidėjo išmestą akmenį ir sudaryti derinį su chi, pon ar kan. Kiekvienas šaukimas atveria ranką, išskyrus uždarą kan.',
+            'Paimti kito žaidėjo išmestą akmenį ir sudaryti grupę su chi, pon ar kan. Kiekvienas šaukimas ranką padaro atvirą.',
           aliases: ['šaukimas', 'šaukimo', 'šaukimą', 'šaukimai', 'šaukimų', 'šaukti', 'naki'],
+        },
+        menzen: {
+          nome: 'Uždara / atvira ranka',
+          leitura: 'menzen',
+          texto:
+            'Ranka yra **uždara**, kol grupei sudaryti nepaimate nė vieno išmesto akmens. Šaukimas ją padaro **atvirą**.',
+          topicos: [
+            '**Uždaras kan** sudaromas tik iš jūsų akmenų, ir ranka lieka uždara.',
+            'Laimėjimas **ron** būdu ranką palieka uždarą.',
+            'Riichi, Menzen Tsumo, Pinfu ir Iipeikou galioja tik su uždara ranka.',
+          ],
+          aliases: ['menzen', 'uždara ranka', 'atvira ranka', 'uždaros rankos', 'atviros rankos'],
         },
         chi: {
           nome: 'Chi',
@@ -331,7 +343,7 @@ export const conteudo: ConteudoGuiaBolso = {
         riichi: {
           nome: 'Riichi',
           texto:
-            'Paskelbti tenpai su uždara ranka, statant 1 000 taškų. Vertas 1 han. Skelbti galima tik kai sienoje liko 4 ar daugiau akmenų.',
+            'Paskelbti tenpai su uždara ranka, statant 1 000 taškų. Verta 1 han. Reikia turėti bent 1 000 taškų ir, pagal dažniausią taisyklę, kad sienoje liktų 4 ar daugiau akmenų.',
           aliases: ['riichi'],
         },
         ippatsu: { nome: 'Ippatsu', aliases: ['ippatsu', 'ipatsu'] },
@@ -354,11 +366,12 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         furiten: {
           nome: 'Furiten',
-          texto: 'Jei jau išmetėte vieną iš savo laukiamų akmenų, negalite laimėti ron, tik tsumo.',
+          texto: 'Jei vienas iš jūsų laukiamų akmenų yra tarp jūsų išmestų, negalite laimėti ron būdu, tik tsumo. Tai galioja **visiems** laukiamiems akmenims, ne tik išmestajam.',
           topicos: [
             '**Dėl išmestų akmenų**: akmuo, kuris užbaigtų jūsų ranką, yra tarp jūsų išmestų.',
             '**Laikinas**: praleidote akmenį, kuris užbaigtų jūsų ranką. Galioja iki kito jūsų išmetimo.',
             '**Po Riichi**: po Riichi praleidote akmenį, kuris užbaigtų jūsų ranką. Galioja iki rankos pabaigos.',
+            'Paskelbti ron esant furiten yra chombo.',
           ],
           aliases: ['furiten'],
         },
@@ -481,6 +494,26 @@ export const conteudo: ConteudoGuiaBolso = {
     mesa: {
       titulo: 'Stalas',
       itens: {
+        muro: {
+          nome: 'Siena',
+          texto:
+            'Apversti akmenys dviem sluoksniais, iš kurių visi traukia.',
+          aliases: ['siena', 'sienos', 'sieną'],
+        },
+        'muro-morto': {
+          nome: 'Mirusi siena',
+          leitura: 'wanpai',
+          texto:
+            '14 akmenų, atskirtų atidarant ir įprastai netraukiamų. Ten yra dora indikatoriai ir kan pakaitiniai akmenys.',
+          aliases: ['mirusi siena', 'mirusios sienos', 'mirusią sieną', 'wanpai'],
+        },
+        descartes: {
+          nome: 'Išmesti akmenys',
+          leitura: 'kawa',
+          texto:
+            'Akmenys, kuriuos kiekvienas žaidėjas išmeta, atversti priešais jį, eilėmis po 6.',
+          aliases: ['išmesti akmenys', 'išmestų akmenų', 'kawa'],
+        },
         oya: {
           nome: 'Oya',
           texto:
@@ -534,7 +567,11 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         chombo: {
           nome: 'Chombo',
-          texto: 'Bauda už rimtą klaidą, pavyzdžiui, laimėjimą be yaku ar ron esant furiten.',
+          texto: 'Rimta klaida, kuri panaikina ranką: pergalė be yaku, su nebaigta ranka ar esant furiten, Riichi be tenpai, sienos nuvertimas. Ranka žaidžiama iš naujo su tuo pačiu honba.',
+          topicos: [
+            'Dažniausia bauda: Mangan, sumokamas kaip per tsumo. Ko moka 4 000 oya ir po 2 000 kitiems, o oya moka po 4 000 kiekvienam.',
+            'Turnyruose bauda paprastai didesnė. Susitarkite prieš žaisdami.',
+          ],
           aliases: ['chombo'],
         },
         tobi: {
@@ -542,6 +579,18 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'Kai kas nors lieka su neigiamais taškais, partija baigiasi iš karto, net prieš paskutinį ratą. Kai kurios taisyklės, pvz. WRC, jo nenaudoja ir leidžia žaisti toliau.',
           aliases: ['tobi'],
+        },
+        tonpuusen: {
+          nome: 'Tonpuusen',
+          texto:
+            'Trumpa partija, tik Rytų ratas: kiekvienas žaidėjas bent kartą būna oya.',
+          aliases: ['tonpuusen'],
+        },
+        hanchan: {
+          nome: 'Hanchan',
+          texto:
+            'Įprasta klubų ir turnyrų partija: Rytų ratas, paskui Pietų.',
+          aliases: ['hanchan'],
         },
       },
     },

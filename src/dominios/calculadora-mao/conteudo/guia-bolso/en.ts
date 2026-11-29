@@ -236,8 +236,20 @@ export const conteudo: ConteudoGuiaBolso = {
           nome: 'Call',
           leitura: 'naki',
           texto:
-            "Take another player's discard to complete a combination with chi, pon or kan. Every call opens the hand, except a closed kan.",
+            "Taking another player's discard to form a group with chi, pon or kan. Every call opens the hand.",
           aliases: ['call', 'calls', 'calling', 'called', 'naki'],
+        },
+        menzen: {
+          nome: 'Closed / open hand',
+          leitura: 'menzen',
+          texto:
+            'A hand is **closed** while you have not taken any discard to make a group. A call makes it **open**.',
+          topicos: [
+            'A **closed kan** uses only your own tiles and does not open the hand.',
+            'Winning by **ron** does not open the hand.',
+            'Riichi, Menzen Tsumo, Pinfu and Iipeikou only count with a closed hand.',
+          ],
+          aliases: ['menzen', 'menzenchin', 'closed hand', 'open hand', 'concealed hand'],
         },
         chi: {
           nome: 'Chi',
@@ -304,7 +316,7 @@ export const conteudo: ConteudoGuiaBolso = {
         riichi: {
           nome: 'Riichi',
           texto:
-            'Declare tenpai with a closed hand, betting 1,000 points. Worth 1 han. You may only declare with 4 or more tiles left in the wall.',
+            'Declaring tenpai with a closed hand, betting 1,000 points. Worth 1 han. You need at least 1,000 points and, under the most common rule, 4 or more tiles left in the wall.',
           aliases: ['riichi'],
         },
         ippatsu: { nome: 'Ippatsu', aliases: ['ippatsu', 'ipatsu'] },
@@ -328,11 +340,12 @@ export const conteudo: ConteudoGuiaBolso = {
         furiten: {
           nome: 'Furiten',
           texto:
-            'If you have already discarded one of your winning tiles, you cannot win by ron, only by tsumo.',
+            'If one of your waits is among your discards, you cannot win by ron, only by tsumo. This applies to **all** your waits, not just the discarded tile.',
           topicos: [
             '**By discards**: a tile that would complete your hand is among your own discards.',
             '**Temporary**: you let a tile that would complete your hand go by. Lasts until your next discard.',
             '**Riichi**: after Riichi, you let a tile that would complete your hand go by. Lasts until the end of the hand.',
+            'Declaring ron in furiten is chombo.',
           ],
           aliases: ['furiten'],
         },
@@ -447,6 +460,26 @@ export const conteudo: ConteudoGuiaBolso = {
     mesa: {
       titulo: 'Table',
       itens: {
+        muro: {
+          nome: 'Wall',
+          texto:
+            'The face-down tiles, in two layers, that everyone draws from.',
+          aliases: ['wall', 'walls'],
+        },
+        'muro-morto': {
+          nome: 'Dead wall',
+          leitura: 'wanpai',
+          texto:
+            '14 tiles set aside at the opening, left out of the normal draws. The dora indicators and the kan replacements are there.',
+          aliases: ['dead wall', 'wanpai'],
+        },
+        descartes: {
+          nome: 'Discards',
+          leitura: 'kawa',
+          texto:
+            'The tiles each player throws away, face up in front of them, in rows of 6.',
+          aliases: ['discards', 'kawa', 'pond'],
+        },
         oya: {
           nome: 'Oya',
           texto:
@@ -501,7 +534,11 @@ export const conteudo: ConteudoGuiaBolso = {
         chombo: {
           nome: 'Chombo',
           texto:
-            'Penalty for a serious mistake, such as winning without a yaku or declaring ron in furiten.',
+            'A serious mistake that voids the hand: winning without yaku, without a complete hand or in furiten, Riichi without tenpai, knocking over the wall. The hand is replayed with the same honba.',
+          topicos: [
+            'Most common penalty: a Mangan paid as if it were a tsumo. A ko pays 4,000 to the oya and 2,000 to the others, and the oya pays 4,000 to each player.',
+            'Tournaments usually charge more. Agree on it before you play.',
+          ],
           aliases: ['chombo'],
         },
         tobi: {
@@ -509,6 +546,18 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'When someone goes below zero points, the game ends right away, even before the last round. Some rules, such as the WRC, do not use it and let play continue.',
           aliases: ['tobi', 'bust', 'busted'],
+        },
+        tonpuusen: {
+          nome: 'Tonpuusen',
+          texto:
+            'Short game, East round only: each player is oya at least once.',
+          aliases: ['tonpuusen', 'tonpu', 'east only'],
+        },
+        hanchan: {
+          nome: 'Hanchan',
+          texto:
+            'The standard game in clubs and tournaments: East round, then South.',
+          aliases: ['hanchan'],
         },
       },
     },

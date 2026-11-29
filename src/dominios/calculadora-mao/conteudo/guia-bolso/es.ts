@@ -244,8 +244,20 @@ export const conteudo: ConteudoGuiaBolso = {
           nome: 'Llamada',
           leitura: 'naki',
           texto:
-            'Tomar el descarte de otro jugador para formar una combinación con chi, pon o kan. Toda llamada abre la mano, excepto el kan cerrado.',
+            'Tomar el descarte de otro jugador para formar una combinación con chi, pon o kan. Toda llamada abre la mano.',
           aliases: ['llamada', 'llamadas', 'llamar', 'llamó', 'llamando', 'naki'],
+        },
+        menzen: {
+          nome: 'Mano cerrada / abierta',
+          leitura: 'menzen',
+          texto:
+            'La mano está **cerrada** mientras no tomes ningún descarte para formar un grupo. Una llamada la deja **abierta**.',
+          topicos: [
+            'El **kan cerrado** usa solo fichas tuyas y no abre la mano.',
+            'Ganar por **ron** no abre la mano.',
+            'Riichi, Menzen Tsumo, Pinfu e Iipeikou solo valen con la mano cerrada.',
+          ],
+          aliases: ['menzen', 'menzenchin', 'mano cerrada', 'mano abierta'],
         },
         chi: {
           nome: 'Chi',
@@ -312,7 +324,7 @@ export const conteudo: ConteudoGuiaBolso = {
         riichi: {
           nome: 'Riichi',
           texto:
-            'Declarar tenpai con la mano cerrada, apostando 1.000 puntos. Vale 1 han. Solo se puede declarar con 4 fichas o más en el muro.',
+            'Declarar tenpai con la mano cerrada, apostando 1.000 puntos. Vale 1 han. Hay que tener al menos 1.000 puntos y, en la regla más común, 4 fichas o más en el muro.',
           aliases: ['riichi'],
         },
         ippatsu: { nome: 'Ippatsu', aliases: ['ippatsu', 'ipatsu'] },
@@ -335,11 +347,12 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         furiten: {
           nome: 'Furiten',
-          texto: 'Si ya descartaste una de tus esperas, no puedes ganar por ron, solo por tsumo.',
+          texto: 'Si una de tus esperas está entre tus descartes, no puedes ganar por ron, solo por tsumo. Vale para **todas** las esperas, no solo para la ficha descartada.',
           topicos: [
             '**Por los descartes**: una ficha que completaría tu mano está entre tus descartes.',
             '**Temporal**: dejaste pasar una ficha que completaría tu mano. Dura hasta tu próximo descarte.',
             '**De Riichi**: después del Riichi, dejaste pasar una ficha que completaría tu mano. Dura hasta el fin de la ronda.',
+            'Declarar ron en furiten es chombo.',
           ],
           aliases: ['furiten'],
         },
@@ -462,6 +475,26 @@ export const conteudo: ConteudoGuiaBolso = {
     mesa: {
       titulo: 'Mesa',
       itens: {
+        muro: {
+          nome: 'Muro',
+          texto:
+            'Las fichas boca abajo, en dos capas, de donde todos roban.',
+          aliases: ['muro', 'muros'],
+        },
+        'muro-morto': {
+          nome: 'Muro muerto',
+          leitura: 'wanpai',
+          texto:
+            '14 fichas separadas en la apertura, fuera de los robos normales. Ahí están los indicadores de dora y las reposiciones del kan.',
+          aliases: ['muro muerto', 'wanpai'],
+        },
+        descartes: {
+          nome: 'Descartes',
+          leitura: 'kawa',
+          texto:
+            'Las fichas que cada jugador desecha, boca arriba delante de sí, en filas de 6.',
+          aliases: ['descartes', 'kawa'],
+        },
         oya: {
           nome: 'Oya',
           texto:
@@ -515,7 +548,11 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         chombo: {
           nome: 'Chombo',
-          texto: 'Penalización por un error grave, como ganar sin yaku o hacer ron en furiten.',
+          texto: 'Error grave que anula la mano: ganar sin yaku, sin la mano completa o en furiten, Riichi sin tenpai, derribar el muro. La mano se juega de nuevo con el mismo honba.',
+          topicos: [
+            'Multa más común: un Mangan pagado como en un tsumo. El ko paga 4.000 al oya y 2.000 a los otros, y el oya paga 4.000 a cada uno.',
+            'Los torneos suelen cobrar más. Acuérdenlo antes de jugar.',
+          ],
           aliases: ['chombo'],
         },
         tobi: {
@@ -523,6 +560,18 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             'Cuando alguien queda con puntos negativos, la partida termina en el acto, incluso antes de la última ronda. Algunas reglas, como la de la WRC, no lo usan y dejan seguir el juego.',
           aliases: ['tobi', 'puntos negativos'],
+        },
+        tonpuusen: {
+          nome: 'Tonpuusen',
+          texto:
+            'Partida corta, solo con la ronda del Este: cada jugador es oya al menos una vez.',
+          aliases: ['tonpuusen', 'tonpu'],
+        },
+        hanchan: {
+          nome: 'Hanchan',
+          texto:
+            'La partida estándar de clubes y torneos: ronda del Este y después la del Sur.',
+          aliases: ['hanchan'],
         },
       },
     },

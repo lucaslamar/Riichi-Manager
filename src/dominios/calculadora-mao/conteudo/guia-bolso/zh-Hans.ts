@@ -219,8 +219,20 @@ export const conteudo: ConteudoGuiaBolso = {
           nome: '鸣牌',
           leitura: '副露',
           texto:
-            '用吃、碰或杠拿走其他玩家打出的牌来组成面子。除暗杠外，所有鸣牌都会让手牌变成副露状态。',
+            '拿其他玩家的舍牌，用吃、碰或杠组成面子。鸣牌后手牌就变成副露。',
           aliases: ['鸣牌', '副露'],
+        },
+        menzen: {
+          nome: '门清 / 副露',
+          leitura: 'menzen',
+          texto:
+            '没有拿舍牌来组成面子的手牌就是**门清**。鸣牌后变成**副露**。',
+          topicos: [
+            '**暗杠**只用自己的牌，仍算门清。',
+            '**荣和**不会让手牌变成副露。',
+            '立直、门前清自摸和、平和、一杯口只有门清才成立。',
+          ],
+          aliases: ['门清', '门前', 'menzen'],
         },
         chi: {
           nome: '吃',
@@ -271,7 +283,7 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         riichi: {
           nome: '立直',
-          texto: '门清时宣言听牌，并押上1,000点。1番。 牌山剩余4张或以上时才能宣告。',
+          texto: '门清时宣布听牌，押上1,000点。1番。至少要有1,000点，按最常见的规则，牌山里还要剩4张以上。',
           aliases: ['立直'],
         },
         ippatsu: { nome: '一发', aliases: ['一发'] },
@@ -288,11 +300,12 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         furiten: {
           nome: '振听',
-          texto: '如果你已经打出过自己的和牌张，就不能荣和，只能自摸。',
+          texto: '如果你听的牌有一张在自己的牌河里，就不能荣和，只能自摸。这对**所有**听牌都有效，不只是打出去的那张。',
           topicos: [
             '**舍牌振听**：能完成手牌的牌在你自己的舍牌中。',
             '**同巡振听**：你放过了一张能和的牌。持续到你下次打牌。',
             '**立直振听**：立直后放过了一张能和的牌。持续到本局结束。',
+            '振听时宣布荣和是错和。',
           ],
           aliases: ['振听'],
         },
@@ -403,6 +416,24 @@ export const conteudo: ConteudoGuiaBolso = {
     mesa: {
       titulo: '牌桌',
       itens: {
+        muro: {
+          nome: '牌山',
+          texto:
+            '扣着、叠成两层的牌，大家都从这里摸牌。',
+          aliases: ['牌山', '牌墙'],
+        },
+        'muro-morto': {
+          nome: '王牌',
+          texto:
+            '开门时分出来的14张，平时不摸。宝牌指示牌和杠的补牌都在这里。',
+          aliases: ['王牌', 'wanpai'],
+        },
+        descartes: {
+          nome: '牌河',
+          texto:
+            '每个玩家打出的牌，正面朝上摆在自己面前，每行6张。',
+          aliases: ['牌河', 'kawa'],
+        },
         oya: {
           nome: '庄家',
           leitura: '亲家',
@@ -446,7 +477,11 @@ export const conteudo: ConteudoGuiaBolso = {
         },
         chombo: {
           nome: '错和',
-          texto: '对严重错误的罚则，例如无役和牌，或在振听时荣和。',
+          texto: '让这一局作废的严重失误：没有役、手牌没完成或振听时宣布和牌，没听牌就立直，弄倒牌山。这一局以相同本场重打。',
+          topicos: [
+            '最常见的罚则：按自摸的方式支付满贯。闲家付庄家4,000点、其他闲家各2,000点，庄家付每人4,000点。',
+            '比赛通常罚得更重。开始前先约定好。',
+          ],
           aliases: ['错和', '诈和'],
         },
         tobi: {
@@ -455,6 +490,18 @@ export const conteudo: ConteudoGuiaBolso = {
           texto:
             '有人点数变成负数时，即使还没到最后一局，牌局也当场结束。WRC 等规则不采用，继续对局。',
           aliases: ['击飞', '被飞', 'tobi'],
+        },
+        tonpuusen: {
+          nome: '东风战',
+          texto:
+            '只有东场的短对局，每个玩家至少当一次庄家。',
+          aliases: ['东风战', 'tonpuusen'],
+        },
+        hanchan: {
+          nome: '半庄',
+          texto:
+            '俱乐部和比赛的标准对局：东场之后是南场。',
+          aliases: ['半庄', 'hanchan'],
         },
       },
     },

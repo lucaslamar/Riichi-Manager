@@ -131,6 +131,7 @@ const SECOES_BASE: SecaoBase[] = [
     id: 'chamadas',
     itens: [
       { id: 'chamada', kanji: '鳴き' },
+      { id: 'menzen', kanji: '門前' },
       { id: 'chi', kanji: 'チー' },
       { id: 'pon', kanji: 'ポン' },
       { id: 'kan', kanji: 'カン' },
@@ -184,6 +185,9 @@ const SECOES_BASE: SecaoBase[] = [
   {
     id: 'mesa',
     itens: [
+      { id: 'muro', kanji: '壁牌' },
+      { id: 'muro-morto', kanji: '王牌' },
+      { id: 'descartes', kanji: '河' },
       { id: 'oya', kanji: '親' },
       { id: 'renchan', kanji: '連荘', sub: true },
       { id: 'ko', kanji: '子' },
@@ -192,6 +196,8 @@ const SECOES_BASE: SecaoBase[] = [
       { id: 'empate-abortivo', kanji: '途中流局', sub: true },
       { id: 'chombo', kanji: '錯和' },
       { id: 'tobi', kanji: '飛び' },
+      { id: 'tonpuusen', kanji: '東風戦' },
+      { id: 'hanchan', kanji: '半荘' },
     ],
   },
   // O Sanma tem tópico próprio, antes de "Regras e entidades" (pedido do usuário em 28/11/2026).

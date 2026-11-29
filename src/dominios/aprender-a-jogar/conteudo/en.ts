@@ -138,6 +138,7 @@ const modulos: TutorialModule[] = [
         id: 'muro',
         number: '2.2',
         title: 'Shuffling and building the wall',
+        termos: ['muro'],
         blocks: [
           {
             type: 'steps',
@@ -209,7 +210,7 @@ const modulos: TutorialModule[] = [
         id: 'muro-morto',
         number: '2.4',
         title: 'The dead wall',
-        termos: ['dora'],
+        termos: ['dora', 'muro-morto'],
         blocks: [
           {
             type: 'text',
@@ -1212,6 +1213,7 @@ const modulos: TutorialModule[] = [
         id: 'fim',
         number: '5.3',
         title: 'Tonpuusen',
+        termos: ['tonpuusen'],
         blocks: [
           {
             type: 'text',
@@ -1475,6 +1477,7 @@ const topicosRegras: TopicoRegras[] = [
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: East and South',
+    termos: ['hanchan'],
     blocks: [
       {
         type: 'text',
@@ -2327,15 +2330,13 @@ const glossary: TermoGlossarioGuia[] = [
     definition: 'A tile the Riichi player has already discarded: safe against them.',
   },
   { term: 'Han', definition: doGlossario('han') },
-  { term: 'Hanchan', definition: 'Standard game, with the East and South rounds.' },
+  { term: 'Hanchan', definition: doGlossario('hanchan') },
   { term: 'Honba', definition: doGlossario('honba') },
   { term: 'Ko', definition: doGlossario('ko') },
-  { term: 'Menzen', definition: 'Closed hand: no discards from other players.' },
+  { term: 'Menzen', definition: doGlossario('menzen') },
   {
     term: 'Dead wall',
-    definition:
-      '14 tiles set aside after the break, not drawn normally. It holds the dora indicator and the kan replacements.',
-  },
+    definition: doGlossario('muro-morto') },
   { term: 'Oya', definition: doGlossario('oya') },
   {
     term: 'Suji',
@@ -2343,7 +2344,7 @@ const glossary: TermoGlossarioGuia[] = [
       'Numbers three apart in the same suit (1-4-7, 2-5-8, 3-6-9). Safer against a two-sided wait.',
   },
   { term: 'Tenpai', definition: doGlossario('tenpai') },
-  { term: 'Tonpuusen', definition: 'Short game, with the East round only.' },
+  { term: 'Tonpuusen', definition: doGlossario('tonpuusen') },
   { term: 'Yaku', definition: doGlossario('yaku') },
 ]
 
