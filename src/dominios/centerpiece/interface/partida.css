@@ -1907,3 +1907,22 @@ body:has(.ptd-modulo) {
     font-size: 4.5rem;
   }
 }
+
+/* Notebook e PC com mouse: a confirmação mais larga, com os jogadores em duas
+   colunas, para os quatro caberem sem rolar em telas de 720px. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .modal.fin-confirmar {
+    --modal-largura: 680px;
+  }
+
+  .fin-confirmar .fin-mudancas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .fin-confirmar .fin-mudancas > li:nth-last-child(-n + 2):nth-child(odd),
+  .fin-confirmar .fin-mudancas > li:last-child {
+    border-bottom: 0;
+  }
+}
