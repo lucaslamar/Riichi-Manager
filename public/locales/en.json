@@ -730,6 +730,7 @@
     "nextPlayer": "Next player",
     "playerShort": "P{{player}}",
     "tapToContinue": "tap for the next one",
+    "clickToContinue": "click for the next one",
     "drawing": "Drawing…",
     "tapAreaLabel": "Draw the wind for player {{player}}",
     "playerWind": "Player {{player}}: {{wind}}",
@@ -737,9 +738,11 @@
     "howItWorksTitle": "How the draw works",
     "howItWorksText": "The order of the winds is shuffled with a cryptographic random generator before the first tap. A tap only reveals the next wind — when you tap and which position you draw from change nothing. Each player has exactly a 25% chance of getting each wind.",
     "bubbleTapToDraw": "Player {{player}}, tap to draw!",
+    "bubbleClickToDraw": "Player {{player}}, click to draw!",
     "bubbleResult": "Player {{player}}: {{wind}}!",
     "ronRon": "Ron ron!",
     "tapToPlayAgain": "Tap to draw again",
+    "clickToPlayAgain": "Click to draw again",
     "continueTutorial": "Continue the tutorial"
   },
   "learn": {

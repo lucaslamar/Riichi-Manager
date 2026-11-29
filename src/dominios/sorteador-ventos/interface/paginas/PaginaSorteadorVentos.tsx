@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { chaveNomeVento } from '../../../calculadora-mao/interface/compartilhado/componentes/PedraVento'
@@ -37,18 +38,20 @@ export default function PaginaSorteadorVentos({
   const podeTocar = fase === 'ciclando' || concluido || (fase === 'revelado' && reveladas < total - 1)
 
   // Tudo o que o gato "fala" vai no balão: a frase principal e uma dica menor.
-  let fala = t('windDraw.bubbleTapToDraw', { player: reveladas + 1 })
+  // Com mouse o convite é clicar, não tocar.
+  const comMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
+  let fala = t(comMouse ? 'windDraw.bubbleClickToDraw' : 'windDraw.bubbleTapToDraw', { player: reveladas + 1 })
   let dica = ''
   if (fase === 'desacelerando') fala = t('windDraw.drawing')
   else if (concluido) {
     fala = t('windDraw.ronRon')
-    dica = t(aoContinuarTutorial ? 'windDraw.continueTutorial' : 'windDraw.tapToPlayAgain')
+    dica = t(aoContinuarTutorial ? 'windDraw.continueTutorial' : comMouse ? 'windDraw.clickToPlayAgain' : 'windDraw.tapToPlayAgain')
   } else if (fase === 'revelado' && ultimoRevelado) {
     fala = t('windDraw.bubbleResult', {
       player: reveladas,
       wind: t(chaveNomeVento(ultimoRevelado)),
     })
-    if (podeTocar) dica = t('windDraw.tapToContinue')
+    if (podeTocar) dica = t(comMouse ? 'windDraw.clickToContinue' : 'windDraw.tapToContinue')
   }
 
   let rotuloAcessivel = t('windDraw.tapAreaLabel', { player: reveladas + 1 })

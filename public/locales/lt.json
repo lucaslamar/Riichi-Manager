@@ -742,6 +742,7 @@
     "nextPlayer": "Kitas žaidėjas",
     "playerShort": "Ž{{player}}",
     "tapToContinue": "palieskite kitam",
+    "clickToContinue": "spustelėkite kitam",
     "drawing": "Burtai…",
     "tapAreaLabel": "Burti vėją {{player}} žaidėjui",
     "playerWind": "Žaidėjas {{player}}: {{wind}}",
@@ -749,9 +750,11 @@
     "howItWorksTitle": "Kaip veikia burtai",
     "howItWorksText": "Vėjų tvarka sumaišoma kriptografiniu atsitiktinių skaičių generatoriumi prieš pirmąjį palietimą. Palietimas tik atskleidžia kitą vėją — kada paliečiate ir kelintas traukiate, nieko nekeičia. Kiekvienas žaidėjas turi lygiai 25 % tikimybę ištraukti kiekvieną vėją.",
     "bubbleTapToDraw": "Žaidėjau {{player}}, palieskite ir traukite!",
+    "bubbleClickToDraw": "Žaidėjau {{player}}, spustelėkite ir traukite!",
     "bubbleResult": "Žaidėjas {{player}}: {{wind}}!",
     "ronRon": "Ron ron!",
     "tapToPlayAgain": "Palieskite ir traukite dar kartą",
+    "clickToPlayAgain": "Spustelėkite ir traukite dar kartą",
     "continueTutorial": "Tęsti pamoką"
   },
   "learn": {

@@ -736,6 +736,7 @@
     "nextPlayer": "Siguiente jugador",
     "playerShort": "J{{player}}",
     "tapToContinue": "toca para el siguiente",
+    "clickToContinue": "haz clic para el siguiente",
     "drawing": "Sorteando…",
     "tapAreaLabel": "Sortear viento del jugador {{player}}",
     "playerWind": "Jugador {{player}}: {{wind}}",
@@ -743,9 +744,11 @@
     "howItWorksTitle": "Cómo funciona el sorteo",
     "howItWorksText": "El orden de los vientos se mezcla con un generador aleatorio criptográfico antes del primer toque. El toque solo revela el siguiente viento: el momento en que tocas y la posición en la que sorteas no cambian nada. Cada jugador tiene exactamente un 25% de probabilidad de sacar cada viento.",
     "bubbleTapToDraw": "Jugador {{player}}, ¡toca para sortear!",
+    "bubbleClickToDraw": "Jugador {{player}}, ¡haz clic para sortear!",
     "bubbleResult": "Jugador {{player}}: ¡{{wind}}!",
     "ronRon": "¡Ron ron!",
     "tapToPlayAgain": "Toca para otro sorteo",
+    "clickToPlayAgain": "Haz clic para otro sorteo",
     "continueTutorial": "Continúa el tutorial"
   },
   "learn": {

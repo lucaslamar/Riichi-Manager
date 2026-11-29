@@ -724,6 +724,7 @@
     "nextPlayer": "次のプレイヤー",
     "playerShort": "P{{player}}",
     "tapToContinue": "タップで次へ",
+    "clickToContinue": "クリックで次へ",
     "drawing": "抽選中…",
     "tapAreaLabel": "プレイヤー{{player}}の風を抽選",
     "playerWind": "プレイヤー{{player}}：{{wind}}",
@@ -731,9 +732,11 @@
     "howItWorksTitle": "抽選のしくみ",
     "howItWorksText": "風の順番は、最初のタップの前に暗号論的乱数生成器でシャッフルされます。タップは次の風を表示するだけで、タップのタイミングや引く順番は結果に影響しません。各プレイヤーがそれぞれの風を引く確率はちょうど25%です。",
     "bubbleTapToDraw": "プレイヤー{{player}}、タップして抽選！",
+    "bubbleClickToDraw": "プレイヤー{{player}}、クリックして抽選！",
     "bubbleResult": "プレイヤー{{player}}：{{wind}}！",
     "ronRon": "ロンロン！",
     "tapToPlayAgain": "タップでもう一度抽選",
+    "clickToPlayAgain": "クリックでもう一度抽選",
     "continueTutorial": "チュートリアルを続ける"
   },
   "learn": {

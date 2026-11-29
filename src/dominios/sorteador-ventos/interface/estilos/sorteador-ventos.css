@@ -769,3 +769,12 @@ body:has(.sorteador-ventos-page) {
     font-size: 1.125rem;
   }
 }
+
+/* PC com mouse: o seletor 4/3 jogadores no tamanho do conteúdo, centralizado,
+   como um controle segmentado do Mac. Esticado num ultrawide ia de borda a borda. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .sorteio-variante {
+    width: min(100% - 96px, 360px);
+    margin-inline: auto;
+  }
+}

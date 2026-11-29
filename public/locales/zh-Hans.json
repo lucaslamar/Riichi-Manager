@@ -724,6 +724,7 @@
     "nextPlayer": "下一位玩家",
     "playerShort": "P{{player}}",
     "tapToContinue": "点击继续下一位",
+    "clickToContinue": "点击继续下一位",
     "drawing": "抽取中…",
     "tapAreaLabel": "为玩家 {{player}} 抽取风位",
     "playerWind": "玩家 {{player}}：{{wind}}",
@@ -731,9 +732,11 @@
     "howItWorksTitle": "抽取原理",
     "howItWorksText": "在第一次点击前，风位顺序已由密码学随机数生成器打乱。点击只是揭示下一个风位——点击的时机和抽取的位置都不会改变结果。每位玩家抽到每个风位的概率都正好是 25%。",
     "bubbleTapToDraw": "玩家 {{player}}，点击抽取！",
+    "bubbleClickToDraw": "玩家 {{player}}，点击抽取！",
     "bubbleResult": "玩家 {{player}}：{{wind}}！",
     "ronRon": "荣和荣和！",
     "tapToPlayAgain": "点击再抽一次",
+    "clickToPlayAgain": "点击再抽一次",
     "continueTutorial": "继续教程"
   },
   "learn": {

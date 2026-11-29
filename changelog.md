@@ -4,6 +4,7 @@
 
 ### Alterado
 
+- **Sorteador de Ventos no computador**: o seletor de 4 ou 3 jogadores fica compacto e centralizado, em vez de esticar pela tela, e o gato pede para clicar em vez de tocar.
 - **Ações da tela com nome no computador**: com mouse, os ícones pequenos no topo da barra lateral (como Encerrar torneio, Ranking e Compartilhar) viraram uma lista com ícone e nome. Na inscrição do Torneio e do Clube, Limpar lista, Configurações e Jogadores cadastrados também mostram o nome. No celular e no iPad seguem como ícones.
 - **Barra lateral no computador**: com mouse, ela fica como a do Mac, mais estreita, translúcida, com itens mais baixos e o item atual num destaque arredondado. Os subitens cabem numa linha só. No iPad e em telas de toque nada muda.
 - **Telas largas (iMac, monitor externo)**: o conteúdo para em 1360px e fica centralizado ao lado da barra lateral, em vez de esticar até a borda. As pedras da Calculadora de Mão deixam de ficar gigantes.
