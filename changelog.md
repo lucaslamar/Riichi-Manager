@@ -4,7 +4,7 @@
 
 ### Alterado
 
-- **Relógio de xadrez no Torneio**: no computador, o timer da rodada virou um relógio de xadrez, com visor de LCD (a rodada, o tempo e uma barra do que resta) e a tecla rosa de +5 min. As abas de rodada viraram um seletor compacto. No celular e no iPad segue o anel.
+- **Relógio de xadrez no Torneio**: no computador, o timer da rodada virou um relógio de xadrez, com visor de LCD (a rodada, o tempo e uma barra do que resta) e a tecla rosa de +5 min. As abas de rodada viraram um seletor compacto, ao lado do relógio. A Qualidade do sorteio fica acima do relógio, e Corrigir e Registrar resultado ficam alinhados no pé de cada mesa. No celular e no iPad segue o anel.
 - **Registrar partida lado a lado em telas largas**: no computador a partir de 1400px, os 4 lugares ficam à esquerda e a dica, as regras e o botão Registrar ficam à direita, à vista. Em notebooks menores, no iPad e no celular segue em uma coluna.
 - **"Clique" em vez de "toque" no computador**: com mouse, as dicas da Calculadora de Mão, do Registrar partida finalizada, da lista do clube, do Aprender e de outras telas dizem "clique", e o toque longo vira clique com o botão direito. No celular e no iPad continuam dizendo "toque".
 - **Sorteador de Ventos no computador**: o seletor de 4 ou 3 jogadores fica compacto e centralizado, em vez de esticar pela tela, e o gato pede para clicar em vez de tocar.

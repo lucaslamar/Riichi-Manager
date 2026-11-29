@@ -1794,3 +1794,52 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     filter: brightness(1.06);
   }
 }
+
+/*
+ * Mesas do Torneio no PC com mouse: a Qualidade do sorteio sobe para logo
+ * abaixo do título, as abas de rodada vão para o lado do relógio (na mesma
+ * linha) e Corrigir e Registrar resultado ficam no pé de cada mesa, alinhados.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .trn-mesas {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+
+  .trn-mesas > * {
+    grid-column: 1 / -1;
+    order: 5;
+  }
+
+  .trn-mesas > .ptd-faixa-titulo {
+    order: 1;
+  }
+
+  .trn-mesas > .qds-painel {
+    order: 2;
+  }
+
+  .trn-mesas > .trn-abas-rodadas:not(#_) {
+    order: 3;
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .trn-mesas > .trn-timer-geral {
+    order: 3;
+    grid-column: 2;
+  }
+
+  /* Fora da faixa do título, o relógio não está mais colado nela. */
+  .trn-mesas > .ptd-faixa-titulo:has(+ .trn-timer-geral):not(#_) {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .trn-mesas .trn-mesa > .trn-mesa-acoes {
+    margin-top: auto;
+  }
+}
