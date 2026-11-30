@@ -1278,12 +1278,7 @@
       "abortMeeting": "Abortar encuentro",
       "abortMeetingTitle": "¿Abortar el encuentro?",
       "abortMeetingHelp": "El sorteo se deshace y la lista vuelve para que la edites y sortees de nuevo. Las partidas ya registradas siguen en el historial.",
-      "meetingDone": "done",
-      "registerAll": "Registrar todos ({{count}})",
-      "registeredAll": {
-        "one": "{{count}} jugador registrado",
-        "other": "{{count}} jugadores registrados"
-      }
+      "meetingDone": "done"
     },
     "cards": {
       "honba": {
@@ -1870,9 +1865,6 @@
       "clearTitle": "Clear the list?",
       "clearHelp": "All names leave the list. The player registry does not change.",
       "placeholder": "One name per line",
-      "placeholderMouse": "Escribe un nombre por línea…",
-      "tablesTile": "Mesas",
-      "statusDraft": "inscripción abierta",
       "editorLabel": "Tournament list, one name per line",
       "draw": "Draw tables",
       "ready": "{{players}} players · {{tables}} tables",

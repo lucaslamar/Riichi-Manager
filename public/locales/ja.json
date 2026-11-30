@@ -1253,11 +1253,7 @@
       "abortMeeting": "集まりを中止",
       "abortMeetingTitle": "集まりを中止しますか？",
       "abortMeetingHelp": "抽選は取り消され、リストを編集して再抽選できます。記録済みの対局は履歴に残ります。",
-      "meetingDone": "done",
-      "registerAll": "すべて登録 ({{count}})",
-      "registeredAll": {
-        "other": "{{count}}人を登録しました"
-      }
+      "meetingDone": "done"
     },
     "cards": {
       "honba": {
@@ -1840,9 +1836,6 @@
       "clearTitle": "Clear the list?",
       "clearHelp": "All names leave the list. The player registry does not change.",
       "placeholder": "One name per line",
-      "placeholderMouse": "1行に1人ずつ名前を入力…",
-      "tablesTile": "卓",
-      "statusDraft": "受付中",
       "editorLabel": "Tournament list, one name per line",
       "draw": "Draw tables",
       "ready": "{{players}} players · {{tables}} tables",

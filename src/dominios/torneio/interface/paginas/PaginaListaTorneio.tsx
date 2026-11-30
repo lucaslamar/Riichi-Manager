@@ -3,7 +3,6 @@ import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { manterLinhaVisivel } from '@/compartilhado/interface/hooks/linhaVisivel'
-import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { IconeMenu } from '@/compartilhado/interface/layout/IconeMenu'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
@@ -81,12 +80,6 @@ export default function PaginaListaTorneio({
   /** Um corte do Eliminatório maior que a lista também segura o sorteio. */
   const formatoOk = formatoValido(torneio.formato, analise.jogadores, porMesa)
   const podeSortear = analise.podeSortear && formatoOk
-  // PC com mouse: caderno com margem numerada e painel lateral (abaixo de 1024px nada muda).
-  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  // A prévia sempre mostra ao menos a Mesa 1, mesmo com a lista vazia.
-  const mesasPrevistas = Math.max(1, Math.ceil(analise.jogadores / porMesa))
-  // PC: o "Cadastrar" só aparece na linha do cursor ou na que está sob o mouse.
-  const [linhaSobMouse, setLinhaSobMouse] = useState<number | null>(null)
   const vinculos = useMemo(() => linhas.map((linha) => jogadorDaLinha(jogadores, linha)), [linhas, jogadores])
   const idsNaLista = useMemo(
     () => new Set(vinculos.flatMap((jogador) => (jogador ? [jogador.id] : []))),
@@ -129,13 +122,6 @@ export default function PaginaListaTorneio({
       campo.current?.setSelectionRange(fim, fim)
       setLinhaAtual(linhaAtual)
     })
-  }
-
-  /** Nomes que ainda não estão no cadastro (sem os repetidos). */
-  const nomesNovos = linhas.filter((linha, indice) => linha && !vinculos[indice] && !analise.repetidas.has(indice))
-  const cadastrarTodos = () => {
-    for (const nome of nomesNovos) adicionar({ nome })
-    mostrar(t('match.club.registeredAll', { count: nomesNovos.length }))
   }
 
   const cadastrar = (nome: string) => {
@@ -204,8 +190,7 @@ export default function PaginaListaTorneio({
         }
       />
 
-      {/* No PC o atalho do torneio em jogo fica no painel. */}
-      {emJogo && aoAbrirTorneio && !noPc && (
+      {emJogo && aoAbrirTorneio && (
         <button
           type="button"
           className="trn-selo-em-jogo"
@@ -222,43 +207,7 @@ export default function PaginaListaTorneio({
         </button>
       )}
 
-      {noPc && (
-        <div className="trn-editor-topo">
-          <h2>{t('players.title')}</h2>
-          {nomesNovos.length > 0 && (
-            <button type="button" className="trn-botao-texto" onClick={cadastrarTodos}>
-              <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.registerAll', { count: nomesNovos.length })}
-            </button>
-          )}
-          <button type="button" className="trn-botao-texto" onClick={() => setCadastrados(true)}>
-            <i className="fas fa-address-book" aria-hidden="true" /> {t('tournament.list.import')}
-          </button>
-          <button
-            type="button"
-            className="cm-btn-icone"
-            aria-label={t('tournament.list.clear')}
-            title={t('tournament.list.clear')}
-            disabled={!lista.trim()}
-            onClick={() => setLimpando(true)}
-          >
-            <i className="fas fa-trash" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
-      <div
-        className="clb-folha"
-        style={estiloFolha}
-        onMouseMove={
-          noPc
-            ? (evento) => {
-                const topo = evento.currentTarget.getBoundingClientRect().top + 8
-                setLinhaSobMouse(Math.floor((evento.clientY - topo) / ALTURA_LINHA))
-              }
-            : undefined
-        }
-        onMouseLeave={noPc ? () => setLinhaSobMouse(null) : undefined}
-      >
+      <div className="clb-folha" style={estiloFolha}>
         <ol className="clb-marcadores" aria-hidden="true">
           {linhas.map((linha, indice) => (
             <li key={indice}>
@@ -313,10 +262,7 @@ export default function PaginaListaTorneio({
             "Cadastrar" na linha é opcional, sem tirar o foco do texto. */}
         <div className="clb-acoes-linhas">
           {linhas.map((linha, indice) =>
-            linha &&
-            !vinculos[indice] &&
-            !analise.repetidas.has(indice) &&
-            (!noPc || indice === linhaAtual || indice === linhaSobMouse) ? (
+            linha && !vinculos[indice] && !analise.repetidas.has(indice) ? (
               <button
                 key={`${indice}-${linha}`}
                 type="button"
@@ -358,74 +304,6 @@ export default function PaginaListaTorneio({
         )}
       </div>
 
-      {/* Painel lateral no PC. Abaixo de 1024px ele some do layout (display: contents) e fica só o rodapé. */}
-      <aside className="trn-painel">
-        {noPc && (
-          <>
-            {emJogo && aoAbrirTorneio && (
-              <button
-                type="button"
-                className="trn-painel-em-jogo"
-                aria-label={t('match.types.openTournamentFormat', {
-                  name: emJogo.nome,
-                  format: t(`tournament.formatsShort.${emJogo.formato.tipo}`),
-                })}
-                onClick={() => aoAbrirTorneio(emJogo.id)}
-              >
-                <i className="fas fa-circle-play" aria-hidden="true" />
-                <span>
-                  {t('match.types.inProgressTag')}: <strong>{emJogo.nome}</strong>
-                </span>
-                <i className="fas fa-chevron-right" aria-hidden="true" />
-              </button>
-            )}
-            <div className="trn-painel-card">
-              <div>
-                <strong>{torneio.nome}</strong>
-                <span className="trn-painel-chips">
-                  <small>{t(`tournament.formatsShort.${torneio.formato.tipo}`)}</small>
-                  <small>{t('tournament.list.statusDraft')}</small>
-                </span>
-              </div>
-              <button
-                type="button"
-                className="cm-btn-icone"
-                aria-label={t('tournament.list.settings')}
-                title={t('tournament.list.settings')}
-                onClick={() => setConfigurando(true)}
-              >
-                <i className="fas fa-gear" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="trn-painel-contadores" aria-hidden="true">
-              <div>
-                <strong>{numero(analise.jogadores)}</strong>
-                <span>{t('players.title')}</span>
-              </div>
-              <div>
-                <strong>{numero(analise.mesas)}</strong>
-                <span>{t('tournament.list.tablesTile')}</span>
-              </div>
-            </div>
-            {mesasPrevistas > 0 && (
-              <ol className="trn-painel-previa" aria-hidden="true">
-                {Array.from({ length: mesasPrevistas }, (_, indice) => {
-                  const ocupados = Math.min(porMesa, analise.jogadores - indice * porMesa)
-                  return (
-                    <li key={indice}>
-                      <span>{t('match.table.number', { number: indice + 1 })}</span>
-                      <span className="trn-painel-slots">
-                        {Array.from({ length: porMesa }, (_, lugar) => (
-                          <i key={lugar} className={lugar < ocupados ? 'ocupado' : undefined} />
-                        ))}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
-            )}
-          </>
-        )}
       <div className="ptd-rodape-fixo clb-rodape trn-rodape">
         <div className="trn-rodape-topo">
         <p id="trn-status" className="clb-contagem" aria-live="polite">
@@ -504,14 +382,12 @@ export default function PaginaListaTorneio({
         <button
           type="button"
           className="btn-primario ptd-btn-largo clb-sortear"
-          aria-describedby="trn-status"
           disabled={!podeSortear}
           onClick={sortear}
         >
           <i className="fas fa-shuffle" aria-hidden="true" /> {t('tournament.list.draw')}
         </button>
       </div>
-      </aside>
 
       {aviso && (
         <p className="ptd-aviso clb-aviso" role="status">

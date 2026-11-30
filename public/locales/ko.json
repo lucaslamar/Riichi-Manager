@@ -1253,11 +1253,7 @@
       "abortMeeting": "모임 중단",
       "abortMeetingTitle": "모임을 중단할까요?",
       "abortMeetingHelp": "추첨이 취소되고 명단을 수정해 다시 추첨할 수 있습니다. 이미 기록된 대국은 기록에 남습니다.",
-      "meetingDone": "done",
-      "registerAll": "모두 등록 ({{count}})",
-      "registeredAll": {
-        "other": "{{count}}명 등록됨"
-      }
+      "meetingDone": "done"
     },
     "cards": {
       "honba": {
@@ -1840,9 +1836,6 @@
       "clearTitle": "Clear the list?",
       "clearHelp": "All names leave the list. The player registry does not change.",
       "placeholder": "One name per line",
-      "placeholderMouse": "한 줄에 한 명씩 이름을 입력…",
-      "tablesTile": "테이블",
-      "statusDraft": "참가 접수 중",
       "editorLabel": "Tournament list, one name per line",
       "draw": "Draw tables",
       "ready": "{{players}} players · {{tables}} tables",

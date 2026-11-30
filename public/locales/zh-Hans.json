@@ -1253,11 +1253,7 @@
       "abortMeeting": "中止聚会",
       "abortMeetingTitle": "中止这次聚会？",
       "abortMeetingHelp": "抽签将被撤销，名单可以重新编辑并再次抽签。已记录的对局仍保留在历史中。",
-      "meetingDone": "done",
-      "registerAll": "全部登记 ({{count}})",
-      "registeredAll": {
-        "other": "已登记 {{count}} 名玩家"
-      }
+      "meetingDone": "done"
     },
     "cards": {
       "honba": {
@@ -1840,9 +1836,6 @@
       "clearTitle": "Clear the list?",
       "clearHelp": "All names leave the list. The player registry does not change.",
       "placeholder": "One name per line",
-      "placeholderMouse": "每行输入一个名字…",
-      "tablesTile": "桌",
-      "statusDraft": "报名中",
       "editorLabel": "Tournament list, one name per line",
       "draw": "Draw tables",
       "ready": "{{players}} players · {{tables}} tables",
