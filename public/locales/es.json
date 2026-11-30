@@ -1278,7 +1278,12 @@
       "abortMeeting": "Abortar encuentro",
       "abortMeetingTitle": "¿Abortar el encuentro?",
       "abortMeetingHelp": "El sorteo se deshace y la lista vuelve para que la edites y sortees de nuevo. Las partidas ya registradas siguen en el historial.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "registerAll": "Registrar todos ({{count}})",
+      "registeredAll": {
+        "one": "{{count}} jugador registrado",
+        "other": "{{count}} jugadores registrados"
+      }
     },
     "cards": {
       "honba": {

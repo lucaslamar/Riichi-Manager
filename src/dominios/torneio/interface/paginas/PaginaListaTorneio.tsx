@@ -83,7 +83,10 @@ export default function PaginaListaTorneio({
   const podeSortear = analise.podeSortear && formatoOk
   // PC com mouse: caderno com margem numerada e painel lateral (abaixo de 1024px nada muda).
   const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const mesasPrevistas = Math.ceil(analise.jogadores / porMesa)
+  // A prévia sempre mostra ao menos a Mesa 1, mesmo com a lista vazia.
+  const mesasPrevistas = Math.max(1, Math.ceil(analise.jogadores / porMesa))
+  // PC: o "Cadastrar" só aparece na linha do cursor ou na que está sob o mouse.
+  const [linhaSobMouse, setLinhaSobMouse] = useState<number | null>(null)
   const vinculos = useMemo(() => linhas.map((linha) => jogadorDaLinha(jogadores, linha)), [linhas, jogadores])
   const idsNaLista = useMemo(
     () => new Set(vinculos.flatMap((jogador) => (jogador ? [jogador.id] : []))),
@@ -126,6 +129,13 @@ export default function PaginaListaTorneio({
       campo.current?.setSelectionRange(fim, fim)
       setLinhaAtual(linhaAtual)
     })
+  }
+
+  /** Nomes que ainda não estão no cadastro (sem os repetidos). */
+  const nomesNovos = linhas.filter((linha, indice) => linha && !vinculos[indice] && !analise.repetidas.has(indice))
+  const cadastrarTodos = () => {
+    for (const nome of nomesNovos) adicionar({ nome })
+    mostrar(t('match.club.registeredAll', { count: nomesNovos.length }))
   }
 
   const cadastrar = (nome: string) => {
@@ -194,7 +204,8 @@ export default function PaginaListaTorneio({
         }
       />
 
-      {emJogo && aoAbrirTorneio && (
+      {/* No PC o atalho do torneio em jogo fica no painel. */}
+      {emJogo && aoAbrirTorneio && !noPc && (
         <button
           type="button"
           className="trn-selo-em-jogo"
@@ -214,6 +225,11 @@ export default function PaginaListaTorneio({
       {noPc && (
         <div className="trn-editor-topo">
           <h2>{t('players.title')}</h2>
+          {nomesNovos.length > 0 && (
+            <button type="button" className="trn-botao-texto" onClick={cadastrarTodos}>
+              <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.registerAll', { count: nomesNovos.length })}
+            </button>
+          )}
           <button type="button" className="trn-botao-texto" onClick={() => setCadastrados(true)}>
             <i className="fas fa-address-book" aria-hidden="true" /> {t('tournament.list.import')}
           </button>
@@ -230,7 +246,19 @@ export default function PaginaListaTorneio({
         </div>
       )}
 
-      <div className="clb-folha" style={estiloFolha}>
+      <div
+        className="clb-folha"
+        style={estiloFolha}
+        onMouseMove={
+          noPc
+            ? (evento) => {
+                const topo = evento.currentTarget.getBoundingClientRect().top + 8
+                setLinhaSobMouse(Math.floor((evento.clientY - topo) / ALTURA_LINHA))
+              }
+            : undefined
+        }
+        onMouseLeave={noPc ? () => setLinhaSobMouse(null) : undefined}
+      >
         <ol className="clb-marcadores" aria-hidden="true">
           {linhas.map((linha, indice) => (
             <li key={indice}>
@@ -285,7 +313,10 @@ export default function PaginaListaTorneio({
             "Cadastrar" na linha é opcional, sem tirar o foco do texto. */}
         <div className="clb-acoes-linhas">
           {linhas.map((linha, indice) =>
-            linha && !vinculos[indice] && !analise.repetidas.has(indice) ? (
+            linha &&
+            !vinculos[indice] &&
+            !analise.repetidas.has(indice) &&
+            (!noPc || indice === linhaAtual || indice === linhaSobMouse) ? (
               <button
                 key={`${indice}-${linha}`}
                 type="button"
@@ -331,6 +362,23 @@ export default function PaginaListaTorneio({
       <aside className="trn-painel">
         {noPc && (
           <>
+            {emJogo && aoAbrirTorneio && (
+              <button
+                type="button"
+                className="trn-painel-em-jogo"
+                aria-label={t('match.types.openTournamentFormat', {
+                  name: emJogo.nome,
+                  format: t(`tournament.formatsShort.${emJogo.formato.tipo}`),
+                })}
+                onClick={() => aoAbrirTorneio(emJogo.id)}
+              >
+                <i className="fas fa-circle-play" aria-hidden="true" />
+                <span>
+                  {t('match.types.inProgressTag')}: <strong>{emJogo.nome}</strong>
+                </span>
+                <i className="fas fa-chevron-right" aria-hidden="true" />
+              </button>
+            )}
             <div className="trn-painel-card">
               <div>
                 <strong>{torneio.nome}</strong>

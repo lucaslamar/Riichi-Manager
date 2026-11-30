@@ -1307,7 +1307,14 @@
       "abortMeeting": "Nutraukti susitikimą",
       "abortMeetingTitle": "Nutraukti susitikimą?",
       "abortMeetingHelp": "Burtai atšaukiami, o sąrašą galėsite redaguoti ir burti iš naujo. Jau užregistruotos partijos lieka istorijoje.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "registerAll": "Registruoti visus ({{count}})",
+      "registeredAll": {
+        "one": "Užregistruotas {{count}} žaidėjas",
+        "few": "Užregistruoti {{count}} žaidėjai",
+        "many": "Užregistruota {{count}} žaidėjo",
+        "other": "Užregistruota {{count}} žaidėjų"
+      }
     },
     "cards": {
       "honba": {

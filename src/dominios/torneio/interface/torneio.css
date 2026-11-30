@@ -1579,7 +1579,7 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     grid-column: 2;
     grid-row: 1 / span 8;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 
   .trn-editor-topo {
@@ -1618,6 +1618,38 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     border: 1px solid var(--linha-divisoria);
     border-radius: var(--raio, 12px);
     padding: 8px 0;
+  }
+
+  /* Mais alta, preenchendo a tela: clicar em qualquer ponto dela escreve no fim. */
+  .trn-lista .trn-campo-lista {
+    min-height: max(464px, calc(100dvh - 156px));
+  }
+
+  .trn-painel-em-jogo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--linha-divisoria);
+    border-radius: var(--raio, 12px);
+    padding: 10px 14px;
+    color: var(--texto-apoio);
+    background: transparent;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+
+  .trn-painel-em-jogo > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .trn-painel-em-jogo strong {
+    color: var(--texto-principal);
+  }
+
+  .trn-painel-em-jogo:hover {
+    background: color-mix(in srgb, var(--primario) 10%, transparent);
   }
 
   /* Card do torneio, contadores e prévia das mesas. */

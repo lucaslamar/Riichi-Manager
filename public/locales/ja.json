@@ -1253,7 +1253,11 @@
       "abortMeeting": "集まりを中止",
       "abortMeetingTitle": "集まりを中止しますか？",
       "abortMeetingHelp": "抽選は取り消され、リストを編集して再抽選できます。記録済みの対局は履歴に残ります。",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "registerAll": "すべて登録 ({{count}})",
+      "registeredAll": {
+        "other": "{{count}}人を登録しました"
+      }
     },
     "cards": {
       "honba": {
