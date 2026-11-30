@@ -999,6 +999,11 @@ body.teclado-aberto .barra-navegacao-inferior {
     display: none;
   }
 
+  /* Altura que a barra acrescenta (52px + 16px − os 24px do topo do main): as telas que ocupam a altura exata da janela descontam isto. */
+  body:has(#barra-tela-pc:not(:empty)) {
+    --barra-tela: 44px;
+  }
+
   .conteudo-principal > #barra-tela-pc:not(:empty) {
     height: auto;
     overflow: visible;

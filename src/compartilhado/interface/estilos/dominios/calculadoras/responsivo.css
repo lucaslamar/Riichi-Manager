@@ -5582,3 +5582,22 @@
     padding-inline: calc((100vw - var(--largura-sidebar, 280px) - 1360px) / 2);
   }
 }
+
+/* PC com mouse: na finalização da mão, o Calcular fica preso no pé da tela,
+   sempre à vista, enquanto as opções rolam por trás dele. */
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  /* Com overflow-x: hidden o main vira área de rolagem e o sticky não gruda (ver DESIGN.md). */
+  body:has(.card-mao-completa.etapa-finalizacao) main.conteudo-principal:not(#_) {
+    overflow-x: clip;
+  }
+
+  .card-mao-completa.etapa-finalizacao .acao-calcular-mao.rodape-finalizacao-mao:not(#_) {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-top: 12px;
+    padding: 12px 0;
+    background: var(--cor-superficie, var(--superficie));
+    box-shadow: 0 -8px 16px -8px rgb(0 0 0 / 0.35);
+  }
+}
