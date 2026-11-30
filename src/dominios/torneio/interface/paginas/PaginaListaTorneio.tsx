@@ -3,6 +3,7 @@ import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { manterLinhaVisivel } from '@/compartilhado/interface/hooks/linhaVisivel'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { IconeMenu } from '@/compartilhado/interface/layout/IconeMenu'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
@@ -80,6 +81,14 @@ export default function PaginaListaTorneio({
   /** Um corte do Eliminatório maior que a lista também segura o sorteio. */
   const formatoOk = formatoValido(torneio.formato, analise.jogadores, porMesa)
   const podeSortear = analise.podeSortear && formatoOk
+  // PC com mouse: caderno com margem numerada e painel lateral (abaixo de 1024px nada muda).
+  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
+  // Posição de cada linha entre os nomes que contam (vazias e repetidas ficam de fora).
+  const ordens = useMemo(() => {
+    let contados = 0
+    return linhas.map((linha, indice) => (linha && !analise.repetidas.has(indice) ? ++contados : null))
+  }, [linhas, analise.repetidas])
+  const mesasPrevistas = Math.ceil(analise.jogadores / porMesa)
   const vinculos = useMemo(() => linhas.map((linha) => jogadorDaLinha(jogadores, linha)), [linhas, jogadores])
   const idsNaLista = useMemo(
     () => new Set(vinculos.flatMap((jogador) => (jogador ? [jogador.id] : []))),
@@ -207,10 +216,42 @@ export default function PaginaListaTorneio({
         </button>
       )}
 
+      {noPc && (
+        <div className="trn-editor-topo">
+          <h2>{t('players.title')}</h2>
+          <button type="button" className="trn-botao-texto" onClick={() => setCadastrados(true)}>
+            <i className="fas fa-address-book" aria-hidden="true" /> {t('tournament.list.import')}
+          </button>
+          <button
+            type="button"
+            className="cm-btn-icone"
+            aria-label={t('tournament.list.clear')}
+            title={t('tournament.list.clear')}
+            disabled={!lista.trim()}
+            onClick={() => setLimpando(true)}
+          >
+            <i className="fas fa-trash" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <div className="clb-folha" style={estiloFolha}>
         <ol className="clb-marcadores" aria-hidden="true">
-          {linhas.map((linha, indice) => (
-            <li key={indice}>
+          {linhas.map((linha, indice) => {
+            const ordem = noPc ? ordens[indice] : null
+            const mesa = ordem === null ? 0 : Math.ceil(ordem / porMesa)
+            return (
+            <li key={indice} className={ordem !== null && ordem % porMesa === 0 ? 'trn-fim-mesa' : undefined}>
+              {ordem !== null && (
+                <>
+                  <span className="trn-margem-numero">{ordem}</span>
+                  {ordem % porMesa === 1 && (
+                    <span className={`trn-margem-mesa${mesa > analise.mesas ? ' trn-margem-mesa--incompleta' : ''}`}>
+                      {t('match.table.number', { number: mesa })}
+                    </span>
+                  )}
+                </>
+              )}
               {analise.repetidas.has(indice) ? (
                 <span className="clb-marcador trn-marcador--repetido">
                   <i className="fas fa-clone" />
@@ -225,13 +266,19 @@ export default function PaginaListaTorneio({
                 </span>
               ) : null}
             </li>
-          ))}
+            )
+          })}
         </ol>
 
         {/* Mesma fonte e posição do texto, só para sublinhar os repetidos em vermelho. */}
         <div className="trn-sublinhados" aria-hidden="true">
           {linhas.map((linha, indice) => (
-            <div key={indice}>{analise.repetidas.has(indice) ? <span>{linha}</span> : ' '}</div>
+            <div
+              key={indice}
+              className={noPc && ordens[indice] !== null && (ordens[indice] ?? 0) % porMesa === 0 ? 'trn-fim-mesa' : undefined}
+            >
+              {analise.repetidas.has(indice) ? <span>{linha}</span> : ' '}
+            </div>
           ))}
         </div>
 
@@ -304,6 +351,57 @@ export default function PaginaListaTorneio({
         )}
       </div>
 
+      {/* Painel lateral no PC. Abaixo de 1024px ele some do layout (display: contents) e fica só o rodapé. */}
+      <aside className="trn-painel">
+        {noPc && (
+          <>
+            <div className="trn-painel-card">
+              <div>
+                <strong>{torneio.nome}</strong>
+                <span className="trn-painel-chips">
+                  <small>{t(`tournament.formatsShort.${torneio.formato.tipo}`)}</small>
+                  <small>{t('tournament.list.statusDraft')}</small>
+                </span>
+              </div>
+              <button
+                type="button"
+                className="cm-btn-icone"
+                aria-label={t('tournament.list.settings')}
+                title={t('tournament.list.settings')}
+                onClick={() => setConfigurando(true)}
+              >
+                <i className="fas fa-gear" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="trn-painel-contadores" aria-hidden="true">
+              <div>
+                <strong>{numero(analise.jogadores)}</strong>
+                <span>{t('players.title')}</span>
+              </div>
+              <div>
+                <strong>{numero(analise.mesas)}</strong>
+                <span>{t('tournament.list.tablesTile')}</span>
+              </div>
+            </div>
+            {mesasPrevistas > 0 && (
+              <ol className="trn-painel-previa" aria-hidden="true">
+                {Array.from({ length: mesasPrevistas }, (_, indice) => {
+                  const ocupados = Math.min(porMesa, analise.jogadores - indice * porMesa)
+                  return (
+                    <li key={indice}>
+                      <span>{t('match.table.number', { number: indice + 1 })}</span>
+                      <span className="trn-painel-slots">
+                        {Array.from({ length: porMesa }, (_, lugar) => (
+                          <i key={lugar} className={lugar < ocupados ? 'ocupado' : undefined} />
+                        ))}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ol>
+            )}
+          </>
+        )}
       <div className="ptd-rodape-fixo clb-rodape trn-rodape">
         <div className="trn-rodape-topo">
         <p id="trn-status" className="clb-contagem" aria-live="polite">
@@ -382,12 +480,14 @@ export default function PaginaListaTorneio({
         <button
           type="button"
           className="btn-primario ptd-btn-largo clb-sortear"
+          aria-describedby="trn-status"
           disabled={!podeSortear}
           onClick={sortear}
         >
           <i className="fas fa-shuffle" aria-hidden="true" /> {t('tournament.list.draw')}
         </button>
       </div>
+      </aside>
 
       {aviso && (
         <p className="ptd-aviso clb-aviso" role="status">

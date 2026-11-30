@@ -69,3 +69,10 @@ Consulte [arquitetura](../docs/arquitetura.md), [fluxo da calculadora](../docs/c
 - Monte o arquivo antes do toque e chame `navigator.share` direto no toque, sem `await` antes: o iOS perde o gesto e não abre a folha. A prévia recompõe a imagem ao trocar o layout.
 - Sempre desligue as faixas da câmera ao capturar, fechar, desmontar e quando o app vai para o segundo plano (`visibilitychange`).
 - Imagens para compartilhar são desenhadas no Canvas 2D por funções que recebem tudo por argumento, sem html2canvas.
+
+## Desktop (≥ 1024px com mouse)
+
+Briefing do usuário de 29/11/2026. Os layouts de desktop valem com `(min-width: 1024px) and (hover: hover) and (pointer: fine)`: o iPad deitado continua com o layout de toque e as capturas travadas não mudam. Abaixo de 1024px nada muda. A exceção é o relógio LCD, que também tem versão para celular.
+
+- Painel lateral sticky: coluna de 360px à direita, `position: sticky; top: 24px`. O painel envolve o rodapé que já existe, e abaixo de 1024px fica com `display: contents`, então o celular segue igual. O que só existe no PC entra com `useMediaQuery` (nada de duplicar `id` ou controle).
+- Editor caderno (inscrição do Torneio): folha com borda de baixo contraste, pauta por `repeating-linear-gradient` com `background-attachment: local` (rola com o texto) e margem de 76px separada por uma linha na cor principal. A margem mostra a posição entre os nomes válidos (vazias e repetidas não contam) e "Mesa N" no primeiro de cada grupo, em cor de alerta se o grupo está incompleto. Uma pauta mais forte fecha cada grupo. A linha tem 48px, a mesma do Clube e dos botões "Cadastrar" sobrepostos. A margem e a pauta são `aria-hidden`.

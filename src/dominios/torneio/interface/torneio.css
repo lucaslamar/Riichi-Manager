@@ -1843,3 +1843,252 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     margin-top: auto;
   }
 }
+
+/* Painel da inscrição: abaixo de 1024px não existe no layout (fica só o rodapé). */
+.trn-painel {
+  display: contents;
+}
+
+/*
+ * Inscrição do Torneio no PC com mouse: caderno à esquerda e painel lateral
+ * de 360px, preso no topo. O caderno tem pauta que rola junto com o texto,
+ * margem com a numeração e "Mesa N" a cada grupo de nomes válidos.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .clb-lista.trn-lista {
+    display: grid;
+    width: min(100%, 1400px);
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 12px 24px;
+    padding-bottom: 24px;
+  }
+
+  .trn-lista > * {
+    grid-column: 1;
+  }
+
+  .trn-lista > .trn-painel {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trn-editor-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .trn-editor-topo > h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .trn-botao-texto {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 10px;
+    color: var(--primario);
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .trn-botao-texto:hover {
+    background: color-mix(in srgb, var(--primario) 12%, transparent);
+  }
+
+  .trn-lista .clb-folha {
+    height: calc(100dvh - 140px);
+    min-height: 320px;
+    box-sizing: border-box;
+    grid-template-columns: 76px minmax(0, 1fr);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--linha-divisoria);
+    border-radius: var(--raio, 12px);
+    padding: 8px 0;
+    background:
+      linear-gradient(color-mix(in srgb, var(--primario) 55%, transparent), color-mix(in srgb, var(--primario) 55%, transparent))
+        76px 0 / 1px 100% no-repeat local,
+      repeating-linear-gradient(
+          transparent 0 calc(var(--clb-linha) - 1px),
+          var(--linha-divisoria) calc(var(--clb-linha) - 1px) var(--clb-linha)
+        )
+        0 8px / 100% var(--clb-linha) local,
+      var(--superficie);
+  }
+
+  .trn-lista .clb-marcadores > li {
+    position: relative;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-right: 10px;
+  }
+
+  .trn-lista .clb-marcadores > li.trn-fim-mesa,
+  .trn-sublinhados > div.trn-fim-mesa {
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--primario) 45%, transparent);
+  }
+
+  .trn-margem-numero {
+    color: var(--texto-apoio);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trn-margem-mesa {
+    position: absolute;
+    top: 2px;
+    left: 8px;
+    color: var(--primario);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .trn-margem-mesa--incompleta {
+    color: var(--texto-aviso);
+  }
+
+  .trn-lista .trn-campo-lista,
+  .trn-lista .trn-sublinhados {
+    font-size: 1.0625rem;
+  }
+
+  .trn-lista .trn-campo-lista {
+    padding-left: 12px;
+  }
+
+  .trn-lista .trn-sublinhados {
+    padding-left: 12px;
+  }
+
+  /* Card do torneio, contadores e prévia das mesas. */
+  .trn-painel-card,
+  .trn-painel-contadores > div,
+  .trn-painel-previa > li {
+    border: 1px solid var(--linha-divisoria);
+    border-radius: var(--raio, 12px);
+    background: var(--superficie);
+  }
+
+  .trn-painel-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 12px 12px 16px;
+  }
+
+  .trn-painel-card > div {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .trn-painel-card strong {
+    overflow-wrap: anywhere;
+  }
+
+  .trn-painel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .trn-painel-chips > small {
+    border-radius: 999px;
+    padding: 2px 8px;
+    color: var(--primario);
+    background: color-mix(in srgb, var(--primario) 14%, transparent);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .trn-painel-contadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .trn-painel-contadores > div {
+    display: grid;
+    gap: 2px;
+    padding: 12px 16px;
+  }
+
+  .trn-painel-contadores strong {
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .trn-painel-contadores span {
+    color: var(--texto-apoio);
+    font-size: 0.8125rem;
+  }
+
+  .trn-painel-previa {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trn-painel-previa > li {
+    display: grid;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .trn-painel-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .trn-painel-slots > i {
+    height: 10px;
+    border: 1px dashed var(--texto-apoio);
+    border-radius: 3px;
+  }
+
+  .trn-painel-slots > i.ocupado {
+    border: 0;
+    background: var(--primario);
+  }
+
+  /* O rodapé vira o fim do painel: status em linha inteira e o Sortear. */
+  .trn-painel > .trn-rodape:not(#_) {
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .trn-painel .clb-contadores,
+  .trn-painel .trn-rodape-icones {
+    display: none;
+  }
+}
