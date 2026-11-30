@@ -1515,7 +1515,15 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "yesterday": "어제",
+      "eventTables": {
+        "other": "테이블 {{count}}개"
+      },
+      "viewTournament": "대회 보기",
+      "collapseEvent": "{{name}} 접기",
+      "expandEvent": "{{name}} 펼치기",
+      "shareEvent": "{{name}} 공유"
     },
     "ranking": {
       "period": "Period",

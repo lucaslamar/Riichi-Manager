@@ -1535,7 +1535,16 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Desfazer",
         "legado": "Ação antiga"
-      }
+      },
+      "yesterday": "Ontem",
+      "eventTables": {
+        "one": "{{count}} mesa",
+        "other": "{{count}} mesas"
+      },
+      "viewTournament": "Ver torneio",
+      "collapseEvent": "Recolher {{name}}",
+      "expandEvent": "Expandir {{name}}",
+      "shareEvent": "Compartilhar {{name}}"
     },
     "ranking": {
       "period": "Período",

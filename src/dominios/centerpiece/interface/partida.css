@@ -1935,3 +1935,133 @@ body:has(.ptd-modulo) {
     white-space: nowrap;
   }
 }
+
+/*
+ * Histórico no PC com mouse: busca, tipos e filtro numa linha só; dias com
+ * cabeçalho preso; blocos de evento (rodada do torneio, encontro do clube) com as
+ * mesas em grade; ações do card no hover e no foco de teclado.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .ptd-inicio.cm-pagina:has(.hst-dias) {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ptd-filtro-historico {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ptd-filtro-historico > .lsf-barra {
+    flex: 1;
+    max-width: none;
+  }
+
+  .ptd-filtro-historico > .ptd-filtro-tipo {
+    flex: none;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  .ptd-filtro-historico .ptd-filtro-tipo-opcao {
+    min-height: 32px;
+    border-radius: 999px;
+    padding: 0 14px;
+    font-size: 0.8125rem;
+  }
+
+  .hst-dias {
+    display: grid;
+    gap: 16px;
+  }
+
+  .hst-dia-titulo {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0 0 8px;
+    padding: 8px 0;
+    background: var(--fundo);
+    font-size: 1rem;
+  }
+
+  .hst-grade,
+  .hst-evento-mesas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hst-evento {
+    grid-column: 1 / -1;
+    border: 1px solid var(--linha-divisoria);
+    border-radius: var(--raio, 12px);
+    padding: 12px;
+  }
+
+  .hst-evento-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hst-evento--recolhido .hst-evento-topo {
+    margin: 0;
+  }
+
+  .hst-evento:not(.hst-evento--recolhido) .hst-evento-topo {
+    margin-bottom: 12px;
+  }
+
+  .hst-evento-topo > h3 {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .hst-evento-apoio {
+    color: var(--texto-apoio);
+    font-size: 0.8125rem;
+  }
+
+  .hst-evento-acoes {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .hst-evento-alternar {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    color: var(--texto-apoio);
+    background: transparent;
+  }
+
+  .hst-evento-alternar:hover {
+    background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+  }
+
+  .hst-dias .cm-card .cm-acoes {
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+
+  .hst-dias .cm-card:hover .cm-acoes,
+  .hst-dias .cm-card:focus-within .cm-acoes {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .hst-dias .cm-card .cm-acoes {
+    transition: none;
+  }
+}

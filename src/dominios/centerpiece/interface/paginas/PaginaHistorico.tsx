@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { compartilharTexto } from '@/compartilhado/adaptadores/compartilhar'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { useTorneios } from '@/dominios/torneio/interface/hooks/useTorneios'
 import HistoricoTorneios, {
   FORMATOS_TORNEIO,
@@ -20,6 +21,7 @@ import {
   type FiltrosLista,
 } from '../../logica/filtrosAndamento'
 import CardMesa from '../componentes/CardMesa'
+import HistoricoAgrupado from '../componentes/HistoricoAgrupado'
 import ListaResultado from '../componentes/ListaResultado'
 import { ListaMaos, ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
@@ -53,6 +55,8 @@ export default function PaginaHistorico({
   const [busca, setBusca] = useState('')
   const [filtrosLista, setFiltrosLista] = useState<FiltrosLista>(FILTROS_LISTA_PADRAO)
   const { torneios } = useTorneios()
+  // PC com mouse: agrupado por data e por evento quando a ordem é por data.
+  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
 
   // Quem saiu do cadastro aparece com o nome guardado na partida.
   const nomeNa = (partida: Partida) => (cadeira: Cadeira) =>
@@ -121,6 +125,16 @@ export default function PaginaHistorico({
     const resultado = await compartilharTexto(
       textoDaPartida(partida, cabecalho, nomeNa(partida), t, numero),
     )
+    if (resultado === 'copiado') mostrar(t('match.club.copied'))
+    if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
+  }
+
+  /** Uma rodada de torneio ou um encontro do clube inteiro, num texto só. */
+  const compartilharEvento = async (lista: Partida[], titulo: string) => {
+    const texto = lista
+      .map((partida) => textoDaPartida(partida, [titulo, apoioDa(partida)].filter(Boolean).join(' · '), nomeNa(partida), t, numero))
+      .join('\n\n')
+    const resultado = await compartilharTexto(texto)
     if (resultado === 'copiado') mostrar(t('match.club.copied'))
     if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
   }
@@ -201,6 +215,19 @@ export default function PaginaHistorico({
       ) : (
         <>
           {filtrado.length === 0 && <p className="ptd-vazio">{t('match.history.noMatch')}</p>}
+          {noPc && filtrosLista.ordem !== 'nome' ? (
+            <HistoricoAgrupado
+              partidas={filtrado}
+              torneios={torneios}
+              tituloDa={tituloDa}
+              nomeNa={nomeNa}
+              aoAbrir={(partida) => setAbertaId(partida.id)}
+              aoCompartilhar={(partida) => void compartilhar(partida)}
+              aoCompartilharEvento={(lista, titulo) => void compartilharEvento(lista, titulo)}
+              aoExcluir={(partida) => setParaExcluir(partida.id)}
+              aoAbrirTorneio={aoAbrirTorneio}
+            />
+          ) : (
           <ul className="cm-lista ptd-lista-historico">
             {filtrado.map((partida) => (
               <li key={partida.id}>
@@ -217,6 +244,7 @@ export default function PaginaHistorico({
               </li>
             ))}
           </ul>
+          )}
         </>
       )}
 

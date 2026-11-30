@@ -1515,7 +1515,15 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "yesterday": "昨日",
+      "eventTables": {
+        "other": "{{count}}卓"
+      },
+      "viewTournament": "大会を見る",
+      "collapseEvent": "{{name}}を閉じる",
+      "expandEvent": "{{name}}を開く",
+      "shareEvent": "{{name}}を共有"
     },
     "ranking": {
       "period": "Period",
