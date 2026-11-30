@@ -540,7 +540,19 @@ export default function RegistrarFinalizada({
         {!retomada && !(noPc && dicaDispensada) && (
           <p className="fin-dica">
             <i className="fas fa-hand-pointer" aria-hidden="true" />
-            <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
+            <span>
+              {t(
+                noPc
+                  ? lugaresDoSorteio
+                    ? 'tournament.points.swapHintPc'
+                    : 'match.manual.tapHintPc'
+                  : lugaresDoSorteio
+                    ? comMouse
+                      ? 'tournament.points.swapHintMouse'
+                      : 'tournament.points.swapHint'
+                    : 'match.manual.tapHint',
+              )}
+            </span>
             {noPc && (
               <button
                 type="button"

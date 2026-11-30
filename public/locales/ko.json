@@ -1710,7 +1710,8 @@
       "tapHint": "눌러서 플레이어와 점수를 기록하세요. 길게 누르면 플레이어를 바꿉니다.",
       "tapHintMouse": "눌러서 플레이어와 점수를 기록하세요. 오른쪽 클릭하면 플레이어를 바꿉니다.",
       "swapPlayer": "플레이어 바꾸기",
-      "clearSeat": "자리 비우기"
+      "clearSeat": "자리 비우기",
+      "tapHintPc": "자리를 클릭해 플레이어를 고르고 점수를 입력하세요. ⋯ 로 바꾸거나 비울 수 있어요."
     },
     "listFilters": {
       "search": "테이블, 모임, 대회 검색",
@@ -2188,7 +2189,8 @@
       "hundred": "영 두 개",
       "sumOk": "합계 일치",
       "sumShort": "{{points}} 부족",
-      "sumOver": "{{points}} 초과"
+      "sumOver": "{{points}} 초과",
+      "swapHintPc": "자리를 클릭해 점수를 입력하세요. ⋯ 로 플레이어를 바꿀 수 있어요."
     },
     "positionChange": {
       "up": {

@@ -478,105 +478,162 @@
 }
 
 
+
 /*
- * Registrar partida no PC com mouse: mesa em cruz, como o centerpiece visto de
- * quem está no Leste (東 embaixo, 南 à direita, 西 em cima, 北 à esquerda), com
- * a soma no centro, e o painel à direita (dica, regras, ações e Registrar, alinhado
- * à base da mesa). Lugares de 220×160 que não crescem com a tela. A ordem do DOM
- * (e do foco) segue Leste, Sul, Oeste, Norte e o painel.
+ * Registrar partida no PC com mouse: mesa desenhada. Uma superfície quadrada
+ * (feltro sutil) com a soma no centro e os quatro lugares encostados nos lados,
+ * metade sobre a borda, como cadeiras: 東 embaixo, 南 à direita, 西 em cima e 北 à
+ * esquerda (visão de quem está no Leste). À direita, o painel de 360px empilhado do
+ * topo: regras (com Editar dentro), Limpar · Salvar, Registrar e a dica. É uma
+ * grade só, com `display: contents` nos contêineres: o DOM e a ordem do foco não mudam.
  */
 @media (min-width: 1024px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
   .ptd-modulo > .fin-tela:not(#_) {
+    /* Cabe ao lado do painel: a mesa, mais metade de um lugar de cada lado (1,45×), e o painel. */
+    --mesa: clamp(380px, min(58vh, calc((100vw - var(--largura-sidebar, 256px) - 520px) / 1.45)), 640px);
+    --lugar-largura: calc(var(--mesa) * 0.45);
+    --lugar-altura: calc(var(--mesa) * 0.26);
+
     display: grid;
-    width: min(100%, 1200px);
-    grid-template-columns: repeat(3, 220px) minmax(300px, 360px);
-    grid-template-rows: auto repeat(3, 160px) auto;
+    width: auto;
+    grid-template-columns: var(--mesa) calc(var(--lugar-largura) / 2 - 16px) 172px 172px;
+    grid-template-rows: auto auto auto auto 1fr;
     align-content: center;
     justify-content: center;
-    gap: 12px;
-    column-gap: 16px;
+    gap: 16px;
+    padding: calc(var(--lugar-altura) / 2 + 16px) 16px calc(var(--lugar-altura) / 2 + 16px) calc(var(--lugar-largura) / 2 + 8px);
   }
 
   .fin-tela > * {
-    grid-column: 4;
+    grid-column: 3 / 5;
   }
 
   .fin-tela > .trn-mesa-assentos:not(#_),
   .fin-tela > .fin-rodape:not(#_),
-  .fin-tela > .fin-rodape > .trn-rodape-topo {
+  .fin-tela > .fin-rodape > .trn-rodape-topo,
+  .fin-tela .fin-rodape .trn-rodape-icones:not(#_) {
     display: contents;
   }
 
-  .fin-tela > .trn-mesa-assentos > :nth-child(1) {
-    grid-area: 4 / 2;
-  }
-
-  .fin-tela > .trn-mesa-assentos > :nth-child(2) {
-    grid-area: 3 / 3;
-  }
-
-  .fin-tela > .trn-mesa-assentos > :nth-child(3) {
-    grid-area: 2 / 2;
-  }
-
-  .fin-tela > .trn-mesa-assentos > :nth-child(4) {
-    grid-area: 3 / 1;
-  }
-
-  .fin-tela > .trn-mesa-assentos > * {
-    width: 220px;
-    height: 160px;
-    box-sizing: border-box;
-  }
-
-  .fin-tela .trn-mesa-assentos .ptd-assento:not(#_) {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: auto;
-  }
-
-  /* Centro da mesa: a soma e o status do rodapé. */
+  /* A superfície da mesa, com a soma e o status no centro. */
   .fin-tela .fin-rodape .clb-contagem:not(#_) {
     display: flex;
-    grid-area: 3 / 2;
+    width: var(--mesa);
+    height: var(--mesa);
+    box-sizing: border-box;
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: center;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
-    border-radius: var(--raio, 12px);
-    background: color-mix(in srgb, var(--primario) 8%, transparent);
+    border: 1px solid var(--linha-divisoria);
+    border-radius: 48px;
+    background: color-mix(in srgb, var(--primario) 7%, var(--superficie));
     text-align: center;
   }
 
   .fin-tela .fin-rodape .clb-contagem strong {
+    font-size: 1.75rem;
+  }
+
+  /* Lugares: encostados no lado, metade para fora, escalando com a mesa. */
+  .fin-tela > .trn-mesa-assentos > * {
+    z-index: 1;
+    width: var(--lugar-largura);
+    height: var(--lugar-altura);
+    box-sizing: border-box;
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(1) {
+    transform: translateY(calc(var(--mesa) / 2));
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(2) {
+    transform: translateX(calc(var(--mesa) / 2));
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(3) {
+    transform: translateY(calc(var(--mesa) / -2));
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(4) {
+    transform: translateX(calc(var(--mesa) / -2));
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento:not(#_) {
+    width: var(--lugar-largura);
+    height: var(--lugar-altura);
+    min-height: 0;
+    aspect-ratio: auto;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 12px;
+    background: var(--superficie);
+    font-size: 1rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-kanji:not(#_) {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .fin-tela .trn-mesa-assentos .fin-assento .ptd-assento-kanji:not(#_) {
+    font-size: 1.25rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-apoio:not(#_) {
+    font-size: 0.8125rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-pontos:not(#_) {
     font-size: 1.375rem;
   }
 
-  .fin-tela > .fin-dica {
-    grid-row: 2;
-    align-self: start;
+  .fin-tela .trn-mesa-assentos .fin-assento > .ptd-assento:not(#_) {
+    width: 100%;
+    height: 100%;
   }
 
+  /* Painel: regras (Editar dentro), Limpar · Salvar, Registrar e a dica. */
   .fin-tela > .fin-preset {
-    grid-row: 3;
-    align-self: center;
+    grid-row: 1;
+    padding-right: 48px;
   }
 
-  /* Ações secundárias numa linha própria, sem dividir espaço com a soma. */
-  .fin-tela .fin-rodape .trn-rodape-icones:not(#_) {
-    grid-area: 4 / 4;
+  .fin-tela .trn-rodape-icones > :has(.fa-sliders) {
+    grid-area: 1 / 4;
     align-self: start;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-self: end;
+    margin: 6px;
+  }
+
+  .fin-tela .trn-rodape-icones > :has(.fa-sliders)::after {
+    display: none;
+  }
+
+  .fin-tela .trn-rodape-icones > :has(.fa-trash) {
+    grid-area: 2 / 3;
+    justify-self: start;
+  }
+
+  .fin-tela .trn-rodape-icones > :has(.fa-floppy-disk) {
+    grid-area: 2 / 4;
+    justify-self: start;
   }
 
   .fin-tela .fin-rodape > .btn-primario {
-    grid-area: 4 / 4;
-    align-self: end;
+    grid-row: 3;
+    grid-column: 3 / 5;
     width: 100%;
+  }
+
+  .fin-tela > .fin-dica {
+    grid-row: 4;
   }
 
   .fin-dica-fechar {
@@ -631,7 +688,7 @@
   }
 
   .fin-assento-mais:hover,
-  .fin-assento-mais[aria-expanded='true'] {
+  .fin-assento-mais[aria-expanded="true"] {
     color: var(--texto-principal);
     background: color-mix(in srgb, var(--texto-principal) 10%, transparent);
   }
@@ -671,29 +728,48 @@
   }
 }
 
-/* Lugar de 160px: vento pequeno, apelido, nome menor e os pontos, sem transbordar. */
-@media (min-width: 1024px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
-  .fin-tela .trn-mesa-assentos .ptd-assento:not(#_) {
+/* 1024 a 1279px: a mesa e, embaixo dela, o painel, para nada cortar. */
+@media (min-width: 1024px) and (max-width: 1279px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
+  .ptd-modulo > .fin-tela:not(#_) {
+    --mesa: clamp(320px, min(52vh, calc((100vw - var(--largura-sidebar, 256px) - 120px) / 1.45)), 520px);
+
+    grid-template-columns: calc(var(--mesa) / 2 - 8px) calc(var(--mesa) / 2 - 8px);
+    grid-template-rows: calc(var(--mesa) + var(--lugar-altura) / 2) auto auto auto auto;
     justify-content: center;
-    gap: 2px;
-    padding: 8px 12px;
-    font-size: 1rem;
+    padding-inline: calc(var(--lugar-largura) / 2 + 8px);
   }
 
-  .fin-tela .trn-mesa-assentos .ptd-assento-kanji:not(#_) {
-    font-size: 1.75rem;
-    line-height: 1.1;
+  .fin-tela > * {
+    grid-column: 1 / 3;
   }
 
-  .fin-tela .trn-mesa-assentos .fin-assento .ptd-assento-kanji:not(#_) {
-    font-size: 1.25rem;
+  .fin-tela .fin-rodape .clb-contagem:not(#_),
+  .fin-tela > .trn-mesa-assentos > * {
+    grid-area: 1 / 1 / 2 / 3;
   }
 
-  .fin-tela .trn-mesa-assentos .ptd-assento-apoio:not(#_) {
-    font-size: 0.8125rem;
+  .fin-tela > .fin-preset {
+    grid-row: 2;
   }
 
-  .fin-tela .trn-mesa-assentos .ptd-assento-pontos:not(#_) {
-    font-size: 1.375rem;
+  .fin-tela .trn-rodape-icones > :has(.fa-sliders) {
+    grid-area: 2 / 2;
+  }
+
+  .fin-tela .trn-rodape-icones > :has(.fa-trash) {
+    grid-area: 3 / 1;
+  }
+
+  .fin-tela .trn-rodape-icones > :has(.fa-floppy-disk) {
+    grid-area: 3 / 2;
+  }
+
+  .fin-tela .fin-rodape > .btn-primario {
+    grid-row: 4;
+    grid-column: 1 / 3;
+  }
+
+  .fin-tela > .fin-dica {
+    grid-row: 5;
   }
 }

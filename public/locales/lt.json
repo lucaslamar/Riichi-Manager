@@ -1782,7 +1782,8 @@
       "tapHint": "Bakstelėkite žaidėjams ir taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
       "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
       "swapPlayer": "Pakeisti žaidėją",
-      "clearSeat": "Išvalyti vietą"
+      "clearSeat": "Išvalyti vietą",
+      "tapHintPc": "Spustelėkite vietą, kad pasirinktumėte žaidėją ir įvestumėte taškus. ⋯ – pakeisti arba išvalyti."
     },
     "listFilters": {
       "search": "Ieškoti stalų, susitikimų ir turnyrų",
@@ -2278,7 +2279,8 @@
       "hundred": "Du nuliai",
       "sumOk": "Suma sutampa",
       "sumShort": "Trūksta {{points}}",
-      "sumOver": "Viršija {{points}}"
+      "sumOver": "Viršija {{points}}",
+      "swapHintPc": "Spustelėkite vietą, kad įvestumėte taškus. ⋯ – pakeisti žaidėją."
     },
     "positionChange": {
       "up": {

@@ -1734,7 +1734,8 @@
       "tapHint": "Toque para registrar jogadores e pontos. Toque longo troca o jogador.",
       "tapHintMouse": "Clique para registrar jogadores e pontos. Clique com o botão direito para trocar o jogador.",
       "swapPlayer": "Trocar jogador",
-      "clearSeat": "Limpar assento"
+      "clearSeat": "Limpar assento",
+      "tapHintPc": "Clique em um assento para escolher o jogador e lançar os pontos. Use ⋯ para trocar ou limpar."
     },
     "listFilters": {
       "search": "Buscar mesas, encontros e torneios",
@@ -2214,7 +2215,8 @@
       "hundred": "Dois zeros",
       "sumOk": "A soma fecha",
       "sumShort": "Faltam {{points}}",
-      "sumOver": "Sobram {{points}}"
+      "sumOver": "Sobram {{points}}",
+      "swapHintPc": "Clique em um assento para lançar os pontos. Use ⋯ para trocar o jogador."
     },
     "positionChange": {
       "up": {

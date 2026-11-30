@@ -1710,7 +1710,8 @@
       "tapHint": "タップしてプレイヤーと点数を登録。長押しでプレイヤーを交代。",
       "tapHintMouse": "クリックしてプレイヤーと点数を登録。右クリックでプレイヤーを交代。",
       "swapPlayer": "プレイヤーを交代",
-      "clearSeat": "席を空ける"
+      "clearSeat": "席を空ける",
+      "tapHintPc": "席をクリックしてプレイヤーを選び、点数を入力。⋯ で交代や空席に。"
     },
     "listFilters": {
       "search": "卓・集まり・大会を検索",
@@ -2188,7 +2189,8 @@
       "hundred": "ゼロ2つ",
       "sumOk": "合計一致",
       "sumShort": "{{points}}不足",
-      "sumOver": "{{points}}超過"
+      "sumOver": "{{points}}超過",
+      "swapHintPc": "席をクリックして点数を入力。⋯ でプレイヤーを交代。"
     },
     "positionChange": {
       "up": {

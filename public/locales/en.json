@@ -1734,7 +1734,8 @@
       "tapHint": "Tap to enter players and points. Long press swaps the player.",
       "tapHintMouse": "Click to enter players and points. Right-click swaps the player.",
       "swapPlayer": "Swap player",
-      "clearSeat": "Clear seat"
+      "clearSeat": "Clear seat",
+      "tapHintPc": "Click a seat to choose the player and enter points. Use ⋯ to swap or clear."
     },
     "listFilters": {
       "search": "Search tables, meetups and tournaments",
@@ -2214,7 +2215,8 @@
       "hundred": "Double zero",
       "sumOk": "Sum matches",
       "sumShort": "{{points}} short",
-      "sumOver": "{{points}} over"
+      "sumOver": "{{points}} over",
+      "swapHintPc": "Click a seat to enter points. Use ⋯ to swap the player."
     },
     "positionChange": {
       "up": {
