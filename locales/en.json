@@ -93,6 +93,7 @@
     "furitenWarning": "Furiten: waits that are already in your discards cannot win by ron.",
     "mountToCalculate": "Build the hand to calculate.",
     "adjustAndCalculate": "Adjust the options and tap Calculate.",
+    "adjustAndCalculateMouse": "Adjust the options and click Calculate.",
     "readyToCalculate": "Hand ready. Review the options and calculate.",
     "calculatedForCurrentOptions": "Result calculated for the current settings.",
     "invalidNoYakuReview": "Invalid hand. Check the yaku before winning.",
@@ -443,15 +444,20 @@
     },
     "demo": {
       "tap": "Tap {{name}}",
+      "tapMouse": "Click {{name}}",
       "winLast": "The last tile tapped is the winning tile",
       "pickWin": "Tap the winning tile",
+      "pickWinMouse": "Click the winning tile",
       "choose": "Choose the sequence",
       "done": "Done",
       "tapHand": "Tap the {{name}} in the hand",
+      "tapHandMouse": "Click the {{name}} in the hand",
       "hold": "Hold the {{name}}",
       "fourthAka": "With three regular 5s in the hand, the 5 on the keyboard is already the red one",
       "tapCap": "Tap the cap",
+      "tapCapMouse": "Click the cap",
       "pickTab": "Tap the {{name}} tab",
+      "pickTabMouse": "Click the {{name}} tab",
       "guideCard": "Each Yaku with an example and its value",
       "cases": "Cases",
       "caseNew": "New tile",
@@ -529,30 +535,42 @@
       "win": "The last tile of the closed hand is the winning tile, the one that completed the hand. In 123456m789p1122z, the winning tile is 2z.",
       "tipTitle": "Tip",
       "tip": "You can build several groups and numbers and tap the suit only at the end; it applies to all of them, which is handy for Honitsu and Itsu. Each number shows below it the honor it becomes with z. AC clears everything. To go back to the tile keyboard, tap Tiles or swipe your finger to the right.",
+      "tipMouse": "You can build several groups and numbers and click the suit only at the end; it applies to all of them, which is handy for Honitsu and Itsu. Each number shows below it the honor it becomes with z. AC clears everything. To go back to the tile keyboard, click Tiles or swipe your finger to the right.",
       "chi": "A run of 3 in the same suit taken from the player before you. Type 123m and tap Chi. Or tap Chi first and then a number: pick the run (still without a suit) and tap the suit. With Chi selected, tapping a tile in the hand also makes the chi.",
+      "chiMouse": "A run of 3 in the same suit taken from the player before you. Type 123m and click Chi. Or click Chi first and then a number: pick the run (still without a suit) and click the suit. With Chi selected, clicking a tile in the hand also makes the chi.",
       "pon": "A triplet taken from any player’s discard. Type 111p and tap Pon. Or tap Pon first and then 1: three blank 1s wait for the suit; tap p.",
+      "ponMouse": "A triplet taken from any player’s discard. Type 111p and click Pon. Or click Pon first and then 1: three blank 1s wait for the suit; click p.",
       "kan": "4 of a kind, the 4th taken from another player’s discard. Type 1111s and tap Kan. Or tap Kan first and then 1: four 1s appear; tap s.",
+      "kanMouse": "4 of a kind, the 4th taken from another player’s discard. Type 1111s and click Kan. Or click Kan first and then 1: four 1s appear; click s.",
       "closedKan": "4 of a kind, all from your own hand. Type 7777z and tap Closed kan. Or tap Closed kan first and then 7: four 7s appear; tap z.",
+      "closedKanMouse": "4 of a kind, all from your own hand. Type 7777z and click Closed kan. Or click Closed kan first and then 7: four 7s appear; click z.",
       "displayTitle": "On a computer",
       "display": "With a physical keyboard, a call is a letter at the end of the group: c for Chi, Pon and Kan (123mc, 111pc, 1111sc) and a for Closed kan (7777za)."
     },
     "tiles": {
       "title": "Building the hand",
       "intro": "Tap the tiles on the keyboard to build the hand, in any order: the app sorts it for you. To remove a tile, tap it in the hand.",
+      "introMouse": "Click the tiles on the keyboard to build the hand, in any order: the app sorts it for you. To remove a tile, click it in the hand.",
       "winTitle": "Winning tile",
       "win": "Unlike other calculators, you don’t have to leave the winning tile for last. The last tile you tap becomes the winning tile, but with a complete hand you can change it in Change winning tile and pick any tile in the hand.",
+      "winMouse": "Unlike other calculators, you don’t have to leave the winning tile for last. The last tile you click becomes the winning tile, but with a complete hand you can change it in Change winning tile and pick any tile in the hand.",
       "waits": "With 13 tiles, the keyboard shows above each wait how many han the hand is worth winning on it. Dimmed tiles don’t complete the hand.",
       "chi": "Tap Chi and then a tile. If it makes more than one sequence, the options show up in Choose the Chi: tap the right one. With Chi selected, tapping a tile in the hand also makes the chi with the tiles already there.",
+      "chiMouse": "Click Chi and then a tile. If it makes more than one sequence, the options show up in Choose the Chi: click the right one. With Chi selected, clicking a tile in the hand also makes the chi with the tiles already there.",
       "pon": "Tap Pon and then the tile. All three go in as a Pon, using the ones already in the hand.",
+      "ponMouse": "Click Pon and then the tile. All three go in as a Pon, using the ones already in the hand.",
       "kan": "Tap Kan and then the tile. All four go in as an Open kan.",
+      "kanMouse": "Click Kan and then the tile. All four go in as an Open kan.",
       "closedKan": "Tap Closed kan and then the tile. If the hand already has three or four of it, they become the Kan.",
+      "closedKanMouse": "Click Closed kan and then the tile. If the hand already has three or four of it, they become the Kan.",
       "aka": "With Aka dora on in the rules [[engrenagem]], hold the 5 to add the red 5 when the phone is upright. The red dot in the corner of the 5 shows the red one is still free. With the phone sideways, on tablets and on computers, the red 5 is the last tile of each suit. Each suit has only one: the fourth 5 of a suit is always the red one, in a Kan too.",
       "akaHan": "With 13 tiles, the badge on the 5 shows both values: first the han winning on the regular 5 and, in red, winning on the red 5. In 7/8 HAN, the regular 5 gives 7 and the red one gives 8, because of Aka dora.",
       "guideTitle": "Pocket guide",
       "guide": "The cap opens the Pocket guide: Yaku with examples, terms and tables to check during the game.",
       "finishTitle": "Finish hand",
       "finish": "With a complete hand, Finish hand takes you to the win options: ron or tsumo, winds, Riichi, doras and honba. Each part there has its own ?.",
-      "tip": "Rather type? MPSZ swaps the tile keyboard for notation, like 123m. To go back, tap Tiles."
+      "tip": "Rather type? MPSZ swaps the tile keyboard for notation, like 123m. To go back, tap Tiles.",
+      "tipMouse": "Rather type? MPSZ swaps the tile keyboard for notation, like 123m. To go back, click Tiles."
     },
     "value1han": "Worth: 1 han",
     "valueYakuman": "Worth: Yakuman",
@@ -560,6 +578,7 @@
       "guide": "The cap opens the Pocket guide: the 81 fan with examples, the glossary and search to check during the game.",
       "finish": "With a complete hand, Finish hand opens the win options: flowers, Dianhe or Zimo, winds and special conditions.",
       "notationTip": "You can enter several groups and numbers and tap the suit only at the end; it applies to all. Each number shows the honor it becomes with z. AC clears everything. To go back to the tile keyboard, tap Tiles or swipe right.",
+      "notationTipMouse": "You can enter several groups and numbers and click the suit only at the end; it applies to all. Each number shows the honor it becomes with z. AC clears everything. To go back to the tile keyboard, click Tiles or swipe right.",
       "guideCard": "Each fan with an example and its value",
       "tsumo": "You won with a tile you drew. It scores Self-Drawn (1 fan), and each of the three others pays 8 plus the hand fan.",
       "ron": "You won on another player's discard. The discarder pays 8 plus the hand fan, and the other two pay 8 each.",
@@ -687,6 +706,7 @@
     "fullscreenEnter": "Enter full screen",
     "fullscreenExit": "Exit full screen",
     "fullscreenHeaderHint": "Tap Riichi Manager for full screen",
+    "fullscreenHeaderHintMouse": "Click Riichi Manager for full screen",
     "aboutTitle": "About Riichi Manager",
     "aboutText": "An app made to help Riichi Mahjong players and clubs score hands, organize games and try out tournament ideas, bringing Riichi Mahjong to everyone.",
     "reportIssue": "Report an issue",
@@ -730,6 +750,7 @@
     "nextPlayer": "Next player",
     "playerShort": "P{{player}}",
     "tapToContinue": "tap for the next one",
+    "clickToContinue": "click for the next one",
     "drawing": "Drawing…",
     "tapAreaLabel": "Draw the wind for player {{player}}",
     "playerWind": "Player {{player}}: {{wind}}",
@@ -737,9 +758,11 @@
     "howItWorksTitle": "How the draw works",
     "howItWorksText": "The order of the winds is shuffled with a cryptographic random generator before the first tap. A tap only reveals the next wind — when you tap and which position you draw from change nothing. Each player has exactly a 25% chance of getting each wind.",
     "bubbleTapToDraw": "Player {{player}}, tap to draw!",
+    "bubbleClickToDraw": "Player {{player}}, click to draw!",
     "bubbleResult": "Player {{player}}: {{wind}}!",
     "ronRon": "Ron ron!",
     "tapToPlayAgain": "Tap to draw again",
+    "clickToPlayAgain": "Click to draw again",
     "continueTutorial": "Continue the tutorial"
   },
   "learn": {
@@ -751,7 +774,9 @@
     },
     "howToUse": "How to use",
     "howToTurn": "Tap the sides of the screen or swipe to turn the page.",
+    "howToTurnMouse": "Click the sides of the screen to turn the page.",
     "howToBar": "Tap the middle to show the top bar.",
+    "howToBarMouse": "Click the middle to show the top bar.",
     "howToIndex": "In the bar, the list button opens the index and the X returns to this cover.",
     "continue": "Continue",
     "continueFrom": "Continue from {{page}}",
@@ -777,6 +802,7 @@
     "conclusionText": "Now go play! For a more detailed rule, the index takes you straight to More rules.",
     "conclusionSecret": "Secret message, only for those who reached 1st dan: the M.League hasn't called yet, but it's only a matter of time. Meanwhile, no ron in furiten.",
     "conclusionPocketGuide": "During a game, tap the app's graduation cap: it opens the Pocket guide, made for quick questions. You don't need to come back here every time.",
+    "conclusionPocketGuideMouse": "During a game, click the app's graduation cap: it opens the Pocket guide, made for quick questions. You don't need to come back here every time.",
     "openHandCalculator": "Open the Hand Calculator",
     "calculatorAndTable": "Calculator and table",
     "or": "or",
@@ -1067,6 +1093,7 @@
     "done": "Done",
     "presetDefaultHelp": "Club standard, made for beginners",
     "customNote": "Values changed: the set is now Custom. Tap a set to go back to it.",
+    "customNoteMouse": "Values changed: the set is now Custom. Click a set to go back to it.",
     "chomboReverseYakuman": "Reverse yakuman",
     "okaLabel": "Oka",
     "umaLabel": "Uma",
@@ -1228,6 +1255,7 @@
       },
       "resultTitle": "Drawn tables",
       "noDraw": "No draw yet. Build the list and tap Draw tables.",
+      "noDrawMouse": "No draw yet. Build the list and click Draw tables.",
       "shareTitle": "Riichi Manager · Club tables · {{date}}",
       "copied": "Copied to clipboard",
       "shareFailed": "Could not share.",
@@ -1403,6 +1431,7 @@
       "byHanFuHelp": "Enter han and fu",
       "byTiles": "Tile keyboard",
       "byTilesHelp": "Tap the tiles",
+      "byTilesHelpMouse": "Click the tiles",
       "byNotation": "MPSZ notation",
       "byNotationHelp": "Quick shortcut: 123m456p789s11z",
       "tsumoOf": "{{name}}'s tsumo",
@@ -1641,9 +1670,11 @@
       "counter": "{{count}}/13 tiles",
       "input": "Hand in notation (123m456p)",
       "callsHelp": "Pick the tiles of the call and tap its type to group them.",
+      "callsHelpMouse": "Pick the tiles of the call and click its type to group them.",
       "removeLast": "Remove last",
       "none": "No furiten for now.",
       "savedHelp": "The tiles left the screen. Tap the icon on your card to see the warning.",
+      "savedHelpMouse": "The tiles left the screen. Click the icon on your card to see the warning.",
       "iconTitle": "{{name}}'s furiten",
       "iconLabel": "View {{name}}'s furiten check"
     },
@@ -1686,7 +1717,11 @@
       "clearTitle": "Clear this table?",
       "clearHelp": "Removes players, points and WO from this screen. Rules and saved data stay.",
       "clearHelpSeated": "Removes points, WO and lateness from this screen. Drawn players stay.",
-      "tapHint": "Tap to enter players and points. Long press swaps the player."
+      "tapHint": "Tap to enter players and points. Long press swaps the player.",
+      "tapHintMouse": "Click to enter players and points. Right-click swaps the player.",
+      "swapPlayer": "Swap player",
+      "clearSeat": "Clear seat",
+      "tapHintPc": "Click a seat to choose the player and enter points. Use ⋯ to swap or clear."
     },
     "listFilters": {
       "search": "Search tables, meetups and tournaments",
@@ -2004,6 +2039,18 @@
       "menuText": "Round as text",
       "menuImage": "Round as image"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "Open the clock in full screen",
+      "minutesLeft": {
+        "one": "{{count}} minute left",
+        "other": "{{count}} minutes left"
+      },
+      "secondsLeft": {
+        "one": "{{count}} second left",
+        "other": "{{count}} seconds left"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",
@@ -2090,6 +2137,7 @@
       "confirm": "Import",
       "done": "Tournament imported.",
       "cameraDenied": "The camera is blocked for this site. Allow the camera in the browser permissions and tap Try again.",
+      "cameraDeniedMouse": "The camera is blocked for this site. Allow the camera in the browser permissions and click Try again.",
       "cameraRetry": "Try again"
     },
     "diagnosis": {
@@ -2121,6 +2169,7 @@
       "seatEmpty": "{{wind}}, {{name}}, no points",
       "seatFilled": "{{wind}}, {{name}}, {{points}} points",
       "swapHint": "Tap a card to enter points. Long press swaps the player.",
+      "swapHintMouse": "Click a card to enter points. Right-click swaps the player.",
       "ok": "OK",
       "limits": "Limit values",
       "nonDealer": "Non-dealer",
@@ -2146,7 +2195,8 @@
       "hundred": "Double zero",
       "sumOk": "Sum matches",
       "sumShort": "{{points}} short",
-      "sumOver": "{{points}} over"
+      "sumOver": "{{points}} over",
+      "swapHintPc": "Click a seat to enter points. Use ⋯ to swap the player."
     },
     "positionChange": {
       "up": {
@@ -2750,13 +2800,19 @@
       "sectionHelp": {
         "tiles": {
           "pon": "Tap Peng and then the tile. All three go in as a Peng, using the ones already in the hand.",
+          "ponMouse": "Click Peng and then the tile. All three go in as a Peng, using the ones already in the hand.",
           "kan": "Tap Gang and then the tile. All four go in as a Gang.",
-          "closedKan": "Tap An Gang and then the tile. If the hand already has three or four of it, they become the Gang."
+          "kanMouse": "Click Gang and then the tile. All four go in as a Gang.",
+          "closedKan": "Tap An Gang and then the tile. If the hand already has three or four of it, they become the Gang.",
+          "closedKanMouse": "Click An Gang and then the tile. If the hand already has three or four of it, they become the Gang."
         },
         "notation": {
           "pon": "A triplet taken from any player’s discard. Type 111p and tap Peng. Or tap Peng first and then 1: three blank 1s wait for the suit; tap p.",
+          "ponMouse": "A triplet taken from any player’s discard. Type 111p and click Peng. Or click Peng first and then 1: three blank 1s wait for the suit; click p.",
           "kan": "4 of a kind, the 4th taken from another player’s discard. Type 1111s and tap Gang. Or tap Gang first and then 1: four 1s appear; tap s.",
+          "kanMouse": "4 of a kind, the 4th taken from another player’s discard. Type 1111s and click Gang. Or click Gang first and then 1: four 1s appear; click s.",
           "closedKan": "4 of a kind, all from your own hand. Type 7777z and tap An Gang. Or tap An Gang first and then 7: four 7s appear; tap z.",
+          "closedKanMouse": "4 of a kind, all from your own hand. Type 7777z and click An Gang. Or click An Gang first and then 7: four 7s appear; click z.",
           "display": "With a physical keyboard, a call is a letter at the end of the group: c for Chi, Peng and Gang (123mc, 111pc, 1111sc) and a for An Gang (7777za)."
         }
       },
@@ -2764,6 +2820,7 @@
         "installTitle": "Install Mahjong Manager",
         "installSuggestion": "Install Mahjong Manager to play without the browser bar.",
         "fullscreenHeaderHint": "Tap Mahjong Manager for full screen",
+        "fullscreenHeaderHintMouse": "Click Mahjong Manager for full screen",
         "aboutTitle": "About Mahjong Manager",
         "aboutText": "An app made to help mahjong players and clubs score hands, organize games and try out tournament ideas, bringing mahjong to everyone.",
         "narrationHelp": "Speaks calls, the win and the result. For blind and low-vision players."
@@ -3725,6 +3782,7 @@
       "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
       "mark": "Mark who you are to compare yourself with {{name}}.",
       "markHow": "Open your name in the Ranking and tap This is me.",
+      "markHowMouse": "Open your name in the Ranking and click This is me.",
       "markButton": "Go to the Ranking"
     }
   },
@@ -3762,6 +3820,7 @@
   "riichiBook": {
     "text": "Riichi Book I, by Daina Chiba, is a strategy guide for players who already know the rules. The 1st Brazilian edition, with the Cerrado Mahjong Club seal, is a free PDF in Portuguese. The English original is on the author's GitHub.",
     "coverHint": "Tap the cover to open the PDF on GitHub.",
+    "coverHintMouse": "Click the cover to open the PDF on GitHub.",
     "open": "Open on GitHub",
     "coverAlt": "Cover of Riichi Book I, 1st Brazilian edition",
     "original": "English original",

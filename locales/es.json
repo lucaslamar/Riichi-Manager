@@ -95,6 +95,7 @@
     "furitenWarning": "Furiten: las esperas que ya están en tus descartes no pueden ganar por ron.",
     "mountToCalculate": "Arma la mano para calcular.",
     "adjustAndCalculate": "Ajusta las opciones y toca Calcular.",
+    "adjustAndCalculateMouse": "Ajusta las opciones y haz clic en Calcular.",
     "readyToCalculate": "Mano lista. Revisa las opciones y calcula.",
     "calculatedForCurrentOptions": "Resultado calculado para la configuración actual.",
     "invalidNoYakuReview": "Mano inválida. Revisa los yaku antes de ganar.",
@@ -449,15 +450,20 @@
     },
     "demo": {
       "tap": "Toca {{name}}",
+      "tapMouse": "Haz clic en {{name}}",
       "winLast": "La última ficha tocada es la ganadora",
       "pickWin": "Toca la ficha ganadora",
+      "pickWinMouse": "Haz clic en la ficha ganadora",
       "choose": "Elige la secuencia",
       "done": "Listo",
       "tapHand": "Toca el {{name}} de la mano",
+      "tapHandMouse": "Haz clic en el {{name}} de la mano",
       "hold": "Mantén pulsado el {{name}}",
       "fourthAka": "Con tres 5 normales en la mano, el 5 del teclado ya es el rojo",
       "tapCap": "Toca el birrete",
+      "tapCapMouse": "Haz clic en el birrete",
       "pickTab": "Toca la pestaña {{name}}",
+      "pickTabMouse": "Haz clic en la pestaña {{name}}",
       "guideCard": "Cada Yaku con ejemplo y cuánto vale",
       "cases": "Casos",
       "caseNew": "Ficha nueva",
@@ -535,30 +541,42 @@
       "win": "La última ficha de la mano cerrada es la ganadora, la que completó la mano. En 123456m789p1122z, la ganadora es 2z.",
       "tipTitle": "Consejo",
       "tip": "Puedes armar varios grupos y números y tocar el palo solo al final, y vale para todos: ideal para Honitsu e Itsu. Cada número muestra abajo el honor en que se convierte con la z. AC borra todo. Para volver al teclado de fichas, toca Fichas o desliza el dedo hacia la derecha.",
+      "tipMouse": "Puedes armar varios grupos y números y hacer clic en el palo solo al final, y vale para todos: ideal para Honitsu e Itsu. Cada número muestra abajo el honor en que se convierte con la z. AC borra todo. Para volver al teclado de fichas, haz clic en Fichas o desliza el dedo hacia la derecha.",
       "chi": "Secuencia de 3 del mismo palo tomada de quien jugó antes que tú. Escribe 123m y toca Chi. O toca Chi antes y después un número: elige la secuencia (todavía sin palo) y toca el palo. Con Chi marcado, tocar una ficha de la mano también forma el chi.",
+      "chiMouse": "Secuencia de 3 del mismo palo tomada de quien jugó antes que tú. Escribe 123m y haz clic en Chi. O haz clic en Chi antes y después un número: elige la secuencia (todavía sin palo) y haz clic en el palo. Con Chi marcado, hacer clic en una ficha de la mano también forma el chi.",
       "pon": "Trío tomado del descarte de cualquier jugador. Escribe 111p y toca Pon. O toca Pon antes y después el 1: aparecen tres 1 esperando el palo; toca p.",
+      "ponMouse": "Trío tomado del descarte de cualquier jugador. Escribe 111p y haz clic en Pon. O haz clic en Pon antes y después el 1: aparecen tres 1 esperando el palo; haz clic en p.",
       "kan": "4 iguales, la 4.ª tomada del descarte de otro jugador. Escribe 1111s y toca Kan. O toca Kan antes y después el 1: aparecen cuatro 1; toca s.",
+      "kanMouse": "4 iguales, la 4.ª tomada del descarte de otro jugador. Escribe 1111s y haz clic en Kan. O haz clic en Kan antes y después el 1: aparecen cuatro 1; haz clic en s.",
       "closedKan": "4 iguales, todas de tu propia mano. Escribe 7777z y toca Kan cerrado. O toca Kan cerrado antes y después el 7: aparecen cuatro 7; toca z.",
+      "closedKanMouse": "4 iguales, todas de tu propia mano. Escribe 7777z y haz clic en Kan cerrado. O haz clic en Kan cerrado antes y después el 7: aparecen cuatro 7; haz clic en z.",
       "displayTitle": "En la computadora",
       "display": "Con el teclado físico, la llamada es una letra al final del grupo: c para Chi, Pon y Kan (123mc, 111pc, 1111sc) y a para Kan cerrado (7777za)."
     },
     "tiles": {
       "title": "Armar la mano",
       "intro": "Toca las fichas del teclado para armar la mano, en cualquier orden: la app la ordena sola. Para quitar una ficha, tócala en la mano.",
+      "introMouse": "Haz clic en las fichas del teclado para armar la mano, en cualquier orden: la app la ordena sola. Para quitar una ficha, haz clic en ella en la mano.",
       "winTitle": "Ficha ganadora",
       "win": "A diferencia de otras calculadoras, no hace falta dejar para el final la ficha con la que ganaste. La última que toques es la ganadora, pero con la mano completa puedes cambiarla en Cambiar ficha ganadora y elegir cualquier ficha de la mano.",
+      "winMouse": "A diferencia de otras calculadoras, no hace falta dejar para el final la ficha con la que ganaste. La última en la que hagas clic es la ganadora, pero con la mano completa puedes cambiarla en Cambiar ficha ganadora y elegir cualquier ficha de la mano.",
       "waits": "Con 13 fichas, el teclado muestra encima de cada espera cuántos han vale la mano ganando con ella. Las fichas apagadas no completan la mano.",
       "chi": "Toca Chi y luego una ficha. Si forma más de una secuencia, las opciones aparecen en Elige el Chi: toca la correcta. Con Chi marcado, tocar una ficha de la mano también forma el chi con las fichas que ya están en ella.",
+      "chiMouse": "Haz clic en Chi y luego una ficha. Si forma más de una secuencia, las opciones aparecen en Elige el Chi: haz clic en la correcta. Con Chi marcado, hacer clic en una ficha de la mano también forma el chi con las fichas que ya están en ella.",
       "pon": "Toca Pon y luego la ficha. Las tres entran como Pon, usando las que ya están en la mano.",
+      "ponMouse": "Haz clic en Pon y luego la ficha. Las tres entran como Pon, usando las que ya están en la mano.",
       "kan": "Toca Kan y luego la ficha. Las cuatro entran como Kan abierto.",
+      "kanMouse": "Haz clic en Kan y luego la ficha. Las cuatro entran como Kan abierto.",
       "closedKan": "Toca Kan cerrado y luego la ficha. Si la mano ya tiene tres o cuatro, se convierten en el Kan.",
+      "closedKanMouse": "Haz clic en Kan cerrado y luego la ficha. Si la mano ya tiene tres o cuatro, se convierten en el Kan.",
       "aka": "Con el Aka dora activado en las reglas [[engrenagem]], con el móvil en vertical mantén pulsado el 5 para poner el 5 rojo. El puntito rojo en la esquina del 5 indica que el rojo aún está libre. Con el móvil en horizontal, en la tableta y en el ordenador, el 5 rojo es la última ficha de cada palo. Cada palo tiene uno solo: el cuarto 5 de un palo siempre es el rojo, también en el Kan.",
       "akaHan": "Con 13 fichas, el sello del 5 muestra los dos valores: primero el han ganando con el 5 normal y, en rojo, ganando con el 5 rojo. En 7/8 HAN, el 5 normal da 7 y el rojo da 8, por el Aka dora.",
       "guideTitle": "Guía de bolsillo",
       "guide": "El birrete abre la Guía de bolsillo: Yaku con ejemplos, términos y tablas para consultar durante la partida.",
       "finishTitle": "Finalizar mano",
       "finish": "Con la mano completa, Finalizar mano lleva a las opciones de la victoria: ron o tsumo, vientos, Riichi, doras y honba. Cada parte tiene su propio ?.",
-      "tip": "¿Prefieres escribir? MPSZ cambia el teclado de fichas por la notación, como 123m. Para volver, toca Fichas."
+      "tip": "¿Prefieres escribir? MPSZ cambia el teclado de fichas por la notación, como 123m. Para volver, toca Fichas.",
+      "tipMouse": "¿Prefieres escribir? MPSZ cambia el teclado de fichas por la notación, como 123m. Para volver, haz clic en Fichas."
     },
     "value1han": "Vale: 1 han",
     "valueYakuman": "Vale: Yakuman",
@@ -566,6 +584,7 @@
       "guide": "El gorro abre la Guía de bolsillo: los 81 fan con ejemplos, el glosario y la búsqueda para consultar durante el juego.",
       "finish": "Con la mano completa, Finalizar mano lleva a las opciones de la victoria: flores, Dianhe o Zimo, vientos y condiciones especiales.",
       "notationTip": "Puedes armar varios grupos y números y tocar el palo solo al final, y vale para todos. Cada número muestra abajo el honor que se vuelve con la z. AC borra todo. Para volver al teclado de fichas, toca Fichas o desliza a la derecha.",
+      "notationTipMouse": "Puedes armar varios grupos y números y hacer clic en el palo solo al final, y vale para todos. Cada número muestra abajo el honor que se vuelve con la z. AC borra todo. Para volver al teclado de fichas, haz clic en Fichas o desliza a la derecha.",
       "guideCard": "Cada fan con ejemplo y cuánto vale",
       "tsumo": "Ganaste con la ficha que robaste. Vale Autorrobo (1 fan), y cada uno de los otros tres paga 8 más el fan de la mano.",
       "ron": "Ganaste con el descarte de otro jugador. Quien descartó paga 8 más el fan de la mano, y los otros dos pagan 8 cada uno.",
@@ -693,6 +712,7 @@
     "fullscreenEnter": "Entrar en pantalla completa",
     "fullscreenExit": "Salir de pantalla completa",
     "fullscreenHeaderHint": "Toca Riichi Manager para pantalla completa",
+    "fullscreenHeaderHintMouse": "Haz clic en Riichi Manager para pantalla completa",
     "aboutTitle": "Acerca de Riichi Manager",
     "aboutText": "Una app hecha para ayudar a jugadores y clubes de Riichi Mahjong a calcular manos, organizar partidas y probar ideas de torneo, llevando el Riichi Mahjong a todos.",
     "reportIssue": "Reportar un problema",
@@ -736,6 +756,7 @@
     "nextPlayer": "Siguiente jugador",
     "playerShort": "J{{player}}",
     "tapToContinue": "toca para el siguiente",
+    "clickToContinue": "haz clic para el siguiente",
     "drawing": "Sorteando…",
     "tapAreaLabel": "Sortear viento del jugador {{player}}",
     "playerWind": "Jugador {{player}}: {{wind}}",
@@ -743,9 +764,11 @@
     "howItWorksTitle": "Cómo funciona el sorteo",
     "howItWorksText": "El orden de los vientos se mezcla con un generador aleatorio criptográfico antes del primer toque. El toque solo revela el siguiente viento: el momento en que tocas y la posición en la que sorteas no cambian nada. Cada jugador tiene exactamente un 25% de probabilidad de sacar cada viento.",
     "bubbleTapToDraw": "Jugador {{player}}, ¡toca para sortear!",
+    "bubbleClickToDraw": "Jugador {{player}}, ¡haz clic para sortear!",
     "bubbleResult": "Jugador {{player}}: ¡{{wind}}!",
     "ronRon": "¡Ron ron!",
     "tapToPlayAgain": "Toca para otro sorteo",
+    "clickToPlayAgain": "Haz clic para otro sorteo",
     "continueTutorial": "Continúa el tutorial"
   },
   "learn": {
@@ -758,7 +781,9 @@
     },
     "howToUse": "Cómo usar",
     "howToTurn": "Toca los lados de la pantalla o desliza para pasar la página.",
+    "howToTurnMouse": "Haz clic en los lados de la pantalla para pasar la página.",
     "howToBar": "Toca en el medio para mostrar la barra superior.",
+    "howToBarMouse": "Haz clic en el medio para mostrar la barra superior.",
     "howToIndex": "En la barra, el botón de lista abre el índice y la X vuelve a esta portada.",
     "continue": "Continuar",
     "continueFrom": "Continuar desde {{page}}",
@@ -784,6 +809,7 @@
     "conclusionText": "¡Ahora a jugar! Para una regla más detallada, el índice lleva directo a Más reglas.",
     "conclusionSecret": "Mensaje secreto, solo para quien llegó al 1.er dan: la M.League todavía no llamó, pero es cuestión de tiempo. Mientras tanto, nada de hacer ron en furiten.",
     "conclusionPocketGuide": "Durante la partida, toca el birrete de la app: abre la Guía de bolsillo, hecha para resolver dudas rápidas. No hace falta volver aquí cada vez.",
+    "conclusionPocketGuideMouse": "Durante la partida, haz clic en el birrete de la app: abre la Guía de bolsillo, hecha para resolver dudas rápidas. No hace falta volver aquí cada vez.",
     "openHandCalculator": "Abrir la Calculadora de Mano",
     "calculatorAndTable": "Calculadora y tabla",
     "or": "o",
@@ -1074,6 +1100,7 @@
     "done": "Done",
     "presetDefaultHelp": "Club standard, made for beginners",
     "customNote": "Valores cambiados: el conjunto quedó Personalizado. Toca un conjunto para volver a él.",
+    "customNoteMouse": "Valores cambiados: el conjunto quedó Personalizado. Haz clic en un conjunto para volver a él.",
     "chomboReverseYakuman": "Reverse yakuman",
     "okaLabel": "Oka",
     "umaLabel": "Uma",
@@ -1235,6 +1262,7 @@
       },
       "resultTitle": "Mesas sorteadas",
       "noDraw": "Todavía no hay sorteo. Arma la lista y toca Sortear mesas.",
+      "noDrawMouse": "Todavía no hay sorteo. Arma la lista y haz clic en Sortear mesas.",
       "shareTitle": "Riichi Manager · Mesas del club · {{date}}",
       "copied": "Copiado al portapapeles",
       "shareFailed": "No se pudo compartir.",
@@ -1410,6 +1438,7 @@
       "byHanFuHelp": "Escribe han y fu",
       "byTiles": "Teclado de fichas",
       "byTilesHelp": "Toca las fichas",
+      "byTilesHelpMouse": "Haz clic en las fichas",
       "byNotation": "Notación MPSZ",
       "byNotationHelp": "Atajo rápido: 123m456p789s11z",
       "tsumoOf": "Tsumo de {{name}}",
@@ -1648,9 +1677,11 @@
       "counter": "{{count}}/13 tiles",
       "input": "Hand in notation (123m456p)",
       "callsHelp": "Pick the tiles of the call and tap its type to group them.",
+      "callsHelpMouse": "Pick the tiles of the call and tap its type to group them.",
       "removeLast": "Remove last",
       "none": "No furiten for now.",
       "savedHelp": "The tiles left the screen. Tap the icon on your card to see the warning.",
+      "savedHelpMouse": "The tiles left the screen. Tap the icon on your card to see the warning.",
       "iconTitle": "{{name}}'s furiten",
       "iconLabel": "View {{name}}'s furiten check"
     },
@@ -1693,7 +1724,11 @@
       "clearTitle": "¿Limpiar esta mesa?",
       "clearHelp": "Quita jugadores, puntos y WO de esta pantalla. Las reglas y lo guardado se conservan.",
       "clearHelpSeated": "Quita puntos, WO y retrasos de esta pantalla. Los jugadores del sorteo se conservan.",
-      "tapHint": "Toca para registrar jugadores y puntos. Mantén pulsado para cambiar el jugador."
+      "tapHint": "Toca para registrar jugadores y puntos. Mantén pulsado para cambiar el jugador.",
+      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador.",
+      "swapPlayer": "Cambiar jugador",
+      "clearSeat": "Vaciar asiento",
+      "tapHintPc": "Haz clic en un asiento para elegir al jugador y anotar los puntos. Usa ⋯ para cambiar o vaciar."
     },
     "listFilters": {
       "search": "Buscar mesas, encuentros y torneos",
@@ -2011,6 +2046,18 @@
       "menuText": "Ronda en texto",
       "menuImage": "Ronda en imagen"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "Abrir el reloj en pantalla completa",
+      "minutesLeft": {
+        "one": "Falta {{count}} minuto",
+        "other": "Faltan {{count}} minutos"
+      },
+      "secondsLeft": {
+        "one": "Falta {{count}} segundo",
+        "other": "Faltan {{count}} segundos"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",
@@ -2097,6 +2144,7 @@
       "confirm": "Import",
       "done": "Tournament imported.",
       "cameraDenied": "The camera is blocked for this site. Allow the camera in the browser permissions and tap Try again.",
+      "cameraDeniedMouse": "The camera is blocked for this site. Allow the camera in the browser permissions and tap Try again.",
       "cameraRetry": "Try again"
     },
     "diagnosis": {
@@ -2128,6 +2176,7 @@
       "seatEmpty": "{{wind}}, {{name}}, sin puntos",
       "seatFilled": "{{wind}}, {{name}}, {{points}} puntos",
       "swapHint": "Toca la tarjeta para anotar los puntos. Mantén pulsado para cambiar el jugador.",
+      "swapHintMouse": "Haz clic en la tarjeta para anotar los puntos. Clic derecho para cambiar el jugador.",
       "ok": "OK",
       "limits": "Valores límite",
       "nonDealer": "No dealer",
@@ -2153,7 +2202,8 @@
       "hundred": "Dos ceros",
       "sumOk": "La suma cuadra",
       "sumShort": "Faltan {{points}}",
-      "sumOver": "Sobran {{points}}"
+      "sumOver": "Sobran {{points}}",
+      "swapHintPc": "Haz clic en un asiento para anotar los puntos. Usa ⋯ para cambiar el jugador."
     },
     "positionChange": {
       "up": {
@@ -2768,13 +2818,19 @@
       "sectionHelp": {
         "tiles": {
           "pon": "Toca Peng y luego la ficha. Las tres entran como Peng, usando las que ya están en la mano.",
+          "ponMouse": "Haz clic en Peng y luego la ficha. Las tres entran como Peng, usando las que ya están en la mano.",
           "kan": "Toca Gang y luego la ficha. Las cuatro entran como Gang.",
-          "closedKan": "Toca An Gang y luego la ficha. Si la mano ya tiene tres o cuatro, se convierten en el Gang."
+          "kanMouse": "Haz clic en Gang y luego la ficha. Las cuatro entran como Gang.",
+          "closedKan": "Toca An Gang y luego la ficha. Si la mano ya tiene tres o cuatro, se convierten en el Gang.",
+          "closedKanMouse": "Haz clic en An Gang y luego la ficha. Si la mano ya tiene tres o cuatro, se convierten en el Gang."
         },
         "notation": {
           "pon": "Trío tomado del descarte de cualquier jugador. Escribe 111p y toca Peng. O toca Peng antes y después el 1: aparecen tres 1 esperando el palo; toca p.",
+          "ponMouse": "Trío tomado del descarte de cualquier jugador. Escribe 111p y haz clic en Peng. O haz clic en Peng antes y después el 1: aparecen tres 1 esperando el palo; haz clic en p.",
           "kan": "4 iguales, la 4.ª tomada del descarte de otro jugador. Escribe 1111s y toca Gang. O toca Gang antes y después el 1: aparecen cuatro 1; toca s.",
+          "kanMouse": "4 iguales, la 4.ª tomada del descarte de otro jugador. Escribe 1111s y haz clic en Gang. O haz clic en Gang antes y después el 1: aparecen cuatro 1; haz clic en s.",
           "closedKan": "4 iguales, todas de tu propia mano. Escribe 7777z y toca An Gang. O toca An Gang antes y después el 7: aparecen cuatro 7; toca z.",
+          "closedKanMouse": "4 iguales, todas de tu propia mano. Escribe 7777z y haz clic en An Gang. O haz clic en An Gang antes y después el 7: aparecen cuatro 7; haz clic en z.",
           "display": "Con el teclado físico, la llamada es una letra al final del grupo: c para Chi, Peng y Gang (123mc, 111pc, 1111sc) y a para An Gang (7777za)."
         }
       },
@@ -2782,6 +2838,7 @@
         "installTitle": "Instalar Mahjong Manager",
         "installSuggestion": "Instala Mahjong Manager para jugar sin la barra del navegador.",
         "fullscreenHeaderHint": "Toca Mahjong Manager para pantalla completa",
+        "fullscreenHeaderHintMouse": "Haz clic en Mahjong Manager para pantalla completa",
         "aboutTitle": "Acerca de Mahjong Manager",
         "aboutText": "Una app hecha para ayudar a jugadores y clubes de mahjong a calcular manos, organizar partidas y probar ideas de torneo, llevando el mahjong a todos.",
         "narrationHelp": "Lee en voz alta las llamadas, la victoria y el resultado. Para personas ciegas o con baja visión."
@@ -3748,6 +3805,7 @@
       "missing": "Para comparar, los dos deben aparecer en el Ranking con los filtros actuales.",
       "mark": "Marca quién eres para compararte con {{name}}.",
       "markHow": "Abre tu nombre en el Ranking y toca Este soy yo.",
+      "markHowMouse": "Abre tu nombre en el Ranking y haz clic en Este soy yo.",
       "markButton": "Ir al Ranking"
     }
   },
@@ -3785,6 +3843,7 @@
   "riichiBook": {
     "text": "Riichi Book I, de Daina Chiba, es una guía de estrategia para quien ya conoce las reglas. La 1.ª edición brasileña, con el sello del Cerrado Mahjong Club, es un PDF gratuito en portugués. El original en inglés está en el GitHub del autor.",
     "coverHint": "Toca la portada para abrir el PDF en GitHub.",
+    "coverHintMouse": "Haz clic en la portada para abrir el PDF en GitHub.",
     "open": "Abrir en GitHub",
     "coverAlt": "Portada del Riichi Book I, 1.ª edición brasileña",
     "original": "original en inglés",
