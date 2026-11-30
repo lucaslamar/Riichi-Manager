@@ -1727,7 +1727,9 @@
       "clearHelp": "Tira os jogadores, os pontos e os WO desta tela. As regras e o que já foi salvo ficam.",
       "clearHelpSeated": "Tira os pontos, os WO e os atrasos desta tela. Os jogadores do sorteio ficam.",
       "tapHint": "Toque para registrar jogadores e pontos. Toque longo troca o jogador.",
-      "tapHintMouse": "Clique para registrar jogadores e pontos. Clique com o botão direito para trocar o jogador."
+      "tapHintMouse": "Clique para registrar jogadores e pontos. Clique com o botão direito para trocar o jogador.",
+      "swapPlayer": "Trocar jogador",
+      "clearSeat": "Limpar assento"
     },
     "listFilters": {
       "search": "Buscar mesas, encontros e torneios",

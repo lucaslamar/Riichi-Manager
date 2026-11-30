@@ -477,32 +477,223 @@
   }
 }
 
+
 /*
- * Registrar partida no PC largo (ultrawide, monitor grande), com mouse: lado a
- * lado. Os 4 lugares à esquerda na altura da janela; dica, regras e o rodapé
- * com Registrar à direita, no alto e à vista. Abaixo de 1400px segue a coluna.
+ * Registrar partida no PC com mouse: mesa em cruz, como o centerpiece visto de
+ * quem está no Leste (東 embaixo, 南 à direita, 西 em cima, 北 à esquerda), com
+ * a soma no centro, e o painel à direita (dica, regras, ações e Registrar, alinhado
+ * à base da mesa). Lugares de 220×160 que não crescem com a tela. A ordem do DOM
+ * (e do foco) segue Leste, Sul, Oeste, Norte e o painel.
  */
-@media (min-width: 1400px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
-  .ptd-modulo > .fin-tela {
+@media (min-width: 1024px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
+  .ptd-modulo > .fin-tela:not(#_) {
     display: grid;
-    width: min(100%, 1360px);
-    grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
-    grid-auto-rows: min-content;
-    align-content: start;
-    column-gap: 24px;
+    width: min(100%, 1200px);
+    grid-template-columns: repeat(3, 220px) minmax(300px, 360px);
+    grid-template-rows: auto repeat(3, 160px) auto;
+    align-content: center;
+    justify-content: center;
+    gap: 12px;
+    column-gap: 16px;
   }
 
-  .fin-tela > .trn-mesa-assentos {
-    grid-column: 1;
-    grid-row: 1 / span 12;
-    height: calc(100dvh - 80px);
+  .fin-tela > * {
+    grid-column: 4;
   }
 
-  .fin-tela > :not(.trn-mesa-assentos) {
-    grid-column: 2;
+  .fin-tela > .trn-mesa-assentos:not(#_),
+  .fin-tela > .fin-rodape:not(#_),
+  .fin-tela > .fin-rodape > .trn-rodape-topo {
+    display: contents;
   }
 
-  .fin-tela > .fin-rodape:not(#_) {
-    position: static;
+  .fin-tela > .trn-mesa-assentos > :nth-child(1) {
+    grid-area: 4 / 2;
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(2) {
+    grid-area: 3 / 3;
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(3) {
+    grid-area: 2 / 2;
+  }
+
+  .fin-tela > .trn-mesa-assentos > :nth-child(4) {
+    grid-area: 3 / 1;
+  }
+
+  .fin-tela > .trn-mesa-assentos > * {
+    width: 220px;
+    height: 160px;
+    box-sizing: border-box;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento:not(#_) {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Centro da mesa: a soma e o status do rodapé. */
+  .fin-tela .fin-rodape .clb-contagem:not(#_) {
+    display: flex;
+    grid-area: 3 / 2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    border-radius: var(--raio, 12px);
+    background: color-mix(in srgb, var(--primario) 8%, transparent);
+    text-align: center;
+  }
+
+  .fin-tela .fin-rodape .clb-contagem strong {
+    font-size: 1.375rem;
+  }
+
+  .fin-tela > .fin-dica {
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .fin-tela > .fin-preset {
+    grid-row: 3;
+    align-self: center;
+  }
+
+  /* Ações secundárias numa linha própria, sem dividir espaço com a soma. */
+  .fin-tela .fin-rodape .trn-rodape-icones:not(#_) {
+    grid-area: 4 / 4;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .fin-tela .fin-rodape > .btn-primario {
+    grid-area: 4 / 4;
+    align-self: end;
+    width: 100%;
+  }
+
+  .fin-dica-fechar {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0;
+    border-radius: 6px;
+    color: inherit;
+    background: transparent;
+  }
+
+  .fin-dica-fechar:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  /* Lugar preenchido: colocação em tempo real e o menu ⋯. */
+  .fin-assento {
+    position: relative;
+  }
+
+  .fin-colocacao {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    border-radius: 999px;
+    padding: 2px 8px;
+    color: var(--primario);
+    background: color-mix(in srgb, var(--primario) 14%, transparent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    pointer-events: none;
+  }
+
+  .fin-assento-mais {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    color: var(--texto-apoio);
+    background: transparent;
+  }
+
+  .fin-assento-mais:hover,
+  .fin-assento-mais[aria-expanded='true'] {
+    color: var(--texto-principal);
+    background: color-mix(in srgb, var(--texto-principal) 10%, transparent);
+  }
+
+  .fin-assento-menu {
+    position: absolute;
+    top: 38px;
+    right: 6px;
+    z-index: 10;
+    display: grid;
+    min-width: 180px;
+    border: 1px solid var(--linha-divisoria);
+    border-radius: 10px;
+    padding: 4px;
+    background: var(--superficie);
+    box-shadow: 0 8px 24px var(--sombra, rgb(0 0 0 / 0.35));
+  }
+
+  .fin-assento-menu > button {
+    display: flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0 10px;
+    color: var(--texto-principal);
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .fin-assento-menu > button:hover,
+  .fin-assento-menu > button:focus-visible {
+    background: color-mix(in srgb, var(--primario) 14%, transparent);
+  }
+}
+
+/* Lugar de 160px: vento pequeno, apelido, nome menor e os pontos, sem transbordar. */
+@media (min-width: 1024px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
+  .fin-tela .trn-mesa-assentos .ptd-assento:not(#_) {
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-kanji:not(#_) {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .fin-tela .trn-mesa-assentos .fin-assento .ptd-assento-kanji:not(#_) {
+    font-size: 1.25rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-apoio:not(#_) {
+    font-size: 0.8125rem;
+  }
+
+  .fin-tela .trn-mesa-assentos .ptd-assento-pontos:not(#_) {
+    font-size: 1.375rem;
   }
 }

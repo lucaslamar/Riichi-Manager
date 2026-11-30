@@ -1727,7 +1727,9 @@
       "clearHelp": "Removes players, points and WO from this screen. Rules and saved data stay.",
       "clearHelpSeated": "Removes points, WO and lateness from this screen. Drawn players stay.",
       "tapHint": "Tap to enter players and points. Long press swaps the player.",
-      "tapHintMouse": "Click to enter players and points. Right-click swaps the player."
+      "tapHintMouse": "Click to enter players and points. Right-click swaps the player.",
+      "swapPlayer": "Swap player",
+      "clearSeat": "Clear seat"
     },
     "listFilters": {
       "search": "Search tables, meetups and tournaments",

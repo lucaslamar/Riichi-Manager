@@ -1773,7 +1773,9 @@
       "clearHelp": "Pašalina žaidėjus, taškus ir WO iš šio ekrano. Taisyklės ir išsaugoti duomenys lieka.",
       "clearHelpSeated": "Pašalina taškus, WO ir vėlavimus. Ištraukti žaidėjai lieka.",
       "tapHint": "Bakstelėkite žaidėjams ir taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
-      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją."
+      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
+      "swapPlayer": "Pakeisti žaidėją",
+      "clearSeat": "Išvalyti vietą"
     },
     "listFilters": {
       "search": "Ieškoti stalų, susitikimų ir turnyrų",
