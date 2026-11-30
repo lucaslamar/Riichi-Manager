@@ -285,7 +285,9 @@ export default function PaginaMesasTorneio({
       <p className="ptd-faixa-titulo">
         <i className="fas fa-trophy" aria-hidden="true" />
         <span>
-          {torneio.nome} · <time dateTime={rodada.geradaEm}>{dataHora}</time>
+          {torneio.nome}
+          {noPc && ` · ${t('tournament.tables.round', { round: rodada.numero })}`} ·{' '}
+          <time dateTime={rodada.geradaEm}>{dataHora}</time>
         </span>
         <small>{t(`tournament.formatsShort.${torneio.formato.tipo}`)}</small>
         <small>{torneio.status === 'finalizado' ? t('match.club.meetingDone') : t('match.types.inProgressTag')}</small>
@@ -459,7 +461,8 @@ export default function PaginaMesasTorneio({
                         </>
                       ) : (
                         <span className="clb-assento-kanji trn-sem-vento" aria-hidden="true">
-                          <i className="fas fa-user" />
+                          {/* PC: o número do lugar no selo. Sem vento sorteado, a ordem não é 東南西北. */}
+                          {noPc ? indice + 1 : <i className="fas fa-user" />}
                         </span>
                       )}
                       <strong className="clb-assento-nome">{nomeDe(jogadorId)}</strong>

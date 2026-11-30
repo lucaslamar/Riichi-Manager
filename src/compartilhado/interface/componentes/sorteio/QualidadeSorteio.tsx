@@ -96,6 +96,7 @@ export default function QualidadeSorteio({
             </>
           )}
           <div className="qds-acoes">
+            {!fixo && (
             <button
               type="button"
               className="btn-contorno"
@@ -105,6 +106,7 @@ export default function QualidadeSorteio({
             >
               {t('tournament.gridStats.details')}
             </button>
+            )}
             {sortear && (
               <button
                 type="button"

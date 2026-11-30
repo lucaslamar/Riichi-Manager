@@ -2285,3 +2285,35 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     min-width: 0;
   }
 }
+
+/* Rodada no PC: o título é texto simples (nome · rodada · data), sem a faixa roxa. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .trn-mesas > .ptd-faixa-titulo:not(#_) {
+    margin: 0 0 12px;
+    border-radius: 0;
+    padding: 0;
+    color: var(--texto-principal);
+    background: none;
+    font-size: 1.125rem;
+  }
+
+  .trn-mesas > .ptd-faixa-titulo > i {
+    color: var(--primario);
+  }
+
+  .trn-mesas > .ptd-faixa-titulo time {
+    color: var(--texto-apoio);
+    font-size: 0.875rem;
+  }
+
+  .trn-mesas > .ptd-faixa-titulo small {
+    color: var(--texto-apoio);
+    background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+  }
+
+  .trn-mesas .clb-assento > .trn-sem-vento {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+}
