@@ -2,9 +2,14 @@ import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { narrar } from '@/compartilhado/adaptadores/voz'
 import { traduzirGlobal } from '@/compartilhado/i18n/tradutorGlobal'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 
 /** Espaço no Cabecalho que recebe o título da tela aberta. */
 export const ID_TITULO_TELA = 'cabecalho-tela'
+/** No PC com mouse, o título e as ações vão para a barra de ferramentas no topo do conteúdo. */
+export const ID_BARRA_TELA = 'barra-tela-pc'
+export const SELETOR_TITULO_TELA = `#${ID_TITULO_TELA} .titulo-tela, #${ID_BARRA_TELA} .titulo-tela`
+const CONSULTA_PC = '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
 
 // Só depois do primeiro toque ou tecla: ao abrir o app, o foco fica onde o sistema pôs.
 let pessoaInteragiu = false
@@ -24,7 +29,7 @@ if (typeof window !== 'undefined') {
  */
 export function focarTituloTela() {
   if (!pessoaInteragiu) return
-  const titulo = document.querySelector<HTMLElement>(`#${ID_TITULO_TELA} .titulo-tela`)
+  const titulo = document.querySelector<HTMLElement>(SELETOR_TITULO_TELA)
   if (!titulo || document.activeElement === titulo) return
   titulo.focus({ preventScroll: true })
   narrar(titulo.textContent ?? '')
@@ -46,10 +51,12 @@ export default function TituloTela({
   acoes?: ReactNode
 }) {
   const [destino, setDestino] = useState<HTMLElement | null>(null)
+  // PC: barra de ferramentas no topo do conteúdo, como no Mac; a barra lateral fica só para navegar.
+  const noPc = useMediaQuery(CONSULTA_PC)
 
   useLayoutEffect(() => {
-    setDestino(document.getElementById(ID_TITULO_TELA))
-  }, [])
+    setDestino(document.getElementById(noPc ? ID_BARRA_TELA : ID_TITULO_TELA))
+  }, [noPc])
 
   const textoTitulo = typeof titulo === 'string' ? titulo : null
   useEffect(() => {

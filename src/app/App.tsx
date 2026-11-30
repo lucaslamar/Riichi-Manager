@@ -3,7 +3,7 @@ import { anunciar } from '@/compartilhado/adaptadores/voz'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import AtalhosNarracao from '@/compartilhado/interface/narracao/AtalhosNarracao'
 import Cabecalho from '@/compartilhado/interface/layout/Cabecalho'
-import { focarTituloTela, ID_TITULO_TELA } from '@/compartilhado/interface/layout/TituloTela'
+import { focarTituloTela, ID_BARRA_TELA, SELETOR_TITULO_TELA } from '@/compartilhado/interface/layout/TituloTela'
 import { useDeslizeHorizontal } from '@/compartilhado/interface/hooks/useDeslizeHorizontal'
 import { useAlturaTeclado } from '@/compartilhado/interface/hooks/useAlturaTeclado'
 import {
@@ -141,7 +141,7 @@ export default function App() {
     if (ultimaAnunciada.current === telaAnunciada) return
     ultimaAnunciada.current = telaAnunciada
     const espera = window.setTimeout(() => {
-      if (telaAnunciada !== 'aprender' && document.querySelector(`#${ID_TITULO_TELA} .titulo-tela`)) {
+      if (telaAnunciada !== 'aprender' && document.querySelector(SELETOR_TITULO_TELA)) {
         focarTituloTela()
         return
       }
@@ -177,6 +177,8 @@ export default function App() {
       />
 
       <main className="conteudo-principal">
+        {/* PC: barra de ferramentas da tela (voltar, título e ações). Vazia, não aparece. */}
+        <div id={ID_BARRA_TELA} className="barra-tela-pc" />
         {/* Sempre montada: a mão em andamento continua lá ao voltar de outra tela. */}
         {/* Montada durante todo o modo Chinês: a mão continua lá ao voltar de outra tela. */}
         {isChines && (
