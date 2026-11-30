@@ -83,11 +83,6 @@ export default function PaginaListaTorneio({
   const podeSortear = analise.podeSortear && formatoOk
   // PC com mouse: caderno com margem numerada e painel lateral (abaixo de 1024px nada muda).
   const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  // Posição de cada linha entre os nomes que contam (vazias e repetidas ficam de fora).
-  const ordens = useMemo(() => {
-    let contados = 0
-    return linhas.map((linha, indice) => (linha && !analise.repetidas.has(indice) ? ++contados : null))
-  }, [linhas, analise.repetidas])
   const mesasPrevistas = Math.ceil(analise.jogadores / porMesa)
   const vinculos = useMemo(() => linhas.map((linha) => jogadorDaLinha(jogadores, linha)), [linhas, jogadores])
   const idsNaLista = useMemo(
@@ -237,21 +232,8 @@ export default function PaginaListaTorneio({
 
       <div className="clb-folha" style={estiloFolha}>
         <ol className="clb-marcadores" aria-hidden="true">
-          {linhas.map((linha, indice) => {
-            const ordem = noPc ? ordens[indice] : null
-            const mesa = ordem === null ? 0 : Math.ceil(ordem / porMesa)
-            return (
-            <li key={indice} className={ordem !== null && ordem % porMesa === 0 ? 'trn-fim-mesa' : undefined}>
-              {ordem !== null && (
-                <>
-                  <span className="trn-margem-numero">{ordem}</span>
-                  {ordem % porMesa === 1 && (
-                    <span className={`trn-margem-mesa${mesa > analise.mesas ? ' trn-margem-mesa--incompleta' : ''}`}>
-                      {t('match.table.number', { number: mesa })}
-                    </span>
-                  )}
-                </>
-              )}
+          {linhas.map((linha, indice) => (
+            <li key={indice}>
               {analise.repetidas.has(indice) ? (
                 <span className="clb-marcador trn-marcador--repetido">
                   <i className="fas fa-clone" />
@@ -266,19 +248,13 @@ export default function PaginaListaTorneio({
                 </span>
               ) : null}
             </li>
-            )
-          })}
+          ))}
         </ol>
 
         {/* Mesma fonte e posição do texto, só para sublinhar os repetidos em vermelho. */}
         <div className="trn-sublinhados" aria-hidden="true">
           {linhas.map((linha, indice) => (
-            <div
-              key={indice}
-              className={noPc && ordens[indice] !== null && (ordens[indice] ?? 0) % porMesa === 0 ? 'trn-fim-mesa' : undefined}
-            >
-              {analise.repetidas.has(indice) ? <span>{linha}</span> : ' '}
-            </div>
+            <div key={indice}>{analise.repetidas.has(indice) ? <span>{linha}</span> : ' '}</div>
           ))}
         </div>
 
