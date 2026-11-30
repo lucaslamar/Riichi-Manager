@@ -108,6 +108,17 @@ body {
   --vento-sul: #17684a;
   --vento-oeste: #1f5f9e;
   --vento-norte: #5b3a99;
+  /* Relógio LCD do Torneio: corpo do relógio, visor, tinta e os tons de alerta. */
+  --lcd-corpo-topo: #434a59;
+  --lcd-corpo-base: #2b303b;
+  --lcd-visor-topo: #d5ddc5;
+  --lcd-visor-base: #bcc6a8;
+  --lcd-tinta: #1f2a1c;
+  --lcd-alerta-topo: #ecdba6;
+  --lcd-alerta-base: #d8c07a;
+  --lcd-esgotado-topo: #e8c4bd;
+  --lcd-esgotado-base: #d4a9a1;
+  --lcd-tinta-esgotado: #6e1212;
 }
 
 /* Velvet Darkness: feltro roxo, centerpiece grafite e LED rosa. */
@@ -135,4 +146,15 @@ body {
   --vento-sul: #6fdcb0;
   --vento-oeste: #8fbcf5;
   --vento-norte: #cdaef5;
+  /* Relógio LCD do Torneio: corpo do relógio, visor, tinta e os tons de alerta. */
+  --lcd-corpo-topo: #2a3140;
+  --lcd-corpo-base: #1b2029;
+  --lcd-visor-topo: #d5ddc5;
+  --lcd-visor-base: #bcc6a8;
+  --lcd-tinta: #1f2a1c;
+  --lcd-alerta-topo: #ecdba6;
+  --lcd-alerta-base: #d8c07a;
+  --lcd-esgotado-topo: #e8c4bd;
+  --lcd-esgotado-base: #d4a9a1;
+  --lcd-tinta-esgotado: #6e1212;
 }

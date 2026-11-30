@@ -2039,6 +2039,18 @@
       "menuText": "Round as text",
       "menuImage": "Round as image"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "Open the clock in full screen",
+      "minutesLeft": {
+        "one": "{{count}} minute left",
+        "other": "{{count}} minutes left"
+      },
+      "secondsLeft": {
+        "one": "{{count}} second left",
+        "other": "{{count}} seconds left"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",

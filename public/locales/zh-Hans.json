@@ -2017,6 +2017,16 @@
       "menuText": "本轮文字",
       "menuImage": "本轮图片"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "全屏打开计时器",
+      "minutesLeft": {
+        "other": "剩余 {{count}} 分钟"
+      },
+      "secondsLeft": {
+        "other": "剩余 {{count}} 秒"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",

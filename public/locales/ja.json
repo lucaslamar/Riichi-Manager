@@ -2017,6 +2017,16 @@
       "menuText": "ラウンドをテキストで",
       "menuImage": "ラウンドを画像で"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "時計を全画面で開く",
+      "minutesLeft": {
+        "other": "残り{{count}}分"
+      },
+      "secondsLeft": {
+        "other": "残り{{count}}秒"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",

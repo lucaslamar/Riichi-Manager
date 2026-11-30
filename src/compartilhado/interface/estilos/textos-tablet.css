@@ -91,7 +91,7 @@
   }
 
   /* Dentro de círculo pequeno: só até onde cabe. */
-  :root:root:root :is(.trn-mais-tempo small, .rkf-contagem, .ajuda-campo > span) {
+  :root:root:root :is(.rkf-contagem, .ajuda-campo > span) {
     font-size: 0.8125rem;
   }
 }

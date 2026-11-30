@@ -1,10 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
 import { compararSorteios, type Comparacao } from '@/compartilhado/sorteio/estatistica'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
-import AnelTimer from '@/dominios/centerpiece/interface/componentes/AnelTimer'
+import RelogioLcd from '../componentes/RelogioLcd'
 import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
 import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
 import { usePartidasDoTorneio } from '@/dominios/torneio/interface/hooks/usePartidasDoTorneio'
@@ -30,7 +30,6 @@ import {
   acrescentar,
   estaRodando,
   formatarRelogio,
-  fracaoRestante,
   iniciar,
   pausar,
   segundosRestantes,
@@ -322,48 +321,14 @@ export default function PaginaMesasTorneio({
       )}
 
       {torneio.status !== 'finalizado' && (
-        <div
-          className="trn-timer-geral"
-          // Barra do visor no relógio de xadrez do PC: quanto do tempo ainda resta.
-          style={{ '--fracao': fracaoRestante(relogioGeral, agora) } as CSSProperties}
-        >
-          {/* O anel inteiro inicia e pausa (o ícone no meio mostra o que o toque faz). */}
-          <button
-            type="button"
-            className="trn-anel-botao"
-            disabled={somenteLeitura || acabou(relogioGeral, agora)}
-            aria-label={t(estaRodando(relogioGeral) ? 'tournament.tables.pause' : 'tournament.tables.start')}
-            onClick={() =>
-              salvarRelogioRodada(
-                estaRodando(relogioGeral) ? pausar(relogioGeral, Date.now()) : iniciar(relogioGeral, Date.now()),
-              )
-            }
-          >
-            <AnelTimer
-              segundos={segundosRestantes(relogioGeral, agora)}
-              fracao={fracaoRestante(relogioGeral, agora)}
-              esgotado={acabou(relogioGeral, agora)}
-              className="trn-anel"
-            >
-              <span className="trn-anel-conteudo" aria-hidden="true">
-                <span className="trn-relogio-rodada">{t('tournament.tables.round', { round: rodada.numero })}</span>
-                <span>{formatarRelogio(segundosRestantes(relogioGeral, agora))}</span>
-                <i className={`fas ${estaRodando(relogioGeral) ? 'fa-pause' : 'fa-play'}`} />
-              </span>
-            </AnelTimer>
-          </button>
-          <button
-            type="button"
-            className="trn-mais-tempo"
-            disabled={somenteLeitura}
-            aria-label={t('tournament.tables.addTimeAll')}
-            title={t('tournament.tables.addTimeAll')}
-            onClick={() => salvarRelogioRodada(acrescentar(relogioGeral, ACRESCIMO_SEGUNDOS))}
-          >
-            +5
-            <small>min</small>
-          </button>
-          {acabou(relogioGeral, agora) && <p className="trn-tempo-acabou">{t('tournament.tables.timeUp')}</p>}
+        <div className="trn-timer-geral">
+          <RelogioLcd
+            rodada={rodada.numero}
+            relogio={relogioGeral}
+            agora={agora}
+            somenteLeitura={somenteLeitura}
+            aoSalvar={salvarRelogioRodada}
+          />
         </div>
       )}
 

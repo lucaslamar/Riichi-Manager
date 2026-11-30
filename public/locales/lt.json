@@ -2095,6 +2095,22 @@
       "menuText": "Ratas tekstu",
       "menuImage": "Ratas paveikslėliu"
     },
+    "clock": {
+      "roundShort": "R{{round}}",
+      "openFullscreen": "Atidaryti laikrodį per visą ekraną",
+      "minutesLeft": {
+        "one": "Liko {{count}} minutė",
+        "few": "Liko {{count}} minutės",
+        "many": "Liko {{count}} minutės",
+        "other": "Liko {{count}} minučių"
+      },
+      "secondsLeft": {
+        "one": "Liko {{count}} sekundė",
+        "few": "Liko {{count}} sekundės",
+        "many": "Liko {{count}} sekundės",
+        "other": "Liko {{count}} sekundžių"
+      }
+    },
     "ranking": {
       "title": "Tournament ranking",
       "points": "Points",

@@ -390,92 +390,6 @@
   background: var(--fundo);
 }
 
-.trn-timer-geral .trn-anel {
-  width: 112px;
-  height: 112px;
-  margin: 0;
-  color: var(--texto-principal);
-  font-size: 1.25rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  cursor: default;
-}
-
-/* O anel é o botão: tocar inicia ou pausa. O ícone no meio diz o que o toque faz. */
-.trn-anel-botao {
-  display: inline-flex;
-  border: 0;
-  border-radius: 50%;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.trn-anel-botao .trn-anel {
-  cursor: pointer;
-}
-
-.trn-anel-botao:disabled,
-.trn-anel-botao:disabled .trn-anel {
-  cursor: default;
-}
-
-.trn-anel-botao:focus-visible {
-  outline: 3px solid var(--primario);
-  outline-offset: 3px;
-}
-
-.trn-anel-conteudo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  line-height: 1;
-}
-
-.trn-anel-conteudo > i {
-  color: var(--primario);
-  font-size: 0.875rem;
-}
-
-.trn-anel-botao:disabled .trn-anel-conteudo > i {
-  opacity: 0.4;
-}
-
-/* +5 min: redondo e menor, ao lado do anel. */
-.trn-mais-tempo {
-  display: inline-flex;
-  width: 56px;
-  height: 56px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--linha-divisoria);
-  border-radius: 50%;
-  padding: 0;
-  background: var(--branco);
-  color: var(--primario);
-  font: inherit;
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.trn-mais-tempo small {
-  color: var(--texto-apoio);
-  font-size: 0.6875rem;
-  font-weight: 700;
-}
-
-.trn-mais-tempo:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 .trn-tempo-acabou {
   width: 100%;
   margin: 0;
@@ -871,12 +785,6 @@
   .trn-mesas .trn-timer-geral {
     position: static;
     padding-block: 6px;
-  }
-
-  .trn-timer-geral .trn-anel {
-    width: 84px;
-    height: 84px;
-    font-size: 0.875rem;
   }
 
   /* Assentos em 2 × 2 e quantas mesas couberem na largura: mais mesas na altura curta. */
@@ -1582,11 +1490,6 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     padding-block: 6px;
   }
 
-  .trn-mesas .trn-timer-geral .trn-anel {
-    width: 88px;
-    height: 88px;
-  }
-
   .trn-mesa-acoes > .clb-mesa-botao {
     padding-inline: 8px;
     font-size: 0.8125rem;
@@ -1642,156 +1545,6 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
 
   .trn-rodape-icones > .trn-adicionar-cadastro[title]:not(.clb-enviar):not(:disabled):hover {
     background: color-mix(in srgb, var(--primario) 12%, transparent);
-  }
-}
-
-/* Rodada no visor: só o relógio de xadrez do PC mostra. */
-.trn-relogio-rodada {
-  display: none;
-}
-
-/*
- * PC com mouse: o timer da rodada vira um relógio de xadrez. Corpo escuro,
- * visor de LCD claro (a rodada, os dígitos e uma barra do tempo que resta) e o
- * +5 min como uma tecla rosa ao lado. O visor inteiro inicia e pausa, como o
- * anel. As abas de rodada viram um controle segmentado retangular.
- */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .trn-abas-rodadas {
-    width: fit-content;
-    max-width: 100%;
-    gap: 2px;
-    margin-inline: auto;
-    border-radius: 10px;
-    padding: 3px;
-    background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
-  }
-
-  .trn-abas-rodadas > button {
-    min-height: 30px;
-    border: 0;
-    border-radius: 7px;
-    padding: 0 14px;
-    background: transparent;
-  }
-
-  .trn-abas-rodadas > button:hover {
-    color: var(--texto-principal);
-  }
-
-  .trn-abas-rodadas > button.ativo {
-    color: var(--texto-principal);
-    background: var(--superficie);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-  }
-
-  .trn-mesas .trn-timer-geral:not(#_) {
-    width: fit-content;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 10px;
-    margin-inline: auto;
-    border: 0;
-    border-radius: 20px 20px 14px 14px;
-    padding: 12px;
-    background: linear-gradient(#2a3140, #1b2029);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      0 6px 18px rgb(0 0 0 / 0.35);
-  }
-
-  .trn-timer-geral .trn-anel-botao {
-    position: relative;
-    min-width: 300px;
-    border-radius: 8px;
-    padding: 10px 22px 16px;
-    color: #1f2a1c;
-    background: linear-gradient(#cfd8bf, #b9c4a6);
-    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
-  }
-
-  .trn-timer-geral .trn-anel-botao::after {
-    position: absolute;
-    right: 22px;
-    bottom: 8px;
-    left: 22px;
-    height: 3px;
-    border-radius: 2px;
-    background: linear-gradient(currentColor, currentColor) left / calc(var(--fracao, 1) * 100%) 100% no-repeat,
-      rgb(31 42 28 / 0.15);
-    content: "";
-  }
-
-  .trn-timer-geral .trn-anel-botao:not(:disabled):hover {
-    filter: brightness(1.04);
-  }
-
-  .trn-mesas .trn-timer-geral .trn-anel:not(#_) {
-    width: auto;
-    height: auto;
-    color: inherit;
-  }
-
-  .trn-timer-geral .trn-anel > svg {
-    display: none;
-  }
-
-  .trn-timer-geral .trn-anel-conteudo {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 2px 16px;
-  }
-
-  .trn-timer-geral .trn-relogio-rodada {
-    display: block;
-    grid-column: 1 / -1;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.7;
-  }
-
-  .trn-timer-geral .trn-anel-conteudo > span:not(.trn-relogio-rodada) {
-    font-size: 3.25rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    line-height: 1;
-  }
-
-  .trn-timer-geral .trn-anel-conteudo > i {
-    margin-bottom: 6px;
-    color: inherit;
-    font-size: 1.25rem;
-  }
-
-  .trn-timer-geral .mesa-timer--esgotado {
-    color: #7a1414;
-  }
-
-  .trn-timer-geral .trn-anel-botao:has(.mesa-timer--esgotado) {
-    background: linear-gradient(#e6c3bd, #d4a9a1);
-  }
-
-  .trn-mesas .trn-timer-geral .trn-mais-tempo:not(#_) {
-    width: 72px;
-    height: auto;
-    border: 0;
-    border-radius: 8px;
-    color: #3b0d22;
-    background: linear-gradient(var(--led-timer, #f49ac1), color-mix(in srgb, var(--led-timer, #f49ac1) 80%, #000));
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
-    font-size: 1.25rem;
-  }
-
-  .trn-timer-geral .trn-mais-tempo small {
-    color: inherit;
-    opacity: 0.8;
-  }
-
-  .trn-timer-geral .trn-mais-tempo:not(:disabled):hover {
-    filter: brightness(1.06);
   }
 }
 
@@ -2090,5 +1843,355 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   .trn-painel .clb-contadores,
   .trn-painel .trn-rodape-icones {
     display: none;
+  }
+}
+
+/*
+ * Relógio LCD da rodada (RelogioLcd): corpo de relógio de xadrez, visor de LCD
+ * com a rodada, o tempo e a barra do que resta, e a tecla +5 min. Últimos 5 min
+ * em tom de alerta, esgotado avermelhado. No celular a barra mini substitui o
+ * topo preso, e o toque no visor abre a tela cheia.
+ */
+.trn-mesas .trn-timer-geral:not(#_) {
+  position: static;
+}
+
+.lcd {
+  position: relative;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+  gap: 10px;
+  border-radius: 18px 18px 14px 14px;
+  padding: 10px;
+  background: linear-gradient(var(--lcd-corpo-topo), var(--lcd-corpo-base));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 6px 18px var(--sombra, rgb(0 0 0 / 0.35));
+}
+
+.lcd-visor {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  border-radius: 8px;
+  color: var(--lcd-tinta);
+  background: linear-gradient(var(--lcd-visor-topo), var(--lcd-visor-base));
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.lcd--alerta .lcd-visor,
+.lcd-mini.lcd--alerta,
+.lcd-tela-cheia.lcd--alerta {
+  background: linear-gradient(var(--lcd-alerta-topo), var(--lcd-alerta-base));
+}
+
+.lcd--esgotado .lcd-visor,
+.lcd-mini.lcd--esgotado,
+.lcd-tela-cheia.lcd--esgotado {
+  color: var(--lcd-tinta-esgotado);
+  background: linear-gradient(var(--lcd-esgotado-topo), var(--lcd-esgotado-base));
+}
+
+/* Barra do tempo que resta, no pé do visor. */
+.lcd-visor::after {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  left: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background:
+    linear-gradient(currentColor, currentColor) left / calc(var(--fracao, 1) * 100%) 100% no-repeat,
+    color-mix(in srgb, currentColor 15%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.lcd-tempo {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  justify-items: start;
+  gap: 2px;
+  border: 0;
+  padding: 8px 16px 18px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lcd-rodada {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.lcd-digitos {
+  font-size: clamp(2.5rem, 13vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.lcd-alternar {
+  display: inline-flex;
+  width: 48px;
+  min-height: 44px;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0 0 10px;
+  color: inherit;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.lcd-mais {
+  display: inline-flex;
+  width: 64px;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  color: var(--escuro, #1a1424);
+  background: linear-gradient(var(--led-timer), color-mix(in srgb, var(--led-timer) 80%, #000));
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lcd-mais small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.lcd :is(button):disabled,
+.lcd-mini button:disabled,
+.lcd-tela-cheia button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.lcd :is(button):focus-visible,
+.lcd-mini button:focus-visible,
+.lcd-tela-cheia button:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* "+5:00" passageiro, ao acrescentar tempo. */
+.lcd-acrescimo {
+  position: absolute;
+  top: 6px;
+  right: 56px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--lcd-visor-topo);
+  background: var(--lcd-tinta);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  animation: lcd-acrescimo 1.2s ease-out both;
+}
+
+@keyframes lcd-acrescimo {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Barra mini do celular, presa no topo abaixo da área segura. */
+.lcd-mini {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: 8px;
+  left: 8px;
+  z-index: 40;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 0 4px 0 0;
+  color: var(--lcd-tinta);
+  background: linear-gradient(var(--lcd-visor-topo), var(--lcd-visor-base));
+  box-shadow:
+    0 0 0 3px var(--lcd-corpo-base),
+    0 6px 16px var(--sombra, rgb(0 0 0 / 0.35));
+  animation: lcd-mini-entra 0.18s ease-out both;
+}
+
+@keyframes lcd-mini-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.lcd-mini-tempo {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  align-items: baseline;
+  gap: 10px;
+  border: 0;
+  padding: 0 12px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.lcd-mini-tempo > span {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  opacity: 0.75;
+}
+
+.lcd-mini-tempo > strong {
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 44px;
+}
+
+.lcd-mini-botao {
+  display: inline-flex;
+  min-width: 44px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font: inherit;
+  font-weight: 800;
+}
+
+/* Tela cheia: o tempo o maior possível, para todos verem da mesa. */
+.lcd-tela-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  color: var(--lcd-tinta);
+  background: linear-gradient(var(--lcd-visor-topo), var(--lcd-visor-base));
+}
+
+.lcd-tela-cheia-digitos {
+  font-size: min(26vw, 55vh);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lcd-tela-cheia .lcd-rodada {
+  font-size: 1rem;
+}
+
+.lcd-tela-cheia-aviso {
+  margin: 0;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lcd-tela-cheia-fechar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 1.25rem;
+}
+
+.lcd-tela-cheia-controles {
+  display: flex;
+  gap: 16px;
+}
+
+.lcd-tela-cheia-controles > button {
+  display: inline-flex;
+  min-width: 88px;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--lcd-visor-topo);
+  background: var(--lcd-tinta);
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.lcd-tela-cheia .lcd-acrescimo {
+  top: auto;
+  right: auto;
+  bottom: 20%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcd-acrescimo,
+  .lcd-mini {
+    animation: none;
+  }
+}
+
+/* PC: o relógio no tamanho do conteúdo, sem esticar. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .lcd {
+    width: auto;
+  }
+
+  .lcd-visor {
+    min-width: 300px;
+  }
+
+  .lcd-digitos {
+    font-size: 3.25rem;
+  }
+
+  .lcd-tempo:hover {
+    filter: brightness(1.04);
   }
 }
