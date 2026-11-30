@@ -22,6 +22,8 @@ interface PropsCardMesa {
   aoExcluir: () => void
   /** Modo Chinês: sem a coluna de Riichi nos detalhes. */
   semRiichi?: boolean
+  /** Histórico do PC: só a hora (a data está no cabeçalho do dia) e o Detalhes no rodapé. */
+  compacto?: boolean
 }
 
 /**
@@ -38,6 +40,7 @@ export default function CardMesa({
   aoCompartilhar,
   aoExcluir,
   semRiichi = false,
+  compacto = false,
 }: PropsCardMesa) {
   const { t, numero, idioma } = useI18n()
   const [aberto, setAberto] = useState(false)
@@ -61,7 +64,7 @@ export default function CardMesa({
       }`
   const momento = historico ? partida.finalizadaEm : partida.criadaEm
   const hora = momento
-    ? new Intl.DateTimeFormat(idioma, historico ? { dateStyle: 'short', timeStyle: 'short' } : { timeStyle: 'short' }).format(
+    ? new Intl.DateTimeFormat(idioma, historico && !compacto ? { dateStyle: 'short', timeStyle: 'short' } : { timeStyle: 'short' }).format(
         new Date(momento),
       )
     : ''
@@ -75,6 +78,20 @@ export default function CardMesa({
     historico ? t('match.result.place', { place: linha.colocacao ?? 0 }) : t(CHAVE_VENTO[linha.vento])
   const contador = (cadeira: Cadeira, campo: 'riichi' | 'ron' | 'tsumo' | 'dealIn') =>
     contadores ? numero(contadores[cadeira][campo]) : '–'
+
+  const expandir = (
+    <button
+      type="button"
+      className="cm-expandir"
+      aria-expanded={aberto}
+      aria-controls={idDetalhes}
+      aria-label={t(aberto ? 'match.cards.collapse' : 'match.cards.expand')}
+      onClick={alternar}
+    >
+      <span className="cm-expandir-texto">{t('match.cards.details')}</span>
+      <i className="fas fa-chevron-down" aria-hidden="true" />
+    </button>
+  )
 
   return (
     // Toque é atalho: teclado e leitor de tela usam o botão Detalhes.
@@ -96,17 +113,7 @@ export default function CardMesa({
                 {hora && <time dateTime={momento}>{hora}</time>}
               </span>
             )}
-            <button
-              type="button"
-              className="cm-expandir"
-              aria-expanded={aberto}
-              aria-controls={idDetalhes}
-              aria-label={t(aberto ? 'match.cards.collapse' : 'match.cards.expand')}
-              onClick={alternar}
-            >
-              <span className="cm-expandir-texto">{t('match.cards.details')}</span>
-              <i className="fas fa-chevron-down" aria-hidden="true" />
-            </button>
+            {!compacto && expandir}
           </div>
         </div>
         <div className="cm-acoes">
@@ -165,7 +172,9 @@ export default function CardMesa({
                 {posicao(linha)}
               </span>
               <span className="cm-nome" aria-hidden="true">
-                <span className="cm-nome-texto">{nome}</span>
+                <span className="cm-nome-texto" title={compacto ? nome : undefined}>
+                  {nome}
+                </span>
                 {selo && <span className="cm-selo">{selo}</span>}
                 {partida.saidas?.includes(linha.cadeira) && (
                   <span className="cm-selo">{t('match.leftGame.tag')}</span>
@@ -178,6 +187,8 @@ export default function CardMesa({
           )
         })}
       </ul>
+
+      {compacto && <footer className="cm-rodape">{expandir}</footer>}
 
       {/* Fechado, a tabela fica com visibility: hidden, fora do leitor de tela e do Tab. */}
       <div className="cm-detalhes" id={idDetalhes}>
