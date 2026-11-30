@@ -53,21 +53,3 @@ export const armazenamentoLocal: ArmazenamentoChaveValor = {
   gravar: (chave, valor) => destino(chave).gravar(chave, valor),
   remover: (chave) => destino(chave).remover?.(chave),
 }
-
-/** sessionStorage: some ao fechar a aba (ex.: blocos recolhidos do Histórico). */
-export const armazenamentoSessao: ArmazenamentoChaveValor = {
-  ler(chave) {
-    try {
-      return window.sessionStorage.getItem(chave)
-    } catch {
-      return null
-    }
-  },
-  gravar(chave, valor) {
-    try {
-      window.sessionStorage.setItem(chave, valor)
-    } catch {
-      // Sem sessão disponível, o estado vale só enquanto a tela estiver aberta.
-    }
-  },
-}

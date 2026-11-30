@@ -1540,16 +1540,7 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      },
-      "yesterday": "Yesterday",
-      "eventTables": {
-        "one": "{{count}} table",
-        "other": "{{count}} tables"
-      },
-      "viewTournament": "View tournament",
-      "collapseEvent": "Collapse {{name}}",
-      "expandEvent": "Expand {{name}}",
-      "shareEvent": "Share {{name}}"
+      }
     },
     "ranking": {
       "period": "Period",

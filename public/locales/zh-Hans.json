@@ -1519,15 +1519,7 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      },
-      "yesterday": "昨天",
-      "eventTables": {
-        "other": "{{count}} 桌"
-      },
-      "viewTournament": "查看比赛",
-      "collapseEvent": "收起 {{name}}",
-      "expandEvent": "展开 {{name}}",
-      "shareEvent": "分享 {{name}}"
+      }
     },
     "ranking": {
       "period": "Period",

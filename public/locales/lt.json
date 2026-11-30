@@ -1582,18 +1582,7 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      },
-      "yesterday": "Vakar",
-      "eventTables": {
-        "one": "{{count}} stalas",
-        "few": "{{count}} stalai",
-        "many": "{{count}} stalo",
-        "other": "{{count}} stalų"
-      },
-      "viewTournament": "Peržiūrėti turnyrą",
-      "collapseEvent": "Suskleisti: {{name}}",
-      "expandEvent": "Išskleisti: {{name}}",
-      "shareEvent": "Bendrinti: {{name}}"
+      }
     },
     "ranking": {
       "period": "Period",
