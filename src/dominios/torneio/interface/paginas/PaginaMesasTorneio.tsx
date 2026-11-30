@@ -1,7 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
-import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
-import { normalizarTexto } from '@/dominios/jogadores/logica/jogadores'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
 import { compararSorteios, type Comparacao } from '@/compartilhado/sorteio/estatistica'
@@ -101,11 +99,6 @@ export default function PaginaMesasTorneio({
   const { aviso, mostrar } = useAviso()
   const emJogo = rodadaAtual(torneio, partidas)
   const [abaRodada, setAbaRodada] = useState(emJogo?.numero ?? 1)
-  // PC com mouse: painel lateral a partir de 1280px; entre 1024 e 1279 ele vira uma faixa no topo.
-  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const noPcLargo = useMediaQuery('(min-width: 1280px) and (hover: hover) and (pointer: fine)')
-  const [buscaMesa, setBuscaMesa] = useState('')
-  const [filtroMesa, setFiltroMesa] = useState<'todas' | 'nao_iniciada' | 'em_andamento' | 'finalizada'>('todas')
   const rodada = torneio.rodadas.find((item) => item.numero === abaRodada) ?? emJogo
   const [refazendo, setRefazendo] = useState(false)
   /** Só em memória: o sorteio de antes do Sortear de novo. */
@@ -141,12 +134,6 @@ export default function PaginaMesasTorneio({
   useEffect(() => {
     if (emJogo) setAbaRodada(emJogo.numero)
   }, [emJogo?.numero]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Busca de jogador: a primeira mesa destacada vem para a tela.
-  useEffect(() => {
-    if (!buscaMesa.trim()) return
-    document.querySelector('.trn-mesa--destaque')?.scrollIntoView({ block: 'nearest' })
-  }, [buscaMesa])
 
   // Rodada atual fechada: rola até Gerar a rodada (ou Encerrar), que em notebook
   // ficava abaixo da dobra.
@@ -285,9 +272,7 @@ export default function PaginaMesasTorneio({
       <p className="ptd-faixa-titulo">
         <i className="fas fa-trophy" aria-hidden="true" />
         <span>
-          {torneio.nome}
-          {noPc && ` · ${t('tournament.tables.round', { round: rodada.numero })}`} ·{' '}
-          <time dateTime={rodada.geradaEm}>{dataHora}</time>
+          {torneio.nome} · <time dateTime={rodada.geradaEm}>{dataHora}</time>
         </span>
         <small>{t(`tournament.formatsShort.${torneio.formato.tipo}`)}</small>
         <small>{torneio.status === 'finalizado' ? t('match.club.meetingDone') : t('match.types.inProgressTag')}</small>
@@ -335,8 +320,6 @@ export default function PaginaMesasTorneio({
         </div>
       )}
 
-      {/* Painel do PC: relógio, qualidade e progresso. Abaixo de 1024px some do layout (display: contents). */}
-      <aside className="trn-rodada-painel">
       {torneio.status !== 'finalizado' && (
         <div className="trn-timer-geral">
           <RelogioLcd
@@ -369,56 +352,15 @@ export default function PaginaMesasTorneio({
           voltar={
             podeVoltarSorteio ? { rotulo: t('tournament.gridStats.undoLabel'), aoTocar: voltarSorteio } : undefined
           }
-          fixo={noPcLargo}
         />
       )}
-      {noPc && (
-        <p className="trn-rodada-progresso">
-          {t('tournament.tables.progress', {
-            done: progressoDaRodada(partidas, torneio, rodada).finalizadas,
-            total: progressoDaRodada(partidas, torneio, rodada).total,
-          })}
-        </p>
-      )}
-      </aside>
       {/* A temporada, antes das mesas. */}
       {rodape}
-
-      {/* Rodadas grandes no PC: busca que destaca a mesa do jogador e filtro por status. */}
-      {noPc && rodada.mesas.length >= 10 && (
-        <div className="trn-mesas-filtros">
-          <input
-            type="search"
-            className="entrada-jogador"
-            placeholder={t('players.search')}
-            aria-label={t('players.search')}
-            value={buscaMesa}
-            onChange={(evento) => setBuscaMesa(evento.target.value)}
-          />
-          <div className="trn-abas-rodadas" role="group" aria-label={t('tournament.tables.filterLabel')}>
-            {(['todas', 'nao_iniciada', 'em_andamento', 'finalizada'] as const).map((opcao) => (
-              <button
-                key={opcao}
-                type="button"
-                aria-pressed={filtroMesa === opcao}
-                className={filtroMesa === opcao ? 'ativo' : ''}
-                onClick={() => setFiltroMesa(opcao)}
-              >
-                {opcao === 'todas' ? t('tournament.tables.filterAll') : t(`tournament.tables.status.${opcao}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       <ul className="clb-mesas">
         {rodada.mesas.map((mesa) => {
           const partida = partidaDaMesa(partidas, torneio.id, rodada.numero, mesa.numero)
           const status = statusNaTela(torneio, rodada, mesa, partida)
-          if (filtroMesa !== 'todas' && status !== filtroMesa) return null
-          const procurado = normalizarTexto(buscaMesa.trim())
-          const destaque =
-            procurado !== '' && mesa.assentos.some((id) => id && normalizarTexto(nomeDe(id)).includes(procurado))
           const rotulo = t('match.table.number', { number: mesa.numero })
           const relogio = relogioDaMesa(torneio, mesa)
           const final = ehMesaFinal(torneio, rodada)
@@ -426,7 +368,7 @@ export default function PaginaMesasTorneio({
           return (
             <li
               key={mesa.numero}
-              className={`clb-mesa trn-mesa trn-mesa--${status}${final ? ' trn-mesa--final' : ''}${destaque ? ' trn-mesa--destaque' : ''}`}
+              className={`clb-mesa trn-mesa trn-mesa--${status}${final ? ' trn-mesa--final' : ''}`}
             >
               <div className="trn-mesa-topo">
                 <h3 className="clb-mesa-titulo">
@@ -461,8 +403,7 @@ export default function PaginaMesasTorneio({
                         </>
                       ) : (
                         <span className="clb-assento-kanji trn-sem-vento" aria-hidden="true">
-                          {/* PC: o número do lugar no selo. Sem vento sorteado, a ordem não é 東南西北. */}
-                          {noPc ? indice + 1 : <i className="fas fa-user" />}
+                          <i className="fas fa-user" />
                         </span>
                       )}
                       <strong className="clb-assento-nome">{nomeDe(jogadorId)}</strong>

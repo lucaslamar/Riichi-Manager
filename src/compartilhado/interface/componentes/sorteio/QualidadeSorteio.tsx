@@ -22,7 +22,6 @@ export default function QualidadeSorteio({
   dica,
   sortear,
   voltar,
-  fixo = false,
 }: {
   estatistica: EstatisticaDaGrade
   nomeDe: (id: string) => string
@@ -33,13 +32,10 @@ export default function QualidadeSorteio({
   dica?: string
   sortear?: AcaoDoPainel
   voltar?: AcaoDoPainel
-  /** Painel lateral do PC: sempre aberto, com os confrontos repetidos à vista. */
-  fixo?: boolean
 }) {
   const { t } = useI18n()
   const atencao = pedeAtencao(estatistica)
-  const [abertoAgora, setAberto] = useState(atencao && antesDeJogar)
-  const aberto = fixo || abertoAgora
+  const [aberto, setAberto] = useState(atencao && antesDeJogar)
   const [detalhando, setDetalhando] = useState(false)
   const { duplasRepetidas, minimoPossivel, ventos } = estatistica
 
@@ -60,14 +56,8 @@ export default function QualidadeSorteio({
   ].join(' · ')
 
   return (
-    <section className={`qds-painel${aberto ? ' qds-painel--aberto' : ''}${fixo ? ' qds-painel--fixo' : ''}`}>
-      <button
-        type="button"
-        className="qds-cabecalho"
-        aria-expanded={fixo ? undefined : aberto}
-        disabled={fixo}
-        onClick={() => setAberto(!aberto)}
-      >
+    <section className={`qds-painel${aberto ? ' qds-painel--aberto' : ''}`}>
+      <button type="button" className="qds-cabecalho" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
         <strong>
           {rotulo ?? t('tournament.gridStats.title')}
           {rotulo && <span className="sr-only">, {t('tournament.gridStats.title')}</span>}
@@ -75,7 +65,7 @@ export default function QualidadeSorteio({
         <span className={`qds-pilula qds-pilula--${estatistica.nota}`}>
           {t(`tournament.gridStats.grade.${estatistica.nota}`)}
         </span>
-        {!fixo && <i className={`fas fa-chevron-${aberto ? 'up' : 'down'}`} aria-hidden="true" />}
+        <i className={`fas fa-chevron-${aberto ? 'up' : 'down'}`} aria-hidden="true" />
       </button>
 
       {aberto && (
@@ -83,20 +73,7 @@ export default function QualidadeSorteio({
           <p className="qds-linha">{repeticao}</p>
           <p className="qds-linha qds-apoio">{regras}</p>
           {dica && <p className="qds-linha qds-apoio">{dica}</p>}
-          {fixo && estatistica.paresRepetidos.length > 0 && (
-            <>
-              <h4 className="qds-subtitulo">{t('tournament.diagnosis.pairsTitle')}</h4>
-              <div className="qds-chips">
-                {estatistica.paresRepetidos.map(({ jogadores, vezes }) => (
-                  <span key={jogadores.join('+')} className="qds-chip">
-                    {nomeDe(jogadores[0])} + {nomeDe(jogadores[1])} · {vezes}×
-                  </span>
-                ))}
-              </div>
-            </>
-          )}
           <div className="qds-acoes">
-            {!fixo && (
             <button
               type="button"
               className="btn-contorno"
@@ -106,7 +83,6 @@ export default function QualidadeSorteio({
             >
               {t('tournament.gridStats.details')}
             </button>
-            )}
             {sortear && (
               <button
                 type="button"

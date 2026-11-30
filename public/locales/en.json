@@ -2037,10 +2037,7 @@
       "menuActions": "Tournament actions",
       "menuShare": "Share",
       "menuText": "Round as text",
-      "menuImage": "Round as image",
-      "progress": "{{done}} of {{total}} tables finished",
-      "filterAll": "All",
-      "filterLabel": "Filter tables by status"
+      "menuImage": "Round as image"
     },
     "clock": {
       "roundShort": "R{{round}}",

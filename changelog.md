@@ -4,7 +4,6 @@
 
 ### Alterado
 
-- **Rodada do Torneio no computador**: as mesas viraram cards compactos, uma linha por jogador, em quantas colunas couberem. Ao lado ficam o relógio, a Qualidade do sorteio já aberta (com os confrontos repetidos) e quantas mesas já terminaram. Com 10 mesas ou mais, dá para buscar um jogador, que destaca a mesa dele, e filtrar as mesas por status. Em telas muito largas o conteúdo vai até 1800px.
 - **Relógio LCD da rodada também no celular**: o relógio de visor verde do Torneio chegou ao celular. Ao rolar, uma barra fina com o tempo, o ▶ e o +5 fica presa no topo. Um toque no visor abre o tempo em tela cheia, que mantém a tela acesa. Nos últimos 5 minutos o visor muda de tom, no zero toca o alarme e o aparelho vibra, e o +5 min mostra "+5:00".
 - **Relógio de xadrez no Torneio**: no computador, o timer da rodada virou um relógio de xadrez, com visor de LCD (a rodada, o tempo e uma barra do que resta) e a tecla rosa de +5 min. As abas de rodada viraram um seletor compacto, ao lado do relógio. A Qualidade do sorteio fica acima do relógio, e Corrigir e Registrar resultado ficam alinhados no pé de cada mesa. No celular e no iPad segue o anel.
 - **Registrar partida em mesa desenhada no computador**: os quatro lugares ficam encostados nos lados de uma mesa quadrada, como as cadeiras, vistos de quem está no Leste, com a soma no centro e a colocação de cada um em tempo real. Ao lado ficam as regras, as ações e o Registrar. Cada lugar tem um menu ⋯ (também no botão direito) para trocar o jogador ou esvaziar o lugar. A dica pode ser dispensada.

@@ -2093,10 +2093,7 @@
       "menuActions": "Turnyro veiksmai",
       "menuShare": "Dalintis",
       "menuText": "Ratas tekstu",
-      "menuImage": "Ratas paveikslėliu",
-      "progress": "Baigta {{done}} iš {{total}} stalų",
-      "filterAll": "Visi",
-      "filterLabel": "Filtruoti stalus pagal būseną"
+      "menuImage": "Ratas paveikslėliu"
     },
     "clock": {
       "roundShort": "R{{round}}",

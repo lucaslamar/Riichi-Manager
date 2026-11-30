@@ -2015,10 +2015,7 @@
       "menuActions": "대회 관리",
       "menuShare": "공유",
       "menuText": "라운드 텍스트",
-      "menuImage": "라운드 이미지",
-      "progress": "{{total}}개 테이블 중 {{done}}개 종료",
-      "filterAll": "전체",
-      "filterLabel": "상태로 테이블 필터"
+      "menuImage": "라운드 이미지"
     },
     "clock": {
       "roundShort": "R{{round}}",

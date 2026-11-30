@@ -2044,10 +2044,7 @@
       "menuActions": "Acciones del torneo",
       "menuShare": "Compartir",
       "menuText": "Ronda en texto",
-      "menuImage": "Ronda en imagen",
-      "progress": "{{done}} de {{total}} mesas terminadas",
-      "filterAll": "Todas",
-      "filterLabel": "Filtrar mesas por estado"
+      "menuImage": "Ronda en imagen"
     },
     "clock": {
       "roundShort": "R{{round}}",
