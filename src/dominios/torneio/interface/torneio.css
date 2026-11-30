@@ -1548,54 +1548,6 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   }
 }
 
-/*
- * Mesas do Torneio no PC com mouse: a Qualidade do sorteio sobe para logo
- * abaixo do título, as abas de rodada vão para o lado do relógio (na mesma
- * linha) e Corrigir e Registrar resultado ficam no pé de cada mesa, alinhados.
- */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .trn-mesas {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    column-gap: 16px;
-    align-items: center;
-  }
-
-  .trn-mesas > * {
-    grid-column: 1 / -1;
-    order: 5;
-  }
-
-  .trn-mesas > .ptd-faixa-titulo {
-    order: 1;
-  }
-
-  .trn-mesas > .qds-painel {
-    order: 2;
-  }
-
-  .trn-mesas > .trn-abas-rodadas:not(#_) {
-    order: 3;
-    grid-column: 1;
-    justify-self: start;
-    margin: 0;
-  }
-
-  .trn-mesas > .trn-timer-geral {
-    order: 3;
-    grid-column: 2;
-  }
-
-  /* Fora da faixa do título, o relógio não está mais colado nela. */
-  .trn-mesas > .ptd-faixa-titulo:has(+ .trn-timer-geral):not(#_) {
-    margin-bottom: 12px;
-    border-radius: 10px;
-  }
-
-  .trn-mesas .trn-mesa > .trn-mesa-acoes {
-    margin-top: auto;
-  }
-}
 
 /* Painel da inscrição: abaixo de 1024px não existe no layout (fica só o rodapé). */
 .trn-painel {
@@ -2193,5 +2145,171 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
 
   .lcd-tempo:hover {
     filter: brightness(1.04);
+  }
+}
+
+/* Painel da rodada: abaixo de 1024px não existe no layout. */
+.trn-rodada-painel {
+  display: contents;
+}
+
+/*
+ * Rodada do Torneio no PC com mouse. Entre 1024 e 1279px o painel é uma faixa no
+ * topo (relógio à esquerda, qualidade à direita). A partir de 1280px vira a coluna
+ * lateral de 360px, presa no topo. Mesas em grade de cards compactos, com 4 linhas
+ * de jogador de 40px e o vento num selo.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .trn-rodada-painel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 16px;
+    margin-bottom: 12px;
+  }
+
+  .trn-rodada-painel > .trn-timer-geral {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .trn-rodada-painel > .qds-painel {
+    flex: 1 1 320px;
+    margin: 0;
+  }
+
+  .trn-rodada-progresso {
+    width: 100%;
+    margin: 0;
+    color: var(--texto-apoio);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .trn-mesas > .ptd-faixa-titulo:has(+ .trn-abas-rodadas, + .trn-rodada-painel):not(#_) {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .trn-mesas .clb-mesas {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    align-items: stretch;
+  }
+
+  .trn-mesas .trn-mesa {
+    gap: 8px;
+  }
+
+  .trn-mesas .trn-mesa > .trn-mesa-acoes {
+    margin-top: auto;
+  }
+
+  .trn-mesas .clb-mesa-assentos:not(#_) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .trn-mesas .clb-mesa-assentos > .clb-assento:not(#_) {
+    display: flex;
+    min-height: 40px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+  }
+
+  .trn-mesas .clb-assento > .clb-assento-kanji {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--primario) 14%, transparent);
+    font-size: 0.9375rem;
+  }
+
+  .trn-mesas .clb-assento > .clb-assento-vento {
+    display: none;
+  }
+
+  .trn-mesas .clb-assento > .clb-assento-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+  }
+
+  .trn-mesas .clb-assento > .trn-assento-pontos {
+    flex: none;
+    font-size: 0.8125rem;
+  }
+
+  /* Mesa finalizada: os pontos já estão nas linhas, o Corrigir fica discreto. */
+  .trn-mesas .trn-mesa--finalizada .clb-mesa-botao:not(#_) {
+    flex: none;
+    margin-left: auto;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .trn-mesa--destaque {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+  }
+
+  .trn-mesas-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .trn-mesas-filtros > input {
+    flex: 1 1 240px;
+  }
+
+  .trn-mesas-filtros > .trn-abas-rodadas {
+    margin: 0;
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .trn-mesas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    column-gap: 24px;
+  }
+
+  .trn-mesas > * {
+    grid-column: 1;
+  }
+
+  .trn-mesas > .trn-rodada-painel {
+    position: sticky;
+    top: 24px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    margin: 0;
+  }
+
+  .trn-rodada-painel > .qds-painel {
+    flex: none;
+  }
+
+  .trn-rodada-painel .lcd {
+    width: 100%;
+  }
+
+  .trn-rodada-painel .lcd-visor {
+    min-width: 0;
   }
 }

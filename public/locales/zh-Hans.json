@@ -2015,7 +2015,10 @@
       "menuActions": "比赛操作",
       "menuShare": "分享",
       "menuText": "本轮文字",
-      "menuImage": "本轮图片"
+      "menuImage": "本轮图片",
+      "progress": "{{total}} 桌中已完成 {{done}} 桌",
+      "filterAll": "全部",
+      "filterLabel": "按状态筛选牌桌"
     },
     "clock": {
       "roundShort": "R{{round}}",

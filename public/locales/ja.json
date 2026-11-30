@@ -2015,7 +2015,10 @@
       "menuActions": "大会の操作",
       "menuShare": "共有",
       "menuText": "ラウンドをテキストで",
-      "menuImage": "ラウンドを画像で"
+      "menuImage": "ラウンドを画像で",
+      "progress": "{{total}}卓中{{done}}卓が終了",
+      "filterAll": "すべて",
+      "filterLabel": "状態で卓を絞り込む"
     },
     "clock": {
       "roundShort": "R{{round}}",
