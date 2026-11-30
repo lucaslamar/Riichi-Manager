@@ -1,4 +1,5 @@
-# Changelog - Riichi Manager
+# Changelog -- **MPSZ com cara de calculadora no computador**: o teclado de notação ganhou corpo de calculadora, um visor que mostra o que você digita (como 123m45) e teclas de naipe coloridas. No celular e no iPad segue como antes.
+ Riichi Manager
 
 ## Não lançado
 

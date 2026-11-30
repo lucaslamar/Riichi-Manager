@@ -776,3 +776,91 @@
     font-size: 1.75rem;
   }
 }
+
+/*
+ * MPSZ no PC com mouse: cara de calculadora de verdade. Corpo escuro (o mesmo
+ * do relógio LCD do Torneio), visor de LCD com a notação digitada, teclas de
+ * número claras e as de naipe (M, P, S, Z) coloridas, como as de operação.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .campo-notacao-mao:not(#_) {
+    border-radius: 24px;
+    padding: 16px;
+    background: linear-gradient(var(--lcd-corpo-topo), var(--lcd-corpo-base));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 10px 28px var(--sombra, rgb(0 0 0 / 0.35));
+  }
+
+  .visor-notacao-mao {
+    display: block;
+    min-height: 56px;
+    box-sizing: border-box;
+    margin: 4px 0 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: var(--lcd-tinta);
+    background: linear-gradient(var(--lcd-visor-topo), var(--lcd-visor-base));
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 36px;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:not(.naipe):not(#_) {
+    border: 0;
+    border-radius: 12px;
+    color: var(--lcd-tinta);
+    background: linear-gradient(var(--lcd-visor-topo), var(--lcd-visor-base));
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:not(.naipe) small,
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:not(.naipe) span {
+    color: color-mix(in srgb, var(--lcd-tinta) 70%, transparent);
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao.naipe:not(#_) {
+    border: 0;
+    border-radius: 12px;
+    color: var(--escuro, #1a1424);
+    background: linear-gradient(var(--led-timer), color-mix(in srgb, var(--led-timer) 80%, #000));
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao.naipe * {
+    color: inherit;
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:disabled:not(#_) {
+    opacity: 0.4;
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+
+  .campo-notacao-mao .teclado-notacao-mao .tecla-notacao-mao:not(:disabled):active {
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3);
+    transform: translateY(1px);
+  }
+
+  .campo-notacao-mao .chamadas-notacao-mao .tecla-notacao-mao:not(#_) {
+    border-radius: 12px;
+    background: color-mix(in srgb, #000 25%, transparent);
+  }
+
+  .campo-notacao-mao .barra-notacao-mao :is(button, span) {
+    color: var(--lcd-visor-topo);
+  }
+
+  .campo-notacao-mao .barra-notacao-mao .acao-barra-notacao-mao.limpar {
+    color: var(--led-timer);
+  }
+}

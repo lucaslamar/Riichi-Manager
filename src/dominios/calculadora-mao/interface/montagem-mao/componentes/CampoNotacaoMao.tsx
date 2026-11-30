@@ -2,6 +2,7 @@ import { useSanmaMao } from '../../compartilhado/contextoSanma'
 import { useEffect, useId, useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { SELETOR_CAMADAS } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { PedraSvg } from '../../compartilhado/componentes/PedraSvg'
 import { nomePedraAcessivel } from '../../constantes'
 import {
@@ -138,6 +139,8 @@ export function CampoNotacaoMao({
 }: PropsCampoNotacaoMao) {
   const sanma = !!useSanmaMao()
   const { t } = useI18n()
+  // PC com mouse: o MPSZ ganha cara de calculadora, com o visor mostrando a notação digitada.
+  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
   const idMensagem = useId()
   const possiveis = chamadasPossiveis(valor)
   const { pendentes, completo } = separarPendentes(valor)
@@ -319,6 +322,11 @@ export function CampoNotacaoMao({
           <i className="fas fa-delete-left" aria-hidden="true" />
         </button>
       </div>
+      {noPc && (
+        <output className="visor-notacao-mao" aria-hidden="true">
+          {valor || '0'}
+        </output>
+      )}
 
       {opcoesChi.length > 0 && (
         <div
