@@ -3779,6 +3779,8 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "farWarning": "聴牌から遠い。手牌のうち{{count}}種類は、切ると{{pior}}に下がる。",
+    "farNoWorse": "聴牌から遠い。どれを切っても向聴数は変わらない。",
     "declaredRiichi": "{{jogador}}がリーチ",
     "safetyFor": "{{jogador}} {{ranque}}({{motivo}})",
     "safety": {

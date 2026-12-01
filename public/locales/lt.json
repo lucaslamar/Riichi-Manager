@@ -3923,6 +3923,8 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "farWarning": "Toli nuo tenpai. {{count}} rankos akmenų(-ys) išmetus pablogina iki {{pior}}.",
+    "farNoWorse": "Toli nuo tenpai. Bet koks išmetimas išlaiko shanten.",
     "declaredRiichi": "{{jogador}} paskelbė riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {

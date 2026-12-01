@@ -3846,6 +3846,8 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "farWarning": "Lejos del tenpai. {{count}} ficha(s) de la mano empeoran a {{pior}} si se descartan.",
+    "farNoWorse": "Lejos del tenpai. Cualquier descarte mantiene el shanten.",
     "declaredRiichi": "{{jogador}} declaró riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {

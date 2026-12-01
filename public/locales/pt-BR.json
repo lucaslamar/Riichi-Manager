@@ -3823,6 +3823,8 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "farWarning": "Longe do tenpai. {{count}} pedra(s) da mão pioram para {{pior}} se descartadas.",
+    "farNoWorse": "Longe do tenpai. Qualquer descarte mantém o shanten.",
     "declaredRiichi": "{{jogador}} declarou riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {

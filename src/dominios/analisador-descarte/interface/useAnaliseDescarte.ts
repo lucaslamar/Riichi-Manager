@@ -17,6 +17,8 @@ export type DescartesOponentes = Record<Oponente, Pedra[]>
 const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [], mesa: [] }
 /** Quantas opções do topo ganham a conferência de yaku (usa a calculadora, mais lenta). */
 const OPCOES_CONFERIDAS = 5
+/** Até onde o analisador aparece (pedido do usuário). */
+const SHANTEN_MAXIMO = 2
 
 /**
  * Lê a mão da calculadora sem mudar nada nela. Os descartes dos outros
@@ -74,14 +76,25 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
     return { analise, riichi, defesa: defesa.modo }
   }, [ativo, maoAdiada, configuracao, descartesOponentes, alvo, prioridade, emRiichi])
 
-  const resultado = calculo?.analise ?? null
+  const calculada = calculo?.analise ?? null
+  // De tenpai a 2-shanten, análise completa. Mais longe, só o aviso do shanten e de quantas pedras pioram a mão.
+  const resultado =
+    calculada && calculada.shantenAtual >= 0 && calculada.shantenAtual <= SHANTEN_MAXIMO ? calculada : null
+  const longe =
+    calculada && calculada.shantenAtual > SHANTEN_MAXIMO
+      ? {
+          shanten: calculada.shantenAtual,
+          piora: calculada.opcoes.filter((opcao) => opcao.shanten > calculada.shantenAtual).length,
+        }
+      : null
   const melhor = resultado?.opcoes[0]
   const indiceRecomendado = melhor ? mao.pedras.indexOf(melhor.pedra) : -1
 
   return {
-    resultado: resultado && resultado.shantenAtual >= 0 ? resultado : null,
+    resultado,
+    longe,
     indiceRecomendado,
-    conselhoRiichi: resultado && resultado.shantenAtual >= 0 ? (calculo?.riichi ?? null) : null,
+    conselhoRiichi: resultado ? (calculo?.riichi ?? null) : null,
     defesa: calculo?.defesa ?? null,
     emRiichi,
     setEmRiichi,

@@ -3823,6 +3823,8 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "farWarning": "Far from tenpai. {{count}} tile(s) in your hand drop you to {{pior}} if discarded.",
+    "farNoWorse": "Far from tenpai. Any discard keeps the shanten.",
     "declaredRiichi": "{{jogador}} declared riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {

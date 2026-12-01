@@ -46,3 +46,18 @@ export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir
     </button>
   )
 }
+
+/** De 3-shanten para cima: só o estado e quantas pedras pioram a mão, sem recomendar descarte. */
+export function AvisoShantenLonge({ shanten, piora }: { shanten: number; piora: number }) {
+  const { t } = useI18n()
+  return (
+    <p className="linha-status-descarte aviso-shanten-longe" role="status">
+      <span className="selo-shanten selo-shanten--shanten">{rotuloShanten(t, shanten)}</span>
+      <span className="linha-status-descarte-espera">
+        {piora > 0
+          ? t('discardAnalyzer.farWarning', { count: piora, pior: rotuloShanten(t, shanten + 1) })
+          : t('discardAnalyzer.farNoWorse')}
+      </span>
+    </p>
+  )
+}

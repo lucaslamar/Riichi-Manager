@@ -3779,6 +3779,8 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "farWarning": "텐파이와 멀다. 손패 중 {{count}}종류는 버리면 {{pior}}(으)로 나빠진다.",
+    "farNoWorse": "텐파이와 멀다. 무엇을 버려도 샹텐은 그대로다.",
     "declaredRiichi": "{{jogador}} 리치 선언",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
