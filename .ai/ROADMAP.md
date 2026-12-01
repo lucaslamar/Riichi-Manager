@@ -9,6 +9,9 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 ## Aguardando decisão
 
+- **Referências do `test:ipad`:** em 01/12/2026, 42 passam e 73 falham por diferença de pixels em telas que o analisador não toca (Han e Fu, Centerpiece, Nova partida…). As referências são de 28/11 e a interface compartilhada mudou depois (barra lateral, barra de ferramentas no computador). Decidir se regera as referências com `--update-snapshots`.
+- **Velocidade do analisador no celular:** no PC a primeira análise leva de 2 a 80 ms (pior caso: mão de um naipe só, como 1112345678999m). Num celular simples pode passar de 200 ms. Se travar na prática, levar a conta para um Web Worker.
+
 - **Analisador, resto do Riichi Book 1:** cap. 7 (chi e pon: pede uma entrada nova com a pedra oferecida) e o que pede turno ou placar (insta-riichi por turno, Sul-4, genbutsu pós-riichi, uma chance cedo ou tarde, mangan garantido em 1-shanten contra riichi).
 
 - **WO no Chinês:** sem valores definidos, por isso o botão não aparece. Conferir atraso e WO na WRC 2025 e na EMA (os números vieram do brief).
