@@ -8,6 +8,17 @@
   border-radius: 8px;
 }
 
+/* A linha fica no pé da área da mão, colada no Chi/Pon: no computador a área
+   cresce e sobraria um vão entre as pedras e o teclado. */
+.construtor-mao-montagem .mao-editor-fixo:has(> .linha-status-descarte) {
+  display: flex;
+  flex-direction: column;
+}
+
+.construtor-mao-montagem .mao-editor-fixo > .linha-status-descarte {
+  margin-top: auto;
+}
+
 .linha-status-descarte {
   display: flex;
   align-items: center;
