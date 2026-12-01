@@ -3852,6 +3852,11 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "checkTenhou": "Comprobar en tenhou",
+    "checkTenhouTitle": "Abrir en tenhou",
+    "checkTenhouText": "Vas a salir de Riichi Manager y abrir tenhou.net, un sitio japonés de terceros, en una pestaña nueva. Solo la mano va en la dirección ({{mao}}). Los números pueden variar un poco, porque tenhou no descuenta los descartes ni la dora marcados aquí.",
+    "checkTenhouGo": "Abrir tenhou",
+    "cancel": "Cancelar",
     "noOwner": "Sin dueño",
     "helpWhoTitle": "Quién es quién",
     "helpShimocha": "a tu derecha. Juega justo después de ti y puede hacer chi de tu descarte.",

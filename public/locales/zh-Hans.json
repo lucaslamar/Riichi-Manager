@@ -3785,6 +3785,11 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "checkTenhou": "在天凤核对",
+    "checkTenhouTitle": "在天凤打开",
+    "checkTenhouText": "你将离开 Riichi Manager,在新标签页打开第三方日本网站 tenhou.net。地址里只有手牌({{mao}})。天凤不会扣除这里标记的弃牌和宝牌,所以数字可能略有不同。",
+    "checkTenhouGo": "打开天凤",
+    "cancel": "取消",
     "noOwner": "不明",
     "helpWhoTitle": "谁是谁",
     "helpShimocha": "你的右边。紧接你出牌,可以吃你的弃牌。",

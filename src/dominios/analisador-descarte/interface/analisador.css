@@ -851,3 +851,39 @@
 .rio-da-mesa-vazio {
   color: var(--texto-apoio, #52606d);
 }
+
+.btn-conferir-tenhou {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 10px;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acoes-conferir-tenhou {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.acoes-conferir-tenhou > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.aviso-conferir-tenhou {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}

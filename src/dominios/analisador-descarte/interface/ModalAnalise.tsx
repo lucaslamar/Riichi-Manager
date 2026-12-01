@@ -16,6 +16,7 @@ import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilh
 import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { PedrasIsoladas } from './AvisoShantenLonge'
+import { ConferirTenhou } from './ConferirTenhou'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
 import { TabelaDescartes } from './TabelaDescartes'
 import { COR_ATIVA, rotuloShanten } from './rotulos'
@@ -161,6 +162,7 @@ export function ModalAnalise({
       {resultado && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>
+          <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
           {comparacao && (
             <p className="analise-comparacao">
               {t('discardAnalyzer.comparison', {
@@ -222,6 +224,9 @@ export function ModalAnalise({
       {(resultado || analise.longe) && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.allDiscards')}</h4>
+          {!resultado && (
+            <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
+          )}
           <p className="analise-motivo">{t('discardAnalyzer.allDiscardsHint')}</p>
           <TabelaDescartes
             opcoes={resultado ? resultado.opcoes : (analise.longe?.opcoes ?? [])}

@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+### Adicionado
+
+- **Conferir no tenhou**: na análise de descarte, um botão abre a mesma mão no calculador de eficiência do tenhou, numa aba nova, depois de avisar que você vai sair do app.
+
 ### Alterado
 
 - **Pedra a descartar com selo**: na Calculadora de Mão, a pedra que o analisador recomenda ganha o selo Descartar no pé, como o selo da Compra, e o contorno na cor dos descartes, em vez do brilho verde.

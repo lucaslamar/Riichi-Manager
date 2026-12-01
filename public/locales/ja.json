@@ -3785,6 +3785,11 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "checkTenhou": "天鳳で確認",
+    "checkTenhouTitle": "天鳳で開く",
+    "checkTenhouText": "Riichi Managerを離れ、外部の日本のサイト tenhou.net を新しいタブで開きます。アドレスに含まれるのは手牌だけです({{mao}})。ここで入力した捨て牌やドラは天鳳では引かれないため、枚数が少し違うことがあります。",
+    "checkTenhouGo": "天鳳を開く",
+    "cancel": "キャンセル",
     "noOwner": "不明",
     "helpWhoTitle": "誰が誰か",
     "helpShimocha": "右隣。自分の次に打ち、自分の捨て牌をチーできる。",

@@ -3929,6 +3929,11 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "checkTenhou": "Patikrinti tenhou",
+    "checkTenhouTitle": "Atidaryti tenhou",
+    "checkTenhouText": "Išeisite iš Riichi Manager ir naujame skirtuke atidarysite tenhou.net – trečiosios šalies japonų svetainę. Adrese yra tik ranka ({{mao}}). Skaičiai gali šiek tiek skirtis, nes tenhou neatima čia pažymėtų išmetimų ir dora.",
+    "checkTenhouGo": "Atidaryti tenhou",
+    "cancel": "Atšaukti",
     "noOwner": "Be savininko",
     "helpWhoTitle": "Kas yra kas",
     "helpShimocha": "jūsų dešinėje. Žaidžia iškart po jūsų ir gali daryti chi iš jūsų išmetimo.",

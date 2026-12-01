@@ -1,0 +1,52 @@
+import { useState } from 'react'
+import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import Modal from '@/compartilhado/interface/componentes/modal/Modal'
+import type { Pedra } from '../logica/tipos'
+import { maoEmMpsz } from './rotulos'
+
+/**
+ * Abre a mesma mão no calculador de eficiência do tenhou (牌理), numa aba nova,
+ * depois de avisar que vai sair do app. Só a mão fechada vai no link: o tenhou
+ * não aceita chamadas nem kan fechado, então com qualquer meld o botão não aparece.
+ */
+export function ConferirTenhou({ pedras, temMeld }: { pedras: Pedra[]; temMeld: boolean }) {
+  const { t } = useI18n()
+  const [avisando, setAvisando] = useState(false)
+  if (temMeld || pedras.length === 0) return null
+  const mpsz = maoEmMpsz(pedras)
+  const endereco = `https://tenhou.net/2/?q=${mpsz}`
+
+  return (
+    <>
+      <button type="button" className="btn-conferir-tenhou" onClick={() => setAvisando(true)}>
+        <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /> {t('discardAnalyzer.checkTenhou')}
+      </button>
+      {avisando && (
+        <Modal
+          titulo={t('discardAnalyzer.checkTenhouTitle')}
+          aoFechar={() => setAvisando(false)}
+          rotuloFechar={t('discardAnalyzer.close')}
+          tamanho="pequena"
+          rodape={
+            <div className="acoes-conferir-tenhou">
+              <button type="button" className="btn-contorno" onClick={() => setAvisando(false)}>
+                {t('discardAnalyzer.cancel')}
+              </button>
+              <a
+                className="btn-primario"
+                href={endereco}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setAvisando(false)}
+              >
+                {t('discardAnalyzer.checkTenhouGo')}
+              </a>
+            </div>
+          }
+        >
+          <p className="aviso-conferir-tenhou">{t('discardAnalyzer.checkTenhouText', { mao: mpsz })}</p>
+        </Modal>
+      )}
+    </>
+  )
+}

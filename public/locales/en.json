@@ -3829,6 +3829,11 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "checkTenhou": "Check on tenhou",
+    "checkTenhouTitle": "Open on tenhou",
+    "checkTenhouText": "You will leave Riichi Manager and open tenhou.net, a third-party Japanese site, in a new tab. Only the hand goes in the address ({{mao}}). Numbers may differ a little, because tenhou does not subtract the discards and dora marked here.",
+    "checkTenhouGo": "Open tenhou",
+    "cancel": "Cancel",
     "noOwner": "No owner",
     "helpWhoTitle": "Who is who",
     "helpShimocha": "on your right. Plays right after you and can chi your discard.",
