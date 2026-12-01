@@ -1,6 +1,7 @@
 export { analisarDescartes } from './ranking'
 export { calcularShanten, shantenContagem } from './shanten'
 export { contar, indicePedra } from './pedras'
+export { pedrasIsoladas } from './isoladas'
 export { aplicarDefesa, calcularSeguranca, type Jogador, type ModoDefesa } from './defesa'
 export { nivelMinimoContraRiichi, segurancaContra, type Seguranca } from './seguranca'
 export { IMPOSSIVEL } from './alvos'

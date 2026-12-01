@@ -3779,8 +3779,10 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
-    "farWarning": "聴牌から遠い。手牌のうち{{count}}種類は、切ると{{pior}}に下がる。",
-    "farNoWorse": "聴牌から遠い。どれを切っても向聴数は変わらない。",
+    "isolated": "孤立牌",
+    "isolatedHint": "手は{{shanten}}:打牌の提案はなし。これらの牌はどのブロックにも役立たない。他家の捨て牌とリーチを入れると危険度が分かる。赤枠(D、DD、DDD)が最も危険なので、早めに切るか、誰かがリーチしていれば残そう。",
+    "farWarning": "{{count}}種類で{{pior}}に後退",
+    "farNoWorse": "どれを切っても向聴数は同じ",
     "declaredRiichi": "{{jogador}}がリーチ",
     "safetyFor": "{{jogador}} {{ranque}}({{motivo}})",
     "safety": {
@@ -3891,7 +3893,7 @@
       "sem-yaku": "役なし聴牌: 海底・河底・嶺上・槍槓でしか和了れません",
       "descarta-dora": "ドラを切る"
     },
-    "note": "効率と打点を考えた提案で、守備は考えていません。",
+    "note": "提案は効率と打点、捨て牌とリーチを入れれば守備も考慮。巡目と点数状況は分からない。",
     "apply": "適用",
     "recommended": "おすすめの打牌"
   }

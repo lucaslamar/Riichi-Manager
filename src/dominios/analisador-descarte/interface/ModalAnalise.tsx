@@ -9,6 +9,7 @@ import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilh
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
+import { PedrasIsoladas } from './AvisoShantenLonge'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
 import { rotuloShanten, tecladoDePedras } from './rotulos'
 import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
@@ -131,6 +132,13 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
         sanma={!!mao.sanma}
       />
 
+      {analise.longe && (
+        <>
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
+          <p className="analise-motivo">{t('discardAnalyzer.isolatedHint', { shanten: rotuloShanten(t, analise.longe.shanten) })}</p>
+          <PedrasIsoladas isoladas={analise.longe.isoladas} />
+        </>
+      )}
       {resultado && (
         <>
           <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>

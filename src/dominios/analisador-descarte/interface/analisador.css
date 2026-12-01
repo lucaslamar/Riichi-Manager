@@ -24,8 +24,54 @@
   cursor: pointer;
 }
 
-.aviso-shanten-longe {
-  cursor: default;
+.pedras-isoladas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pedra-isolada {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.pedra-isolada .chip-pedra {
+  width: 26px;
+  height: 35px;
+  padding: 1px;
+}
+
+.pedra-isolada .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pedras-isoladas.compacta {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.pedras-isoladas.compacta .chip-pedra {
+  width: 22px;
+  height: 30px;
+}
+
+.pedra-isolada-ranque {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-apoio, #52606d);
+}
+
+.pedra-isolada.perigosa .chip-pedra {
+  outline: 2px solid var(--cor-perigo, #c62828);
+  outline-offset: 1px;
+}
+
+.pedra-isolada.perigosa .pedra-isolada-ranque {
+  color: var(--cor-perigo, #c62828);
 }
 
 .linha-status-descarte:focus-visible {

@@ -3823,8 +3823,10 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
-    "farWarning": "Longe do tenpai. {{count}} pedra(s) da mão pioram para {{pior}} se descartadas.",
-    "farNoWorse": "Longe do tenpai. Qualquer descarte mantém o shanten.",
+    "isolated": "Isoladas",
+    "isolatedHint": "A mão está em {{shanten}}: sem recomendação de descarte. Estas pedras não ajudam nenhum bloco. Marque os descartes e o riichi dos outros para ver o perigo de cada uma: as de contorno vermelho (D, DD, DDD) são as mais perigosas, melhor soltá-las cedo ou guardar se alguém já está em riichi.",
+    "farWarning": "{{count}} pedra(s) pioram para {{pior}}",
+    "farNoWorse": "Qualquer descarte mantém o shanten",
     "declaredRiichi": "{{jogador}} declarou riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
@@ -3935,7 +3937,7 @@
       "sem-yaku": "Tenpai sem yaku: só vence com Haitei, Houtei, Rinshan ou Chankan",
       "descarta-dora": "Descarta dora"
     },
-    "note": "A sugestão considera eficiência e valor, não defesa.",
+    "note": "A sugestão considera eficiência, valor e, com descartes e riichi marcados, a defesa. Não sabe o turno nem o placar.",
     "apply": "Aplicar",
     "recommended": "Descarte recomendado"
   }

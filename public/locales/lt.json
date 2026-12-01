@@ -3923,8 +3923,10 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
-    "farWarning": "Toli nuo tenpai. {{count}} rankos akmenų(-ys) išmetus pablogina iki {{pior}}.",
-    "farNoWorse": "Toli nuo tenpai. Bet koks išmetimas išlaiko shanten.",
+    "isolated": "Pavieniai",
+    "isolatedHint": "Ranka yra {{shanten}}: išmetimo nesiūloma. Šie akmenys nepadeda jokiam blokui. Pažymėkite kitų išmetimus ir riichi, kad matytumėte pavojų: raudonai apvesti (D, DD, DDD) pavojingiausi, geriau juos išmesti anksti arba laikyti, jei kas nors jau paskelbė riichi.",
+    "farWarning": "{{count}} akmuo(-enys) pablogina iki {{pior}}",
+    "farNoWorse": "Bet koks išmetimas išlaiko shanten",
     "declaredRiichi": "{{jogador}} paskelbė riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
@@ -4035,7 +4037,7 @@
       "sem-yaku": "Tenpai be yaku: laimi tik su Haitei, Houtei, Rinshan arba Chankan",
       "descarta-dora": "Išmeta dorą"
     },
-    "note": "Pasiūlymas vertina efektyvumą ir vertę, ne gynybą.",
+    "note": "Pasiūlymas vertina efektyvumą, vertę ir, pažymėjus išmetimus bei riichi, gynybą. Ėjimo ir rezultato nežino.",
     "apply": "Taikyti",
     "recommended": "Siūlomas metimas"
   }

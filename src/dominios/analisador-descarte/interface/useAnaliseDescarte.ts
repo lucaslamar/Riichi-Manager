@@ -5,10 +5,13 @@ import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
 import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
 import {
   analisarDescartes,
-  aplicarDefesa, calcularSeguranca, type Jogador, type ModoDefesa } from '../logica'
+  aplicarDefesa,
+  indicePedra,
+  pedrasIsoladas,
+  type Seguranca, calcularSeguranca, type Jogador, type ModoDefesa } from '../logica'
 import { conselhoRiichi, type ConselhoRiichi } from './conselhoRiichi'
 import { desempatarPorYaku } from './desempateYaku'
-import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
+import type { AlvoYaku, OpcaoDescarte, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
 /** 'mesa': descartes vistos sem saber de quem (rio geral). Contam como visíveis, mas não dão segurança. */
 export type Oponente = Jogador | 'mesa'
@@ -19,6 +22,33 @@ const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [
 const OPCOES_CONFERIDAS = 5
 /** Até onde o analisador aparece (pedido do usuário). */
 const SHANTEN_MAXIMO = 2
+
+/** Mão de 3-shanten ou mais: só o aviso e as pedras isoladas. */
+export interface MaoLonge {
+  shanten: number
+  /** Quantos tipos de pedra da mão pioram o shanten se descartados. */
+  piora: number
+  isoladas: PedraIsolada[]
+}
+
+export interface PedraIsolada {
+  pedra: Pedra
+  /** A pior segurança contra quem está em riichi (ou contra todos com descarte marcado). */
+  perigo?: Seguranca
+}
+
+/** Isoladas da mão, das mais perigosas para as mais seguras pelos descartes marcados. */
+function isoladasComPerigo(opcoes: OpcaoDescarte[], mao: Pedra[], emRiichi: Jogador[]): PedraIsolada[] {
+  const isoladas = pedrasIsoladas(mao).map((pedra) => {
+    const opcao = opcoes.find((candidata) => indicePedra(candidata.pedra) === indicePedra(pedra))
+    const contra = Object.entries(opcao?.seguranca ?? {})
+      .filter(([quem]) => emRiichi.length === 0 || emRiichi.includes(quem as Jogador))
+      .map(([, seguranca]) => seguranca)
+    const perigo = contra.reduce<Seguranca | undefined>((pior, atual) => (!pior || atual.nivel < pior.nivel ? atual : pior), undefined)
+    return { pedra, perigo }
+  })
+  return isoladas.sort((a, b) => (a.perigo?.nivel ?? 99) - (b.perigo?.nivel ?? 99))
+}
 
 /**
  * Lê a mão da calculadora sem mudar nada nela. Os descartes dos outros
@@ -80,11 +110,12 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
   // De tenpai a 2-shanten, análise completa. Mais longe, só o aviso do shanten e de quantas pedras pioram a mão.
   const resultado =
     calculada && calculada.shantenAtual >= 0 && calculada.shantenAtual <= SHANTEN_MAXIMO ? calculada : null
-  const longe =
+  const longe: MaoLonge | null =
     calculada && calculada.shantenAtual > SHANTEN_MAXIMO
       ? {
           shanten: calculada.shantenAtual,
           piora: calculada.opcoes.filter((opcao) => opcao.shanten > calculada.shantenAtual).length,
+          isoladas: isoladasComPerigo(calculada.opcoes, mao.pedras, emRiichi),
         }
       : null
   const melhor = resultado?.opcoes[0]

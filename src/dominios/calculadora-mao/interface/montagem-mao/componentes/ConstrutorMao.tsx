@@ -21,7 +21,8 @@ import { TecladoPedras } from './TecladoPedras'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useAnaliseDescarte } from '@/dominios/analisador-descarte/interface/useAnaliseDescarte'
 import { BotaoAnaliseDescarte } from '@/dominios/analisador-descarte/interface/BotaoAnaliseDescarte'
-import { AvisoShantenLonge, LinhaStatusDescarte } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { LinhaStatusDescarte } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { AvisoShantenLonge } from '@/dominios/analisador-descarte/interface/AvisoShantenLonge'
 import { ModalAnalise } from '@/dominios/analisador-descarte/interface/ModalAnalise'
 
 /** Mão fechada que a notação descreve; uma batida em meld devolve as pedras consumidas. */
@@ -446,10 +447,10 @@ export default function ConstrutorMao({
         entradaPorNotacao={entradaPorNotacao}
         indiceRecomendado={analise.resultado ? analise.indiceRecomendado : -1}
         rotuloSeloAgari={
-          analise.resultado && analise.resultado.shantenAtual >= 0 ? t('discardAnalyzer.drawTile') : undefined
+          analise.resultado || analise.longe ? t('discardAnalyzer.drawTile') : undefined
         }
         botaoAnalise={
-          analiseDisponivel && !analise.longe ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
+          analiseDisponivel ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
         }
         linhaAnalise={
           analise.resultado ? (
@@ -459,7 +460,7 @@ export default function ConstrutorMao({
               defesa={analise.defesa}
               aoAbrir={() => analise.setAberta(true)} />
           ) : analise.longe ? (
-            <AvisoShantenLonge shanten={analise.longe.shanten} piora={analise.longe.piora} />
+            <AvisoShantenLonge longe={analise.longe} aoAbrir={() => analise.setAberta(true)} />
           ) : undefined
         }
       />

@@ -3846,8 +3846,10 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
-    "farWarning": "Lejos del tenpai. {{count}} ficha(s) de la mano empeoran a {{pior}} si se descartan.",
-    "farNoWorse": "Lejos del tenpai. Cualquier descarte mantiene el shanten.",
+    "isolated": "Aisladas",
+    "isolatedHint": "La mano está en {{shanten}}: sin recomendación de descarte. Estas fichas no ayudan a ningún bloque. Marca los descartes y el riichi de los demás para ver el peligro de cada una: las de borde rojo (D, DD, DDD) son las más peligrosas, mejor soltarlas pronto o guardarlas si alguien ya está en riichi.",
+    "farWarning": "{{count}} ficha(s) empeoran a {{pior}}",
+    "farNoWorse": "Cualquier descarte mantiene el shanten",
     "declaredRiichi": "{{jogador}} declaró riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
@@ -3958,7 +3960,7 @@
       "sem-yaku": "Tenpai sin yaku: solo gana con Haitei, Houtei, Rinshan o Chankan",
       "descarta-dora": "Descarta dora"
     },
-    "note": "La sugerencia considera eficiencia y valor, no defensa.",
+    "note": "La sugerencia considera eficiencia, valor y, con descartes y riichi marcados, la defensa. No conoce el turno ni el marcador.",
     "apply": "Aplicar",
     "recommended": "Descarte recomendado"
   }

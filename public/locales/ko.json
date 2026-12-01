@@ -3779,8 +3779,10 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
-    "farWarning": "텐파이와 멀다. 손패 중 {{count}}종류는 버리면 {{pior}}(으)로 나빠진다.",
-    "farNoWorse": "텐파이와 멀다. 무엇을 버려도 샹텐은 그대로다.",
+    "isolated": "고립패",
+    "isolatedHint": "손이 {{shanten}}: 버림 추천 없음. 이 패들은 어떤 블록에도 도움이 안 된다. 다른 사람의 버림패와 리치를 입력하면 위험도가 보인다. 빨간 테두리(D, DD, DDD)가 가장 위험하니 일찍 버리거나, 누가 이미 리치했다면 남겨두자.",
+    "farWarning": "{{count}}종류는 {{pior}}(으)로 후퇴",
+    "farNoWorse": "무엇을 버려도 샹텐 유지",
     "declaredRiichi": "{{jogador}} 리치 선언",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
@@ -3891,7 +3893,7 @@
       "sem-yaku": "역 없는 텐파이: 해저·하저·영상·창깡으로만 화료",
       "descarta-dora": "도라를 버림"
     },
-    "note": "효율과 점수만 고려하고 수비는 고려하지 않아요.",
+    "note": "추천은 효율과 점수, 버림패와 리치를 입력하면 수비까지 고려한다. 순목과 점수 상황은 모른다.",
     "apply": "적용",
     "recommended": "추천 버림패"
   }

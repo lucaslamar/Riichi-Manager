@@ -201,7 +201,7 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 
 - Pedra recomendada: contorno verde de 3px (`--cor-sucesso`) com sombra suave, diferente do selo vermelho da Batida. As duas marcas convivem na mesma pedra.
 - Linha de status embaixo da mão: botão de largura total, 52px de altura mínima. À esquerda, o selo do estado (cinza no n-shanten, cor primária no perfeito, verde no tenpai) e, em texto de apoio, a espera e quantas pedras servem. À direita, "Descartar" sobre a pedra no chip branco com contorno verde, e a seta.
-- De 3-shanten para cima, a linha vira aviso (não é botão): o selo do shanten e "Longe do tenpai. N pedra(s) da mão pioram para (N+1)-shanten se descartadas."
+- De 3-shanten para cima, a linha (ainda botão, abre a folha) mostra o selo do shanten, "N pedra(s) pioram para (N+1)-shanten" e, à direita, "Isoladas" com até 3 pedras de 22px, as perigosas (D a DDD) com contorno vermelho. Na folha, a seção Isoladas mostra todas com o ranque embaixo.
 - Selo da 14ª pedra: "Compra" enquanto a mão não fecha, "Batida" quando fecha.
 - Botão de alvo (`fa-bullseye`) no cabeçalho da mão, antes da lixeira, no tamanho dos ícones vizinhos, com área de toque ampliada até 44px por fora.
 - Folha do analisador: a `Modal` do app (folha embaixo no celular, diálogo de até 520px a partir de 768px, 85dvh), com Mirar em, Velocidade/Valor em segmentado, os Indicadores de dora e os descartes de cada jogador no formato da finalização (botão com a contagem que abre o teclado, grade agrupada com x2 e lixeira) e os 5 melhores descartes com as pedras úteis (28px) e quantas restam embaixo. Aplicar fica preso no rodapé.

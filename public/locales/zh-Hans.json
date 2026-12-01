@@ -3779,8 +3779,10 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
-    "farWarning": "离听牌还远。手中有{{count}}种牌打出后会退到{{pior}}。",
-    "farNoWorse": "离听牌还远。打出任何牌向听数都不变。",
+    "isolated": "孤张",
+    "isolatedHint": "手牌{{shanten}}:不给出打牌建议。这些牌对任何搭子都没用。标记其他人的弃牌和立直即可看到危险度:红框(D、DD、DDD)最危险,最好早点打掉,若已有人立直则先留着。",
+    "farWarning": "{{count}}种牌会退到{{pior}}",
+    "farNoWorse": "打出任何牌向听数不变",
     "declaredRiichi": "{{jogador}}已立直",
     "safetyFor": "{{jogador}} {{ranque}}({{motivo}})",
     "safety": {
@@ -3891,7 +3893,7 @@
       "sem-yaku": "无役听牌：只能靠海底、河底、岭上或抢杠和牌",
       "descarta-dora": "打出宝牌"
     },
-    "note": "建议只考虑效率和打点，不考虑防守。",
+    "note": "建议考虑效率、打点,标记弃牌和立直后也考虑防守。不知道巡目和比分。",
     "apply": "应用",
     "recommended": "建议打牌"
   }

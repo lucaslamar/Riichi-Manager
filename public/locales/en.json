@@ -3823,8 +3823,10 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
-    "farWarning": "Far from tenpai. {{count}} tile(s) in your hand drop you to {{pior}} if discarded.",
-    "farNoWorse": "Far from tenpai. Any discard keeps the shanten.",
+    "isolated": "Isolated",
+    "isolatedHint": "Your hand is {{shanten}}: no discard suggestion. These tiles help no block. Mark the others’ discards and riichi to see how dangerous each one is: red-outlined ones (D, DD, DDD) are the most dangerous, so let them go early, or hold them if someone is already in riichi.",
+    "farWarning": "{{count}} tile(s) drop you to {{pior}}",
+    "farNoWorse": "Any discard keeps the shanten",
     "declaredRiichi": "{{jogador}} declared riichi",
     "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
     "safety": {
@@ -3935,7 +3937,7 @@
       "sem-yaku": "Tenpai without yaku: only wins with Haitei, Houtei, Rinshan or Chankan",
       "descarta-dora": "Discards dora"
     },
-    "note": "The suggestion weighs efficiency and value, not defense.",
+    "note": "The suggestion weighs efficiency, value and, with discards and riichi marked, defense. It does not know the turn or the score.",
     "apply": "Apply",
     "recommended": "Recommended discard"
   }

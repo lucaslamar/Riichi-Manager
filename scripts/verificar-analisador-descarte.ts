@@ -12,6 +12,7 @@ import {
   calcularShanten,
   IMPOSSIVEL,
   nivelMinimoContraRiichi,
+  pedrasIsoladas,
   segurancaContra,
 } from '../src/dominios/analisador-descarte/logica'
 import { classificarEspera } from '../src/dominios/analisador-descarte/logica/esperas'
@@ -293,6 +294,11 @@ caso('Defesa contra riichi (cap. 6.3): longe do tenpai só sai pedra B ou mais s
   const tenpai = analisarDescartes(entrada('123m 456p 789s 11z 23s 9m'))
   calcularSeguranca(tenpai.opcoes, { mao: pedras('123m 456p 789s 11z 23s 9m'), foraDaMao: [], descartes, emRiichi: ['shimocha'] })
   assert.equal(aplicarDefesa(tenpai.opcoes, ['shimocha']).modo, 'atacar')
+})
+
+caso('Pedras isoladas: sem vizinha a até duas casas no naipe, ou honra sozinha', () => {
+  assert.deepEqual(pedrasIsoladas(pedras('12445m 8m 1p 6p 9p 3s 88s 44z')), ['8m', '1p', '6p', '9p', '3s'])
+  assert.deepEqual(pedrasIsoladas(pedras('135m 7z')), ['7z'])
 })
 
 console.log(`
