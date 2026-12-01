@@ -3852,6 +3852,12 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "helpWhoTitle": "Quién es quién",
+    "helpShimocha": "a tu derecha. Juega justo después de ti y puede hacer chi de tu descarte.",
+    "helpToimen": "frente a ti.",
+    "helpKamicha": "a tu izquierda. Juega justo antes de ti, y solo de su descarte puedes hacer chi.",
+    "helpUseTitle": "Para qué sirve",
+    "helpOthers": "Marca lo que descartó cada uno: esas fichas salen de las que quedan y son 100% seguras contra ese jugador (genbutsu). Las relacionadas también son más seguras (suji).",
     "tie": "Empate",
     "details": "Detallar",
     "explainTieDecided": "Por qué el mejor va por delante: {{motivo}}.",

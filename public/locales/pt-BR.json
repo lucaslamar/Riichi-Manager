@@ -3829,6 +3829,12 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "helpWhoTitle": "Quem é quem",
+    "helpShimocha": "à sua direita. Joga logo depois de você e pode fazer chi do seu descarte.",
+    "helpToimen": "à sua frente.",
+    "helpKamicha": "à sua esquerda. Joga logo antes de você, e só do descarte dele você pode fazer chi.",
+    "helpUseTitle": "Para que serve",
+    "helpOthers": "Marque o que cada um descartou: essas pedras saem das que restam e, contra aquele jogador, são 100% seguras (genbutsu). As pedras a três casas delas também ficam mais seguras (suji).",
     "tie": "Empate",
     "details": "Detalhar",
     "explainTieDecided": "Por que o melhor ficou à frente: {{motivo}}.",

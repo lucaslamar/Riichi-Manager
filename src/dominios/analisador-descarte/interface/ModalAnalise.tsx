@@ -276,7 +276,7 @@ export function ModalAnalise({
           <button
             type="button"
             className="botao-ajuda-analise"
-            aria-expanded={ajudaDescartes}
+            aria-haspopup="dialog"
             aria-label={t('discardAnalyzer.discardsHelp')}
             onClick={() => setAjudaDescartes(!ajudaDescartes)}
           >
@@ -284,12 +284,36 @@ export function ModalAnalise({
           </button>
         </h4>
         {ajudaDescartes && (
-          <ul className="ajuda-descartes">
-            <li>{t('discardAnalyzer.ownDiscardsHint')}</li>
-            <li>{t('discardAnalyzer.riichiHint')}</li>
-            <li>{t('discardAnalyzer.tableHint')}</li>
-            <li>{t('discardAnalyzer.note')}</li>
-          </ul>
+          <Modal
+            titulo={t('discardAnalyzer.discardsHelp')}
+            aoFechar={() => setAjudaDescartes(false)}
+            rotuloFechar={t('discardAnalyzer.close')}
+            tamanho="media"
+            className="modal-ajuda-descartes"
+          >
+            <h5 className="ajuda-descartes-titulo">{t('discardAnalyzer.helpWhoTitle')}</h5>
+            <ul className="ajuda-descartes">
+              <li>
+                <strong>{t('discardAnalyzer.shimocha')}:</strong> {t('discardAnalyzer.helpShimocha')}
+              </li>
+              <li>
+                <strong>{t('discardAnalyzer.toimen')}:</strong> {t('discardAnalyzer.helpToimen')}
+              </li>
+              <li>
+                <strong>{t('discardAnalyzer.kamicha')}:</strong> {t('discardAnalyzer.helpKamicha')}
+              </li>
+              <li>
+                <strong>{t('discardAnalyzer.mesa')}:</strong> {t('discardAnalyzer.tableHint')}
+              </li>
+            </ul>
+            <h5 className="ajuda-descartes-titulo">{t('discardAnalyzer.helpUseTitle')}</h5>
+            <ul className="ajuda-descartes">
+              <li>{t('discardAnalyzer.ownDiscardsHint')}</li>
+              <li>{t('discardAnalyzer.helpOthers')}</li>
+              <li>{t('discardAnalyzer.riichiHint')}</li>
+              <li>{t('discardAnalyzer.note')}</li>
+            </ul>
+          </Modal>
         )}
         <DescartesJogadores
           configuracao={configuracao}

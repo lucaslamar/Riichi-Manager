@@ -3929,6 +3929,12 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "helpWhoTitle": "Kas yra kas",
+    "helpShimocha": "jūsų dešinėje. Žaidžia iškart po jūsų ir gali daryti chi iš jūsų išmetimo.",
+    "helpToimen": "priešais jus.",
+    "helpKamicha": "jūsų kairėje. Žaidžia iškart prieš jus, ir chi galite daryti tik iš jo išmetimo.",
+    "helpUseTitle": "Kam to reikia",
+    "helpOthers": "Pažymėkite, ką kiekvienas išmetė: tie akmenys atimami iš likusių ir prieš tą žaidėją yra 100% saugūs (genbutsu). Susiję akmenys irgi tampa saugesni (suji).",
     "tie": "Lygu",
     "details": "Išsamiau",
     "explainTieDecided": "Kodėl geriausias priekyje: {{motivo}}.",

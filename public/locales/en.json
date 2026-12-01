@@ -3829,6 +3829,12 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "helpWhoTitle": "Who is who",
+    "helpShimocha": "on your right. Plays right after you and can chi your discard.",
+    "helpToimen": "across from you.",
+    "helpKamicha": "on your left. Plays right before you, and you can only chi from their discard.",
+    "helpUseTitle": "What it is for",
+    "helpOthers": "Mark what each one discarded: those tiles leave the remaining count and are 100% safe against that player (genbutsu). Related tiles also get safer (suji).",
     "tie": "Tie",
     "details": "Details",
     "explainTieDecided": "Why the best one is ahead: {{motivo}}.",

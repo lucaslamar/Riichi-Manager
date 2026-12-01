@@ -3785,6 +3785,12 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "helpWhoTitle": "誰が誰か",
+    "helpShimocha": "右隣。自分の次に打ち、自分の捨て牌をチーできる。",
+    "helpToimen": "向かい側。",
+    "helpKamicha": "左隣。自分の直前に打ち、チーできるのはこの人の捨て牌だけ。",
+    "helpUseTitle": "何に使う?",
+    "helpOthers": "各自の捨て牌を入れると、その牌は残り枚数から引かれ、その人に対しては100%安全(現物)。関連する牌も安全寄りになる(筋)。",
     "tie": "同点",
     "details": "詳しく",
     "explainTieDecided": "最善が上の理由:{{motivo}}。",

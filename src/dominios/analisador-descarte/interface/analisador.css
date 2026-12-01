@@ -584,18 +584,18 @@
   inset: -10px;
 }
 
-.botao-ajuda-analise[aria-expanded='true'] {
-  border-color: var(--cor-destaque, #be185d);
-  color: var(--cor-destaque, #be185d);
+.ajuda-descartes-titulo {
+  margin: 0 0 6px;
+  font-size: 14px;
 }
 
 .ajuda-descartes {
   display: grid;
-  gap: 4px;
-  margin: 0 0 10px;
+  gap: 8px;
+  margin: 0 0 16px;
   padding-left: 18px;
-  font-size: 13px;
-  color: var(--texto-apoio, #52606d);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .linha-treze {
