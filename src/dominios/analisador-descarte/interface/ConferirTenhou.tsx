@@ -32,7 +32,7 @@ export function ConferirTenhou({ pedras, temMeld }: { pedras: Pedra[]; temMeld: 
           ?
         </button>
       </h4>
-      <p className="analise-motivo">
+      <p className="analise-motivo piada-tenhou">
         <i className="fas fa-lightbulb" aria-hidden="true" /> {t('discardAnalyzer.tenhouJoke')}
       </p>
       <button type="button" className="btn-conferir-tenhou" disabled={temMeld} onClick={() => setAvisando(true)}>

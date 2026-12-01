@@ -895,3 +895,8 @@
   font-size: 15px;
   line-height: 1.5;
 }
+
+/* A pergunta fica numa linha e a resposta na seguinte (o texto traz a quebra). */
+.piada-tenhou {
+  white-space: pre-line;
+}
