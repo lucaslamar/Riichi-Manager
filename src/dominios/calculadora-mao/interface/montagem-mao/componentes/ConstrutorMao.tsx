@@ -469,6 +469,7 @@ export default function ConstrutorMao({
       {analise.aberta && analiseDisponivel && (
         <ModalAnalise
           mao={mao}
+          configuracao={configuracao}
           atualizarMao={estado.atualizarMao}
           podeSelecionarPedra={estado.podeSelecionarPedra}
           analise={analise}
@@ -586,6 +587,7 @@ export default function ConstrutorMao({
               aoAbrirRegras={contexto === 'montagem' ? aoAbrirRegras : undefined}
               aoAdicionarPedra={adicionarPedra}
               aoFinalizarMao={aoCalcularDireto ? undefined : finalizarMao}
+              modoCompra={maoIncompleta}
               aoCalcularDireto={aoCalcularDireto}
               aoAlternarSelecaoPedraAgari={batidaFixa ? undefined : alternarSelecaoPedraAgari}
               aoEscolherPedraAgariPorCodigo={escolherPedraAgariPorCodigo}

@@ -73,6 +73,8 @@
     "winningTile": "Winning tile",
     "changeWinningTile": "Change winning tile",
     "changeWinningTileShort": "Change win",
+    "changeDrawnTile": "Change drawn tile",
+    "changeDrawnTileShort": "Change draw",
     "selectWinningTile": "Choose {{tile}} as the winning tile",
     "hiddenTile": "hidden tile",
     "removeTile": "Remove {{tile}} from the hand",

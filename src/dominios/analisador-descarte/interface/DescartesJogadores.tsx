@@ -3,13 +3,19 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
+import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
+import type { Acao } from '@/dominios/calculadora-mao/logica/tipos'
+import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import type { Jogador } from '../logica'
 import type { Pedra } from '../logica/tipos'
-import { tecladoDePedras } from './rotulos'
 import type { DescartesOponentes, Oponente } from './useAnaliseDescarte'
 
 const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha', 'mesa']
+const ACAO_DESCARTE: Acao = { tipo: 'descarte' }
+const SEM_DORAS = new Set<string>()
+
 interface PropsDescartesJogadores {
+  configuracao: ConfiguracaoCalculo
   proprios: Pedra[]
   oponentes: DescartesOponentes
   aoMudar: (oponentes: DescartesOponentes) => void
@@ -31,11 +37,10 @@ function agrupar(pedras: Pedra[]) {
  * que abre o teclado e a grade agrupada. Os seus vêm da calculadora; os dos
  * outros ficam só no analisador.
  */
-export function DescartesJogadores({ proprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
+export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState<Oponente | null>(null)
   const lista = OPONENTES.filter((quem) => !(sanma && quem === 'toimen'))
-  const pedras = tecladoDePedras(sanma)
 
   const remover = (quem: Oponente, pedra: Pedra) => {
     const indice = oponentes[quem].indexOf(pedra)
@@ -114,19 +119,13 @@ export function DescartesJogadores({ proprios, oponentes, aoMudar, emRiichi, aoA
             </div>
             {aberto === quem && (
               <div className="editor-descartes-finalizacao">
-                <div className="teclado-descartes" role="group" aria-label={t('discardAnalyzer.addFor', { jogador: nome })}>
-                  {pedras.map((pedra) => (
-                    <button
-                      key={pedra}
-                      type="button"
-                      className="chip-pedra"
-                      aria-label={t('discardAnalyzer.addTile', { tile: nomePedraAcessivel(pedra) })}
-                      onClick={() => adicionar(quem, pedra)}
-                    >
-                      <PedraSvg pedra={pedra} />
-                    </button>
-                  ))}
-                </div>
+                <TecladoContextual
+                  acaoPendente={ACAO_DESCARTE}
+                  configuracao={configuracao}
+                  dorasReais={SEM_DORAS}
+                  podeSelecionarPedra={() => true}
+                  aoAdicionarPedra={(pedra) => adicionar(quem, pedra)}
+                />
                 {grade(descartes, (pedra) => remover(quem, pedra), () => limpar(quem))}
               </div>
             )}

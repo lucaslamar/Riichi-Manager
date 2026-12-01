@@ -72,6 +72,8 @@
     "winningTile": "和了牌",
     "changeWinningTile": "和了牌を変更",
     "changeWinningTileShort": "和了牌変更",
+    "changeDrawnTile": "ツモ牌を変更",
+    "changeDrawnTileShort": "ツモ変更",
     "selectWinningTile": "{{tile}}を和了牌にする",
     "hiddenTile": "伏せ牌",
     "removeTile": "手牌から{{tile}}を外す",

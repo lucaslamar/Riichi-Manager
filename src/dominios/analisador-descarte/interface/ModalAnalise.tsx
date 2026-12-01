@@ -3,15 +3,17 @@ import type { Updater } from 'use-immer'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
-import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
+import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
+import type { Acao } from '@/dominios/calculadora-mao/logica/tipos'
+import { nomePedraAcessivel, proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
+import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/IndicadoresDora'
-import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { PedrasIsoladas } from './AvisoShantenLonge'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
-import { rotuloShanten, tecladoDePedras } from './rotulos'
+import { rotuloShanten } from './rotulos'
 import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
 import type { Jogador } from '../logica'
 import './analisador.css'
@@ -19,21 +21,24 @@ import './analisador.css'
 const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai', 'sanshoku', 'ittsu']
 const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 
+const ACAO_DORA: Acao = { tipo: 'dora' }
+
 interface PropsModalAnalise {
   mao: Mao
+  configuracao: ConfiguracaoCalculo
   analise: EstadoAnaliseDescarte
   atualizarMao: Updater<Mao>
   /** Sem ação pendente, diz se ainda há cópia livre da pedra. */
   podeSelecionarPedra: (pedra: string) => boolean
 }
 
-export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }: PropsModalAnalise) {
+export function ModalAnalise({ mao, configuracao, atualizarMao, podeSelecionarPedra, analise }: PropsModalAnalise) {
   const { t } = useI18n()
   const { resultado, alvo, setAlvo, prioridade, setPrioridade, setAberta } = analise
   const fechar = () => setAberta(false)
   const comparacao = resultado?.comparacaoAlvo
   const [editandoDora, setEditandoDora] = useState(false)
-  const pedrasDoTeclado = tecladoDePedras(!!mao.sanma)
+  const dorasReais = new Set(mao.dora.map((indicador) => proximaDoraIndicada(indicador, !!mao.sanma).replace(/^0/, '5')))
   const alternarRiichi = (quem: Jogador) =>
     analise.setEmRiichi(analise.emRiichi.includes(quem) ? analise.emRiichi.filter((outro) => outro !== quem) : [...analise.emRiichi, quem])
 
@@ -50,6 +55,13 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
         </button>
       }
     >
+      {analise.longe && (
+        <>
+          <h4 className="analise-subtitulo analise-subtitulo-topo">{t('discardAnalyzer.isolated')}</h4>
+          <p className="analise-motivo">{t('discardAnalyzer.isolatedHint', { shanten: rotuloShanten(t, analise.longe.shanten) })}</p>
+          <PedrasIsoladas isoladas={analise.longe.isoladas} />
+        </>
+      )}
       <div className="analise-controles">
         <label className="analise-campo">
           <span>{t('discardAnalyzer.target')}</span>
@@ -89,25 +101,18 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
           aoClicar={() => setEditandoDora(!editandoDora)}
         />
         {editandoDora && (
-          <div className="editor-descartes-finalizacao">
-            <div className="teclado-descartes" role="group" aria-label={t('calculator.doraIndicators')}>
-              {pedrasDoTeclado.map((pedra) => (
-                <button
-                  key={pedra}
-                  type="button"
-                  className="chip-pedra"
-                  aria-label={t('discardAnalyzer.addTile', { tile: nomePedraAcessivel(pedra) })}
-                  disabled={mao.dora.length >= 10 || !podeSelecionarPedra(pedra)}
-                  onClick={() =>
-                    atualizarMao((rascunho) => {
-                      rascunho.dora.push(pedra)
-                    })
-                  }
-                >
-                  <PedraSvg pedra={pedra} />
-                </button>
-              ))}
-            </div>
+          <div className="painel-contextual-finalizacao">
+            <TecladoContextual
+              acaoPendente={ACAO_DORA}
+              configuracao={configuracao}
+              dorasReais={dorasReais}
+              podeSelecionarPedra={(pedra) => mao.dora.length < 10 && podeSelecionarPedra(pedra)}
+              aoAdicionarPedra={(pedra) =>
+                atualizarMao((rascunho) => {
+                  rascunho.dora.push(pedra)
+                })
+              }
+            />
           </div>
         )}
         <IndicadoresDora
@@ -124,6 +129,7 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
 
       <h4 className="analise-subtitulo">{t('discardAnalyzer.discards')}</h4>
       <DescartesJogadores
+        configuracao={configuracao}
         proprios={mao.descartes}
         oponentes={analise.descartesOponentes}
         aoMudar={analise.setDescartesOponentes}
@@ -132,13 +138,6 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
         sanma={!!mao.sanma}
       />
 
-      {analise.longe && (
-        <>
-          <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
-          <p className="analise-motivo">{t('discardAnalyzer.isolatedHint', { shanten: rotuloShanten(t, analise.longe.shanten) })}</p>
-          <PedrasIsoladas isoladas={analise.longe.isoladas} />
-        </>
-      )}
       {resultado && (
         <>
           <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>

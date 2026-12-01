@@ -74,6 +74,8 @@
     "winningTile": "Victoria",
     "changeWinningTile": "Cambiar ficha ganadora",
     "changeWinningTileShort": "Cambiar ganadora",
+    "changeDrawnTile": "Cambiar ficha robada",
+    "changeDrawnTileShort": "Cambiar robo",
     "selectWinningTile": "Elegir {{tile}} como ficha ganadora",
     "hiddenTile": "ficha oculta",
     "removeTile": "Quitar {{tile}} de la mano",

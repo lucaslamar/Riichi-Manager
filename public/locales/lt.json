@@ -75,6 +75,8 @@
     "winningTile": "Laimėjimo akmuo",
     "changeWinningTile": "Keisti laimėjimo akmenį",
     "changeWinningTileShort": "Keisti laimėjimą",
+    "changeDrawnTile": "Keisti ištrauktą akmenį",
+    "changeDrawnTileShort": "Keisti traukimą",
     "selectWinningTile": "Pasirinkti {{tile}} kaip laimėjimo akmenį",
     "hiddenTile": "paslėptas akmuo",
     "removeTile": "Pašalinti {{tile}} iš rankos",

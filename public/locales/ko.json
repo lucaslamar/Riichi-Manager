@@ -72,6 +72,8 @@
     "winningTile": "화료패",
     "changeWinningTile": "화료패 바꾸기",
     "changeWinningTileShort": "화료패 변경",
+    "changeDrawnTile": "쯔모패 변경",
+    "changeDrawnTileShort": "쯔모 변경",
     "selectWinningTile": "{{tile}}을(를) 화료패로 선택",
     "hiddenTile": "뒤집힌 패",
     "removeTile": "손패에서 {{tile}} 빼기",

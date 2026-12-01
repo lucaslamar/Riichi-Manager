@@ -72,6 +72,8 @@
     "winningTile": "和牌张",
     "changeWinningTile": "更换和牌张",
     "changeWinningTileShort": "换和牌张",
+    "changeDrawnTile": "更改摸牌",
+    "changeDrawnTileShort": "改摸牌",
     "selectWinningTile": "选择{{tile}}为和牌张",
     "hiddenTile": "暗牌",
     "removeTile": "从手牌移除{{tile}}",

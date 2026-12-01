@@ -229,6 +229,10 @@
   margin: 16px 0 8px;
 }
 
+.analise-subtitulo-topo {
+  margin-top: 0;
+}
+
 .descartes-jogadores {
   display: grid;
   gap: 10px;
@@ -250,20 +254,6 @@
 
 .descartes-dica {
   margin: 0;
-}
-
-.teclado-descartes {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 4px;
-  margin-top: 6px;
-}
-
-.teclado-descartes .chip-pedra {
-  width: auto;
-  height: auto;
-  min-height: 44px;
-  padding: 2px;
 }
 
 .analise-riichi {

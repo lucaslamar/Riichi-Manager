@@ -73,6 +73,8 @@
     "winningTile": "Batida",
     "changeWinningTile": "Mudar pedra da batida",
     "changeWinningTileShort": "Mudar batida",
+    "changeDrawnTile": "Mudar pedra da compra",
+    "changeDrawnTileShort": "Mudar compra",
     "selectWinningTile": "Escolher {{tile}} como pedra da batida",
     "hiddenTile": "pedra oculta",
     "removeTile": "Remover {{tile}} da mão",

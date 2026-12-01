@@ -55,6 +55,8 @@ interface PropsTecladoPedras {
   aoAbrirRegras?: () => void
   aoAdicionarPedra: (pedra: CodigoPedra) => void
   aoFinalizarMao?: () => void
+  /** Mão de 14 pedras que não fecha (analisador): a 14ª é compra, não batida, e não há o que finalizar. */
+  modoCompra?: boolean
   aoCalcularDireto?: () => void
   aoAlternarSelecaoPedraAgari?: () => void
   aoEscolherPedraAgariPorCodigo?: (pedra: CodigoPedra) => void
@@ -90,6 +92,7 @@ export function TecladoPedras({
   aoAbrirRegras,
   aoAdicionarPedra,
   aoFinalizarMao,
+  modoCompra = false,
   aoCalcularDireto,
   aoAlternarSelecaoPedraAgari,
   aoEscolherPedraAgariPorCodigo,
@@ -430,15 +433,19 @@ export function TecladoPedras({
             <button
               className={`botao-mudar-batida-teclado ${selecionandoPedraAgari ? 'ativo' : ''}`}
               type="button"
-              aria-label={t('calculator.changeWinningTile')}
+              aria-label={t(modoCompra ? 'calculator.changeDrawnTile' : 'calculator.changeWinningTile')}
               aria-pressed={selecionandoPedraAgari}
               onClick={aoAlternarSelecaoPedraAgari}
             >
-              <span className="texto-batida-completo">{t('calculator.changeWinningTile')}</span>
-              <span className="texto-batida-curto">{t('calculator.changeWinningTileShort')}</span>
+              <span className="texto-batida-completo">
+                {t(modoCompra ? 'calculator.changeDrawnTile' : 'calculator.changeWinningTile')}
+              </span>
+              <span className="texto-batida-curto">
+                {t(modoCompra ? 'calculator.changeDrawnTileShort' : 'calculator.changeWinningTileShort')}
+              </span>
             </button>
           )}
-          {aoCalcularDireto ? (
+          {modoCompra ? null : aoCalcularDireto ? (
             <button
               className="botao-finalizar-mao-teclado"
               type="button"
