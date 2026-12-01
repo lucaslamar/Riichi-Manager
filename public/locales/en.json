@@ -3823,5 +3823,70 @@
     "translation": "Translation: {{names}}.",
     "layout": "Layout: {{names}}.",
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
+  },
+  "discardAnalyzer": {
+    "open": "Analyze discard",
+    "title": "Discard analysis",
+    "close": "Close",
+    "shanten": "{{n}}-shanten",
+    "perfectShanten": "perfect {{n}}-shanten",
+    "tenpai": "Tenpai",
+    "impossible": "impossible",
+    "bestDiscard": "Best discard",
+    "openDetails": "Open the discard analysis",
+    "wait": "{{forma}} wait",
+    "bestWaitAhead": "Possible wait: {{forma}}",
+    "forms": {
+      "ryanmen": "Ryanmen",
+      "kanchan": "Kanchan",
+      "penchan": "Penchan",
+      "shanpon": "Shanpon",
+      "tanki": "Tanki",
+      "multipla": "Multi-sided"
+    },
+    "target": "Aim for",
+    "targets": {
+      "eficiencia": "Efficiency",
+      "honitsu": "Hon'itsu",
+      "chinitsu": "Chin'itsu",
+      "tanyao": "Tan'yao",
+      "chiitoitsu": "Chiitoitsu",
+      "toitoi": "Toitoi",
+      "yakuhai": "Yakuhai"
+    },
+    "suits": {
+      "m": "Man",
+      "p": "Pin",
+      "s": "Sou"
+    },
+    "priority": "Priority",
+    "speed": "Speed",
+    "value": "Value",
+    "dora": "Dora",
+    "noDora": "No indicator set",
+    "editDora": "Edit dora",
+    "discards": "Discards",
+    "you": "You",
+    "shimocha": "Shimocha",
+    "toimen": "Toimen",
+    "kamicha": "Kamicha",
+    "add": "Add",
+    "addFor": "Add a discard for {{jogador}}",
+    "addTile": "Add {{tile}}",
+    "removeTile": "Remove {{tile}}",
+    "noDiscards": "No discards",
+    "ownDiscardsHint": "Yours come from the calculator (Discards).",
+    "tiles": "{{count}} tiles",
+    "options": "Suggested discards",
+    "best": "best",
+    "comparison": "Efficiency: {{eficiencia}} · {{alvo}}: {{shanten}}",
+    "warnings": {
+      "furiten": "Furiten: the wait is in your discards",
+      "sem-yaku": "Tenpai without yaku: only wins with Haitei, Houtei, Rinshan or Chankan",
+      "descarta-dora": "Discards dora"
+    },
+    "note": "The suggestion weighs efficiency and value, not defense.",
+    "apply": "Apply",
+    "recommended": "Recommended discard"
   }
 }

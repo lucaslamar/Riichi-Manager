@@ -1,0 +1,287 @@
+/* Analisador de descarte: brilho na pedra recomendada, linha de status e folha. */
+
+/* Verde, diferente do selo vermelho da Batida. Os dois podem aparecer juntos. */
+.pedra-mao.recomendado-descarte {
+  outline: 3px solid var(--cor-sucesso, #1a7f37);
+  outline-offset: 1px;
+  box-shadow: 0 0 10px rgba(26, 127, 55, 0.55);
+  border-radius: 8px;
+}
+
+.linha-status-descarte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--cor-sucesso, #1a7f37);
+  border-radius: 10px;
+  background: var(--cor-superficie, #ffffff);
+  color: var(--cor-texto, #102a43);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.linha-status-descarte:focus-visible {
+  outline: 3px solid var(--cor-primario, #1565c0);
+  outline-offset: 2px;
+}
+
+.linha-status-descarte-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.linha-status-descarte-pedra {
+  flex: none;
+  width: 28px;
+}
+
+.linha-status-descarte-pedra .tile-img,
+.opcao-descarte-pedra .tile-img,
+.pedra-ukeire .tile-img,
+.descartes-jogadores .tile-img,
+.analise-dora .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mesmo tamanho dos ícones vizinhos (base da lixeira), na cor primária. A área
+   de toque cresce por fora até 44px sem mudar o cabeçalho. */
+.acoes-cabecalho-mao .btn-analise-descarte {
+  position: relative;
+  color: var(--cor-primario, #155b98);
+}
+
+.acoes-cabecalho-mao .btn-analise-descarte::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.acoes-cabecalho-mao .btn-analise-descarte:hover {
+  border-color: var(--cor-primario-borda, #bfdbfe);
+  background: var(--cor-primario-suave, #eff6ff);
+}
+
+/* Folha: embaixo no celular, diálogo de até 520px a partir de 768px. */
+.modal-analise-descarte {
+  max-height: 85dvh;
+}
+
+@media (min-width: 768px) {
+  .modal-analise-descarte {
+    max-width: 520px;
+  }
+}
+
+.analise-controles {
+  display: grid;
+  gap: 12px;
+}
+
+.analise-campo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.analise-campo > span:first-child {
+  min-width: 96px;
+  font-weight: 600;
+}
+
+.analise-campo select {
+  min-height: 44px;
+  flex: 1;
+}
+
+.analise-segmentado {
+  display: inline-flex;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.analise-segmentado button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.analise-segmentado button.ativo {
+  background: var(--cor-primario, #1565c0);
+  color: var(--cor-sobre-primario, #ffffff);
+}
+
+.analise-dora-pedras,
+.analise-dora-par {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.analise-dora-par .chip-pedra {
+  width: 28px;
+}
+
+.btn-editar-dora,
+.btn-adicionar-descarte {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--cor-primario, #1565c0);
+  cursor: pointer;
+}
+
+.analise-subtitulo {
+  margin: 16px 0 8px;
+}
+
+.descartes-jogadores {
+  display: grid;
+  gap: 6px;
+}
+
+.descartes-jogador-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.descartes-jogador-nome {
+  min-width: 80px;
+  font-weight: 600;
+}
+
+.descartes-jogador-pedras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  flex: 1;
+}
+
+.descartes-jogador-pedras .chip-pedra {
+  width: 26px;
+  padding: 0;
+}
+
+.descartes-vazio,
+.descartes-dica {
+  color: var(--texto-apoio, #52606d);
+  font-size: 13px;
+}
+
+.descartes-dica {
+  margin: 0;
+}
+
+.teclado-descartes {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.teclado-descartes .chip-pedra {
+  min-height: 44px;
+  padding: 2px;
+}
+
+.analise-comparacao {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.lista-opcoes-descarte {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcao-descarte {
+  padding: 8px 10px;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  border-radius: 10px;
+}
+
+.opcao-descarte.melhor {
+  border-color: var(--cor-sucesso, #1a7f37);
+}
+
+.opcao-descarte-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcao-descarte-pedra {
+  flex: none;
+  width: 32px;
+}
+
+.opcao-descarte-resumo {
+  flex: 1;
+  font-size: 15px;
+}
+
+.opcao-descarte-selo {
+  color: var(--cor-sucesso, #1a7f37);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opcao-descarte-ukeire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.pedra-ukeire {
+  position: relative;
+  width: 28px;
+}
+
+.pedra-ukeire.esgotada {
+  opacity: 0.4;
+}
+
+.pedra-ukeire-restantes {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aviso-descarte {
+  margin: 6px 0 0;
+  color: var(--texto-aviso, #8a4b00);
+  font-size: 14px;
+}
+
+.analise-nota {
+  margin: 16px 0 0;
+  color: var(--texto-apoio, #52606d);
+  font-size: 13px;
+}
+
+.btn-aplicar-analise {
+  width: 100%;
+  min-height: 44px;
+}

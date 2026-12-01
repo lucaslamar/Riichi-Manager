@@ -3923,5 +3923,70 @@
     "translation": "Vertimas: {{names}}.",
     "layout": "Maketavimas: {{names}}.",
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
+  },
+  "discardAnalyzer": {
+    "open": "Analizuoti metimą",
+    "title": "Metimo analizė",
+    "close": "Uždaryti",
+    "shanten": "{{n}}-shanten",
+    "perfectShanten": "tobulas {{n}}-shanten",
+    "tenpai": "Tenpai",
+    "impossible": "neįmanoma",
+    "bestDiscard": "Geriausias metimas",
+    "openDetails": "Atidaryti metimo analizę",
+    "wait": "Laukimas: {{forma}}",
+    "bestWaitAhead": "Galimas laukimas: {{forma}}",
+    "forms": {
+      "ryanmen": "Ryanmen",
+      "kanchan": "Kanchan",
+      "penchan": "Penchan",
+      "shanpon": "Shanpon",
+      "tanki": "Tanki",
+      "multipla": "Daugiapusis"
+    },
+    "target": "Siekti",
+    "targets": {
+      "eficiencia": "Efektyvumas",
+      "honitsu": "Hon'itsu",
+      "chinitsu": "Chin'itsu",
+      "tanyao": "Tan'yao",
+      "chiitoitsu": "Chiitoitsu",
+      "toitoi": "Toitoi",
+      "yakuhai": "Yakuhai"
+    },
+    "suits": {
+      "m": "Man",
+      "p": "Pin",
+      "s": "Sou"
+    },
+    "priority": "Prioritetas",
+    "speed": "Greitis",
+    "value": "Vertė",
+    "dora": "Dora",
+    "noDora": "Nėra pažymėto indikatoriaus",
+    "editDora": "Keisti dorą",
+    "discards": "Išmesti akmenys",
+    "you": "Jūs",
+    "shimocha": "Shimocha",
+    "toimen": "Toimen",
+    "kamicha": "Kamicha",
+    "add": "Pridėti",
+    "addFor": "Pridėti {{jogador}} metimą",
+    "addTile": "Pridėti {{tile}}",
+    "removeTile": "Pašalinti {{tile}}",
+    "noDiscards": "Metimų nėra",
+    "ownDiscardsHint": "Jūsų metimai imami iš skaičiuoklės (Išmesti akmenys).",
+    "tiles": "akmenų: {{count}}",
+    "options": "Siūlomi metimai",
+    "best": "geriausias",
+    "comparison": "Efektyvumas: {{eficiencia}} · {{alvo}}: {{shanten}}",
+    "warnings": {
+      "furiten": "Furiten: laukiamas akmuo yra jūsų metimuose",
+      "sem-yaku": "Tenpai be yaku: laimi tik su Haitei, Houtei, Rinshan arba Chankan",
+      "descarta-dora": "Išmeta dorą"
+    },
+    "note": "Pasiūlymas vertina efektyvumą ir vertę, ne gynybą.",
+    "apply": "Taikyti",
+    "recommended": "Siūlomas metimas"
   }
 }

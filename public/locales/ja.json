@@ -3779,5 +3779,70 @@
     "translation": "翻訳：{{names}}",
     "layout": "組版：{{names}}",
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
+  },
+  "discardAnalyzer": {
+    "open": "打牌を分析",
+    "title": "打牌分析",
+    "close": "閉じる",
+    "shanten": "{{n}}シャンテン",
+    "perfectShanten": "完全{{n}}シャンテン",
+    "tenpai": "聴牌",
+    "impossible": "不可能",
+    "bestDiscard": "最善の打牌",
+    "openDetails": "打牌分析を開く",
+    "wait": "{{forma}}待ち",
+    "bestWaitAhead": "{{forma}}になれる",
+    "forms": {
+      "ryanmen": "両面",
+      "kanchan": "嵌張",
+      "penchan": "辺張",
+      "shanpon": "双碰",
+      "tanki": "単騎",
+      "multipla": "多面"
+    },
+    "target": "狙い",
+    "targets": {
+      "eficiencia": "牌効率",
+      "honitsu": "混一色",
+      "chinitsu": "清一色",
+      "tanyao": "断么九",
+      "chiitoitsu": "七対子",
+      "toitoi": "対々和",
+      "yakuhai": "役牌"
+    },
+    "suits": {
+      "m": "萬子",
+      "p": "筒子",
+      "s": "索子"
+    },
+    "priority": "優先",
+    "speed": "速度",
+    "value": "打点",
+    "dora": "ドラ",
+    "noDora": "表示牌なし",
+    "editDora": "ドラを編集",
+    "discards": "捨て牌",
+    "you": "自分",
+    "shimocha": "下家",
+    "toimen": "対面",
+    "kamicha": "上家",
+    "add": "追加",
+    "addFor": "{{jogador}}の捨て牌を追加",
+    "addTile": "{{tile}}を追加",
+    "removeTile": "{{tile}}を外す",
+    "noDiscards": "捨て牌なし",
+    "ownDiscardsHint": "自分の捨て牌は計算機（捨て牌）から。",
+    "tiles": "{{count}}枚",
+    "options": "おすすめの打牌",
+    "best": "最善",
+    "comparison": "牌効率: {{eficiencia}} · {{alvo}}: {{shanten}}",
+    "warnings": {
+      "furiten": "フリテン: 待ちが自分の捨て牌にあります",
+      "sem-yaku": "役なし聴牌: 海底・河底・嶺上・槍槓でしか和了れません",
+      "descarta-dora": "ドラを切る"
+    },
+    "note": "効率と打点を考えた提案で、守備は考えていません。",
+    "apply": "適用",
+    "recommended": "おすすめの打牌"
   }
 }

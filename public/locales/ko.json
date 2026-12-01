@@ -3779,5 +3779,70 @@
     "translation": "번역: {{names}}",
     "layout": "편집 디자인: {{names}}",
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
+  },
+  "discardAnalyzer": {
+    "open": "버림패 분석",
+    "title": "버림패 분석",
+    "close": "닫기",
+    "shanten": "{{n}}샨텐",
+    "perfectShanten": "완전 {{n}}샨텐",
+    "tenpai": "텐파이",
+    "impossible": "불가능",
+    "bestDiscard": "최선의 버림패",
+    "openDetails": "버림패 분석 열기",
+    "wait": "{{forma}} 대기",
+    "bestWaitAhead": "{{forma}}까지 가능",
+    "forms": {
+      "ryanmen": "양면",
+      "kanchan": "간짱",
+      "penchan": "변짱",
+      "shanpon": "샤보",
+      "tanki": "단기",
+      "multipla": "다면"
+    },
+    "target": "목표",
+    "targets": {
+      "eficiencia": "효율",
+      "honitsu": "혼일색",
+      "chinitsu": "청일색",
+      "tanyao": "탕야오",
+      "chiitoitsu": "치또이츠",
+      "toitoi": "또이또이",
+      "yakuhai": "역패"
+    },
+    "suits": {
+      "m": "만수",
+      "p": "통수",
+      "s": "삭수"
+    },
+    "priority": "우선순위",
+    "speed": "속도",
+    "value": "점수",
+    "dora": "도라",
+    "noDora": "표시패 없음",
+    "editDora": "도라 수정",
+    "discards": "버림패",
+    "you": "나",
+    "shimocha": "하가",
+    "toimen": "대면",
+    "kamicha": "상가",
+    "add": "추가",
+    "addFor": "{{jogador}}의 버림패 추가",
+    "addTile": "{{tile}} 추가",
+    "removeTile": "{{tile}} 빼기",
+    "noDiscards": "버림패 없음",
+    "ownDiscardsHint": "내 버림패는 계산기(버림패)에서 가져와요.",
+    "tiles": "{{count}}장",
+    "options": "추천 버림패",
+    "best": "최선",
+    "comparison": "효율: {{eficiencia}} · {{alvo}}: {{shanten}}",
+    "warnings": {
+      "furiten": "후리텐: 대기패가 내 버림패에 있어요",
+      "sem-yaku": "역 없는 텐파이: 해저·하저·영상·창깡으로만 화료",
+      "descarta-dora": "도라를 버림"
+    },
+    "note": "효율과 점수만 고려하고 수비는 고려하지 않아요.",
+    "apply": "적용",
+    "recommended": "추천 버림패"
   }
 }

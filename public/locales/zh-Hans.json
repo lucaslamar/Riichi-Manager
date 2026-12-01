@@ -3779,5 +3779,70 @@
     "translation": "翻译：{{names}}",
     "layout": "排版：{{names}}",
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
+  },
+  "discardAnalyzer": {
+    "open": "分析打牌",
+    "title": "打牌分析",
+    "close": "关闭",
+    "shanten": "{{n}}向听",
+    "perfectShanten": "完全{{n}}向听",
+    "tenpai": "听牌",
+    "impossible": "不可能",
+    "bestDiscard": "最佳打牌",
+    "openDetails": "打开打牌分析",
+    "wait": "{{forma}}听",
+    "bestWaitAhead": "可以变成{{forma}}",
+    "forms": {
+      "ryanmen": "两面",
+      "kanchan": "嵌张",
+      "penchan": "边张",
+      "shanpon": "双碰",
+      "tanki": "单骑",
+      "multipla": "多面"
+    },
+    "target": "目标",
+    "targets": {
+      "eficiencia": "牌效率",
+      "honitsu": "混一色",
+      "chinitsu": "清一色",
+      "tanyao": "断幺九",
+      "chiitoitsu": "七对子",
+      "toitoi": "对对和",
+      "yakuhai": "役牌"
+    },
+    "suits": {
+      "m": "万子",
+      "p": "筒子",
+      "s": "索子"
+    },
+    "priority": "优先",
+    "speed": "速度",
+    "value": "打点",
+    "dora": "宝牌",
+    "noDora": "未选择指示牌",
+    "editDora": "编辑宝牌",
+    "discards": "舍牌",
+    "you": "自己",
+    "shimocha": "下家",
+    "toimen": "对家",
+    "kamicha": "上家",
+    "add": "添加",
+    "addFor": "添加{{jogador}}的舍牌",
+    "addTile": "添加{{tile}}",
+    "removeTile": "移除{{tile}}",
+    "noDiscards": "没有舍牌",
+    "ownDiscardsHint": "自己的舍牌来自计算器（舍牌）。",
+    "tiles": "{{count}}张",
+    "options": "建议打牌",
+    "best": "最佳",
+    "comparison": "牌效率：{{eficiencia}} · {{alvo}}：{{shanten}}",
+    "warnings": {
+      "furiten": "振听：听的牌在自己的舍牌里",
+      "sem-yaku": "无役听牌：只能靠海底、河底、岭上或抢杠和牌",
+      "descarta-dora": "打出宝牌"
+    },
+    "note": "建议只考虑效率和打点，不考虑防守。",
+    "apply": "应用",
+    "recommended": "建议打牌"
   }
 }

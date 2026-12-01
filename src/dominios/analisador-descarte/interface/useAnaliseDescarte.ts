@@ -1,0 +1,73 @@
+import { useDeferredValue, useMemo, useState } from 'react'
+import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
+import { calcularEsperasPossiveis } from '@/dominios/calculadora-mao/logica/esperas'
+import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
+import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
+import { analisarDescartes } from '../logica'
+import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
+
+export type Oponente = 'shimocha' | 'toimen' | 'kamicha'
+export type DescartesOponentes = Record<Oponente, Pedra[]>
+
+const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [] }
+/** Quantas opções do topo ganham a conferência de yaku (usa a calculadora, mais lenta). */
+const OPCOES_CONFERIDAS = 5
+
+/**
+ * Lê a mão da calculadora sem mudar nada nela. Os descartes dos outros
+ * jogadores, o alvo e a prioridade são estado só do analisador.
+ */
+export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, ativo: boolean) {
+  const [alvo, setAlvo] = useState<AlvoYaku>('eficiencia')
+  const [prioridade, setPrioridade] = useState<Prioridade>('velocidade')
+  const [descartesOponentes, setDescartesOponentes] = useState<DescartesOponentes>(SEM_DESCARTES)
+  const [aberta, setAberta] = useState(false)
+  const maoAdiada = useDeferredValue(mao)
+
+  const resultado = useMemo<ResultadoAnalise | null>(() => {
+    if (!ativo || maoAdiada.agariMeld) return null
+    if (maoAdiada.pedras.length !== 14 - 3 * maoAdiada.melds.length) return null
+    const sanma = !!maoAdiada.sanma
+    const analise = analisarDescartes({
+      mao: maoAdiada.pedras,
+      melds: maoAdiada.melds.map((meld) => ({ pedras: meld.pedras, sequencia: meld.tipo === 'chii' })),
+      indicadoresDora: maoAdiada.dora,
+      doras: maoAdiada.dora.map((indicador) => proximaDoraIndicada(indicador, sanma)),
+      descartesProprios: maoAdiada.descartes,
+      descartesOutros: Object.values(descartesOponentes).flat(),
+      pedrasValor: ['5z', '6z', '7z', `${maoAdiada.ventoRodada}z`, `${maoAdiada.ventoAssento}z`],
+      alvo,
+      prioridade,
+      sanma,
+    })
+    const aberta = maoAdiada.melds.some((meld) => meld.tipo !== 'kanFechado')
+    if (aberta) {
+      for (const opcao of analise.opcoes.slice(0, OPCOES_CONFERIDAS)) {
+        if (!opcao.espera) continue
+        const indice = maoAdiada.pedras.indexOf(opcao.pedra)
+        const pedras = maoAdiada.pedras.filter((_, i) => i !== indice)
+        const esperas = calcularEsperasPossiveis({ ...maoAdiada, pedras, indiceAgari: -1, agariMeld: null }, configuracao, 13)
+        if (esperas.length > 0 && esperas.every((espera) => espera.semYaku)) opcao.avisos.push('sem-yaku')
+      }
+    }
+    return analise
+  }, [ativo, maoAdiada, configuracao, descartesOponentes, alvo, prioridade])
+
+  const melhor = resultado?.opcoes[0]
+  const indiceRecomendado = melhor ? mao.pedras.indexOf(melhor.pedra) : -1
+
+  return {
+    resultado: resultado && resultado.shantenAtual >= 0 ? resultado : null,
+    indiceRecomendado,
+    alvo,
+    setAlvo,
+    prioridade,
+    setPrioridade,
+    descartesOponentes,
+    setDescartesOponentes,
+    aberta,
+    setAberta,
+  }
+}
+
+export type EstadoAnaliseDescarte = ReturnType<typeof useAnaliseDescarte>

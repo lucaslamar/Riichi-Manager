@@ -3846,5 +3846,70 @@
     "translation": "Traducción: {{names}}.",
     "layout": "Maquetación: {{names}}.",
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
+  },
+  "discardAnalyzer": {
+    "open": "Analizar descarte",
+    "title": "Análisis de descarte",
+    "close": "Cerrar",
+    "shanten": "{{n}}-shanten",
+    "perfectShanten": "{{n}}-shanten perfecto",
+    "tenpai": "Tenpai",
+    "impossible": "imposible",
+    "bestDiscard": "Mejor descarte",
+    "openDetails": "Abrir el análisis de descarte",
+    "wait": "Espera {{forma}}",
+    "bestWaitAhead": "Espera posible: {{forma}}",
+    "forms": {
+      "ryanmen": "Ryanmen",
+      "kanchan": "Kanchan",
+      "penchan": "Penchan",
+      "shanpon": "Shanpon",
+      "tanki": "Tanki",
+      "multipla": "Múltiple"
+    },
+    "target": "Apuntar a",
+    "targets": {
+      "eficiencia": "Eficiencia",
+      "honitsu": "Hon'itsu",
+      "chinitsu": "Chin'itsu",
+      "tanyao": "Tan'yao",
+      "chiitoitsu": "Chiitoitsu",
+      "toitoi": "Toitoi",
+      "yakuhai": "Yakuhai"
+    },
+    "suits": {
+      "m": "Man",
+      "p": "Pin",
+      "s": "Sou"
+    },
+    "priority": "Prioridad",
+    "speed": "Velocidad",
+    "value": "Valor",
+    "dora": "Dora",
+    "noDora": "Ningún indicador marcado",
+    "editDora": "Editar dora",
+    "discards": "Descartes",
+    "you": "Tú",
+    "shimocha": "Shimocha",
+    "toimen": "Toimen",
+    "kamicha": "Kamicha",
+    "add": "Añadir",
+    "addFor": "Añadir descarte de {{jogador}}",
+    "addTile": "Añadir {{tile}}",
+    "removeTile": "Quitar {{tile}}",
+    "noDiscards": "Sin descartes",
+    "ownDiscardsHint": "Los tuyos vienen de la calculadora (Descartes).",
+    "tiles": "{{count}} fichas",
+    "options": "Descartes sugeridos",
+    "best": "mejor",
+    "comparison": "Eficiencia: {{eficiencia}} · {{alvo}}: {{shanten}}",
+    "warnings": {
+      "furiten": "Furiten: la espera está en tus descartes",
+      "sem-yaku": "Tenpai sin yaku: solo gana con Haitei, Houtei, Rinshan o Chankan",
+      "descarta-dora": "Descarta dora"
+    },
+    "note": "La sugerencia considera eficiencia y valor, no defensa.",
+    "apply": "Aplicar",
+    "recommended": "Descarte recomendado"
   }
 }
