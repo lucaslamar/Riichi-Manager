@@ -1725,10 +1725,7 @@
       "clearHelp": "Quita jugadores, puntos y WO de esta pantalla. Las reglas y lo guardado se conservan.",
       "clearHelpSeated": "Quita puntos, WO y retrasos de esta pantalla. Los jugadores del sorteo se conservan.",
       "tapHint": "Toca para registrar jugadores y puntos. Mantén pulsado para cambiar el jugador.",
-      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador.",
-      "swapPlayer": "Cambiar jugador",
-      "clearSeat": "Vaciar asiento",
-      "tapHintPc": "Haz clic en un asiento para elegir al jugador y anotar los puntos. Usa ⋯ para cambiar o vaciar."
+      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador."
     },
     "listFilters": {
       "search": "Buscar mesas, encuentros y torneos",
@@ -2202,8 +2199,7 @@
       "hundred": "Dos ceros",
       "sumOk": "La suma cuadra",
       "sumShort": "Faltan {{points}}",
-      "sumOver": "Sobran {{points}}",
-      "swapHintPc": "Haz clic en un asiento para anotar los puntos. Usa ⋯ para cambiar el jugador."
+      "sumOver": "Sobran {{points}}"
     },
     "positionChange": {
       "up": {

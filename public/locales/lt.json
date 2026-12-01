@@ -1762,10 +1762,7 @@
       "clearHelp": "Pašalina žaidėjus, taškus ir WO iš šio ekrano. Taisyklės ir išsaugoti duomenys lieka.",
       "clearHelpSeated": "Pašalina taškus, WO ir vėlavimus. Ištraukti žaidėjai lieka.",
       "tapHint": "Bakstelėkite žaidėjams ir taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
-      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
-      "swapPlayer": "Pakeisti žaidėją",
-      "clearSeat": "Išvalyti vietą",
-      "tapHintPc": "Spustelėkite vietą, kad pasirinktumėte žaidėją ir įvestumėte taškus. ⋯ – pakeisti arba išvalyti."
+      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją."
     },
     "listFilters": {
       "search": "Ieškoti stalų, susitikimų ir turnyrų",
@@ -2255,8 +2252,7 @@
       "hundred": "Du nuliai",
       "sumOk": "Suma sutampa",
       "sumShort": "Trūksta {{points}}",
-      "sumOver": "Viršija {{points}}",
-      "swapHintPc": "Spustelėkite vietą, kad įvestumėte taškus. ⋯ – pakeisti žaidėją."
+      "sumOver": "Viršija {{points}}"
     },
     "positionChange": {
       "up": {

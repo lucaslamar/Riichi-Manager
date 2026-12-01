@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
@@ -64,7 +64,6 @@ import {
 import '../config-mesa.css'
 
 const LUGARES = [0, 1, 2, 3] as const
-const CHAVE_DICA_DISPENSADA = 'riichi-manager-dica-registrar-dispensada'
 /** Campo completo: "-" sozinho (ainda digitando) não conta. Negativos entram na soma. */
 const pontosValidos = (texto: string) => lerPontos(texto) !== null
 
@@ -411,30 +410,6 @@ export default function RegistrarFinalizada({
   /** Torneio e mesa sorteada: quem senta vem do sorteio e fica. */
   const lugaresDoSorteio = !!(torneio || encontro || mesaMcr)
   const comMouse = useMediaQuery('(hover: hover) and (pointer: fine)')
-  // PC com mouse: mesa em cruz, menu ⋯ em cada lugar e dica que dá para dispensar.
-  const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const [menuLugar, setMenuLugar] = useState<number | null>(null)
-  const [dicaDispensada, setDicaDispensada] = useState(() => armazenamentoLocal.ler(CHAVE_DICA_DISPENSADA) === '1')
-  // Menu ⋯: fecha com Esc ou com clique fora dele.
-  useEffect(() => {
-    if (menuLugar === null) return
-    const fechar = (evento: Event) => {
-      if (evento instanceof KeyboardEvent ? evento.key === 'Escape' : !(evento.target as Element).closest('.fin-assento-menu, .fin-assento-mais'))
-        setMenuLugar(null)
-    }
-    document.addEventListener('keydown', fechar)
-    document.addEventListener('pointerdown', fechar)
-    return () => {
-      document.removeEventListener('keydown', fechar)
-      document.removeEventListener('pointerdown', fechar)
-    }
-  }, [menuLugar])
-  /** Colocação em tempo real: 1 + quantos têm mais pontos (empate divide o lugar). */
-  const colocacaoDe = (lugar: number) => {
-    const valor = lerPontos(pontos[lugar])
-    if (valor === null) return null
-    return 1 + pontos.filter((texto) => (lerPontos(texto) ?? -Infinity) > valor).length
-  }
   const temAlgo =
     pontos.some(Boolean) ||
     cadeirasQueSairam.length > 0 ||
@@ -459,21 +434,6 @@ export default function RegistrarFinalizada({
   }
   const resumoTobi = t(tobi ? 'tableConfig.negative.summaryEnds' : 'tableConfig.negative.summaryGoesOn')
   const negativado = pontos.some((texto) => (lerPontos(texto) ?? 0) < 0)
-
-  /** Menu ⋯ do PC (fora do sorteio): o lugar fica vazio, sem jogador nem pontos. */
-  const limparAssento = (lugar: number) => {
-    if (chines) {
-      mudarRegistro({
-        ...registro,
-        assentos: registro.assentos.map((id, indice) => (indice === lugar ? null : id)),
-        pontos: registro.pontos.map((valor, indice) => (indice === lugar ? null : valor)),
-      })
-    } else {
-      setAssentosRiichi(assentosRiichi.map((id, indice) => (indice === lugar ? null : id)))
-      setPontos(pontosRiichi.map((valor, indice) => (indice === lugar ? '' : valor)))
-    }
-    setSaidas(saidas.map((saiu, indice) => saiu && indice !== lugar))
-  }
 
   const tirarDoLugar = (jogadorId: string) => {
     setAssentos(assentos.map((id) => (id === jogadorId ? null : id)))
@@ -537,36 +497,10 @@ export default function RegistrarFinalizada({
       )}
       <>
         {/* Dica no topo. Na retomada a rodada ocupa o lugar dela. */}
-        {!retomada && !(noPc && dicaDispensada) && (
+        {!retomada && (
           <p className="fin-dica">
             <i className="fas fa-hand-pointer" aria-hidden="true" />
-            <span>
-              {t(
-                noPc
-                  ? lugaresDoSorteio
-                    ? 'tournament.points.swapHintPc'
-                    : 'match.manual.tapHintPc'
-                  : lugaresDoSorteio
-                    ? comMouse
-                      ? 'tournament.points.swapHintMouse'
-                      : 'tournament.points.swapHint'
-                    : 'match.manual.tapHint',
-              )}
-            </span>
-            {noPc && (
-              <button
-                type="button"
-                className="fin-dica-fechar"
-                aria-label={t('pages.installDismiss')}
-                title={t('pages.installDismiss')}
-                onClick={() => {
-                  armazenamentoLocal.gravar(CHAVE_DICA_DISPENSADA, '1')
-                  setDicaDispensada(true)
-                }}
-              >
-                <i className="fas fa-xmark" aria-hidden="true" />
-              </button>
-            )}
+            <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
           </p>
         )}
         <div className="ptd-assentos trn-mesa-assentos">
@@ -595,8 +529,7 @@ export default function RegistrarFinalizada({
               ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
               : String(lugar + 1)
             const nomeFalado = nomes.apoio ?? nomes.principal
-            const colocacao = noPc ? colocacaoDe(lugar) : null
-            const card = (
+            return (
               <CardAssento
                 key={lugar}
                 cadeira={lugar}
@@ -627,56 +560,9 @@ export default function RegistrarFinalizada({
                   )
                 }
                 aoTocar={() => setCalculando(lugar)}
-                // Trocar alguém da mesa: toque longo (no PC, o botão direito abre o menu ⋯).
-                aoTocarLongo={() => (noPc ? setMenuLugar(lugar) : setEscolhendo(lugar))}
+                // Trocar alguém da mesa: toque longo.
+                aoTocarLongo={() => setEscolhendo(lugar)}
               />
-            )
-            if (!noPc) return card
-            return (
-              <div key={lugar} className="fin-assento">
-                {card}
-                {colocacao !== null && !saidas[lugar] && (
-                  <span className="fin-colocacao" aria-hidden="true">
-                    {t('match.result.place', { place: colocacao })}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  className="fin-assento-mais"
-                  aria-label={t('players.moreActions', { name: nomeFalado })}
-                  aria-haspopup="menu"
-                  aria-expanded={menuLugar === lugar}
-                  onClick={() => setMenuLugar(menuLugar === lugar ? null : lugar)}
-                >
-                  <i className="fas fa-ellipsis" aria-hidden="true" />
-                </button>
-                {menuLugar === lugar && (
-                  <div className="fin-assento-menu" role="menu">
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setMenuLugar(null)
-                        setEscolhendo(lugar)
-                      }}
-                    >
-                      <i className="fas fa-right-left" aria-hidden="true" /> {t('match.manual.swapPlayer')}
-                    </button>
-                    {!lugaresDoSorteio && (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setMenuLugar(null)
-                          limparAssento(lugar)
-                        }}
-                      >
-                        <i className="fas fa-user-minus" aria-hidden="true" /> {t('match.manual.clearSeat')}
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
             )
           })}
         </div>
