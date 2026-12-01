@@ -1,0 +1,181 @@
+/**
+ * Testes do analisador de descarte: shanten, formas de espera, ukeire,
+ * n-shanten perfeito (Riichi Book 1, cap. 1), alvos e ranking.
+ *
+ * Uso: npm run test:analisador
+ */
+import assert from 'node:assert/strict'
+import { analisarDescartes, calcularShanten, IMPOSSIVEL } from '../src/dominios/analisador-descarte/logica'
+import { classificarEspera } from '../src/dominios/analisador-descarte/logica/esperas'
+import { contar } from '../src/dominios/analisador-descarte/logica/pedras'
+import type { EntradaAnalise, MeldAnalise } from '../src/dominios/analisador-descarte/logica/tipos'
+import { analisarUmShanten, doisShantenPerfeito } from '../src/dominios/analisador-descarte/logica/ukeire'
+
+function pedras(mpsz: string): string[] {
+  const lista: string[] = []
+  for (const grupo of mpsz.replace(/\s/g, '').match(/\d+[mpsz]/g) ?? []) {
+    const naipe = grupo[grupo.length - 1]
+    for (const numero of grupo.slice(0, -1)) lista.push(`${numero}${naipe}`)
+  }
+  return lista
+}
+
+function entrada(mpsz: string, extra: Partial<EntradaAnalise> = {}): EntradaAnalise {
+  return {
+    mao: pedras(mpsz),
+    melds: [],
+    indicadoresDora: [],
+    doras: [],
+    descartesProprios: [],
+    descartesOutros: [],
+    pedrasValor: ['5z', '6z', '7z', '1z'],
+    alvo: 'eficiencia',
+    prioridade: 'velocidade',
+    ...extra,
+  }
+}
+
+const vazia = new Array<number>(34).fill(0)
+let casos = 0
+function caso(nome: string, teste: () => void) {
+  teste()
+  casos++
+  console.log(`ok ${casos} - ${nome}`)
+}
+
+caso('mão do brief: 1-shanten e descarta o 6m', () => {
+  const resultado = analisarDescartes(entrada('6m 99m 444p 577p 45s 666s'))
+  assert.equal(resultado.shantenAtual, 1)
+  assert.equal(resultado.opcoes[0].pedra, '6m')
+})
+
+caso('mão completa: −1 e sem recomendação', () => {
+  const resultado = analisarDescartes(entrada('123m 456p 789s 111z 22z'))
+  assert.equal(resultado.shantenAtual, -1)
+  assert.equal(resultado.opcoes.length, 0)
+})
+
+caso('livro: 1-shanten aceita 4p5p8p1s4s (5 tipos, 16 pedras)', () => {
+  const mao = pedras('3p5p5p8p8p2s3s6s7s8s7z7z7z')
+  assert.equal(calcularShanten(mao, 0), 1)
+  const resultado = analisarDescartes(entrada('3p5p5p8p8p2s3s6s7s8s7z7z7z 1z'))
+  const opcao = resultado.opcoes.find((opcao) => opcao.pedra === '1z')!
+  assert.deepEqual(opcao.ukeire.map((pedra) => pedra.pedra).sort(), ['1s', '4p', '4s', '5p', '8p'].sort())
+  assert.equal(opcao.totalUkeire, 16 - 0)
+})
+
+caso('livro: a mesma mão com 7s no lugar do 8s é 2-shanten', () => {
+  assert.equal(calcularShanten(pedras('3p5p5p8p8p2s3s6s7s7s7z7z7z'), 0), 2)
+})
+
+caso('livro: 1-shanten perfeito', () => {
+  const contagem = contar(pedras('2m3m3m1p2p3p6p6p6s7s5z5z5z'))
+  assert.equal(calcularShanten(pedras('2m3m3m1p2p3p6p6p6s7s5z5z5z'), 0), 1)
+  assert.equal(analisarUmShanten(contagem, 0, vazia).perfeito, true)
+})
+
+caso('1-shanten sem dois pares não é perfeito', () => {
+  const contagem = contar(pedras('23m 45p 67s 123p 11z 9m'))
+  assert.equal(analisarUmShanten(contagem, 0, vazia).perfeito, false)
+})
+
+caso('livro: 2-shanten perfeito', () => {
+  const mao = pedras('2m3m3m2p3p6p6p6s7s7s5z5z5z')
+  assert.equal(calcularShanten(mao, 0), 2)
+  assert.equal(doisShantenPerfeito(contar(mao), 0), true)
+})
+
+caso('Chiitoitsu em tenpai', () => {
+  assert.equal(calcularShanten(pedras('1122m 3344p 5566s 7z'), 0), 0)
+})
+
+caso('Kokushi em tenpai e completo', () => {
+  assert.equal(calcularShanten(pedras('19m 19p 19s 1234567z'), 0), 0)
+  assert.equal(calcularShanten(pedras('119m 19p 19s 1234567z'), 0), -1)
+})
+
+caso('mão aberta ignora Chiitoitsu e Kokushi', () => {
+  assert.equal(calcularShanten(pedras('1122m 3344p 55s'), 1), 2)
+  const resultado = analisarDescartes(
+    entrada('1122m 3344p 55s 9m', { melds: [{ pedras: ['7z', '7z', '7z'], sequencia: false }], alvo: 'chiitoitsu' }),
+  )
+  assert.equal(resultado.opcoes[0].shanten, IMPOSSIVEL)
+})
+
+caso('formas de espera', () => {
+  const forma = (mpsz: string) => classificarEspera(contar(pedras(mpsz)), 0)
+  assert.deepEqual(forma('123m 456p 789s 11z 45s'), { forma: 'ryanmen', pedras: ['3s', '6s'] })
+  assert.deepEqual(forma('123m 456m 789s 11z 57p'), { forma: 'kanchan', pedras: ['6p'] })
+  assert.deepEqual(forma('123m 456p 789s 11z 12m'), { forma: 'penchan', pedras: ['3m'] })
+  assert.equal(forma('123m 456p 789s 77p 99m')?.forma, 'shanpon')
+  assert.deepEqual(forma('123m 456p 789s 111z 5z'), { forma: 'tanki', pedras: ['5z'] })
+  assert.deepEqual(forma('23456m 456p 789s 11z'), { forma: 'multipla', pedras: ['1m', '4m', '7m'] })
+})
+
+caso('pedras visíveis diminuem as restantes', () => {
+  const resultado = analisarDescartes(
+    entrada('123m 456p 789s 11z 45s 9p', { descartesOutros: ['3s', '3s'], indicadoresDora: ['6s'] }),
+  )
+  const melhor = resultado.opcoes[0]
+  assert.equal(melhor.pedra, '9p')
+  assert.equal(melhor.espera?.forma, 'ryanmen')
+  assert.deepEqual(melhor.ukeire, [
+    { pedra: '3s', restantes: 2 },
+    { pedra: '6s', restantes: 3 },
+  ])
+  assert.equal(melhor.totalUkeire, 5)
+})
+
+caso('furiten: a espera está nos próprios descartes', () => {
+  const resultado = analisarDescartes(entrada('123m 456p 789s 11z 45s 9p', { descartesProprios: ['6s'] }))
+  assert.ok(resultado.opcoes[0].avisos.includes('furiten'))
+})
+
+caso('alvo Hon\'itsu muda o descarte e escolhe Sou', () => {
+  const mao = '123s 456s 7s 11z 22z 34m 9s'
+  const eficiencia = analisarDescartes(entrada(mao))
+  const honitsu = analisarDescartes(entrada(mao, { alvo: 'honitsu' }))
+  assert.ok(!eficiencia.opcoes[0].pedra.endsWith('m'))
+  assert.ok(honitsu.opcoes[0].pedra.endsWith('m'))
+  assert.equal(honitsu.comparacaoAlvo?.naipe, 's')
+  assert.ok(honitsu.comparacaoAlvo!.shanten >= honitsu.shantenEficiencia)
+})
+
+caso('alvo Tan\'yao descarta o terminal', () => {
+  const resultado = analisarDescartes(entrada('234m 567p 345s 66s 78p 1m', { alvo: 'tanyao' }))
+  assert.equal(resultado.opcoes[0].pedra, '1m')
+  assert.equal(resultado.opcoes[0].shanten, 0)
+})
+
+caso('mão aberta com meld conta como grupo pronto', () => {
+  const melds: MeldAnalise[] = [{ pedras: ['1s', '2s', '3s'], sequencia: true }]
+  assert.equal(calcularShanten(pedras('456p 789s 11z 45s'), 1), 0)
+  assert.equal(analisarDescartes(entrada('456p 789s 11z 45s 9p', { melds, alvo: 'toitoi' })).opcoes[0].shanten, IMPOSSIVEL)
+})
+
+caso('Valor guarda a dora quando a diferença é pequena', () => {
+  const mao = '234m 567p 78s 99s 13p 1z'
+  const velocidade = analisarDescartes(entrada(mao, { doras: ['1z'], pedrasValor: [] }))
+  const valor = analisarDescartes(entrada(mao, { doras: ['1z'], pedrasValor: [], prioridade: 'valor' }))
+  assert.equal(velocidade.opcoes[0].pedra, '1z')
+  assert.notEqual(valor.opcoes[0].pedra, '1z')
+  assert.ok(velocidade.opcoes[0].avisos.includes('descarta-dora'))
+})
+
+caso('tempo: abaixo de 50 ms por análise', () => {
+  const maos = [
+    '6m 99m 444p 577p 45s 666s',
+    '2m3m3m2p3p6p6p6s7s7s5z5z5z 1m',
+    '1122334455667s',
+    '19m 19p 19s 1234567z 5p',
+    '13579m 2468p 135s 7z',
+  ]
+  for (const mao of maos) analisarDescartes(entrada(mao))
+  const inicio = performance.now()
+  for (const mao of maos) analisarDescartes(entrada(mao))
+  const media = (performance.now() - inicio) / maos.length
+  console.log(`   média ${media.toFixed(1)} ms`)
+  assert.ok(media < 50)
+})
+
+console.log(`\n${casos} casos passaram`)
