@@ -5,6 +5,7 @@
 
 ### Alterado
 
+- **Torneio e Organizar mesas na largura da Nova partida**: no computador, as duas telas ficam na mesma coluna central da Nova partida, um pouco mais estreita que antes. No celular e no iPad segue como antes.
 - **Relógio LCD da rodada também no celular**: o relógio de visor verde do Torneio chegou ao celular. Ao rolar, uma barra fina com o tempo, o ▶ e o +5 fica presa no topo. Um toque no visor abre o tempo em tela cheia, que mantém a tela acesa. Nos últimos 5 minutos o visor muda de tom, no zero toca o alarme e o aparelho vibra, e o +5 min mostra "+5:00".
 - **Relógio de xadrez no Torneio**: no computador, o timer da rodada virou um relógio de xadrez, com visor de LCD (a rodada, o tempo e uma barra do que resta) e a tecla rosa de +5 min. As abas de rodada viraram um seletor compacto, ao lado do relógio. A Qualidade do sorteio fica acima do relógio, e Corrigir e Registrar resultado ficam alinhados no pé de cada mesa. No celular e no iPad segue o anel.
 - **"Clique" em vez de "toque" no computador**: com mouse, as dicas da Calculadora de Mão, do Registrar partida finalizada, da lista do clube, do Aprender e de outras telas dizem "clique", e o toque longo vira clique com o botão direito. No celular e no iPad continuam dizendo "toque".
