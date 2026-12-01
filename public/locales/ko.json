@@ -3785,7 +3785,7 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
-    "checkTenhou": "텐호에서 확인",
+    "checkTenhou": "LamarCalc를 못 믿겠다고? 사랑하는 텐호에서 확인해 :p",
     "checkTenhouTitle": "텐호에서 열기",
     "checkTenhouText": "Riichi Manager를 떠나 외부 일본 사이트 tenhou.net을 새 탭에서 연다. 주소에는 손패만 들어간다({{mao}}). 여기서 표시한 버림패와 도라를 텐호는 빼지 않으므로 숫자가 조금 다를 수 있다.",
     "checkTenhouGo": "텐호 열기",

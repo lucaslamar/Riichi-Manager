@@ -3852,7 +3852,7 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
-    "checkTenhou": "Comprobar en tenhou",
+    "checkTenhou": "¿Sin fe en LamarCalc? Compruébalo en tu querido tenhou :p",
     "checkTenhouTitle": "Abrir en tenhou",
     "checkTenhouText": "Vas a salir de Riichi Manager y abrir tenhou.net, un sitio japonés de terceros, en una pestaña nueva. Solo la mano va en la dirección ({{mao}}). Los números pueden variar un poco, porque tenhou no descuenta los descartes ni la dora marcados aquí.",
     "checkTenhouGo": "Abrir tenhou",

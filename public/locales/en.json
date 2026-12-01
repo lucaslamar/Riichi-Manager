@@ -3829,7 +3829,7 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
-    "checkTenhou": "Check on tenhou",
+    "checkTenhou": "No faith in LamarCalc? Check it on your beloved tenhou :p",
     "checkTenhouTitle": "Open on tenhou",
     "checkTenhouText": "You will leave Riichi Manager and open tenhou.net, a third-party Japanese site, in a new tab. Only the hand goes in the address ({{mao}}). Numbers may differ a little, because tenhou does not subtract the discards and dora marked here.",
     "checkTenhouGo": "Open tenhou",
