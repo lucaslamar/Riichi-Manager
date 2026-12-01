@@ -198,7 +198,7 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - Animação do mascote na tela: entra com translateX de 40px a 0 e escala 0,9 → 1,05 → 1 em 350ms ease-out. Só a hélice gira em loop (dentro do SVG), nunca a placa nem o QR. Com `prefers-reduced-motion`, nada se mexe.
 - Arte do mascote: `public/mascote/mascote-qr-placeholder.svg`, placeholder até a arte final. O caminho fica só em `MASCOTE_QR_SRC` (`historia-mao/mascote.ts`), junto das medidas da prancheta (800×1000): moldura da placa 176,496 448×448, área branca 208,528 384×384 e área do QR 240,560 320×320 (30%, 56%, 40%, 32%). A arte final precisa manter essas medidas e o id `helice` na hélice. Nos temas claros (pedido do usuário em 28/11/2026), o boné, a hélice e a moldura da placa saem do roxo do app para a cor do tema (`enderecoDoMascote`): o lilás (#b39ddb) vira a cor do tema misturada a 55% com branco, o roxo (#5b4b7a) e a pá rosa da hélice viram a cor do tema, e o rosa da língua fica. Vale na prévia e na imagem. A arte final precisa usar essas mesmas cores nessas partes para a troca funcionar. O código não depende do desenho. Sem a arte (não carregou), a imagem exportada sai com o QR simples em fundo branco.
 
-## Analisador de descarte (7.16.0)
+## Analisador de descarte (8.0.0)
 
 - Pedra recomendada: contorno verde de 3px (`--cor-sucesso`) com sombra suave, diferente do selo vermelho da Batida. As duas marcas convivem na mesma pedra.
 - Linha de status embaixo da mão: botão de largura total, 52px de altura mínima. À esquerda, o selo do estado (cinza no n-shanten, cor primária no perfeito, verde no tenpai) e, em texto de apoio, a espera e quantas pedras servem. À direita, "Descartar" sobre a pedra no chip branco com contorno verde, e a seta.
