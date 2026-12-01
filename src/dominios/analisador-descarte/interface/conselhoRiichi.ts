@@ -30,9 +30,10 @@ const base = (pedra: string) => pedra.replace(/^0/, '5')
  * espera boa, oya ou 3+ pedras vivas, senão voltar a 1-shanten), espera com 1 ou
  * 2 pedras vivas e yaku (dama) e, por fim, riichi pela espera boa ou pelo han.
  */
-export function conselhoRiichi(mao: Mao, opcao: OpcaoDescarte, configuracao: ConfiguracaoCalculo, doras: string[]): ConselhoRiichi | null {
+export function conselhoRiichi(mao: Mao, opcao: OpcaoDescarte | undefined, configuracao: ConfiguracaoCalculo, doras: string[]): ConselhoRiichi | null {
   const aberta = mao.melds.some((meld) => meld.tipo !== 'kanFechado')
-  if (aberta || opcao.shanten !== 0 || !opcao.espera) return null
+  // Mão completa não tem opção de descarte.
+  if (!opcao || aberta || opcao.shanten !== 0 || !opcao.espera) return null
 
   const indice = mao.pedras.indexOf(opcao.pedra)
   const pedras = mao.pedras.filter((_, posicao) => posicao !== indice)
