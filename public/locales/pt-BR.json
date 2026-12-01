@@ -3827,6 +3827,8 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "discarded": "Descartou {{tile}}",
+    "undo": "Desfazer",
     "usefulTiles": "Pedras úteis",
     "remaining": "{{tile}}: restam {{count}}",
     "acceptsTiles": "Aceita {{count}} pedras",

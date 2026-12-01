@@ -1,4 +1,5 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { ResultadoAnalise } from '../logica/tipos'
 import type { ModoDefesa, ResultadoTreze } from '../logica'
@@ -87,6 +88,22 @@ export function LinhaTreze({ treze }: { treze: ResultadoTreze }) {
             .join(' · ')}
         </span>
       </span>
+    </p>
+  )
+}
+
+/** "Descartou 6m · Desfazer", logo depois do descarte automático. */
+export function AvisoDesfazerDescarte({ pedra, aoDesfazer }: { pedra: string; aoDesfazer: () => void }) {
+  const { t } = useI18n()
+  return (
+    <p className="aviso-desfazer-descarte" role="status">
+      <span className="chip-pedra aviso-desfazer-pedra">
+        <PedraSvg pedra={pedra} />
+      </span>
+      <span className="aviso-desfazer-texto">{t('discardAnalyzer.discarded', { tile: nomePedraAcessivel(pedra) })}</span>
+      <button type="button" className="btn-desfazer-descarte" onClick={aoDesfazer}>
+        <i className="fas fa-rotate-left" aria-hidden="true" /> {t('discardAnalyzer.undo')}
+      </button>
     </p>
   )
 }

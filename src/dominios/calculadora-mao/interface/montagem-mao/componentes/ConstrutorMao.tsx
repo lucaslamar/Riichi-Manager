@@ -22,7 +22,8 @@ import { TecladoPedras } from './TecladoPedras'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useAnaliseDescarte } from '@/dominios/analisador-descarte/interface/useAnaliseDescarte'
 import { BotaoAnaliseDescarte } from '@/dominios/analisador-descarte/interface/BotaoAnaliseDescarte'
-import { LinhaStatusDescarte, LinhaTreze } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { AvisoDesfazerDescarte, LinhaStatusDescarte, LinhaTreze } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { useDesfazerDescarte } from '@/dominios/analisador-descarte/interface/useDesfazerDescarte'
 import { useShantenTreze } from '@/dominios/analisador-descarte/interface/useShantenTreze'
 import { AvisoShantenLonge } from '@/dominios/analisador-descarte/interface/AvisoShantenLonge'
 import { ModalAnalise } from '@/dominios/analisador-descarte/interface/ModalAnalise'
@@ -394,10 +395,12 @@ export default function ConstrutorMao({
   const maoIncompleta = !!(analise.resultado || analise.longe)
   // Com o analisador ativo, tirar a pedra da mão é descartá-la: ela entra nos
   // seus descartes, que contam no furiten e nas pedras que restam.
+  const desfazerDescarte = useDesfazerDescarte(mao, estado.atualizarMao)
   const tirarPedraDaMao = (indicePedra: number) => {
     const pedra = mao.pedras[indicePedra]
     removerPedra(indicePedra)
     if (!maoIncompleta || !pedra) return
+    desfazerDescarte.registrar(pedra)
     estado.atualizarMao((rascunho) => {
       if (rascunho.descartes.length >= MAXIMO_DESCARTES) return
       rascunho.descartes.push(pedra)
@@ -474,17 +477,23 @@ export default function ConstrutorMao({
           analiseDisponivel ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
         }
         linhaAnalise={
-          analise.resultado ? (
-            <LinhaStatusDescarte
-              resultado={analise.resultado}
-              conselhoRiichi={analise.conselhoRiichi}
-              defesa={analise.defesa}
-              aoAbrir={() => analise.setAberta(true)} />
-          ) : analise.longe ? (
-            <AvisoShantenLonge longe={analise.longe} aoAbrir={() => analise.setAberta(true)} />
-          ) : treze ? (
-            <LinhaTreze treze={treze} />
-          ) : undefined
+          <>
+            {desfazerDescarte.pedra && (
+              <AvisoDesfazerDescarte pedra={desfazerDescarte.pedra} aoDesfazer={desfazerDescarte.desfazer} />
+            )}
+            {analise.resultado ? (
+              <LinhaStatusDescarte
+                resultado={analise.resultado}
+                conselhoRiichi={analise.conselhoRiichi}
+                defesa={analise.defesa}
+                aoAbrir={() => analise.setAberta(true)}
+              />
+            ) : analise.longe ? (
+              <AvisoShantenLonge longe={analise.longe} aoAbrir={() => analise.setAberta(true)} />
+            ) : treze ? (
+              <LinhaTreze treze={treze} />
+            ) : null}
+          </>
         }
       />
       {analise.aberta && analiseDisponivel && (

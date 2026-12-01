@@ -3783,6 +3783,8 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "discarded": "{{tile}}を切りました",
+    "undo": "元に戻す",
     "usefulTiles": "有効牌",
     "remaining": "{{tile}}:残り{{count}}枚",
     "acceptsTiles": "受け入れ{{count}}枚",

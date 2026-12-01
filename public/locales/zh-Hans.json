@@ -3783,6 +3783,8 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "discarded": "已打出{{tile}}",
+    "undo": "撤销",
     "usefulTiles": "有效牌",
     "remaining": "{{tile}}:剩{{count}}张",
     "acceptsTiles": "进张{{count}}张",

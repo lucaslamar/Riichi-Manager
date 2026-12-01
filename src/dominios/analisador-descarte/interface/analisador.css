@@ -10,13 +10,59 @@
 
 /* A linha fica no pé da área da mão, colada no Chi/Pon: no computador a área
    cresce e sobraria um vão entre as pedras e o teclado. */
+.construtor-mao-montagem .mao-editor-fixo:has(> .aviso-desfazer-descarte),
 .construtor-mao-montagem .mao-editor-fixo:has(> .linha-status-descarte) {
   display: flex;
   flex-direction: column;
 }
 
-.construtor-mao-montagem .mao-editor-fixo > .linha-status-descarte {
+.construtor-mao-montagem .mao-editor-fixo > .linha-status-descarte,
+.construtor-mao-montagem .mao-editor-fixo > .aviso-desfazer-descarte {
   margin-top: auto;
+}
+
+.construtor-mao-montagem .mao-editor-fixo > .aviso-desfazer-descarte + .linha-status-descarte {
+  margin-top: 8px;
+}
+
+.aviso-desfazer-descarte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 6px 6px 6px 10px;
+  border-radius: 12px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.15));
+  font-size: 14px;
+}
+
+.chip-pedra.aviso-desfazer-pedra {
+  flex: none;
+  width: 24px;
+  height: 32px;
+  padding: 1px;
+  cursor: default;
+}
+
+.aviso-desfazer-pedra .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.aviso-desfazer-texto {
+  flex: 1;
+}
+
+.btn-desfazer-descarte {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--cor-destaque, #be185d);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .linha-status-descarte {

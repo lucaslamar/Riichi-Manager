@@ -3827,6 +3827,8 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "discarded": "Discarded {{tile}}",
+    "undo": "Undo",
     "usefulTiles": "Useful tiles",
     "remaining": "{{tile}}: {{count}} left",
     "acceptsTiles": "Accepts {{count}} tiles",

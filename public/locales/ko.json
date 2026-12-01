@@ -3783,6 +3783,8 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "discarded": "{{tile}} 버림",
+    "undo": "되돌리기",
     "usefulTiles": "유효패",
     "remaining": "{{tile}}: {{count}}장 남음",
     "acceptsTiles": "유효패 {{count}}장",
