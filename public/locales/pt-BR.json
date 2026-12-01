@@ -75,6 +75,8 @@
     "changeWinningTileShort": "Mudar batida",
     "changeDrawnTile": "Mudar pedra da compra",
     "changeDrawnTileShort": "Mudar compra",
+    "chooseDrawnTile": "Escolha a pedra da compra.",
+    "drawnTileSelected": "Pedra da compra selecionada.",
     "selectWinningTile": "Escolher {{tile}} como pedra da batida",
     "hiddenTile": "pedra oculta",
     "removeTile": "Remover {{tile}} da mão",
@@ -3825,6 +3827,9 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "noSafetyYet": "Marque os descartes dos outros (em Descartes) para ver o perigo de cada pedra.",
+    "discardsHelp": "Como usar os descartes",
+    "riichiHint": "Riichi: marque quem declarou, para o analisador dizer se vale atacar, trocar por uma pedra segura ou desistir.",
     "settings": "Ajustes",
     "rankLegend": {
       "safe": "segura ou quase: genbutsu, honras já vistas, terminais suji.",

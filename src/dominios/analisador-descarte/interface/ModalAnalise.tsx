@@ -74,6 +74,7 @@ export function ModalAnalise({
   const fechar = () => setAberta(false)
   const comparacao = resultado?.comparacaoAlvo
   const [editandoDora, setEditandoDora] = useState(false)
+  const [ajudaDescartes, setAjudaDescartes] = useState(false)
   const dorasReais = new Set(
     mao.dora.map((indicador) => proximaDoraIndicada(indicador, !!mao.sanma).replace(/^0/, '5')),
   )
@@ -106,7 +107,11 @@ export function ModalAnalise({
             })}
           </p>
           <PedrasIsoladas isoladas={analise.longe.isoladas} />
-          <LegendaRanques />
+          {analise.longe.isoladas.some((isolada) => isolada.perigo) ? (
+            <LegendaRanques />
+          ) : (
+            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
+          )}
         </section>
       )}
 
@@ -188,7 +193,26 @@ export function ModalAnalise({
       </section>
 
       <section className="analise-secao">
-        <h4 className="analise-subtitulo">{t('discardAnalyzer.discards')}</h4>
+        <h4 className="analise-subtitulo analise-subtitulo-ajuda">
+          {t('discardAnalyzer.discards')}
+          <button
+            type="button"
+            className="botao-ajuda-analise"
+            aria-expanded={ajudaDescartes}
+            aria-label={t('discardAnalyzer.discardsHelp')}
+            onClick={() => setAjudaDescartes(!ajudaDescartes)}
+          >
+            ?
+          </button>
+        </h4>
+        {ajudaDescartes && (
+          <ul className="ajuda-descartes">
+            <li>{t('discardAnalyzer.ownDiscardsHint')}</li>
+            <li>{t('discardAnalyzer.riichiHint')}</li>
+            <li>{t('discardAnalyzer.tableHint')}</li>
+            <li>{t('discardAnalyzer.note')}</li>
+          </ul>
+        )}
         <DescartesJogadores
           configuracao={configuracao}
           proprios={mao.descartes}
@@ -248,12 +272,13 @@ export function ModalAnalise({
             </p>
           )}
           <ListaOpcoesDescarte opcoes={resultado.opcoes} />
-          <LegendaRanques />
+          {resultado.opcoes.some((opcao) => Object.keys(opcao.seguranca ?? {}).length > 0) ? (
+            <LegendaRanques />
+          ) : (
+            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
+          )}
         </section>
       )}
-      <p className="analise-nota">
-        <i className="fas fa-circle-info" aria-hidden="true" /> {t('discardAnalyzer.note')}
-      </p>
     </Modal>
   )
 }

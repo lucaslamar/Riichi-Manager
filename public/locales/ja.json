@@ -74,6 +74,8 @@
     "changeWinningTileShort": "和了牌変更",
     "changeDrawnTile": "ツモ牌を変更",
     "changeDrawnTileShort": "ツモ変更",
+    "chooseDrawnTile": "ツモ牌を選んでください。",
+    "drawnTileSelected": "ツモ牌を選びました。",
     "selectWinningTile": "{{tile}}を和了牌にする",
     "hiddenTile": "伏せ牌",
     "removeTile": "手牌から{{tile}}を外す",
@@ -3781,6 +3783,9 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "noSafetyYet": "他家の捨て牌(捨て牌の欄)を入れると、各牌の危険度が分かります。",
+    "discardsHelp": "捨て牌の使い方",
+    "riichiHint": "リーチ:宣言した人を入れると、押す・安全牌に替える・オリるを判断します。",
     "settings": "設定",
     "rankLegend": {
       "safe": "安全〜ほぼ安全:現物、見えている字牌、筋の老頭牌。",

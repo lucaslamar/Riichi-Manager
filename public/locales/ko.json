@@ -74,6 +74,8 @@
     "changeWinningTileShort": "화료패 변경",
     "changeDrawnTile": "쯔모패 변경",
     "changeDrawnTileShort": "쯔모 변경",
+    "chooseDrawnTile": "쯔모패를 고르세요.",
+    "drawnTileSelected": "쯔모패를 골랐습니다.",
     "selectWinningTile": "{{tile}}을(를) 화료패로 선택",
     "hiddenTile": "뒤집힌 패",
     "removeTile": "손패에서 {{tile}} 빼기",
@@ -3781,6 +3783,9 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "noSafetyYet": "다른 사람의 버림패(버림패 항목)를 입력하면 각 패의 위험도가 보인다.",
+    "discardsHelp": "버림패 사용법",
+    "riichiHint": "리치: 선언한 사람을 표시하면 공격, 안전패로 교체, 베타오리 중 무엇이 좋은지 알려준다.",
     "settings": "설정",
     "rankLegend": {
       "safe": "안전 또는 거의 안전: 현물, 보인 자패, 근의 노두패.",

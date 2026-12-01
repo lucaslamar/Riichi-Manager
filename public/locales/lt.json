@@ -77,6 +77,8 @@
     "changeWinningTileShort": "Keisti laimėjimą",
     "changeDrawnTile": "Keisti ištrauktą akmenį",
     "changeDrawnTileShort": "Keisti traukimą",
+    "chooseDrawnTile": "Pasirinkite ištrauktą akmenį.",
+    "drawnTileSelected": "Ištrauktas akmuo pasirinktas.",
     "selectWinningTile": "Pasirinkti {{tile}} kaip laimėjimo akmenį",
     "hiddenTile": "paslėptas akmuo",
     "removeTile": "Pašalinti {{tile}} iš rankos",
@@ -3925,6 +3927,9 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "noSafetyYet": "Pažymėkite kitų išmetimus (skiltyje Išmetimai), kad matytumėte kiekvieno akmens pavojų.",
+    "discardsHelp": "Kaip naudoti išmetimus",
+    "riichiHint": "Riichi: pažymėkite, kas paskelbė, ir analizatorius pasakys, ar pulti, keisti į saugų akmenį, ar pasiduoti.",
     "settings": "Nustatymai",
     "rankLegend": {
       "safe": "saugus ar beveik: genbutsu, matyti garbės akmenys, suji terminalai.",

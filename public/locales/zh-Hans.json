@@ -74,6 +74,8 @@
     "changeWinningTileShort": "换和牌张",
     "changeDrawnTile": "更改摸牌",
     "changeDrawnTileShort": "改摸牌",
+    "chooseDrawnTile": "请选择摸到的牌。",
+    "drawnTileSelected": "已选择摸到的牌。",
     "selectWinningTile": "选择{{tile}}为和牌张",
     "hiddenTile": "暗牌",
     "removeTile": "从手牌移除{{tile}}",
@@ -3781,6 +3783,9 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "noSafetyYet": "在“弃牌”中标记其他人的弃牌,即可看到每张牌的危险度。",
+    "discardsHelp": "如何使用弃牌",
+    "riichiHint": "立直:标记谁立直了,分析器会告诉你是进攻、换安全牌还是弃和。",
     "settings": "设置",
     "rankLegend": {
       "safe": "安全或接近安全:现物、已见字牌、筋的幺九牌。",

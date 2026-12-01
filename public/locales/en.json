@@ -75,6 +75,8 @@
     "changeWinningTileShort": "Change win",
     "changeDrawnTile": "Change drawn tile",
     "changeDrawnTileShort": "Change draw",
+    "chooseDrawnTile": "Choose the drawn tile.",
+    "drawnTileSelected": "Drawn tile selected.",
     "selectWinningTile": "Choose {{tile}} as the winning tile",
     "hiddenTile": "hidden tile",
     "removeTile": "Remove {{tile}} from the hand",
@@ -3825,6 +3827,9 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "noSafetyYet": "Mark the others’ discards (under Discards) to see how dangerous each tile is.",
+    "discardsHelp": "How to use discards",
+    "riichiHint": "Riichi: mark who declared it, so the analyzer can say whether to push, switch to a safe tile or fold.",
     "settings": "Settings",
     "rankLegend": {
       "safe": "safe or nearly: genbutsu, seen honors, suji terminals.",

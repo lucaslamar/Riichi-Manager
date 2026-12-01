@@ -91,7 +91,6 @@ export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar,
       <section className="descartes-finalizacao descartes-jogador">
         <span className="rotulo-bloco-opcoes">{`${t('discardAnalyzer.you')} (${proprios.length})`}</span>
         {grade(proprios)}
-        <p className="descartes-dica">{t('discardAnalyzer.ownDiscardsHint')}</p>
       </section>
       {lista.map((quem) => {
         const nome = t(`discardAnalyzer.${quem}`)
@@ -130,7 +129,6 @@ export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar,
                 {grade(descartes, (pedra) => remover(quem, pedra), () => limpar(quem))}
               </div>
             )}
-            {quem === 'mesa' && <p className="descartes-dica">{t('discardAnalyzer.tableHint')}</p>}
           </section>
         )
       })}

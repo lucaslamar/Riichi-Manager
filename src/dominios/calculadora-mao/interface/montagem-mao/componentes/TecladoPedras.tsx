@@ -69,6 +69,13 @@ interface PropsTecladoPedras {
  * Botao de tile chama `adicionarPedra`; o significado do clique vem de `acaoPendente`
  * (mao, descarte, indicador de dora ou meld). Regras ficam fora do JSX.
  */
+/** Na mão incompleta a pedra escolhida é a compra: troca "batida" por "compra" nas mensagens do rodapé. */
+function mensagemCompra(mensagem: string, traduzir: (chave: string) => string): string {
+  if (mensagem === 'Escolha a pedra da batida.') return traduzir('calculator.chooseDrawnTile')
+  if (mensagem === 'Pedra da batida selecionada.') return traduzir('calculator.drawnTileSelected')
+  return mensagem
+}
+
 export function TecladoPedras({
   acaoPendente,
   configuracao,
@@ -428,7 +435,7 @@ export function TecladoPedras({
         </div>
       )}
       {contexto === 'montagem' && maoProntaParaFinalizar && (aoFinalizarMao || aoCalcularDireto) && (
-        <div className="rodape-teclado-finalizacao">
+        <div className={`rodape-teclado-finalizacao${modoCompra ? ' rodape-teclado-compra' : ''}`}>
           {aoAlternarSelecaoPedraAgari && (
             <button
               className={`botao-mudar-batida-teclado ${selecionandoPedraAgari ? 'ativo' : ''}`}
@@ -468,7 +475,7 @@ export function TecladoPedras({
           ) : null}
           {mensagemFinalizacao && (
             <span className="mensagem-finalizacao-teclado" role="status">
-              {mensagemFinalizacao}
+              {modoCompra ? mensagemCompra(mensagemFinalizacao, t) : mensagemFinalizacao}
             </span>
           )}
           {aoAbrirRegras && (
