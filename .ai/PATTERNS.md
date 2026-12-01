@@ -64,6 +64,14 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 
 Consulte [arquitetura](../docs/arquitetura.md), [fluxo da calculadora](../docs/calculadora-fluxo.md) e [acessibilidade](../docs/acessibilidade.md) para detalhes, conferindo o código quando necessário.
 
+## Changelog e versão
+
+- Toda mudança visível ao usuário entra no `changelog.md` no mesmo commit da mudança, sem esperar pedido. Em pt-BR, nas subseções Adicionado, Alterado, Corrigido e Removido, com o título em negrito e frases curtas.
+- Enquanto a versão não sobe, as entradas ficam em `## Não lançado`, no topo.
+- Ao subir a versão no `package.json` (e no `package-lock.json`), o `## Não lançado` vira `## X.Y.Z - AAAA-MM-DD` no mesmo commit. Cada versão tem a sua seção, inclusive as menores (7.12.1, 7.14.0…).
+- Versão maior (8.0.0) para funcionalidade nova grande, como o modo de jogo (7.0.0) e o analisador de descarte (8.0.0). Menor (7.15.0) para o resto que muda o que o usuário vê. Correção (7.12.1) para ajustes e correções.
+- O repositório é público: nada de nomes ou resultados de pessoas reais no changelog.
+
 ## Câmera e compartilhar arquivo
 
 - Monte o arquivo antes do toque e chame `navigator.share` direto no toque, sem `await` antes: o iOS perde o gesto e não abre a folha. A prévia recompõe a imagem ao trocar o layout.
