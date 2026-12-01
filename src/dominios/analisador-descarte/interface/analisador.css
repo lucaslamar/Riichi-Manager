@@ -1,17 +1,20 @@
 /* Analisador de descarte: brilho na pedra recomendada, linha de status e folha. */
 
-/* Na cor dos descartes da calculadora (preto no tema claro, claro no escuro),
-   com o selo "Descartar" no pé da pedra, como o selo da Compra. */
-.pedra-mao.recomendado-descarte {
-  outline: 3px solid var(--cor-texto, #111827);
-  outline-offset: 1px;
-  border-radius: 8px;
+/* Mesmo padrão da Compra (borda, face tingida e selo no pé), em cinza:
+   a cor dos descartes da calculadora. Cinza fixo para contrastar nos dois temas. */
+.chip-pedra.pedra-mao.recomendado-descarte {
+  border-color: #374151;
+  background: #e5e7eb;
+  box-shadow:
+    0 0 0 2px rgba(55, 65, 81, 0.35),
+    inset 0 0 0 2px rgba(156, 163, 175, 0.35);
 }
 
-/* Cinza-escuro fixo: o selo fica sobre a face clara da pedra nos dois temas. */
 .badge-pedra-agari.badge-pedra-descartar {
   background: #374151;
   color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 /* A linha fica no pé da área da mão, colada no Chi/Pon: no computador a área

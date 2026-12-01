@@ -3785,6 +3785,7 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "discardBadge": "打",
     "checkTenhou": "在天凤核对",
     "tenhouJoke": "不信 LamarCalc?去你心爱的天凤做个两步验证吧 :p",
     "tenhouHelpTitle": "关于天凤",

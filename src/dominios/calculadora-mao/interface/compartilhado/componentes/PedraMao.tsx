@@ -44,7 +44,9 @@ export function PedraMao({
       <PedraSvg pedra={pedra} />
       {/* A recomendação do analisador tem selo próprio, vermelho; vale mais que o da compra. */}
       {destaqueRecomendado ? (
-        <span className="badge-pedra-agari badge-pedra-descartar">{t('discardAnalyzer.discardShort')}</span>
+        <span className="badge-pedra-agari badge-pedra-descartar" title={t('discardAnalyzer.discardShort')}>
+          {t('discardAnalyzer.discardBadge')}
+        </span>
       ) : (
         ehAgari && <span className="badge-pedra-agari">{rotuloSelo ?? t('calculator.winningTile')}</span>
       )}

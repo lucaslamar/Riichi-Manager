@@ -3785,6 +3785,7 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "discardBadge": "버림",
     "checkTenhou": "텐호에서 확인",
     "tenhouJoke": "LamarCalc를 못 믿겠다고? 사랑하는 텐호에서 2단계 인증 해봐 :p",
     "tenhouHelpTitle": "텐호에 대해",

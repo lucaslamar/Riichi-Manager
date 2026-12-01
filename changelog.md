@@ -8,7 +8,7 @@
 
 ### Alterado
 
-- **Pedra a descartar com selo**: na Calculadora de Mão, a pedra que o analisador recomenda ganha o selo Descartar no pé, como o selo da Compra, e o contorno na cor dos descartes, em vez do brilho verde.
+- **Pedra a descartar com selo**: na Calculadora de Mão, a pedra que o analisador recomenda fica no mesmo padrão da Compra, em cinza, com o selo Sai no pé, em vez do brilho verde.
 
 ## 8.0.0 - 2026-12-01
 
