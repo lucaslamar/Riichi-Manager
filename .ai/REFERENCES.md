@@ -47,4 +47,5 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 ## Analisador de descarte
 
+- **Riichi Book 1, caps. 2, 3, 5 e 6** (mesma edição): método dos cinco blocos (desempate e motivo do descarte), Sanshoku e Ittsu como alvos e o desempate pela eficiência, julgamento de riichi ou dama, ranque de segurança (genbutsu, suji, kabe, honras) e quando atacar ou desistir contra riichi. As mãos dos exemplos e exercícios viraram casos de teste. Ficaram de fora o cap. 4 (a calculadora já pontua), o 7 (chi e pon, pede saber a pedra oferecida) e o 8 (depende do placar).
 - **Riichi Book 1, cap. 1** (Daina Chiba, edição brasileira, CC BY-NC 3.0, já creditado no app): ideia do n-shanten perfeito, da hierarquia ryanmen > kanchan > penchan e de dividir as mãos em tenpai, 1-shanten, 2-shanten e 3-shanten ou mais. Os textos e as mãos de exemplo do app foram escritos do zero. Mãos do livro aparecem só nos testes, para conferir a conta.

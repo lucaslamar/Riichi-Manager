@@ -9,6 +9,9 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 ## Aguardando decisão
 
+- **Compra no tenpai da calculadora:** com 13 pedras em tenpai, o teclado só libera as pedras que vencem, então não dá para registrar uma compra que não vence e analisar o descarte. Decidir se o teclado libera tudo quando o analisador estiver em uso.
+- **Analisador, resto do Riichi Book 1:** cap. 7 (chi e pon: pede uma entrada nova com a pedra oferecida) e o que pede turno ou placar (insta-riichi por turno, Sul-4, genbutsu pós-riichi, uma chance cedo ou tarde, mangan garantido em 1-shanten contra riichi).
+
 - **WO no Chinês:** sem valores definidos, por isso o botão não aparece. Conferir atraso e WO na WRC 2025 e na EMA (os números vieram do brief).
 
 - **Chance de virar:** conferir com torneios reais se a porcentagem acerta (curva normal, jogos independentes) e confirmar o mínimo de 3 mesas.
