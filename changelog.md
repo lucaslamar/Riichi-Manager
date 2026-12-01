@@ -4,7 +4,7 @@
 
 ### Adicionado
 
-- **Conferir no tenhou**: na análise de descarte, o botão "Sem fé na LamarCalc? Confira no seu amado tenhou :p" abre a mesma mão no calculador de eficiência do tenhou, numa aba nova, depois de avisar que você vai sair do app.
+- **Conferir no tenhou**: na análise de descarte, a seção Tenhou abre a mesma mão no calculador de eficiência do tenhou, numa aba nova, depois de avisar que você vai sair do app. Com uma piada para quem não confia na LamarCalc e um "?" explicando que o tenhou não aceita mão com meld.
 
 ### Alterado
 

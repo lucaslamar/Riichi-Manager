@@ -3829,8 +3829,12 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
-    "checkSection": "Conferir",
-    "checkTenhou": "Sem fé na LamarCalc? Confira no seu amado tenhou :p",
+    "checkTenhou": "Conferir no tenhou",
+    "tenhouJoke": "Sem fé na LamarCalc? Faça uma verificação em duas etapas no seu amado tenhou :p",
+    "tenhouHelpTitle": "Sobre o tenhou",
+    "tenhouNoMeld": "O tenhou não aceita mão com meld (nem kan fechado). Com chamada, o botão fica desligado.",
+    "tenhouHelpWhat": "O tenhou (tenhou.net) é um site japonês de terceiros. O botão abre o calculador de eficiência dele (牌理) com a mesma mão, numa aba nova.",
+    "tenhouHelpDiff": "Os números podem diferir um pouco, porque o tenhou não desconta os descartes e a dora marcados aqui, e não desempata pelos critérios do Riichi Book.",
     "checkTenhouTitle": "Abrir no tenhou",
     "checkTenhouText": "Você vai sair do Riichi Manager e abrir o tenhou.net, um site japonês de outra pessoa, numa aba nova. Só a mão vai no endereço ({{mao}}). Os números podem diferir um pouco, porque o tenhou não desconta os descartes e a dora marcados aqui.",
     "checkTenhouGo": "Abrir o tenhou",

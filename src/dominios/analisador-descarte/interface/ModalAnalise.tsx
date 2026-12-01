@@ -142,12 +142,9 @@ export function ModalAnalise({
         </div>
       </section>
 
-      {mao.melds.length === 0 && (
-        <section className="analise-secao">
-          <h4 className="analise-subtitulo">{t('discardAnalyzer.checkSection')}</h4>
-          <ConferirTenhou pedras={mao.pedras} temMeld={false} />
-        </section>
-      )}
+      <section className="analise-secao">
+        <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
+      </section>
 
       {analise.longe && (
         <section className="analise-secao">

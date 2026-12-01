@@ -868,6 +868,11 @@
   cursor: pointer;
 }
 
+.btn-conferir-tenhou:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .acoes-conferir-tenhou {
   display: grid;
   grid-template-columns: 1fr 1fr;

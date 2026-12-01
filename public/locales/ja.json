@@ -3785,8 +3785,12 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
-    "checkSection": "確認",
-    "checkTenhou": "LamarCalcを信じられない?愛しの天鳳で確認してね :p",
+    "checkTenhou": "天鳳で確認",
+    "tenhouJoke": "LamarCalcを信じられない?愛しの天鳳で二段階認証してね :p",
+    "tenhouHelpTitle": "天鳳について",
+    "tenhouNoMeld": "天鳳は副露(暗槓も)のある手を受け付けません。鳴きがあるとボタンは押せません。",
+    "tenhouHelpWhat": "天鳳(tenhou.net)は外部の日本のサイトです。ボタンで同じ手牌のまま牌理を新しいタブで開きます。",
+    "tenhouHelpDiff": "ここで入力した捨て牌やドラは引かれず、Riichi Bookの基準で並べ替えもしないため、枚数が少し違うことがあります。",
     "checkTenhouTitle": "天鳳で開く",
     "checkTenhouText": "Riichi Managerを離れ、外部の日本のサイト tenhou.net を新しいタブで開きます。アドレスに含まれるのは手牌だけです({{mao}})。ここで入力した捨て牌やドラは天鳳では引かれないため、枚数が少し違うことがあります。",
     "checkTenhouGo": "天鳳を開く",
