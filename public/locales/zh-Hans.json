@@ -3783,6 +3783,18 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "allDiscards": "全部打牌",
+    "allDiscardsHint": "和效率网站一样:每种打法、有效牌和剩余张数。点一行看解释。",
+    "explainTitle": "打{{tile}}",
+    "explainIntro": "打{{tile}}后为{{estado}},进张{{count}}张。",
+    "explainTiles": "有效牌:{{lista}}。",
+    "explainWait": "{{forma}}听:{{lista}}。",
+    "explainWaitAhead": "摸牌后能形成的最好听牌是{{forma}}。",
+    "explainIsBest": "这是最佳打法。",
+    "explainWorseShanten": "最佳打法打{{tile}}为{{estado}},这个打法离听牌更远。",
+    "explainFewer": "最佳打法打{{tile}}进张{{count}}张,比这个多{{diferenca}}张。",
+    "explainTie": "和最佳打法打{{tile}}进张一样多,差别在于听牌、打点、安全度或搭子。",
+    "explainOpen": "查看打{{tile}}的解释({{count}}张)",
     "blocks": "打牌后{{count}}个搭子",
     "blockTypes": {
       "trinca": "刻子",

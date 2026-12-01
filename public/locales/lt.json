@@ -3927,6 +3927,18 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "allDiscards": "Visi išmetimai",
+    "allDiscardsHint": "Kaip efektyvumo svetainėse: kiekvienas išmetimas, padedantys akmenys ir kiek jų liko. Palieskite eilutę, kad pamatytumėte paaiškinimą.",
+    "explainTitle": "Išmesti {{tile}}",
+    "explainIntro": "Išmetus {{tile}}, ranka yra {{estado}} ir priima {{count}} akmenis.",
+    "explainTiles": "Padedantys akmenys: {{lista}}.",
+    "explainWait": "{{forma}} laukimas: {{lista}}.",
+    "explainWaitAhead": "Geriausias laukimas, kurį gali palikti traukimas: {{forma}}.",
+    "explainIsBest": "Tai geriausias išmetimas.",
+    "explainWorseShanten": "Geriausias išmetimas, {{tile}}, palieka ranką {{estado}}: šis palieka ją toliau nuo pasiruošimo.",
+    "explainFewer": "Geriausias išmetimas, {{tile}}, priima {{count}} akmenis, {{diferenca}} daugiau nei šis.",
+    "explainTie": "Priima tiek pat akmenų kaip geriausias išmetimas, {{tile}}. Skirtumas lemia lygiųjų sprendimas (laukimas, vertė, saugumas ar blokai).",
+    "explainOpen": "Žiūrėti, kodėl išmesti {{tile}} ({{count}} akmenys)",
     "blocks": "{{count}} blokai po išmetimo",
     "blockTypes": {
       "trinca": "Trejetas",

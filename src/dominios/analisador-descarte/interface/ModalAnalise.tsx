@@ -17,6 +17,7 @@ import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { PedrasIsoladas } from './AvisoShantenLonge'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
+import { TabelaDescartes } from './TabelaDescartes'
 import { COR_ATIVA, rotuloShanten } from './rotulos'
 import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
 import type { Jogador } from '../logica'
@@ -113,6 +114,17 @@ export function ModalAnalise({
           ) : (
             <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
           )}
+        </section>
+      )}
+
+      {(resultado || analise.longe) && (
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.allDiscards')}</h4>
+          <p className="analise-motivo">{t('discardAnalyzer.allDiscardsHint')}</p>
+          <TabelaDescartes
+            opcoes={resultado ? resultado.opcoes : (analise.longe?.opcoes ?? [])}
+            motivo={resultado?.motivo}
+          />
         </section>
       )}
 

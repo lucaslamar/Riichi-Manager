@@ -662,3 +662,96 @@
 .analise-ventos {
   margin-top: 12px;
 }
+
+/* Tabela com todos os descartes, no estilo do tenhou. */
+.tabela-descartes {
+  display: grid;
+  gap: 4px;
+}
+
+.tabela-descartes-shanten {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--texto-apoio, #52606d);
+}
+
+.tabela-descartes-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabela-descartes-linha.melhor {
+  border-color: var(--cor-sucesso, #1a7f37);
+}
+
+.tabela-descartes-rotulo {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-apoio, #52606d);
+}
+
+.tabela-descartes-linha .chip-pedra {
+  width: 20px;
+  height: 27px;
+  padding: 1px;
+  cursor: inherit;
+}
+
+.chip-pedra.tabela-descartes-pedra {
+  flex: none;
+  width: 26px;
+  height: 35px;
+}
+
+.tabela-descartes-linha .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tabela-descartes-linha .chip-pedra.esgotada {
+  opacity: 0.4;
+}
+
+.tabela-descartes-uteis {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tabela-descartes-total {
+  flex: none;
+  min-width: 28px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.explicacao-descarte {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.explicacao-descarte p {
+  margin: 0;
+}
+
+.explicacao-destaque {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
+}

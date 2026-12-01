@@ -30,6 +30,8 @@ export interface MaoLonge {
   /** Quantos tipos de pedra da mão pioram o shanten se descartados. */
   piora: number
   isoladas: PedraIsolada[]
+  /** Todos os descartes, para a tabela de detalhes (sem recomendar). */
+  opcoes: OpcaoDescarte[]
 }
 
 export interface PedraIsolada {
@@ -126,6 +128,7 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
           shanten: calculada.shantenAtual,
           piora: calculada.opcoes.filter((opcao) => opcao.shanten > calculada.shantenAtual).length,
           isoladas: isoladasComPerigo(calculada.opcoes, mao.pedras, emRiichi),
+          opcoes: calculada.opcoes,
         }
       : null
   const melhor = resultado?.opcoes[0]

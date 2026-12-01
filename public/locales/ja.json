@@ -3783,6 +3783,18 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "allDiscards": "すべての打牌",
+    "allDiscardsHint": "牌効率サイトのように、打牌ごとの有効牌と残り枚数。行をタップすると解説が出ます。",
+    "explainTitle": "{{tile}}を切る",
+    "explainIntro": "{{tile}}を切ると{{estado}}で、受け入れは{{count}}枚。",
+    "explainTiles": "有効牌:{{lista}}。",
+    "explainWait": "{{forma}}待ち:{{lista}}。",
+    "explainWaitAhead": "ツモ次第で作れる最良の待ちは{{forma}}。",
+    "explainIsBest": "これが最善の打牌です。",
+    "explainWorseShanten": "最善の{{tile}}切りなら{{estado}}。この打牌だと聴牌から遠くなる。",
+    "explainFewer": "最善の{{tile}}切りは{{count}}枚で、これより{{diferenca}}枚多い。",
+    "explainTie": "最善の{{tile}}切りと受け入れ枚数は同じ。差は待ち・打点・安全度・ブロックによる。",
+    "explainOpen": "{{tile}}切りの解説を見る({{count}}枚)",
     "blocks": "打牌後{{count}}ブロック",
     "blockTypes": {
       "trinca": "刻子",

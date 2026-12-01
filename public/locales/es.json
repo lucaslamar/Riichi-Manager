@@ -3850,6 +3850,18 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "allDiscards": "Todos los descartes",
+    "allDiscardsHint": "Como en los sitios de eficiencia: cada descarte, las fichas que ayudan y cuántas quedan. Toca una fila para la explicación.",
+    "explainTitle": "Descartar {{tile}}",
+    "explainIntro": "Descartando el {{tile}}, la mano queda en {{estado}} y acepta {{count}} fichas.",
+    "explainTiles": "Fichas que ayudan: {{lista}}.",
+    "explainWait": "Espera {{forma}} en {{lista}}.",
+    "explainWaitAhead": "La mejor espera que deja algún robo es {{forma}}.",
+    "explainIsBest": "Este es el mejor descarte.",
+    "explainWorseShanten": "El mejor descarte, {{tile}}, deja la mano en {{estado}}: este la deja más lejos de estar lista.",
+    "explainFewer": "El mejor descarte, {{tile}}, acepta {{count}} fichas, {{diferenca}} más que este.",
+    "explainTie": "Acepta tantas fichas como el mejor descarte, {{tile}}. La diferencia está en el desempate (espera, valor, seguridad o bloques).",
+    "explainOpen": "Ver la explicación de descartar {{tile}} ({{count}} fichas)",
     "blocks": "{{count}} bloques tras el descarte",
     "blockTypes": {
       "trinca": "Trío",
