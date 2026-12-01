@@ -3846,6 +3846,17 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "why": "Por qué {{tile}}: {{motivo}}.",
+    "reasons": {
+      "avanca": "deja la mano más cerca de estar lista",
+      "aceita-mais": "acepta más fichas útiles",
+      "eficiencia": "pierde menos eficiencia para llegar al yaku",
+      "espera": "deja una mejor espera en el siguiente paso",
+      "melhoria": "más robos mejoran la mano",
+      "valor": "guarda dora, aka o par de valor",
+      "bloco": "es la ficha más débil de su bloque (método de los cinco bloques)",
+      "yaku": "más robos dejan tenpai con yaku sin depender del riichi"
+    },
     "mesa": "Mesa (general)",
     "tableHint": "Fichas vistas sin saber de quién: cuentan en las que quedan, pero no dicen si es segura.",
     "safeAgainst": "Segura contra {{jogadores}} (ya la descartaron)",

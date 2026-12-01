@@ -3779,6 +3779,17 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "why": "打{{tile}}的原因:{{motivo}}。",
+    "reasons": {
+      "avanca": "手牌更接近听牌",
+      "aceita-mais": "有效牌更多",
+      "eficiencia": "向役种前进时效率损失更少",
+      "espera": "下一步能留下更好的听牌",
+      "melhoria": "能改良手牌的摸牌更多",
+      "valor": "保留宝牌、赤宝牌或役牌对子",
+      "bloco": "是所在搭子中最弱的牌(五搭子理论)",
+      "yaku": "更多摸牌能在不立直的情况下有役听牌"
+    },
     "mesa": "牌桌(全部)",
     "tableHint": "不知道是谁打出的牌:计入剩余张数,但不判断是否安全。",
     "safeAgainst": "对{{jogadores}}安全(现物)",

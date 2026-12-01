@@ -3923,6 +3923,17 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "why": "Kodėl {{tile}}: {{motivo}}.",
+    "reasons": {
+      "avanca": "ranka arčiau pasiruošimo",
+      "aceita-mais": "priima daugiau naudingų akmenų",
+      "eficiencia": "mažiau prarandama efektyvumo siekiant yaku",
+      "espera": "kitame žingsnyje lieka geresnis laukimas",
+      "melhoria": "daugiau traukimų pagerina ranką",
+      "valor": "išlaiko dora, raudoną penketą ar vertės porą",
+      "bloco": "silpniausias akmuo savo bloke (penkių blokų metodas)",
+      "yaku": "daugiau traukimų veda į tenpai su yaku be riichi"
+    },
     "mesa": "Stalas (bendras)",
     "tableHint": "Matyti akmenys, nežinant kas juos išmetė: skaičiuojami likusiuose, bet nesako, ar saugu.",
     "safeAgainst": "Saugus prieš {{jogadores}} (jau išmetė)",

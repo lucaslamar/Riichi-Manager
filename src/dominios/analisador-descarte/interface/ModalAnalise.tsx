@@ -150,6 +150,15 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               })}
             </p>
           )}
+          {resultado.motivo && (
+            <p className="analise-motivo">
+              <i className="fas fa-lightbulb" aria-hidden="true" />{' '}
+              {t('discardAnalyzer.why', {
+                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
+                motivo: t(`discardAnalyzer.reasons.${resultado.motivo}`),
+              })}
+            </p>
+          )}
           <ListaOpcoesDescarte opcoes={resultado.opcoes} seguraContra={seguraContra} />
         </>
       )}

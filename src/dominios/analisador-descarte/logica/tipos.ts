@@ -57,11 +57,15 @@ export interface OpcaoDescarte {
   avisos: AvisoDescarte[]
 }
 
+/** Por que a melhor opção ganhou da segunda (o primeiro critério que as separou). */
+export type MotivoDescarte = 'avanca' | 'aceita-mais' | 'eficiencia' | 'espera' | 'melhoria' | 'valor' | 'bloco' | 'yaku'
+
 export interface ResultadoAnalise {
   /** −1 completa, 0 tenpai, n = n-shanten (já contando o melhor descarte). */
   shantenAtual: number
   opcoes: OpcaoDescarte[]
   /** Shanten pela eficiência pura, para comparar com o alvo. */
   shantenEficiencia: number
+  motivo?: MotivoDescarte
   comparacaoAlvo?: { alvo: AlvoYaku; naipe?: Naipe; sequencia?: string; shanten: number }
 }

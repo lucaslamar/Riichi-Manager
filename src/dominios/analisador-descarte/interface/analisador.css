@@ -216,6 +216,12 @@
   padding: 2px;
 }
 
+.analise-motivo {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--texto-apoio, #52606d);
+}
+
 .analise-comparacao {
   margin: 0 0 8px;
   font-weight: 600;

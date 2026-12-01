@@ -207,5 +207,26 @@ caso('Sanshoku e Ittsu: tenpai do yaku é 0 e mostra a sequência ou o naipe', (
   assert.equal(ittsu.comparacaoAlvo?.shanten, 0)
 })
 
+caso('Cinco blocos (livro, cap. 2): exercícios de peça redundante e o motivo da escolha', () => {
+  const exercicios: [string, string, string?][] = [
+    ['55m 78m 2455p 133s 777z', '2p'],
+    ['357m 45667p 4668s 55z', '8s', '5p'],
+    ['3346m 2245667p 777z', '6m'],
+    ['3466m 345p 335677s 4s', '3s'],
+    ['57m 1123445p 7p 355s 4p', '1p'],
+    ['446678m 23p 34667s 3m', '6m'],
+    ['2356m 44689p 345s 4z 4m', '9p'],
+    ['23577m 2468p 4578s 8s', '8p', '4p'],
+    ['2344m 3456p 45566s 4p', '4m'],
+    ['347m 234778p 4579s 6s', '7m'],
+  ]
+  for (const [mao, livro, dora] of exercicios) {
+    const resultado = analisarDescartes(entrada(mao, { doras: dora ? [dora] : [] }))
+    assert.equal(resultado.opcoes[0].pedra, livro, mao)
+  }
+  assert.equal(analisarDescartes(entrada('357m 45667p 4668s 55z', { doras: ['5p'] })).motivo, 'bloco')
+  assert.equal(analisarDescartes(entrada('2344m 3456p 45566s 4p')).motivo, 'aceita-mais')
+})
+
 console.log(`
 ${casos} casos passaram`)

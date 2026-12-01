@@ -3823,6 +3823,17 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "why": "Por que {{tile}}: {{motivo}}.",
+    "reasons": {
+      "avanca": "deixa a mão mais perto de ficar pronta",
+      "aceita-mais": "aceita mais pedras úteis",
+      "eficiencia": "perde menos eficiência para chegar no yaku",
+      "espera": "deixa uma espera melhor no próximo passo",
+      "melhoria": "mais compras melhoram a mão",
+      "valor": "guarda dora, aka ou par de valor",
+      "bloco": "é a peça mais fraca do seu bloco (método dos cinco blocos)",
+      "yaku": "mais compras deixam tenpai com yaku sem depender do riichi"
+    },
     "mesa": "Mesa (geral)",
     "tableHint": "Pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura.",
     "safeAgainst": "Segura contra {{jogadores}} (já descartaram)",

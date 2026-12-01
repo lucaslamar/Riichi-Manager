@@ -42,7 +42,9 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
       prioridade,
       sanma,
     })
+    const antes = analise.opcoes[0]
     analise.opcoes = desempatarPorYaku(analise.opcoes, maoAdiada, configuracao)
+    if (analise.opcoes[0] !== antes) analise.motivo = 'yaku'
     const aberta = maoAdiada.melds.some((meld) => meld.tipo !== 'kanFechado')
     if (aberta) {
       for (const opcao of analise.opcoes.slice(0, OPCOES_CONFERIDAS)) {

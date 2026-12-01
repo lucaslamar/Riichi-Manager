@@ -2,7 +2,7 @@ import { shantenAlvo, type ContextoAlvo } from './alvos'
 import { classificarEspera } from './esperas'
 import { contar, indicePedra, TOTAL_TIPOS } from './pedras'
 import { shantenContagem } from './shanten'
-import type { EntradaAnalise, OpcaoDescarte, Pedra, ResultadoAnalise } from './tipos'
+import type { EntradaAnalise, OpcaoDescarte, Pedra, ResultadoAnalise, MotivoDescarte } from './tipos'
 import { analisarUmShanten, doisShantenPerfeito, ukeireDe } from './ukeire'
 
 /** Quantas opções do topo ganham as contas mais caras (2-shanten perfeito, melhoria). */
@@ -19,6 +19,8 @@ interface Candidata {
   penalidade: number
   /** Com um alvo de yaku: shanten e ukeire pela eficiência pura, para desempatar. */
   eficiencia: number
+  /** Quanto a pedra pesa no seu bloco (cinco blocos): menor sai primeiro. */
+  forca: number
   melhoria?: number
 }
 
@@ -35,6 +37,26 @@ function penalidadeDeValor(pedra: Pedra, contagem: number[], entrada: EntradaAna
   if (entrada.doras.some((dora) => indicePedra(dora) === indice)) penalidade++
   if (contagem[indice] >= 2 && entrada.pedrasValor.some((valor) => indicePedra(valor) === indice)) penalidade++
   return penalidade
+}
+
+/**
+ * Método dos cinco blocos (Riichi Book 1, cap. 2), para o último desempate.
+ * Peça protegida: forma um ryanmen com a vizinha (não deixar um bloco fraco
+ * demais) ou fica a até duas casas de um dora ou aka (valor). Sem proteção, sai
+ * primeiro a de menos potencial: as das pontas antes das do meio, e um número
+ * isolado antes de uma honra, que serve de pedra segura.
+ */
+function forcaNoBloco(contagem: number[], indice: number, valiosas: Set<number>): number {
+  if (indice >= 27) return 1.5
+  const numero = indice % 9
+  const temVizinha = (passo: number) => {
+    const vizinha = numero + passo
+    return vizinha >= 0 && vizinha <= 8 && contagem[indice + passo] > 0
+  }
+  const ryanmen = (temVizinha(-1) && numero - 1 >= 1 && numero <= 7) || (temVizinha(1) && numero >= 1 && numero + 1 <= 7)
+  const pertoDeValor = [...valiosas].some((outra) => outra !== indice && Math.floor(outra / 9) === Math.floor(indice / 9) && Math.abs(outra - indice) <= 2)
+  const protegida = ryanmen || pertoDeValor ? 10 : 0
+  return protegida + 4 - Math.abs(numero - 4)
 }
 
 /** Só muda a forma uma pedra até duas casas de outra do mesmo naipe (ou honra repetida). */
@@ -76,16 +98,28 @@ function pontuacao(candidata: Candidata, entrada: EntradaAnalise): number {
   return candidata.opcao.totalUkeire - peso
 }
 
+/** Critérios em ordem; o primeiro que separa duas opções é o motivo da escolha. */
+const CRITERIOS: [MotivoDescarte, (a: Candidata, b: Candidata, entrada: EntradaAnalise) => number][] = [
+  ['avanca', (a, b) => a.opcao.shanten - b.opcao.shanten],
+  ['aceita-mais', (a, b, entrada) => pontuacao(b, entrada) - pontuacao(a, entrada)],
+  ['eficiencia', (a, b) => b.eficiencia - a.eficiencia],
+  ['espera', (a, b) => b.qualidade - a.qualidade],
+  ['melhoria', (a, b) => (b.melhoria ?? 0) - (a.melhoria ?? 0)],
+  ['valor', (a, b) => a.penalidade - b.penalidade],
+  ['bloco', (a, b) => a.forca - b.forca],
+]
+
 function comparar(a: Candidata, b: Candidata, entrada: EntradaAnalise): number {
-  return (
-    a.opcao.shanten - b.opcao.shanten ||
-    pontuacao(b, entrada) - pontuacao(a, entrada) ||
-    b.eficiencia - a.eficiencia ||
-    b.qualidade - a.qualidade ||
-    (b.melhoria ?? 0) - (a.melhoria ?? 0) ||
-    a.penalidade - b.penalidade ||
-    a.indice - b.indice
-  )
+  for (const [, criterio] of CRITERIOS) {
+    const diferenca = criterio(a, b, entrada)
+    if (diferenca !== 0) return diferenca
+  }
+  return a.indice - b.indice
+}
+
+function motivoEntre(a: Candidata, b: Candidata | undefined, entrada: EntradaAnalise): MotivoDescarte | undefined {
+  if (!b) return undefined
+  return CRITERIOS.find(([, criterio]) => criterio(a, b, entrada) !== 0)?.[0]
 }
 
 /**
@@ -112,6 +146,10 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
   const descartesProprios = new Set(entrada.descartesProprios.map(indicePedra))
   let shantenEficiencia = Number.POSITIVE_INFINITY
   const candidatas: Candidata[] = []
+  const valiosas = new Set([
+    ...entrada.doras.map(indicePedra),
+    ...entrada.mao.filter((pedra) => pedra[0] === '0').map(indicePedra),
+  ])
 
   for (let indice = 0; indice < TOTAL_TIPOS; indice++) {
     if (contagem[indice] === 0) continue
@@ -152,7 +190,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
       opcao.avisos.push('descarta-dora')
     }
     contagem[indice]++
-    candidatas.push({ opcao, indice, qualidade, penalidade, eficiencia })
+    candidatas.push({ opcao, indice, qualidade, penalidade, eficiencia, forca: forcaNoBloco(contagem, indice, valiosas) })
   }
 
   candidatas.sort((a, b) => comparar(a, b, entrada))
@@ -179,6 +217,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
     shantenAtual: opcoes[0].shanten,
     opcoes,
     shantenEficiencia,
+    motivo: motivoEntre(candidatas[0], candidatas[1], entrada),
     comparacaoAlvo:
       entrada.alvo === 'eficiencia'
         ? undefined
