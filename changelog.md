@@ -17,6 +17,8 @@
 
 ### Corrigido
 
+- **Sem yaku na mão fechada**: na montagem, uma espera sem yaku numa mão fechada agora diz "Só riichi/tsumo" (ou "Só riichi", se a vitória marcada é tsumo), porque a mão ainda vence assim. Na mão aberta continua "Sem yaku".
+
 - **Lista de jogadores não pula mais**: ao escolher alguém para a mesa, o selo novo no topo empurrava a lista e você perdia onde estava. Agora a lista fica parada no lugar.
 - **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
 - **Parte 2 sem pontos de verdade**: a multa do chombo saiu do módulo 7 e foi para o 8.6, já na Parte 3, que é a dos pontos.

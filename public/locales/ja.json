@@ -126,6 +126,8 @@
     "tenpai": "テンパイ",
     "furiten": "フリテン",
     "noYaku": "役なし",
+    "onlyRiichiTsumo": "リーチ/ツモのみ",
+    "onlyRiichi": "リーチのみ",
     "doraIndicators": "ドラ表示牌",
     "doraUraIndicators": "ドラ / 裏ドラ表示牌",
     "doraUraIndicatorsHint": "ドラと裏ドラを表します。表示牌は10枚まで、手牌のドラは13枚まで。",

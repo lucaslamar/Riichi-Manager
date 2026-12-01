@@ -130,6 +130,8 @@
     "tenpai": "Tenpai",
     "furiten": "Furiten",
     "noYaku": "Sin yaku",
+    "onlyRiichiTsumo": "Solo riichi/tsumo",
+    "onlyRiichi": "Solo riichi",
     "doraIndicators": "Indicadores de dora",
     "doraUraIndicators": "Indicadores de dora / ura-dora",
     "doraUraIndicatorsHint": "Representa dora y ura-dora. Hasta 10 indicadores y hasta 13 doras en la mano.",

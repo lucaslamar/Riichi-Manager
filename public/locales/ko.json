@@ -126,6 +126,8 @@
     "tenpai": "텐파이",
     "furiten": "후리텐",
     "noYaku": "역 없음",
+    "onlyRiichiTsumo": "리치/쯔모만",
+    "onlyRiichi": "리치만",
     "doraIndicators": "도라 표시패",
     "doraUraIndicators": "도라 / 뒷도라 표시패",
     "doraUraIndicatorsHint": "도라와 뒷도라를 나타냅니다. 표시패는 최대 10장, 손패의 도라는 최대 13장.",

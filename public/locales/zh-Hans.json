@@ -126,6 +126,8 @@
     "tenpai": "听牌",
     "furiten": "振听",
     "noYaku": "无役",
+    "onlyRiichiTsumo": "仅立直/自摸",
+    "onlyRiichi": "仅立直",
     "doraIndicators": "宝牌指示牌",
     "doraUraIndicators": "宝牌 / 里宝牌指示牌",
     "doraUraIndicatorsHint": "表示宝牌和里宝牌。最多 10 张指示牌，手中最多 13 张宝牌。",

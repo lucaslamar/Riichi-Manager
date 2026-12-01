@@ -271,6 +271,13 @@ export default function ConstrutorMao({
     [mao.dora, mao.uradora, mao.sanma],
   )
 
+  // Mão fechada sem yaku ainda vence com riichi (ou tsumo, se a vitória é ron).
+  const maoFechada = mao.melds.every((meld) => meld.tipo === 'kanFechado')
+  const rotuloSemYaku = !maoFechada
+    ? t('calculator.noYaku')
+    : mao.agari === 'tsumo'
+      ? t('calculator.onlyRiichi')
+      : t('calculator.onlyRiichiTsumo')
   const temEsperaValida = esperasPossiveis.some((espera) => !espera.semYaku)
   const temEsperaSemYaku = esperasPossiveis.some((espera) => espera.semYaku)
   const temEsperaFuriten = esperasPossiveis.some((espera) => !espera.semYaku && espera.furiten)
@@ -279,7 +286,7 @@ export default function ConstrutorMao({
     : temEsperaValida
       ? t('calculator.tenpai')
       : temEsperaSemYaku
-        ? t('calculator.noYaku')
+        ? rotuloSemYaku
         : null
   const filtrarTecladoPorEspera = slotsUsados === 13 && !acaoPendente && temEsperaValida
   const furitenBloqueiaRonNoTeclado = mao.agari === 'ron' || !fluxoOpcoes.vitoriaDefinida
@@ -292,7 +299,7 @@ export default function ConstrutorMao({
   const rotuloEsperaTeclado = (
     espera: Pick<(typeof esperasPossiveis)[number], 'semYaku' | 'yakuman' | 'han'>,
   ) => {
-    if (espera.semYaku) return t('calculator.noYaku')
+    if (espera.semYaku) return rotuloSemYaku
     if (espera.yakuman > 0) return `${espera.yakuman}Y`
     return `${espera.han} han`
   }
