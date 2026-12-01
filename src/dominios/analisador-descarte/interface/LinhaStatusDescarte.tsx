@@ -9,11 +9,12 @@ interface PropsLinhaStatusDescarte {
   aoAbrir: () => void
 }
 
-/** "1-shanten perfeito · Melhor descarte: [6m] ›", embaixo da mão. */
+/** Selo do estado (tenpai, n-shanten, perfeito), forma da espera e a pedra a descartar. */
 export function LinhaStatusDescarte({ resultado, aoAbrir }: PropsLinhaStatusDescarte) {
   const { t } = useI18n()
   const melhor = resultado.opcoes[0]
   const estado = rotuloShanten(t, melhor.shanten, melhor.perfeito)
+  const nivel = melhor.shanten <= 0 ? 'tenpai' : melhor.perfeito ? 'perfeito' : 'shanten'
   const espera = melhor.espera
     ? t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${melhor.espera.forma}`) })
     : null
@@ -21,14 +22,18 @@ export function LinhaStatusDescarte({ resultado, aoAbrir }: PropsLinhaStatusDesc
   return (
     <button type="button" className="linha-status-descarte" onClick={aoAbrir} aria-label={t('discardAnalyzer.openDetails')}>
       <span className="linha-status-descarte-texto">
-        <strong>{estado}</strong>
-        {espera && <span> · {espera}</span>}
-        <span> · {t('discardAnalyzer.bestDiscard')}:</span>
+        <span className={`selo-shanten selo-shanten--${nivel}`}>{estado}</span>
+        <span className="linha-status-descarte-espera">
+          {[espera, t('discardAnalyzer.tiles', { count: melhor.totalUkeire })].filter(Boolean).join(' · ')}
+        </span>
       </span>
-      <span className="linha-status-descarte-pedra">
-        <PedraSvg pedra={melhor.pedra} />
+      <span className="linha-status-descarte-descarte">
+        <span className="linha-status-descarte-rotulo">{t('discardAnalyzer.discardShort')}</span>
+        <span className="chip-pedra linha-status-descarte-pedra">
+          <PedraSvg pedra={melhor.pedra} />
+        </span>
       </span>
-      <i className="fas fa-chevron-right" aria-hidden="true" />
+      <i className="fas fa-chevron-right linha-status-descarte-seta" aria-hidden="true" />
     </button>
   )
 }

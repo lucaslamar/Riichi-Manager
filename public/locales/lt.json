@@ -1840,8 +1840,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2689,8 +2688,7 @@
     "dora": "Doros rodiklis: {{tiles}}",
     "uradora": "Ura-doros rodiklis: {{tiles}}",
     "red": "raudona",
-    "noHand": "Šiame ekrane nėra rankos.",
-    "noDiscards": "Šiame ekrane nėra išmetimų.",
+    "noHand": "Šiame ekrane nėra rankos.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -3925,6 +3923,8 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "drawTile": "Traukta",
+    "discardShort": "Išmesti",
     "open": "Analizuoti metimą",
     "title": "Metimo analizė",
     "close": "Uždaryti",
@@ -3962,9 +3962,7 @@
     "priority": "Prioritetas",
     "speed": "Greitis",
     "value": "Vertė",
-    "dora": "Dora",
-    "noDora": "Nėra pažymėto indikatoriaus",
-    "editDora": "Keisti dorą",
+    "dora": "Dora",
     "discards": "Išmesti akmenys",
     "you": "Jūs",
     "shimocha": "Shimocha",
@@ -3973,8 +3971,7 @@
     "add": "Pridėti",
     "addFor": "Pridėti {{jogador}} metimą",
     "addTile": "Pridėti {{tile}}",
-    "removeTile": "Pašalinti {{tile}}",
-    "noDiscards": "Metimų nėra",
+    "removeTile": "Pašalinti {{tile}}",
     "ownDiscardsHint": "Jūsų metimai imami iš skaičiuoklės (Išmesti akmenys).",
     "tiles": "akmenų: {{count}}",
     "options": "Siūlomi metimai",

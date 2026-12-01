@@ -1,15 +1,13 @@
 import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
+import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { Pedra } from '../logica/tipos'
+import { tecladoDePedras } from './rotulos'
 import type { DescartesOponentes, Oponente } from './useAnaliseDescarte'
 
 const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha']
-const TODAS: Pedra[] = ['m', 'p', 's']
-  .flatMap((naipe) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((numero) => `${numero}${naipe}`))
-  .concat([1, 2, 3, 4, 5, 6, 7].map((numero) => `${numero}z`))
-
 interface PropsDescartesJogadores {
   proprios: Pedra[]
   oponentes: DescartesOponentes
@@ -17,80 +15,105 @@ interface PropsDescartesJogadores {
   sanma: boolean
 }
 
+/** Mesma pedra junta com contador "x2", como nos descartes da finalização. */
+function agrupar(pedras: Pedra[]) {
+  const grupos = new Map<Pedra, number>()
+  for (const pedra of pedras) grupos.set(pedra, (grupos.get(pedra) ?? 0) + 1)
+  return [...grupos.entries()]
+}
+
 /**
- * Rio de cada jogador, no mesmo formato de pedras dos descartes da calculadora.
- * Os seus vêm da calculadora; os dos outros ficam só no analisador.
+ * Descartes de cada jogador no formato da finalização: botão com a contagem,
+ * que abre o teclado e a grade agrupada. Os seus vêm da calculadora; os dos
+ * outros ficam só no analisador.
  */
 export function DescartesJogadores({ proprios, oponentes, aoMudar, sanma }: PropsDescartesJogadores) {
   const { t } = useI18n()
-  const [adicionando, setAdicionando] = useState<Oponente | null>(null)
-  const lista = (['voce', ...OPONENTES] as const).filter((quem) => !(sanma && quem === 'toimen'))
-  const pedrasDoTeclado = sanma ? TODAS.filter((pedra) => !/^[2-8]m$/.test(pedra)) : TODAS
+  const [aberto, setAberto] = useState<Oponente | null>(null)
+  const lista = OPONENTES.filter((quem) => !(sanma && quem === 'toimen'))
+  const pedras = tecladoDePedras(sanma)
 
-  const remover = (quem: Oponente, indice: number) =>
-    aoMudar({ ...oponentes, [quem]: oponentes[quem].filter((_, i) => i !== indice) })
+  const remover = (quem: Oponente, pedra: Pedra) => {
+    const indice = oponentes[quem].indexOf(pedra)
+    aoMudar({ ...oponentes, [quem]: oponentes[quem].filter((_, posicao) => posicao !== indice) })
+  }
   const adicionar = (quem: Oponente, pedra: Pedra) => aoMudar({ ...oponentes, [quem]: [...oponentes[quem], pedra] })
+  const limpar = (quem: Oponente) => aoMudar({ ...oponentes, [quem]: [] })
+
+  const grade = (pedras: Pedra[], aoTocar?: (pedra: Pedra) => void, aoLimpar?: () => void) =>
+    pedras.length > 0 && (
+      <div className="grade-descartes-finalizacao grade-descartes-expandida">
+        {agrupar(pedras).map(([pedra, quantidade]) =>
+          aoTocar ? (
+            <button
+              key={pedra}
+              type="button"
+              className="chip-pedra descarte descarte-finalizacao"
+              aria-label={t('discardAnalyzer.removeTile', { tile: `${nomePedraAcessivel(pedra)} x${quantidade}` })}
+              onClick={() => aoTocar(pedra)}
+            >
+              <PedraSvg pedra={pedra} />
+              {quantidade > 1 && <span className="contador-descarte-finalizacao">x{quantidade}</span>}
+            </button>
+          ) : (
+            <span key={pedra} className="chip-pedra descarte descarte-finalizacao">
+              <PedraSvg pedra={pedra} />
+              {quantidade > 1 && <span className="contador-descarte-finalizacao">x{quantidade}</span>}
+            </span>
+          ),
+        )}
+        {aoLimpar && (
+          <button
+            className="btn-limpar-grupo-pedras"
+            type="button"
+            aria-label={t('calculator.clearDiscards')}
+            title={t('calculator.clearDiscards')}
+            onClick={aoLimpar}
+          >
+            <i className="fas fa-trash" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    )
 
   return (
     <div className="descartes-jogadores">
+      <section className="descartes-finalizacao descartes-jogador">
+        <span className="rotulo-bloco-opcoes">{`${t('discardAnalyzer.you')} (${proprios.length})`}</span>
+        {grade(proprios)}
+        <p className="descartes-dica">{t('discardAnalyzer.ownDiscardsHint')}</p>
+      </section>
       {lista.map((quem) => {
-        const nome = t(`discardAnalyzer.${quem === 'voce' ? 'you' : quem}`)
-        const pedras = quem === 'voce' ? proprios : oponentes[quem]
+        const nome = t(`discardAnalyzer.${quem}`)
+        const descartes = oponentes[quem]
         return (
-          <div key={quem} className="descartes-jogador">
-            <div className="descartes-jogador-linha">
-              <span className="descartes-jogador-nome">{nome}</span>
-              <span className="descartes-jogador-pedras">
-                {pedras.length === 0 && <span className="descartes-vazio">{t('discardAnalyzer.noDiscards')}</span>}
-                {pedras.map((pedra, indice) =>
-                  quem === 'voce' ? (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: descartes em ordem
-                    <span key={indice} className="chip-pedra descarte">
-                      <PedraSvg pedra={pedra} />
-                    </span>
-                  ) : (
+          <section key={quem} className="descartes-finalizacao descartes-jogador">
+            <BotaoToggle
+              rotulo={`${nome} (${descartes.length})`}
+              ativo={aberto === quem}
+              corAtiva="var(--cor-texto, #111827)"
+              desabilitado={false}
+              aoClicar={() => setAberto(aberto === quem ? null : quem)}
+            />
+            {aberto === quem && (
+              <div className="editor-descartes-finalizacao">
+                <div className="teclado-descartes" role="group" aria-label={t('discardAnalyzer.addFor', { jogador: nome })}>
+                  {pedras.map((pedra) => (
                     <button
-                      // biome-ignore lint/suspicious/noArrayIndexKey: descartes em ordem
-                      key={indice}
+                      key={pedra}
                       type="button"
-                      className="chip-pedra descarte"
-                      aria-label={t('discardAnalyzer.removeTile', { tile: nomePedraAcessivel(pedra) })}
-                      onClick={() => remover(quem, indice)}
+                      className="chip-pedra"
+                      aria-label={t('discardAnalyzer.addTile', { tile: nomePedraAcessivel(pedra) })}
+                      onClick={() => adicionar(quem, pedra)}
                     >
                       <PedraSvg pedra={pedra} />
                     </button>
-                  ),
-                )}
-              </span>
-              {quem !== 'voce' && (
-                <button
-                  type="button"
-                  className={`btn-adicionar-descarte ${adicionando === quem ? 'ativo' : ''}`.trim()}
-                  aria-expanded={adicionando === quem}
-                  aria-label={t('discardAnalyzer.addFor', { jogador: nome })}
-                  onClick={() => setAdicionando(adicionando === quem ? null : quem)}
-                >
-                  <i className="fas fa-plus" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-            {quem === 'voce' && <p className="descartes-dica">{t('discardAnalyzer.ownDiscardsHint')}</p>}
-            {quem !== 'voce' && adicionando === quem && (
-              <div className="teclado-descartes" role="group" aria-label={t('discardAnalyzer.addFor', { jogador: nome })}>
-                {pedrasDoTeclado.map((pedra) => (
-                  <button
-                    key={pedra}
-                    type="button"
-                    className="chip-pedra"
-                    aria-label={t('discardAnalyzer.addTile', { tile: nomePedraAcessivel(pedra) })}
-                    onClick={() => adicionar(quem, pedra)}
-                  >
-                    <PedraSvg pedra={pedra} />
-                  </button>
-                ))}
+                  ))}
+                </div>
+                {grade(descartes, (pedra) => remover(quem, pedra), () => limpar(quem))}
               </div>
             )}
-          </div>
+          </section>
         )
       })}
     </div>

@@ -11,16 +11,15 @@
 .linha-status-descarte {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  min-height: 44px;
+  min-height: 52px;
   margin-top: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--cor-sucesso, #1a7f37);
-  border-radius: 10px;
+  padding: 6px 10px 6px 12px;
+  border: 1px solid var(--cor-borda, #d9e2ec);
+  border-radius: 12px;
   background: var(--cor-superficie, #ffffff);
   color: var(--cor-texto, #102a43);
-  font-size: 15px;
   text-align: left;
   cursor: pointer;
 }
@@ -31,13 +30,64 @@
 }
 
 .linha-status-descarte-texto {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   min-width: 0;
 }
 
-.linha-status-descarte-pedra {
+.selo-shanten {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.15));
+  color: var(--cor-texto, #102a43);
+}
+
+.selo-shanten--perfeito {
+  background: var(--cor-primario, #1565c0);
+  color: var(--cor-sobre-primario, #ffffff);
+}
+
+.selo-shanten--tenpai {
+  background: var(--cor-sucesso, #1a7f37);
+  color: #ffffff;
+}
+
+.linha-status-descarte-espera {
+  font-size: 14px;
+  color: var(--texto-apoio, #52606d);
+}
+
+.linha-status-descarte-descarte {
+  display: flex;
   flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.linha-status-descarte-rotulo {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-apoio, #52606d);
+}
+
+.chip-pedra.linha-status-descarte-pedra {
   width: 28px;
+  height: 38px;
+  outline: 2px solid var(--cor-sucesso, #1a7f37);
+  outline-offset: 1px;
+  cursor: pointer;
+}
+
+.linha-status-descarte-seta {
+  flex: none;
+  color: var(--texto-apoio, #52606d);
 }
 
 .linha-status-descarte-pedra .tile-img,
@@ -125,61 +175,24 @@
   color: var(--cor-sobre-primario, #ffffff);
 }
 
-.analise-dora-pedras,
-.analise-dora-par {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.analise-dora-par .chip-pedra {
-  width: 28px;
-}
-
-.btn-editar-dora,
-.btn-adicionar-descarte {
-  min-width: 44px;
-  min-height: 44px;
-  margin-left: auto;
-  border: none;
-  background: transparent;
-  color: var(--cor-primario, #1565c0);
-  cursor: pointer;
-}
-
 .analise-subtitulo {
   margin: 16px 0 8px;
 }
 
 .descartes-jogadores {
   display: grid;
-  gap: 6px;
+  gap: 10px;
 }
 
-.descartes-jogador-linha {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.analise-dora {
+  margin-top: 12px;
 }
 
-.descartes-jogador-nome {
-  min-width: 80px;
-  font-weight: 600;
+.descartes-jogador .grade-descartes-finalizacao,
+.analise-dora .indicadores-dora-selecionados {
+  margin-top: 6px;
 }
 
-.descartes-jogador-pedras {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  flex: 1;
-}
-
-.descartes-jogador-pedras .chip-pedra {
-  width: 26px;
-  padding: 0;
-}
-
-.descartes-vazio,
 .descartes-dica {
   color: var(--texto-apoio, #52606d);
   font-size: 13px;
@@ -197,6 +210,8 @@
 }
 
 .teclado-descartes .chip-pedra {
+  width: auto;
+  height: auto;
   min-height: 44px;
   padding: 2px;
 }

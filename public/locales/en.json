@@ -1796,8 +1796,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2599,8 +2598,7 @@
     "dora": "Dora indicator: {{tiles}}",
     "uradora": "Ura-dora indicator: {{tiles}}",
     "red": "red",
-    "noHand": "No hand on this screen.",
-    "noDiscards": "No discards on this screen.",
+    "noHand": "No hand on this screen.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -3825,6 +3823,8 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "drawTile": "Draw",
+    "discardShort": "Discard",
     "open": "Analyze discard",
     "title": "Discard analysis",
     "close": "Close",
@@ -3862,9 +3862,7 @@
     "priority": "Priority",
     "speed": "Speed",
     "value": "Value",
-    "dora": "Dora",
-    "noDora": "No indicator set",
-    "editDora": "Edit dora",
+    "dora": "Dora",
     "discards": "Discards",
     "you": "You",
     "shimocha": "Shimocha",
@@ -3873,8 +3871,7 @@
     "add": "Add",
     "addFor": "Add a discard for {{jogador}}",
     "addTile": "Add {{tile}}",
-    "removeTile": "Remove {{tile}}",
-    "noDiscards": "No discards",
+    "removeTile": "Remove {{tile}}",
     "ownDiscardsHint": "Yours come from the calculator (Discards).",
     "tiles": "{{count}} tiles",
     "options": "Suggested discards",

@@ -1774,8 +1774,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2560,8 +2559,7 @@
     "dora": "ドラ表示牌: {{tiles}}",
     "uradora": "裏ドラ表示牌: {{tiles}}",
     "red": "赤",
-    "noHand": "この画面に手牌はありません。",
-    "noDiscards": "この画面に捨て牌はありません。",
+    "noHand": "この画面に手牌はありません。",
     "calls": {
       "chii": "チー",
       "pon": "ポン",
@@ -3781,6 +3779,8 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "drawTile": "ツモ牌",
+    "discardShort": "打牌",
     "open": "打牌を分析",
     "title": "打牌分析",
     "close": "閉じる",
@@ -3818,9 +3818,7 @@
     "priority": "優先",
     "speed": "速度",
     "value": "打点",
-    "dora": "ドラ",
-    "noDora": "表示牌なし",
-    "editDora": "ドラを編集",
+    "dora": "ドラ",
     "discards": "捨て牌",
     "you": "自分",
     "shimocha": "下家",
@@ -3829,8 +3827,7 @@
     "add": "追加",
     "addFor": "{{jogador}}の捨て牌を追加",
     "addTile": "{{tile}}を追加",
-    "removeTile": "{{tile}}を外す",
-    "noDiscards": "捨て牌なし",
+    "removeTile": "{{tile}}を外す",
     "ownDiscardsHint": "自分の捨て牌は計算機（捨て牌）から。",
     "tiles": "{{count}}枚",
     "options": "おすすめの打牌",

@@ -1803,8 +1803,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2617,8 +2616,7 @@
     "dora": "Indicador de dora: {{tiles}}",
     "uradora": "Indicador de Ura-dora: {{tiles}}",
     "red": "rojo",
-    "noHand": "No hay mano en esta pantalla.",
-    "noDiscards": "No hay descartes en esta pantalla.",
+    "noHand": "No hay mano en esta pantalla.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -3848,6 +3846,8 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "drawTile": "Robo",
+    "discardShort": "Descartar",
     "open": "Analizar descarte",
     "title": "Análisis de descarte",
     "close": "Cerrar",
@@ -3885,9 +3885,7 @@
     "priority": "Prioridad",
     "speed": "Velocidad",
     "value": "Valor",
-    "dora": "Dora",
-    "noDora": "Ningún indicador marcado",
-    "editDora": "Editar dora",
+    "dora": "Dora",
     "discards": "Descartes",
     "you": "Tú",
     "shimocha": "Shimocha",
@@ -3896,8 +3894,7 @@
     "add": "Añadir",
     "addFor": "Añadir descarte de {{jogador}}",
     "addTile": "Añadir {{tile}}",
-    "removeTile": "Quitar {{tile}}",
-    "noDiscards": "Sin descartes",
+    "removeTile": "Quitar {{tile}}",
     "ownDiscardsHint": "Los tuyos vienen de la calculadora (Descartes).",
     "tiles": "{{count}} fichas",
     "options": "Descartes sugeridos",

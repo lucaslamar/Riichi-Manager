@@ -12,6 +12,8 @@ interface PropsPedraMao {
   chombo?: boolean
   /** Descarte sugerido pelo analisador: brilho verde (analisador-descarte). */
   destaqueRecomendado?: boolean
+  /** Texto do selo da batida (padrão "Batida"). */
+  rotuloSelo?: string
   aoClicar: () => void
 }
 
@@ -29,6 +31,7 @@ export function PedraMao({
   selecionada = false,
   chombo = false,
   destaqueRecomendado = false,
+  rotuloSelo,
   aoClicar,
 }: PropsPedraMao) {
   const { t } = useI18n()
@@ -39,7 +42,7 @@ export function PedraMao({
   return (
     <button className={classe} type="button" title={rotulo} aria-label={rotulo} onClick={aoClicar}>
       <PedraSvg pedra={pedra} />
-      {ehAgari && <span className="badge-pedra-agari">{t('calculator.winningTile')}</span>}
+      {ehAgari && <span className="badge-pedra-agari">{rotuloSelo ?? t('calculator.winningTile')}</span>}
     </button>
   )
 }

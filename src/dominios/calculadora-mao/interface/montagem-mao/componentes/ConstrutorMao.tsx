@@ -382,10 +382,6 @@ export default function ConstrutorMao({
     !acaoPendente &&
     !(entradaPorNotacao && pendentesNotacao)
   const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
-  const editarDoraPelaAnalise = () => {
-    analise.setAberta(false)
-    alternarAcaoMao('dora')
-  }
 
   return (
     <div
@@ -449,6 +445,9 @@ export default function ConstrutorMao({
         aoRemoverMeldPendente={removerGrupoPendente}
         entradaPorNotacao={entradaPorNotacao}
         indiceRecomendado={analise.resultado ? analise.indiceRecomendado : -1}
+        rotuloSeloAgari={
+          analise.resultado && analise.resultado.shantenAtual >= 0 ? t('discardAnalyzer.drawTile') : undefined
+        }
         botaoAnalise={
           analiseDisponivel ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
         }
@@ -459,7 +458,12 @@ export default function ConstrutorMao({
         }
       />
       {analise.aberta && analiseDisponivel && (
-        <ModalAnalise mao={mao} analise={analise} aoEditarDora={editarDoraPelaAnalise} />
+        <ModalAnalise
+          mao={mao}
+          atualizarMao={estado.atualizarMao}
+          podeSelecionarPedra={estado.podeSelecionarPedra}
+          analise={analise}
+        />
       )}
 
       {contexto === 'montagem' && (

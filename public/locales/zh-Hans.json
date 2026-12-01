@@ -1774,8 +1774,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2560,8 +2559,7 @@
     "dora": "宝牌指示牌：{{tiles}}",
     "uradora": "里宝牌指示牌：{{tiles}}",
     "red": "赤",
-    "noHand": "此画面没有手牌。",
-    "noDiscards": "此画面没有弃牌。",
+    "noHand": "此画面没有手牌。",
     "calls": {
       "chii": "吃",
       "pon": "碰",
@@ -3781,6 +3779,8 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "drawTile": "摸牌",
+    "discardShort": "打出",
     "open": "分析打牌",
     "title": "打牌分析",
     "close": "关闭",
@@ -3818,9 +3818,7 @@
     "priority": "优先",
     "speed": "速度",
     "value": "打点",
-    "dora": "宝牌",
-    "noDora": "未选择指示牌",
-    "editDora": "编辑宝牌",
+    "dora": "宝牌",
     "discards": "舍牌",
     "you": "自己",
     "shimocha": "下家",
@@ -3829,8 +3827,7 @@
     "add": "添加",
     "addFor": "添加{{jogador}}的舍牌",
     "addTile": "添加{{tile}}",
-    "removeTile": "移除{{tile}}",
-    "noDiscards": "没有舍牌",
+    "removeTile": "移除{{tile}}",
     "ownDiscardsHint": "自己的舍牌来自计算器（舍牌）。",
     "tiles": "{{count}}张",
     "options": "建议打牌",

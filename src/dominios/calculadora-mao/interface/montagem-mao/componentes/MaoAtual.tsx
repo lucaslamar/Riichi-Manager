@@ -69,6 +69,8 @@ interface PropsMaoAtual {
   indiceRecomendado?: number
   botaoAnalise?: ReactNode
   linhaAnalise?: ReactNode
+  /** Selo da 14ª pedra quando a mão ainda não fecha ("Compra" em vez de "Batida"). */
+  rotuloSeloAgari?: string
 }
 
 function ChipMeld({
@@ -235,6 +237,7 @@ export function MaoAtual({
   indiceRecomendado = -1,
   botaoAnalise,
   linhaAnalise,
+  rotuloSeloAgari,
 }: PropsMaoAtual) {
   const { t } = useI18n()
   const tabletRetrato = useMediaQuery(CONSULTA_TABLET_RETRATO)
@@ -449,6 +452,7 @@ export function MaoAtual({
                     selecionada={indicesSelecionadosChii.has(indicePedra)}
                     chombo={maoInvalida && ehAgari}
                     destaqueRecomendado={indicePedra === indiceRecomendado}
+                    rotuloSelo={rotuloSeloAgari}
                     aoClicar={() => clicarPedraDaMao(indicePedra)}
                   />
                 )

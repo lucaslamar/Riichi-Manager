@@ -1774,8 +1774,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
-    "noDiscards": "{{name}} has not discarded yet.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -2560,8 +2559,7 @@
     "dora": "도라 표시패: {{tiles}}",
     "uradora": "뒷도라 표시패: {{tiles}}",
     "red": "적",
-    "noHand": "이 화면에 손패가 없습니다.",
-    "noDiscards": "이 화면에 버림패가 없습니다.",
+    "noHand": "이 화면에 손패가 없습니다.",
     "calls": {
       "chii": "치",
       "pon": "퐁",
@@ -3781,6 +3779,8 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "drawTile": "쯔모패",
+    "discardShort": "버림패",
     "open": "버림패 분석",
     "title": "버림패 분석",
     "close": "닫기",
@@ -3818,9 +3818,7 @@
     "priority": "우선순위",
     "speed": "속도",
     "value": "점수",
-    "dora": "도라",
-    "noDora": "표시패 없음",
-    "editDora": "도라 수정",
+    "dora": "도라",
     "discards": "버림패",
     "you": "나",
     "shimocha": "하가",
@@ -3829,8 +3827,7 @@
     "add": "추가",
     "addFor": "{{jogador}}의 버림패 추가",
     "addTile": "{{tile}} 추가",
-    "removeTile": "{{tile}} 빼기",
-    "noDiscards": "버림패 없음",
+    "removeTile": "{{tile}} 빼기",
     "ownDiscardsHint": "내 버림패는 계산기(버림패)에서 가져와요.",
     "tiles": "{{count}}장",
     "options": "추천 버림패",

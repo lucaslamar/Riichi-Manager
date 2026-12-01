@@ -1,12 +1,16 @@
+import { useState } from 'react'
+import type { Updater } from 'use-immer'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
-import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
+import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
+import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
+import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/IndicadoresDora'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
-import { rotuloShanten } from './rotulos'
+import { rotuloShanten, tecladoDePedras } from './rotulos'
 import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
 import './analisador.css'
 
@@ -16,15 +20,18 @@ const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 interface PropsModalAnalise {
   mao: Mao
   analise: EstadoAnaliseDescarte
-  /** Fecha e liga a marcação de dora da calculadora (a dora não tem campo próprio aqui). */
-  aoEditarDora: () => void
+  atualizarMao: Updater<Mao>
+  /** Sem ação pendente, diz se ainda há cópia livre da pedra. */
+  podeSelecionarPedra: (pedra: string) => boolean
 }
 
-export function ModalAnalise({ mao, analise, aoEditarDora }: PropsModalAnalise) {
+export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }: PropsModalAnalise) {
   const { t } = useI18n()
   const { resultado, alvo, setAlvo, prioridade, setPrioridade, setAberta } = analise
   const fechar = () => setAberta(false)
   const comparacao = resultado?.comparacaoAlvo
+  const [editandoDora, setEditandoDora] = useState(false)
+  const pedrasDoTeclado = tecladoDePedras(!!mao.sanma)
 
   return (
     <Modal
@@ -67,28 +74,49 @@ export function ModalAnalise({ mao, analise, aoEditarDora }: PropsModalAnalise) 
             ))}
           </div>
         </div>
-        <div className="analise-campo analise-dora">
-          <span>{t('discardAnalyzer.dora')}</span>
-          <span className="analise-dora-pedras">
-            {mao.dora.length === 0 && <span className="descartes-vazio">{t('discardAnalyzer.noDora')}</span>}
-            {mao.dora.map((indicador, indice) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: indicadores em ordem
-              <span key={indice} className="analise-dora-par">
-                <span className="chip-pedra dora">
-                  <PedraSvg pedra={indicador} />
-                </span>
-                <i className="fas fa-arrow-right" aria-hidden="true" />
-                <span className="chip-pedra">
-                  <PedraSvg pedra={proximaDoraIndicada(indicador, !!mao.sanma)} />
-                </span>
-              </span>
-            ))}
-          </span>
-          <button type="button" className="btn-editar-dora" onClick={aoEditarDora}>
-            {t('discardAnalyzer.editDora')} <i className="fas fa-chevron-right" aria-hidden="true" />
-          </button>
-        </div>
       </div>
+
+      <section className="descartes-finalizacao analise-dora">
+        <BotaoToggle
+          rotulo={`${t('calculator.doraIndicators')} (${mao.dora.length})`}
+          ativo={editandoDora}
+          corAtiva="var(--cor-texto, #111827)"
+          desabilitado={false}
+          aoClicar={() => setEditandoDora(!editandoDora)}
+        />
+        {editandoDora && (
+          <div className="editor-descartes-finalizacao">
+            <div className="teclado-descartes" role="group" aria-label={t('calculator.doraIndicators')}>
+              {pedrasDoTeclado.map((pedra) => (
+                <button
+                  key={pedra}
+                  type="button"
+                  className="chip-pedra"
+                  aria-label={t('discardAnalyzer.addTile', { tile: nomePedraAcessivel(pedra) })}
+                  disabled={mao.dora.length >= 10 || !podeSelecionarPedra(pedra)}
+                  onClick={() =>
+                    atualizarMao((rascunho) => {
+                      rascunho.dora.push(pedra)
+                    })
+                  }
+                >
+                  <PedraSvg pedra={pedra} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <IndicadoresDora
+          mao={mao}
+          atualizarMao={atualizarMao}
+          tipo="dora"
+          aoLimparIndicadores={() =>
+            atualizarMao((rascunho) => {
+              rascunho.dora = []
+            })
+          }
+        />
+      </section>
 
       <h4 className="analise-subtitulo">{t('discardAnalyzer.discards')}</h4>
       <DescartesJogadores
