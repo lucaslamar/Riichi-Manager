@@ -14,7 +14,7 @@ import { rotuloShanten, tecladoDePedras } from './rotulos'
 import type { EstadoAnaliseDescarte, Oponente } from './useAnaliseDescarte'
 import './analisador.css'
 
-const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai']
+const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai', 'sanshoku', 'ittsu']
 const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha']
 const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 
@@ -140,7 +140,11 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               {t('discardAnalyzer.comparison', {
                 eficiencia: rotuloShanten(t, resultado.shantenEficiencia),
                 alvo: `${t(`discardAnalyzer.targets.${comparacao.alvo}`)}${
-                  comparacao.naipe ? ` (${t(`discardAnalyzer.suits.${comparacao.naipe}`)})` : ''
+                  comparacao.naipe
+                    ? ` (${t(`discardAnalyzer.suits.${comparacao.naipe}`)})`
+                    : comparacao.sequencia
+                      ? ` (${comparacao.sequencia})`
+                      : ''
                 }`,
                 shanten: rotuloShanten(t, comparacao.shanten),
               })}

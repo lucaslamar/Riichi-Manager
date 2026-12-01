@@ -17,6 +17,8 @@ interface Candidata {
   indice: number
   qualidade: number
   penalidade: number
+  /** Com um alvo de yaku: shanten e ukeire pela eficiência pura, para desempatar. */
+  eficiencia: number
   melhoria?: number
 }
 
@@ -78,6 +80,7 @@ function comparar(a: Candidata, b: Candidata, entrada: EntradaAnalise): number {
   return (
     a.opcao.shanten - b.opcao.shanten ||
     pontuacao(b, entrada) - pontuacao(a, entrada) ||
+    b.eficiencia - a.eficiencia ||
     b.qualidade - a.qualidade ||
     (b.melhoria ?? 0) - (a.melhoria ?? 0) ||
     a.penalidade - b.penalidade ||
@@ -116,7 +119,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
     const penalidade = penalidadeDeValor(pedra, contagem, entrada)
     contagem[indice]--
     shantenEficiencia = Math.min(shantenEficiencia, shantenAlvo(contagem, contextoEficiencia).shanten)
-    const { shanten, naipe } = shantenAlvo(contagem, contexto)
+    const { shanten, naipe, sequencia } = shantenAlvo(contagem, contexto)
     const ukeire = ukeireDe(contagem, contexto, shanten, visiveis, sanma)
     const opcao: OpcaoDescarte = {
       pedra,
@@ -125,10 +128,16 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
       ukeire,
       totalUkeire: ukeire.reduce((soma, pedra) => soma + pedra.restantes, 0),
       naipe,
+      sequencia,
       avisos: [],
     }
     let qualidade = 0
     const shantenReal = shantenContagem(contagem, nMelds)
+    const eficiencia =
+      entrada.alvo === 'eficiencia'
+        ? 0
+        : -100 * shantenReal +
+          ukeireDe(contagem, contextoEficiencia, shantenReal, visiveis, sanma).reduce((soma, pedra) => soma + pedra.restantes, 0)
     if (shantenReal === 0) {
       opcao.espera = classificarEspera(contagem, nMelds, sanma) ?? undefined
       qualidade = opcao.espera?.forma === 'ryanmen' || opcao.espera?.forma === 'multipla' ? 1 : 0
@@ -143,7 +152,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
       opcao.avisos.push('descarta-dora')
     }
     contagem[indice]++
-    candidatas.push({ opcao, indice, qualidade, penalidade })
+    candidatas.push({ opcao, indice, qualidade, penalidade, eficiencia })
   }
 
   candidatas.sort((a, b) => comparar(a, b, entrada))
@@ -173,7 +182,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
     comparacaoAlvo:
       entrada.alvo === 'eficiencia'
         ? undefined
-        : { alvo: entrada.alvo, naipe: opcoes[0].naipe, shanten: opcoes[0].shanten },
+        : { alvo: entrada.alvo, naipe: opcoes[0].naipe, sequencia: opcoes[0].sequencia, shanten: opcoes[0].shanten },
   }
 }
 

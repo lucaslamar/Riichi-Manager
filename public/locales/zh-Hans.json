@@ -3811,7 +3811,9 @@
       "tanyao": "断幺九",
       "chiitoitsu": "七对子",
       "toitoi": "对对和",
-      "yakuhai": "役牌"
+      "yakuhai": "役牌",
+      "sanshoku": "三色同顺",
+      "ittsu": "一气通贯"
     },
     "suits": {
       "m": "万子",

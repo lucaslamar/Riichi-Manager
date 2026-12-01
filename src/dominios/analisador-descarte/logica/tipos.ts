@@ -1,7 +1,7 @@
 /** Código mpsz de uma pedra (ex.: "5p", "0s" para aka, "7z"). */
 export type Pedra = string
 
-export type AlvoYaku = 'eficiencia' | 'honitsu' | 'chinitsu' | 'tanyao' | 'chiitoitsu' | 'toitoi' | 'yakuhai'
+export type AlvoYaku = 'eficiencia' | 'honitsu' | 'chinitsu' | 'tanyao' | 'chiitoitsu' | 'toitoi' | 'yakuhai' | 'sanshoku' | 'ittsu'
 export type Prioridade = 'velocidade' | 'valor'
 export type FormaEspera = 'ryanmen' | 'kanchan' | 'penchan' | 'shanpon' | 'tanki' | 'multipla'
 export type Naipe = 'm' | 'p' | 's'
@@ -52,6 +52,8 @@ export interface OpcaoDescarte {
   /** Em 1-shanten: a melhor espera que alguma compra deixa. */
   melhorEsperaPossivel?: FormaEspera
   naipe?: Naipe
+  /** Sequência do Sanshoku mirado (ex.: "345"). */
+  sequencia?: string
   avisos: AvisoDescarte[]
 }
 
@@ -61,5 +63,5 @@ export interface ResultadoAnalise {
   opcoes: OpcaoDescarte[]
   /** Shanten pela eficiência pura, para comparar com o alvo. */
   shantenEficiencia: number
-  comparacaoAlvo?: { alvo: AlvoYaku; naipe?: Naipe; shanten: number }
+  comparacaoAlvo?: { alvo: AlvoYaku; naipe?: Naipe; sequencia?: string; shanten: number }
 }

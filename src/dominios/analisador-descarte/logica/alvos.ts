@@ -16,6 +16,7 @@ export interface ContextoAlvo {
 export interface ShantenAlvo {
   shanten: number
   naipe?: Naipe
+  sequencia?: string
 }
 
 function naipeDe(indice: number): number {
@@ -67,6 +68,50 @@ function shantenYakuhai(contagem: number[], contexto: ContextoAlvo): number {
   return melhor
 }
 
+/**
+ * Mão com três sequências fixas (Sanshoku ou Ittsu): cada pedra delas que falta
+ * é uma compra a mais, e o resto da mão completa o último grupo e o par. Um chi
+ * aberto conta se for uma das sequências; outro meld ocupa o lugar do grupo livre.
+ */
+function shantenComSequencias(contagem: number[], melds: MeldAnalise[], inicios: number[]): number {
+  const faltam = [...inicios]
+  let outros = 0
+  for (const meld of melds) {
+    const inicio = indicePedra(meld.pedras[0])
+    const posicao = meld.sequencia ? faltam.indexOf(inicio) : -1
+    if (posicao >= 0) faltam.splice(posicao, 1)
+    else outros++
+  }
+  if (outros > 1) return IMPOSSIVEL
+  const resto = [...contagem]
+  let ausentes = 0
+  for (const inicio of faltam) {
+    for (let passo = 0; passo < 3; passo++) {
+      if (resto[inicio + passo] > 0) resto[inicio + passo]--
+      else ausentes++
+    }
+  }
+  return shantenPadrao(resto, outros + 3) + ausentes
+}
+
+function melhorSequencias(contagem: number[], melds: MeldAnalise[], opcoes: { inicios: number[]; rotulo: ShantenAlvo }[]): ShantenAlvo {
+  let melhor: ShantenAlvo = { shanten: IMPOSSIVEL }
+  for (const { inicios, rotulo } of opcoes) {
+    const shanten = shantenComSequencias(contagem, melds, inicios)
+    if (shanten < melhor.shanten) melhor = { ...rotulo, shanten }
+  }
+  return melhor
+}
+
+const OPCOES_SANSHOKU = [0, 1, 2, 3, 4, 5, 6].map((numero) => ({
+  inicios: [numero, numero + 9, numero + 18],
+  rotulo: { shanten: 0, sequencia: `${numero + 1}${numero + 2}${numero + 3}` },
+}))
+const OPCOES_ITTSU = NAIPES.map((naipe, posicao) => ({
+  inicios: [posicao * 9, posicao * 9 + 3, posicao * 9 + 6],
+  rotulo: { shanten: 0, naipe },
+}))
+
 /** Shanten mirando no alvo. Hon'itsu e Chin'itsu escolhem o melhor naipe. */
 export function shantenAlvo(contagem: number[], contexto: ContextoAlvo): ShantenAlvo {
   const { alvo, melds } = contexto
@@ -76,6 +121,8 @@ export function shantenAlvo(contagem: number[], contexto: ContextoAlvo): Shanten
   if (alvo === 'eficiencia') return { shanten: shantenContagem(contagem, nMelds) }
   if (alvo === 'chiitoitsu') return { shanten: fechada ? shantenChiitoitsu(contagem) : IMPOSSIVEL }
   if (alvo === 'toitoi') return { shanten: shantenToitoi(contagem, melds) }
+  if (alvo === 'sanshoku') return melhorSequencias(contagem, melds, OPCOES_SANSHOKU)
+  if (alvo === 'ittsu') return melhorSequencias(contagem, melds, OPCOES_ITTSU)
   if (alvo === 'yakuhai') return { shanten: shantenYakuhai(contagem, contexto) }
   if (alvo === 'tanyao') {
     const serve = (i: number) => !ehTerminalOuHonra(i)

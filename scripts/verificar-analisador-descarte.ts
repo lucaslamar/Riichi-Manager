@@ -190,4 +190,22 @@ caso('Ryankan do livro: com 19 pedras dos dois lados, descarta o 5m para garanti
 })
 
 console.log(`
+${casos} casos passaram`)caso('Sanshoku (livro, cap. 3): mira a sequência certa e desempata pela eficiência', () => {
+  const melhor = (mao: string) => analisarDescartes(entrada(mao, { alvo: 'sanshoku' })).opcoes[0]
+  assert.equal(melhor('356m 345p 113478s 4z').pedra, '4z')
+  assert.equal(melhor('23466m 788p 23445s 3p').pedra, '8p')
+  assert.equal(melhor('45678m 33p 67p 34567s').pedra, '4m')
+  const aureo = melhor('2345789p 556789s 8m')
+  assert.equal(aureo.pedra, '6s')
+  assert.equal(aureo.sequencia, '789')
+})
+
+caso('Sanshoku e Ittsu: tenpai do yaku é 0 e mostra a sequência ou o naipe', () => {
+  assert.equal(analisarDescartes(entrada('123m 123p 12s 456s 11z 9p', { alvo: 'sanshoku' })).comparacaoAlvo?.shanten, 0)
+  const ittsu = analisarDescartes(entrada('123456789m 45p 11z 9s', { alvo: 'ittsu' }))
+  assert.equal(ittsu.comparacaoAlvo?.naipe, 'm')
+  assert.equal(ittsu.comparacaoAlvo?.shanten, 0)
+})
+
+console.log(`
 ${casos} casos passaram`)
