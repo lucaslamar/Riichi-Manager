@@ -3823,6 +3823,27 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}} declared riichi",
+    "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
+    "safety": {
+      "genbutsu": "genbutsu",
+      "honra": "honor",
+      "terminal-suji": "terminal suji",
+      "sem-chance": "no chance",
+      "suji": "suji",
+      "uma-chance": "one chance",
+      "terminal": "terminal",
+      "nao-suji": "non-suji"
+    },
+    "defense": {
+      "atacar": "Keep attacking: {{tile}} is safe enough against the riichi for your shanten.",
+      "seguro": "Defense: switch to {{tile}}, safer against the riichi without losing speed.",
+      "desistir": "Fold (betaori): the hand is not close enough. Discard {{tile}}, the safest tile."
+    },
+    "defenseShort": {
+      "seguro": "Defense",
+      "desistir": "Fold"
+    },
     "riichiShort": "Riichi",
     "damaShort": "Dama",
     "riichiYes": "Declare riichi.",
@@ -3851,7 +3872,6 @@
     },
     "mesa": "Table (general)",
     "tableHint": "Tiles seen without knowing who discarded them: they count toward remaining tiles but not toward safety.",
-    "safeAgainst": "Safe against {{jogadores}} (already discarded)",
     "drawTile": "Draw",
     "discardShort": "Discard",
     "open": "Analyze discard",

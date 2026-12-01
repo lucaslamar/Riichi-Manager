@@ -3923,6 +3923,27 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}} paskelbė riichi",
+    "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
+    "safety": {
+      "genbutsu": "genbutsu",
+      "honra": "garbės akmuo",
+      "terminal-suji": "terminalas suji",
+      "sem-chance": "jokios galimybės",
+      "suji": "suji",
+      "uma-chance": "viena galimybė",
+      "terminal": "terminalas",
+      "nao-suji": "ne suji"
+    },
+    "defense": {
+      "atacar": "Toliau puolkite: {{tile}} pakankamai saugus prieš riichi jūsų shanten.",
+      "seguro": "Gynyba: pakeiskite į {{tile}}, saugesnį prieš riichi neprarandant greičio.",
+      "desistir": "Pasiduokite (betaori): ranka per toli. Išmeskite {{tile}}, saugiausią akmenį."
+    },
+    "defenseShort": {
+      "seguro": "Gynyba",
+      "desistir": "Pasiduoti"
+    },
     "riichiShort": "Riichi",
     "damaShort": "Dama",
     "riichiYes": "Skelbkite riichi.",
@@ -3951,7 +3972,6 @@
     },
     "mesa": "Stalas (bendras)",
     "tableHint": "Matyti akmenys, nežinant kas juos išmetė: skaičiuojami likusiuose, bet nesako, ar saugu.",
-    "safeAgainst": "Saugus prieš {{jogadores}} (jau išmetė)",
     "drawTile": "Traukta",
     "discardShort": "Išmesti",
     "open": "Analizuoti metimą",

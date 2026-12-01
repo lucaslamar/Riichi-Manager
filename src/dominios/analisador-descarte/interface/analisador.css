@@ -308,8 +308,46 @@
   font-size: 14px;
 }
 
-.aviso-descarte.aviso-seguro {
-  color: var(--cor-sucesso, #1a7f37);
+.seguranca-descarte {
+  color: var(--texto-apoio, #52606d);
+}
+
+.descartes-jogador-cabecalho {
+  display: flex;
+  gap: 8px;
+}
+
+.descartes-jogador-cabecalho .btn-toggle-mao {
+  flex: 1;
+}
+
+.btn-riichi-oponente {
+  min-width: 72px;
+  min-height: 44px;
+  border: 1px solid var(--cor-borda, #d9e2ec);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cor-texto, #102a43);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-riichi-oponente.ativo {
+  border-color: var(--cor-perigo, #c62828);
+  background: var(--cor-perigo, #c62828);
+  color: #ffffff;
+}
+
+.analise-defesa {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
+}
+
+.analise-defesa.desistir {
+  border-left: 4px solid var(--cor-perigo, #c62828);
 }
 
 .analise-nota {

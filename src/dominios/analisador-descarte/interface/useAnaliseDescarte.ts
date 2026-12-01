@@ -3,13 +3,15 @@ import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import { calcularEsperasPossiveis } from '@/dominios/calculadora-mao/logica/esperas'
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
 import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
-import { analisarDescartes } from '../logica'
+import {
+  analisarDescartes,
+  aplicarDefesa, calcularSeguranca, type Jogador, type ModoDefesa } from '../logica'
 import { conselhoRiichi, type ConselhoRiichi } from './conselhoRiichi'
 import { desempatarPorYaku } from './desempateYaku'
 import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
 /** 'mesa': descartes vistos sem saber de quem (rio geral). Contam como visíveis, mas não dão segurança. */
-export type Oponente = 'shimocha' | 'toimen' | 'kamicha' | 'mesa'
+export type Oponente = Jogador | 'mesa'
 export type DescartesOponentes = Record<Oponente, Pedra[]>
 
 const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [], mesa: [] }
@@ -25,9 +27,10 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
   const [prioridade, setPrioridade] = useState<Prioridade>('velocidade')
   const [descartesOponentes, setDescartesOponentes] = useState<DescartesOponentes>(SEM_DESCARTES)
   const [aberta, setAberta] = useState(false)
+  const [emRiichi, setEmRiichi] = useState<Jogador[]>([])
   const maoAdiada = useDeferredValue(mao)
 
-  const calculo = useMemo<{ analise: ResultadoAnalise; riichi: ConselhoRiichi | null } | null>(() => {
+  const calculo = useMemo<{ analise: ResultadoAnalise; riichi: ConselhoRiichi | null; defesa: ModoDefesa | null } | null>(() => {
     if (!ativo || maoAdiada.agariMeld) return null
     if (maoAdiada.pedras.length !== 14 - 3 * maoAdiada.melds.length) return null
     const sanma = !!maoAdiada.sanma
@@ -47,6 +50,16 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
     const antes = analise.opcoes[0]
     analise.opcoes = desempatarPorYaku(analise.opcoes, maoAdiada, configuracao)
     if (analise.opcoes[0] !== antes) analise.motivo = 'yaku'
+    const { mesa, ...porJogador } = descartesOponentes
+    calcularSeguranca(analise.opcoes, {
+      mao: maoAdiada.pedras,
+      foraDaMao: [...maoAdiada.melds.flatMap((meld) => meld.pedras), ...maoAdiada.dora, ...maoAdiada.descartes, ...mesa, ...Object.values(porJogador).flat()],
+      descartes: porJogador,
+      emRiichi,
+    })
+    const defesa = aplicarDefesa(analise.opcoes, emRiichi)
+    if (defesa.opcoes[0] !== analise.opcoes[0]) analise.motivo = undefined
+    analise.opcoes = defesa.opcoes
     const aberta = maoAdiada.melds.some((meld) => meld.tipo !== 'kanFechado')
     if (aberta) {
       for (const opcao of analise.opcoes.slice(0, OPCOES_CONFERIDAS)) {
@@ -57,8 +70,9 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
         if (esperas.length > 0 && esperas.every((espera) => espera.semYaku)) opcao.avisos.push('sem-yaku')
       }
     }
-    return { analise, riichi: conselhoRiichi(maoAdiada, analise.opcoes[0], configuracao, doras) }
-  }, [ativo, maoAdiada, configuracao, descartesOponentes, alvo, prioridade])
+    const riichi = defesa.modo === 'desistir' ? null : conselhoRiichi(maoAdiada, analise.opcoes[0], configuracao, doras)
+    return { analise, riichi, defesa: defesa.modo }
+  }, [ativo, maoAdiada, configuracao, descartesOponentes, alvo, prioridade, emRiichi])
 
   const resultado = calculo?.analise ?? null
   const melhor = resultado?.opcoes[0]
@@ -68,6 +82,9 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
     resultado: resultado && resultado.shantenAtual >= 0 ? resultado : null,
     indiceRecomendado,
     conselhoRiichi: resultado && resultado.shantenAtual >= 0 ? (calculo?.riichi ?? null) : null,
+    defesa: calculo?.defesa ?? null,
+    emRiichi,
+    setEmRiichi,
     alvo,
     setAlvo,
     prioridade,

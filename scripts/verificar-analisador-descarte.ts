@@ -5,7 +5,15 @@
  * Uso: npm run test:analisador
  */
 import assert from 'node:assert/strict'
-import { analisarDescartes, calcularShanten, IMPOSSIVEL } from '../src/dominios/analisador-descarte/logica'
+import {
+  analisarDescartes,
+  aplicarDefesa,
+  calcularSeguranca,
+  calcularShanten,
+  IMPOSSIVEL,
+  nivelMinimoContraRiichi,
+  segurancaContra,
+} from '../src/dominios/analisador-descarte/logica'
 import { classificarEspera } from '../src/dominios/analisador-descarte/logica/esperas'
 import { contar } from '../src/dominios/analisador-descarte/logica/pedras'
 import type { EntradaAnalise, MeldAnalise } from '../src/dominios/analisador-descarte/logica/tipos'
@@ -250,6 +258,41 @@ caso('Riichi ou dama (livro, cap. 5): exemplos de insta-riichi, mão valiosa e C
   }
   // Chiitoitsu 6: entre 7s e 9s, espera única no 9s (terminal) é melhor.
   assert.equal(analisarDescartes(entrada('11s 22s 44s 7s 88s 9s 66z 55z')).opcoes[0].pedra, '7s')
+})
+
+caso('Defesa (livro, cap. 6): genbutsu, suji, kabe e honras pela tabela de segurança', () => {
+  // Descartes do riichi do exemplo do livro: 4z 6z 9m 4m 2p 6p 5s.
+  const rio = pedras('4z 6z 9m 4m 2p 6p 5s')
+  const genbutsu = new Set(rio.map((pedra) => contar([pedra]).indexOf(1)))
+  const fora = contar(rio)
+  const ranque = (pedra: string, visiveis = fora) => segurancaContra(pedra, genbutsu, fora, visiveis).ranque
+  assert.equal(ranque('4m'), '100%')
+  assert.equal(ranque('1m'), 'A+')
+  assert.equal(ranque('7m'), 'BB-')
+  assert.equal(ranque('2s'), 'BB+')
+  assert.equal(ranque('9p'), 'A+')
+  assert.equal(ranque('5m'), 'D')
+  assert.equal(ranque('8s'), 'BB+')
+  assert.equal(ranque('1z'), 'B')
+  // Kabe: as quatro 2p visíveis deixam o 1p sem chance.
+  const comKabe = contar([...rio, '2p', '2p', '2p'])
+  assert.equal(segurancaContra('1p', genbutsu, comKabe, comKabe).ranque, 'BBB')
+})
+
+caso('Defesa contra riichi (cap. 6.3): longe do tenpai só sai pedra B ou mais segura, em tenpai segue atacando', () => {
+  const mao = '13579m 2468p 135s 7z'
+  const resultado = analisarDescartes(entrada(mao))
+  const descartes = { shimocha: pedras('1m'), toimen: [], kamicha: [] }
+  calcularSeguranca(resultado.opcoes, { mao: pedras(mao), foraDaMao: descartes.shimocha, descartes, emRiichi: ['shimocha'] })
+  const defesa = aplicarDefesa(resultado.opcoes, ['shimocha'])
+  assert.ok((defesa.opcoes[0].seguranca?.shimocha?.nivel ?? 0) >= nivelMinimoContraRiichi(2))
+  const semHonra = analisarDescartes(entrada('13579m 2468p 13578s'))
+  calcularSeguranca(semHonra.opcoes, { mao: pedras('13579m 2468p 13578s'), foraDaMao: descartes.shimocha, descartes, emRiichi: ['shimocha'] })
+  const desistindo = aplicarDefesa(semHonra.opcoes, ['shimocha'])
+  assert.equal(desistindo.opcoes[0].pedra, '1m')
+  const tenpai = analisarDescartes(entrada('123m 456p 789s 11z 23s 9m'))
+  calcularSeguranca(tenpai.opcoes, { mao: pedras('123m 456p 789s 11z 23s 9m'), foraDaMao: [], descartes, emRiichi: ['shimocha'] })
+  assert.equal(aplicarDefesa(tenpai.opcoes, ['shimocha']).modo, 'atacar')
 })
 
 console.log(`

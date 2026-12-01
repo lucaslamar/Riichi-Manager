@@ -3779,6 +3779,27 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}} 리치 선언",
+    "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
+    "safety": {
+      "genbutsu": "현물",
+      "honra": "자패",
+      "terminal-suji": "근의 노두패",
+      "sem-chance": "노찬스",
+      "suji": "근",
+      "uma-chance": "원찬스",
+      "terminal": "노두패",
+      "nao-suji": "무근"
+    },
+    "defense": {
+      "atacar": "계속 공격: {{tile}}은(는) 지금 샹텐이면 리치에 충분히 안전하다.",
+      "seguro": "수비: 속도를 잃지 않고 리치에 더 안전한 {{tile}}(으)로 바꾸자.",
+      "desistir": "베타오리: 손이 멀다. 가장 안전한 {{tile}}을(를) 버리자."
+    },
+    "defenseShort": {
+      "seguro": "수비",
+      "desistir": "베타오리"
+    },
     "riichiShort": "리치",
     "damaShort": "다마",
     "riichiYes": "리치를 거세요.",
@@ -3807,7 +3828,6 @@
     },
     "mesa": "테이블 (전체)",
     "tableHint": "누가 버렸는지 모르는 패: 남은 패 수에는 세지만 안전 여부는 알려주지 않습니다.",
-    "safeAgainst": "{{jogadores}}에게 안전 (현물)",
     "drawTile": "쯔모패",
     "discardShort": "버림패",
     "open": "버림패 분석",

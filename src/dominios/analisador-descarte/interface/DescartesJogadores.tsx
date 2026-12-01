@@ -3,6 +3,7 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
+import type { Jogador } from '../logica'
 import type { Pedra } from '../logica/tipos'
 import { tecladoDePedras } from './rotulos'
 import type { DescartesOponentes, Oponente } from './useAnaliseDescarte'
@@ -12,6 +13,9 @@ interface PropsDescartesJogadores {
   proprios: Pedra[]
   oponentes: DescartesOponentes
   aoMudar: (oponentes: DescartesOponentes) => void
+  /** Quem declarou riichi (para a defesa do cap. 6). A Mesa (geral) não tem. */
+  emRiichi: Jogador[]
+  aoAlternarRiichi: (quem: Jogador) => void
   sanma: boolean
 }
 
@@ -27,7 +31,7 @@ function agrupar(pedras: Pedra[]) {
  * que abre o teclado e a grade agrupada. Os seus vêm da calculadora; os dos
  * outros ficam só no analisador.
  */
-export function DescartesJogadores({ proprios, oponentes, aoMudar, sanma }: PropsDescartesJogadores) {
+export function DescartesJogadores({ proprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState<Oponente | null>(null)
   const lista = OPONENTES.filter((quem) => !(sanma && quem === 'toimen'))
@@ -88,13 +92,26 @@ export function DescartesJogadores({ proprios, oponentes, aoMudar, sanma }: Prop
         const descartes = oponentes[quem]
         return (
           <section key={quem} className="descartes-finalizacao descartes-jogador">
-            <BotaoToggle
-              rotulo={`${nome} (${descartes.length})`}
-              ativo={aberto === quem}
-              corAtiva="var(--cor-texto, #111827)"
-              desabilitado={false}
-              aoClicar={() => setAberto(aberto === quem ? null : quem)}
-            />
+            <div className="descartes-jogador-cabecalho">
+              <BotaoToggle
+                rotulo={`${nome} (${descartes.length})`}
+                ativo={aberto === quem}
+                corAtiva="var(--cor-texto, #111827)"
+                desabilitado={false}
+                aoClicar={() => setAberto(aberto === quem ? null : quem)}
+              />
+              {quem !== 'mesa' && (
+                <button
+                  type="button"
+                  className={`btn-riichi-oponente ${emRiichi.includes(quem) ? 'ativo' : ''}`.trim()}
+                  aria-pressed={emRiichi.includes(quem)}
+                  aria-label={t('discardAnalyzer.declaredRiichi', { jogador: nome })}
+                  onClick={() => aoAlternarRiichi(quem)}
+                >
+                  {t('discardAnalyzer.riichiShort')}
+                </button>
+              )}
+            </div>
             {aberto === quem && (
               <div className="editor-descartes-finalizacao">
                 <div className="teclado-descartes" role="group" aria-label={t('discardAnalyzer.addFor', { jogador: nome })}>

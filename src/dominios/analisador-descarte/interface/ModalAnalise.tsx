@@ -11,11 +11,11 @@ import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
 import { rotuloShanten, tecladoDePedras } from './rotulos'
-import type { EstadoAnaliseDescarte, Oponente } from './useAnaliseDescarte'
+import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
+import type { Jogador } from '../logica'
 import './analisador.css'
 
 const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai', 'sanshoku', 'ittsu']
-const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha']
 const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 
 interface PropsModalAnalise {
@@ -33,11 +33,8 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
   const comparacao = resultado?.comparacaoAlvo
   const [editandoDora, setEditandoDora] = useState(false)
   const pedrasDoTeclado = tecladoDePedras(!!mao.sanma)
-  const base = (pedra: string) => pedra.replace(/^0/, '5')
-  const seguraContra = (pedra: string) =>
-    OPONENTES.filter((quem) => analise.descartesOponentes[quem].some((descarte) => base(descarte) === base(pedra))).map(
-      (quem) => t(`discardAnalyzer.${quem}`),
-    )
+  const alternarRiichi = (quem: Jogador) =>
+    analise.setEmRiichi(analise.emRiichi.includes(quem) ? analise.emRiichi.filter((outro) => outro !== quem) : [...analise.emRiichi, quem])
 
   return (
     <Modal
@@ -129,6 +126,8 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
         proprios={mao.descartes}
         oponentes={analise.descartesOponentes}
         aoMudar={analise.setDescartesOponentes}
+        emRiichi={analise.emRiichi}
+        aoAlternarRiichi={alternarRiichi}
         sanma={!!mao.sanma}
       />
 
@@ -150,6 +149,12 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               })}
             </p>
           )}
+          {analise.defesa && (
+            <p className={`analise-defesa ${analise.defesa}`}>
+              <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
+              {t(`discardAnalyzer.defense.${analise.defesa}`, { tile: nomePedraAcessivel(resultado.opcoes[0].pedra) })}
+            </p>
+          )}
           {analise.conselhoRiichi && (
             <p className={`analise-riichi ${analise.conselhoRiichi.riichi ? 'sim' : 'nao'}`}>
               <strong>{t(analise.conselhoRiichi.riichi ? 'discardAnalyzer.riichiYes' : 'discardAnalyzer.riichiNo')}</strong>
@@ -166,7 +171,7 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               })}
             </p>
           )}
-          <ListaOpcoesDescarte opcoes={resultado.opcoes} seguraContra={seguraContra} />
+          <ListaOpcoesDescarte opcoes={resultado.opcoes} />
         </>
       )}
       <p className="analise-nota">

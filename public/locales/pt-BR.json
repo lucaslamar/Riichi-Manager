@@ -3823,6 +3823,27 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}} declarou riichi",
+    "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
+    "safety": {
+      "genbutsu": "genbutsu",
+      "honra": "honra",
+      "terminal-suji": "terminal suji",
+      "sem-chance": "sem chance",
+      "suji": "suji",
+      "uma-chance": "uma chance",
+      "terminal": "terminal",
+      "nao-suji": "não-suji"
+    },
+    "defense": {
+      "atacar": "Siga atacando: o {{tile}} é seguro o bastante contra o riichi para o seu shanten.",
+      "seguro": "Defesa: troque para o {{tile}}, mais seguro contra o riichi sem perder velocidade.",
+      "desistir": "Desista (betaori): a mão não está perto o bastante. Descarte o {{tile}}, a pedra mais segura."
+    },
+    "defenseShort": {
+      "seguro": "Defesa",
+      "desistir": "Desistir"
+    },
     "riichiShort": "Riichi",
     "damaShort": "Dama",
     "riichiYes": "Declare riichi.",
@@ -3851,7 +3872,6 @@
     },
     "mesa": "Mesa (geral)",
     "tableHint": "Pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura.",
-    "safeAgainst": "Segura contra {{jogadores}} (já descartaram)",
     "drawTile": "Compra",
     "discardShort": "Descartar",
     "open": "Analisar descarte",

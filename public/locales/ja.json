@@ -3779,6 +3779,27 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}}がリーチ",
+    "safetyFor": "{{jogador}} {{ranque}}({{motivo}})",
+    "safety": {
+      "genbutsu": "現物",
+      "honra": "字牌",
+      "terminal-suji": "筋の老頭牌",
+      "sem-chance": "ノーチャンス",
+      "suji": "筋",
+      "uma-chance": "ワンチャンス",
+      "terminal": "老頭牌",
+      "nao-suji": "無筋"
+    },
+    "defense": {
+      "atacar": "押してよし:{{tile}}は今の向聴数ならリーチに対して十分安全。",
+      "seguro": "守備:{{tile}}に変えよう。速度を落とさずリーチに対してより安全。",
+      "desistir": "ベタオリ:手が遠い。一番安全な{{tile}}を切ろう。"
+    },
+    "defenseShort": {
+      "seguro": "守備",
+      "desistir": "ベタオリ"
+    },
     "riichiShort": "リーチ",
     "damaShort": "ダマ",
     "riichiYes": "リーチをかけましょう。",
@@ -3807,7 +3828,6 @@
     },
     "mesa": "卓(全体)",
     "tableHint": "誰の捨て牌か分からない牌:残り枚数には数えますが、安全かどうかは判定しません。",
-    "safeAgainst": "{{jogadores}}に安全(現物)",
     "drawTile": "ツモ牌",
     "discardShort": "打牌",
     "open": "打牌を分析",

@@ -1,6 +1,7 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { ResultadoAnalise } from '../logica/tipos'
+import type { ModoDefesa } from '../logica'
 import type { ConselhoRiichi } from './conselhoRiichi'
 import { rotuloShanten } from './rotulos'
 import './analisador.css'
@@ -8,11 +9,12 @@ import './analisador.css'
 interface PropsLinhaStatusDescarte {
   resultado: ResultadoAnalise
   conselhoRiichi: ConselhoRiichi | null
+  defesa: ModoDefesa | null
   aoAbrir: () => void
 }
 
 /** Selo do estado (tenpai, n-shanten, perfeito), forma da espera e a pedra a descartar. */
-export function LinhaStatusDescarte({ resultado, conselhoRiichi, aoAbrir }: PropsLinhaStatusDescarte) {
+export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir }: PropsLinhaStatusDescarte) {
   const { t } = useI18n()
   const melhor = resultado.opcoes[0]
   const estado = rotuloShanten(t, melhor.shanten, melhor.perfeito)
@@ -29,6 +31,7 @@ export function LinhaStatusDescarte({ resultado, conselhoRiichi, aoAbrir }: Prop
           {[
             espera,
             t('discardAnalyzer.tiles', { count: melhor.totalUkeire }),
+            defesa && defesa !== 'atacar' && t(`discardAnalyzer.defenseShort.${defesa}`),
             conselhoRiichi && t(conselhoRiichi.riichi ? 'discardAnalyzer.riichiShort' : 'discardAnalyzer.damaShort'),
           ].filter(Boolean).join(' · ')}
         </span>

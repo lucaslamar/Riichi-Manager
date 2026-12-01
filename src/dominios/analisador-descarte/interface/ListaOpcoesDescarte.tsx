@@ -7,12 +7,10 @@ const OPCOES_VISIVEIS = 5
 
 interface PropsListaOpcoesDescarte {
   opcoes: OpcaoDescarte[]
-  /** Nomes dos jogadores que já descartaram a pedra (genbutsu: segura contra eles). */
-  seguraContra: (pedra: string) => string[]
 }
 
 /** Os melhores descartes: shanten, espera, pedras que ajudam, quantas restam e contra quem é segura. */
-export function ListaOpcoesDescarte({ opcoes, seguraContra }: PropsListaOpcoesDescarte) {
+export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
   const { t } = useI18n()
 
   return (
@@ -49,10 +47,18 @@ export function ListaOpcoesDescarte({ opcoes, seguraContra }: PropsListaOpcoesDe
               ))}
             </div>
           )}
-          {seguraContra(opcao.pedra).length > 0 && (
-            <p className="aviso-descarte aviso-seguro">
+          {opcao.seguranca && Object.keys(opcao.seguranca).length > 0 && (
+            <p className="aviso-descarte seguranca-descarte">
               <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
-              {t('discardAnalyzer.safeAgainst', { jogadores: seguraContra(opcao.pedra).join(', ') })}
+              {Object.entries(opcao.seguranca)
+                .map(([quem, seguranca]) =>
+                  t('discardAnalyzer.safetyFor', {
+                    jogador: t(`discardAnalyzer.${quem}`),
+                    ranque: seguranca.ranque,
+                    motivo: t(`discardAnalyzer.safety.${seguranca.motivo}`),
+                  }),
+                )
+                .join(' · ')}
             </p>
           )}
           {opcao.avisos.map((aviso) => (

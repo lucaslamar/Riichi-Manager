@@ -3779,6 +3779,27 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}}已立直",
+    "safetyFor": "{{jogador}} {{ranque}}({{motivo}})",
+    "safety": {
+      "genbutsu": "现物",
+      "honra": "字牌",
+      "terminal-suji": "筋的幺九牌",
+      "sem-chance": "无机会",
+      "suji": "筋",
+      "uma-chance": "一机会",
+      "terminal": "幺九牌",
+      "nao-suji": "无筋"
+    },
+    "defense": {
+      "atacar": "继续进攻:以你的向听数,{{tile}}对立直足够安全。",
+      "seguro": "防守:换成{{tile}},不降速度且对立直更安全。",
+      "desistir": "弃和(ベタオリ):手牌离听牌太远。打出最安全的{{tile}}。"
+    },
+    "defenseShort": {
+      "seguro": "防守",
+      "desistir": "弃和"
+    },
     "riichiShort": "立直",
     "damaShort": "默听",
     "riichiYes": "请立直。",
@@ -3807,7 +3828,6 @@
     },
     "mesa": "牌桌(全部)",
     "tableHint": "不知道是谁打出的牌:计入剩余张数,但不判断是否安全。",
-    "safeAgainst": "对{{jogadores}}安全(现物)",
     "drawTile": "摸牌",
     "discardShort": "打出",
     "open": "分析打牌",

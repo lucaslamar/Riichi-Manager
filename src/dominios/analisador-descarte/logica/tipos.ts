@@ -1,3 +1,5 @@
+import type { Seguranca } from './seguranca'
+
 /** Código mpsz de uma pedra (ex.: "5p", "0s" para aka, "7z"). */
 export type Pedra = string
 
@@ -52,6 +54,8 @@ export interface OpcaoDescarte {
   /** Em 1-shanten: a melhor espera que alguma compra deixa. */
   melhorEsperaPossivel?: FormaEspera
   naipe?: Naipe
+  /** Segurança da pedra contra cada oponente (Riichi Book 1, cap. 6). */
+  seguranca?: Partial<Record<'shimocha' | 'toimen' | 'kamicha', Seguranca>>
   /** Sequência do Sanshoku mirado (ex.: "345"). */
   sequencia?: string
   avisos: AvisoDescarte[]

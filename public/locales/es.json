@@ -3846,6 +3846,27 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "declaredRiichi": "{{jogador}} declaró riichi",
+    "safetyFor": "{{jogador}} {{ranque}} ({{motivo}})",
+    "safety": {
+      "genbutsu": "genbutsu",
+      "honra": "honor",
+      "terminal-suji": "terminal suji",
+      "sem-chance": "sin chance",
+      "suji": "suji",
+      "uma-chance": "una chance",
+      "terminal": "terminal",
+      "nao-suji": "no suji"
+    },
+    "defense": {
+      "atacar": "Sigue atacando: el {{tile}} es lo bastante seguro contra el riichi para tu shanten.",
+      "seguro": "Defensa: cambia al {{tile}}, más seguro contra el riichi sin perder velocidad.",
+      "desistir": "Retírate (betaori): la mano no está lo bastante cerca. Descarta el {{tile}}, la ficha más segura."
+    },
+    "defenseShort": {
+      "seguro": "Defensa",
+      "desistir": "Retirarse"
+    },
     "riichiShort": "Riichi",
     "damaShort": "Dama",
     "riichiYes": "Declara riichi.",
@@ -3874,7 +3895,6 @@
     },
     "mesa": "Mesa (general)",
     "tableHint": "Fichas vistas sin saber de quién: cuentan en las que quedan, pero no dicen si es segura.",
-    "safeAgainst": "Segura contra {{jogadores}} (ya la descartaron)",
     "drawTile": "Robo",
     "discardShort": "Descartar",
     "open": "Analizar descarte",
