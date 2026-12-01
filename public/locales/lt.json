@@ -3924,7 +3924,7 @@
   },
   "discardAnalyzer": {
     "isolated": "Pavieniai",
-    "isolatedHint": "Ranka yra {{shanten}}: išmetimo nesiūloma. Šie akmenys nepadeda jokiam blokui. Pažymėkite kitų išmetimus ir riichi, kad matytumėte pavojų: raudonai apvesti (D, DD, DDD) pavojingiausi, geriau juos išmesti anksti arba laikyti, jei kas nors jau paskelbė riichi.",
+    "isolatedHint": "Ranka yra {{shanten}}: išmetimo nesiūloma. Šie akmenys nepadeda jokiam blokui ir surikiuoti išmetimo tvarka: garbės, 1 ir 9, 2 ir 8, galiausiai 3–7. Lygiu atveju pirmas pavojingesnis. Jei kas nors paskelbė riichi, pirmas saugiausias. Raudonas kontūras = D, DD arba DDD.",
     "farWarning": "{{count}} akmuo(-enys) pablogina iki {{pior}}",
     "farNoWorse": "Bet koks išmetimas išlaiko shanten",
     "declaredRiichi": "{{jogador}} paskelbė riichi",

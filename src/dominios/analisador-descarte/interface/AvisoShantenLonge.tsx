@@ -8,7 +8,7 @@ import './analisador.css'
 /** Ranques D, DD e DDD (não-suji) contam como perigosos. */
 const NIVEL_PERIGOSO = 2
 
-/** Pedras isoladas, das mais perigosas para as mais seguras, com o ranque embaixo. */
+/** Pedras isoladas na ordem de descarte (ver `useAnaliseDescarte`), com o ranque embaixo. */
 export function PedrasIsoladas({ isoladas, compacta = false }: { isoladas: PedraIsolada[]; compacta?: boolean }) {
   const { t } = useI18n()
   if (isoladas.length === 0) return null
@@ -36,7 +36,7 @@ export function PedrasIsoladas({ isoladas, compacta = false }: { isoladas: Pedra
 
 /**
  * De 3-shanten para cima: o shanten, quantas pedras pioram a mão e as isoladas
- * (até 3, das mais perigosas), sem recomendar um descarte. Abre a folha para marcar
+ * (até 3, na ordem de descarte), sem recomendar um descarte. Abre a folha para marcar
  * os descartes dos outros e ver o perigo de cada isolada.
  */
 export function AvisoShantenLonge({ longe, aoAbrir }: { longe: MaoLonge; aoAbrir: () => void }) {

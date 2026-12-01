@@ -328,7 +328,7 @@ export default function ConstrutorMao({
     !erroNotacao &&
     !(entradaPorNotacao && pendentesNotacao)
   const aoConfirmarNotacao = () => {
-    if (!mostrarFinalizacaoNoTeclado || !maoProntaParaFinalizar || selecionandoPedraAgari) return
+    if (!mostrarFinalizacaoNoTeclado || !maoProntaParaFinalizar || maoIncompleta || selecionandoPedraAgari) return
     if (aoCalcularDireto) aoCalcularDireto()
     else finalizarMao()
   }
@@ -383,6 +383,8 @@ export default function ConstrutorMao({
     !acaoPendente &&
     !(entradaPorNotacao && pendentesNotacao)
   const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
+  // Com 14 pedras que não fecham a mão, a 14ª é compra: não há o que finalizar.
+  const maoIncompleta = !!(analise.resultado || analise.longe)
 
   return (
     <div
@@ -576,7 +578,7 @@ export default function ConstrutorMao({
               classeEsperaTeclado={classeEsperaTeclado}
               contexto={contexto}
               maoProntaParaFinalizar={mostrarFinalizacaoNoTeclado}
-              batidaDefinida={maoProntaParaFinalizar}
+              batidaDefinida={maoProntaParaFinalizar && !maoIncompleta}
               mensagemFinalizacao={mensagemFinalizacao}
               selecionandoPedraAgari={selecionandoPedraAgari}
               candidatasPedraAgari={candidatasPedraAgari}

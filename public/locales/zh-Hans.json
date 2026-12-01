@@ -3780,7 +3780,7 @@
   },
   "discardAnalyzer": {
     "isolated": "孤张",
-    "isolatedHint": "手牌{{shanten}}:不给出打牌建议。这些牌对任何搭子都没用。标记其他人的弃牌和立直即可看到危险度:红框(D、DD、DDD)最危险,最好早点打掉,若已有人立直则先留着。",
+    "isolatedHint": "手牌{{shanten}}:不给出打牌建议。这些牌对任何搭子都没用,按打出顺序排列:字牌、1和9、2和8,最后3到7。相同时先打更危险的。有人立直时,最安全的排在前面。红框=D、DD、DDD。",
     "farWarning": "{{count}}种牌会退到{{pior}}",
     "farNoWorse": "打出任何牌向听数不变",
     "declaredRiichi": "{{jogador}}已立直",

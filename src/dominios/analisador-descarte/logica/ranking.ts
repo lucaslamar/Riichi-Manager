@@ -40,23 +40,49 @@ function penalidadeDeValor(pedra: Pedra, contagem: number[], entrada: EntradaAna
 }
 
 /**
- * Método dos cinco blocos (Riichi Book 1, cap. 2), para o último desempate.
- * Peça protegida: forma um ryanmen com a vizinha (não deixar um bloco fraco
- * demais) ou fica a até duas casas de um dora ou aka (valor). Sem proteção, sai
- * primeiro a de menos potencial: as das pontas antes das do meio, e um número
- * isolado antes de uma honra, que serve de pedra segura.
+ * Valor de uma pedra solta (pedido do usuário): 3 a 7 > 2 e 8 > 1 e 9 > honras.
+ * Exportado para ordenar as isoladas da mão longe do tenpai.
  */
-function forcaNoBloco(contagem: number[], indice: number, valiosas: Set<number>): number {
-  if (indice >= 27) return 1.5
-  const numero = indice % 9
-  const temVizinha = (passo: number) => {
-    const vizinha = numero + passo
-    return vizinha >= 0 && vizinha <= 8 && contagem[indice + passo] > 0
-  }
-  const ryanmen = (temVizinha(-1) && numero - 1 >= 1 && numero <= 7) || (temVizinha(1) && numero >= 1 && numero + 1 <= 7)
-  const pertoDeValor = [...valiosas].some((outra) => outra !== indice && Math.floor(outra / 9) === Math.floor(indice / 9) && Math.abs(outra - indice) <= 2)
-  const protegida = ryanmen || pertoDeValor ? 10 : 0
-  return protegida + 4 - Math.abs(numero - 4)
+export function valorDaPedra(indice: number): number {
+  if (indice >= 27) return 0
+  const numero = (indice % 9) + 1
+  if (numero === 1 || numero === 9) return 1
+  if (numero === 2 || numero === 8) return 2
+  return 3
+}
+
+/**
+ * Método dos cinco blocos (Riichi Book 1, cap. 2) e as prioridades de bloco do
+ * usuário, para o último desempate. Quanto maior, mais a pedra vale ficar:
+ * - perto (até duas casas) de dora ou aka;
+ * - parte de um ryanmen > de um ryankan (246) > de um kanchan do meio (35, 46,
+ *   57) > de um kanchan da ponta (13, 24, 68, 79);
+ * - parte de um par quando a mão tem 1, 2 ou 4+ pares (2 pares > 1 par e 4 pares
+ *   > 3 pares: com 3 pares, um deles é o que sobra);
+ * - e, por fim, o valor da pedra solta (3 a 7 > 2 e 8 > 1 e 9 > honras).
+ */
+export function forcaNoBloco(contagem: number[], indice: number, valiosas: Set<number>): number {
+  let forca = valorDaPedra(indice)
+  const pares = contagem.filter((quantidade) => quantidade >= 2).length
+  if (contagem[indice] === 2) forca += pares === 3 ? 1 : 10
+  if (indice >= 27) return forca
+
+  const numero = (indice % 9) + 1
+  const tem = (outro: number) => outro >= 1 && outro <= 9 && contagem[indice + outro - numero] > 0
+  const naMesmaCasa = (outra: number) => Math.floor(outra / 9) === Math.floor(indice / 9)
+  if ([...valiosas].some((outra) => outra !== indice && naMesmaCasa(outra) && Math.abs(outra - indice) <= 2)) forca += 30
+
+  const ryanmen = (tem(numero - 1) && numero - 1 >= 2 && numero <= 8) || (tem(numero + 1) && numero >= 2 && numero + 1 <= 8)
+  const ryankan =
+    (tem(numero - 2) && tem(numero + 2)) || (tem(numero + 2) && tem(numero + 4)) || (tem(numero - 2) && tem(numero - 4))
+  const kanchanDoMeio = (baixa: number) => baixa >= 3 && baixa <= 5
+  const kanchan = [numero - 2, numero].filter((baixa) => tem(baixa) && tem(baixa + 2))
+  // Degraus de 4: o tipo de bloco decide antes do valor da pedra (0 a 3).
+  if (ryanmen) forca += 20
+  else if (ryankan) forca += 16
+  else if (kanchan.some(kanchanDoMeio)) forca += 12
+  else if (kanchan.length > 0) forca += 8
+  return forca
 }
 
 /**

@@ -11,6 +11,7 @@ import {
   calcularSeguranca,
   calcularShanten,
   IMPOSSIVEL,
+  forcaNoBloco,
   nivelMinimoContraRiichi,
   pedrasIsoladas,
   segurancaContra,
@@ -225,7 +226,9 @@ caso('Cinco blocos (livro, cap. 2): exercícios de peça redundante e o motivo d
     ['3466m 345p 335677s 4s', '3s'],
     ['57m 1123445p 7p 355s 4p', '1p'],
     ['446678m 23p 34667s 3m', '6m'],
-    ['2356m 44689p 345s 4z 4m', '9p'],
+    // Exercício 4: o livro solta o 9p e guarda a honra como pedra segura. Pela ordem do usuário
+    // (1 e 9 > honras), sai a honra.
+    ['2356m 44689p 345s 4z 4m', '4z'],
     ['23577m 2468p 4578s 8s', '8p', '4p'],
     ['2344m 3456p 45566s 4p', '4m'],
     ['347m 234778p 4579s 6s', '7m'],
@@ -299,6 +302,27 @@ caso('Defesa contra riichi (cap. 6.3): longe do tenpai só sai pedra B ou mais s
 caso('Pedras isoladas: sem vizinha a até duas casas no naipe, ou honra sozinha', () => {
   assert.deepEqual(pedrasIsoladas(pedras('12445m 8m 1p 6p 9p 3s 88s 44z')), ['8m', '1p', '6p', '9p', '3s'])
   assert.deepEqual(pedrasIsoladas(pedras('135m 7z')), ['7z'])
+})
+
+caso('Prioridades de bloco: valor da pedra, ryanmen > ryankan > kanchan do meio > da ponta, pares', () => {
+  const forca = (mpsz: string, pedra: string) => forcaNoBloco(contar(pedras(mpsz)), contar([pedra]).indexOf(1), new Set())
+  // Valor solto: 3 a 7 > 2 e 8 > 1 e 9 > honras.
+  assert.ok(forca('5m 2p 9s 1z', '5m') > forca('5m 2p 9s 1z', '2p'))
+  assert.ok(forca('5m 2p 9s 1z', '2p') > forca('5m 2p 9s 1z', '9s'))
+  assert.ok(forca('5m 2p 9s 1z', '9s') > forca('5m 2p 9s 1z', '1z'))
+  // Ryanmen > ryankan > kanchan do meio > kanchan da ponta.
+  assert.ok(forca('34m', '3m') > forca('246m', '2m'))
+  assert.ok(forca('246m', '2m') > forca('35m', '3m'))
+  assert.ok(forca('35m', '3m') > forca('13m', '3m'))
+  // 2 pares > 1 par e 4 pares > 3 pares: com 3 pares, o par vale pouco.
+  assert.ok(forca('55m 77p', '5m') > forca('55m 77p 22s', '5m'))
+  assert.ok(forca('55m 77p 22s 11z', '5m') > forca('55m 77p 22s', '5m'))
+})
+
+caso('Mão completa: sem opções, e o conselho de riichi não quebra', () => {
+  const resultado = analisarDescartes(entrada('123m 456p 789s 11z 234m'))
+  assert.equal(resultado.opcoes.length, 0)
+  assert.equal(conselhoRiichi({ ...MAO_VAZIA, pedras: pedras('123m 456p 789s 11z 234m') }, resultado.opcoes[0], configuracaoPadrao, []), null)
 })
 
 console.log(`

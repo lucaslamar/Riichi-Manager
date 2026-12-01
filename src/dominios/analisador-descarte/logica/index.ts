@@ -1,4 +1,4 @@
-export { analisarDescartes } from './ranking'
+export { analisarDescartes, forcaNoBloco, valorDaPedra } from './ranking'
 export { calcularShanten, shantenContagem } from './shanten'
 export { contar, indicePedra } from './pedras'
 export { pedrasIsoladas } from './isoladas'

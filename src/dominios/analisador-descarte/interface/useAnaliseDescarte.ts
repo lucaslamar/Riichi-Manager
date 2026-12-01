@@ -8,6 +8,7 @@ import {
   aplicarDefesa,
   indicePedra,
   pedrasIsoladas,
+  valorDaPedra,
   type Seguranca, calcularSeguranca, type Jogador, type ModoDefesa } from '../logica'
 import { conselhoRiichi, type ConselhoRiichi } from './conselhoRiichi'
 import { desempatarPorYaku } from './desempateYaku'
@@ -37,7 +38,11 @@ export interface PedraIsolada {
   perigo?: Seguranca
 }
 
-/** Isoladas da mão, das mais perigosas para as mais seguras pelos descartes marcados. */
+/**
+ * Isoladas da mão na ordem de descarte. Sem ninguém em riichi: pelo valor
+ * (honras, 1 e 9, 2 e 8, 3 a 7) e, no empate, a mais perigosa primeiro, para
+ * soltá-la cedo. Com alguém em riichi: a mais segura primeiro.
+ */
 function isoladasComPerigo(opcoes: OpcaoDescarte[], mao: Pedra[], emRiichi: Jogador[]): PedraIsolada[] {
   const isoladas = pedrasIsoladas(mao).map((pedra) => {
     const opcao = opcoes.find((candidata) => indicePedra(candidata.pedra) === indicePedra(pedra))
@@ -47,7 +52,11 @@ function isoladasComPerigo(opcoes: OpcaoDescarte[], mao: Pedra[], emRiichi: Joga
     const perigo = contra.reduce<Seguranca | undefined>((pior, atual) => (!pior || atual.nivel < pior.nivel ? atual : pior), undefined)
     return { pedra, perigo }
   })
-  return isoladas.sort((a, b) => (a.perigo?.nivel ?? 99) - (b.perigo?.nivel ?? 99))
+  const nivel = (isolada: PedraIsolada) => isolada.perigo?.nivel ?? 0
+  const valor = (isolada: PedraIsolada) => valorDaPedra(indicePedra(isolada.pedra))
+  return isoladas.sort((a, b) =>
+    emRiichi.length > 0 ? nivel(b) - nivel(a) || valor(a) - valor(b) : valor(a) - valor(b) || nivel(a) - nivel(b),
+  )
 }
 
 /**

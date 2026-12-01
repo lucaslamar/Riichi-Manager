@@ -3847,7 +3847,7 @@
   },
   "discardAnalyzer": {
     "isolated": "Aisladas",
-    "isolatedHint": "La mano está en {{shanten}}: sin recomendación de descarte. Estas fichas no ayudan a ningún bloque. Marca los descartes y el riichi de los demás para ver el peligro de cada una: las de borde rojo (D, DD, DDD) son las más peligrosas, mejor soltarlas pronto o guardarlas si alguien ya está en riichi.",
+    "isolatedHint": "La mano está en {{shanten}}: sin recomendación de descarte. Estas fichas no ayudan a ningún bloque y están en orden de descarte: honores, 1 y 9, 2 y 8, y al final 3 a 7. En empate, sale primero la más peligrosa. Con alguien en riichi, la más segura va primero. Borde rojo = D, DD o DDD.",
     "farWarning": "{{count}} ficha(s) empeoran a {{pior}}",
     "farNoWorse": "Cualquier descarte mantiene el shanten",
     "declaredRiichi": "{{jogador}} declaró riichi",
