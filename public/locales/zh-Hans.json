@@ -3783,6 +3783,8 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "usefulTiles": "有效牌",
+    "remaining": "{{tile}}:剩{{count}}张",
     "acceptsTiles": "进张{{count}}张",
     "winningTiles": "和牌{{count}}张",
     "noSafetyYet": "在“弃牌”中标记其他人的弃牌,即可看到每张牌的危险度。",

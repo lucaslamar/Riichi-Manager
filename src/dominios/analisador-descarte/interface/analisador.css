@@ -310,47 +310,107 @@
 }
 
 .opcao-descarte {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border: 1px solid var(--cor-borda, #d9e0e8);
-  border-radius: 10px;
+  border-radius: 12px;
+  background: var(--cor-superficie-elevada, rgba(127, 127, 127, 0.06));
 }
 
 .opcao-descarte.melhor {
   border-color: var(--cor-sucesso, #1a7f37);
+  background: rgba(26, 127, 55, 0.08);
 }
 
 .opcao-descarte-topo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.opcao-descarte-pedra {
+.opcao-descarte-posicao {
   flex: none;
-  width: 32px;
+  min-width: 18px;
+  font-weight: 700;
+  color: var(--texto-apoio, #52606d);
+}
+
+.chip-pedra.opcao-descarte-pedra {
+  flex: none;
+  width: 34px;
+  height: 46px;
+  padding: 1px;
+  cursor: default;
 }
 
 .opcao-descarte-resumo {
+  display: grid;
   flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.opcao-descarte-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.opcao-descarte-total {
   font-size: 15px;
 }
 
+.opcao-descarte-espera {
+  font-size: 13px;
+  color: var(--texto-apoio, #52606d);
+}
+
 .opcao-descarte-selo {
-  color: var(--cor-sucesso, #1a7f37);
-  font-weight: 600;
+  flex: none;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cor-sucesso, #1a7f37);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .opcao-descarte-ukeire {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cor-borda, #d9e0e8);
+}
+
+.opcao-descarte-rotulo {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-apoio, #52606d);
+}
+
+.opcao-descarte-pedras-uteis {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 6px;
 }
 
 .pedra-ukeire {
-  position: relative;
-  width: 28px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pedra-ukeire .chip-pedra {
+  width: 26px;
+  height: 35px;
+  padding: 1px;
+  cursor: default;
 }
 
 .pedra-ukeire.esgotada {
@@ -358,10 +418,8 @@
 }
 
 .pedra-ukeire-restantes {
-  display: block;
-  text-align: center;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .aviso-descarte {

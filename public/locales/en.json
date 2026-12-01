@@ -3827,6 +3827,8 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "usefulTiles": "Useful tiles",
+    "remaining": "{{tile}}: {{count}} left",
     "acceptsTiles": "Accepts {{count}} tiles",
     "winningTiles": "{{count}} winning tiles",
     "noSafetyYet": "Mark the others’ discards (under Discards) to see how dangerous each tile is.",

@@ -3927,6 +3927,8 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "usefulTiles": "Naudingi akmenys",
+    "remaining": "{{tile}}: liko {{count}}",
     "acceptsTiles": "Priima {{count}} akmenis",
     "winningTiles": "{{count}} laimintys akmenys",
     "noSafetyYet": "Pažymėkite kitų išmetimus (skiltyje Išmetimai), kad matytumėte kiekvieno akmens pavojų.",

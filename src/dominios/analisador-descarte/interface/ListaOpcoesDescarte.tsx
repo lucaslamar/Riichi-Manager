@@ -1,4 +1,5 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { OpcaoDescarte } from '../logica/tipos'
 import { rotuloShanten } from './rotulos'
@@ -19,16 +20,33 @@ export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
         <li key={opcao.pedra} className={`opcao-descarte ${posicao === 0 ? 'melhor' : ''}`.trim()}>
           <div className="opcao-descarte-topo">
             <span className="opcao-descarte-posicao">{posicao + 1}.</span>
-            <span className="opcao-descarte-pedra">
+            <span
+              className="chip-pedra opcao-descarte-pedra"
+              aria-label={nomePedraAcessivel(opcao.pedra)}
+            >
               <PedraSvg pedra={opcao.pedra} />
             </span>
             <span className="opcao-descarte-resumo">
-              <strong>{rotuloShanten(t, opcao.shanten, opcao.perfeito)}</strong>
-              {' · '}
-              {t('discardAnalyzer.tiles', { count: opcao.totalUkeire })}
-              {opcao.espera && <> · {t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${opcao.espera.forma}`) })}</>}
-              {!opcao.espera && opcao.melhorEsperaPossivel && (
-                <> · {t('discardAnalyzer.bestWaitAhead', { forma: t(`discardAnalyzer.forms.${opcao.melhorEsperaPossivel}`) })}</>
+              <span className="opcao-descarte-linha">
+                <span
+                  className={`selo-shanten selo-shanten--${opcao.shanten <= 0 ? 'tenpai' : opcao.perfeito ? 'perfeito' : 'shanten'}`}
+                >
+                  {rotuloShanten(t, opcao.shanten, opcao.perfeito)}
+                </span>
+                <strong className="opcao-descarte-total">
+                  {t('discardAnalyzer.tiles', { count: opcao.totalUkeire })}
+                </strong>
+              </span>
+              {(opcao.espera || opcao.melhorEsperaPossivel) && (
+                <span className="opcao-descarte-espera">
+                  {opcao.espera
+                    ? t('discardAnalyzer.wait', {
+                        forma: t(`discardAnalyzer.forms.${opcao.espera.forma}`),
+                      })
+                    : t('discardAnalyzer.bestWaitAhead', {
+                        forma: t(`discardAnalyzer.forms.${opcao.melhorEsperaPossivel}`),
+                      })}
+                </span>
               )}
             </span>
             {posicao === 0 && (
@@ -38,13 +56,25 @@ export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
             )}
           </div>
           {opcao.ukeire.length > 0 && (
-            <div className="opcao-descarte-ukeire">
-              {opcao.ukeire.map(({ pedra, restantes }) => (
-                <span key={pedra} className={`pedra-ukeire ${restantes === 0 ? 'esgotada' : ''}`.trim()}>
-                  <PedraSvg pedra={pedra} />
-                  <span className="pedra-ukeire-restantes">{restantes}</span>
-                </span>
-              ))}
+            <div className="opcao-descarte-ukeire" aria-label={t('discardAnalyzer.usefulTiles')}>
+              <span className="opcao-descarte-rotulo">{t('discardAnalyzer.usefulTiles')}</span>
+              <span className="opcao-descarte-pedras-uteis">
+                {opcao.ukeire.map(({ pedra, restantes }) => (
+                  <span
+                    key={pedra}
+                    className={`pedra-ukeire ${restantes === 0 ? 'esgotada' : ''}`.trim()}
+                    title={t('discardAnalyzer.remaining', {
+                      tile: nomePedraAcessivel(pedra),
+                      count: restantes,
+                    })}
+                  >
+                    <span className="chip-pedra">
+                      <PedraSvg pedra={pedra} />
+                    </span>
+                    <span className="pedra-ukeire-restantes">{restantes}</span>
+                  </span>
+                ))}
+              </span>
             </div>
           )}
           {opcao.seguranca && Object.keys(opcao.seguranca).length > 0 && (
@@ -63,7 +93,8 @@ export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
           )}
           {opcao.avisos.map((aviso) => (
             <p key={aviso} className={`aviso-descarte aviso-${aviso}`}>
-              <i className="fas fa-triangle-exclamation" aria-hidden="true" /> {t(`discardAnalyzer.warnings.${aviso}`)}
+              <i className="fas fa-triangle-exclamation" aria-hidden="true" />{' '}
+              {t(`discardAnalyzer.warnings.${aviso}`)}
             </p>
           ))}
         </li>
