@@ -4,6 +4,7 @@
 - [ ] A lógica, a interface, os adaptadores e a persistência respeitam suas responsabilidades e fronteiras?
 - [ ] Os nomes são claros e consistentes? Há aninhamento, comentários ou abstrações desnecessários?
 - [ ] Quando aplicável, foram considerados acessibilidade, privacidade, traduções, variantes e GitHub Pages?
+- [ ] A mudança visível entrou no `changelog.md`? Sem versão, em "Não lançado". Ao subir a versão no `package.json`, o "Não lançado" virou a seção `## X.Y.Z - AAAA-MM-DD` no mesmo commit (cada versão com a sua seção)?
 - [ ] Foram executados os testes específicos da área e verificações adequadas ao impacto? Consulte os scripts de `package.json`, incluindo `npm run typecheck`, `npm run lint`, `npm test` e `npm run build` quando aplicáveis.
 - [ ] Os arquivos vivos afetados foram atualizados para refletir mudanças relevantes? As referências e informações conferem com o código?
 - [ ] Foi informado ao usuário qualquer teste ou verificação que não pôde ser executado?
@@ -35,5 +36,5 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 ## Analisador de descarte
 
 - `npm run test:analisador`: a mão do brief (6m 99m 444p 577p 45s 666s, 1-shanten, descarta 6m), mão completa sem recomendação, Chiitoitsu, Kokushi, mão aberta sem as duas, as cinco formas de espera e a múltipla, pedras visíveis, furiten, Hon'itsu, Tan'yao, Toitoi aberto com chi, prioridade Valor, 1-shanten e 2-shanten perfeitos e o tempo por análise.
-- Não regressão da Calculadora de Mão: `npm run test:furiten`, `test:batida`, `test:yakus-locais` e `test:chiitoitsu-quatro`, e no navegador o fluxo completo (Ron/Tsumo, dora, riichi, Finalizar mão). O brilho verde e a Batida podem aparecer na mesma pedra. Com 13 pedras ou mão completa, nada do analisador aparece.
+- Não regressão da Calculadora de Mão: `npm run test:furiten`, `test:batida`, `test:yakus-locais` e `test:chiitoitsu-quatro`, e no navegador o fluxo completo (Ron/Tsumo, dora, riichi, Finalizar mão). O brilho verde e a Batida podem aparecer na mesma pedra. Com mão completa nada do analisador aparece. Com 13 pedras aparece só a linha de shanten.
 - Ao mexer no ranking, meça o tempo: a primeira análise do dia é a mais lenta (cache vazio).

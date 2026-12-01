@@ -1,10 +1,17 @@
-# Changelog -- **MPSZ com cara de calculadora no computador**: o teclado de notação ganhou corpo de calculadora, um visor que mostra o que você digita (como 123m45) e teclas de naipe coloridas. No celular e no iPad segue como antes.
- Riichi Manager
+# Changelog - Riichi Manager
 
-## Não lançado
+## 8.0.0 - 2026-12-01
+
+### Adicionado
+
+- **Análise de descarte na Calculadora de Mão**: com 14 pedras e a mão de tenpai a 2-shanten, a calculadora mostra num selo quanto falta (Tenpai, 1-shanten, 1-shanten perfeito, 2-shanten perfeito…), a forma da espera que fica (ryanmen, kanchan, penchan, shanpon, tanki ou múltipla), quantas pedras ainda servem e qual a melhor pedra para descartar, que brilha em verde na mão. Enquanto a mão não fecha, a 14ª pedra aparece como Compra em vez de Batida. De 3-shanten para cima, só avisa o shanten, quantas pedras pioram a mão e quais pedras estão isoladas, na ordem de descarte (honras, 1 e 9, 2 e 8, 3 a 7, ou a mais segura primeiro se alguém está em riichi). No desempate, guarda ryanmen antes de ryankan, kanchan do meio (35, 46, 57) antes dos da ponta e os pares quando a mão tem 2 ou 4. Com a mão incompleta, o rodapé mostra Mudar compra e esconde Finalizar mão. Ao tirar da mão a pedra descartada, ela entra sozinha nos seus Descartes. Um aviso com Desfazer, por alguns segundos, devolve a pedra se o toque foi sem querer. O melhor descarte mostra a mão dividida nos cinco blocos (grupos, pares, ryanmen, kanchan e soltas). Nos Ajustes dá para escolher o seu vento e o vento da rodada, como na finalização. Com descartes marcados, a pedra mais segura desempata mesmo sem riichi. No fim da folha, a tabela Todos os descartes mostra cada descarte com as pedras que ajudam e quantas restam, como nos sites de eficiência, e tocar numa linha explica em texto por que ela é melhor ou pior. Descartes empatados com o melhor aparecem todos, com o selo Empate, e o Detalhar compara os dois lado a lado. Os Ajustes ficam no topo da folha. Na folha, os seus descartes têm o mesmo botão e teclado dos outros jogadores, e tocar num deles anula aquele descarte. A Mesa (geral) mostra o rio da mesa inteira, uma linha por jogador. Com 13 pedras, antes da compra, a calculadora já mostra o shanten, quantas pedras a mão aceita e, no tenpai, a espera. O ícone de alvo abre a análise: os melhores descartes com as pedras que ajudam e quantas restam, mirar em um yaku (Hon'itsu, Chin'itsu, Tan'yao, Chiitoitsu, Toitoi, Yakuhai, Sanshoku, Ittsu). Com um yaku mirado, entre descartes iguais para o yaku vale o que perde menos eficiência. A folha diz por que a melhor pedra ganhou (aceita mais pedras, espera melhor, guarda a dora, peça mais fraca do bloco…), e o último desempate segue o método dos cinco blocos do Riichi Book 1. No tenpai de mão fechada, diz se vale declarar riichi ou ficar em dama, e por quê, prioridade de velocidade ou valor, os indicadores de dora e os descartes de cada jogador, marcados como na finalização. Há também a Mesa (geral), para as pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura. Cada descarte sugerido mostra a segurança contra cada jogador pela tabela do Riichi Book 1 (genbutsu, suji, kabe, honras, de 100% a D). Marcando quem declarou riichi, o analisador diz se vale seguir atacando, trocar por uma pedra mais segura ou desistir (betaori) e descartar a mais segura. O alvo padrão se chama Eficiência / Riichi. Avisa furiten, tenpai sem yaku e descarte de dora. Quando dois descartes aceitam as mesmas pedras, prefere o que deixa a mão com yaku sem depender do riichi, como no exemplo do ryankan do Riichi Book 1.
+- **Formas de espera no Guia de bolso e no Aprender**: Ryanmen, Kanchan, Penchan, Shanpon e Tanki com pedras de exemplo, as avançadas (Nobetan, Sanmenchan e Entotsu), Shanten, Shanten perfeito, Ukeire e Eficiência. No Aprender é uma página nova na Estratégia, depois de Quantas pedras ajudam.
+- **Torneio no notebook**: o clique direito num card troca o jogador, como o toque longo, e a dica fala em clique quando há mouse. A calculadora de pontos cabe inteira em telas de 720px, sem rolar. O Enter confirma e já abre o próximo jogador sem pontos, então a mesa inteira sai só no teclado. A confirmação do resultado mostra os quatro jogadores em duas colunas, sem rolar, e o Enter registra. Quando a rodada fecha, a tela desce até Gerar a rodada. Ao encerrar o torneio, aparece a classificação final.
+- **Digitar a mão direto no computador**: na Calculadora de Mão, apertar um número ou m, p, s, z no teclado já abre o MPSZ com a tecla digitada, sem precisar tocar no botão antes.
 
 ### Alterado
 
+- **MPSZ com cara de calculadora no computador**: o teclado de notação ganhou corpo de calculadora, um visor que mostra o que você digita (como 123m45) e teclas de naipe coloridas. No celular e no iPad segue como antes.
 - **Torneio e Organizar mesas na largura da Nova partida**: no computador, as duas telas ficam na mesma coluna central da Nova partida, um pouco mais estreita que antes. No celular e no iPad segue como antes.
 - **Relógio LCD da rodada também no celular**: o relógio de visor verde do Torneio chegou ao celular. Ao rolar, uma barra fina com o tempo, o ▶ e o +5 fica presa no topo. Um toque no visor abre o tempo em tela cheia, que mantém a tela acesa. Nos últimos 5 minutos o visor muda de tom, no zero toca o alarme e o aparelho vibra, e o +5 min mostra "+5:00".
 - **Relógio de xadrez no Torneio**: no computador, o timer da rodada virou um relógio de xadrez, com visor de LCD (a rodada, o tempo e uma barra do que resta) e a tecla rosa de +5 min. As abas de rodada viraram um seletor compacto, ao lado do relógio. A Qualidade do sorteio fica acima do relógio, e Corrigir e Registrar resultado ficam alinhados no pé de cada mesa. No celular e no iPad segue o anel.
@@ -13,34 +20,72 @@
 - **Barra de ferramentas no computador**: com mouse, o título da tela, a seta de voltar e as ações (como Encerrar torneio, Ranking e Compartilhar) ficam numa barra no topo do conteúdo, como nas janelas do Mac. A barra lateral fica só com o menu, sempre no mesmo lugar. No celular e no iPad nada muda.
 - **Barra lateral no computador**: com mouse, ela fica como a do Mac, mais estreita, translúcida, com itens mais baixos e o item atual num destaque arredondado. Os subitens cabem numa linha só. No iPad e em telas de toque nada muda.
 - **Telas largas (iMac, monitor externo)**: o conteúdo para em 1360px e fica centralizado ao lado da barra lateral, em vez de esticar até a borda. As pedras da Calculadora de Mão deixam de ficar gigantes.
-- **Sorteio do All Leste sem repetir adversário**: de 16 a 172 jogadores, ninguém enfrenta a mesma pessoa duas vezes nas 4 rodadas, e com 8 e 12 a repetição fica no mínimo possível. O sorteio sai na hora: antes levava até alguns segundos com 20 a 40 jogadores.
 
 ### Corrigido
 
 - **Sem yaku na mão fechada**: na montagem, uma espera sem yaku numa mão fechada agora diz "Só riichi/tsumo" (ou "Só riichi", se a vitória marcada é tsumo), porque a mão ainda vence assim. Na mão aberta continua "Sem yaku".
-
 - **Lista de jogadores não pula mais**: ao escolher alguém para a mesa, o selo novo no topo empurrava a lista e você perdia onde estava. Agora a lista fica parada no lugar.
-- **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
-- **Parte 2 sem pontos de verdade**: a multa do chombo saiu do módulo 7 e foi para o 8.6, já na Parte 3, que é a dos pontos.
-- **iPads de 10.2" a 11"**: Iniciar mesa, o rodapé do Registrar partida finalizada e os botões da mesa não ficam mais atrás da barra de abas. As folhas de Configurações e da Mesa cabem na tela e rolam por dentro, e "Desligado" no timer não é mais cortado. A Han e Fu mostra o resultado do tamanho do valor, o Honba ao lado de Han e Fu e quatro linhas da Tabela rápida, com Ron e Tsumo lado a lado. As pedras da Calculadora de Mão e a mesa da partida ficaram maiores. O aviso de instalar fica acima da dica da mesa e some quando uma folha abre.
+
+## 7.15.0 - 2026-11-29
 
 ### Adicionado
 
-- **Análise de descarte na Calculadora de Mão**: com 14 pedras e a mão de tenpai a 2-shanten, a calculadora mostra num selo quanto falta (Tenpai, 1-shanten, 1-shanten perfeito, 2-shanten perfeito…), a forma da espera que fica (ryanmen, kanchan, penchan, shanpon, tanki ou múltipla), quantas pedras ainda servem e qual a melhor pedra para descartar, que brilha em verde na mão. Enquanto a mão não fecha, a 14ª pedra aparece como Compra em vez de Batida. De 3-shanten para cima, só avisa o shanten, quantas pedras pioram a mão e quais pedras estão isoladas, na ordem de descarte (honras, 1 e 9, 2 e 8, 3 a 7, ou a mais segura primeiro se alguém está em riichi). No desempate, guarda ryanmen antes de ryankan, kanchan do meio (35, 46, 57) antes dos da ponta e os pares quando a mão tem 2 ou 4. Com a mão incompleta, o rodapé mostra Mudar compra e esconde Finalizar mão. Ao tirar da mão a pedra descartada, ela entra sozinha nos seus Descartes. Um aviso com Desfazer, por alguns segundos, devolve a pedra se o toque foi sem querer. O melhor descarte mostra a mão dividida nos cinco blocos (grupos, pares, ryanmen, kanchan e soltas). Nos Ajustes dá para escolher o seu vento e o vento da rodada, como na finalização. Com descartes marcados, a pedra mais segura desempata mesmo sem riichi. No fim da folha, a tabela Todos os descartes mostra cada descarte com as pedras que ajudam e quantas restam, como nos sites de eficiência, e tocar numa linha explica em texto por que ela é melhor ou pior. Descartes empatados com o melhor aparecem todos, com o selo Empate, e o Detalhar compara os dois lado a lado. Os Ajustes ficam no topo da folha. Na folha, os seus descartes têm o mesmo botão e teclado dos outros jogadores, e tocar num deles anula aquele descarte. A Mesa (geral) mostra o rio da mesa inteira, uma linha por jogador. Com 13 pedras, antes da compra, a calculadora já mostra o shanten, quantas pedras a mão aceita e, no tenpai, a espera. O ícone de alvo abre a análise: os melhores descartes com as pedras que ajudam e quantas restam, mirar em um yaku (Hon'itsu, Chin'itsu, Tan'yao, Chiitoitsu, Toitoi, Yakuhai, Sanshoku, Ittsu). Com um yaku mirado, entre descartes iguais para o yaku vale o que perde menos eficiência. A folha diz por que a melhor pedra ganhou (aceita mais pedras, espera melhor, guarda a dora, peça mais fraca do bloco…), e o último desempate segue o método dos cinco blocos do Riichi Book 1. No tenpai de mão fechada, diz se vale declarar riichi ou ficar em dama, e por quê, prioridade de velocidade ou valor, os indicadores de dora e os descartes de cada jogador, marcados como na finalização. Há também a Mesa (geral), para as pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura. Cada descarte sugerido mostra a segurança contra cada jogador pela tabela do Riichi Book 1 (genbutsu, suji, kabe, honras, de 100% a D). Marcando quem declarou riichi, o analisador diz se vale seguir atacando, trocar por uma pedra mais segura ou desistir (betaori) e descartar a mais segura. O alvo padrão se chama Eficiência / Riichi. Avisa furiten, tenpai sem yaku e descarte de dora. Quando dois descartes aceitam as mesmas pedras, prefere o que deixa a mão com yaku sem depender do riichi, como no exemplo do ryankan do Riichi Book 1.
-- **Formas de espera no Guia de bolso e no Aprender**: Ryanmen, Kanchan, Penchan, Shanpon e Tanki com pedras de exemplo, as avançadas (Nobetan, Sanmenchan e Entotsu), Shanten, Shanten perfeito, Ukeire e Eficiência. No Aprender é uma página nova na Estratégia, depois de Quantas pedras ajudam.
-- **Torneio no notebook**: o clique direito num card troca o jogador, como o toque longo, e a dica fala em clique quando há mouse. A calculadora de pontos cabe inteira em telas de 720px, sem rolar. O Enter confirma e já abre o próximo jogador sem pontos, então a mesa inteira sai só no teclado. A confirmação do resultado mostra os quatro jogadores em duas colunas, sem rolar, e o Enter registra. Quando a rodada fecha, a tela desce até Gerar a rodada. Ao encerrar o torneio, aparece a classificação final.
-- **Digitar a mão direto no computador**: na Calculadora de Mão, apertar um número ou m, p, s, z no teclado já abre o MPSZ com a tecla digitada, sem precisar tocar no botão antes.
 - **Brasileirão gira os adversários na temporada**: o sorteio de cada encontro, inclusive a 1ª rodada, prefere juntar quem se enfrentou menos nos encontros anteriores, sem piorar as repetições da noite.
+
+## 7.14.0 - 2026-11-29
+
+### Alterado
+
+- **Sorteio do All Leste sem repetir adversário**: de 16 a 172 jogadores, ninguém enfrenta a mesma pessoa duas vezes nas 4 rodadas, e com 8 e 12 a repetição fica no mínimo possível. O sorteio sai na hora: antes levava até alguns segundos com 20 a 40 jogadores.
+
+## 7.13.0 - 2026-11-29
+
+### Adicionado
+
 - **A mesa pronta (2.6)**: página nova no fim do módulo A mesa, com um desenho da mesa de cima e seis nomes apontados: a sua mão, o muro, o muro morto, o indicador de dora, os descartes e as chamadas.
 - **Mão aberta e mão fechada (6.2)**: página nova antes dos yakus para começar, com o pon que abre a mão, o kan fechado que não abre e o ron que também não abre.
 - **Quizzes do Aprender**: oito perguntas novas nos módulos Mão completa, O turno, Mão válida, Dora e Kan, e três no módulo 7, que não tinha nenhuma.
 - **Verbetes novos no Guia de bolso**: Mão fechada / aberta (em Chamadas), e Muro, Muro morto, Descartes, Tonpuusen e Hanchan (em Mesa). O glossário do Aprender passa a usar esses mesmos textos.
+
+### Alterado
+
+- **Furiten na Parte 2 do Aprender**: virou a primeira página do módulo 7, agora Furiten, chombo e honba, porque o Chombo já citava o ron em furiten. Saiu de Mais regras.
+- **Uma lista só de yakus para iniciantes**: a página Yakus para começar (6.3) e a aba Iniciante do Guia de bolso mostram os mesmos yakus, na mesma ordem: Riichi, Tan'yao, Yakuhai, Pinfu e Menzen Tsumo, e depois Iipeikou, Chiitoitsu, Toitoi, Hon'itsu, Sanshoku doujun e Ittsu. Os títulos da aba viraram Yakus essenciais e Para o próximo passo.
+- **Guia de bolso**: Chamada não diz mais que o kan fechado é uma chamada (ele não usa descarte). Furiten diz que vale para todas as esperas e que o ron em furiten é chombo. Chombo diz que a mão é anulada e qual é a multa comum. Riichi cita os 1.000 pontos e diz que as 4 pedras no muro são a regra mais comum.
+- **Textos da montagem do muro e da compra (2.2 e 2.5) e o marco da Parte 3**: reescritos com frases próprias do app, sem comparação com jogo de cartas.
+
+### Corrigido
+
+- **Chiitoitsu no Aprender**: o cartão dizia que era a única mão fora da fórmula de 4 grupos + 1 par. O Kokushi também é, e agora os dois aparecem como as duas exceções, também na Formação da mão do Guia de bolso.
+- **Parte 2 sem pontos de verdade**: a multa do chombo saiu do módulo 7 e foi para o 8.6, já na Parte 3, que é a dos pontos.
+
+## 7.12.1 - 2026-11-28
+
+### Adicionado
+
 - **Riichi Book BR**: o Guia de bolso ganhou uma seção depois de Regras e entidades, e o Aprender ganhou a página Para estudar mais, logo depois do último quiz da Estratégia. As duas mostram a capa da 1ª edição brasileira do Riichi Book I, de Daina Chiba, e os créditos pedidos pela licença CC BY-NC 3.0. Tocar na capa, com o selo do GitHub, abre o GitHub da edição. No Aprender a capa vem grande, com o QR impresso na área branca dela, e a página aparece no índice depois do Quiz da Estratégia. No Guia de bolso não há QR.
 - **Dora flamejante no Guia de bolso**: verbete novo na seção Dora, logo depois do Aka dora.
 - **Você × outro jogador**: no detalhe do jogador do Ranking, quem marcou "Este sou eu" vê os dois lado a lado (posição, pontuação, média, partidas e como costumam terminar), o confronto direto nas mesas em que jogaram juntos, com os rons de um no outro, e quanto falta para alcançar ou para ser alcançado. Fica numa aba ao lado de Distância para o próximo.
 - **Exportar ou transferir no menu do torneio**: virou um grupo próprio no menu ⋮, com Copiar e Transferir para outro aparelho. A folha de exportar já abre na opção escolhida.
-- **Compartilhar a mão**: no Resultado, o ícone de compartilhar abre a câmera para fotografar a mão na mesa (ou escolher da galeria). O app monta uma imagem no formato dos Stories, com a foto inteira, o resultado e o mascote segurando o QR do app, e abre a folha do sistema. Mãos de Mangan para cima ganham um carimbo de borracha com o nome do app, o nível, o han/fu e patinhas de cachorro. No iPad deitado, em tablets e no computador, a prévia vira um card centralizado que abraça a foto, com as ações numa cápsula de vidro. A foto não sai do aparelho.
 
+### Alterado
+
+- **Sanma no Guia de bolso**: virou um assunto próprio do glossário (Sanma e Kita), antes de Regras e entidades.
+- **Pedras pretas no tema claro**: o 5 vermelho (Aka dora) e o número digitado ainda sem naipe também ficam no azul do tema.
+- **Compartilhar a mão nos temas claros**: a prévia, que é sempre escura, usa versões claras da cor do tema nos pontos, nos yaku e no Compartilhar, e o boné e a placa do mascote vão para a cor do tema. No iPhone SE e em celulares baixos, a foto não fica abaixo de 36% da tela, a barra de ações vira uma linha só e o carimbo nunca cobre os valores de han.
+- **Pedras pretas no tema claro**: o amarelo virou o azul do tema, como o rosa do tema escuro. O 5 vermelho continua vermelho e os ventos, brancos. Vale no Riichi e no Chinês.
+- **Dora Eclipse no Guia de bolso**: saiu de Regras e entidades e foi para a seção Dora, logo depois do Dora flamejante.
+- **Modais só fecham para baixo**: arrastar para cima não fecha mais a modal. No Guia de bolso, rolar o texto esconde as abas para mostrar mais conteúdo, e elas voltam ao rolar para cima.
+
+### Corrigido
+
+- **iPads de 10.2" a 11"**: Iniciar mesa, o rodapé do Registrar partida finalizada e os botões da mesa não ficam mais atrás da barra de abas. As folhas de Configurações e da Mesa cabem na tela e rolam por dentro, e "Desligado" no timer não é mais cortado. A Han e Fu mostra o resultado do tamanho do valor, o Honba ao lado de Han e Fu e quatro linhas da Tabela rápida, com Ron e Tsumo lado a lado. As pedras da Calculadora de Mão e a mesa da partida ficaram maiores. O aviso de instalar fica acima da dica da mesa e some quando uma folha abre.
+
+## 7.12.0 - 2026-11-27
+
+### Adicionado
+
+- **Compartilhar a mão**: no Resultado, o ícone de compartilhar abre a câmera para fotografar a mão na mesa (ou escolher da galeria). O app monta uma imagem no formato dos Stories, com a foto inteira, o resultado e o mascote segurando o QR do app, e abre a folha do sistema. Mãos de Mangan para cima ganham um carimbo de borracha com o nome do app, o nível, o han/fu e patinhas de cachorro. No iPad deitado, em tablets e no computador, a prévia vira um card centralizado que abraça a foto, com as ações numa cápsula de vidro. A foto não sai do aparelho.
 - **Tobi no Guia de bolso e no Aprender**: o verbete explica que a partida acaba quando alguém fica com pontos negativos, e o Aprender passa a dar o nome da regra.
 - **Aniversário do Cerrado**: yakuman local ativado por padrão, em homenagem à fundação do Cerrado Mahjong Club (10/10/2023). Trincas de 白, 西 e 中 com 11 de um naipe e 223 de outro. Pode ser desativado em Regras de cálculo.
 - **Chiitoitsu com quatro iguais**: regra local nas regras de cálculo, desligada por padrão. Com ela, quatro pedras iguais contam como dois pares no Chiitoitsu.
@@ -56,9 +101,73 @@
 - **Menu do torneio**: Estatísticas do torneio e Compartilhar resultado em Métricas, separadas das Ações do torneio. O menu também tem Encerrar, a rodada em texto ou imagem e Exportar, sem depender dos ícones.
 - **WO no meio da partida**: no teclado de pontos, marca quem precisou sair. Por padrão fica em 4º com os pontos da saída, e a regra muda nas configurações. A soma não trava o registro, e as estatísticas podem tirar essas partidas.
 - **Salvar para continuar**: o Registrar partida finalizada guarda rodada, honba, dealer, pontos, sticks, jogadores e regras. A partida fica em Em andamento para retomar ou descartar, e vai no backup.
+
+### Alterado
+
+- **Resultado em silêncio sem a Narração**: a calculadora do Riichi e a do Chinês só falam o resultado quando a Narração por voz está ligada.
+- **Card do jogador no ranking do torneio**: o compartilhar foi para o topo e o Comparar com vem antes da lista.
+- **Posição anterior no ranking do torneio**: embaixo da seta aparece de onde a pessoa veio ("era 2º"), e o card diz em qual rodada.
+- **Barra no registro da partida**: como na Lista, fica presa embaixo com a soma da mesa, o disquete de salvar para continuar e o Registrar.
+- **Dica no Centerpiece**: uma faixa roxa sempre visível, embaixo da mesa, ensina a abrir o menu e a iniciar e reiniciar o cronômetro tocando nos ventos. Com o celular deitado, ela fica virada ao lado da mesa, no meio da altura e com letra maior.
+- **Menu do Centerpiece**: com o celular deitado, arrastar o menu para a direita fecha. Os botões de honba ficaram maiores, num controle só.
+- **Histórico deitado**: no celular deitado, os cards do Histórico e do Em andamento ocupam a largura toda. Em janela baixa de computador eles ficam em uma coluna, sem cortar nomes.
+- **Detalhes no card da partida**: tocar no card abre os detalhes. A seta subiu para o lado da data e o card ficou mais baixo.
+- **Timer do Centerpiece**: em tela pequena, o número e a rodada cabem dentro do anel, e a mesa de 3 deitada aproveita a altura.
+- **Topo da rodada do torneio**: Encerrar e Ranking trocaram de lugar.
+- **Pontos sem apagar**: no teclado de pontos o primeiro dígito substitui o valor, e a soma da mesa acompanha o que é digitado.
+- **Ranking no iPad e no PC**: uma linha por jogador, com as colunas alinhadas para comparar.
+- **iPad em pé**: Registrar partida, Nova partida, listas, Ranking e análise do jogador usam a tela inteira, com letra maior no Pro 13.
+- **Textos maiores no iPad**: dicas, títulos de seção, contagem de jogadores, faixas, selos e ajudas com pelo menos 15 px, e 17 px no que é para ler.
+- **MPSZ no iPad**: teclas e letras maiores.
+- **? do Sorteador**: maior no iPad e no PC, ao lado da escolha de jogadores.
+- **Mesas em monitor grande**: cabem até seis por linha no Torneio e no clube.
+- **Menu lateral**: com mouse os itens ficam mais baixos, para caber sem rolar na maioria das telas.
+- **Botões no tablet**: filtros, atalhos do Ranking, Han e Fu e ajuda com área de toque de 44 px.
+
+### Corrigido
+
+- **Girar o celular com o Resultado aberto**: o Resultado (e a prévia do Compartilhar a mão) fechava ao virar o celular entre em pé e deitado. Agora continua aberto.
+- **Restaurar padrão nas Regras de cálculo**: agora também volta os Yakus locais ao padrão (só o Aniversário do Cerrado ligado). Antes eles continuavam ligados.
+- **iPad Pro 13 atual**: com 1376 px, recebe os mesmos ajustes dos outros iPad Pro.
+- **Aba Ranking**: com a análise de um jogador aberta, tocar nela volta à lista, com os filtros mantidos.
+- **Nomes no Histórico**: inteiros no iPad e no PC, com uma coluna quando o menu lateral aperta.
+- **Sortear sempre à vista**: no iPad deitado e no PC, o botão fica preso na base da lista do Torneio e do clube, mesmo com muitos nomes.
+- **Timer da rodada**: fica preso no topo enquanto as mesas rolam, no iPad e no PC.
+- **Nomes compridos nas mesas**: quebram linha em vez de serem cortados.
+- **Registrar resultado do torneio**: o botão cabe na tela no iPad deitado e no PC.
+- **Títulos no menu lateral**: rodada e mesa aparecem inteiras, com as ações embaixo.
+- **Guia de bolso no PC**: o botão voltou à Calculadora de Mão.
+- **Nova partida no iPad e no PC**: ocupa a tela sem criar rolagem à toa.
+- **Nomes dos ventos**: não quebram mais no meio em coluna estreita.
+
+## 7.11.0 - 2026-11-22
+
+### Adicionado
+
 - **Registrar partida finalizada no modo Chinês**: no Placar, no Ranking e nas mesas de torneio e de clube. É uma calculadora para ir somando e subtraindo os pontos de cada um, que ficam salvos durante a partida. Calcular mão já desconta dos outros.
 - **Centerpiece simples no modo Chinês**: a mesa no meio, com timer, dados, Sorteador e atalhos da calculadora, sem honba e sempre com 4 jogadores.
 - **Tutorial MCR completo**: ensina do zero (peças, muro, distribuição, Chi/Peng/Gang, pontuação e os 81 fan). As diferenças do Riichi viraram parte opcional.
+
+### Alterado
+
+- **Dragão Branco do Riichi**: liso, só a cor da pedra, sem a linha azul.
+- **QR das imagens mais discreto**: menor, em lilás e sem a faixa branca, com o convite em texto leve embaixo das mesas.
+- **Modo Riichi**: nas Configurações, a opção Japonês agora se chama Riichi, como os jogadores chamam a variante.
+- **Modo Chinês**: botões e textos usam os termos chineses (Chi, Peng, Gang, An Gang, Dianhe, Zimo e Fan). Os botões têm o mesmo formato dos do Riichi, com o MPSZ na mesma linha.
+
+### Corrigido
+
+- **MPSZ em tela baixa**: com o celular deitado a última linha não fica mais cortada, e em pé as duas fileiras da mão aparecem inteiras.
+- **MPSZ do modo Chinês**: sem a tecla 0 do 5 vermelho, que não existe no MCR, com um apagar largo no lugar dela.
+- **Teclado de pontos no iPhone e com toque ampliado**: as linhas não montam mais uma na outra. No Riichi a última tem 0, 00 e 000. No Chinês, sem 00 e 000, o − e o + ficaram maiores.
+- **Ajuda do timer do torneio**: não cita mais o timer de vez nem a aba Mesa, que não existem nas configurações do torneio.
+- **Flores e Estações**: as peças não parecem mais desabilitadas. A selecionada ganha contorno rosa.
+- **QR do Exportar torneio nítido**: os QRs saíam pequenos e borrados ao ampliar. Voltaram ao tamanho grande, mais fácil de ler pela câmera.
+
+## 7.10.0 - 2026-11-22
+
+### Adicionado
+
 - **Guia de formatos**: o ? ao lado de Formato explica os cinco formatos e para que cada um é indicado.
 - **Configurações do torneio mais curtas**: cada ajuda cabe em uma linha, e a explicação completa fica no ? ao lado do campo.
 - **Selo do formato**: o torneio em andamento mostra o formato no card, na rodada e no ranking.
@@ -82,43 +191,7 @@
 
 ### Alterado
 
-- **Furiten na Parte 2 do Aprender**: virou a primeira página do módulo 7, agora Furiten, chombo e honba, porque o Chombo já citava o ron em furiten. Saiu de Mais regras.
-- **Uma lista só de yakus para iniciantes**: a página Yakus para começar (6.3) e a aba Iniciante do Guia de bolso mostram os mesmos yakus, na mesma ordem: Riichi, Tan'yao, Yakuhai, Pinfu e Menzen Tsumo, e depois Iipeikou, Chiitoitsu, Toitoi, Hon'itsu, Sanshoku doujun e Ittsu. Os títulos da aba viraram Yakus essenciais e Para o próximo passo.
-- **Guia de bolso**: Chamada não diz mais que o kan fechado é uma chamada (ele não usa descarte). Furiten diz que vale para todas as esperas e que o ron em furiten é chombo. Chombo diz que a mão é anulada e qual é a multa comum. Riichi cita os 1.000 pontos e diz que as 4 pedras no muro são a regra mais comum.
-- **Textos da montagem do muro e da compra (2.2 e 2.5) e o marco da Parte 3**: reescritos com frases próprias do app, sem comparação com jogo de cartas.
-- **Sanma no Guia de bolso**: virou um assunto próprio do glossário (Sanma e Kita), antes de Regras e entidades.
-- **Pedras pretas no tema claro**: o 5 vermelho (Aka dora) e o número digitado ainda sem naipe também ficam no azul do tema.
-- **Compartilhar a mão nos temas claros**: a prévia, que é sempre escura, usa versões claras da cor do tema nos pontos, nos yaku e no Compartilhar, e o boné e a placa do mascote vão para a cor do tema. No iPhone SE e em celulares baixos, a foto não fica abaixo de 36% da tela, a barra de ações vira uma linha só e o carimbo nunca cobre os valores de han.
-
-- **Pedras pretas no tema claro**: o amarelo virou o azul do tema, como o rosa do tema escuro. O 5 vermelho continua vermelho e os ventos, brancos. Vale no Riichi e no Chinês.
-- **Dora Eclipse no Guia de bolso**: saiu de Regras e entidades e foi para a seção Dora, logo depois do Dora flamejante.
-- **Modais só fecham para baixo**: arrastar para cima não fecha mais a modal. No Guia de bolso, rolar o texto esconde as abas para mostrar mais conteúdo, e elas voltam ao rolar para cima.
-
-- **Resultado em silêncio sem a Narração**: a calculadora do Riichi e a do Chinês só falam o resultado quando a Narração por voz está ligada.
-
-- **Card do jogador no ranking do torneio**: o compartilhar foi para o topo e o Comparar com vem antes da lista.
-- **Posição anterior no ranking do torneio**: embaixo da seta aparece de onde a pessoa veio ("era 2º"), e o card diz em qual rodada.
-- **Barra no registro da partida**: como na Lista, fica presa embaixo com a soma da mesa, o disquete de salvar para continuar e o Registrar.
-- **Dica no Centerpiece**: uma faixa roxa sempre visível, embaixo da mesa, ensina a abrir o menu e a iniciar e reiniciar o cronômetro tocando nos ventos. Com o celular deitado, ela fica virada ao lado da mesa, no meio da altura e com letra maior.
-- **Menu do Centerpiece**: com o celular deitado, arrastar o menu para a direita fecha. Os botões de honba ficaram maiores, num controle só.
-- **Histórico deitado**: no celular deitado, os cards do Histórico e do Em andamento ocupam a largura toda. Em janela baixa de computador eles ficam em uma coluna, sem cortar nomes.
-- **Detalhes no card da partida**: tocar no card abre os detalhes. A seta subiu para o lado da data e o card ficou mais baixo.
-- **Timer do Centerpiece**: em tela pequena, o número e a rodada cabem dentro do anel, e a mesa de 3 deitada aproveita a altura.
-- **Topo da rodada do torneio**: Encerrar e Ranking trocaram de lugar.
 - **Registrar partida mais limpo**: saiu o título Jogadores e pontos, que virou o recado da faixa roxa.
-- **Pontos sem apagar**: no teclado de pontos o primeiro dígito substitui o valor, e a soma da mesa acompanha o que é digitado.
-- **Ranking no iPad e no PC**: uma linha por jogador, com as colunas alinhadas para comparar.
-- **iPad em pé**: Registrar partida, Nova partida, listas, Ranking e análise do jogador usam a tela inteira, com letra maior no Pro 13.
-- **Textos maiores no iPad**: dicas, títulos de seção, contagem de jogadores, faixas, selos e ajudas com pelo menos 15 px, e 17 px no que é para ler.
-- **MPSZ no iPad**: teclas e letras maiores.
-- **? do Sorteador**: maior no iPad e no PC, ao lado da escolha de jogadores.
-- **Mesas em monitor grande**: cabem até seis por linha no Torneio e no clube.
-- **Menu lateral**: com mouse os itens ficam mais baixos, para caber sem rolar na maioria das telas.
-- **Botões no tablet**: filtros, atalhos do Ranking, Han e Fu e ajuda com área de toque de 44 px.
-- **Dragão Branco do Riichi**: liso, só a cor da pedra, sem a linha azul.
-- **QR das imagens mais discreto**: menor, em lilás e sem a faixa branca, com o convite em texto leve embaixo das mesas.
-- **Modo Riichi**: nas Configurações, a opção Japonês agora se chama Riichi, como os jogadores chamam a variante.
-- **Modo Chinês**: botões e textos usam os termos chineses (Chi, Peng, Gang, An Gang, Dianhe, Zimo e Fan). Os botões têm o mesmo formato dos do Riichi, com o MPSZ na mesma linha.
 - **Novos nomes dos formatos**: Rodízio virou All Leste, a antiga Temporada virou Brasileirão e o antigo Brasileirão virou Pontos corridos rápido. Os torneios salvos continuam iguais, com o nome novo do formato.
 - **Configurações do formato mais limpas**: duas linhas embaixo do Formato, sem ? no meio do texto. Com 8 ou 12 jogadores, o ? do Formato mostra também quantas rodadas valem a pena, um caso por linha.
 - **Classificatória All Leste com 4 rodadas**: fica travada em 4, para todos serem Leste uma vez.
@@ -126,27 +199,6 @@
 
 ### Corrigido
 
-- **Girar o celular com o Resultado aberto**: o Resultado (e a prévia do Compartilhar a mão) fechava ao virar o celular entre em pé e deitado. Agora continua aberto.
-
-- **Restaurar padrão nas Regras de cálculo**: agora também volta os Yakus locais ao padrão (só o Aniversário do Cerrado ligado). Antes eles continuavam ligados.
-
-- **iPad Pro 13 atual**: com 1376 px, recebe os mesmos ajustes dos outros iPad Pro.
-- **Aba Ranking**: com a análise de um jogador aberta, tocar nela volta à lista, com os filtros mantidos.
-- **Nomes no Histórico**: inteiros no iPad e no PC, com uma coluna quando o menu lateral aperta.
-- **Sortear sempre à vista**: no iPad deitado e no PC, o botão fica preso na base da lista do Torneio e do clube, mesmo com muitos nomes.
-- **Timer da rodada**: fica preso no topo enquanto as mesas rolam, no iPad e no PC.
-- **Nomes compridos nas mesas**: quebram linha em vez de serem cortados.
-- **Registrar resultado do torneio**: o botão cabe na tela no iPad deitado e no PC.
-- **Títulos no menu lateral**: rodada e mesa aparecem inteiras, com as ações embaixo.
-- **Guia de bolso no PC**: o botão voltou à Calculadora de Mão.
-- **Nova partida no iPad e no PC**: ocupa a tela sem criar rolagem à toa.
-- **Nomes dos ventos**: não quebram mais no meio em coluna estreita.
-- **MPSZ em tela baixa**: com o celular deitado a última linha não fica mais cortada, e em pé as duas fileiras da mão aparecem inteiras.
-- **MPSZ do modo Chinês**: sem a tecla 0 do 5 vermelho, que não existe no MCR, com um apagar largo no lugar dela.
-- **Teclado de pontos no iPhone e com toque ampliado**: as linhas não montam mais uma na outra. No Riichi a última tem 0, 00 e 000. No Chinês, sem 00 e 000, o − e o + ficaram maiores.
-- **Ajuda do timer do torneio**: não cita mais o timer de vez nem a aba Mesa, que não existem nas configurações do torneio.
-- **Flores e Estações**: as peças não parecem mais desabilitadas. A selecionada ganha contorno rosa.
-- **QR do Exportar torneio nítido**: os QRs saíam pequenos e borrados ao ampliar. Voltaram ao tamanho grande, mais fácil de ler pela câmera.
 - **Nomes que viravam "?" no Torneio**: quem saiu do cadastro continua com o nome nas mesas, no ranking e nas imagens. Se não sobrou registro do nome, aparece Jogador 1, Jogador 2 e assim por diante.
 - **Nome longo no card da mesa**: no resultado, termina com reticências em vez de ser cortado no meio da letra.
 - **Nota da grade com 8 e 12 jogadores**: uma grade no mínimo possível de repetições não aparece mais como Regular.
