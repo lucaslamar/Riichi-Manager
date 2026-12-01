@@ -18,6 +18,11 @@ import { AcoesConstrutorMao } from './AcoesConstrutorMao'
 import { CampoNotacaoMao } from './CampoNotacaoMao'
 import { MaoAtual } from './MaoAtual'
 import { TecladoPedras } from './TecladoPedras'
+import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
+import { useAnaliseDescarte } from '@/dominios/analisador-descarte/interface/useAnaliseDescarte'
+import { BotaoAnaliseDescarte } from '@/dominios/analisador-descarte/interface/BotaoAnaliseDescarte'
+import { LinhaStatusDescarte } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { ModalAnalise } from '@/dominios/analisador-descarte/interface/ModalAnalise'
 
 /** Mão fechada que a notação descreve; uma batida em meld devolve as pedras consumidas. */
 function pedrasParaNotacao(mao: EstadoCalculadoraMao['mao']) {
@@ -58,6 +63,7 @@ export default function ConstrutorMao({
   entradaFixa = false,
 }: PropsConstrutorMao) {
   const { t } = useI18n()
+  const modoJogo = useModoJogoAtual()
   const sentinelaStickyRef = useRef<HTMLDivElement | null>(null)
   const [maoEditorGrudado, setMaoEditorGrudado] = useState(false)
   const [menuAcoesMaoAberto, setMenuAcoesMaoAberto] = useState(false)
@@ -368,6 +374,19 @@ export default function ConstrutorMao({
     }
   }, [])
 
+  // Analisador de descarte: só lê a mão (14 pedras, nenhuma ação ou notação pela metade).
+  const analiseDisponivel =
+    modoJogo === 'riichi' &&
+    contexto === 'montagem' &&
+    slotsUsados === 14 &&
+    !acaoPendente &&
+    !(entradaPorNotacao && pendentesNotacao)
+  const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
+  const editarDoraPelaAnalise = () => {
+    analise.setAberta(false)
+    alternarAcaoMao('dora')
+  }
+
   return (
     <div
       className={`${embutido ? '' : 'card'} construtor-mao construtor-mao-${contexto} ${
@@ -429,7 +448,19 @@ export default function ConstrutorMao({
         aoRemoverPedraPendente={removerPedraPendente}
         aoRemoverMeldPendente={removerGrupoPendente}
         entradaPorNotacao={entradaPorNotacao}
+        indiceRecomendado={analise.resultado ? analise.indiceRecomendado : -1}
+        botaoAnalise={
+          analiseDisponivel ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
+        }
+        linhaAnalise={
+          analise.resultado ? (
+            <LinhaStatusDescarte resultado={analise.resultado} aoAbrir={() => analise.setAberta(true)} />
+          ) : undefined
+        }
       />
+      {analise.aberta && analiseDisponivel && (
+        <ModalAnalise mao={mao} analise={analise} aoEditarDora={editarDoraPelaAnalise} />
+      )}
 
       {contexto === 'montagem' && (
         <>

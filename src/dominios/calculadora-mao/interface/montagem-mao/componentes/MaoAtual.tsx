@@ -65,6 +65,10 @@ interface PropsMaoAtual {
   batidaReservada?: CodigoPedra | null
   /** A batida é a do ron da partida: tocar nela não a tira da mão. */
   batidaFixa?: boolean
+  /** Analisador de descarte: pedra com brilho, botão no cabeçalho e linha embaixo da mão. */
+  indiceRecomendado?: number
+  botaoAnalise?: ReactNode
+  linhaAnalise?: ReactNode
 }
 
 function ChipMeld({
@@ -228,6 +232,9 @@ export function MaoAtual({
   aoRemoverMeldPendente,
   batidaReservada = null,
   batidaFixa = false,
+  indiceRecomendado = -1,
+  botaoAnalise,
+  linhaAnalise,
 }: PropsMaoAtual) {
   const { t } = useI18n()
   const tabletRetrato = useMediaQuery(CONSULTA_TABLET_RETRATO)
@@ -354,6 +361,7 @@ export function MaoAtual({
           {contexto === 'montagem' && tabletRetrato && (
             <BotaoYakus classeBase="btn-limpar-mao-cabecalho" />
           )}
+          {botaoAnalise}
           {contexto === 'montagem' && totalPedras > 0 && !entradaPorNotacao && (
             <button
               className="btn-limpar-mao-cabecalho"
@@ -440,6 +448,7 @@ export function MaoAtual({
                     ehAgari={ehAgari}
                     selecionada={indicesSelecionadosChii.has(indicePedra)}
                     chombo={maoInvalida && ehAgari}
+                    destaqueRecomendado={indicePedra === indiceRecomendado}
                     aoClicar={() => clicarPedraDaMao(indicePedra)}
                   />
                 )
@@ -483,6 +492,7 @@ export function MaoAtual({
           </>
         )}
       </div>
+      {linhaAnalise}
 
       {contexto === 'montagem' && (
         <div className={`menu-acoes-mao-mobile ${menuAcoesMaoAberto ? 'aberto' : ''}`}>
