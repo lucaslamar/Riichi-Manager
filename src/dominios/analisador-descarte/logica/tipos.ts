@@ -30,6 +30,11 @@ export interface EntradaAnalise {
   alvo: AlvoYaku
   prioridade: Prioridade
   sanma?: boolean
+  /**
+   * Descartes de cada oponente (genbutsu). Com algum marcado, a segurança da
+   * pedra entra no desempate depois do valor (Riichi Book 1, cap. 2.3).
+   */
+  descartesPorJogador?: Pedra[][]
 }
 
 export interface Espera {
@@ -62,7 +67,16 @@ export interface OpcaoDescarte {
 }
 
 /** Por que a melhor opção ganhou da segunda (o primeiro critério que as separou). */
-export type MotivoDescarte = 'avanca' | 'aceita-mais' | 'eficiencia' | 'espera' | 'melhoria' | 'valor' | 'bloco' | 'yaku'
+export type MotivoDescarte =
+  | 'avanca'
+  | 'aceita-mais'
+  | 'eficiencia'
+  | 'espera'
+  | 'melhoria'
+  | 'valor'
+  | 'seguranca'
+  | 'bloco'
+  | 'yaku'
 
 export interface ResultadoAnalise {
   /** −1 completa, 0 tenpai, n = n-shanten (já contando o melhor descarte). */

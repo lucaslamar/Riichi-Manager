@@ -2,6 +2,7 @@ import { shantenAlvo, type ContextoAlvo } from './alvos'
 import { classificarEspera } from './esperas'
 import { contar, indicePedra, TOTAL_TIPOS } from './pedras'
 import { shantenContagem } from './shanten'
+import { segurancaContra } from './seguranca'
 import type { EntradaAnalise, OpcaoDescarte, Pedra, ResultadoAnalise, MotivoDescarte, Espera } from './tipos'
 import { analisarUmShanten, doisShantenPerfeito, ukeireDe } from './ukeire'
 
@@ -19,6 +20,8 @@ interface Candidata {
   penalidade: number
   /** Com um alvo de yaku: shanten e ukeire pela eficiência pura, para desempatar. */
   eficiencia: number
+  /** Pior ranque de segurança contra quem tem descarte marcado (maior = mais segura). */
+  seguranca: number
   /** Quanto a pedra pesa no seu bloco (cinco blocos): menor sai primeiro. */
   forca: number
   melhoria?: number
@@ -145,6 +148,7 @@ const CRITERIOS: [MotivoDescarte, (a: Candidata, b: Candidata, entrada: EntradaA
   ['espera', (a, b) => b.qualidade - a.qualidade],
   ['melhoria', (a, b) => (b.melhoria ?? 0) - (a.melhoria ?? 0)],
   ['valor', (a, b) => a.penalidade - b.penalidade],
+  ['seguranca', (a, b) => b.seguranca - a.seguranca],
   ['bloco', (a, b) => a.forca - b.forca],
 ]
 
@@ -177,6 +181,15 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
     ...entrada.descartesOutros,
   ])
   const contexto: ContextoAlvo = { alvo: entrada.alvo, melds: entrada.melds, pedrasValor: entrada.pedrasValor }
+  const genbutsus = (entrada.descartesPorJogador ?? []).filter((rio) => rio.length > 0).map((rio) => new Set(rio.map(indicePedra)))
+  const foraDaMao = contar([
+    ...entrada.melds.flatMap((meld) => meld.pedras),
+    ...entrada.indicadoresDora,
+    ...entrada.descartesProprios,
+    ...entrada.descartesOutros,
+  ])
+  const segurancaDe = (pedra: Pedra) =>
+    genbutsus.length === 0 ? 0 : Math.min(...genbutsus.map((genbutsu) => segurancaContra(pedra, genbutsu, foraDaMao, visiveis).nivel))
   const contextoEficiencia: ContextoAlvo = { ...contexto, alvo: 'eficiencia' }
   const shantenAtual = shantenContagem(contagem, nMelds)
 
@@ -229,7 +242,15 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
       opcao.avisos.push('descarta-dora')
     }
     contagem[indice]++
-    candidatas.push({ opcao, indice, qualidade, penalidade, eficiencia, forca: forcaNoBloco(contagem, indice, valiosas) })
+    candidatas.push({
+      opcao,
+      indice,
+      qualidade,
+      penalidade,
+      eficiencia,
+      seguranca: segurancaDe(pedra),
+      forca: forcaNoBloco(contagem, indice, valiosas),
+    })
   }
 
   candidatas.sort((a, b) => comparar(a, b, entrada))
