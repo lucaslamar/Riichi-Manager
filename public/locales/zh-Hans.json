@@ -3785,6 +3785,7 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "noOwner": "不明",
     "helpWhoTitle": "谁是谁",
     "helpShimocha": "你的右边。紧接你出牌,可以吃你的弃牌。",
     "helpToimen": "你的对面。",

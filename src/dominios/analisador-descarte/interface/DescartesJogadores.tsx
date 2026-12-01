@@ -5,6 +5,8 @@ import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import type { Acao } from '@/dominios/calculadora-mao/logica/tipos'
+import { ordenarPedras } from '@/dominios/calculadora-mao/logica/ordenacao'
+import { MAXIMO_DESCARTES } from '@/dominios/calculadora-mao/interface/hooks/useCalculadoraMao/useAcoesPedras'
 import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import type { Jogador } from '../logica'
 import type { Pedra } from '../logica/tipos'
@@ -42,7 +44,7 @@ function agrupar(pedras: Pedra[]) {
  */
 export function DescartesJogadores({ configuracao, proprios, aoMudarProprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
   const { t } = useI18n()
-  const [aberto, setAberto] = useState<Oponente | null>(null)
+  const [aberto, setAberto] = useState<Oponente | 'voce' | null>(null)
   const lista = OPONENTES.filter((quem) => !(sanma && quem === 'toimen'))
 
   const remover = (quem: Oponente, pedra: Pedra) => {
@@ -88,19 +90,51 @@ export function DescartesJogadores({ configuracao, proprios, aoMudarProprios, op
       </div>
     )
 
+  type Linha = Oponente | 'voce'
+  const linhas: Linha[] = ['voce', ...lista]
+  const descartesDe = (quem: Linha) => (quem === 'voce' ? proprios : oponentes[quem])
+  const adicionarEm = (quem: Linha, pedra: Pedra) => {
+    if (quem !== 'voce') return adicionar(quem, pedra)
+    if (proprios.length < MAXIMO_DESCARTES) aoMudarProprios(ordenarPedras([...proprios, pedra]))
+  }
+  const removerDe = (quem: Linha, pedra: Pedra) =>
+    quem === 'voce'
+      ? aoMudarProprios(proprios.filter((_, posicao) => posicao !== proprios.indexOf(pedra)))
+      : remover(quem, pedra)
+  const limparDe = (quem: Linha) => (quem === 'voce' ? aoMudarProprios([]) : limpar(quem))
+  const nomeDe = (quem: Linha) => t(quem === 'voce' ? 'discardAnalyzer.you' : `discardAnalyzer.${quem}`)
+
+  /** Na Mesa (geral), o rio inteiro: uma linha por jogador e as pedras sem dono. */
+  const rioDaMesa = (
+    <div className="rio-da-mesa">
+      {linhas.map((quem) => {
+        const pedras = descartesDe(quem)
+        return (
+          <div key={quem} className="rio-da-mesa-linha">
+            <span className="rio-da-mesa-nome">{quem === 'mesa' ? t('discardAnalyzer.noOwner') : nomeDe(quem)}</span>
+            <span className="rio-da-mesa-pedras">
+              {pedras.length === 0 ? (
+                <span className="rio-da-mesa-vazio">—</span>
+              ) : (
+                pedras.map((pedra, posicao) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: descartes em ordem
+                  <span key={posicao} className="chip-pedra">
+                    <PedraSvg pedra={pedra} />
+                  </span>
+                ))
+              )}
+            </span>
+          </div>
+        )
+      })}
+    </div>
+  )
+
   return (
     <div className="descartes-jogadores">
-      <section className="descartes-finalizacao descartes-jogador">
-        <span className="rotulo-bloco-opcoes">{`${t('discardAnalyzer.you')} (${proprios.length})`}</span>
-        {grade(
-          proprios,
-          (pedra) => aoMudarProprios(proprios.filter((_, posicao) => posicao !== proprios.indexOf(pedra))),
-          () => aoMudarProprios([]),
-        )}
-      </section>
-      {lista.map((quem) => {
-        const nome = t(`discardAnalyzer.${quem}`)
-        const descartes = oponentes[quem]
+      {linhas.map((quem) => {
+        const nome = nomeDe(quem)
+        const descartes = descartesDe(quem)
         return (
           <section key={quem} className="descartes-finalizacao descartes-jogador">
             <div className="descartes-jogador-cabecalho">
@@ -111,7 +145,7 @@ export function DescartesJogadores({ configuracao, proprios, aoMudarProprios, op
                 desabilitado={false}
                 aoClicar={() => setAberto(aberto === quem ? null : quem)}
               />
-              {quem !== 'mesa' && (
+              {quem !== 'mesa' && quem !== 'voce' && (
                 <button
                   type="button"
                   className={`btn-riichi-oponente ${emRiichi.includes(quem) ? 'ativo' : ''}`.trim()}
@@ -125,14 +159,15 @@ export function DescartesJogadores({ configuracao, proprios, aoMudarProprios, op
             </div>
             {aberto === quem && (
               <div className="editor-descartes-finalizacao">
+                {quem === 'mesa' && rioDaMesa}
                 <TecladoContextual
                   acaoPendente={ACAO_DESCARTE}
                   configuracao={configuracao}
                   dorasReais={SEM_DORAS}
                   podeSelecionarPedra={() => true}
-                  aoAdicionarPedra={(pedra) => adicionar(quem, pedra)}
+                  aoAdicionarPedra={(pedra) => adicionarEm(quem, pedra)}
                 />
-                {grade(descartes, (pedra) => remover(quem, pedra), () => limpar(quem))}
+                {grade(descartes, (pedra) => removerDe(quem, pedra), () => limparDe(quem))}
               </div>
             )}
           </section>

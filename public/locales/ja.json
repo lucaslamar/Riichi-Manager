@@ -3785,6 +3785,7 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "noOwner": "不明",
     "helpWhoTitle": "誰が誰か",
     "helpShimocha": "右隣。自分の次に打ち、自分の捨て牌をチーできる。",
     "helpToimen": "向かい側。",

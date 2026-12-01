@@ -799,3 +799,49 @@
 .diferencas-empate p {
   margin: 10px 0 0;
 }
+
+/* Rio da mesa inteira, dentro da Mesa (geral). */
+.rio-da-mesa {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
+}
+
+.rio-da-mesa-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rio-da-mesa-nome {
+  flex: none;
+  width: 76px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rio-da-mesa-pedras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.rio-da-mesa .chip-pedra {
+  width: 20px;
+  height: 27px;
+  padding: 1px;
+  cursor: default;
+}
+
+.rio-da-mesa .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rio-da-mesa-vazio {
+  color: var(--texto-apoio, #52606d);
+}
