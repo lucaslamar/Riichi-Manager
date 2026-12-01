@@ -2,7 +2,7 @@ import { shantenAlvo, type ContextoAlvo } from './alvos'
 import { classificarEspera } from './esperas'
 import { contar, indicePedra, TOTAL_TIPOS } from './pedras'
 import { shantenContagem } from './shanten'
-import type { EntradaAnalise, OpcaoDescarte, Pedra, ResultadoAnalise, MotivoDescarte } from './tipos'
+import type { EntradaAnalise, OpcaoDescarte, Pedra, ResultadoAnalise, MotivoDescarte, Espera } from './tipos'
 import { analisarUmShanten, doisShantenPerfeito, ukeireDe } from './ukeire'
 
 /** Quantas opções do topo ganham as contas mais caras (2-shanten perfeito, melhoria). */
@@ -57,6 +57,19 @@ function forcaNoBloco(contagem: number[], indice: number, valiosas: Set<number>)
   const pertoDeValor = [...valiosas].some((outra) => outra !== indice && Math.floor(outra / 9) === Math.floor(indice / 9) && Math.abs(outra - indice) <= 2)
   const protegida = ryanmen || pertoDeValor ? 10 : 0
   return protegida + 4 - Math.abs(numero - 4)
+}
+
+/**
+ * Espera única (tanki, kanchan, penchan): Riichi Book 1, cap. 5. As melhores são
+ * honras, depois terminais, 2 e 8, 3 e 7, e por último 4, 5 e 6, que os outros
+ * seguram. Fica abaixo de 1, que é a espera boa.
+ */
+function qualidadeEsperaUnica(espera?: Espera): number {
+  if (!espera || espera.pedras.length !== 1) return 0
+  const [pedra] = espera.pedras
+  if (pedra[1] === 'z') return 0.4
+  const distancia = Math.abs(Number(pedra[0]) - 5)
+  return distancia >= 4 ? 0.3 : distancia === 3 ? 0.2 : distancia === 2 ? 0.1 : 0
 }
 
 /** Só muda a forma uma pedra até duas casas de outra do mesmo naipe (ou honra repetida). */
@@ -178,7 +191,7 @@ export function analisarDescartes(entrada: EntradaAnalise): ResultadoAnalise {
           ukeireDe(contagem, contextoEficiencia, shantenReal, visiveis, sanma).reduce((soma, pedra) => soma + pedra.restantes, 0)
     if (shantenReal === 0) {
       opcao.espera = classificarEspera(contagem, nMelds, sanma) ?? undefined
-      qualidade = opcao.espera?.forma === 'ryanmen' || opcao.espera?.forma === 'multipla' ? 1 : 0
+      qualidade = opcao.espera?.forma === 'ryanmen' || opcao.espera?.forma === 'multipla' ? 1 : qualidadeEsperaUnica(opcao.espera)
       if (opcao.espera?.pedras.some((pedra) => descartesProprios.has(indicePedra(pedra)))) opcao.avisos.push('furiten')
     } else if (shantenReal === 1) {
       const umShanten = analisarUmShanten(contagem, nMelds, visiveis, sanma)

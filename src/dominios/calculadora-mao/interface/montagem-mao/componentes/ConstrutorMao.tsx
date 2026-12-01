@@ -453,7 +453,10 @@ export default function ConstrutorMao({
         }
         linhaAnalise={
           analise.resultado ? (
-            <LinhaStatusDescarte resultado={analise.resultado} aoAbrir={() => analise.setAberta(true)} />
+            <LinhaStatusDescarte
+              resultado={analise.resultado}
+              conselhoRiichi={analise.conselhoRiichi}
+              aoAbrir={() => analise.setAberta(true)} />
           ) : undefined
         }
       />

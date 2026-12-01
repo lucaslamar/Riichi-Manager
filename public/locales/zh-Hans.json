@@ -3779,6 +3779,21 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "riichiShort": "立直",
+    "damaShort": "默听",
+    "riichiYes": "请立直。",
+    "riichiNo": "请默听。",
+    "riichiReasons": {
+      "valiosa": "不立直也已值7,700点以上(无赤宝牌时5,200点),而且有役。",
+      "chiitoitsu-dora": "七对子听宝牌时,立直能大幅提高打点。",
+      "chiitoitsu": "七对子立直划算,除非已经是满贯。",
+      "espera-morta": "只剩1~2张和牌,且有役:不立直也能荣和。",
+      "boa-espera": "听牌好:2种以上且剩余超过4张。",
+      "tem-han": "立直之外还有番(役或宝牌)。",
+      "oya": "你是庄家:即使听牌差,立直也划算。",
+      "espera-viva": "没有役,但还剩3张以上和牌。",
+      "voltar-1-shanten": "无役、无宝牌、听牌差:与其不立直听牌,不如退回一向听改良手牌。"
+    },
     "why": "打{{tile}}的原因:{{motivo}}。",
     "reasons": {
       "avanca": "手牌更接近听牌",

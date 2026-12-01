@@ -3823,6 +3823,21 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "riichiShort": "Riichi",
+    "damaShort": "Dama",
+    "riichiYes": "Declare riichi.",
+    "riichiNo": "Stay dama.",
+    "riichiReasons": {
+      "valiosa": "The hand is already worth 7,700 or more without riichi (5,200 without red fives), and it has a yaku.",
+      "chiitoitsu-dora": "With chiitoitsu waiting on the dora, riichi raises the hand a lot.",
+      "chiitoitsu": "With chiitoitsu, riichi pays off unless the hand is already a mangan.",
+      "espera-morta": "Only 1 or 2 winning tiles are left and the hand has a yaku: you can win by ron without riichi.",
+      "boa-espera": "The wait is good: 2 or more kinds and more than 4 live tiles.",
+      "tem-han": "The hand has han besides riichi (yaku or dora).",
+      "oya": "You are the dealer (East): riichi pays off even with a bad wait.",
+      "espera-viva": "No yaku, but 3 or more winning tiles are still left.",
+      "voltar-1-shanten": "No yaku, no dora and a bad wait: better to go back to 1-shanten and improve the hand than sit in tenpai without riichi."
+    },
     "why": "Why {{tile}}: {{motivo}}.",
     "reasons": {
       "avanca": "it brings the hand closer to ready",

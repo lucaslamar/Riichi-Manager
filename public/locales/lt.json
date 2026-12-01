@@ -3923,6 +3923,21 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "riichiShort": "Riichi",
+    "damaShort": "Dama",
+    "riichiYes": "Skelbkite riichi.",
+    "riichiNo": "Likite dama.",
+    "riichiReasons": {
+      "valiosa": "Ranka jau verta 7 700 ar daugiau be riichi (5 200 be raudonų penketų) ir turi yaku.",
+      "chiitoitsu-dora": "Chiitoitsu laukiant dora, riichi labai padidina ranką.",
+      "chiitoitsu": "Chiitoitsu atveju riichi apsimoka, nebent ranka jau verta mangan.",
+      "espera-morta": "Liko tik 1–2 laimintys akmenys, o ranka turi yaku: galima laimėti ron be riichi.",
+      "boa-espera": "Laukimas geras: 2 ar daugiau rūšių ir daugiau nei 4 gyvi akmenys.",
+      "tem-han": "Ranka turi han be riichi (yaku arba dora).",
+      "oya": "Jūs esate oya (Rytai): riichi apsimoka net su blogu laukimu.",
+      "espera-viva": "Nėra yaku, bet liko 3 ar daugiau laiminčių akmenų.",
+      "voltar-1-shanten": "Nėra yaku, nėra dora ir blogas laukimas: geriau grįžti į 1-shanten ir pagerinti ranką, nei likti tenpai be riichi."
+    },
     "why": "Kodėl {{tile}}: {{motivo}}.",
     "reasons": {
       "avanca": "ranka arčiau pasiruošimo",

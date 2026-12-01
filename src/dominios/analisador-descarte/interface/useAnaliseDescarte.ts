@@ -4,6 +4,7 @@ import { calcularEsperasPossiveis } from '@/dominios/calculadora-mao/logica/espe
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
 import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
 import { analisarDescartes } from '../logica'
+import { conselhoRiichi, type ConselhoRiichi } from './conselhoRiichi'
 import { desempatarPorYaku } from './desempateYaku'
 import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
@@ -26,15 +27,16 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
   const [aberta, setAberta] = useState(false)
   const maoAdiada = useDeferredValue(mao)
 
-  const resultado = useMemo<ResultadoAnalise | null>(() => {
+  const calculo = useMemo<{ analise: ResultadoAnalise; riichi: ConselhoRiichi | null } | null>(() => {
     if (!ativo || maoAdiada.agariMeld) return null
     if (maoAdiada.pedras.length !== 14 - 3 * maoAdiada.melds.length) return null
     const sanma = !!maoAdiada.sanma
+    const doras = maoAdiada.dora.map((indicador) => proximaDoraIndicada(indicador, sanma))
     const analise = analisarDescartes({
       mao: maoAdiada.pedras,
       melds: maoAdiada.melds.map((meld) => ({ pedras: meld.pedras, sequencia: meld.tipo === 'chii' })),
       indicadoresDora: maoAdiada.dora,
-      doras: maoAdiada.dora.map((indicador) => proximaDoraIndicada(indicador, sanma)),
+      doras,
       descartesProprios: maoAdiada.descartes,
       descartesOutros: Object.values(descartesOponentes).flat(),
       pedrasValor: ['5z', '6z', '7z', `${maoAdiada.ventoRodada}z`, `${maoAdiada.ventoAssento}z`],
@@ -55,15 +57,17 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
         if (esperas.length > 0 && esperas.every((espera) => espera.semYaku)) opcao.avisos.push('sem-yaku')
       }
     }
-    return analise
+    return { analise, riichi: conselhoRiichi(maoAdiada, analise.opcoes[0], configuracao, doras) }
   }, [ativo, maoAdiada, configuracao, descartesOponentes, alvo, prioridade])
 
+  const resultado = calculo?.analise ?? null
   const melhor = resultado?.opcoes[0]
   const indiceRecomendado = melhor ? mao.pedras.indexOf(melhor.pedra) : -1
 
   return {
     resultado: resultado && resultado.shantenAtual >= 0 ? resultado : null,
     indiceRecomendado,
+    conselhoRiichi: resultado && resultado.shantenAtual >= 0 ? (calculo?.riichi ?? null) : null,
     alvo,
     setAlvo,
     prioridade,

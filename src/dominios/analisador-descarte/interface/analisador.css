@@ -216,6 +216,18 @@
   padding: 2px;
 }
 
+.analise-riichi {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
+}
+
+.analise-riichi.sim strong {
+  color: var(--cor-sucesso, #1a7f37);
+}
+
 .analise-motivo {
   margin: 0 0 8px;
   font-size: 14px;

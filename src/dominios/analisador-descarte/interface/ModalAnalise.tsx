@@ -150,6 +150,13 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               })}
             </p>
           )}
+          {analise.conselhoRiichi && (
+            <p className={`analise-riichi ${analise.conselhoRiichi.riichi ? 'sim' : 'nao'}`}>
+              <strong>{t(analise.conselhoRiichi.riichi ? 'discardAnalyzer.riichiYes' : 'discardAnalyzer.riichiNo')}</strong>
+              {' '}
+              {t(`discardAnalyzer.riichiReasons.${analise.conselhoRiichi.motivo}`)}
+            </p>
+          )}
           {resultado.motivo && (
             <p className="analise-motivo">
               <i className="fas fa-lightbulb" aria-hidden="true" />{' '}

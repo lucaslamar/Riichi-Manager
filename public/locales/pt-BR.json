@@ -3823,6 +3823,21 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "riichiShort": "Riichi",
+    "damaShort": "Dama",
+    "riichiYes": "Declare riichi.",
+    "riichiNo": "Fique em dama.",
+    "riichiReasons": {
+      "valiosa": "A mão já vale 7.700 ou mais sem riichi (5.200 sem aka), e com yaku.",
+      "chiitoitsu-dora": "No Chiitoitsu esperando o dora, o riichi aumenta muito a mão.",
+      "chiitoitsu": "No Chiitoitsu, o riichi compensa, a não ser que a mão já valha mangan.",
+      "espera-morta": "Sobram só 1 ou 2 pedras para vencer e a mão já tem yaku: dá para vencer por ron sem riichi.",
+      "boa-espera": "A espera é boa: 2 tipos ou mais e mais de 4 pedras vivas.",
+      "tem-han": "A mão tem han além do riichi (yaku ou dora).",
+      "oya": "Você é o oya (Leste): o riichi compensa mesmo com espera ruim.",
+      "espera-viva": "Sem yaku, mas ainda restam 3 ou mais pedras para vencer.",
+      "voltar-1-shanten": "Sem yaku, sem dora e com espera ruim: melhor voltar a 1-shanten e melhorar a mão do que ficar em tenpai sem riichi."
+    },
     "why": "Por que {{tile}}: {{motivo}}.",
     "reasons": {
       "avanca": "deixa a mão mais perto de ficar pronta",

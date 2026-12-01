@@ -10,6 +10,7 @@ import { classificarEspera } from '../src/dominios/analisador-descarte/logica/es
 import { contar } from '../src/dominios/analisador-descarte/logica/pedras'
 import type { EntradaAnalise, MeldAnalise } from '../src/dominios/analisador-descarte/logica/tipos'
 import { analisarUmShanten, doisShantenPerfeito } from '../src/dominios/analisador-descarte/logica/ukeire'
+import { conselhoRiichi } from '../src/dominios/analisador-descarte/interface/conselhoRiichi'
 import { desempatarPorYaku } from '../src/dominios/analisador-descarte/interface/desempateYaku'
 import { configuracaoPadrao } from '../src/compartilhado/mahjong/pontuacao/configuracao'
 import { MAO_VAZIA } from '../src/dominios/calculadora-mao/interface/constantes'
@@ -226,6 +227,29 @@ caso('Cinco blocos (livro, cap. 2): exercícios de peça redundante e o motivo d
   }
   assert.equal(analisarDescartes(entrada('357m 45667p 4668s 55z', { doras: ['5p'] })).motivo, 'bloco')
   assert.equal(analisarDescartes(entrada('2344m 3456p 45566s 4p')).motivo, 'aceita-mais')
+})
+
+caso('Riichi ou dama (livro, cap. 5): exemplos de insta-riichi, mão valiosa e Chiitoitsu', () => {
+  // [mão de 14, dora, indicador, descarte, declarar riichi?] — jogador Sul no Leste-1.
+  const exemplos: [string, string, string, string, boolean][] = [
+    ['789m 345p 88p 233s 678s', '4z', '3z', '3s', true],
+    ['34568m 789p 11s 444z 3z', '9p', '8p', '3z', true],
+    ['789m 345p 23s 6789s 55z', '4z', '3z', '9s', true],
+    ['345m 333p 468p 234s 66s', '3p', '2p', '8p', false],
+    ['345m 333p 468p 123s 66s', '3p', '2p', '4p', true],
+    ['22m 11p 4p 99p 22s 4s 77z 66z', '4p', '3p', '4s', true],
+    ['11s 22s 44s 7s 88s 9s 66z 55z', '4z', '3z', '7s', false],
+  ]
+  for (const [mpsz, dora, indicador, descarte, riichi] of exemplos) {
+    const mao = pedras(mpsz)
+    const resultado = analisarDescartes(entrada(mpsz, { doras: [dora], pedrasValor: ['5z', '6z', '7z', '1z', '2z'] }))
+    const opcao = resultado.opcoes.find((candidata) => candidata.pedra === descarte)
+    assert.ok(opcao, mpsz)
+    const conselho = conselhoRiichi({ ...MAO_VAZIA, pedras: mao, ventoAssento: '2', ventoRodada: '1', dora: [indicador] }, opcao, configuracaoPadrao, [dora])
+    assert.equal(conselho?.riichi, riichi, mpsz)
+  }
+  // Chiitoitsu 6: entre 7s e 9s, espera única no 9s (terminal) é melhor.
+  assert.equal(analisarDescartes(entrada('11s 22s 44s 7s 88s 9s 66z 55z')).opcoes[0].pedra, '7s')
 })
 
 console.log(`
