@@ -3829,6 +3829,17 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "discardBadge": "Cut",
+    "checkTenhou": "Check on tenhou",
+    "tenhouJoke": "No faith in LamarCalc?\nDo a two-step verification on your beloved tenhou 😛",
+    "tenhouHelpTitle": "About tenhou",
+    "tenhouNoMeld": "tenhou does not accept hands with calls (chi, pon or kan, not even a closed kan). With a call, the button is off.",
+    "tenhouHelpWhat": "tenhou (tenhou.net) is a third-party Japanese site. The button opens its efficiency calculator (牌理) with the same hand, in a new tab.",
+    "tenhouHelpDiff": "Numbers may differ a little, because tenhou does not subtract the discards and dora marked here, and breaks ties differently.",
+    "checkTenhouTitle": "Open on tenhou",
+    "checkTenhouText": "You will leave Riichi Manager and open tenhou.net, a third-party Japanese site, in a new tab. Only the hand goes in the address ({{mao}}). Numbers may differ a little, because tenhou does not subtract the discards and dora marked here.",
+    "checkTenhouGo": "Open tenhou",
+    "cancel": "Cancel",
     "noOwner": "No owner",
     "helpWhoTitle": "Who is who",
     "helpShimocha": "on your right. Plays right after you and can chi your discard.",

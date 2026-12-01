@@ -3785,6 +3785,17 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "discardBadge": "버림",
+    "checkTenhou": "텐호에서 확인",
+    "tenhouJoke": "LamarCalc를 못 믿겠다고?\n사랑하는 텐호에서 2단계 인증 해봐 😛",
+    "tenhouHelpTitle": "텐호에 대해",
+    "tenhouNoMeld": "텐호는 울음(치, 퐁, 깡, 안깡 포함)이 있는 손패를 받지 않는다. 울음이 있으면 버튼이 꺼진다.",
+    "tenhouHelpWhat": "텐호(tenhou.net)는 외부 일본 사이트다. 버튼은 같은 손패로 텐호의 효율 계산기(牌理)를 새 탭에서 연다.",
+    "tenhouHelpDiff": "여기서 표시한 버림패와 도라를 텐호는 빼지 않고 동률도 다르게 가르기 때문에 숫자가 조금 다를 수 있다.",
+    "checkTenhouTitle": "텐호에서 열기",
+    "checkTenhouText": "Riichi Manager를 떠나 외부 일본 사이트 tenhou.net을 새 탭에서 연다. 주소에는 손패만 들어간다({{mao}}). 여기서 표시한 버림패와 도라를 텐호는 빼지 않으므로 숫자가 조금 다를 수 있다.",
+    "checkTenhouGo": "텐호 열기",
+    "cancel": "취소",
     "noOwner": "주인 없음",
     "helpWhoTitle": "누가 누구인가",
     "helpShimocha": "오른쪽. 내 바로 다음에 치며 내 버림패로 치를 할 수 있다.",
