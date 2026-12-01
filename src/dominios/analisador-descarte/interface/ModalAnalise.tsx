@@ -294,6 +294,11 @@ export function ModalAnalise({
         <DescartesJogadores
           configuracao={configuracao}
           proprios={mao.descartes}
+          aoMudarProprios={(descartes) =>
+            atualizarMao((rascunho) => {
+              rascunho.descartes = descartes
+            })
+          }
           oponentes={analise.descartesOponentes}
           aoMudar={analise.setDescartesOponentes}
           emRiichi={analise.emRiichi}

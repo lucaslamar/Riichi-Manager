@@ -3987,7 +3987,7 @@
     "addFor": "Adicionar descarte de {{jogador}}",
     "addTile": "Adicionar {{tile}}",
     "removeTile": "Tirar {{tile}}",
-    "ownDiscardsHint": "Os seus vêm da calculadora (Descartes).",
+    "ownDiscardsHint": "Os seus descartes vêm da calculadora e não entram na Mesa (geral). Toque numa pedra para anular o descarte, ou na lixeira para limpar todos.",
     "tiles": "{{count}} pedras",
     "options": "Descartes sugeridos",
     "best": "melhor",

@@ -3943,7 +3943,7 @@
     "addFor": "添加{{jogador}}的舍牌",
     "addTile": "添加{{tile}}",
     "removeTile": "移除{{tile}}",
-    "ownDiscardsHint": "自己的舍牌来自计算器（舍牌）。",
+    "ownDiscardsHint": "你的弃牌来自计算器,不计入牌桌(全部)。点一张牌可撤销该弃牌,点垃圾桶可全部清除。",
     "tiles": "{{count}}张",
     "options": "建议打牌",
     "best": "最佳",

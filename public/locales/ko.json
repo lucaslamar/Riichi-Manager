@@ -3943,7 +3943,7 @@
     "addFor": "{{jogador}}의 버림패 추가",
     "addTile": "{{tile}} 추가",
     "removeTile": "{{tile}} 빼기",
-    "ownDiscardsHint": "내 버림패는 계산기(버림패)에서 가져와요.",
+    "ownDiscardsHint": "내 버림패는 계산기에서 오며 테이블(전체)에는 들어가지 않는다. 패를 누르면 그 버림을 취소하고, 휴지통을 누르면 모두 지운다.",
     "tiles": "{{count}}장",
     "options": "추천 버림패",
     "best": "최선",

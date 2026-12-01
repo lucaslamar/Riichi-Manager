@@ -4010,7 +4010,7 @@
     "addFor": "Añadir descarte de {{jogador}}",
     "addTile": "Añadir {{tile}}",
     "removeTile": "Quitar {{tile}}",
-    "ownDiscardsHint": "Los tuyos vienen de la calculadora (Descartes).",
+    "ownDiscardsHint": "Tus descartes vienen de la calculadora y no entran en la Mesa (general). Toca una ficha para anular ese descarte, o la papelera para borrarlos todos.",
     "tiles": "{{count}} fichas",
     "options": "Descartes sugeridos",
     "best": "mejor",

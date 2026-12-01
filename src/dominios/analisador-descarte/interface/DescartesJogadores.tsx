@@ -18,6 +18,8 @@ const SEM_DORAS = new Set<string>()
 interface PropsDescartesJogadores {
   configuracao: ConfiguracaoCalculo
   proprios: Pedra[]
+  /** Anula um dos seus descartes (toque na pedra) ou todos (lixeira). */
+  aoMudarProprios: (descartes: Pedra[]) => void
   oponentes: DescartesOponentes
   aoMudar: (oponentes: DescartesOponentes) => void
   /** Quem declarou riichi (para a defesa do cap. 6). A Mesa (geral) não tem. */
@@ -38,7 +40,7 @@ function agrupar(pedras: Pedra[]) {
  * que abre o teclado e a grade agrupada. Os seus vêm da calculadora; os dos
  * outros ficam só no analisador.
  */
-export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
+export function DescartesJogadores({ configuracao, proprios, aoMudarProprios, oponentes, aoMudar, emRiichi, aoAlternarRiichi, sanma }: PropsDescartesJogadores) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState<Oponente | null>(null)
   const lista = OPONENTES.filter((quem) => !(sanma && quem === 'toimen'))
@@ -90,7 +92,11 @@ export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar,
     <div className="descartes-jogadores">
       <section className="descartes-finalizacao descartes-jogador">
         <span className="rotulo-bloco-opcoes">{`${t('discardAnalyzer.you')} (${proprios.length})`}</span>
-        {grade(proprios)}
+        {grade(
+          proprios,
+          (pedra) => aoMudarProprios(proprios.filter((_, posicao) => posicao !== proprios.indexOf(pedra))),
+          () => aoMudarProprios([]),
+        )}
       </section>
       {lista.map((quem) => {
         const nome = t(`discardAnalyzer.${quem}`)

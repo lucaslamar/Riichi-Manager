@@ -3943,7 +3943,7 @@
     "addFor": "{{jogador}}の捨て牌を追加",
     "addTile": "{{tile}}を追加",
     "removeTile": "{{tile}}を外す",
-    "ownDiscardsHint": "自分の捨て牌は計算機（捨て牌）から。",
+    "ownDiscardsHint": "自分の捨て牌は計算機から来ており、卓(全体)には含まれません。牌をタップするとその捨て牌を取り消し、ゴミ箱で全部消せます。",
     "tiles": "{{count}}枚",
     "options": "おすすめの打牌",
     "best": "最善",

@@ -3987,7 +3987,7 @@
     "addFor": "Add a discard for {{jogador}}",
     "addTile": "Add {{tile}}",
     "removeTile": "Remove {{tile}}",
-    "ownDiscardsHint": "Yours come from the calculator (Discards).",
+    "ownDiscardsHint": "Your discards come from the calculator and are not part of the Table (general). Tap a tile to cancel that discard, or the trash to clear them all.",
     "tiles": "{{count}} tiles",
     "options": "Suggested discards",
     "best": "best",

@@ -4087,7 +4087,7 @@
     "addFor": "Pridėti {{jogador}} metimą",
     "addTile": "Pridėti {{tile}}",
     "removeTile": "Pašalinti {{tile}}",
-    "ownDiscardsHint": "Jūsų metimai imami iš skaičiuoklės (Išmesti akmenys).",
+    "ownDiscardsHint": "Jūsų išmetimai ateina iš skaičiuoklės ir neįeina į Stalą (bendrą). Palieskite akmenį, kad atšauktumėte išmetimą, arba šiukšlinę, kad išvalytumėte visus.",
     "tiles": "akmenų: {{count}}",
     "options": "Siūlomi metimai",
     "best": "geriausias",
