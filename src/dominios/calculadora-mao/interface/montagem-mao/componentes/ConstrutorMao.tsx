@@ -14,6 +14,7 @@ import {
 } from '../../../logica/mao'
 import { codigoBase, proximaDoraIndicada } from '../../constantes'
 import type { EstadoCalculadoraMao } from '../../hooks/useCalculadoraMao'
+import { MAXIMO_DESCARTES } from '../../hooks/useCalculadoraMao/useAcoesPedras'
 import { AcoesConstrutorMao } from './AcoesConstrutorMao'
 import { CampoNotacaoMao } from './CampoNotacaoMao'
 import { MaoAtual } from './MaoAtual'
@@ -385,6 +386,18 @@ export default function ConstrutorMao({
   const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
   // Com 14 pedras que não fecham a mão, a 14ª é compra: não há o que finalizar.
   const maoIncompleta = !!(analise.resultado || analise.longe)
+  // Com o analisador ativo, tirar a pedra da mão é descartá-la: ela entra nos
+  // seus descartes, que contam no furiten e nas pedras que restam.
+  const tirarPedraDaMao = (indicePedra: number) => {
+    const pedra = mao.pedras[indicePedra]
+    removerPedra(indicePedra)
+    if (!maoIncompleta || !pedra) return
+    estado.atualizarMao((rascunho) => {
+      if (rascunho.descartes.length >= MAXIMO_DESCARTES) return
+      rascunho.descartes.push(pedra)
+      ordenarPedras(rascunho.descartes)
+    })
+  }
 
   return (
     <div
@@ -429,7 +442,7 @@ export default function ConstrutorMao({
         aoAdicionarPedraDaMao={adicionarPedraDaMao}
         aoEscolherPedraAgariMao={escolherPedraAgariMao}
         aoEscolherPedraAgariMeld={escolherPedraAgariMeld}
-        aoRemoverPedra={contexto === 'montagem' ? removerPedra : () => undefined}
+        aoRemoverPedra={contexto === 'montagem' ? tirarPedraDaMao : () => undefined}
         aoRemoverMeld={contexto === 'montagem' ? removerMeld : () => undefined}
         aoLimpar={limpar}
         pedrasPendentes={
