@@ -3779,6 +3779,7 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "safeAgainst": "对{{jogadores}}安全(现物)",
     "drawTile": "摸牌",
     "discardShort": "打出",
     "open": "分析打牌",
@@ -3802,7 +3803,7 @@
     },
     "target": "目标",
     "targets": {
-      "eficiencia": "牌效率",
+      "eficiencia": "牌效率 / 立直",
       "honitsu": "混一色",
       "chinitsu": "清一色",
       "tanyao": "断幺九",

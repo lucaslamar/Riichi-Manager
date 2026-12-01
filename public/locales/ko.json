@@ -3779,6 +3779,7 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "safeAgainst": "{{jogadores}}에게 안전 (현물)",
     "drawTile": "쯔모패",
     "discardShort": "버림패",
     "open": "버림패 분석",
@@ -3802,7 +3803,7 @@
     },
     "target": "목표",
     "targets": {
-      "eficiencia": "효율",
+      "eficiencia": "효율 / 리치",
       "honitsu": "혼일색",
       "chinitsu": "청일색",
       "tanyao": "탕야오",

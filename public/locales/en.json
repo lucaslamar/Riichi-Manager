@@ -3823,6 +3823,7 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "safeAgainst": "Safe against {{jogadores}} (already discarded)",
     "drawTile": "Draw",
     "discardShort": "Discard",
     "open": "Analyze discard",
@@ -3846,7 +3847,7 @@
     },
     "target": "Aim for",
     "targets": {
-      "eficiencia": "Efficiency",
+      "eficiencia": "Efficiency / Riichi",
       "honitsu": "Hon'itsu",
       "chinitsu": "Chin'itsu",
       "tanyao": "Tan'yao",

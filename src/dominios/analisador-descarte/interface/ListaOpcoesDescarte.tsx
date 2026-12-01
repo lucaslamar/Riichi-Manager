@@ -5,8 +5,14 @@ import { rotuloShanten } from './rotulos'
 
 const OPCOES_VISIVEIS = 5
 
-/** Os melhores descartes: shanten, espera, pedras que ajudam e quantas restam. */
-export function ListaOpcoesDescarte({ opcoes }: { opcoes: OpcaoDescarte[] }) {
+interface PropsListaOpcoesDescarte {
+  opcoes: OpcaoDescarte[]
+  /** Nomes dos jogadores que já descartaram a pedra (genbutsu: segura contra eles). */
+  seguraContra: (pedra: string) => string[]
+}
+
+/** Os melhores descartes: shanten, espera, pedras que ajudam, quantas restam e contra quem é segura. */
+export function ListaOpcoesDescarte({ opcoes, seguraContra }: PropsListaOpcoesDescarte) {
   const { t } = useI18n()
 
   return (
@@ -42,6 +48,12 @@ export function ListaOpcoesDescarte({ opcoes }: { opcoes: OpcaoDescarte[] }) {
                 </span>
               ))}
             </div>
+          )}
+          {seguraContra(opcao.pedra).length > 0 && (
+            <p className="aviso-descarte aviso-seguro">
+              <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
+              {t('discardAnalyzer.safeAgainst', { jogadores: seguraContra(opcao.pedra).join(', ') })}
+            </p>
           )}
           {opcao.avisos.map((aviso) => (
             <p key={aviso} className={`aviso-descarte aviso-${aviso}`}>

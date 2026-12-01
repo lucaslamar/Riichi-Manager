@@ -3846,6 +3846,7 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "safeAgainst": "Segura contra {{jogadores}} (ya la descartaron)",
     "drawTile": "Robo",
     "discardShort": "Descartar",
     "open": "Analizar descarte",
@@ -3869,7 +3870,7 @@
     },
     "target": "Apuntar a",
     "targets": {
-      "eficiencia": "Eficiencia",
+      "eficiencia": "Eficiencia / Riichi",
       "honitsu": "Hon'itsu",
       "chinitsu": "Chin'itsu",
       "tanyao": "Tan'yao",

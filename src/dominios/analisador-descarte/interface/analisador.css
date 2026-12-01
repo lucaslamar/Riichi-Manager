@@ -290,6 +290,10 @@
   font-size: 14px;
 }
 
+.aviso-descarte.aviso-seguro {
+  color: var(--cor-sucesso, #1a7f37);
+}
+
 .analise-nota {
   margin: 16px 0 0;
   color: var(--texto-apoio, #52606d);

@@ -11,10 +11,11 @@ import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
 import { rotuloShanten, tecladoDePedras } from './rotulos'
-import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
+import type { EstadoAnaliseDescarte, Oponente } from './useAnaliseDescarte'
 import './analisador.css'
 
 const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai']
+const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha']
 const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 
 interface PropsModalAnalise {
@@ -32,6 +33,11 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
   const comparacao = resultado?.comparacaoAlvo
   const [editandoDora, setEditandoDora] = useState(false)
   const pedrasDoTeclado = tecladoDePedras(!!mao.sanma)
+  const base = (pedra: string) => pedra.replace(/^0/, '5')
+  const seguraContra = (pedra: string) =>
+    OPONENTES.filter((quem) => analise.descartesOponentes[quem].some((descarte) => base(descarte) === base(pedra))).map(
+      (quem) => t(`discardAnalyzer.${quem}`),
+    )
 
   return (
     <Modal
@@ -140,7 +146,7 @@ export function ModalAnalise({ mao, atualizarMao, podeSelecionarPedra, analise }
               })}
             </p>
           )}
-          <ListaOpcoesDescarte opcoes={resultado.opcoes} />
+          <ListaOpcoesDescarte opcoes={resultado.opcoes} seguraContra={seguraContra} />
         </>
       )}
       <p className="analise-nota">

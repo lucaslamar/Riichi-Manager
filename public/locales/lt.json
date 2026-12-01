@@ -3923,6 +3923,7 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "safeAgainst": "Saugus prieš {{jogadores}} (jau išmetė)",
     "drawTile": "Traukta",
     "discardShort": "Išmesti",
     "open": "Analizuoti metimą",
@@ -3946,7 +3947,7 @@
     },
     "target": "Siekti",
     "targets": {
-      "eficiencia": "Efektyvumas",
+      "eficiencia": "Efektyvumas / Riichi",
       "honitsu": "Hon'itsu",
       "chinitsu": "Chin'itsu",
       "tanyao": "Tan'yao",

@@ -3823,6 +3823,7 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "safeAgainst": "Segura contra {{jogadores}} (já descartaram)",
     "drawTile": "Compra",
     "discardShort": "Descartar",
     "open": "Analisar descarte",
@@ -3846,7 +3847,7 @@
     },
     "target": "Mirar em",
     "targets": {
-      "eficiencia": "Eficiência",
+      "eficiencia": "Eficiência / Riichi",
       "honitsu": "Hon'itsu",
       "chinitsu": "Chin'itsu",
       "tanyao": "Tan'yao",

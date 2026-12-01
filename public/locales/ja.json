@@ -3779,6 +3779,7 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "safeAgainst": "{{jogadores}}に安全(現物)",
     "drawTile": "ツモ牌",
     "discardShort": "打牌",
     "open": "打牌を分析",
@@ -3802,7 +3803,7 @@
     },
     "target": "狙い",
     "targets": {
-      "eficiencia": "牌効率",
+      "eficiencia": "牌効率 / リーチ",
       "honitsu": "混一色",
       "chinitsu": "清一色",
       "tanyao": "断么九",
