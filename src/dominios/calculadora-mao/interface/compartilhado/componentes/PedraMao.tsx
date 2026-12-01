@@ -42,7 +42,12 @@ export function PedraMao({
   return (
     <button className={classe} type="button" title={rotulo} aria-label={rotulo} onClick={aoClicar}>
       <PedraSvg pedra={pedra} />
-      {ehAgari && <span className="badge-pedra-agari">{rotuloSelo ?? t('calculator.winningTile')}</span>}
+      {/* A recomendação do analisador tem selo próprio, vermelho; vale mais que o da compra. */}
+      {destaqueRecomendado ? (
+        <span className="badge-pedra-agari badge-pedra-descartar">{t('discardAnalyzer.discardShort')}</span>
+      ) : (
+        ehAgari && <span className="badge-pedra-agari">{rotuloSelo ?? t('calculator.winningTile')}</span>
+      )}
     </button>
   )
 }

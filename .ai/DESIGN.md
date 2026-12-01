@@ -200,7 +200,7 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 
 ## Analisador de descarte (8.0.0)
 
-- Pedra recomendada: contorno verde de 3px (`--cor-sucesso`) com sombra suave, diferente do selo vermelho da Batida. As duas marcas convivem na mesma pedra.
+- Pedra recomendada (pedido do usuário, 01/12/2026): contorno de 3px na cor dos descartes da calculadora (`--cor-texto`, preto no tema claro e claro no escuro) e o selo "Descartar" no pé da pedra, no lugar do selo da Compra, em cinza-escuro fixo (#374151) com texto branco para contrastar com a face da pedra nos dois temas. Se a pedra recomendada é a própria compra, vale o selo Descartar. A pedra na linha de status tem o mesmo contorno.
 - Linha de status embaixo da mão: botão de largura total, 52px de altura mínima. À esquerda, o selo do estado (cinza no n-shanten, cor primária no perfeito, verde no tenpai) e, em texto de apoio, a espera e quantas pedras servem. À direita, "Descartar" sobre a pedra no chip branco com contorno verde, e a seta.
 - De 3-shanten para cima, a linha (ainda botão, abre a folha) mostra o selo do shanten, "N pedra(s) pioram para (N+1)-shanten" e, à direita, "Isoladas" com até 3 pedras de 22px, as perigosas (D a DDD) com contorno vermelho. Na folha, a seção Isoladas vem primeiro, antes de Mirar em, com todas e o ranque embaixo.
 - Larguras de 480px a 640px em pé, com a linha do analisador: a mão usa 9 colunas (2 fileiras) e a linha fica com 44px, para tudo caber sem sobrepor. Se ainda faltar espaço (por exemplo, com o aviso de Desfazer), a área da mão rola em vez de espremer as pedras.

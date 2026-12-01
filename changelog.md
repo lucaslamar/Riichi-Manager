@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## Não lançado
+
+### Alterado
+
+- **Pedra a descartar com selo**: na Calculadora de Mão, a pedra que o analisador recomenda ganha o selo Descartar no pé, como o selo da Compra, e o contorno na cor dos descartes, em vez do brilho verde.
+
 ## 8.0.0 - 2026-12-01
 
 ### Adicionado
