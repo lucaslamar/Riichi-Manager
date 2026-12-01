@@ -334,12 +334,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: 'Iki užbaigtos rankos trūksta tik vieno akmens.',
           aliases: ['tenpai', 'tempai'],
         },
-        ryanmen: {
-          nome: 'Ryanmen',
-          texto:
-            'Dvipusis laukimas: du iš eilės einantys skaičiai, kuriuos užbaigia akmuo iš bet kurios pusės (3-4 laukia 2 arba 5).',
-          aliases: ['ryanmen'],
-        },
         riichi: {
           nome: 'Riichi',
           texto:
@@ -374,6 +368,84 @@ export const conteudo: ConteudoGuiaBolso = {
             'Paskelbti ron esant furiten yra chombo.',
           ],
           aliases: ['furiten'],
+        },
+      },
+    },
+    esperas: {
+      titulo: 'Laukimo formos',
+      intro: 'Kaip tenpai ranka laukia paskutinio akmens ir kaip pamatuoti, kiek iki jo liko.',
+      itens: {
+        ryanmen: {
+          nome: 'Ryanmen',
+          texto:
+            'Dvipusis laukimas: du iš eilės einantys skaičiai, kuriuos užbaigia akmuo iš bet kurios pusės (3-4 laukia 2 arba 5).',
+          aliases: ['ryanmen'],
+        },
+        kanchan: {
+          nome: 'Kanchan',
+          texto:
+            'Laukimas per vidurį: du skaičiai su tarpu (5-7 laukia tik 6). 1 rūšis, iki 4 akmenų. Vienu traukimu tampa ryanmen (5-7 su 4 arba 8).',
+          aliases: ['kanchan'],
+        },
+        penchan: {
+          nome: 'Penchan',
+          texto:
+            'Laukimas krašte: 1-2 laukia tik 3, o 8-9 tik 7. 1 rūšis, iki 4 akmenų. Kad taptų ryanmen, reikia dviejų traukimų, todėl tai silpniausias iš trijų.',
+          aliases: ['penchan'],
+        },
+        shanpon: {
+          nome: 'Shanpon',
+          texto:
+            'Dvi poros laukia: kuri tampa trejetu, ta užbaigia ranką, o kita lieka pora (7p7p ir 9m9m laukia 7p arba 9m). 2 rūšys, iki 4 akmenų.',
+          aliases: ['shanpon'],
+        },
+        tanki: {
+          nome: 'Tanki',
+          texto:
+            'Poros laukimas: keturios grupės baigtos, o vienas akmuo laukia tokio paties. 1 rūšis, iki 3 akmenų. Lengva pakeisti geresniu.',
+          aliases: ['tanki'],
+        },
+        nobetan: {
+          nome: 'Nobetan',
+          texto:
+            'Pažengusiems: keturi skaičiai iš eilės, kurių bet kuris galas tampa pora (3456 laukia 3 arba 6). 2 rūšys, iki 6 akmenų.',
+          aliases: ['nobetan'],
+        },
+        sanmenchan: {
+          nome: 'Sanmenchan',
+          texto:
+            'Pažengusiems: penki skaičiai iš eilės, ryanmen prie grupės (23456 laukia 1, 4 arba 7). 3 rūšys, iki 11 akmenų.',
+          aliases: ['sanmenchan'],
+        },
+        entotsu: {
+          nome: 'Entotsu',
+          texto:
+            'Pažengusiems: trejetas prie dviejų skaičių ir dar pora (444-56 su 88 laukia 4, 7 arba 8). Sujungia ryanmen ir shanpon.',
+          aliases: ['entotsu'],
+        },
+        shanten: {
+          nome: 'Shanten',
+          texto:
+            'Kiek akmenų trūksta iki tenpai. 1-shanten trūksta vieno, 2-shanten dviejų. Praktikoje 3-shanten ir daugiau yra panašu: ranka dar toli.',
+          aliases: ['shanten', '1-shanten', '2-shanten'],
+        },
+        'shanten-perfeito': {
+          nome: 'Tobulas shanten',
+          texto:
+            '**Tobulas 1-shanten**: du ryanmen ir dvi poros. Tenpai pasiekia per chi, pon arba traukimą ir visada leidžia rinktis dvipusį laukimą. **Tobulas 2-shanten**: trys ryanmen ir trys poros, kurios visada gali tapti tobulu 1-shanten.',
+          aliases: ['tobulas shanten', 'tobulas 1-shanten', 'tobulas 2-shanten'],
+        },
+        ukeire: {
+          nome: 'Ukeire',
+          texto:
+            'Priėmimas: akmenys, kurie sumažina shanten, ir kiek jų dar gali ateiti. Skaičiuokite po 4 ir atimkite tuos, kuriuos jau matote rankoje, išmestuose, skelbimuose ir doros indikatoriuje.',
+          aliases: ['ukeire'],
+        },
+        eficiencia: {
+          nome: 'Efektyvumas',
+          texto:
+            'Rinktis metimą, po kurio lieka daugiausia ukeire. Todėl ryanmen (iki 8 akmenų) geresnis už kanchan ar penchan (iki 4), o pavienės garbės ir kraštiniai akmenys metami pirmi: jie sudaro mažiau grupių.',
+          aliases: ['efektyvumas'],
         },
       },
     },

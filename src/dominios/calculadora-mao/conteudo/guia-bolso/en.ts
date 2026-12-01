@@ -307,12 +307,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: 'Only one tile away from completing the hand.',
           aliases: ['tenpai', 'tempai'],
         },
-        ryanmen: {
-          nome: 'Ryanmen',
-          texto:
-            'Two-sided wait: two consecutive numbers completed by the tile on either side (3-4 waits on 2 or 5).',
-          aliases: ['ryanmen', 'two-sided wait'],
-        },
         riichi: {
           nome: 'Riichi',
           texto:
@@ -348,6 +342,84 @@ export const conteudo: ConteudoGuiaBolso = {
             'Declaring ron in furiten is chombo.',
           ],
           aliases: ['furiten'],
+        },
+      },
+    },
+    esperas: {
+      titulo: 'Wait shapes',
+      intro: 'How a tenpai hand waits for its last tile, and how to measure how far you are from it.',
+      itens: {
+        ryanmen: {
+          nome: 'Ryanmen',
+          texto:
+            'Two-sided wait: two consecutive numbers completed by the tile on either side (3-4 waits on 2 or 5).',
+          aliases: ['ryanmen', 'two-sided wait'],
+        },
+        kanchan: {
+          nome: 'Kanchan',
+          texto:
+            'Closed wait: two numbers with a gap (5-7 waits only on 6). 1 type, up to 4 tiles. One draw turns it into a ryanmen (5-7 plus a 4 or an 8).',
+          aliases: ['kanchan', 'closed wait'],
+        },
+        penchan: {
+          nome: 'Penchan',
+          texto:
+            'Edge wait: 1-2 waits only on 3, and 8-9 only on 7. 1 type, up to 4 tiles. It needs two draws to become a ryanmen, so it is the weakest of the three.',
+          aliases: ['penchan', 'edge wait'],
+        },
+        shanpon: {
+          nome: 'Shanpon',
+          texto:
+            'Two pairs waiting: whichever becomes a triplet completes the hand and the other stays as the pair (7p7p and 9m9m wait on 7p or 9m). 2 types, up to 4 tiles.',
+          aliases: ['shanpon'],
+        },
+        tanki: {
+          nome: 'Tanki',
+          texto:
+            'Pair wait: four finished groups and one lone tile waiting for its match. 1 type, up to 3 tiles. Easy to swap for a better tile.',
+          aliases: ['tanki', 'single wait'],
+        },
+        nobetan: {
+          nome: 'Nobetan',
+          texto:
+            'Advanced: four numbers in a row where either end becomes the pair (3456 waits on 3 or 6). 2 types, up to 6 tiles.',
+          aliases: ['nobetan'],
+        },
+        sanmenchan: {
+          nome: 'Sanmenchan',
+          texto:
+            'Advanced: five numbers in a row, a ryanmen stuck to a group (23456 waits on 1, 4 or 7). 3 types, up to 11 tiles.',
+          aliases: ['sanmenchan', 'three-sided wait'],
+        },
+        entotsu: {
+          nome: 'Entotsu',
+          texto:
+            'Advanced: a triplet next to two numbers, plus a pair (444-56 with 88 waits on 4, 7 or 8). Mixes ryanmen and shanpon.',
+          aliases: ['entotsu'],
+        },
+        shanten: {
+          nome: 'Shanten',
+          texto:
+            'How many tiles you still need to reach tenpai. 1-shanten needs one, 2-shanten needs two. In practice, 3-shanten or worse all feel the same: the hand is still far.',
+          aliases: ['shanten', '1-shanten', '2-shanten'],
+        },
+        'shanten-perfeito': {
+          nome: 'Perfect shanten',
+          texto:
+            '**Perfect 1-shanten**: two ryanmen and two pairs. It reaches tenpai by chi, pon or a draw, and always lets you pick a two-sided wait. **Perfect 2-shanten**: three ryanmen and three pairs, which can always become a perfect 1-shanten.',
+          aliases: ['perfect shanten', 'perfect 1-shanten', 'perfect 2-shanten'],
+        },
+        ukeire: {
+          nome: 'Ukeire',
+          texto:
+            'Tile acceptance: the tiles that lower your shanten and how many of them can still come. Count 4 of each and take away the ones you already see in your hand, the discards, the calls and the dora indicator.',
+          aliases: ['ukeire', 'tile acceptance'],
+        },
+        eficiencia: {
+          nome: 'Efficiency',
+          texto:
+            'Picking the discard that leaves the most ukeire. That is why a ryanmen (up to 8 tiles) beats a kanchan or penchan (up to 4), and lone honors and terminals go first: they form fewer groups.',
+          aliases: ['efficiency', 'tile efficiency'],
         },
       },
     },

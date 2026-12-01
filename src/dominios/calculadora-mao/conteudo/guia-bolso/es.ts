@@ -315,12 +315,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: 'Falta solo una ficha para completar la mano.',
           aliases: ['tenpai', 'tempai'],
         },
-        ryanmen: {
-          nome: 'Ryanmen',
-          texto:
-            'Espera de dos puntas: dos números seguidos que se completan con la ficha de cualquier lado (3-4 espera 2 o 5).',
-          aliases: ['ryanmen'],
-        },
         riichi: {
           nome: 'Riichi',
           texto:
@@ -355,6 +349,84 @@ export const conteudo: ConteudoGuiaBolso = {
             'Declarar ron en furiten es chombo.',
           ],
           aliases: ['furiten'],
+        },
+      },
+    },
+    esperas: {
+      titulo: 'Formas de espera',
+      intro: 'Cómo la mano en tenpai espera la última ficha y cómo medir cuánto falta para llegar.',
+      itens: {
+        ryanmen: {
+          nome: 'Ryanmen',
+          texto:
+            'Espera de dos puntas: dos números seguidos que se completan con la ficha de cualquier lado (3-4 espera 2 o 5).',
+          aliases: ['ryanmen'],
+        },
+        kanchan: {
+          nome: 'Kanchan',
+          texto:
+            'Espera en el medio: dos números con un hueco (5-7 espera solo el 6). 1 tipo, hasta 4 fichas. Se vuelve ryanmen con una robada (5-7 con un 4 o un 8).',
+          aliases: ['kanchan'],
+        },
+        penchan: {
+          nome: 'Penchan',
+          texto:
+            'Espera de borde: 1-2 espera solo el 3, y 8-9 solo el 7. 1 tipo, hasta 4 fichas. Necesita dos robadas para volverse ryanmen, por eso es la más débil de las tres.',
+          aliases: ['penchan'],
+        },
+        shanpon: {
+          nome: 'Shanpon',
+          texto:
+            'Dos pares esperando: el que se vuelva trío cierra la mano y el otro queda de par (7p7p y 9m9m esperan 7p o 9m). 2 tipos, hasta 4 fichas.',
+          aliases: ['shanpon'],
+        },
+        tanki: {
+          nome: 'Tanki',
+          texto:
+            'Espera del par: cuatro grupos listos y una ficha sola esperando su igual. 1 tipo, hasta 3 fichas. Es fácil cambiarla por otra mejor.',
+          aliases: ['tanki'],
+        },
+        nobetan: {
+          nome: 'Nobetan',
+          texto:
+            'Avanzada: cuatro números seguidos en los que cualquier punta se vuelve el par (3456 espera 3 o 6). 2 tipos, hasta 6 fichas.',
+          aliases: ['nobetan'],
+        },
+        sanmenchan: {
+          nome: 'Sanmenchan',
+          texto:
+            'Avanzada: cinco números seguidos, un ryanmen pegado a un grupo (23456 espera 1, 4 o 7). 3 tipos, hasta 11 fichas.',
+          aliases: ['sanmenchan', 'sanmen'],
+        },
+        entotsu: {
+          nome: 'Entotsu',
+          texto:
+            'Avanzada: un trío junto a dos números, más un par (444-56 con 88 espera 4, 7 u 8). Junta ryanmen y shanpon.',
+          aliases: ['entotsu'],
+        },
+        shanten: {
+          nome: 'Shanten',
+          texto:
+            'Cuántas fichas faltan para el tenpai. En 1-shanten falta una, en 2-shanten faltan dos. En la práctica, 3-shanten o más es todo parecido: la mano aún está lejos.',
+          aliases: ['shanten', '1-shanten', '2-shanten'],
+        },
+        'shanten-perfeito': {
+          nome: 'Shanten perfecto',
+          texto:
+            '**1-shanten perfecto**: dos ryanmen y dos pares. Llega al tenpai por chi, pon o robada, y siempre deja elegir una espera de dos lados. **2-shanten perfecto**: tres ryanmen y tres pares, que siempre pueden volverse un 1-shanten perfecto.',
+          aliases: ['shanten perfecto', '1-shanten perfecto', '2-shanten perfecto'],
+        },
+        ukeire: {
+          nome: 'Ukeire',
+          texto:
+            'Aceptación: las fichas que bajan el shanten y cuántas de ellas aún pueden llegar. Cuenta 4 de cada una y resta las que ya ves en tu mano, los descartes, las llamadas y el indicador de dora.',
+          aliases: ['ukeire', 'aceptación'],
+        },
+        eficiencia: {
+          nome: 'Eficiencia',
+          texto:
+            'Elegir el descarte que deja más ukeire. Por eso un ryanmen (hasta 8 fichas) vale más que un kanchan o un penchan (hasta 4), y los honores y terminales sueltos salen primero: forman menos grupos.',
+          aliases: ['eficiencia'],
         },
       },
     },

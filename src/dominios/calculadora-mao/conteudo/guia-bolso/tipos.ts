@@ -56,6 +56,7 @@ export type IdSecaoGlossario =
   | 'mao'
   | 'chamadas'
   | 'vitoria'
+  | 'esperas'
   | 'dora'
   | 'pontuacao'
   | 'patamares'
