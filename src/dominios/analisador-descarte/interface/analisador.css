@@ -14,6 +14,14 @@
 .construtor-mao-montagem .mao-editor-fixo:has(> .linha-status-descarte) {
   display: flex;
   flex-direction: column;
+  /* Onde a área da mão é baixa (larguras intermediárias), rola em vez de
+     espremer as pedras por baixo da linha. */
+  overflow-y: auto;
+}
+
+.construtor-mao-montagem .mao-editor-fixo:has(> .linha-status-descarte) > *,
+.construtor-mao-montagem .mao-editor-fixo:has(> .aviso-desfazer-descarte) > * {
+  flex-shrink: 0;
 }
 
 .construtor-mao-montagem .mao-editor-fixo > .linha-status-descarte,
@@ -23,6 +31,19 @@
 
 .construtor-mao-montagem .mao-editor-fixo > .aviso-desfazer-descarte + .linha-status-descarte {
   margin-top: 8px;
+}
+
+/* Telas de 480px a 640px em pé: com a linha do analisador, a mão usa 9
+   colunas (2 fileiras) para a linha caber sem rolar. */
+@media (min-width: 480px) and (max-width: 640px) and (orientation: portrait) {
+  .construtor-mao-montagem .mao-editor-fixo:has(> .linha-status-descarte) .grade-pedras-mao {
+    --pedra-mao-colunas: 9;
+  }
+
+  .construtor-mao-montagem .mao-editor-fixo > .linha-status-descarte {
+    min-height: 44px;
+    padding-block: 2px;
+  }
 }
 
 .aviso-desfazer-descarte {
