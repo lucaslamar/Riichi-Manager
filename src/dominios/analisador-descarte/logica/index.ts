@@ -1,4 +1,5 @@
 export { analisarDescartes } from './ranking'
-export { calcularShanten } from './shanten'
+export { calcularShanten, shantenContagem } from './shanten'
+export { contar } from './pedras'
 export { IMPOSSIVEL } from './alvos'
 export type * from './tipos'

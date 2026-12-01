@@ -4,6 +4,7 @@ import { calcularEsperasPossiveis } from '@/dominios/calculadora-mao/logica/espe
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
 import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
 import { analisarDescartes } from '../logica'
+import { desempatarPorYaku } from './desempateYaku'
 import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
 /** 'mesa': descartes vistos sem saber de quem (rio geral). Contam como visíveis, mas não dão segurança. */
@@ -41,6 +42,7 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
       prioridade,
       sanma,
     })
+    analise.opcoes = desempatarPorYaku(analise.opcoes, maoAdiada, configuracao)
     const aberta = maoAdiada.melds.some((meld) => meld.tipo !== 'kanFechado')
     if (aberta) {
       for (const opcao of analise.opcoes.slice(0, OPCOES_CONFERIDAS)) {

@@ -10,6 +10,9 @@ import { classificarEspera } from '../src/dominios/analisador-descarte/logica/es
 import { contar } from '../src/dominios/analisador-descarte/logica/pedras'
 import type { EntradaAnalise, MeldAnalise } from '../src/dominios/analisador-descarte/logica/tipos'
 import { analisarUmShanten, doisShantenPerfeito } from '../src/dominios/analisador-descarte/logica/ukeire'
+import { desempatarPorYaku } from '../src/dominios/analisador-descarte/interface/desempateYaku'
+import { configuracaoPadrao } from '../src/compartilhado/mahjong/pontuacao/configuracao'
+import { MAO_VAZIA } from '../src/dominios/calculadora-mao/interface/constantes'
 
 function pedras(mpsz: string): string[] {
   const lista: string[] = []
@@ -179,3 +182,12 @@ caso('tempo: abaixo de 50 ms por análise', () => {
 })
 
 console.log(`\n${casos} casos passaram`)
+caso('Ryankan do livro: com 19 pedras dos dois lados, descarta o 5m para garantir yaku', () => {
+  const mao = ['4m', '0m', '5m', '7m', '8m', '9m', '2p', '4p', '5p', '6p', '6p', '7p', '7s', '7s']
+  const resultado = analisarDescartes({ ...entrada(''), mao })
+  const opcoes = desempatarPorYaku(resultado.opcoes, { ...MAO_VAZIA, pedras: mao }, configuracaoPadrao)
+  assert.equal(opcoes[0].pedra, '5m')
+})
+
+console.log(`
+${casos} casos passaram`)
