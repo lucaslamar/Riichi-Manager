@@ -9,6 +9,7 @@ import {
   nomePedraAcessivel,
   proximaDoraIndicada,
 } from '@/dominios/calculadora-mao/interface/constantes'
+import { SeletorVentos } from '@/dominios/calculadora-mao/interface/finalizacao-mao/componentes/SeletoresMao'
 import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/IndicadoresDora'
@@ -150,6 +151,10 @@ export function ModalAnalise({
             </div>
           </div>
         </div>
+        {/* Vento do assento e da rodada: decidem o Yakuhai (valor) e os pares de valor, como na finalização. */}
+        <div className="analise-ventos">
+          <SeletorVentos mao={mao} atualizarMao={atualizarMao} />
+        </div>
       </section>
 
       <section className="analise-secao">
@@ -271,7 +276,7 @@ export function ModalAnalise({
               })}
             </p>
           )}
-          <ListaOpcoesDescarte opcoes={resultado.opcoes} />
+          <ListaOpcoesDescarte opcoes={resultado.opcoes} mao={mao.pedras} melds={mao.melds.length} />
           {resultado.opcoes.some((opcao) => Object.keys(opcao.seguranca ?? {}).length > 0) ? (
             <LegendaRanques />
           ) : (

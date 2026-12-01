@@ -3927,6 +3927,16 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "blocks": "{{count}} blokai po išmetimo",
+    "blockTypes": {
+      "trinca": "Trejetas",
+      "sequencia": "Seka",
+      "par": "Pora",
+      "ryanmen": "Ryanmen",
+      "penchan": "Penchan",
+      "kanchan": "Kanchan",
+      "solta": "Pavienis"
+    },
     "discarded": "Išmesta: {{tile}}",
     "undo": "Atšaukti",
     "usefulTiles": "Naudingi akmenys",
@@ -3984,6 +3994,7 @@
     },
     "why": "Kodėl {{tile}}: {{motivo}}.",
     "reasons": {
+      "seguranca": "saugiausias pagal pažymėtus išmetimus (Riichi Book, 2.3)",
       "avanca": "ranka arčiau pasiruošimo",
       "aceita-mais": "priima daugiau naudingų akmenų",
       "eficiencia": "mažiau prarandama efektyvumo siekiant yaku",

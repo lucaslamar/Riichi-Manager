@@ -3827,6 +3827,16 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "blocks": "{{count}} blocos depois do descarte",
+    "blockTypes": {
+      "trinca": "Trinca",
+      "sequencia": "Sequência",
+      "par": "Par",
+      "ryanmen": "Ryanmen",
+      "penchan": "Penchan",
+      "kanchan": "Kanchan",
+      "solta": "Solta"
+    },
     "discarded": "Descartou {{tile}}",
     "undo": "Desfazer",
     "usefulTiles": "Pedras úteis",
@@ -3884,6 +3894,7 @@
     },
     "why": "Por que {{tile}}: {{motivo}}.",
     "reasons": {
+      "seguranca": "é a mais segura pelos descartes marcados (Riichi Book, cap. 2.3)",
       "avanca": "deixa a mão mais perto de ficar pronta",
       "aceita-mais": "aceita mais pedras úteis",
       "eficiencia": "perde menos eficiência para chegar no yaku",

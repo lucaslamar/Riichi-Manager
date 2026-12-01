@@ -580,3 +580,64 @@
 .linha-treze {
   cursor: default;
 }
+
+.opcao-descarte-blocos {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cor-borda, #d9e0e8);
+}
+
+.blocos-mao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.bloco-mao {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 3px 0;
+  border-radius: 8px;
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
+}
+
+.bloco-mao .chip-pedra {
+  width: 24px;
+  height: 32px;
+  padding: 1px;
+  cursor: default;
+}
+
+.bloco-mao .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bloco-mao-pedras {
+  display: flex;
+  gap: 1px;
+}
+
+.bloco-mao-tipo {
+  padding: 1px 0 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--texto-apoio, #52606d);
+}
+
+.bloco-mao--solta {
+  background: transparent;
+  outline: 1px dashed var(--cor-borda, #d9e0e8);
+}
+
+.bloco-mao--trinca,
+.bloco-mao--sequencia {
+  background: rgba(26, 127, 55, 0.18);
+}
+
+.analise-ventos {
+  margin-top: 12px;
+}

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import {
   analisarDescartes,
   analisarTreze,
+  dividirEmBlocos,
   aplicarDefesa,
   calcularSeguranca,
   calcularShanten,
@@ -336,6 +337,20 @@ caso('13 pedras, antes da compra: shanten, perfeito, pedras aceitas e espera', (
   assert.equal(perfeito.shanten, 1)
   assert.equal(perfeito.perfeito, true)
   assert.equal(treze('13579m 2468p 1357s').espera, undefined)
+})
+
+caso('Segurança no desempate (cap. 2.3): entre soltas iguais, sai a mais segura pelos descartes marcados', () => {
+  const mao = '123m 456p 78s 11z 9m 9p 23s'
+  assert.equal(analisarDescartes(entrada(mao)).opcoes[0].pedra, '9m')
+  const comRio = analisarDescartes(entrada(mao, { descartesPorJogador: [pedras('6p')], descartesOutros: pedras('6p') }))
+  assert.equal(comRio.opcoes[0].pedra, '9p')
+  assert.equal(comRio.motivo, 'seguranca')
+})
+
+caso('Cinco blocos: divide a mão em grupos, pares, incompletos e soltas', () => {
+  const resumo = (mpsz: string) => dividirEmBlocos(pedras(mpsz)).map((bloco) => `${bloco.tipo}:${bloco.pedras.join('')}`)
+  assert.deepEqual(resumo('123p 789s 445m 67p 22z'), ['par:4m4m', 'solta:5m', 'sequencia:1p2p3p', 'ryanmen:6p7p', 'sequencia:7s8s9s', 'par:2z2z'])
+  assert.deepEqual(resumo('12m 0p'), ['penchan:1m2m', 'solta:0p'])
 })
 
 console.log(`

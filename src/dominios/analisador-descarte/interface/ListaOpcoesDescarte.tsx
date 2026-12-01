@@ -1,17 +1,59 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
-import type { OpcaoDescarte } from '../logica/tipos'
+import { dividirEmBlocos } from '../logica'
+import type { OpcaoDescarte, Pedra } from '../logica/tipos'
 import { rotuloShanten } from './rotulos'
 
 const OPCOES_VISIVEIS = 5
 
 interface PropsListaOpcoesDescarte {
   opcoes: OpcaoDescarte[]
+  /** Parte fechada da mão (14 − 3 por meld), para dividir em blocos depois do descarte. */
+  mao: Pedra[]
+  melds: number
+}
+
+/** A mão sem a pedra descartada, em blocos (método dos cinco blocos). */
+function BlocosDaMao({ mao, melds, descarte }: { mao: Pedra[]; melds: number; descarte: Pedra }) {
+  const { t } = useI18n()
+  const indice = mao.indexOf(descarte)
+  const blocos = dividirEmBlocos(
+    mao.filter((_, posicao) => posicao !== indice),
+    melds,
+  )
+  const fora = blocos.filter((bloco) => bloco.tipo === 'solta').length
+  return (
+    <div className="opcao-descarte-blocos">
+      <span className="opcao-descarte-rotulo">
+        {t('discardAnalyzer.blocks', { count: blocos.length - fora + melds })}
+      </span>
+      <span className="blocos-mao">
+        {blocos.map((bloco, posicao) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: blocos em ordem
+            key={posicao}
+            className={`bloco-mao bloco-mao--${bloco.tipo}`}
+            title={t(`discardAnalyzer.blockTypes.${bloco.tipo}`)}
+          >
+            <span className="bloco-mao-pedras">
+              {bloco.pedras.map((pedra, ordem) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: pedras em ordem
+                <span key={ordem} className="chip-pedra">
+                  <PedraSvg pedra={pedra} />
+                </span>
+              ))}
+            </span>
+            <span className="bloco-mao-tipo">{t(`discardAnalyzer.blockTypes.${bloco.tipo}`)}</span>
+          </span>
+        ))}
+      </span>
+    </div>
+  )
 }
 
 /** Os melhores descartes: shanten, espera, pedras que ajudam, quantas restam e contra quem é segura. */
-export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
+export function ListaOpcoesDescarte({ opcoes, mao, melds }: PropsListaOpcoesDescarte) {
   const { t } = useI18n()
 
   return (
@@ -55,6 +97,7 @@ export function ListaOpcoesDescarte({ opcoes }: PropsListaOpcoesDescarte) {
               </span>
             )}
           </div>
+          {posicao === 0 && <BlocosDaMao mao={mao} melds={melds} descarte={opcao.pedra} />}
           {opcao.ukeire.length > 0 && (
             <div className="opcao-descarte-ukeire" aria-label={t('discardAnalyzer.usefulTiles')}>
               <span className="opcao-descarte-rotulo">{t('discardAnalyzer.usefulTiles')}</span>

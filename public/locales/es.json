@@ -3850,6 +3850,16 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "blocks": "{{count}} bloques tras el descarte",
+    "blockTypes": {
+      "trinca": "Trío",
+      "sequencia": "Escalera",
+      "par": "Par",
+      "ryanmen": "Ryanmen",
+      "penchan": "Penchan",
+      "kanchan": "Kanchan",
+      "solta": "Suelta"
+    },
     "discarded": "Descartaste {{tile}}",
     "undo": "Deshacer",
     "usefulTiles": "Fichas útiles",
@@ -3907,6 +3917,7 @@
     },
     "why": "Por qué {{tile}}: {{motivo}}.",
     "reasons": {
+      "seguranca": "es la más segura según los descartes marcados (Riichi Book, cap. 2.3)",
       "avanca": "deja la mano más cerca de estar lista",
       "aceita-mais": "acepta más fichas útiles",
       "eficiencia": "pierde menos eficiencia para llegar al yaku",

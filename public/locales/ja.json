@@ -3783,6 +3783,16 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "blocks": "打牌後{{count}}ブロック",
+    "blockTypes": {
+      "trinca": "刻子",
+      "sequencia": "順子",
+      "par": "対子",
+      "ryanmen": "両面",
+      "penchan": "辺張",
+      "kanchan": "嵌張",
+      "solta": "浮き牌"
+    },
     "discarded": "{{tile}}を切りました",
     "undo": "元に戻す",
     "usefulTiles": "有効牌",
@@ -3840,6 +3850,7 @@
     },
     "why": "{{tile}}を切る理由:{{motivo}}。",
     "reasons": {
+      "seguranca": "入力した捨て牌から見て一番安全(Riichi Book 2.3)",
       "avanca": "向聴数が下がる",
       "aceita-mais": "受け入れ枚数が多い",
       "eficiencia": "役に向かう効率の損が少ない",

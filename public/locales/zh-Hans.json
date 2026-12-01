@@ -3783,6 +3783,16 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "blocks": "打牌后{{count}}个搭子",
+    "blockTypes": {
+      "trinca": "刻子",
+      "sequencia": "顺子",
+      "par": "对子",
+      "ryanmen": "两面",
+      "penchan": "边张",
+      "kanchan": "嵌张",
+      "solta": "孤张"
+    },
     "discarded": "已打出{{tile}}",
     "undo": "撤销",
     "usefulTiles": "有效牌",
@@ -3840,6 +3850,7 @@
     },
     "why": "打{{tile}}的原因:{{motivo}}。",
     "reasons": {
+      "seguranca": "根据标记的弃牌,这张最安全(Riichi Book 2.3)",
       "avanca": "手牌更接近听牌",
       "aceita-mais": "有效牌更多",
       "eficiencia": "向役种前进时效率损失更少",

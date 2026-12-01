@@ -3827,6 +3827,16 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "blocks": "{{count}} blocks after the discard",
+    "blockTypes": {
+      "trinca": "Triplet",
+      "sequencia": "Sequence",
+      "par": "Pair",
+      "ryanmen": "Ryanmen",
+      "penchan": "Penchan",
+      "kanchan": "Kanchan",
+      "solta": "Floating"
+    },
     "discarded": "Discarded {{tile}}",
     "undo": "Undo",
     "usefulTiles": "Useful tiles",
@@ -3884,6 +3894,7 @@
     },
     "why": "Why {{tile}}: {{motivo}}.",
     "reasons": {
+      "seguranca": "it is the safest by the marked discards (Riichi Book, ch. 2.3)",
       "avanca": "it brings the hand closer to ready",
       "aceita-mais": "it accepts more useful tiles",
       "eficiencia": "it loses less efficiency on the way to the yaku",

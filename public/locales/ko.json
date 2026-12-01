@@ -3783,6 +3783,16 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "blocks": "버림 후 {{count}}블록",
+    "blockTypes": {
+      "trinca": "커쯔",
+      "sequencia": "슌쯔",
+      "par": "또이쯔",
+      "ryanmen": "양면",
+      "penchan": "변짱",
+      "kanchan": "간짱",
+      "solta": "고립패"
+    },
     "discarded": "{{tile}} 버림",
     "undo": "되돌리기",
     "usefulTiles": "유효패",
@@ -3840,6 +3850,7 @@
     },
     "why": "{{tile}}을(를) 버리는 이유: {{motivo}}.",
     "reasons": {
+      "seguranca": "입력한 버림패로 보면 가장 안전하다 (Riichi Book 2.3)",
       "avanca": "손패가 완성에 더 가까워진다",
       "aceita-mais": "유효패가 더 많다",
       "eficiencia": "역을 향한 효율 손실이 적다",
