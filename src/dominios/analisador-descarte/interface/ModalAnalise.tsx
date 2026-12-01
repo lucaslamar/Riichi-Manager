@@ -142,6 +142,13 @@ export function ModalAnalise({
         </div>
       </section>
 
+      {mao.melds.length === 0 && (
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.checkSection')}</h4>
+          <ConferirTenhou pedras={mao.pedras} temMeld={false} />
+        </section>
+      )}
+
       {analise.longe && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
@@ -162,7 +169,6 @@ export function ModalAnalise({
       {resultado && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>
-          <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
           {comparacao && (
             <p className="analise-comparacao">
               {t('discardAnalyzer.comparison', {
@@ -224,9 +230,6 @@ export function ModalAnalise({
       {(resultado || analise.longe) && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.allDiscards')}</h4>
-          {!resultado && (
-            <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
-          )}
           <p className="analise-motivo">{t('discardAnalyzer.allDiscardsHint')}</p>
           <TabelaDescartes
             opcoes={resultado ? resultado.opcoes : (analise.longe?.opcoes ?? [])}

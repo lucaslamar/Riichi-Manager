@@ -858,8 +858,8 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 44px;
-  margin-bottom: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
   border: 1px solid var(--cor-borda, #d9e0e8);
   border-radius: 10px;
   background: transparent;
