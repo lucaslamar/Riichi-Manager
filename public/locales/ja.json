@@ -3783,6 +3783,8 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "acceptsTiles": "受け入れ{{count}}枚",
+    "winningTiles": "和了牌{{count}}枚",
     "noSafetyYet": "他家の捨て牌(捨て牌の欄)を入れると、各牌の危険度が分かります。",
     "discardsHelp": "捨て牌の使い方",
     "riichiHint": "リーチ:宣言した人を入れると、押す・安全牌に替える・オリるを判断します。",

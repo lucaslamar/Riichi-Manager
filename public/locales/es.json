@@ -3850,6 +3850,8 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "acceptsTiles": "Acepta {{count}} fichas",
+    "winningTiles": "{{count}} fichas para ganar",
     "noSafetyYet": "Marca los descartes de los demás (en Descartes) para ver el peligro de cada ficha.",
     "discardsHelp": "Cómo usar los descartes",
     "riichiHint": "Riichi: marca quién lo declaró, para que el analizador diga si atacar, cambiar a una ficha segura o retirarse.",

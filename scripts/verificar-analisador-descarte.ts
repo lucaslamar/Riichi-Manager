@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict'
 import {
   analisarDescartes,
+  analisarTreze,
   aplicarDefesa,
   calcularSeguranca,
   calcularShanten,
@@ -323,6 +324,18 @@ caso('Mão completa: sem opções, e o conselho de riichi não quebra', () => {
   const resultado = analisarDescartes(entrada('123m 456p 789s 11z 234m'))
   assert.equal(resultado.opcoes.length, 0)
   assert.equal(conselhoRiichi({ ...MAO_VAZIA, pedras: pedras('123m 456p 789s 11z 234m') }, resultado.opcoes[0], configuracaoPadrao, []), null)
+})
+
+caso('13 pedras, antes da compra: shanten, perfeito, pedras aceitas e espera', () => {
+  const treze = (mpsz: string) => analisarTreze({ mao: pedras(mpsz), melds: [], visiveis: [] })
+  const tenpai = treze('123m 456p 789s 11z 23s')
+  assert.equal(tenpai.shanten, 0)
+  assert.equal(tenpai.espera?.forma, 'ryanmen')
+  assert.equal(tenpai.totalUkeire, 8)
+  const perfeito = treze('123p 789s 445m 67p 22z')
+  assert.equal(perfeito.shanten, 1)
+  assert.equal(perfeito.perfeito, true)
+  assert.equal(treze('13579m 2468p 1357s').espera, undefined)
 })
 
 console.log(`

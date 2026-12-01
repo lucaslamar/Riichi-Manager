@@ -461,3 +461,7 @@
   font-size: 13px;
   color: var(--texto-apoio, #52606d);
 }
+
+.linha-treze {
+  cursor: default;
+}

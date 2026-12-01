@@ -3783,6 +3783,8 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "acceptsTiles": "유효패 {{count}}장",
+    "winningTiles": "화료패 {{count}}장",
     "noSafetyYet": "다른 사람의 버림패(버림패 항목)를 입력하면 각 패의 위험도가 보인다.",
     "discardsHelp": "버림패 사용법",
     "riichiHint": "리치: 선언한 사람을 표시하면 공격, 안전패로 교체, 베타오리 중 무엇이 좋은지 알려준다.",

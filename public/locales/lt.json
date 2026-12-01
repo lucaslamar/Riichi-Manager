@@ -3927,6 +3927,8 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "acceptsTiles": "Priima {{count}} akmenis",
+    "winningTiles": "{{count}} laimintys akmenys",
     "noSafetyYet": "Pažymėkite kitų išmetimus (skiltyje Išmetimai), kad matytumėte kiekvieno akmens pavojų.",
     "discardsHelp": "Kaip naudoti išmetimus",
     "riichiHint": "Riichi: pažymėkite, kas paskelbė, ir analizatorius pasakys, ar pulti, keisti į saugų akmenį, ar pasiduoti.",

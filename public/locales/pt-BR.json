@@ -3827,6 +3827,8 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "acceptsTiles": "Aceita {{count}} pedras",
+    "winningTiles": "{{count}} pedras para vencer",
     "noSafetyYet": "Marque os descartes dos outros (em Descartes) para ver o perigo de cada pedra.",
     "discardsHelp": "Como usar os descartes",
     "riichiHint": "Riichi: marque quem declarou, para o analisador dizer se vale atacar, trocar por uma pedra segura ou desistir.",

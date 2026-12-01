@@ -22,7 +22,8 @@ import { TecladoPedras } from './TecladoPedras'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useAnaliseDescarte } from '@/dominios/analisador-descarte/interface/useAnaliseDescarte'
 import { BotaoAnaliseDescarte } from '@/dominios/analisador-descarte/interface/BotaoAnaliseDescarte'
-import { LinhaStatusDescarte } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { LinhaStatusDescarte, LinhaTreze } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { useShantenTreze } from '@/dominios/analisador-descarte/interface/useShantenTreze'
 import { AvisoShantenLonge } from '@/dominios/analisador-descarte/interface/AvisoShantenLonge'
 import { ModalAnalise } from '@/dominios/analisador-descarte/interface/ModalAnalise'
 
@@ -384,6 +385,11 @@ export default function ConstrutorMao({
     !acaoPendente &&
     !(entradaPorNotacao && pendentesNotacao)
   const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
+  // Com 13 pedras (antes da compra) o shanten já está definido.
+  const treze = useShantenTreze(
+    mao,
+    modoJogo === 'riichi' && contexto === 'montagem' && slotsUsados === 13 && !acaoPendente && !(entradaPorNotacao && pendentesNotacao),
+  )
   // Com 14 pedras que não fecham a mão, a 14ª é compra: não há o que finalizar.
   const maoIncompleta = !!(analise.resultado || analise.longe)
   // Com o analisador ativo, tirar a pedra da mão é descartá-la: ela entra nos
@@ -476,6 +482,8 @@ export default function ConstrutorMao({
               aoAbrir={() => analise.setAberta(true)} />
           ) : analise.longe ? (
             <AvisoShantenLonge longe={analise.longe} aoAbrir={() => analise.setAberta(true)} />
+          ) : treze ? (
+            <LinhaTreze treze={treze} />
           ) : undefined
         }
       />

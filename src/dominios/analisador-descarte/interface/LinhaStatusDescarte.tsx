@@ -1,7 +1,7 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import type { ResultadoAnalise } from '../logica/tipos'
-import type { ModoDefesa } from '../logica'
+import type { ModoDefesa, ResultadoTreze } from '../logica'
 import type { ConselhoRiichi } from './conselhoRiichi'
 import { rotuloShanten } from './rotulos'
 import './analisador.css'
@@ -14,7 +14,12 @@ interface PropsLinhaStatusDescarte {
 }
 
 /** Selo do estado (tenpai, n-shanten, perfeito), forma da espera e a pedra a descartar. */
-export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir }: PropsLinhaStatusDescarte) {
+export function LinhaStatusDescarte({
+  resultado,
+  conselhoRiichi,
+  defesa,
+  aoAbrir,
+}: PropsLinhaStatusDescarte) {
   const { t } = useI18n()
   const melhor = resultado.opcoes[0]
   const estado = rotuloShanten(t, melhor.shanten, melhor.perfeito)
@@ -24,7 +29,12 @@ export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir
     : null
 
   return (
-    <button type="button" className="linha-status-descarte" onClick={aoAbrir} aria-label={t('discardAnalyzer.openDetails')}>
+    <button
+      type="button"
+      className="linha-status-descarte"
+      onClick={aoAbrir}
+      aria-label={t('discardAnalyzer.openDetails')}
+    >
       <span className="linha-status-descarte-texto">
         <span className={`selo-shanten selo-shanten--${nivel}`}>{estado}</span>
         <span className="linha-status-descarte-espera">
@@ -32,8 +42,13 @@ export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir
             espera,
             t('discardAnalyzer.tiles', { count: melhor.totalUkeire }),
             defesa && defesa !== 'atacar' && t(`discardAnalyzer.defenseShort.${defesa}`),
-            conselhoRiichi && t(conselhoRiichi.riichi ? 'discardAnalyzer.riichiShort' : 'discardAnalyzer.damaShort'),
-          ].filter(Boolean).join(' · ')}
+            conselhoRiichi &&
+              t(
+                conselhoRiichi.riichi ? 'discardAnalyzer.riichiShort' : 'discardAnalyzer.damaShort',
+              ),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </span>
       </span>
       <span className="linha-status-descarte-descarte">
@@ -44,5 +59,34 @@ export function LinhaStatusDescarte({ resultado, conselhoRiichi, defesa, aoAbrir
       </span>
       <i className="fas fa-chevron-right linha-status-descarte-seta" aria-hidden="true" />
     </button>
+  )
+}
+
+/** Mão de 13 pedras, antes da compra: o shanten, quantas pedras ela aceita e, no tenpai, a espera. Só informa. */
+export function LinhaTreze({ treze }: { treze: ResultadoTreze }) {
+  const { t } = useI18n()
+  const nivel = treze.shanten <= 0 ? 'tenpai' : treze.perfeito ? 'perfeito' : 'shanten'
+  const espera = treze.espera
+    ? t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${treze.espera.forma}`) })
+    : null
+  return (
+    <p className="linha-status-descarte linha-treze" role="status">
+      <span className="linha-status-descarte-texto">
+        <span className={`selo-shanten selo-shanten--${nivel}`}>
+          {rotuloShanten(t, treze.shanten, treze.perfeito)}
+        </span>
+        <span className="linha-status-descarte-espera">
+          {[
+            espera,
+            t(
+              treze.shanten <= 0 ? 'discardAnalyzer.winningTiles' : 'discardAnalyzer.acceptsTiles',
+              { count: treze.totalUkeire },
+            ),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </span>
+      </span>
+    </p>
   )
 }
