@@ -7,7 +7,7 @@ import type { Pedra } from '../logica/tipos'
 import { tecladoDePedras } from './rotulos'
 import type { DescartesOponentes, Oponente } from './useAnaliseDescarte'
 
-const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha']
+const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha', 'mesa']
 interface PropsDescartesJogadores {
   proprios: Pedra[]
   oponentes: DescartesOponentes
@@ -113,6 +113,7 @@ export function DescartesJogadores({ proprios, oponentes, aoMudar, sanma }: Prop
                 {grade(descartes, (pedra) => remover(quem, pedra), () => limpar(quem))}
               </div>
             )}
+            {quem === 'mesa' && <p className="descartes-dica">{t('discardAnalyzer.tableHint')}</p>}
           </section>
         )
       })}

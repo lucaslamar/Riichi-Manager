@@ -3779,6 +3779,8 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "mesa": "牌桌(全部)",
+    "tableHint": "不知道是谁打出的牌:计入剩余张数,但不判断是否安全。",
     "safeAgainst": "对{{jogadores}}安全(现物)",
     "drawTile": "摸牌",
     "discardShort": "打出",

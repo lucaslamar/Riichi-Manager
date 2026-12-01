@@ -3923,6 +3923,8 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "mesa": "Stalas (bendras)",
+    "tableHint": "Matyti akmenys, nežinant kas juos išmetė: skaičiuojami likusiuose, bet nesako, ar saugu.",
     "safeAgainst": "Saugus prieš {{jogadores}} (jau išmetė)",
     "drawTile": "Traukta",
     "discardShort": "Išmesti",

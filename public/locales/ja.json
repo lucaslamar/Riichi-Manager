@@ -3779,6 +3779,8 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "mesa": "卓(全体)",
+    "tableHint": "誰の捨て牌か分からない牌:残り枚数には数えますが、安全かどうかは判定しません。",
     "safeAgainst": "{{jogadores}}に安全(現物)",
     "drawTile": "ツモ牌",
     "discardShort": "打牌",

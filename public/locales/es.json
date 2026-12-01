@@ -3846,6 +3846,8 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "mesa": "Mesa (general)",
+    "tableHint": "Fichas vistas sin saber de quién: cuentan en las que quedan, pero no dicen si es segura.",
     "safeAgainst": "Segura contra {{jogadores}} (ya la descartaron)",
     "drawTile": "Robo",
     "discardShort": "Descartar",

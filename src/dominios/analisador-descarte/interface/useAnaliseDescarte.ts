@@ -6,10 +6,11 @@ import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/consta
 import { analisarDescartes } from '../logica'
 import type { AlvoYaku, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
-export type Oponente = 'shimocha' | 'toimen' | 'kamicha'
+/** 'mesa': descartes vistos sem saber de quem (rio geral). Contam como visíveis, mas não dão segurança. */
+export type Oponente = 'shimocha' | 'toimen' | 'kamicha' | 'mesa'
 export type DescartesOponentes = Record<Oponente, Pedra[]>
 
-const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [] }
+const SEM_DESCARTES: DescartesOponentes = { shimocha: [], toimen: [], kamicha: [], mesa: [] }
 /** Quantas opções do topo ganham a conferência de yaku (usa a calculadora, mais lenta). */
 const OPCOES_CONFERIDAS = 5
 

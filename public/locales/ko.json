@@ -3779,6 +3779,8 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "mesa": "테이블 (전체)",
+    "tableHint": "누가 버렸는지 모르는 패: 남은 패 수에는 세지만 안전 여부는 알려주지 않습니다.",
     "safeAgainst": "{{jogadores}}에게 안전 (현물)",
     "drawTile": "쯔모패",
     "discardShort": "버림패",

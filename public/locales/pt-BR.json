@@ -3823,6 +3823,8 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "mesa": "Mesa (geral)",
+    "tableHint": "Pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura.",
     "safeAgainst": "Segura contra {{jogadores}} (já descartaram)",
     "drawTile": "Compra",
     "discardShort": "Descartar",

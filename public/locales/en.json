@@ -3823,6 +3823,8 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "mesa": "Table (general)",
+    "tableHint": "Tiles seen without knowing who discarded them: they count toward remaining tiles but not toward safety.",
     "safeAgainst": "Safe against {{jogadores}} (already discarded)",
     "drawTile": "Draw",
     "discardShort": "Discard",
