@@ -64,6 +64,14 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 
 Consulte [arquitetura](../docs/arquitetura.md), [fluxo da calculadora](../docs/calculadora-fluxo.md) e [acessibilidade](../docs/acessibilidade.md) para detalhes, conferindo o código quando necessário.
 
+## Changelog e versão
+
+- Toda mudança visível ao usuário entra no `changelog.md` no mesmo commit da mudança, sem esperar pedido. Em pt-BR, nas subseções Adicionado, Alterado, Corrigido e Removido, com o título em negrito e frases curtas.
+- Enquanto a versão não sobe, as entradas ficam em `## Não lançado`, no topo.
+- Ao subir a versão no `package.json` (e no `package-lock.json`), o `## Não lançado` vira `## X.Y.Z - AAAA-MM-DD` no mesmo commit. Cada versão tem a sua seção, inclusive as menores (7.12.1, 7.14.0…).
+- Versão maior (8.0.0) para funcionalidade nova grande, como o modo de jogo (7.0.0) e o analisador de descarte (8.0.0). Menor (7.15.0) para o resto que muda o que o usuário vê. Correção (7.12.1) para ajustes e correções.
+- O repositório é público: nada de nomes ou resultados de pessoas reais no changelog.
+
 ## Câmera e compartilhar arquivo
 
 - Monte o arquivo antes do toque e chame `navigator.share` direto no toque, sem `await` antes: o iOS perde o gesto e não abre a folha. A prévia recompõe a imagem ao trocar o layout.
@@ -76,3 +84,7 @@ Briefing do usuário de 29/11/2026. Os layouts de desktop valem com `(min-width:
 
 - Painel lateral sticky: coluna de 360px à direita, `position: sticky; top: 24px`. O painel envolve o rodapé que já existe, e abaixo de 1024px fica com `display: contents`, então o celular segue igual. O que só existe no PC entra com `useMediaQuery` (nada de duplicar `id` ou controle).
 - Relógio LCD (`torneio/interface/componentes/RelogioLcd.tsx`): um componente só, com as variantes normal, mini e tela cheia, e o tempo sempre derivado de `iniciadoEm` (logica/relogio.ts), nunca acumulado em `setInterval`. Cores pelos tokens `--lcd-*` dos dois temas. No PC o visor inicia e pausa. No celular o toque no visor abre a tela cheia (com Wake Lock por `manterTelaAcesa`, fechar por X, Esc ou deslize para baixo) e o ▶ é um botão próprio. A mini (44px, abaixo do cabeçalho preso) aparece quando o visor sai da tela, por IntersectionObserver. Últimos 5 min em tom de alerta. No zero, alarme e vibração uma vez e "Tempo esgotado". O +5 mostra "+5:00" por 1,2 s. `role="timer"` e `aria-live` só a cada minuto e nos últimos 10 s.
+
+## Módulos fechados
+
+- Funcionalidade nova consome módulo fechado (como a Calculadora de Mão) só para ler, por uma camada fina: props opcionais, um hook do domínio novo e estilo no CSS do domínio novo. Se precisar mudar estado, cálculo ou layout do módulo fechado, pare e pergunte ao usuário.

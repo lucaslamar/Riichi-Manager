@@ -17,7 +17,7 @@ import {
 } from '../../constantes'
 import type { EscolhaChiiPendente, EstadoMaoCalculadora, TipoMeldCalculadora } from './tipos'
 
-const MAXIMO_DESCARTES = 18
+export const MAXIMO_DESCARTES = 18
 
 interface ParametrosAcoesPedras {
   estado: Pick<

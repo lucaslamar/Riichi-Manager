@@ -316,6 +316,16 @@
   margin-left: auto;
 }
 
+.rodape-teclado-finalizacao.rodape-teclado-compra {
+  grid-template-columns: 1fr;
+}
+
+.rodape-teclado-compra .botao-mudar-batida-teclado {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+}
+
 .botao-mudar-batida-teclado {
   grid-column: 1;
   justify-self: end;

@@ -1837,6 +1837,12 @@ body:has(.ptd-modulo) {
     min-height: calc(100dvh - 24px - var(--barra-tela, 0px));
   }
 
+  /* Torneio e Organizar mesas na mesma coluna da Nova partida. */
+  .ptd-modulo > .clb-lista {
+    width: min(100%, 640px);
+    padding-inline: 12px;
+  }
+
 }
 
 @media (min-width: 1024px) and (max-width: 1376px) and (min-height: 700px) and (orientation: landscape) {
@@ -1893,6 +1899,11 @@ body:has(.ptd-modulo) {
 @media (min-width: 1000px) and (min-height: 1000px) {
   .ptd-modulo > .ptd-setup {
     width: min(100%, 880px);
+  }
+
+  .ptd-modulo > .clb-lista {
+    width: min(100%, 880px);
+    padding-inline: 16px;
   }
 
   .ptd-setup > .ptd-assentos {

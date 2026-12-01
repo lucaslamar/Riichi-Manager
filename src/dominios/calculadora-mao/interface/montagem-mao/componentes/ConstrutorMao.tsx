@@ -14,10 +14,19 @@ import {
 } from '../../../logica/mao'
 import { codigoBase, proximaDoraIndicada } from '../../constantes'
 import type { EstadoCalculadoraMao } from '../../hooks/useCalculadoraMao'
+import { MAXIMO_DESCARTES } from '../../hooks/useCalculadoraMao/useAcoesPedras'
 import { AcoesConstrutorMao } from './AcoesConstrutorMao'
 import { CampoNotacaoMao } from './CampoNotacaoMao'
 import { MaoAtual } from './MaoAtual'
 import { TecladoPedras } from './TecladoPedras'
+import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
+import { useAnaliseDescarte } from '@/dominios/analisador-descarte/interface/useAnaliseDescarte'
+import { BotaoAnaliseDescarte } from '@/dominios/analisador-descarte/interface/BotaoAnaliseDescarte'
+import { AvisoDesfazerDescarte, LinhaStatusDescarte, LinhaTreze } from '@/dominios/analisador-descarte/interface/LinhaStatusDescarte'
+import { useDesfazerDescarte } from '@/dominios/analisador-descarte/interface/useDesfazerDescarte'
+import { useShantenTreze } from '@/dominios/analisador-descarte/interface/useShantenTreze'
+import { AvisoShantenLonge } from '@/dominios/analisador-descarte/interface/AvisoShantenLonge'
+import { ModalAnalise } from '@/dominios/analisador-descarte/interface/ModalAnalise'
 
 /** Mão fechada que a notação descreve; uma batida em meld devolve as pedras consumidas. */
 function pedrasParaNotacao(mao: EstadoCalculadoraMao['mao']) {
@@ -58,6 +67,7 @@ export default function ConstrutorMao({
   entradaFixa = false,
 }: PropsConstrutorMao) {
   const { t } = useI18n()
+  const modoJogo = useModoJogoAtual()
   const sentinelaStickyRef = useRef<HTMLDivElement | null>(null)
   const [maoEditorGrudado, setMaoEditorGrudado] = useState(false)
   const [menuAcoesMaoAberto, setMenuAcoesMaoAberto] = useState(false)
@@ -261,6 +271,13 @@ export default function ConstrutorMao({
     [mao.dora, mao.uradora, mao.sanma],
   )
 
+  // Mão fechada sem yaku ainda vence com riichi (ou tsumo, se a vitória é ron).
+  const maoFechada = mao.melds.every((meld) => meld.tipo === 'kanFechado')
+  const rotuloSemYaku = !maoFechada
+    ? t('calculator.noYaku')
+    : mao.agari === 'tsumo'
+      ? t('calculator.onlyRiichi')
+      : t('calculator.onlyRiichiTsumo')
   const temEsperaValida = esperasPossiveis.some((espera) => !espera.semYaku)
   const temEsperaSemYaku = esperasPossiveis.some((espera) => espera.semYaku)
   const temEsperaFuriten = esperasPossiveis.some((espera) => !espera.semYaku && espera.furiten)
@@ -269,7 +286,7 @@ export default function ConstrutorMao({
     : temEsperaValida
       ? t('calculator.tenpai')
       : temEsperaSemYaku
-        ? t('calculator.noYaku')
+        ? rotuloSemYaku
         : null
   const filtrarTecladoPorEspera = slotsUsados === 13 && !acaoPendente && temEsperaValida
   const furitenBloqueiaRonNoTeclado = mao.agari === 'ron' || !fluxoOpcoes.vitoriaDefinida
@@ -282,7 +299,7 @@ export default function ConstrutorMao({
   const rotuloEsperaTeclado = (
     espera: Pick<(typeof esperasPossiveis)[number], 'semYaku' | 'yakuman' | 'han'>,
   ) => {
-    if (espera.semYaku) return t('calculator.noYaku')
+    if (espera.semYaku) return rotuloSemYaku
     if (espera.yakuman > 0) return `${espera.yakuman}Y`
     return `${espera.han} han`
   }
@@ -321,7 +338,7 @@ export default function ConstrutorMao({
     !erroNotacao &&
     !(entradaPorNotacao && pendentesNotacao)
   const aoConfirmarNotacao = () => {
-    if (!mostrarFinalizacaoNoTeclado || !maoProntaParaFinalizar || selecionandoPedraAgari) return
+    if (!mostrarFinalizacaoNoTeclado || !maoProntaParaFinalizar || maoIncompleta || selecionandoPedraAgari) return
     if (aoCalcularDireto) aoCalcularDireto()
     else finalizarMao()
   }
@@ -368,6 +385,36 @@ export default function ConstrutorMao({
     }
   }, [])
 
+  // Analisador de descarte: só lê a mão (14 pedras, nenhuma ação ou notação pela metade).
+  const analiseDisponivel =
+    modoJogo === 'riichi' &&
+    contexto === 'montagem' &&
+    slotsUsados === 14 &&
+    !acaoPendente &&
+    !(entradaPorNotacao && pendentesNotacao)
+  const analise = useAnaliseDescarte(mao, configuracao, analiseDisponivel)
+  // Com 13 pedras (antes da compra) o shanten já está definido.
+  const treze = useShantenTreze(
+    mao,
+    modoJogo === 'riichi' && contexto === 'montagem' && slotsUsados === 13 && !acaoPendente && !(entradaPorNotacao && pendentesNotacao),
+  )
+  // Com 14 pedras que não fecham a mão, a 14ª é compra: não há o que finalizar.
+  const maoIncompleta = !!(analise.resultado || analise.longe)
+  // Com o analisador ativo, tirar a pedra da mão é descartá-la: ela entra nos
+  // seus descartes, que contam no furiten e nas pedras que restam.
+  const desfazerDescarte = useDesfazerDescarte(mao, estado.atualizarMao)
+  const tirarPedraDaMao = (indicePedra: number) => {
+    const pedra = mao.pedras[indicePedra]
+    removerPedra(indicePedra)
+    if (!maoIncompleta || !pedra) return
+    desfazerDescarte.registrar(pedra)
+    estado.atualizarMao((rascunho) => {
+      if (rascunho.descartes.length >= MAXIMO_DESCARTES) return
+      rascunho.descartes.push(pedra)
+      ordenarPedras(rascunho.descartes)
+    })
+  }
+
   return (
     <div
       className={`${embutido ? '' : 'card'} construtor-mao construtor-mao-${contexto} ${
@@ -411,7 +458,7 @@ export default function ConstrutorMao({
         aoAdicionarPedraDaMao={adicionarPedraDaMao}
         aoEscolherPedraAgariMao={escolherPedraAgariMao}
         aoEscolherPedraAgariMeld={escolherPedraAgariMeld}
-        aoRemoverPedra={contexto === 'montagem' ? removerPedra : () => undefined}
+        aoRemoverPedra={contexto === 'montagem' ? tirarPedraDaMao : () => undefined}
         aoRemoverMeld={contexto === 'montagem' ? removerMeld : () => undefined}
         aoLimpar={limpar}
         pedrasPendentes={
@@ -429,7 +476,42 @@ export default function ConstrutorMao({
         aoRemoverPedraPendente={removerPedraPendente}
         aoRemoverMeldPendente={removerGrupoPendente}
         entradaPorNotacao={entradaPorNotacao}
+        indiceRecomendado={analise.resultado ? analise.indiceRecomendado : -1}
+        rotuloSeloAgari={
+          analise.resultado || analise.longe ? t('discardAnalyzer.drawTile') : undefined
+        }
+        botaoAnalise={
+          analiseDisponivel ? <BotaoAnaliseDescarte aoAbrir={() => analise.setAberta(true)} /> : undefined
+        }
+        linhaAnalise={
+          <>
+            {desfazerDescarte.pedra && (
+              <AvisoDesfazerDescarte pedra={desfazerDescarte.pedra} aoDesfazer={desfazerDescarte.desfazer} />
+            )}
+            {analise.resultado ? (
+              <LinhaStatusDescarte
+                resultado={analise.resultado}
+                conselhoRiichi={analise.conselhoRiichi}
+                defesa={analise.defesa}
+                aoAbrir={() => analise.setAberta(true)}
+              />
+            ) : analise.longe ? (
+              <AvisoShantenLonge longe={analise.longe} aoAbrir={() => analise.setAberta(true)} />
+            ) : treze ? (
+              <LinhaTreze treze={treze} />
+            ) : null}
+          </>
+        }
       />
+      {analise.aberta && analiseDisponivel && (
+        <ModalAnalise
+          mao={mao}
+          configuracao={configuracao}
+          atualizarMao={estado.atualizarMao}
+          podeSelecionarPedra={estado.podeSelecionarPedra}
+          analise={analise}
+        />
+      )}
 
       {contexto === 'montagem' && (
         <>
@@ -534,7 +616,7 @@ export default function ConstrutorMao({
               classeEsperaTeclado={classeEsperaTeclado}
               contexto={contexto}
               maoProntaParaFinalizar={mostrarFinalizacaoNoTeclado}
-              batidaDefinida={maoProntaParaFinalizar}
+              batidaDefinida={maoProntaParaFinalizar && !maoIncompleta}
               mensagemFinalizacao={mensagemFinalizacao}
               selecionandoPedraAgari={selecionandoPedraAgari}
               candidatasPedraAgari={candidatasPedraAgari}
@@ -542,6 +624,7 @@ export default function ConstrutorMao({
               aoAbrirRegras={contexto === 'montagem' ? aoAbrirRegras : undefined}
               aoAdicionarPedra={adicionarPedra}
               aoFinalizarMao={aoCalcularDireto ? undefined : finalizarMao}
+              modoCompra={maoIncompleta}
               aoCalcularDireto={aoCalcularDireto}
               aoAlternarSelecaoPedraAgari={batidaFixa ? undefined : alternarSelecaoPedraAgari}
               aoEscolherPedraAgariPorCodigo={escolherPedraAgariPorCodigo}

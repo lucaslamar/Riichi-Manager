@@ -316,12 +316,6 @@ export const conteudo: ConteudoGuiaBolso = {
           texto: 'Falta só uma pedra para completar a mão.',
           aliases: ['tenpai', 'tempai'],
         },
-        ryanmen: {
-          nome: 'Ryanmen',
-          texto:
-            'Espera de duas pontas: dois números seguidos que completam com a pedra de qualquer lado (3-4 espera 2 ou 5).',
-          aliases: ['ryanmen'],
-        },
         riichi: {
           nome: 'Riichi',
           texto:
@@ -357,6 +351,84 @@ export const conteudo: ConteudoGuiaBolso = {
             'Declarar ron em furiten é chombo.',
           ],
           aliases: ['furiten'],
+        },
+      },
+    },
+    esperas: {
+      titulo: 'Formas de espera',
+      intro: 'Como a mão em tenpai espera a última pedra e como medir quanto falta até lá.',
+      itens: {
+        ryanmen: {
+          nome: 'Ryanmen',
+          texto:
+            'Espera de duas pontas: dois números seguidos que completam com a pedra de qualquer lado (3-4 espera 2 ou 5).',
+          aliases: ['ryanmen'],
+        },
+        kanchan: {
+          nome: 'Kanchan',
+          texto:
+            'Espera no meio: dois números com um buraco entre eles (5-7 espera só o 6). 1 tipo, até 4 pedras. Vira ryanmen com uma compra (5-7 com um 4 ou um 8).',
+          aliases: ['kanchan'],
+        },
+        penchan: {
+          nome: 'Penchan',
+          texto:
+            'Espera de canto: 1-2 espera só o 3, e 8-9 só o 7. 1 tipo, até 4 pedras. Precisa de duas compras para virar ryanmen, por isso é a mais fraca das três.',
+          aliases: ['penchan'],
+        },
+        shanpon: {
+          nome: 'Shanpon',
+          texto:
+            'Dois pares esperando: o que virar trinca fecha a mão e o outro fica de par (7p7p e 9m9m esperam 7p ou 9m). 2 tipos, até 4 pedras.',
+          aliases: ['shanpon'],
+        },
+        tanki: {
+          nome: 'Tanki',
+          texto:
+            'Espera do par: quatro grupos prontos e uma pedra sozinha esperando a igual. 1 tipo, até 3 pedras. É fácil trocar a pedra por outra melhor.',
+          aliases: ['tanki'],
+        },
+        nobetan: {
+          nome: 'Nobetan',
+          texto:
+            'Avançada: quatro números seguidos em que qualquer ponta vira o par (3456 espera 3 ou 6). 2 tipos, até 6 pedras.',
+          aliases: ['nobetan'],
+        },
+        sanmenchan: {
+          nome: 'Sanmenchan',
+          texto:
+            'Avançada: cinco números seguidos, um ryanmen colado num grupo (23456 espera 1, 4 ou 7). 3 tipos, até 11 pedras.',
+          aliases: ['sanmenchan', 'sanmen'],
+        },
+        entotsu: {
+          nome: 'Entotsu',
+          texto:
+            'Avançada: trinca encostada em dois números, mais um par (444-56 com 88 espera 4, 7 ou 8). Junta ryanmen e shanpon.',
+          aliases: ['entotsu'],
+        },
+        shanten: {
+          nome: 'Shanten',
+          texto:
+            'Quantas pedras faltam para o tenpai. Em 1-shanten falta uma, em 2-shanten faltam duas. Na prática, 3-shanten ou mais é tudo parecido: a mão ainda está longe.',
+          aliases: ['shanten', '1-shanten', '2-shanten'],
+        },
+        'shanten-perfeito': {
+          nome: 'Shanten perfeito',
+          texto:
+            '**1-shanten perfeito**: dois ryanmen e dois pares. Fica em tenpai por chi, pon ou compra, e sempre deixa escolher uma espera de dois lados. **2-shanten perfeito**: três ryanmen e três pares, que sempre podem virar um 1-shanten perfeito.',
+          aliases: ['shanten perfeito', '1-shanten perfeito', '2-shanten perfeito'],
+        },
+        ukeire: {
+          nome: 'Ukeire',
+          texto:
+            'Aceitação: as pedras que baixam o shanten e quantas delas ainda podem vir. Conta 4 de cada e tira as que você já vê na mão, nos descartes, nas chamadas e no indicador de dora.',
+          aliases: ['ukeire', 'aceitação'],
+        },
+        eficiencia: {
+          nome: 'Eficiência',
+          texto:
+            'Escolher o descarte que deixa mais ukeire. Por isso ryanmen (até 8 pedras) vale mais que kanchan ou penchan (até 4), e honras e terminais soltos saem primeiro: formam menos grupos.',
+          aliases: ['eficiência', 'eficiencia'],
         },
       },
     },

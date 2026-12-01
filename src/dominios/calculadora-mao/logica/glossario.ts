@@ -143,13 +143,31 @@ const SECOES_BASE: SecaoBase[] = [
     id: 'vitoria',
     itens: [
       { id: 'tenpai', kanji: '聴牌' },
-      { id: 'ryanmen', kanji: '両面', pedras: exemplo('34m') },
       { id: 'riichi', kanji: '立直' },
       { id: 'ippatsu', kanji: '一発' },
       { id: 'tsumo', kanji: 'ツモ' },
       { id: 'ron', kanji: 'ロン' },
       { id: 'ron-duplo', kanji: 'ダブロン', sub: true },
       { id: 'furiten', kanji: '振聴' },
+    ],
+  },
+  // Formas de espera e eficiência (o analisador de descarte usa os mesmos nomes).
+  {
+    id: 'esperas',
+    kanji: '待ち',
+    itens: [
+      { id: 'ryanmen', kanji: '両面', pedras: exemplo('34m') },
+      { id: 'kanchan', kanji: '嵌張', pedras: exemplo('57p') },
+      { id: 'penchan', kanji: '辺張', pedras: exemplo('12m') },
+      { id: 'shanpon', kanji: '双碰', pedras: exemplo('77p99m') },
+      { id: 'tanki', kanji: '単騎', pedras: exemplo('1z') },
+      { id: 'nobetan', kanji: '延べ単', sub: true, pedras: exemplo('3456s') },
+      { id: 'sanmenchan', kanji: '三面張', sub: true, pedras: exemplo('23456m') },
+      { id: 'entotsu', kanji: '煙突', sub: true, pedras: exemplo('44456m88p') },
+      { id: 'shanten', kanji: '向聴' },
+      { id: 'shanten-perfeito', sub: true, pedras: exemplo('123p789s445m67p22z') },
+      { id: 'ukeire', kanji: '受け入れ' },
+      { id: 'eficiencia', kanji: '牌効率' },
     ],
   },
   {
