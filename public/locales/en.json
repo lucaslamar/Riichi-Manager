@@ -3825,8 +3825,14 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "settings": "Settings",
+    "rankLegend": {
+      "safe": "safe or nearly: genbutsu, seen honors, suji terminals.",
+      "medium": "medium: suji, no chance, one chance, fresh honor, terminal.",
+      "danger": "dangerous (red outline): non-suji 2 to 8, the riskiest against riichi."
+    },
     "isolated": "Isolated",
-    "isolatedHint": "Your hand is {{shanten}}: no discard suggestion. These tiles help no block and are in discard order: honors, 1 and 9, 2 and 8, and last 3 to 7. On a tie, the more dangerous goes first. With someone in riichi, the safest comes first. Red outline = D, DD or DDD.",
+    "isolatedHint": "Your hand is {{shanten}}: no discard suggestion. These tiles help no block and are in discard order: honors, 1 and 9, 2 and 8, and last 3 to 7. On a tie, the more dangerous goes first. With someone in riichi, the safest comes first.",
     "farWarning": "{{count}} tile(s) drop you to {{pior}}",
     "farNoWorse": "Any discard keeps the shanten",
     "declaredRiichi": "{{jogador}} declared riichi",

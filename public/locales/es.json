@@ -3848,8 +3848,14 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "settings": "Ajustes",
+    "rankLegend": {
+      "safe": "segura o casi: genbutsu, honores ya vistos, terminales suji.",
+      "medium": "media: suji, sin chance, una chance, honor nuevo, terminal.",
+      "danger": "peligrosa (borde rojo): no suji del 2 al 8, la más arriesgada contra riichi."
+    },
     "isolated": "Aisladas",
-    "isolatedHint": "La mano está en {{shanten}}: sin recomendación de descarte. Estas fichas no ayudan a ningún bloque y están en orden de descarte: honores, 1 y 9, 2 y 8, y al final 3 a 7. En empate, sale primero la más peligrosa. Con alguien en riichi, la más segura va primero. Borde rojo = D, DD o DDD.",
+    "isolatedHint": "La mano está en {{shanten}}: sin recomendación de descarte. Estas fichas no ayudan a ningún bloque y están en orden de descarte: honores, 1 y 9, 2 y 8, y al final 3 a 7. En empate, sale primero la más peligrosa. Con alguien en riichi, la más segura va primero.",
     "farWarning": "{{count}} ficha(s) empeoran a {{pior}}",
     "farNoWorse": "Cualquier descarte mantiene el shanten",
     "declaredRiichi": "{{jogador}} declaró riichi",

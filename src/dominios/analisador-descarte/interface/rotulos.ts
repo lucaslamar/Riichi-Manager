@@ -8,3 +8,6 @@ export function rotuloShanten(traduzir: Traduzir, shanten: number, perfeito = fa
   if (shanten <= 0) return traduzir('discardAnalyzer.tenpai')
   return traduzir(perfeito ? 'discardAnalyzer.perfectShanten' : 'discardAnalyzer.shanten', { n: shanten })
 }
+
+/** Cor de todo botão aberto na folha: o rosa dos indicadores de dora. */
+export const COR_ATIVA = 'var(--cor-destaque, #be185d)'

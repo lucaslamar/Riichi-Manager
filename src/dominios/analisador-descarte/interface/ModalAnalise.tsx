@@ -5,7 +5,10 @@ import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
 import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import type { Acao } from '@/dominios/calculadora-mao/logica/tipos'
-import { nomePedraAcessivel, proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/constantes'
+import {
+  nomePedraAcessivel,
+  proximaDoraIndicada,
+} from '@/dominios/calculadora-mao/interface/constantes'
 import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import { BotaoToggle } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/Botoes'
 import { IndicadoresDora } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/IndicadoresDora'
@@ -13,15 +16,42 @@ import type { AlvoYaku, Prioridade } from '../logica/tipos'
 import { DescartesJogadores } from './DescartesJogadores'
 import { PedrasIsoladas } from './AvisoShantenLonge'
 import { ListaOpcoesDescarte } from './ListaOpcoesDescarte'
-import { rotuloShanten } from './rotulos'
+import { COR_ATIVA, rotuloShanten } from './rotulos'
 import type { EstadoAnaliseDescarte } from './useAnaliseDescarte'
 import type { Jogador } from '../logica'
 import './analisador.css'
 
-const ALVOS: AlvoYaku[] = ['eficiencia', 'honitsu', 'chinitsu', 'tanyao', 'chiitoitsu', 'toitoi', 'yakuhai', 'sanshoku', 'ittsu']
+const ALVOS: AlvoYaku[] = [
+  'eficiencia',
+  'honitsu',
+  'chinitsu',
+  'tanyao',
+  'chiitoitsu',
+  'toitoi',
+  'yakuhai',
+  'sanshoku',
+  'ittsu',
+]
 const PRIORIDADES: Prioridade[] = ['velocidade', 'valor']
 
 const ACAO_DORA: Acao = { tipo: 'dora' }
+/** O que querem dizer os ranques de segurança (Riichi Book 1, tabela 6.4). */
+function LegendaRanques() {
+  const { t } = useI18n()
+  return (
+    <ul className="legenda-ranques">
+      <li>
+        <strong>100%, AAA a A</strong> {t('discardAnalyzer.rankLegend.safe')}
+      </li>
+      <li>
+        <strong>BBB a B, CC, C</strong> {t('discardAnalyzer.rankLegend.medium')}
+      </li>
+      <li className="perigosa">
+        <strong>DDD, DD, D</strong> {t('discardAnalyzer.rankLegend.danger')}
+      </li>
+    </ul>
+  )
+}
 
 interface PropsModalAnalise {
   mao: Mao
@@ -32,15 +62,27 @@ interface PropsModalAnalise {
   podeSelecionarPedra: (pedra: string) => boolean
 }
 
-export function ModalAnalise({ mao, configuracao, atualizarMao, podeSelecionarPedra, analise }: PropsModalAnalise) {
+export function ModalAnalise({
+  mao,
+  configuracao,
+  atualizarMao,
+  podeSelecionarPedra,
+  analise,
+}: PropsModalAnalise) {
   const { t } = useI18n()
   const { resultado, alvo, setAlvo, prioridade, setPrioridade, setAberta } = analise
   const fechar = () => setAberta(false)
   const comparacao = resultado?.comparacaoAlvo
   const [editandoDora, setEditandoDora] = useState(false)
-  const dorasReais = new Set(mao.dora.map((indicador) => proximaDoraIndicada(indicador, !!mao.sanma).replace(/^0/, '5')))
+  const dorasReais = new Set(
+    mao.dora.map((indicador) => proximaDoraIndicada(indicador, !!mao.sanma).replace(/^0/, '5')),
+  )
   const alternarRiichi = (quem: Jogador) =>
-    analise.setEmRiichi(analise.emRiichi.includes(quem) ? analise.emRiichi.filter((outro) => outro !== quem) : [...analise.emRiichi, quem])
+    analise.setEmRiichi(
+      analise.emRiichi.includes(quem)
+        ? analise.emRiichi.filter((outro) => outro !== quem)
+        : [...analise.emRiichi, quem],
+    )
 
   return (
     <Modal
@@ -56,90 +98,110 @@ export function ModalAnalise({ mao, configuracao, atualizarMao, podeSelecionarPe
       }
     >
       {analise.longe && (
-        <>
-          <h4 className="analise-subtitulo analise-subtitulo-topo">{t('discardAnalyzer.isolated')}</h4>
-          <p className="analise-motivo">{t('discardAnalyzer.isolatedHint', { shanten: rotuloShanten(t, analise.longe.shanten) })}</p>
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
+          <p className="analise-motivo">
+            {t('discardAnalyzer.isolatedHint', {
+              shanten: rotuloShanten(t, analise.longe.shanten),
+            })}
+          </p>
           <PedrasIsoladas isoladas={analise.longe.isoladas} />
-        </>
+          <LegendaRanques />
+        </section>
       )}
-      <div className="analise-controles">
-        <label className="analise-campo">
-          <span>{t('discardAnalyzer.target')}</span>
-          <select value={alvo} onChange={(evento) => setAlvo(evento.target.value as AlvoYaku)}>
-            {ALVOS.map((opcao) => (
-              <option key={opcao} value={opcao}>
-                {t(`discardAnalyzer.targets.${opcao}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="analise-campo" role="radiogroup" aria-label={t('discardAnalyzer.priority')}>
-          <span>{t('discardAnalyzer.priority')}</span>
-          <div className="analise-segmentado">
-            {PRIORIDADES.map((opcao) => (
-              <button
-                key={opcao}
-                type="button"
-                role="radio"
-                aria-checked={prioridade === opcao}
-                className={prioridade === opcao ? 'ativo' : ''}
-                onClick={() => setPrioridade(opcao)}
-              >
-                {t(opcao === 'velocidade' ? 'discardAnalyzer.speed' : 'discardAnalyzer.value')}
-              </button>
-            ))}
+
+      <section className="analise-secao">
+        <h4 className="analise-subtitulo">{t('discardAnalyzer.settings')}</h4>
+        <div className="analise-controles">
+          <label className="analise-campo">
+            <span>{t('discardAnalyzer.target')}</span>
+            <select value={alvo} onChange={(evento) => setAlvo(evento.target.value as AlvoYaku)}>
+              {ALVOS.map((opcao) => (
+                <option key={opcao} value={opcao}>
+                  {t(`discardAnalyzer.targets.${opcao}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div
+            className="analise-campo"
+            role="radiogroup"
+            aria-label={t('discardAnalyzer.priority')}
+          >
+            <span>{t('discardAnalyzer.priority')}</span>
+            <div className="analise-segmentado">
+              {PRIORIDADES.map((opcao) => (
+                <button
+                  key={opcao}
+                  type="button"
+                  role="radio"
+                  aria-checked={prioridade === opcao}
+                  className={prioridade === opcao ? 'ativo' : ''}
+                  onClick={() => setPrioridade(opcao)}
+                >
+                  {t(opcao === 'velocidade' ? 'discardAnalyzer.speed' : 'discardAnalyzer.value')}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <section className="descartes-finalizacao analise-dora">
-        <BotaoToggle
-          rotulo={`${t('calculator.doraIndicators')} (${mao.dora.length})`}
-          ativo={editandoDora}
-          corAtiva="var(--cor-texto, #111827)"
-          desabilitado={false}
-          aoClicar={() => setEditandoDora(!editandoDora)}
-        />
-        {editandoDora && (
-          <div className="painel-contextual-finalizacao">
-            <TecladoContextual
-              acaoPendente={ACAO_DORA}
-              configuracao={configuracao}
-              dorasReais={dorasReais}
-              podeSelecionarPedra={(pedra) => mao.dora.length < 10 && podeSelecionarPedra(pedra)}
-              aoAdicionarPedra={(pedra) =>
+      <section className="analise-secao">
+        <h4 className="analise-subtitulo">{t('discardAnalyzer.dora')}</h4>
+        <div className="descartes-finalizacao analise-dora">
+          <BotaoToggle
+            rotulo={`${t('calculator.doraIndicators')} (${mao.dora.length})`}
+            ativo={editandoDora}
+            corAtiva={COR_ATIVA}
+            desabilitado={false}
+            aoClicar={() => setEditandoDora(!editandoDora)}
+          />
+          {editandoDora && (
+            <div className="painel-contextual-finalizacao">
+              <TecladoContextual
+                acaoPendente={ACAO_DORA}
+                configuracao={configuracao}
+                dorasReais={dorasReais}
+                podeSelecionarPedra={(pedra) => mao.dora.length < 10 && podeSelecionarPedra(pedra)}
+                aoAdicionarPedra={(pedra) =>
+                  atualizarMao((rascunho) => {
+                    rascunho.dora.push(pedra)
+                  })
+                }
+              />
+            </div>
+          )}
+          {editandoDora && (
+            <IndicadoresDora
+              mao={mao}
+              atualizarMao={atualizarMao}
+              tipo="dora"
+              aoLimparIndicadores={() =>
                 atualizarMao((rascunho) => {
-                  rascunho.dora.push(pedra)
+                  rascunho.dora = []
                 })
               }
             />
-          </div>
-        )}
-        <IndicadoresDora
-          mao={mao}
-          atualizarMao={atualizarMao}
-          tipo="dora"
-          aoLimparIndicadores={() =>
-            atualizarMao((rascunho) => {
-              rascunho.dora = []
-            })
-          }
+          )}
+        </div>
+      </section>
+
+      <section className="analise-secao">
+        <h4 className="analise-subtitulo">{t('discardAnalyzer.discards')}</h4>
+        <DescartesJogadores
+          configuracao={configuracao}
+          proprios={mao.descartes}
+          oponentes={analise.descartesOponentes}
+          aoMudar={analise.setDescartesOponentes}
+          emRiichi={analise.emRiichi}
+          aoAlternarRiichi={alternarRiichi}
+          sanma={!!mao.sanma}
         />
       </section>
 
-      <h4 className="analise-subtitulo">{t('discardAnalyzer.discards')}</h4>
-      <DescartesJogadores
-        configuracao={configuracao}
-        proprios={mao.descartes}
-        oponentes={analise.descartesOponentes}
-        aoMudar={analise.setDescartesOponentes}
-        emRiichi={analise.emRiichi}
-        aoAlternarRiichi={alternarRiichi}
-        sanma={!!mao.sanma}
-      />
-
       {resultado && (
-        <>
+        <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>
           {comparacao && (
             <p className="analise-comparacao">
@@ -159,13 +221,20 @@ export function ModalAnalise({ mao, configuracao, atualizarMao, podeSelecionarPe
           {analise.defesa && (
             <p className={`analise-defesa ${analise.defesa}`}>
               <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
-              {t(`discardAnalyzer.defense.${analise.defesa}`, { tile: nomePedraAcessivel(resultado.opcoes[0].pedra) })}
+              {t(`discardAnalyzer.defense.${analise.defesa}`, {
+                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
+              })}
             </p>
           )}
           {analise.conselhoRiichi && (
             <p className={`analise-riichi ${analise.conselhoRiichi.riichi ? 'sim' : 'nao'}`}>
-              <strong>{t(analise.conselhoRiichi.riichi ? 'discardAnalyzer.riichiYes' : 'discardAnalyzer.riichiNo')}</strong>
-              {' '}
+              <strong>
+                {t(
+                  analise.conselhoRiichi.riichi
+                    ? 'discardAnalyzer.riichiYes'
+                    : 'discardAnalyzer.riichiNo',
+                )}
+              </strong>{' '}
               {t(`discardAnalyzer.riichiReasons.${analise.conselhoRiichi.motivo}`)}
             </p>
           )}
@@ -179,7 +248,8 @@ export function ModalAnalise({ mao, configuracao, atualizarMao, podeSelecionarPe
             </p>
           )}
           <ListaOpcoesDescarte opcoes={resultado.opcoes} />
-        </>
+          <LegendaRanques />
+        </section>
       )}
       <p className="analise-nota">
         <i className="fas fa-circle-info" aria-hidden="true" /> {t('discardAnalyzer.note')}

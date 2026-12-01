@@ -3825,8 +3825,14 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "settings": "Ajustes",
+    "rankLegend": {
+      "safe": "segura ou quase: genbutsu, honras já vistas, terminais suji.",
+      "medium": "média: suji, sem chance, uma chance, honra nova, terminal.",
+      "danger": "perigosa (contorno vermelho): não-suji do 2 ao 8, a mais arriscada contra riichi."
+    },
     "isolated": "Isoladas",
-    "isolatedHint": "A mão está em {{shanten}}: sem recomendação de descarte. Estas pedras não ajudam nenhum bloco e estão na ordem de descarte: honras, 1 e 9, 2 e 8, e por último 3 a 7. No empate, a mais perigosa sai primeiro. Com alguém em riichi, a mais segura vem primeiro. Contorno vermelho = D, DD ou DDD.",
+    "isolatedHint": "A mão está em {{shanten}}: sem recomendação de descarte. Estas pedras não ajudam nenhum bloco e estão na ordem de descarte: honras, 1 e 9, 2 e 8, e por último 3 a 7. No empate, a mais perigosa sai primeiro. Com alguém em riichi, a mais segura vem primeiro.",
     "farWarning": "{{count}} pedra(s) pioram para {{pior}}",
     "farNoWorse": "Qualquer descarte mantém o shanten",
     "declaredRiichi": "{{jogador}} declarou riichi",

@@ -8,6 +8,7 @@ import type { Acao } from '@/dominios/calculadora-mao/logica/tipos'
 import { TecladoContextual } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/TecladoContextual'
 import type { Jogador } from '../logica'
 import type { Pedra } from '../logica/tipos'
+import { COR_ATIVA } from './rotulos'
 import type { DescartesOponentes, Oponente } from './useAnaliseDescarte'
 
 const OPONENTES: Oponente[] = ['shimocha', 'toimen', 'kamicha', 'mesa']
@@ -101,7 +102,7 @@ export function DescartesJogadores({ configuracao, proprios, oponentes, aoMudar,
               <BotaoToggle
                 rotulo={`${nome} (${descartes.length})`}
                 ativo={aberto === quem}
-                corAtiva="var(--cor-texto, #111827)"
+                corAtiva={COR_ATIVA}
                 desabilitado={false}
                 aoClicar={() => setAberto(aberto === quem ? null : quem)}
               />

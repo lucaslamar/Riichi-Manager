@@ -3925,8 +3925,14 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "settings": "Nustatymai",
+    "rankLegend": {
+      "safe": "saugus ar beveik: genbutsu, matyti garbės akmenys, suji terminalai.",
+      "medium": "vidutinis: suji, jokios galimybės, viena galimybė, naujas garbės akmuo, terminalas.",
+      "danger": "pavojingas (raudonas kontūras): ne suji nuo 2 iki 8, rizikingiausias prieš riichi."
+    },
     "isolated": "Pavieniai",
-    "isolatedHint": "Ranka yra {{shanten}}: išmetimo nesiūloma. Šie akmenys nepadeda jokiam blokui ir surikiuoti išmetimo tvarka: garbės, 1 ir 9, 2 ir 8, galiausiai 3–7. Lygiu atveju pirmas pavojingesnis. Jei kas nors paskelbė riichi, pirmas saugiausias. Raudonas kontūras = D, DD arba DDD.",
+    "isolatedHint": "Ranka yra {{shanten}}: išmetimo nesiūloma. Šie akmenys nepadeda jokiam blokui ir surikiuoti išmetimo tvarka: garbės, 1 ir 9, 2 ir 8, galiausiai 3–7. Lygiu atveju pirmas pavojingesnis. Jei kas nors paskelbė riichi, pirmas saugiausias.",
     "farWarning": "{{count}} akmuo(-enys) pablogina iki {{pior}}",
     "farNoWorse": "Bet koks išmetimas išlaiko shanten",
     "declaredRiichi": "{{jogador}} paskelbė riichi",

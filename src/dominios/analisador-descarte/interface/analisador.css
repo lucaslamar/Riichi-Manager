@@ -199,9 +199,10 @@
   font-weight: 600;
 }
 
-.analise-campo select {
-  min-height: 44px;
+.analise-campo select,
+.analise-segmentado {
   flex: 1;
+  min-height: 44px;
 }
 
 .analise-segmentado {
@@ -212,6 +213,7 @@
 }
 
 .analise-segmentado button {
+  flex: 1;
   min-height: 44px;
   padding: 0 14px;
   border: none;
@@ -229,8 +231,28 @@
   margin: 16px 0 8px;
 }
 
-.analise-subtitulo-topo {
+.analise-secao + .analise-secao {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--cor-borda, #d9e2ec);
+}
+
+.analise-secao:first-child > .analise-subtitulo {
   margin-top: 0;
+}
+
+.legenda-ranques {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--texto-apoio, #52606d);
+}
+
+.legenda-ranques .perigosa strong {
+  color: var(--cor-perigo, #c62828);
 }
 
 .descartes-jogadores {
