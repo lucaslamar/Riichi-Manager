@@ -249,3 +249,16 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Carimbo das mãos grandes (pedido do usuário em 26/11/2026): Mangan, Haneman, Baiman, Sanbaiman, Yakuman (também os múltiplos) e Kazoe Yakuman ganham um carimbo de borracha na prévia e na imagem, com o han/fu da mão (ou quantos yakuman). Abaixo de Mangan não há selo. O MCR não tem esses patamares, então não tem carimbo.
 - Dica do Link: aparece só nas 3 primeiras vezes que a pessoa abre o Compartilhar a mão, e nunca na imagem.
 - Formato da imagem (pedido do usuário em 26/11/2026): sempre Story, 1080×1920, em qualquer orientação do celular. A imagem 1920×1080 e o botão Deitada foram tirados. A foto nunca é cortada nem coberta, na tela e na imagem.
+
+## Analisador de descarte (pedido do usuário em 01/12/2026)
+
+- Shanten: −1 completa, 0 tenpai, n = n-shanten. Vale o menor entre a forma padrão (4 grupos + par, cada meld é um grupo pronto), Chiitoitsu e Kokushi, os dois últimos só com a mão fechada (kan fechado conta como meld).
+- n-shanten perfeito (Riichi Book 1, cap. 1, pedido do usuário): 1-shanten perfeito é o 1-shanten em que toda compra útil deixa escolher uma espera de dois lados ou mais e a mão também avança por pon (dois pares). 2-shanten perfeito é o 2-shanten em que toda compra útil pode virar um 1-shanten perfeito e que aceita pon. Só a forma padrão, não Chiitoitsu. Aparece na linha de status e na lista ("1-shanten perfeito").
+- Forma da espera no tenpai: cada pedra que completa recebe a melhor forma em que entra (ryanmen > shanpon > kanchan > penchan > tanki). Três tipos ou mais é Múltipla (sanmenchan, nobetan longo, entotsu). Com dois, ryanmen se algum for ryanmen, shanpon se os dois forem, senão Múltipla.
+- Ukeire: pedras que baixam o shanten, com restantes = 4 − cópias visíveis. Visíveis: a mão, os próprios melds, os indicadores de dora, os próprios descartes e os descartes e chamadas dos outros jogadores. A pedra descartada conta como visível (vai para o rio).
+- Ordem dos descartes: menor shanten, mais ukeire, melhor espera um passo à frente (no tenpai, ryanmen ou múltipla; em 1-shanten, a parte das compras úteis que leva a espera boa), mais pedras de melhoria (não baixam o shanten mas aumentam o ukeire; só em tenpai e 1-shanten, entre empatadas do topo) e, por fim, guardar dora, aka dora e pares de valor.
+- Prioridade Valor: cada dora, aka ou par de valor descartado pesa como 4 pedras de ukeire a menos. Velocidade usa o valor só no último desempate.
+- Alvos (Mirar em): Eficiência (padrão), Hon'itsu, Chin'itsu, Tan'yao, Chiitoitsu, Toitoi e Yakuhai. Pedras que não servem ao alvo são peso morto, e o shanten nunca fica abaixo de quantas delas ainda precisam ser trocadas. Hon'itsu e Chin'itsu escolhem o melhor naipe. Alvo impossível (Chiitoitsu aberto, meld de outro naipe, chi no Toitoi) mostra "impossível". Com alvo, a folha compara: "Eficiência: 1-shanten · Hon'itsu (Sou): 4-shanten".
+- Yakuhai: dragões, vento da rodada e vento do assento.
+- Avisos: furiten (a espera do tenpai está nos próprios descartes), tenpai sem yaku (mão aberta, pela calculadora: só vence com Haitei, Houtei, Rinshan ou Chankan) e descarta dora.
+- Limite dito na tela: a sugestão considera eficiência e valor, não defesa. Sanma: 2m a 8m nunca entram no ukeire, e não há Toimen.

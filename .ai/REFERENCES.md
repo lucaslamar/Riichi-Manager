@@ -44,3 +44,7 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 - [Human Interface Guidelines da Apple](https://developer.apple.com/design/human-interface-guidelines), páginas Layout, Accessibility, Designing for iPadOS e Designing for macOS: ação principal à vista, alvos de 44px no toque e 28px no mouse, mais conteúdo e menos rolagem em tela grande.
 - Riichi Wiki, yakuman local Nanboku sensou (American Civil War): inspirou o Aniversário do Cerrado, com a data e a região formadas pelas pedras.
 - Tela de entrada dividida (ilustração com bolinhas de página à esquerda e cartão com o formulário num painel colorido à direita), mostrada pelo usuário em 26/11/2026: inspirou a prévia do Compartilhar a mão com o celular deitado. Aproveitado: a divisão em duas metades, o painel de cor do app e as ações num cartão com nome escrito. Substituída em 26/11/2026 pela imagem com o trilho fino de ícones, a pedido do usuário.
+
+## Analisador de descarte
+
+- **Riichi Book 1, cap. 1** (Daina Chiba, edição brasileira, CC BY-NC 3.0, já creditado no app): ideia do n-shanten perfeito, da hierarquia ryanmen > kanchan > penchan e de dividir as mãos em tenpai, 1-shanten, 2-shanten e 3-shanten ou mais. Os textos e as mãos de exemplo do app foram escritos do zero. Mãos do livro aparecem só nos testes, para conferir a conta.

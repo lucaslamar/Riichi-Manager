@@ -76,3 +76,7 @@ Briefing do usuário de 29/11/2026. Os layouts de desktop valem com `(min-width:
 
 - Painel lateral sticky: coluna de 360px à direita, `position: sticky; top: 24px`. O painel envolve o rodapé que já existe, e abaixo de 1024px fica com `display: contents`, então o celular segue igual. O que só existe no PC entra com `useMediaQuery` (nada de duplicar `id` ou controle).
 - Relógio LCD (`torneio/interface/componentes/RelogioLcd.tsx`): um componente só, com as variantes normal, mini e tela cheia, e o tempo sempre derivado de `iniciadoEm` (logica/relogio.ts), nunca acumulado em `setInterval`. Cores pelos tokens `--lcd-*` dos dois temas. No PC o visor inicia e pausa. No celular o toque no visor abre a tela cheia (com Wake Lock por `manterTelaAcesa`, fechar por X, Esc ou deslize para baixo) e o ▶ é um botão próprio. A mini (44px, abaixo do cabeçalho preso) aparece quando o visor sai da tela, por IntersectionObserver. Últimos 5 min em tom de alerta. No zero, alarme e vibração uma vez e "Tempo esgotado". O +5 mostra "+5:00" por 1,2 s. `role="timer"` e `aria-live` só a cada minuto e nos últimos 10 s.
+
+## Módulos fechados
+
+- Funcionalidade nova consome módulo fechado (como a Calculadora de Mão) só para ler, por uma camada fina: props opcionais, um hook do domínio novo e estilo no CSS do domínio novo. Se precisar mudar estado, cálculo ou layout do módulo fechado, pare e pergunte ao usuário.

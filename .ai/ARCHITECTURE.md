@@ -26,7 +26,7 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 
 ## Modo de jogo (desde a 7.0.0)
 
-- A versão atual é a 7.13.0 (revisão do Aprender a jogar e do Guia de bolso do Riichi). A 7.12.0 trouxe o compartilhar a mão em imagem para os Stories. O modo de jogo global entrou na 7.0.0. A versão exibida e a do backup vêm do `package.json` (`__VERSAO_APP__` no `vite.config.ts`).
+- A versão atual é a 7.16.0 (analisador de descarte). A 7.13.0 trouxe a revisão do Aprender a jogar e do Guia de bolso do Riichi. A 7.12.0 trouxe o compartilhar a mão em imagem para os Stories. O modo de jogo global entrou na 7.0.0. A versão exibida e a do backup vêm do `package.json` (`__VERSAO_APP__` no `vite.config.ts`).
 - `src/compartilhado/modo-jogo`: `ModoJogo` é `'riichi' | 'mcr'`, com padrão `'riichi'`. O `ModoJogoProvider` envolve o app em `src/main.tsx`, abaixo do `PreferenciasProvider`, e grava o modo em `localStorage` na chave `rm.modoJogo`. `useModoJogo()` devolve `modo`, `setModo` e `isChines`. O provider também põe `data-modo` no `<html>` e atualiza o `document.title`. `maoEmAndamento.ts` avisa ao cartão de modo se a calculadora chinesa tem pedras.
 - `src/compartilhado/marca/nome-app.ts`: o nome exibido é Riichi Manager no modo Riichi e Mahjong Manager no Chinês. Repositório, `base`, manifesto, ícones e chaves de armazenamento não mudam.
 - `src/compartilhado/interface/layout/navegacao.ts`: `navegacaoDoModo(modo)` devolve páginas, itens e ordem do carrossel. No Riichi devolve as listas originais, sem mudança. No MCR ficam ocultas a Han e Fu e as Partidas, e entra a tela `placarMcr`, que só existe no MCR. A barra do MCR tem duas páginas: Calculadora, Centerpiece, Placar e Ranking, e depois Sorteador e Tutorial. O `CenterpieceSimples` é o mesmo componente, com a chave `riichi-manager-centerpiece-simples-mcr`. A Calculadora de Mão continua no mesmo lugar e, no App, mostra a calculadora chinesa. O Tutorial é o mesmo `GuiaAprender`, com o conteúdo do modo. Ao trocar de modo numa tela que não existe no outro, o App volta para a Calculadora.
@@ -93,3 +93,14 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 - Plataforma: `adaptadores/camera.ts` (getUserMedia, quadro, galeria com EXIF) e `adaptadores/arquivo.ts` (`salvarArquivo` para a folha do sistema e `baixarArquivo`). No React Native, trocar só os adaptadores e o desenho.
 - O fluxo abre por portal no `body`, acima do Resultado, e entra na pilha de camadas: o Esc fecha o fluxo, não o Resultado.
 - `PaginaFinalizacaoMao` muda o resultado de coluna com o celular deitado. Para não desmontar o `ResultadoMaoCalculada` (o Resultado aberto e a foto do Compartilhar ficam nele), ele é desenhado por portal numa caixa fixa (`display: contents`) e só a caixa é movida entre os dois lugares. Não troque isso por renderização condicional nos dois lugares: girar a tela fecharia o Resultado.
+
+## Analisador de descarte (7.16.0)
+
+- `src/dominios/analisador-descarte`: domínio novo, com `logica` pura (sem React) e `interface`. A lógica conta as pedras num vetor de 34 posições (0–8 Man, 9–17 Pin, 18–26 Sou, 27–33 honras).
+  - `shanten.ts`: forma padrão por divisão em blocos com cache por naipe e por mão, mais Chiitoitsu e Kokushi (só com a mão fechada). Cada meld conta como um grupo pronto.
+  - `esperas.ts`: pedras que completam a mão e a forma da espera (ryanmen, kanchan, penchan, shanpon, tanki ou múltipla).
+  - `alvos.ts`: shanten mirando num yaku. `ukeire.ts`: pedras úteis, n-shanten perfeito e a melhor espera um passo à frente. `ranking.ts`: `analisarDescartes`, a porta de entrada.
+- Integração com a Calculadora de Mão só de leitura: `ConstrutorMao` chama `useAnaliseDescarte(mao, configuracao, ativo)` e passa ao `MaoAtual` três props opcionais (`indiceRecomendado`, `botaoAnalise`, `linhaAnalise`), e o `PedraMao` ganhou `destaqueRecomendado`. Nada do estado, do cálculo, do furiten ou do layout da calculadora mudou. Só aparece no modo Riichi, na montagem, com 14 pedras e sem ação ou notação pela metade.
+- Estado: mão, melds, indicadores de dora, ventos e descartes próprios vêm da `Mao` da calculadora, sem cópia. Alvo, prioridade e os descartes de Shimocha, Toimen e Kamicha são estado só do analisador (somem ao sair da calculadora). O "Editar dora" fecha a folha e liga a ação de dora da própria calculadora.
+- O aviso de tenpai sem yaku usa `calcularEsperasPossiveis` da calculadora, sem alterá-la, só nas 5 primeiras opções de mão aberta.
+- Testes: `npm run test:analisador` (`scripts/verificar-analisador-descarte.ts`), seguindo o padrão `scripts/verificar-*.ts` do projeto em vez de `__tests__`.
