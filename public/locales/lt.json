@@ -3929,6 +3929,22 @@
     "coverCredit": "Viršelis paimtas iš pirmojo brazilų leidimo, nurodant autorius ir ne komerciniais tikslais, kaip reikalauja licencija."
   },
   "discardAnalyzer": {
+    "tie": "Lygu",
+    "details": "Išsamiau",
+    "explainTieDecided": "Kodėl geriausias priekyje: {{motivo}}.",
+    "diffWait": "Laukimas",
+    "diffPerfect": "Tobulas",
+    "diffTileValue": "Išmetamas akmuo",
+    "diffSafety": "Saugumas",
+    "diffTiles": "Tik {{tileEste}} priima: {{este}}. Tik {{tileOutro}} priima: {{outro}}.",
+    "yes": "Taip",
+    "no": "Ne",
+    "tileValue": {
+      "honra": "garbės",
+      "terminal": "1 arba 9",
+      "doisOito": "2 arba 8",
+      "meio": "vidurinis (3–7)"
+    },
     "allDiscards": "Visi išmetimai",
     "allDiscardsHint": "Kaip efektyvumo svetainėse: kiekvienas išmetimas, padedantys akmenys ir kiek jų liko. Palieskite eilutę, kad pamatytumėte paaiškinimą.",
     "explainTitle": "Išmesti {{tile}}",

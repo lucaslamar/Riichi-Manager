@@ -3,21 +3,90 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
+import { indicePedra, valorDaPedra } from '../logica'
 import type { MotivoDescarte, OpcaoDescarte } from '../logica/tipos'
 import { rotuloShanten } from './rotulos'
 
-const listaDeNomes = (pedras: string[]) => pedras.map((pedra) => nomePedraAcessivel(pedra)).join(', ')
+const listaDeNomes = (pedras: string[]) =>
+  pedras.map((pedra) => nomePedraAcessivel(pedra)).join(', ')
+
+const CHAVES_VALOR = ['honra', 'terminal', 'doisOito', 'meio'] as const
+
+/** O que muda entre dois descartes que aceitam o mesmo número de pedras. */
+function DiferencasEmpate({ opcao, melhor }: { opcao: OpcaoDescarte; melhor: OpcaoDescarte }) {
+  const { t } = useI18n()
+  const espera = (alvo: OpcaoDescarte) =>
+    alvo.espera
+      ? t(`discardAnalyzer.forms.${alvo.espera.forma}`)
+      : alvo.melhorEsperaPossivel
+        ? t(`discardAnalyzer.forms.${alvo.melhorEsperaPossivel}`)
+        : '—'
+  const valor = (alvo: OpcaoDescarte) =>
+    t(`discardAnalyzer.tileValue.${CHAVES_VALOR[valorDaPedra(indicePedra(alvo.pedra))]}`)
+  const seguranca = (alvo: OpcaoDescarte) => {
+    const ranques = Object.values(alvo.seguranca ?? {}).map((item) => item?.ranque)
+    return ranques.length > 0 ? ranques.join(' / ') : '—'
+  }
+  const uteis = (alvo: OpcaoDescarte) => new Set(alvo.ukeire.map((pedra) => pedra.pedra))
+  const soEste = [...uteis(opcao)].filter((pedra) => !uteis(melhor).has(pedra))
+  const soMelhor = [...uteis(melhor)].filter((pedra) => !uteis(opcao).has(pedra))
+  const linhas = [
+    { rotulo: t('discardAnalyzer.diffWait'), este: espera(opcao), outro: espera(melhor) },
+    {
+      rotulo: t('discardAnalyzer.diffPerfect'),
+      este: t(opcao.perfeito ? 'discardAnalyzer.yes' : 'discardAnalyzer.no'),
+      outro: t(melhor.perfeito ? 'discardAnalyzer.yes' : 'discardAnalyzer.no'),
+    },
+    { rotulo: t('discardAnalyzer.diffTileValue'), este: valor(opcao), outro: valor(melhor) },
+    { rotulo: t('discardAnalyzer.diffSafety'), este: seguranca(opcao), outro: seguranca(melhor) },
+  ]
+  return (
+    <div className="diferencas-empate">
+      <table>
+        <thead>
+          <tr>
+            <th />
+            <th>{nomePedraAcessivel(opcao.pedra)}</th>
+            <th>{nomePedraAcessivel(melhor.pedra)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((linha) => (
+            <tr key={linha.rotulo} className={linha.este !== linha.outro ? 'diferente' : ''}>
+              <th scope="row">{linha.rotulo}</th>
+              <td>{linha.este}</td>
+              <td>{linha.outro}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {(soEste.length > 0 || soMelhor.length > 0) && (
+        <p>
+          {t('discardAnalyzer.diffTiles', {
+            este: soEste.length > 0 ? listaDeNomes(soEste) : '—',
+            outro: soMelhor.length > 0 ? listaDeNomes(soMelhor) : '—',
+            tileEste: nomePedraAcessivel(opcao.pedra),
+            tileOutro: nomePedraAcessivel(melhor.pedra),
+          })}
+        </p>
+      )}
+    </div>
+  )
+}
 
 /** Explicação em texto de um descarte, comparada com o melhor (como nos sites de eficiência). */
-function ExplicacaoDescarte({
+export function ExplicacaoDescarte({
   opcao,
   melhor,
   motivo,
+  segunda,
   aoFechar,
 }: {
   opcao: OpcaoDescarte
   melhor: OpcaoDescarte
   motivo?: MotivoDescarte
+  /** A segunda opção: o motivo diz por que o melhor ganhou dela. */
+  segunda?: OpcaoDescarte
   aoFechar: () => void
 }) {
   const { t } = useI18n()
@@ -34,8 +103,16 @@ function ExplicacaoDescarte({
       className="modal-explicacao-descarte"
     >
       <div className="explicacao-descarte">
-        <p>{t('discardAnalyzer.explainIntro', { tile: nomePedraAcessivel(opcao.pedra), estado, count: opcao.totalUkeire })}</p>
-        {uteis.length > 0 && <p>{t('discardAnalyzer.explainTiles', { lista: listaDeNomes(uteis) })}</p>}
+        <p>
+          {t('discardAnalyzer.explainIntro', {
+            tile: nomePedraAcessivel(opcao.pedra),
+            estado,
+            count: opcao.totalUkeire,
+          })}
+        </p>
+        {uteis.length > 0 && (
+          <p>{t('discardAnalyzer.explainTiles', { lista: listaDeNomes(uteis) })}</p>
+        )}
         {opcao.espera && (
           <p>
             {t('discardAnalyzer.explainWait', {
@@ -45,12 +122,24 @@ function ExplicacaoDescarte({
           </p>
         )}
         {!opcao.espera && opcao.melhorEsperaPossivel && (
-          <p>{t('discardAnalyzer.explainWaitAhead', { forma: t(`discardAnalyzer.forms.${opcao.melhorEsperaPossivel}`) })}</p>
+          <p>
+            {t('discardAnalyzer.explainWaitAhead', {
+              forma: t(`discardAnalyzer.forms.${opcao.melhorEsperaPossivel}`),
+            })}
+          </p>
         )}
         {ehMelhor ? (
           <p className="explicacao-destaque">
             {t('discardAnalyzer.explainIsBest')}
-            {motivo && <> {t('discardAnalyzer.why', { tile: nomePedraAcessivel(opcao.pedra), motivo: t(`discardAnalyzer.reasons.${motivo}`) })}</>}
+            {motivo && (
+              <>
+                {' '}
+                {t('discardAnalyzer.why', {
+                  tile: nomePedraAcessivel(opcao.pedra),
+                  motivo: t(`discardAnalyzer.reasons.${motivo}`),
+                })}
+              </>
+            )}
           </p>
         ) : opcao.shanten > melhor.shanten ? (
           <p className="explicacao-destaque">
@@ -68,7 +157,19 @@ function ExplicacaoDescarte({
             })}
           </p>
         ) : (
-          <p className="explicacao-destaque">{t('discardAnalyzer.explainTie', { tile: nomePedraAcessivel(melhor.pedra) })}</p>
+          <>
+            <p className="explicacao-destaque">
+              {t('discardAnalyzer.explainTie', { tile: nomePedraAcessivel(melhor.pedra) })}
+            </p>
+            <DiferencasEmpate opcao={opcao} melhor={melhor} />
+            {opcao === segunda && motivo && (
+              <p>
+                {t('discardAnalyzer.explainTieDecided', {
+                  motivo: t(`discardAnalyzer.reasons.${motivo}`),
+                })}
+              </p>
+            )}
+          </>
         )}
       </div>
     </Modal>
@@ -80,7 +181,13 @@ function ExplicacaoDescarte({
  * que ajudam e quantas restam, agrupados por shanten. Tocar numa linha abre a
  * explicação em texto.
  */
-export function TabelaDescartes({ opcoes, motivo }: { opcoes: OpcaoDescarte[]; motivo?: MotivoDescarte }) {
+export function TabelaDescartes({
+  opcoes,
+  motivo,
+}: {
+  opcoes: OpcaoDescarte[]
+  motivo?: MotivoDescarte
+}) {
   const { t } = useI18n()
   const [aberta, setAberta] = useState<OpcaoDescarte | null>(null)
   const [melhor] = opcoes
@@ -92,11 +199,16 @@ export function TabelaDescartes({ opcoes, motivo }: { opcoes: OpcaoDescarte[]; m
         const novoGrupo = posicao === 0 || opcoes[posicao - 1].shanten !== opcao.shanten
         return (
           <div key={opcao.pedra} className="tabela-descartes-grupo">
-            {novoGrupo && <h5 className="tabela-descartes-shanten">{rotuloShanten(t, opcao.shanten)}</h5>}
+            {novoGrupo && (
+              <h5 className="tabela-descartes-shanten">{rotuloShanten(t, opcao.shanten)}</h5>
+            )}
             <button
               type="button"
               className={`tabela-descartes-linha ${opcao === melhor ? 'melhor' : ''}`.trim()}
-              aria-label={t('discardAnalyzer.explainOpen', { tile: nomePedraAcessivel(opcao.pedra), count: opcao.totalUkeire })}
+              aria-label={t('discardAnalyzer.explainOpen', {
+                tile: nomePedraAcessivel(opcao.pedra),
+                count: opcao.totalUkeire,
+              })}
               onClick={() => setAberta(opcao)}
             >
               <span className="tabela-descartes-rotulo">{t('discardAnalyzer.discardShort')}</span>
@@ -105,7 +217,10 @@ export function TabelaDescartes({ opcoes, motivo }: { opcoes: OpcaoDescarte[]; m
               </span>
               <span className="tabela-descartes-uteis">
                 {opcao.ukeire.map(({ pedra, restantes }) => (
-                  <span key={pedra} className={`chip-pedra ${restantes === 0 ? 'esgotada' : ''}`.trim()}>
+                  <span
+                    key={pedra}
+                    className={`chip-pedra ${restantes === 0 ? 'esgotada' : ''}`.trim()}
+                  >
                     <PedraSvg pedra={pedra} />
                   </span>
                 ))}
@@ -115,7 +230,15 @@ export function TabelaDescartes({ opcoes, motivo }: { opcoes: OpcaoDescarte[]; m
           </div>
         )
       })}
-      {aberta && <ExplicacaoDescarte opcao={aberta} melhor={melhor} motivo={motivo} aoFechar={() => setAberta(null)} />}
+      {aberta && (
+        <ExplicacaoDescarte
+          opcao={aberta}
+          melhor={melhor}
+          motivo={motivo}
+          segunda={opcoes[1]}
+          aoFechar={() => setAberta(null)}
+        />
+      )}
     </div>
   )
 }

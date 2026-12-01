@@ -3785,6 +3785,22 @@
     "coverCredit": "封面取自巴西第一版，按许可证署名，用于非商业用途。"
   },
   "discardAnalyzer": {
+    "tie": "并列",
+    "details": "详细",
+    "explainTieDecided": "最佳排在前面的原因:{{motivo}}。",
+    "diffWait": "听牌",
+    "diffPerfect": "完美",
+    "diffTileValue": "打出的牌",
+    "diffSafety": "安全度",
+    "diffTiles": "只有打{{tileEste}}能进:{{este}}。只有打{{tileOutro}}能进:{{outro}}。",
+    "yes": "是",
+    "no": "否",
+    "tileValue": {
+      "honra": "字牌",
+      "terminal": "1或9",
+      "doisOito": "2或8",
+      "meio": "中张(3到7)"
+    },
     "allDiscards": "全部打牌",
     "allDiscardsHint": "和效率网站一样:每种打法、有效牌和剩余张数。点一行看解释。",
     "explainTitle": "打{{tile}}",

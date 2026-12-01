@@ -3829,6 +3829,22 @@
     "coverCredit": "Cover reproduced from the 1st Brazilian edition, with attribution and for non-commercial use, as the license requires."
   },
   "discardAnalyzer": {
+    "tie": "Tie",
+    "details": "Details",
+    "explainTieDecided": "Why the best one is ahead: {{motivo}}.",
+    "diffWait": "Wait",
+    "diffPerfect": "Perfect",
+    "diffTileValue": "Tile discarded",
+    "diffSafety": "Safety",
+    "diffTiles": "Only {{tileEste}} accepts: {{este}}. Only {{tileOutro}} accepts: {{outro}}.",
+    "yes": "Yes",
+    "no": "No",
+    "tileValue": {
+      "honra": "honor",
+      "terminal": "1 or 9",
+      "doisOito": "2 or 8",
+      "meio": "middle (3 to 7)"
+    },
     "allDiscards": "All discards",
     "allDiscardsHint": "Like efficiency sites: each discard, the tiles that help and how many are left. Tap a row for the explanation.",
     "explainTitle": "Discard {{tile}}",

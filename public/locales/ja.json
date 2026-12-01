@@ -3785,6 +3785,22 @@
     "coverCredit": "表紙はブラジル版初版から、ライセンスに従ってクレジットを表記し、非営利で掲載しています。"
   },
   "discardAnalyzer": {
+    "tie": "同点",
+    "details": "詳しく",
+    "explainTieDecided": "最善が上の理由:{{motivo}}。",
+    "diffWait": "待ち",
+    "diffPerfect": "完全",
+    "diffTileValue": "切る牌",
+    "diffSafety": "安全度",
+    "diffTiles": "{{tileEste}}切りだけが受ける牌:{{este}}。{{tileOutro}}切りだけが受ける牌:{{outro}}。",
+    "yes": "はい",
+    "no": "いいえ",
+    "tileValue": {
+      "honra": "字牌",
+      "terminal": "1・9",
+      "doisOito": "2・8",
+      "meio": "中張(3〜7)"
+    },
     "allDiscards": "すべての打牌",
     "allDiscardsHint": "牌効率サイトのように、打牌ごとの有効牌と残り枚数。行をタップすると解説が出ます。",
     "explainTitle": "{{tile}}を切る",

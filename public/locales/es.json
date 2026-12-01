@@ -3852,6 +3852,22 @@
     "coverCredit": "Portada reproducida de la 1.ª edición brasileña, con atribución y sin fines comerciales, como pide la licencia."
   },
   "discardAnalyzer": {
+    "tie": "Empate",
+    "details": "Detallar",
+    "explainTieDecided": "Por qué el mejor va por delante: {{motivo}}.",
+    "diffWait": "Espera",
+    "diffPerfect": "Perfecto",
+    "diffTileValue": "Ficha que sale",
+    "diffSafety": "Seguridad",
+    "diffTiles": "Solo {{tileEste}} acepta: {{este}}. Solo {{tileOutro}} acepta: {{outro}}.",
+    "yes": "Sí",
+    "no": "No",
+    "tileValue": {
+      "honra": "honor",
+      "terminal": "1 o 9",
+      "doisOito": "2 u 8",
+      "meio": "del medio (3 a 7)"
+    },
     "allDiscards": "Todos los descartes",
     "allDiscardsHint": "Como en los sitios de eficiencia: cada descarte, las fichas que ayudan y cuántas quedan. Toca una fila para la explicación.",
     "explainTitle": "Descartar {{tile}}",

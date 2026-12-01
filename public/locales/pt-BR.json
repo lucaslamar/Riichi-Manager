@@ -3829,6 +3829,22 @@
     "coverCredit": "Capa reproduzida da 1ª edição brasileira, com atribuição e sem fins comerciais, como pede a licença."
   },
   "discardAnalyzer": {
+    "tie": "Empate",
+    "details": "Detalhar",
+    "explainTieDecided": "Por que o melhor ficou à frente: {{motivo}}.",
+    "diffWait": "Espera",
+    "diffPerfect": "Perfeito",
+    "diffTileValue": "Pedra que sai",
+    "diffSafety": "Segurança",
+    "diffTiles": "Só {{tileEste}} aceita: {{este}}. Só {{tileOutro}} aceita: {{outro}}.",
+    "yes": "Sim",
+    "no": "Não",
+    "tileValue": {
+      "honra": "honra",
+      "terminal": "1 ou 9",
+      "doisOito": "2 ou 8",
+      "meio": "do meio (3 a 7)"
+    },
     "allDiscards": "Todos os descartes",
     "allDiscardsHint": "Como nos sites de eficiência: cada descarte, as pedras que ajudam e quantas restam. Toque numa linha para a explicação.",
     "explainTitle": "Descartar {{tile}}",

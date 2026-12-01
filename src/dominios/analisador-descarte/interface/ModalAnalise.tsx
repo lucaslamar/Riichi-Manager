@@ -100,34 +100,6 @@ export function ModalAnalise({
         </button>
       }
     >
-      {analise.longe && (
-        <section className="analise-secao">
-          <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
-          <p className="analise-motivo">
-            {t('discardAnalyzer.isolatedHint', {
-              shanten: rotuloShanten(t, analise.longe.shanten),
-            })}
-          </p>
-          <PedrasIsoladas isoladas={analise.longe.isoladas} />
-          {analise.longe.isoladas.some((isolada) => isolada.perigo) ? (
-            <LegendaRanques />
-          ) : (
-            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
-          )}
-        </section>
-      )}
-
-      {(resultado || analise.longe) && (
-        <section className="analise-secao">
-          <h4 className="analise-subtitulo">{t('discardAnalyzer.allDiscards')}</h4>
-          <p className="analise-motivo">{t('discardAnalyzer.allDiscardsHint')}</p>
-          <TabelaDescartes
-            opcoes={resultado ? resultado.opcoes : (analise.longe?.opcoes ?? [])}
-            motivo={resultado?.motivo}
-          />
-        </section>
-      )}
-
       <section className="analise-secao">
         <h4 className="analise-subtitulo">{t('discardAnalyzer.settings')}</h4>
         <div className="analise-controles">
@@ -168,6 +140,95 @@ export function ModalAnalise({
           <SeletorVentos mao={mao} atualizarMao={atualizarMao} />
         </div>
       </section>
+
+      {analise.longe && (
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
+          <p className="analise-motivo">
+            {t('discardAnalyzer.isolatedHint', {
+              shanten: rotuloShanten(t, analise.longe.shanten),
+            })}
+          </p>
+          <PedrasIsoladas isoladas={analise.longe.isoladas} />
+          {analise.longe.isoladas.some((isolada) => isolada.perigo) ? (
+            <LegendaRanques />
+          ) : (
+            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
+          )}
+        </section>
+      )}
+
+      {resultado && (
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>
+          {comparacao && (
+            <p className="analise-comparacao">
+              {t('discardAnalyzer.comparison', {
+                eficiencia: rotuloShanten(t, resultado.shantenEficiencia),
+                alvo: `${t(`discardAnalyzer.targets.${comparacao.alvo}`)}${
+                  comparacao.naipe
+                    ? ` (${t(`discardAnalyzer.suits.${comparacao.naipe}`)})`
+                    : comparacao.sequencia
+                      ? ` (${comparacao.sequencia})`
+                      : ''
+                }`,
+                shanten: rotuloShanten(t, comparacao.shanten),
+              })}
+            </p>
+          )}
+          {analise.defesa && (
+            <p className={`analise-defesa ${analise.defesa}`}>
+              <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
+              {t(`discardAnalyzer.defense.${analise.defesa}`, {
+                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
+              })}
+            </p>
+          )}
+          {analise.conselhoRiichi && (
+            <p className={`analise-riichi ${analise.conselhoRiichi.riichi ? 'sim' : 'nao'}`}>
+              <strong>
+                {t(
+                  analise.conselhoRiichi.riichi
+                    ? 'discardAnalyzer.riichiYes'
+                    : 'discardAnalyzer.riichiNo',
+                )}
+              </strong>{' '}
+              {t(`discardAnalyzer.riichiReasons.${analise.conselhoRiichi.motivo}`)}
+            </p>
+          )}
+          {resultado.motivo && (
+            <p className="analise-motivo">
+              <i className="fas fa-lightbulb" aria-hidden="true" />{' '}
+              {t('discardAnalyzer.why', {
+                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
+                motivo: t(`discardAnalyzer.reasons.${resultado.motivo}`),
+              })}
+            </p>
+          )}
+          <ListaOpcoesDescarte
+            opcoes={resultado.opcoes}
+            mao={mao.pedras}
+            melds={mao.melds.length}
+            motivo={resultado.motivo}
+          />
+          {resultado.opcoes.some((opcao) => Object.keys(opcao.seguranca ?? {}).length > 0) ? (
+            <LegendaRanques />
+          ) : (
+            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
+          )}
+        </section>
+      )}
+
+      {(resultado || analise.longe) && (
+        <section className="analise-secao">
+          <h4 className="analise-subtitulo">{t('discardAnalyzer.allDiscards')}</h4>
+          <p className="analise-motivo">{t('discardAnalyzer.allDiscardsHint')}</p>
+          <TabelaDescartes
+            opcoes={resultado ? resultado.opcoes : (analise.longe?.opcoes ?? [])}
+            motivo={resultado?.motivo}
+          />
+        </section>
+      )}
 
       <section className="analise-secao">
         <h4 className="analise-subtitulo">{t('discardAnalyzer.dora')}</h4>
@@ -240,62 +301,6 @@ export function ModalAnalise({
           sanma={!!mao.sanma}
         />
       </section>
-
-      {resultado && (
-        <section className="analise-secao">
-          <h4 className="analise-subtitulo">{t('discardAnalyzer.options')}</h4>
-          {comparacao && (
-            <p className="analise-comparacao">
-              {t('discardAnalyzer.comparison', {
-                eficiencia: rotuloShanten(t, resultado.shantenEficiencia),
-                alvo: `${t(`discardAnalyzer.targets.${comparacao.alvo}`)}${
-                  comparacao.naipe
-                    ? ` (${t(`discardAnalyzer.suits.${comparacao.naipe}`)})`
-                    : comparacao.sequencia
-                      ? ` (${comparacao.sequencia})`
-                      : ''
-                }`,
-                shanten: rotuloShanten(t, comparacao.shanten),
-              })}
-            </p>
-          )}
-          {analise.defesa && (
-            <p className={`analise-defesa ${analise.defesa}`}>
-              <i className="fas fa-shield-halved" aria-hidden="true" />{' '}
-              {t(`discardAnalyzer.defense.${analise.defesa}`, {
-                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
-              })}
-            </p>
-          )}
-          {analise.conselhoRiichi && (
-            <p className={`analise-riichi ${analise.conselhoRiichi.riichi ? 'sim' : 'nao'}`}>
-              <strong>
-                {t(
-                  analise.conselhoRiichi.riichi
-                    ? 'discardAnalyzer.riichiYes'
-                    : 'discardAnalyzer.riichiNo',
-                )}
-              </strong>{' '}
-              {t(`discardAnalyzer.riichiReasons.${analise.conselhoRiichi.motivo}`)}
-            </p>
-          )}
-          {resultado.motivo && (
-            <p className="analise-motivo">
-              <i className="fas fa-lightbulb" aria-hidden="true" />{' '}
-              {t('discardAnalyzer.why', {
-                tile: nomePedraAcessivel(resultado.opcoes[0].pedra),
-                motivo: t(`discardAnalyzer.reasons.${resultado.motivo}`),
-              })}
-            </p>
-          )}
-          <ListaOpcoesDescarte opcoes={resultado.opcoes} mao={mao.pedras} melds={mao.melds.length} />
-          {resultado.opcoes.some((opcao) => Object.keys(opcao.seguranca ?? {}).length > 0) ? (
-            <LegendaRanques />
-          ) : (
-            <p className="analise-motivo">{t('discardAnalyzer.noSafetyYet')}</p>
-          )}
-        </section>
-      )}
     </Modal>
   )
 }

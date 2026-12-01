@@ -3785,6 +3785,22 @@
     "coverCredit": "표지는 브라질 초판에서 가져왔으며, 라이선스에 따라 출처를 밝히고 비상업적으로 사용합니다."
   },
   "discardAnalyzer": {
+    "tie": "동률",
+    "details": "자세히",
+    "explainTieDecided": "최선이 앞서는 이유: {{motivo}}.",
+    "diffWait": "대기",
+    "diffPerfect": "완전",
+    "diffTileValue": "버리는 패",
+    "diffSafety": "안전도",
+    "diffTiles": "{{tileEste}} 버림만 받는 패: {{este}}. {{tileOutro}} 버림만 받는 패: {{outro}}.",
+    "yes": "예",
+    "no": "아니요",
+    "tileValue": {
+      "honra": "자패",
+      "terminal": "1·9",
+      "doisOito": "2·8",
+      "meio": "중장패 (3~7)"
+    },
     "allDiscards": "모든 버림패",
     "allDiscardsHint": "효율 사이트처럼 버림패마다 유효패와 남은 수를 보여준다. 줄을 누르면 설명이 나온다.",
     "explainTitle": "{{tile}} 버리기",

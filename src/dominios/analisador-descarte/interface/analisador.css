@@ -755,3 +755,47 @@
   border-radius: 10px;
   background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.12));
 }
+
+.opcao-descarte-empate {
+  background: var(--cor-primario, #1565c0);
+}
+
+.btn-detalhar-descarte {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diferencas-empate table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.diferencas-empate th,
+.diferencas-empate td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--cor-borda, #d9e0e8);
+  text-align: left;
+}
+
+.diferencas-empate tbody th {
+  font-weight: 600;
+  color: var(--texto-apoio, #52606d);
+}
+
+.diferencas-empate tr.diferente td {
+  font-weight: 700;
+  color: var(--cor-destaque, #be185d);
+}
+
+.diferencas-empate p {
+  margin: 10px 0 0;
+}
