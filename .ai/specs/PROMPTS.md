@@ -44,7 +44,7 @@ Spec: analisador-descarte.md → Goal 8. Allowed calculator changes ONLY: header
 Commit: "feat: integra analisador de descarte na calculadora".
 ```
 
-## 04 · Formas de espera no Guia
+## ✅ 04 · Formas de espera no Guia
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/guia-formas-de-espera.
 Spec: analisador-descarte.md → Goal 9. Add "Formas de espera", Shanten and Ukeire to Guia de Bolso and Aprender lessons, with tile images.
