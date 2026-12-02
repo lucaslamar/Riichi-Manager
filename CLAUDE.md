@@ -66,3 +66,7 @@
     - CHECKLIST.md: Contém uma lista de verificação para garantir que atendeu a todos os critérios de aceitação e convenções de desenvolvimento do projeto ao realizar alterações na _codebase_.
 - Toda regra de negócio, mudança de UX, decisão de design, ideia adiada e fonte de inspiração discutida com o usuário deve ser registrada no arquivo `.ai` correspondente, no mesmo commit ou num commit `docs` logo em seguida. Isso é obrigatório em toda tarefa. O repositório é público: não registre nomes, resultados de pessoas reais nem links de conversas.
 - Esses arquivos são _live files_, ou seja, estão sempre atualizados com as informações mais recentes do projeto. Por isso, atualize-os sempre que fizer alterações relevantes no projeto ou perceber que alguma informação mudou.
+
+# FLUXO DE PROMPTS PEQUENOS
+
+- Small-prompt workflow: always follow .ai/specs/REGRAS-PROMPT.md. When Lucas says 'vamos pra próxima funcionalidade', reply with the next prompt from .ai/specs/PROMPTS.md (first step without ✅) in a code block, without coding it.
