@@ -11,7 +11,7 @@ Fluxo de cada passo:
 
 ---
 
-## 00 · Specs e arquivos
+## ✅ 00 · Specs e arquivos
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: docs/specs-gamificacao.
 I added to the repo: .ai/specs/*.md, scripts/*.py, public/quiz/pt-BR/quiz-riichi.json, public/desafios/*.json.
