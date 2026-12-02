@@ -18,8 +18,9 @@ import {
   pedrasIsoladas,
   segurancaContra,
 } from '../src/dominios/analisador-descarte/logica'
-import { classificarEspera } from '../src/dominios/analisador-descarte/logica/esperas'
-import { contar } from '../src/dominios/analisador-descarte/logica/pedras'
+import { parseMao } from '../src/compartilhado/mahjong/notacao'
+import { classificarEspera, pedrasQueCompletam } from '../src/dominios/analisador-descarte/logica/esperas'
+import { codigoPedra, contar } from '../src/dominios/analisador-descarte/logica/pedras'
 import type { EntradaAnalise, MeldAnalise } from '../src/dominios/analisador-descarte/logica/tipos'
 import { analisarUmShanten, doisShantenPerfeito } from '../src/dominios/analisador-descarte/logica/ukeire'
 import { conselhoRiichi } from '../src/dominios/analisador-descarte/interface/conselhoRiichi'
@@ -27,14 +28,7 @@ import { desempatarPorYaku } from '../src/dominios/analisador-descarte/interface
 import { configuracaoPadrao } from '../src/compartilhado/mahjong/pontuacao/configuracao'
 import { MAO_VAZIA } from '../src/dominios/calculadora-mao/interface/constantes'
 
-function pedras(mpsz: string): string[] {
-  const lista: string[] = []
-  for (const grupo of mpsz.replace(/\s/g, '').match(/\d+[mpsz]/g) ?? []) {
-    const naipe = grupo[grupo.length - 1]
-    for (const numero of grupo.slice(0, -1)) lista.push(`${numero}${naipe}`)
-  }
-  return lista
-}
+const pedras = parseMao
 
 function entrada(mpsz: string, extra: Partial<EntradaAnalise> = {}): EntradaAnalise {
   return {
@@ -351,6 +345,15 @@ caso('Cinco blocos: divide a mão em grupos, pares, incompletos e soltas', () =>
   const resumo = (mpsz: string) => dividirEmBlocos(pedras(mpsz)).map((bloco) => `${bloco.tipo}:${bloco.pedras.join('')}`)
   assert.deepEqual(resumo('123p 789s 445m 67p 22z'), ['par:4m4m', 'solta:5m', 'sequencia:1p2p3p', 'ryanmen:6p7p', 'sequencia:7s8s9s', 'par:2z2z'])
   assert.deepEqual(resumo('12m 0p'), ['penchan:1m2m', 'solta:0p'])
+})
+
+caso('Motor (motor.py): shanten, melhor descarte e esperas pela notação mpsz', () => {
+  const mao = parseMao('699m444577p45666s')
+  assert.equal(calcularShanten(mao, 0), 1)
+  assert.equal(analisarDescartes(entrada('699m444577p45666s')).opcoes[0].pedra, '6m')
+  assert.deepEqual(pedrasQueCompletam(contar(parseMao('11123m456p789s55z')), 0).map(codigoPedra), ['1m', '4m', '5z'])
+  assert.equal(pedrasQueCompletam(contar(parseMao('1112345678999p')), 0).length, 9)
+  assert.deepEqual(parseMao('12m 0p 7z'), ['1m', '2m', '0p', '7z'])
 })
 
 console.log(`
