@@ -20,7 +20,7 @@ Also add to CLAUDE.md (create if missing): "Small-prompt workflow: always follow
 Commit: "docs: adiciona specs de aprendizado e gamificacao". Patch version.
 ```
 
-## 01 · Motor de shanten (TS)
+## ✅ 01 · Motor de shanten (TS)
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/motor-shanten.
 Port scripts/motor.py to TypeScript in src/dominios/analisador-descarte/logica/ (shanten normal/chiitoitsu/kokushi, esperas, ukeire, descartes).
