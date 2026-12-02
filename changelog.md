@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.1.1 - 2026-12-02
+
+### Documentação
+
+- **Specs de aprendizado e gamificação**: planos do analisador de descarte, navegação, quiz, gamificação, centro de treinamento e simulador, com o roteiro de prompts, o banco de perguntas do quiz e os desafios prontos.
+
 ## 8.1.0 - 2026-12-01
 
 ### Adicionado

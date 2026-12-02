@@ -10,6 +10,7 @@ O Riichi Manager é uma aplicação estática em React e TypeScript, publicada n
 - `src/compartilhado`: recursos usados entre domínios, incluindo interface, internacionalização, persistência, adaptadores e lógica de Mahjong compartilhada.
 - `src/services`: serviços de armazenamento e backup.
 - `public/locales`: traduções da interface; a cadeia de fallback passa por `en` e depois `pt-BR`.
+- `.ai/specs`: specs de aprendizado e gamificação (analisador, navegação, quiz, gamificação, centro de treinamento, simulador), o roteiro de prompts em `PROMPTS.md` e as regras de cada prompt em `REGRAS-PROMPT.md`. `scripts/*.py` é o motor de referência e os geradores, `public/quiz` e `public/desafios` guardam os dados gerados.
 - `tests`: testes de layout com Playwright (`npm run test:ipad`). `tests/viewports.ts` tem os tamanhos de iPad e do Split View, `tests/ipad.spec.ts` captura cada tela e folha em pé e deitado, e `tests/__screenshots__` guarda as referências. Roda no build de produção (`vite preview`, porta 4173), em pt-BR e no tema escuro. Os testes de regra continuam em `scripts/verificar-*.ts`.
 
 Dentro dos domínios, mantenha regras em `logica` e estado e componentes em `interface`. A lógica de Mahjong deve permanecer independente de JSX, CSS, DOM e APIs do navegador. As calculadoras podem compartilhar pontuação pura, mas não estado nem hooks de montagem de mão.
