@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import '@/dominios/calculadora-mao/interface/modais/ajuda-secoes/ajuda-secoes.css'
 import type { Updater } from 'use-immer'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
@@ -280,12 +281,14 @@ export function ModalAnalise({
           {t('discardAnalyzer.discards')}
           <button
             type="button"
-            className="botao-ajuda-analise"
+            className="botao-ajuda-secao"
             aria-haspopup="dialog"
             aria-label={t('discardAnalyzer.discardsHelp')}
             onClick={() => setAjudaDescartes(!ajudaDescartes)}
           >
-            ?
+            <span className="botao-ajuda-secao-circulo" aria-hidden="true">
+              ?
+            </span>
           </button>
         </h4>
         {ajudaDescartes && (
@@ -299,7 +302,8 @@ export function ModalAnalise({
             <h5 className="ajuda-descartes-titulo">{t('discardAnalyzer.helpWhoTitle')}</h5>
             <ul className="ajuda-descartes">
               <li>
-                <strong>{t('discardAnalyzer.shimocha')}:</strong> {t('discardAnalyzer.helpShimocha')}
+                <strong>{t('discardAnalyzer.shimocha')}:</strong>{' '}
+                {t('discardAnalyzer.helpShimocha')}
               </li>
               <li>
                 <strong>{t('discardAnalyzer.toimen')}:</strong> {t('discardAnalyzer.helpToimen')}

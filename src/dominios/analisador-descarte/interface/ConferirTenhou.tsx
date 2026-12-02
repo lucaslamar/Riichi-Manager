@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import '@/dominios/calculadora-mao/interface/modais/ajuda-secoes/ajuda-secoes.css'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { Pedra } from '../logica/tipos'
@@ -24,19 +25,27 @@ export function ConferirTenhou({ pedras, temMeld }: { pedras: Pedra[]; temMeld: 
         Tenhou
         <button
           type="button"
-          className="botao-ajuda-analise"
+          className="botao-ajuda-secao"
           aria-haspopup="dialog"
           aria-label={t('discardAnalyzer.tenhouHelpTitle')}
           onClick={() => setAjuda(true)}
         >
-          ?
+          <span className="botao-ajuda-secao-circulo" aria-hidden="true">
+            ?
+          </span>
         </button>
       </h4>
       <p className="analise-motivo piada-tenhou">
         <i className="fas fa-lightbulb" aria-hidden="true" /> {t('discardAnalyzer.tenhouJoke')}
       </p>
-      <button type="button" className="btn-conferir-tenhou" disabled={temMeld} onClick={() => setAvisando(true)}>
-        {t('discardAnalyzer.checkTenhou')} <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
+      <button
+        type="button"
+        className="btn-conferir-tenhou"
+        disabled={temMeld}
+        onClick={() => setAvisando(true)}
+      >
+        {t('discardAnalyzer.checkTenhou')}{' '}
+        <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
       </button>
       {temMeld && <p className="analise-motivo">{t('discardAnalyzer.tenhouNoMeld')}</p>}
       {ajuda && (
@@ -76,7 +85,9 @@ export function ConferirTenhou({ pedras, temMeld }: { pedras: Pedra[]; temMeld: 
             </div>
           }
         >
-          <p className="aviso-conferir-tenhou">{t('discardAnalyzer.checkTenhouText', { mao: mpsz })}</p>
+          <p className="aviso-conferir-tenhou">
+            {t('discardAnalyzer.checkTenhouText', { mao: mpsz })}
+          </p>
         </Modal>
       )}
     </>

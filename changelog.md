@@ -1,6 +1,6 @@
 # Changelog - Riichi Manager
 
-## Não lançado
+## 8.1.0 - 2026-12-01
 
 ### Adicionado
 
@@ -9,6 +9,10 @@
 ### Alterado
 
 - **Pedra a descartar com selo**: na Calculadora de Mão, a pedra que o analisador recomenda fica no mesmo padrão da Compra, em cinza, com o selo Sai no pé, em vez do brilho verde.
+
+### Corrigido
+
+- **"?" da análise de descarte**: os botões de ajuda de Descartes e de Tenhou ficaram ovais no celular. Agora usam o mesmo círculo dos outros "?" do app.
 
 ## 8.0.0 - 2026-12-01
 
