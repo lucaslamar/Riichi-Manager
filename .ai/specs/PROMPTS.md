@@ -29,7 +29,7 @@ Tests: 699m444577p45666s → 1-shanten, best discard 6m. 11123m456p789s55z → w
 No UI. Commit: "feat: adiciona motor de shanten e ukeire".
 ```
 
-## 02 · Analisador de descarte (modal)
+## ✅ 02 · Analisador de descarte (modal)
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/analisador-modal.
 Spec: analisador-descarte.md → Goals 4, 5, 6, 7, 10 and "Layout", "CSS Guidance". Use the engine from step 01.
