@@ -5,11 +5,15 @@
  * Partidas e torneios guardam só o `id`: renomear aqui atualiza tudo, e arquivar
  * (em vez de apagar) mantém histórico e ranking inteiros.
  */
+import { limparContas, type ContasOnline } from './contasOnline'
+
 export interface Jogador {
   id: string
   nome: string
   apelido?: string
   clube?: string
+  /** Nick e ID nos sites de jogar online. */
+  contas?: ContasOnline
   criadoEm: string
   arquivado: boolean
   /** Estrela no seletor: aparece no grupo Favoritos, para achar mais rápido. */
@@ -67,6 +71,7 @@ export interface DadosJogador {
   nome: string
   apelido?: string
   clube?: string
+  contas?: ContasOnline
 }
 
 /** Tira espaços sobrando; o texto continua como a pessoa escreveu. */
@@ -132,11 +137,13 @@ export function adicionarJogador(
 
   const apelido = limpar(dados.apelido ?? '')
   const clube = clubeComGrafiaExistente(jogadores, dados.clube ?? '')
+  const contas = limparContas(dados.contas)
   const jogador: Jogador = {
     id,
     nome: limpar(dados.nome),
     ...(apelido ? { apelido } : {}),
     ...(clube ? { clube } : {}),
+    ...(contas ? { contas } : {}),
     criadoEm,
     arquivado: false,
   }
@@ -156,11 +163,13 @@ export function editarJogador(
 
   const apelido = limpar(dados.apelido ?? '')
   const clube = clubeComGrafiaExistente(jogadores, dados.clube ?? '')
+  const contas = limparContas(dados.contas)
   const jogador: Jogador = {
     id: atual.id,
     nome: limpar(dados.nome),
     ...(apelido ? { apelido } : {}),
     ...(clube ? { clube } : {}),
+    ...(contas ? { contas } : {}),
     criadoEm: atual.criadoEm,
     arquivado: atual.arquivado,
     ...(atual.favorito ? { favorito: true } : {}),

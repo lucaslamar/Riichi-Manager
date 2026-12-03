@@ -237,4 +237,32 @@ teste('últimos jogados: das partidas mais recentes, sem repetir', () => {
   assert.deepEqual(jogadoresRecentes([], existe), [])
 })
 
+teste('nicks nos sites: salvos ao criar e editar, vazios saem', () => {
+  const criado = adicionarJogador(
+    [],
+    { nome: 'Ana', contas: { 'riichi-city': { nick: ' ana ', id: ' 42 ' }, tenhou: { nick: '', id: '' } } },
+    'a',
+    DATA,
+  )
+  assert.ok(criado.ok)
+  if (!criado.ok) return
+  assert.deepEqual(criado.jogador.contas, { 'riichi-city': { nick: 'ana', id: '42' } })
+  const editado = editarJogador(criado.jogadores, 'a', { nome: 'Ana', contas: {} })
+  assert.ok(editado.ok)
+  if (editado.ok) assert.equal('contas' in editado.jogador, false)
+})
+
+teste('nicks nos sites: lidos do armazenamento sem o que não é texto', () => {
+  const salvo = JSON.stringify({
+    versao: 1,
+    jogadores: [
+      { id: 'a', nome: 'Ana', criadoEm: DATA, arquivado: false, contas: { tenhou: { nick: 'ana', id: 7 } } },
+      { id: 'b', nome: 'Bia', criadoEm: DATA, arquivado: false, contas: 'x' },
+    ],
+  })
+  const [ana, bia] = carregarJogadores(memoria(salvo))
+  assert.deepEqual(ana.contas, { tenhou: { nick: 'ana' } })
+  assert.equal('contas' in bia, false)
+})
+
 console.log(`Jogadores ok: ${testes} testes.`)

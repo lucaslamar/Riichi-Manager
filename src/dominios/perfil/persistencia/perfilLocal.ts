@@ -1,4 +1,12 @@
-import { criarPerfil, interpretarPerfil, limparNome, type PerfilJogador } from '../logica/perfil'
+import {
+  criarPerfil,
+  definirAvatar,
+  definirIdentidade,
+  interpretarPerfil,
+  limparNome,
+  type IdentidadePerfil,
+  type PerfilJogador,
+} from '../logica/perfil'
 
 /**
  * O perfil mora numa chave versionada do localStorage. As telas leem pela
@@ -53,6 +61,16 @@ export function garantirPerfil() {
 export function definirNome(nome: string) {
   const atual = lerPerfil() ?? criarPerfil('', new Date())
   salvarPerfil({ ...atual, nome: limparNome(nome), nomePerguntado: true })
+}
+
+/** Nome, apelido, clube e contas, pelo lápis do Perfil. */
+export function salvarIdentidade(dados: IdentidadePerfil) {
+  salvarPerfil(definirIdentidade(lerPerfil() ?? criarPerfil('', new Date()), dados))
+}
+
+/** A foto do Perfil (`null` volta para a inicial do nome). */
+export function salvarAvatar(avatar: string | null) {
+  salvarPerfil(definirAvatar(lerPerfil() ?? criarPerfil('', new Date()), avatar))
 }
 
 export function assinarPerfil(ouvinte: () => void): () => void {

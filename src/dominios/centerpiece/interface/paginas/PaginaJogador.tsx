@@ -6,6 +6,7 @@ import { svgParaPng } from '@/compartilhado/adaptadores/imagem'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import FormJogador from '@/dominios/jogadores/interface/componentes/FormJogador'
+import ListaContas from '@/dominios/jogadores/interface/componentes/ListaContas'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { partidasFiltradas } from '../../logica/filtrosRanking'
 import {
@@ -134,6 +135,7 @@ export default function PaginaJogador({
             <strong>{nome.principal}</strong>
           )}
           {nome.apoio && <small>{nome.apoio}</small>}
+          <ListaContas contas={jogador?.contas} className="anl-contas" />
           <span className="anl-resumo">
             {t('match.player.summary', {
               count: resumo.partidas,

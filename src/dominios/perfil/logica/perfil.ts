@@ -1,3 +1,5 @@
+import { limparContas, type ContasOnline } from '@/dominios/jogadores/logica/contasOnline'
+
 /**
  * Perfil do jogador: um por aparelho, só local (sem login nem servidor).
  * Funções puras: quem lê e grava é `persistencia/perfilLocal.ts`.
@@ -24,6 +26,13 @@ export interface PerfilJogador {
   nome: string
   /** A pergunta do nome já apareceu (no primeiro acesso ao Perfil). */
   nomePerguntado: boolean
+  /** Com apelido, ele é o título do Perfil e o nome fica embaixo. */
+  apelido?: string
+  clube?: string
+  /** Nick e ID nos sites de jogar online. */
+  contas?: ContasOnline
+  /** Id da foto escolhida (`avatares.ts`). Sem ela, a inicial do nome. */
+  avatar?: string
   criadoEm: string
   xp: number
   /** Ids dos eventos de XP já contados: o mesmo evento nunca conta duas vezes. */
@@ -37,6 +46,32 @@ export interface PerfilJogador {
 
 export function limparNome(nome: string): string {
   return nome.trim().replace(/\s+/g, ' ').slice(0, TAMANHO_MAXIMO_NOME)
+}
+
+export interface IdentidadePerfil {
+  nome: string
+  apelido?: string
+  clube?: string
+  contas?: ContasOnline
+}
+
+/** Troca nome, apelido, clube e contas. Campo vazio sai do perfil. */
+export function definirIdentidade(perfil: PerfilJogador, dados: IdentidadePerfil): PerfilJogador {
+  const novo: PerfilJogador = { ...perfil, nome: limparNome(dados.nome), nomePerguntado: true }
+  delete novo.apelido
+  delete novo.clube
+  delete novo.contas
+  const apelido = limparNome(dados.apelido ?? '')
+  const clube = limparNome(dados.clube ?? '')
+  const contas = limparContas(dados.contas)
+  return { ...novo, ...(apelido && { apelido }), ...(clube && { clube }), ...(contas && { contas }) }
+}
+
+/** A foto do Perfil (`null` volta para a inicial do nome). */
+export function definirAvatar(perfil: PerfilJogador, avatar: string | null): PerfilJogador {
+  const novo = { ...perfil }
+  delete novo.avatar
+  return avatar ? { ...novo, avatar } : novo
 }
 
 export function criarPerfil(nome: string, agora: Date): PerfilJogador {
@@ -83,11 +118,18 @@ export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
   const perfil = salvo as Partial<PerfilJogador>
   if (perfil.versao !== 1 || !ehTexto(perfil.nome) || !ehTexto(perfil.criadoEm)) return null
   const xpDoDia = lerXpDoDia(perfil.xpDoDia)
+  const apelido = ehTexto(perfil.apelido) ? limparNome(perfil.apelido) : ''
+  const clube = ehTexto(perfil.clube) ? limparNome(perfil.clube) : ''
+  const contas = limparContas(perfil.contas)
   return {
     versao: 1,
     nome: limparNome(perfil.nome),
     // Perfil sem o campo, com nome, já respondeu a pergunta.
     nomePerguntado: perfil.nomePerguntado === true || limparNome(perfil.nome) !== '',
+    ...(apelido && { apelido }),
+    ...(clube && { clube }),
+    ...(contas && { contas }),
+    ...(ehTexto(perfil.avatar) && perfil.avatar !== '' && { avatar: perfil.avatar }),
     criadoEm: perfil.criadoEm,
     xp: typeof perfil.xp === 'number' && Number.isFinite(perfil.xp) ? Math.max(0, perfil.xp) : 0,
     eventosXp: Array.isArray(perfil.eventosXp) ? perfil.eventosXp.filter(ehTexto) : [],

@@ -49,6 +49,12 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **Troféus do Xbox e do PlayStation** (lembrados pelo usuário em 03/12/2026): a ideia de conquistas com níveis Bronze, Prata e Ouro, uma Platina por ganhar todas e uma lista de uns 50 por jogo. Aproveitado só o formato (níveis, Platina, quantidade e o aviso "Conquista desbloqueada"). Nomes, ícones e textos são do app.
 
+- **Logo do CMC** (enviado pelo usuário em 03/12/2026, que tem permissão para usá-lo): virou uma das fotos do Perfil, recortado em círculo em `public/avatares/cmc.png`.
+
+- **Clube do Tarô de Lord of the Mysteries** (pedido do usuário em 03/12/2026): os 22 arcanos maiores como fotos do Perfil. Aproveitados só os nomes clássicos das cartas e a ideia. O desenho é próprio, uma carta com o numeral e um ícone do Font Awesome.
+
+- **Símbolos de causas** (pedido do usuário em 03/12/2026): a bandeira arco-íris de seis faixas, o infinito em arco-íris do autismo (escolhido no lugar do quebra-cabeça, que a comunidade autista rejeita) e o ícone de cadeira de rodas para pessoa com deficiência.
+
 - **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
 
 ## Analisador de descarte

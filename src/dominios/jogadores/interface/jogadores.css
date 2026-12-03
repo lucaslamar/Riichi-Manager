@@ -70,6 +70,92 @@
   min-height: 44px;
 }
 
+/* Nicks nos sites: fechados, para o formulário não ficar comprido. */
+.contas-jogador {
+  margin-top: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+}
+
+.contas-jogador summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.contas-jogador summary::-webkit-details-marker {
+  display: none;
+}
+
+.contas-jogador summary i {
+  font-size: 0.8rem;
+  transition: transform 150ms ease;
+}
+
+.contas-jogador[open] summary i {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contas-jogador summary i {
+    transition: none;
+  }
+}
+
+.contas-jogador summary:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.conta-jogador {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  border: 0;
+  padding: 0;
+}
+
+.conta-jogador legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Contas preenchidas, na tela do jogador e no Perfil. */
+.lista-contas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.lista-contas li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.lista-contas strong {
+  font-weight: 700;
+}
+
+.lista-contas span {
+  color: var(--texto-apoio);
+}
+
+.lista-contas .lista-contas__nick {
+  color: var(--texto-principal);
+}
+
 /* ─── Tela Jogadores ──────────────────────────────────────────────────────── */
 .pagina-jogadores {
   width: min(100%, 640px);

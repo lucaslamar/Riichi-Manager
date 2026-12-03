@@ -22,6 +22,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
     'avatar nome acoes'
+    'avatar detalhe detalhe'
     'avatar rank rank';
   align-items: center;
   gap: 4px 14px;
@@ -29,15 +30,151 @@
 
 .perfil-avatar {
   grid-area: avatar;
+  position: relative;
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Com foto, fundo claro e o desenho na cor do tema. */
+.perfil-avatar--foto,
+.perfil-avatar--opcao {
+  background: var(--superficie);
+  color: var(--primario-forte);
+  box-shadow: inset 0 0 0 2px var(--linha-divisoria);
+}
+
+.perfil-avatar:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Câmera no canto: a foto troca ao tocar. */
+.perfil-avatar__trocar {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid var(--superficie);
   border-radius: 50%;
   background: var(--primario-forte);
   color: var(--sobre-primario);
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.perfil-avatar > :not(.perfil-avatar__trocar) {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.perfil-detalhe {
+  grid-area: detalhe;
+  overflow: hidden;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Fotos do Perfil ───────────────────────────────────────────────────── */
+.avatar-icone {
+  font-size: 1.7rem;
+}
+
+.avatar-desenho {
+  width: 72%;
+  height: 72%;
+}
+
+.avatar-desenho--cheio,
+.avatar-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-pedra {
+  display: grid;
+  width: 52%;
+  height: 70%;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--pedra-face, var(--branco));
+  box-shadow: 0 0 0 1px var(--linha-divisoria), 0 2px 0 var(--primario-forte);
+}
+
+.perfil-avatar > .avatar-pedra {
+  border-radius: 5px;
+}
+
+.avatar-pedra img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+/* Carta do tarô: o numeral em cima e o símbolo no meio. */
+.avatar-carta {
+  display: grid;
+  width: 48%;
+  height: 72%;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 0 4px;
+  font-size: 1rem;
+}
+
+.perfil-avatar > .avatar-carta {
+  border-radius: 4px;
+}
+
+.avatar-carta__numeral {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.perfil-contas h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+/* ─── Escolher a foto ───────────────────────────────────────────────────── */
+.modal-avatar__grupo h3 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+}
+
+.modal-avatar__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-avatar__grade .perfil-avatar[aria-pressed='true'] {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
 }
 
 .perfil-identidade {

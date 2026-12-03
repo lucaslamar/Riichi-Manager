@@ -35,6 +35,14 @@
   font-size: 1.3rem;
 }
 
+.anl-cabecalho-texto .anl-contas {
+  margin: 4px 0 2px;
+}
+
+.anl-cabecalho-texto .anl-contas strong {
+  font-size: inherit;
+}
+
 .anl-cabecalho-texto small,
 .anl-resumo {
   color: var(--texto-apoio);

@@ -5,6 +5,10 @@
  * Uso: npm run test:perfil
  */
 import assert from 'node:assert/strict'
+import { AVATARES, avatarDoId, GRUPOS_AVATAR } from '../src/dominios/perfil/logica/avatares'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import DesenhoAvatar from '../src/dominios/perfil/interface/DesenhoAvatar'
 import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome } from '../src/dominios/perfil/logica/perfil'
 import {
   CHAVE_COPIA_PERFIL,
@@ -13,6 +17,8 @@ import {
   garantirPerfil,
   lerPerfil,
   reiniciarMemoriaPerfil,
+  salvarAvatar,
+  salvarIdentidade,
 } from '../src/dominios/perfil/persistencia/perfilLocal'
 
 let testes = 0
@@ -133,6 +139,63 @@ teste('outras chaves do app não são tocadas', () => {
   const dados = armazenamento({ 'riichi-manager-aprender-a-jogar': progresso })
   definirNome('Ana')
   assert.equal(dados.get('riichi-manager-aprender-a-jogar'), progresso)
+})
+
+teste('apelido, clube e contas: salvos limpos, e o vazio sai do perfil', () => {
+  const antes = { ...criarPerfil('Ana', AGORA), xp: 120 }
+  const dados = armazenamento({ [CHAVE_PERFIL]: JSON.stringify(antes) })
+  salvarIdentidade({
+    nome: ' Ana  Lima ',
+    apelido: ' Aninha ',
+    clube: 'Clube  do Leste',
+    contas: { tenhou: { nick: ' ana ', id: '' }, 'mahjong-soul': { nick: '', id: '' } },
+  })
+  let depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(depois.nome, 'Ana Lima')
+  assert.equal(depois.apelido, 'Aninha')
+  assert.equal(depois.clube, 'Clube do Leste')
+  assert.deepEqual(depois.contas, { tenhou: { nick: 'ana' } })
+  assert.equal(depois.xp, 120)
+
+  salvarIdentidade({ nome: 'Ana', apelido: '', clube: '', contas: {} })
+  depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal('apelido' in depois, false)
+  assert.equal('clube' in depois, false)
+  assert.equal('contas' in depois, false)
+})
+
+teste('perfil antigo, sem os campos novos, continua igual', () => {
+  const antigo = criarPerfil('Ana', AGORA)
+  assert.deepEqual(interpretarPerfil(JSON.parse(JSON.stringify(antigo))), antigo)
+})
+
+teste('contas estranhas no arquivo são descartadas', () => {
+  const lido = interpretarPerfil({
+    ...criarPerfil('Ana', AGORA),
+    contas: { tenhou: { nick: 3, id: 'ID123' }, outroSite: { nick: 'x' }, 'riichi-city': 'texto' },
+  })
+  assert.deepEqual(lido?.contas, { tenhou: { id: 'ID123' } })
+})
+
+teste('foto: escolher, trocar e voltar para a inicial', () => {
+  const dados = armazenamento({ [CHAVE_PERFIL]: JSON.stringify(criarPerfil('Ana', AGORA)) })
+  salvarAvatar('tigre')
+  assert.equal(JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null').avatar, 'tigre')
+  salvarAvatar(null)
+  assert.equal('avatar' in JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null'), false)
+})
+
+teste('fotos: ids únicos, grupo conhecido e desenho para cada uma', () => {
+  assert.equal(new Set(AVATARES.map(({ id }) => id)).size, AVATARES.length)
+  assert.equal(AVATARES.filter(({ grupo }) => grupo === 'zodiaco').length, 12)
+  assert.equal(AVATARES.filter(({ grupo }) => grupo === 'taro').length, 22)
+  for (const avatar of AVATARES) {
+    assert.ok(GRUPOS_AVATAR.includes(avatar.grupo), avatar.id)
+    if (avatar.desenho.tipo === 'desenho') {
+      assert.match(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })), /^<svg/, avatar.id)
+    }
+  }
+  assert.equal(avatarDoId('nao-existe'), undefined)
 })
 
 console.log(`Perfil: ${testes} testes ok.`)
