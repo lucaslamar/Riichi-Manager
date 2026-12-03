@@ -109,7 +109,7 @@ Spec: gamificacao.md → Goal 2 and "Storage". Name modal on first launch (skipp
 Commit: "feat: adiciona perfil do jogador".
 ```
 
-## 13 · XP e ranks
+## ✅ 13 · XP e ranks
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/xp-ranks.
 Spec: gamificacao.md → Goal 3 and Goal 5. Idempotent XP events with optional daily caps, ranks Novice→Celestial, retroactive XP from existing progress, rank-up toast, XP line in Estatísticas. Hook quiz + tutorial + existing trainer.

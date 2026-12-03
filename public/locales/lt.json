@@ -22,7 +22,21 @@
     "xpTotal": "{{xp}} XP",
     "dailyChallenge": "Dienos iššūkis",
     "summary": "Santrauka",
-    "tutorialModules": "Mokymo moduliai"
+    "tutorialModules": "Mokymo moduliai",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "Kitas: {{rank}}",
+    "maxRank": "Aukščiausias rangas",
+    "xpBar": "XP iki kito rango",
+    "rankUp": "Pasiekėte rangą {{rank}}!",
+    "ranks": {
+      "novato": "Naujokas",
+      "adepto": "Įgudęs",
+      "especialista": "Ekspertas",
+      "mestre": "Meistras",
+      "santo": "Šventasis",
+      "celestial": "Dangiškasis"
+    }
   },
   "learnHub": {
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",

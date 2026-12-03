@@ -12,6 +12,12 @@ export interface Conquista {
   data: string
 }
 
+export interface XpDoDia {
+  /** Data local AAAA-MM-DD. */
+  data: string
+  porFonte: Record<string, number>
+}
+
 export interface PerfilJogador {
   versao: 1
   /** Vazio quando a pessoa pulou o nome: a tela mostra o nome padrão do idioma. */
@@ -20,6 +26,8 @@ export interface PerfilJogador {
   xp: number
   /** Ids dos eventos de XP já contados: o mesmo evento nunca conta duas vezes. */
   eventosXp: string[]
+  /** XP ganho hoje por fonte, só das fontes com limite diário. */
+  xpDoDia?: XpDoDia
   conquistas: Conquista[]
   /** Mãos salvas (passo 26 das specs). Por enquanto sempre vazio. */
   maosSalvas: unknown[]
@@ -48,6 +56,16 @@ export function inicialDoNome(nome: string): string {
 
 const ehTexto = (valor: unknown): valor is string => typeof valor === 'string'
 
+function lerXpDoDia(valor: unknown): XpDoDia | undefined {
+  const xpDoDia = valor as XpDoDia
+  if (typeof valor !== 'object' || valor === null || !ehTexto(xpDoDia.data)) return undefined
+  if (typeof xpDoDia.porFonte !== 'object' || xpDoDia.porFonte === null) return undefined
+  const porFonte = Object.fromEntries(
+    Object.entries(xpDoDia.porFonte).filter(([, xp]) => typeof xp === 'number' && Number.isFinite(xp)),
+  )
+  return { data: xpDoDia.data, porFonte }
+}
+
 function ehConquista(valor: unknown): valor is Conquista {
   const conquista = valor as Conquista
   return typeof valor === 'object' && valor !== null && ehTexto(conquista.id) && ehTexto(conquista.data)
@@ -61,12 +79,14 @@ export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
   if (typeof salvo !== 'object' || salvo === null) return null
   const perfil = salvo as Partial<PerfilJogador>
   if (perfil.versao !== 1 || !ehTexto(perfil.nome) || !ehTexto(perfil.criadoEm)) return null
+  const xpDoDia = lerXpDoDia(perfil.xpDoDia)
   return {
     versao: 1,
     nome: limparNome(perfil.nome),
     criadoEm: perfil.criadoEm,
     xp: typeof perfil.xp === 'number' && Number.isFinite(perfil.xp) ? Math.max(0, perfil.xp) : 0,
     eventosXp: Array.isArray(perfil.eventosXp) ? perfil.eventosXp.filter(ehTexto) : [],
+    ...(xpDoDia && { xpDoDia }),
     conquistas: Array.isArray(perfil.conquistas) ? perfil.conquistas.filter(ehConquista) : [],
     maosSalvas: Array.isArray(perfil.maosSalvas) ? perfil.maosSalvas : [],
   }

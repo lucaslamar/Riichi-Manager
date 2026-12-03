@@ -1,10 +1,11 @@
 # Changelog - Riichi Manager
 
-## Não lançado
+## 8.6.0 - 2026-12-03
 
 ### Adicionado
 
 - **Perfil do jogador**: na primeira abertura o app pergunta como você quer ser chamado. Dá para pular, e o nome muda depois pelo lápis do Perfil. O Perfil mostra seu nome, o XP, o Desafio do dia (em breve) e quantos módulos do tutorial você já concluiu.
+- **XP e ranks**: o Tutorial agora dá XP. São 5 XP por módulo concluído e 10 XP no primeiro acerto de cada pergunta. Os módulos que você já tinha concluído contam na hora. O XP sobe o seu rank, de Novato 1 até Celestial, e o Perfil mostra o rank, a barra até o próximo e um aviso quando você sobe.
 
 ## 8.5.0 - 2026-12-02
 

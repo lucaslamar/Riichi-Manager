@@ -1,0 +1,42 @@
+import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import { rankDoXp, type Rank } from '@/dominios/gamificacao/logica/ranks'
+import { aplicarEventoXp, dataLocal, eventosDoTutorial, type EventoXp } from '@/dominios/gamificacao/logica/xp'
+import { lerPerfil, salvarPerfil } from './perfilLocal'
+
+/**
+ * Porta de entrada do XP para as telas: o Tutorial chama `ganharXp` ao
+ * concluir um módulo e ao acertar uma pergunta. O Quiz, o Treino e o Desafio
+ * do dia entram pelo mesmo caminho, com uma fonte nova em `FONTES_XP`.
+ */
+const ouvintesSubida = new Set<(rank: Rank) => void>()
+
+export function assinarSubidaRank(ouvinte: (rank: Rank) => void): () => void {
+  ouvintesSubida.add(ouvinte)
+  return () => ouvintesSubida.delete(ouvinte)
+}
+
+/**
+ * Conta os eventos no perfil (os já contados não somam de novo). Sem perfil
+ * ainda, nada acontece: o XP retroativo é aplicado quando ele é criado. Ao
+ * subir de rank, avisa o toast, menos quando `silencioso`.
+ */
+export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
+  const atual = lerPerfil()
+  if (!atual) return
+  const hoje = dataLocal(new Date())
+  const perfil = eventos.reduce((parcial, evento) => aplicarEventoXp(parcial, evento, hoje).perfil, atual)
+  if (perfil === atual) return
+  salvarPerfil(perfil)
+  const depois = rankDoXp(perfil.xp)
+  if (!silencioso && depois.indice > rankDoXp(atual.xp).indice) {
+    ouvintesSubida.forEach((ouvinte) => ouvinte(depois.rank))
+  }
+}
+
+/**
+ * XP do progresso que já existia (módulos do Tutorial dos dois livros). Roda a
+ * cada abertura, sem toast: os eventos já contados não somam de novo.
+ */
+export function aplicarXpRetroativo() {
+  ganharXp(eventosDoTutorial(lerProgressoGuia('riichi').concluidos), { silencioso: true })
+}

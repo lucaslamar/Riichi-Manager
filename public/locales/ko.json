@@ -22,7 +22,21 @@
     "xpTotal": "{{xp}} XP",
     "dailyChallenge": "오늘의 도전",
     "summary": "요약",
-    "tutorialModules": "튜토리얼 모듈"
+    "tutorialModules": "튜토리얼 모듈",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "다음: {{rank}}",
+    "maxRank": "최고 랭크",
+    "xpBar": "다음 랭크까지 XP",
+    "rankUp": "{{rank}}(으)로 승급했어요!",
+    "ranks": {
+      "novato": "초보",
+      "adepto": "숙련",
+      "especialista": "고수",
+      "mestre": "명인",
+      "santo": "성인",
+      "celestial": "천상"
+    }
   },
   "learnHub": {
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",

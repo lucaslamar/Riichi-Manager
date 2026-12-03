@@ -22,7 +22,21 @@
     "xpTotal": "{{xp}} XP",
     "dailyChallenge": "Desafio do dia",
     "summary": "Resumo",
-    "tutorialModules": "Módulos do tutorial"
+    "tutorialModules": "Módulos do tutorial",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "Próximo: {{rank}}",
+    "maxRank": "Rank máximo",
+    "xpBar": "XP até o próximo rank",
+    "rankUp": "Você subiu para {{rank}}!",
+    "ranks": {
+      "novato": "Novato",
+      "adepto": "Adepto",
+      "especialista": "Especialista",
+      "mestre": "Mestre",
+      "santo": "Santo",
+      "celestial": "Celestial"
+    }
   },
   "learnHub": {
     "tutorialHelp": "Aprenda a jogar do zero, página por página.",

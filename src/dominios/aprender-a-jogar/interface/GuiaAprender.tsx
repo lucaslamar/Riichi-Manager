@@ -23,6 +23,8 @@ import type { FerramentaGuia } from '../conteudo/tipos'
 import { fimDoModulo, montarLivro, moduloDaPagina, type PaginaLivro } from '../logica/livro'
 import { ehDan, nomeRank, rankDaParte, rankPorConcluidos, type RankGuia } from '../logica/rank'
 import { lerProgressoGuia, salvarProgressoGuia } from '../persistencia/progressoGuia'
+import { eventosDoTutorial, FONTES_XP } from '@/dominios/gamificacao/logica/xp'
+import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import BlocosGuia from './componentes/BlocosGuia'
 import IndiceGuia from './componentes/IndiceGuia'
 // Mesma animação de página da Modal em páginas (modal-pagina--avancar/voltar).
@@ -175,6 +177,10 @@ export default function GuiaAprender({
   useEffect(() => {
     salvarProgressoGuia(modo, { pagina: paginaSalvaId, concluidos })
   }, [modo, paginaSalvaId, concluidos])
+  // XP: cada módulo conta uma vez só (os já contados não somam ao abrir o guia).
+  useEffect(() => {
+    ganharXp(eventosDoTutorial(concluidos))
+  }, [concluidos])
 
   useEffect(() => {
     consultaRef.current?.scrollTo({ top: 0 })
@@ -581,6 +587,9 @@ export default function GuiaAprender({
               <BlocosGuia
                 blocos={[pagina.modulo.quiz[pagina.pergunta]]}
                 aoAbrirFerramenta={abrirFerramenta}
+                aoAcertarQuiz={() =>
+                  ganharXp([{ fonte: FONTES_XP.tutorialPergunta, chave: pagina.id }])
+                }
               />
             )}
           </>

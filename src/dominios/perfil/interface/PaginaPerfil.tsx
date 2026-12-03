@@ -4,13 +4,15 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
 import { inicialDoNome } from '../logica/perfil'
 import ModalNomePerfil from './ModalNomePerfil'
+import { nomeDoRank } from './nomeRank'
 import { usePerfil } from './usePerfil'
 import './pagina-perfil.css'
 
 /**
- * Perfil do jogador: nome, XP, o lugar do Desafio do dia (ainda em breve) e o
+ * Perfil do jogador: nome, rank e XP, o lugar do Desafio do dia (ainda em breve) e o
  * resumo do que já existe no app (módulos do Tutorial do modo atual).
  */
 export default function PaginaPerfil() {
@@ -21,6 +23,8 @@ export default function PaginaPerfil() {
   const idResumo = useId()
 
   const nome = perfil?.nome || t('profile.defaultName')
+  const xp = perfil?.xp ?? 0
+  const { rank, proximo } = rankDoXp(xp)
   const modulos = modulosDoModo(modo)
   const { concluidos } = lerProgressoGuia(modo)
   const modulosFeitos = modulos.filter((id) => concluidos.includes(id)).length
@@ -35,7 +39,10 @@ export default function PaginaPerfil() {
         </span>
         <div className="perfil-identidade">
           <h2 className="perfil-nome">{nome}</h2>
-          <p className="perfil-xp">{t('profile.xpTotal', { xp: numero(perfil?.xp ?? 0) })}</p>
+          <p className="perfil-rank">
+            <i className="fas fa-medal" aria-hidden="true" />
+            {nomeDoRank(rank, t)}
+          </p>
         </div>
         <button
           type="button"
@@ -46,6 +53,26 @@ export default function PaginaPerfil() {
         >
           <i className="fas fa-pen" aria-hidden="true" />
         </button>
+        <div className="perfil-progresso">
+          <div
+            className="perfil-barra"
+            role="progressbar"
+            aria-label={t('profile.xpBar')}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(fracaoAteProximo(xp) * 100)}
+          >
+            <span style={{ width: `${fracaoAteProximo(xp) * 100}%` }} />
+          </div>
+          <p className="perfil-xp">
+            <span>
+              {proximo
+                ? t('profile.xpProgress', { xp: numero(xp), next: numero(proximo.xp) })
+                : t('profile.xpTotal', { xp: numero(xp) })}
+            </span>
+            <span>{proximo ? t('profile.nextRank', { rank: nomeDoRank(proximo, t) }) : t('profile.maxRank')}</span>
+          </p>
+        </div>
       </div>
 
       <div className="perfil-cartao perfil-desafio">

@@ -49,10 +49,45 @@
   white-space: nowrap;
 }
 
+.perfil-rank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--primario-forte);
+  font-weight: 800;
+}
+
+/* Barra de XP na largura toda do cartão, embaixo do avatar e do nome. */
+.perfil-progresso {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+}
+
+.perfil-barra {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--linha-divisoria);
+}
+
+.perfil-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primario-forte);
+}
+
 .perfil-xp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
   margin: 0;
   color: var(--texto-apoio);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .perfil-editar {

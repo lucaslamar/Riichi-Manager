@@ -22,7 +22,21 @@
     "xpTotal": "{{xp}} XP",
     "dailyChallenge": "每日挑战",
     "summary": "概览",
-    "tutorialModules": "教程模块"
+    "tutorialModules": "教程模块",
+    "rankLevel": "{{rank}}{{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "下一级：{{rank}}",
+    "maxRank": "最高段位",
+    "xpBar": "距下一段位的 XP",
+    "rankUp": "你升到了{{rank}}！",
+    "ranks": {
+      "novato": "新手",
+      "adepto": "熟手",
+      "especialista": "高手",
+      "mestre": "大师",
+      "santo": "圣手",
+      "celestial": "天人"
+    }
   },
   "learnHub": {
     "tutorialHelp": "从零开始，一页一页学会打牌。",

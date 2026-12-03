@@ -22,7 +22,21 @@
     "xpTotal": "{{xp}} XP",
     "dailyChallenge": "今日のチャレンジ",
     "summary": "まとめ",
-    "tutorialModules": "チュートリアルのモジュール"
+    "tutorialModules": "チュートリアルのモジュール",
+    "rankLevel": "{{rank}}{{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "次：{{rank}}",
+    "maxRank": "最高ランク",
+    "xpBar": "次のランクまでのXP",
+    "rankUp": "{{rank}}に昇格しました！",
+    "ranks": {
+      "novato": "初心者",
+      "adepto": "熟練者",
+      "especialista": "上級者",
+      "mestre": "名人",
+      "santo": "聖者",
+      "celestial": "天人"
+    }
   },
   "learnHub": {
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",

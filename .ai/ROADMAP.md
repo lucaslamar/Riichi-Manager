@@ -11,6 +11,7 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 - **Quiz novo (passos 08, 09 e 10 de `.ai/specs/PROMPTS.md`):** adiados para depois do hub Aprender (passo 11), por decisão do usuário em 02/12/2026. A spec supõe uma tela de quiz com níveis e "questões para revisar" que o app não tem: hoje as perguntas ficam no fim de cada módulo do livro. O banco de 120 perguntas, o desbloqueio por nível, o Teste Geral, o Revisar erros e o "Ver no Guia" entram juntos na tela do Quiz, aberta pelo cartão do hub. O rótulo 门清限定 do passo 10 não existe no card do Riichi em pt-BR (só há 门清 no livro em chinês simplificado, onde está certo).
 
+- **XP que falta (spec gamificacao.md Goals 3 e 5):** a linha de rank e XP na tela Estatísticas fica para quando houver estatísticas do aprendizado. O Treinador de descarte da spec não existe no app. Repetição de acerto (2 XP) e Revisar erros (5 XP) entram com o Quiz novo.
 - **Resto do Perfil (spec gamificacao.md Goal 2):** taxa de acerto, níveis, estrelas, descarte certo e "Ver estatísticas" voltam quando o Quiz e o Treino existirem. A sequência diária vem com o Desafio do dia (passos 21 e 22).
 
 - **Velocidade do analisador no celular:** no PC a primeira análise leva de 2 a 80 ms (pior caso: mão de um naipe só, como 1112345678999m). Num celular simples pode passar de 200 ms. Se travar na prática, levar a conta para um Web Worker.

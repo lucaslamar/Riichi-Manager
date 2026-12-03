@@ -263,6 +263,16 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Na primeira abertura (também a primeira depois da atualização), o app pergunta "Como você quer ser chamado?". Dá para pular (Depois, X, Esc ou toque fora): o perfil é criado com o nome vazio e a tela mostra o nome padrão do idioma ("Jogador"). A pergunta não volta, e o nome muda pelo lápis do Perfil. Nome com até 24 letras.
 - Resumo do Perfil (decisão do usuário em 03/12/2026): mostra só "Módulos do tutorial X / Y", do livro do modo atual. Taxa de acerto, níveis, estrelas, descarte certo e "Ver estatísticas" ficam de fora até o Quiz e o Treino existirem. O Desafio do dia aparece como "Em breve".
 
+## XP e ranks (spec gamificacao.md Goals 3 e 5, 8.6.0)
+
+- Ranks só locais, sem perder XP: Novato 1/2/3 (0, 200, 500), Adepto 1/2/3 (900, 1.400, 2.000), Especialista 1/2/3 (2.800, 3.700, 4.800), Mestre 1/2/3 (6.000, 7.500, 9.200), Santo 1/2/3 (11.000, 13.500, 16.000) e Celestial (20.000). Nomes em português, traduzidos nos outros idiomas (decisão do usuário em 03/12/2026). O rank do livro do Tutorial (Novato, Adepto, Veterano, Especialista, 1º dan, com estrelas por módulo) continua como está, separado do rank de XP.
+- XP de hoje, só do Tutorial (decisão do usuário em 03/12/2026): 5 XP por módulo concluído pela primeira vez e 10 XP no primeiro acerto de cada pergunta de múltipla escolha do fim do módulo (como dificuldade 1). Errar e depois acertar a mesma pergunta conta o acerto. Acertar de novo não dá XP. Pergunta só com "Ver resposta" não dá XP. Os dois livros (Riichi e MCR) dão XP para o mesmo perfil.
+- XP retroativo: os módulos do Tutorial já concluídos. Os acertos antigos não foram salvos, então não entram. Não há Treinador de descarte no app, então ele não dá XP.
+- Cada evento de XP tem um id e conta uma vez só. Fonte com limite diário soma só até o limite do dia (data local), e o evento que não coube fica para outro dia.
+- Quiz novo (passos 08 a 10), Treino, Desafio do dia e Mãos salvas entram como fontes novas, com os valores da spec (acerto 10 × dificuldade, repetição 2, revisar erro 5, estrelas 10/20/30, Teste Geral 100).
+- Subir de rank mostra "Você subiu para Adepto 1!". O XP retroativo não mostra.
+- Rank e XP ficam no topo do Perfil, não na tela Estatísticas, que é das partidas (decisão do usuário em 03/12/2026).
+
 ## Analisador de descarte (pedido do usuário em 01/12/2026)
 
 - Shanten: −1 completa, 0 tenpai, n = n-shanten. Vale o menor entre a forma padrão (4 grupos + par, cada meld é um grupo pronto), Chiitoitsu e Kokushi, os dois últimos só com a mão fechada (kan fechado conta como meld).
