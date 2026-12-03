@@ -53,7 +53,7 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **Clube do Tarô de Lord of the Mysteries** (pedido do usuário em 03/12/2026): os 22 arcanos maiores como fotos do Perfil. Aproveitados os nomes clássicos das cartas e, das cartas da animação mostradas pelo usuário, só o estilo geral: art nouveau, moldura dourada, numeral no alto e tons de joia. O desenho é próprio, sem personagens nem a arte da série: cada carta tem um emblema do arcano (chapéu de bobo, lemniscata, balança, torre com raio e outros).
 
-- **Símbolos de causas** (pedido do usuário em 03/12/2026): a bandeira arco-íris de seis faixas, o infinito em arco-íris do autismo (escolhido no lugar do quebra-cabeça, que a comunidade autista rejeita) e o ícone de cadeira de rodas para pessoa com deficiência.
+- **Símbolos de causas** (pedido do usuário em 03/12/2026): a bandeira arco-íris de seis faixas, o quebra-cabeça colorido do autismo (pedido do usuário, no lugar do infinito em arco-íris da primeira versão), o ícone de cadeira de rodas para pessoa com deficiência, o punho erguido de Vidas Negras Importam (preto e amarelo) e o símbolo de Vênus com o punho de Girl Power. O punho é o ícone hand-fist do Font Awesome Free (CC BY 4.0).
 
 - **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
 

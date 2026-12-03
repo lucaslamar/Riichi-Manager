@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 
 /**
  * Desenhos próprios das fotos do Perfil, num quadro de 64 por 64. Os traços
- * usam `currentColor` (a cor do tema). Bandeiras e o time levam as cores reais.
+ * usam `currentColor` (a cor do tema). Bandeiras, causas e o time levam as
+ * cores reais, e o zodíaco vai num medalhão vermelho com traço dourado.
  */
 const traco = {
   fill: 'none',
@@ -20,6 +21,60 @@ const olhos = (esquerdo: [number, number], direito: [number, number], raio = 2.4
 )
 
 const ARCO_IRIS = ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787']
+
+const VERMELHO_CHINES = '#b3121b'
+const OURO_CHINES = '#f2c14e'
+
+/** O animal em dourado sobre o vermelho, com aro duplo, como um medalhão chinês. */
+const medalhao = (animal: ReactNode) => (
+  <>
+    <rect width="64" height="64" fill={VERMELHO_CHINES} />
+    <circle cx="32" cy="32" r="29.5" fill="none" stroke={OURO_CHINES} strokeWidth={1.6} />
+    <circle cx="32" cy="32" r="27" fill="none" stroke={OURO_CHINES} strokeWidth={0.7} strokeDasharray="1.6 1.6" />
+    <g style={{ color: OURO_CHINES }} transform="translate(32 32) scale(0.74) translate(-32 -32)">
+      {animal}
+    </g>
+  </>
+)
+
+/** Os pontos do 6. O segundo dado ganha o do meio e dá 7, o "6 7" do meme. */
+const PONTOS_SEIS: [number, number][] = [
+  [7, 6],
+  [19, 6],
+  [7, 13],
+  [19, 13],
+  [7, 20],
+  [19, 20],
+]
+
+const dado = (x: number, y: number, angulo: number, pontos: [number, number][]) => (
+  <g transform={`rotate(${angulo} ${x + 13} ${y + 13}) translate(${x} ${y})`}>
+    <rect width="26" height="26" rx="5" {...traco} strokeWidth={2.5} />
+    {pontos.map(([px, py]) => (
+      <circle key={`${px}-${py}`} cx={px} cy={py} r="2.2" fill="currentColor" />
+    ))}
+  </g>
+)
+
+/** Quatro peças de quebra-cabeça, cada uma com o encaixe entrando na vizinha. */
+const PECAS = [
+  { x: 10, y: 10, cor: '#e53935', encaixe: [34.5, 21] },
+  { x: 32, y: 10, cor: '#fdd835', encaixe: [43, 34.5] },
+  { x: 32, y: 32, cor: '#1e88e5', encaixe: [29.5, 43] },
+  { x: 10, y: 32, cor: '#4fc3f7', encaixe: [21, 29.5] },
+]
+
+/** Punho erguido: ícone hand-fist do Font Awesome Free 6.5.2 (CC BY 4.0), num quadro de 448 por 512. */
+const PUNHO =
+  'M192 0c17.7 0 32 14.3 32 32V144H160V32c0-17.7 14.3-32 32-32zM64 64c0-17.7 14.3-32 32-32s32 14.3 32 32v80H64V64zm192 0c0-17.7 14.3-32 32-32s32 14.3 32 32v96c0 17.7-14.3 32-32 32s-32-14.3-32-32V64zm96 64c0-17.7 14.3-32 32-32s32 14.3 32 32v64c0 17.7-14.3 32-32 32s-32-14.3-32-32V128zm-96 88l0-.6c9.4 5.4 20.3 8.6 32 8.6c13.2 0 25.4-4 35.6-10.8c8.7 24.9 32.5 42.8 60.4 42.8c11.7 0 22.6-3.1 32-8.6V256c0 52.3-25.1 98.8-64 128v96c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32V401.6c-17.3-7.9-33.2-18.8-46.9-32.5L69.5 357.5C45.5 333.5 32 300.9 32 267V240c0-35.3 28.7-64 64-64h88c22.1 0 40 17.9 40 40s-17.9 40-40 40H128c-8.8 0-16 7.2-16 16s7.2 16 16 16h56c39.8 0 72-32.2 72-72z'
+
+/** O punho com `altura` e o topo centrado em (`centro`, `topo`). */
+const punho = (centro: number, topo: number, altura: number, cor: string) => {
+  const escala = altura / 512
+  return (
+    <path d={PUNHO} fill={cor} transform={`translate(${centro - (448 * escala) / 2} ${topo}) scale(${escala})`} />
+  )
+}
 
 const DESENHOS: Record<string, ReactNode> = {
   palito: (
@@ -43,8 +98,14 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="32" cy="46" r="1.6" fill="#e40303" stroke="none" />
     </g>
   ),
+  dados: (
+    <>
+      {dado(3, 18, -12, PONTOS_SEIS)}
+      {dado(35, 20, 10, [...PONTOS_SEIS, [13, 13]])}
+    </>
+  ),
 
-  rato: (
+  rato: medalhao(
     <>
       <g {...traco}>
         <circle cx="17" cy="20" r="9" />
@@ -56,7 +117,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="32" cy="51" r="2.6" fill="currentColor" />
     </>
   ),
-  boi: (
+  boi: medalhao(
     <>
       <g {...traco}>
         <path d="M18 20 Q7 18 6 7 Q12 15 22 16" />
@@ -69,7 +130,7 @@ const DESENHOS: Record<string, ReactNode> = {
       {olhos([27, 47], [37, 47], 2)}
     </>
   ),
-  tigre: (
+  tigre: medalhao(
     <>
       <g {...traco}>
         <path d="M17 24 L14 11 L27 18" />
@@ -83,7 +144,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <path d="M28.5 42 H35.5 L32 46Z" fill="currentColor" />
     </>
   ),
-  coelho: (
+  coelho: medalhao(
     <>
       <g {...traco}>
         <ellipse cx="24" cy="15" rx="5" ry="13" />
@@ -95,7 +156,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="32" cy="45" r="2" fill="currentColor" />
     </>
   ),
-  dragao: (
+  dragao: medalhao(
     <>
       <g {...traco}>
         <path d="M23 19 L16 5 M19 11 L11 9" />
@@ -108,7 +169,7 @@ const DESENHOS: Record<string, ReactNode> = {
       {olhos([27, 45], [37, 45], 2)}
     </>
   ),
-  serpente: (
+  serpente: medalhao(
     <>
       <g {...traco} strokeWidth={4}>
         <path d="M8 54 Q8 46 20 46 H42 Q52 46 52 38 Q52 30 42 30 H26 Q16 30 16 22 Q16 13 27 13 H34" />
@@ -118,7 +179,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="47" cy="10" r="2" fill="currentColor" />
     </>
   ),
-  cavalo: (
+  cavalo: medalhao(
     <>
       <g {...traco}>
         <path d="M40 18 L43 6 L47 16 Q55 28 52 58 H34 L31 46 Q25 46 21 50 L14 52 Q8 51 10 44 L20 30 Q28 20 40 18Z" />
@@ -128,7 +189,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="14" cy="47" r="1.8" fill="currentColor" />
     </>
   ),
-  cabra: (
+  cabra: medalhao(
     <>
       <g {...traco}>
         <path d="M25 17 Q15 7 10 15 Q7 25 18 26" />
@@ -140,7 +201,7 @@ const DESENHOS: Record<string, ReactNode> = {
       {olhos([27, 29], [37, 29])}
     </>
   ),
-  macaco: (
+  macaco: medalhao(
     <>
       <g {...traco}>
         <circle cx="12" cy="32" r="7" />
@@ -153,7 +214,7 @@ const DESENHOS: Record<string, ReactNode> = {
       {olhos([30, 38], [34, 38], 1.4)}
     </>
   ),
-  galo: (
+  galo: medalhao(
     <>
       <g {...traco}>
         <path d="M25 15 Q26 6 31 12 Q34 3 38 12 Q43 6 42 17" />
@@ -165,7 +226,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <circle cx="31" cy="22" r="2.4" fill="currentColor" />
     </>
   ),
-  cao: (
+  cao: medalhao(
     <>
       <g {...traco}>
         <path d="M19 18 Q8 18 8 32 Q8 42 16 40" />
@@ -177,7 +238,7 @@ const DESENHOS: Record<string, ReactNode> = {
       <ellipse cx="32" cy="42" rx="5" ry="3.2" fill="currentColor" />
     </>
   ),
-  porco: (
+  porco: medalhao(
     <>
       <g {...traco}>
         <path d="M17 22 L13 8 L27 16" />
@@ -190,6 +251,18 @@ const DESENHOS: Record<string, ReactNode> = {
     </>
   ),
 
+  biblia: (
+    <>
+      <g {...traco}>
+        <rect x="14" y="5" width="36" height="46" rx="3" />
+        <path d="M17 51 V56 Q17 58 19 58 H50 V51" />
+        <path d="M21 54.5 H46" strokeWidth={1.5} />
+        <path d="M21 5 V51" strokeWidth={2} />
+        <path d="M35.5 14 V40 M28 22 H43" strokeWidth={3.5} />
+      </g>
+      <path d="M41 58 V64 L43.5 61.5 L46 64 V58Z" fill="#c4161c" />
+    </>
+  ),
   terco: (
     <>
       {Array.from({ length: 16 }, (_, conta) => {
@@ -219,21 +292,29 @@ const DESENHOS: Record<string, ReactNode> = {
     </>
   ),
   autismo: (
+    <g transform="rotate(-10 32 32)">
+      {PECAS.map(({ x, y, cor }) => (
+        <rect key={cor} x={x} y={y} width="22" height="22" fill={cor} />
+      ))}
+      {PECAS.map(({ cor, encaixe: [cx, cy] }) => (
+        <circle key={cor} cx={cx} cy={cy} r="4.5" fill={cor} />
+      ))}
+    </g>
+  ),
+  vidasNegras: (
     <>
-      <defs>
-        <linearGradient id="avatar-autismo" x1="0" x2="1" y1="0" y2="0">
-          {ARCO_IRIS.map((cor, indice) => (
-            <stop key={cor} offset={`${(indice / (ARCO_IRIS.length - 1)) * 100}%`} stopColor={cor} />
-          ))}
-        </linearGradient>
-      </defs>
-      <path
-        d="M32 32 C24 19 7 19 7 32 C7 45 24 45 32 32 C40 19 57 19 57 32 C57 45 40 45 32 32Z"
-        fill="none"
-        stroke="url(#avatar-autismo)"
-        strokeWidth={7}
-        strokeLinejoin="round"
-      />
+      <rect width="64" height="64" fill="#111111" />
+      {punho(32, 11, 42, '#fde047')}
+    </>
+  ),
+  girlPower: (
+    <>
+      <rect width="64" height="64" fill="#c2185b" />
+      <g fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round">
+        <circle cx="32" cy="24" r="15" />
+        <path d="M32 39 V60 M23.5 51 H40.5" />
+      </g>
+      {punho(32, 15.5, 17, '#ffffff')}
     </>
   ),
   flamengo: (
@@ -252,7 +333,7 @@ const DESENHOS: Record<string, ReactNode> = {
   ),
 }
 
-/** O desenho próprio de uma foto. Bandeira e time (`cheio`) ocupam o círculo inteiro. */
+/** O desenho próprio de uma foto. Os `cheio` (bandeiras, time, zodíaco) ocupam o círculo inteiro. */
 export default function DesenhoAvatar({ id, cheio = false }: { id: string; cheio?: boolean }) {
   if (!DESENHOS[id]) return null
   return (

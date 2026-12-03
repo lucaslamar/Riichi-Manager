@@ -214,4 +214,17 @@ teste('fotos: todas as pedras, e as fotos salvas antes continuam valendo', () =>
   )
 })
 
+teste('fotos: dados no 6 e 7, causas novas e zodíaco no medalhão vermelho', () => {
+  const dados = renderToStaticMarkup(createElement(DesenhoAvatar, { id: 'dados' }))
+  assert.equal(dados.match(/<circle/g)?.length, 13, '6 pontos num dado e 7 no outro')
+  assert.deepEqual(
+    AVATARES.filter(({ grupo }) => grupo === 'causas').map(({ id }) => id),
+    ['lgbt', 'autismo', 'pcd', 'vidasNegras', 'girlPower'],
+  )
+  for (const avatar of AVATARES.filter(({ grupo }) => grupo === 'zodiaco')) {
+    assert.deepEqual(avatar.desenho, { tipo: 'desenho', cheio: true }, avatar.id)
+    assert.ok(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })).includes('#b3121b'), avatar.id)
+  }
+})
+
 console.log(`Perfil: ${testes} testes ok.`)

@@ -9,7 +9,7 @@ export type DesenhoAvatar =
   | { tipo: 'icone'; classe: string }
   /** Os 22 arcanos maiores, desenhados pelo app (`CartaTaro`). */
   | { tipo: 'carta'; numeral: string }
-  /** `cheio`: bandeira e time, que ocupam o círculo inteiro. */
+  /** `cheio`: ocupa o círculo inteiro (bandeiras, time e os medalhões do zodíaco). */
   | { tipo: 'desenho'; cheio?: boolean }
   | { tipo: 'imagem'; arquivo: string }
 
@@ -67,10 +67,10 @@ export const AVATARES: readonly Avatar[] = [
   ...PEDRAS,
   desenho('palito', 'mahjong'),
   desenho('palitos', 'mahjong'),
-  icone('dados', 'mahjong', 'fa-dice'),
+  desenho('dados', 'mahjong'),
 
   ...['rato', 'boi', 'tigre', 'coelho', 'dragao', 'serpente', 'cavalo', 'cabra', 'macaco', 'galo', 'cao', 'porco'].map(
-    (animal) => desenho(animal, 'zodiaco'),
+    (animal) => desenho(animal, 'zodiaco', true),
   ),
 
   carta('louco', '0'),
@@ -97,12 +97,14 @@ export const AVATARES: readonly Avatar[] = [
   carta('mundo', 'XXI'),
 
   icone('cruz', 'fe', 'fa-cross'),
-  icone('biblia', 'fe', 'fa-book-bible'),
+  desenho('biblia', 'fe'),
   desenho('terco', 'fe'),
 
   desenho('lgbt', 'causas', true),
   desenho('autismo', 'causas'),
   icone('pcd', 'causas', 'fa-wheelchair'),
+  desenho('vidasNegras', 'causas', true),
+  desenho('girlPower', 'causas', true),
 
   desenho('flamengo', 'timesClubes', true),
   { id: 'cmc', grupo: 'timesClubes', desenho: { tipo: 'imagem', arquivo: 'avatares/cmc.png' } },

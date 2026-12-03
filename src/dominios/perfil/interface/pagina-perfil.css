@@ -107,23 +107,18 @@
   object-fit: cover;
 }
 
+/* A face da pedra preenche a bola, e o desenho fica inteiro no meio. */
 .avatar-pedra {
   display: grid;
-  width: 52%;
-  height: 70%;
+  width: 100%;
+  height: 100%;
   place-items: center;
-  border-radius: 5px;
   background: var(--pedra-face, var(--branco));
-  box-shadow: 0 0 0 1px var(--linha-divisoria), 0 2px 0 var(--primario-forte);
-}
-
-.perfil-avatar > .avatar-pedra {
-  border-radius: 5px;
 }
 
 .avatar-pedra img {
-  width: 86%;
-  height: 86%;
+  width: 78%;
+  height: 78%;
   object-fit: contain;
 }
 
