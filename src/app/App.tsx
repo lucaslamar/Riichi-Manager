@@ -21,12 +21,14 @@ import PaginaSorteadorVentos from '@/dominios/sorteador-ventos/interface/paginas
 import PaginaRegras from '@/dominios/configuracoes/interface/PaginaRegras'
 import GuiaAprender from '@/dominios/aprender-a-jogar/interface/GuiaAprender'
 import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
+import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
 
 const PaginaCenterpiece = lazy(
   () => import('@/dominios/centerpiece/interface/paginas/PaginaCenterpiece'),
 )
 
 export type TelaPrincipal =
+  | 'perfil'
   | 'calculadora'
   | 'calculadoraRapida'
   | 'sorteadorVentos'
@@ -38,7 +40,8 @@ export type TelaPrincipal =
   | 'placarMcr'
 
 /**
- * Componente raiz da aplicacao. A Calculadora de Mao e a porta de entrada.
+ * Componente raiz da aplicacao. A Calculadora de Mao e a porta de entrada: o app
+ * sempre abre nela, mesmo sendo o 3º item da barra, sem lembrar a última aba.
  */
 export default function App() {
   const [tela, setTela] = useState<TelaPrincipal>('calculadora')
@@ -156,7 +159,7 @@ export default function App() {
   // Teclado do sistema: barras e folhas sobem com ele, a barra inferior some.
   useAlturaTeclado()
   useDeslizeHorizontal({
-    ativo: indiceTela >= 0 && tela !== 'calculadora' && tela !== 'centerpiece' && tela !== 'partidas' && tela !== 'ranking',
+    ativo: (indiceTela >= 0 || sorteadorDoSimples) && tela !== 'calculadora' && tela !== 'centerpiece' && tela !== 'partidas' && tela !== 'ranking',
     aoDeslizarDireita: sorteadorDoSimples
       ? voltarAoSimples
       : telaAnterior && (() => irPara(telaAnterior)),
@@ -214,6 +217,7 @@ export default function App() {
             />
           )}
         </Suspense>
+        {tela === 'perfil' && <PaginaPerfil />}
         {tela === 'regras' && <PaginaRegras />}
         {/* O mesmo invólucro do módulo de Partida do Riichi: acerta a altura com a barra inferior. */}
         {tela === 'placarMcr' && (

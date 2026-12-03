@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.3.0 - 2026-12-02
+
+### Alterado
+
+- **Nova barra de navegação**: Perfil, Aprender, Calculadora, Han e Fu, Partida e Mais, numa página só. O app continua abrindo na Calculadora. O Centerpiece, o Ranking e o Sorteador de Ventos agora ficam no Mais. Aprender abre o Tutorial. No celular, Calculadora e Han e Fu aparecem como "Calc" e "Han Fu" para caber sem cortar.
+
+### Adicionado
+
+- **Perfil**: tela nova na barra, por enquanto com o aviso do que vem aí (rank, XP, Desafio do dia, Seu jogo e Estatísticas).
+
 ## 8.1.1 - 2026-12-02
 
 ### Documentação

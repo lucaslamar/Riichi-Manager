@@ -10,7 +10,14 @@
     "tagline": "リーチ麻雀のエコシステム",
     "adHidden": "広告スペースは利用できません"
   },
+  "profile": {
+    "soon": "近日公開：ランク、XP、今日のチャレンジ、あなたの対局、統計。"
+  },
   "menu": {
+    "profile": "プロフィール",
+    "learn": "学ぶ",
+    "handCalculatorMini": "計算",
+    "quickCalculatorMini": "翻・符",
     "app": "アプリ",
     "language": "言語",
     "handCalculator": "手牌計算",

@@ -697,46 +697,35 @@
   }
 }
 
-/* ─── Barra inferior em páginas ────────────────────────── */
+/* ─── Barra inferior: 5 telas e o Mais ─────────────────── */
 .barra-pagina {
   display: flex;
   width: 100%;
 }
 
-/* Troca de página da barra (ao deslizar para uma tela da outra página). */
-.barra-pagina--segunda {
-  animation: barra-entra-direita 0.18s ease-out;
+/* Rótulo mínimo ("Calc", "Han Fu") só no celular, onde seis itens dividem a largura. */
+.item-tab-inferior .rotulo-tab--minimo {
+  display: none;
 }
 
-.barra-pagina--primeira {
-  animation: barra-entra-esquerda 0.18s ease-out;
-}
+@media (max-width: 767px) {
+  .item-tab-inferior .rotulo-tab--completo {
+    display: none;
+  }
 
-@keyframes barra-entra-direita {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
+  .item-tab-inferior .rotulo-tab--minimo {
+    display: block;
   }
 }
 
-@keyframes barra-entra-esquerda {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .barra-pagina--segunda,
-  .barra-pagina--primeira {
-    animation: none;
-  }
-}
-
-/* iPhone SE: 5 itens em 320px, o rótulo precisa de toda a largura. */
-@media (max-width: 374px) {
+/* iPhone SE: 6 itens de ~53px em 320px, ícone de 22px e o rótulo com toda a largura. */
+@media (max-width: 375px) {
   .item-tab-inferior {
     padding-inline: 1px;
+  }
+
+  .item-tab-inferior i {
+    font-size: 1.375rem;
   }
 }
 

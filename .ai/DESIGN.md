@@ -33,6 +33,7 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 
 - Prioridade: Torneio, Organizar mesas do clube e Ranking, as telas mais usadas por clubes. Teste com lista cheia (40 a 64 pessoas) e nomes compridos.
 - Menu lateral a partir de 1024px deitado. Em pé ou dividido, barra inferior.
+- Barra inferior com 6 itens (Perfil, Aprender, Calculadora, Han e Fu, Partida, Mais), cada um com `flex: 1` e toque de 44×44px ou mais. No iPhone SE (até 375px) são ~53px por item, ícone de 22px e rótulo de 11px, sem corte. Abaixo de 768px a Calculadora e a Han e Fu usam os rótulos mínimos "Calc" e "Han Fu". No tablet ficam "Calculadora" e "Han e Fu". Ícones: Perfil é o avatar (`fa-circle-user`) e Aprender o capelo (`fa-graduation-cap`), o mesmo do cabeçalho da calculadora.
 - Histórico e Em andamento no celular deitado: uma coluna, com todos os cards na largura da busca (pedido do usuário em 22/11/2026). Card não encolhe até o texto, e duas colunas só quando o nome cabe. Janela de PC com até 560px de altura também fica em uma.
 - Card de partida (Histórico, Em andamento e MCR) abre e fecha os detalhes com toque em qualquer ponto, menos nos botões (pedido do usuário em 22/11/2026). Para mostrar que abre, a pílula "Detalhes" com chevron fica ao lado da data, sem linha só para a seta. Abaixo de 480px fica só o chevron. A pílula é o botão do teclado e do leitor de tela.
 - Toque: 44px no tablet (`any-pointer: coarse`). Só com mouse os itens do menu encolhem, menos com a Área de toque ampliada.

@@ -250,6 +250,11 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Dica do Link: aparece só nas 3 primeiras vezes que a pessoa abre o Compartilhar a mão, e nunca na imagem.
 - Formato da imagem (pedido do usuário em 26/11/2026): sempre Story, 1080×1920, em qualquer orientação do celular. A imagem 1920×1080 e o botão Deitada foram tirados. A foto nunca é cortada nem coberta, na tela e na imagem.
 
+## Navegação (spec navegacao.md, 8.3.0)
+
+- A Calculadora de Mão é sempre a tela de abertura, mesmo sendo o 3º item da barra, ao abrir o app e o PWA. O app não lembra a última aba.
+- O Centerpiece saiu da barra e fica no Mais, com a mesma tela.
+
 ## Analisador de descarte (pedido do usuário em 01/12/2026)
 
 - Shanten: −1 completa, 0 tenpai, n = n-shanten. Vale o menor entre a forma padrão (4 grupos + par, cada meld é um grupo pronto), Chiitoitsu e Kokushi, os dois últimos só com a mão fechada (kan fechado conta como meld).
