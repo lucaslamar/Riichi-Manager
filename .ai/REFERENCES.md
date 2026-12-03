@@ -45,6 +45,10 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 - Riichi Wiki, yakuman local Nanboku sensou (American Civil War): inspirou o Aniversário do Cerrado, com a data e a região formadas pelas pedras.
 - Tela de entrada dividida (ilustração com bolinhas de página à esquerda e cartão com o formulário num painel colorido à direita), mostrada pelo usuário em 26/11/2026: inspirou a prévia do Compartilhar a mão com o celular deitado. Aproveitado: a divisão em duas metades, o painel de cor do app e as ações num cartão com nome escrito. Substituída em 26/11/2026 pela imagem com o trilho fino de ícones, a pedido do usuário.
 
+## Perfil
+
+- **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
+
 ## Analisador de descarte
 
 - **Ferramentas de eficiência (tenhou 牌理 e simuladores de descarte)**: formato da tabela Todos os descartes (descarte, pedras úteis, total) e da explicação em texto ao tocar numa linha. Nada copiado, só a ideia de apresentação. O botão Conferir no tenhou só abre `tenhou.net/2/?q=<mão em MPSZ>` numa aba nova, depois de avisar: nada do tenhou roda no app.
