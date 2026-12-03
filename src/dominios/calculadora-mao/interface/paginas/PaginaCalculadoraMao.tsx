@@ -125,16 +125,12 @@ export default function PaginaCalculadoraMao({
     setEntradaNotacao(entradaFixa === 'notacao')
   }, [entradaFixa])
 
-  // Dedo para a esquerda segue a barra inferior (próxima tela). Dedo para a direita,
-  // que nas outras telas volta à anterior, aqui é a primeira aba: na montagem alterna
-  // entre pedras e notação; na finalização volta para a edição da mão (o mesmo do
-  // botão "Editar mão").
+  // Dedo para a esquerda segue a barra inferior (próxima tela). Dedo para a direita
+  // só volta da finalização para a edição da mão (o mesmo do botão "Editar mão").
+  // O MPSZ abre só pelo botão.
   useDeslizeHorizontal({
     ativo: visivel,
-    aoDeslizarDireita: finalizandoMao
-      ? calculadora.voltarParaMontagem
-      : (aoVoltar ??
-        (entradaFixa ? undefined : () => setEntradaNotacao((ativa) => !ativa))),
+    aoDeslizarDireita: finalizandoMao ? calculadora.voltarParaMontagem : aoVoltar,
     aoDeslizarEsquerda: aoVoltar ?? aoIrParaProximaTela,
   })
 

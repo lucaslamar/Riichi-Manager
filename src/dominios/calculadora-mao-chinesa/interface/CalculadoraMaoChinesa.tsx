@@ -144,14 +144,15 @@ export default function CalculadoraMaoChinesa({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entradaFixa])
 
-  // Mesmos gestos da japonesa: direita volta da finalização ou alterna o MPSZ, esquerda vai para a próxima tela.
+  // Mesmos gestos da japonesa: direita volta da finalização, esquerda vai para a próxima tela.
+  // O MPSZ abre só pelo botão.
   useDeslizeHorizontal({
     ativo: visivel,
     aoDeslizarDireita: calc.finalizando
       ? calc.voltarParaMontagem
       : entradaFixa
         ? aoVoltar
-        : () => (entradaNotacao ? setEntradaNotacao(false) : abrirNotacao()),
+        : undefined,
     aoDeslizarEsquerda: entradaFixa ? aoVoltar : aoIrParaProximaTela,
   })
 

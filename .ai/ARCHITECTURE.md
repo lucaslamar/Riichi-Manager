@@ -114,6 +114,7 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 - O App abre sempre na Calculadora (`useState('calculadora')`), sem lembrar a última aba.
 - Aprender abre o `GuiaAprender` por cima, como o antigo item Tutorial. Perfil é a tela `perfil` (`src/dominios/perfil`), por enquanto só um aviso de "em breve".
 - O carrossel de deslizar segue só a barra. Sorteador aberto pelo Centerpiece simples continua voltando para ele ao deslizar, mesmo fora da barra.
+- Na Calculadora (japonesa e chinesa), deslizar não abre mais o MPSZ (desde a 8.4.0): ele abre só pelo botão MPSZ. O dedo para a direita só volta da finalização para a edição da mão, e o dedo para a esquerda segue a barra.
 - `chaveMinima` é o rótulo da barra abaixo de 768px ("Calc", "Han Fu"), e `chaveCurta` o do tablet.
 
 - Testes: `npm run test:analisador` (`scripts/verificar-analisador-descarte.ts`), seguindo o padrão `scripts/verificar-*.ts` do projeto em vez de `__tests__`.

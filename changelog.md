@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.4.0 - 2026-12-02
+
+### Alterado
+
+- **MPSZ só pelo botão**: na Calculadora, deslizar o dedo para a direita não abre mais a notação MPSZ. Ela abre só pelo botão MPSZ. Os outros gestos continuam: na finalização, o dedo para a direita volta para a edição da mão, e o dedo para a esquerda segue para a próxima tela da barra.
+
 ## 8.3.0 - 2026-12-02
 
 ### Alterado

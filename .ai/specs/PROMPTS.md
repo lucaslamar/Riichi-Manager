@@ -59,7 +59,7 @@ If Perfil/Aprender screens don't exist, create simple placeholders. Do NOT do th
 Commit: "feat: reorganiza navegacao inferior com perfil e aprender".
 ```
 
-## 06 · Tirar swipe do MPSZ
+## ✅ 06 · Tirar swipe do MPSZ
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: fix/remove-swipe-mpsz.
 Spec: navegacao.md → Goal 3. Remove only the swipe-left gesture in the calculator. MPSZ opens only by its button.
