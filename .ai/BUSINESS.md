@@ -256,7 +256,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - A Calculadora de Mão é sempre a tela de abertura, mesmo sendo o 3º item da barra, ao abrir o app e o PWA. O app não lembra a última aba.
 - O Centerpiece saiu da barra e fica no Mais, com a mesma tela.
 - Aprender é um hub (8.5.0, spec gamificacao.md Goal 1): Tutorial, Quiz e Treino. O Tutorial é o livro de sempre, nunca travado por resultado de quiz. Quiz e Treino aparecem como "Em breve" até existirem.
-- Os quizzes de cada módulo do livro continuam dentro do Tutorial (decisão do usuário em 02/12/2026). Tirar as perguntas do livro e pôr o botão "Fazer o quiz deste capítulo" fica para quando a tela do Quiz existir.
+- O Tutorial não tem quiz (decisão do usuário em 03/12/2026, que troca a de 02/12): o livro é só de leitura, e o módulo conclui ao chegar na sua última página. As perguntas que ficavam no fim dos módulos e no meio da página de kuikae, do Riichi e do MCR, continuam guardadas no conteúdo para entrar no banco do Quiz, que é uma tela à parte. Quem tinha parado numa tela de quiz volta na tela depois daquele módulo.
 
 ## Perfil do jogador (spec gamificacao.md Goal 2, 8.6.0)
 
@@ -270,7 +270,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 ## XP e ranks (spec gamificacao.md Goals 3 e 5, 8.6.0)
 
 - Ranks só locais, sem perder XP: Novato 1/2/3 (0, 200, 500), Adepto 1/2/3 (900, 1.400, 2.000), Especialista 1/2/3 (2.800, 3.700, 4.800), Mestre 1/2/3 (6.000, 7.500, 9.200), Santo 1/2/3 (11.000, 13.500, 16.000) e Celestial (20.000). Nomes em português, traduzidos nos outros idiomas (decisão do usuário em 03/12/2026). O rank do livro do Tutorial (Novato, Adepto, Veterano, Especialista, 1º dan, com estrelas por módulo) continua como está, separado do rank de XP.
-- XP de hoje, só do Tutorial (decisão do usuário em 03/12/2026): 5 XP por módulo concluído pela primeira vez e 10 XP no primeiro acerto de cada pergunta de múltipla escolha do fim do módulo (como dificuldade 1). Errar e depois acertar a mesma pergunta conta o acerto. Acertar de novo não dá XP. Pergunta só com "Ver resposta" não dá XP. Os dois livros (Riichi e MCR) dão XP para o mesmo perfil.
+- XP de hoje, só do Tutorial (decisão do usuário em 03/12/2026): 5 XP por módulo concluído pela primeira vez. Os dois livros (Riichi e MCR) dão XP para o mesmo perfil. Os 10 XP por acerto das perguntas do livro saíram com o quiz do Tutorial (03/12/2026). O XP já ganho com elas continua no perfil.
 - XP retroativo: os módulos do Tutorial já concluídos. Os acertos antigos não foram salvos, então não entram. Não há Treinador de descarte no app, então ele não dá XP.
 - Cada evento de XP tem um id e conta uma vez só. Fonte com limite diário soma só até o limite do dia (data local), e o evento que não coube fica para outro dia.
 - Quiz novo (passos 08 a 10), Treino, Desafio do dia e Mãos salvas entram como fontes novas, com os valores da spec (acerto 10 × dificuldade, repetição 2, revisar erro 5, estrelas 10/20/30, Teste Geral 100).

@@ -7,8 +7,12 @@ import type {
 
 /**
  * Uma tela do livro, na ordem em que se lê: capa do guia → capa da Parte 1 →
- * capa do Módulo 1 → 1.1 → … → quiz → capa do Módulo 2 → … → marco ("Você já
- * pode jogar!") → capa da Parte 2 → … → conclusão.
+ * capa do Módulo 1 → 1.1 → … → capa do Módulo 2 → … → marco ("Você já pode
+ * jogar!") → capa da Parte 2 → … → conclusão.
+ *
+ * O livro não tem quiz (decisão do usuário em 03/12/2026: o Quiz é uma tela à
+ * parte). As perguntas continuam no conteúdo (`modulo.quiz` e os blocos
+ * `quiz`), guardadas para o banco do Quiz, mas não entram no livro.
  */
 export type PaginaLivro =
   | { tipo: 'capaGuia'; id: string }
@@ -17,9 +21,7 @@ export type PaginaLivro =
   | { tipo: 'capaParte'; id: string; parte: TutorialPart }
   | { tipo: 'capaModulo'; id: string; modulo: TutorialModule }
   | { tipo: 'pagina'; id: string; modulo: TutorialModule; pagina: TutorialPage }
-  /** Uma pergunta do quiz do módulo por tela; `pergunta` a partir de 0. */
-  | { tipo: 'quiz'; id: string; modulo: TutorialModule; pergunta: number }
-  /** Leitura indicada depois do último quiz (ex.: o Riichi Book). */
+  /** Leitura indicada depois do último módulo (ex.: o Riichi Book). */
   | { tipo: 'leitura'; id: string; pagina: TutorialPage }
   | { tipo: 'conclusao'; id: string }
 
@@ -27,9 +29,11 @@ const ID_CAPA_GUIA = 'capa-guia'
 
 export const idCapaParte = (parte: TutorialPart) => `parte-${parte.id}`
 const idCapaModulo = (modulo: TutorialModule) => `capa-${modulo.id}`
-/** A primeira pergunta guarda o id de sempre (o progresso salvo e o índice apontam para ela). */
-export const idQuizModulo = (modulo: TutorialModule, pergunta = 0) =>
-  pergunta === 0 ? `${modulo.id}-quiz` : `${modulo.id}-quiz-${pergunta + 1}`
+
+const semQuiz = (pagina: TutorialPage): TutorialPage =>
+  pagina.blocks.some((bloco) => bloco.type === 'quiz')
+    ? { ...pagina, blocks: pagina.blocks.filter((bloco) => bloco.type !== 'quiz') }
+    : pagina
 
 export function montarLivro(conteudo: ConteudoTutorial): PaginaLivro[] {
   const paginas: PaginaLivro[] = [{ tipo: 'capaGuia', id: ID_CAPA_GUIA }]
@@ -39,11 +43,8 @@ export function montarLivro(conteudo: ConteudoTutorial): PaginaLivro[] {
     for (const modulo of parte.modules) {
       paginas.push({ tipo: 'capaModulo', id: idCapaModulo(modulo), modulo })
       for (const pagina of modulo.pages) {
-        paginas.push({ tipo: 'pagina', id: pagina.id, modulo, pagina })
+        paginas.push({ tipo: 'pagina', id: pagina.id, modulo, pagina: semQuiz(pagina) })
       }
-      modulo.quiz?.forEach((_, pergunta) => {
-        paginas.push({ tipo: 'quiz', id: idQuizModulo(modulo, pergunta), modulo, pergunta })
-      })
     }
   }
   if (conteudo.leitura) {
@@ -58,12 +59,25 @@ export function moduloDaPagina(pagina: PaginaLivro | undefined): TutorialModule 
   return pagina && 'modulo' in pagina ? pagina.modulo : undefined
 }
 
+/** Chegar na última página do módulo conclui o módulo. */
+export function fimDoModulo(pagina: PaginaLivro): pagina is Extract<PaginaLivro, { tipo: 'pagina' }> {
+  return pagina.tipo === 'pagina' && pagina.modulo.pages[pagina.modulo.pages.length - 1]?.id === pagina.id
+}
+
 /**
- * Chegar aqui conclui o módulo: o quiz (qualquer pergunta) ou, sem quiz, a
- * última página.
+ * Onde abrir a página salva. Quem parou numa tela de quiz (`<módulo>-quiz` ou
+ * `<módulo>-quiz-2`, de antes de o livro perder o quiz) segue para a tela
+ * depois do módulo. Página que não existe mais: -1.
  */
-export function fimDoModulo(pagina: PaginaLivro): boolean {
-  if (pagina.tipo === 'quiz') return true
-  if (pagina.tipo !== 'pagina' || pagina.modulo.quiz) return false
-  return pagina.modulo.pages[pagina.modulo.pages.length - 1] === pagina.pagina
+export function indiceDaPaginaSalva(livro: readonly PaginaLivro[], id: string | undefined): number {
+  if (!id) return -1
+  const indice = livro.findIndex((pagina) => pagina.id === id)
+  if (indice >= 0) return indice
+  const doQuiz = id.match(/^(.+)-quiz(-\d+)?$/)?.[1]
+  if (!doQuiz) return -1
+  const doModulo = (pagina: PaginaLivro | undefined) => moduloDaPagina(pagina)?.id === doQuiz
+  let ultima = livro.findIndex(doModulo)
+  if (ultima < 0) return -1
+  while (doModulo(livro[ultima + 1])) ultima += 1
+  return Math.min(ultima + 1, livro.length - 1)
 }

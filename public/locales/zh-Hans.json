@@ -1124,7 +1124,6 @@
     "module": "模块 {{number}}",
     "part": "第 {{number}} 部分",
     "glossary": "术语表",
-    "quiz": "测验",
     "seeAnswer": "查看答案",
     "done": "已完成",
     "previousPage": "上一页",

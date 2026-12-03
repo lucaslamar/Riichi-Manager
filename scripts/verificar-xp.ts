@@ -69,17 +69,16 @@ teste('ranks: fração da barra até o próximo', () => {
   assert.equal(fracaoAteProximo(25000), 1)
 })
 
-teste('xp: tabela do Tutorial (5 por módulo, 10 por pergunta acertada)', () => {
+teste('xp: tabela do Tutorial (5 por módulo, sem XP por pergunta)', () => {
   assert.equal(FONTES_XP.tutorialModulo.xp, 5)
-  assert.equal(FONTES_XP.tutorialPergunta.xp, 10)
+  assert.equal('tutorialPergunta' in FONTES_XP, false)
   const { perfil, ganho } = aplicarEventoXp(
     perfilNovo(),
-    { fonte: FONTES_XP.tutorialPergunta, chave: 'mesa-quiz' },
+    { fonte: FONTES_XP.tutorialModulo, chave: 'mesa' },
     HOJE,
   )
-  assert.equal(ganho, 10)
-  assert.equal(perfil.xp, 10)
-  assert.deepEqual(perfil.eventosXp, ['tutorial-pergunta:mesa-quiz'])
+  assert.equal(ganho, 5)
+  assert.deepEqual(perfil.eventosXp, ['tutorial-modulo:mesa'])
 })
 
 teste('xp: o mesmo evento nunca conta duas vezes', () => {

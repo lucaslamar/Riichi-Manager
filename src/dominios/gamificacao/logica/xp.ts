@@ -14,12 +14,9 @@ export interface FonteXp {
 export const FONTES_XP = {
   /** Módulo do Tutorial concluído pela primeira vez. */
   tutorialModulo: { id: 'tutorial-modulo', xp: 5 },
-  /**
-   * Pergunta do fim de um módulo do Tutorial acertada pela primeira vez, como
-   * uma pergunta do quiz de dificuldade 1 (decisão do usuário em 03/12/2026).
-   * Acertar de novo não dá XP.
-   */
-  tutorialPergunta: { id: 'tutorial-pergunta', xp: 10 },
+  // O Tutorial não tem mais perguntas (decisão do usuário em 03/12/2026). O XP
+  // já ganho com elas (eventos 'tutorial-pergunta:…') fica no perfil, e esse
+  // id não deve ser usado de novo.
   // Quiz novo (passos 08 a 10 das specs): o acerto chama `ganharXp` com esta
   // fonte e `xp: 10 × dificuldade`; as outras linhas da tabela entram como
   // fontes novas (repetição 2, revisar erros 5, estrelas 10/20/30, Teste Geral 100).

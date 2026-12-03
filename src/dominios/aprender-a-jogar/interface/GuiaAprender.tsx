@@ -20,10 +20,10 @@ import PaginaSorteadorVentos from '@/dominios/sorteador-ventos/interface/paginas
 import { conteudoGuia } from '../conteudo'
 import { criarConteudoMcr } from '../conteudo/mcr/livro'
 import type { FerramentaGuia } from '../conteudo/tipos'
-import { fimDoModulo, montarLivro, moduloDaPagina, type PaginaLivro } from '../logica/livro'
+import { fimDoModulo, indiceDaPaginaSalva, montarLivro, moduloDaPagina, type PaginaLivro } from '../logica/livro'
 import { ehDan, nomeRank, rankDaParte, rankPorConcluidos, type RankGuia } from '../logica/rank'
 import { lerProgressoGuia, salvarProgressoGuia } from '../persistencia/progressoGuia'
-import { eventosDoTutorial, FONTES_XP } from '@/dominios/gamificacao/logica/xp'
+import { eventosDoTutorial } from '@/dominios/gamificacao/logica/xp'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import BlocosGuia from './componentes/BlocosGuia'
 import IndiceGuia from './componentes/IndiceGuia'
@@ -157,11 +157,11 @@ export default function GuiaAprender({
     aoMudar: setIndice,
   })
 
-  // Página nova começa do topo; o lugar e o módulo concluído (ao chegar no
-  // quiz ou, sem quiz, na última página) ficam salvos.
+  // Página nova começa do topo; o lugar e o módulo concluído (ao chegar na
+  // última página dele) ficam salvos.
   useEffect(() => {
     palcoRef.current?.scrollTo({ top: 0 })
-    if ((pagina.tipo === 'quiz' || pagina.tipo === 'pagina') && fimDoModulo(pagina)) {
+    if (fimDoModulo(pagina)) {
       setConcluidos((atuais) =>
         atuais.includes(pagina.modulo.id) ? atuais : [...atuais, pagina.modulo.id],
       )
@@ -418,18 +418,10 @@ export default function GuiaAprender({
     },
   }
 
-  /** "Quiz", ou "Quiz 2/3" quando o módulo tem mais de uma pergunta (uma por tela). */
-  const nomeQuiz = (alvo: Extract<PaginaLivro, { tipo: 'quiz' }>) => {
-    const total = alvo.modulo.quiz?.length ?? 0
-    return total > 1 ? `${t('learn.quiz')} ${alvo.pergunta + 1}/${total}` : t('learn.quiz')
-  }
-
   const rotuloPagina = (alvo: PaginaLivro) => {
     switch (alvo.tipo) {
       case 'pagina':
         return alvo.pagina.number
-      case 'quiz':
-        return `${alvo.modulo.number} · ${nomeQuiz(alvo)}`
       case 'capaModulo':
         return t('learn.module', { number: alvo.modulo.number })
       case 'capaParte':
@@ -452,14 +444,12 @@ export default function GuiaAprender({
       case 'pagina':
       case 'leitura':
         return alvo.pagina.title
-      case 'quiz':
-        return `${nomeQuiz(alvo)}: ${alvo.modulo.title}`
       case 'conclusao':
         return t('learn.conclusionTitle')
     }
   }
 
-  const paginaSalva = livro.findIndex((item) => item.id === paginaSalvaId)
+  const paginaSalva = indiceDaPaginaSalva(livro, paginaSalvaId)
 
   const conteudoPagina = () => {
     switch (pagina.tipo) {
@@ -576,22 +566,6 @@ export default function GuiaAprender({
               termos={pagina.pagina.termos}
               aoAbrirFerramenta={abrirFerramenta}
             />
-          </>
-        )
-      case 'quiz':
-        return (
-          <>
-            <p className="guia-sobretitulo">{pagina.modulo.title}</p>
-            <h1 className="guia-titulo">{nomeQuiz(pagina)}</h1>
-            {pagina.modulo.quiz?.[pagina.pergunta] && (
-              <BlocosGuia
-                blocos={[pagina.modulo.quiz[pagina.pergunta]]}
-                aoAbrirFerramenta={abrirFerramenta}
-                aoAcertarQuiz={() =>
-                  ganharXp([{ fonte: FONTES_XP.tutorialPergunta, chave: pagina.id }])
-                }
-              />
-            )}
           </>
         )
       case 'conclusao':
