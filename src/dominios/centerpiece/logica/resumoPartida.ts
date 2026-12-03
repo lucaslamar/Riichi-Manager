@@ -18,7 +18,7 @@ import {
 
 export type Patamar = 'mangan' | 'haneman' | 'baiman' | 'sanbaiman' | 'yakuman'
 
-const ORDEM_PATAMAR: readonly Patamar[] = ['mangan', 'haneman', 'baiman', 'sanbaiman', 'yakuman']
+export const ORDEM_PATAMAR: readonly Patamar[] = ['mangan', 'haneman', 'baiman', 'sanbaiman', 'yakuman']
 
 export const CHAVE_PATAMAR: Record<Patamar, string> = {
   mangan: 'hanFu.limitMangan',

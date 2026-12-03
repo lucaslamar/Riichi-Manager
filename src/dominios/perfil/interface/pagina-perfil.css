@@ -246,16 +246,88 @@
   font-size: 1rem;
 }
 
-.perfil-conquistas h2 span {
+.perfil-conquistas h2 span,
+.perfil-conquistas summary span {
   color: var(--texto-apoio);
   font-variant-numeric: tabular-nums;
 }
 
 .perfil-conquistas ul {
-  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Contagem por nível, como os troféus de console. */
+.perfil-conquistas .perfil-conquistas__niveis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.perfil-nivel {
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-nivel strong {
+  color: var(--texto-principal);
+}
+
+.perfil-conquistas__eu,
+.perfil-conquistas__nota {
+  margin: 0 0 8px;
+  color: var(--texto-apoio);
+  font-size: 0.9rem;
+}
+
+.perfil-conquistas__lista {
+  display: grid;
+}
+
+.perfil-conquistas__grupo {
+  border-top: 1px solid var(--linha-divisoria);
+}
+
+.perfil-conquistas__grupo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.perfil-conquistas__grupo summary::-webkit-details-marker {
+  display: none;
+}
+
+.perfil-conquistas__grupo summary i {
+  margin-left: 10px;
+  font-size: 0.8rem;
+  transition: transform 150ms ease;
+}
+
+.perfil-conquistas__grupo[open] summary i {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-conquistas__grupo summary i {
+    transition: none;
+  }
+}
+
+.perfil-conquistas__grupo summary:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
 }
 
 .perfil-conquista {
@@ -268,7 +340,7 @@
   color: var(--texto-apoio);
 }
 
-.perfil-conquista:first-child {
+.perfil-conquistas__lista:first-of-type .perfil-conquista:first-child {
   border-top: 0;
 }
 
@@ -298,6 +370,11 @@
 .perfil-conquista--ganha .perfil-conquista__icone {
   background: var(--primario-forte);
   color: var(--sobre-primario);
+}
+
+/* A Platina ganha leva um anel em volta do troféu. */
+.perfil-conquista--platina.perfil-conquista--ganha .perfil-conquista__icone {
+  box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--primario-forte);
 }
 
 .perfil-conquista__cadeado {

@@ -1,50 +1,116 @@
 import { useId } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
-import { CONQUISTAS } from '@/dominios/gamificacao/logica/conquistas'
+import {
+  CONQUISTAS,
+  type GrupoConquista,
+  type NivelConquista,
+  type RegraConquista,
+} from '@/dominios/gamificacao/logica/conquistas'
+import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import type { Conquista } from '../logica/perfil'
 
 const ICONES: Record<string, string> = {
+  platina: 'fa-trophy',
   'primeiro-modulo': 'fa-shoe-prints',
   'pronto-para-jogar': 'fa-flag-checkered',
   'livro-riichi': 'fa-book',
   'livro-mcr': 'fa-book-open',
   'rank-adepto': 'fa-medal',
   'rank-especialista': 'fa-award',
+  'primeira-vitoria': 'fa-star',
+  'ron-10': 'fa-bullseye',
+  'ron-20': 'fa-bullseye',
+  'ron-50': 'fa-bullseye',
+  'tsumo-10': 'fa-hand',
+  mangan: 'fa-fire',
+  haneman: 'fa-fire',
+  baiman: 'fa-fire',
+  sanbaiman: 'fa-fire',
+  yakuman: 'fa-dragon',
+  nagashi: 'fa-water',
+  'primeiro-lugar': 'fa-crown',
+  'primeiro-lugar-10': 'fa-ranking-star',
+  'de-virada': 'fa-arrow-trend-up',
+  'eclipse-partida': 'fa-moon',
+  'eclipse-sombra': 'fa-circle-half-stroke',
+  'eclipse-primeiro': 'fa-sun',
 }
 
-/** Conquistas do Perfil: as ganhas com a data, as outras apagadas com o que falta. */
+const GRUPOS: readonly Exclude<GrupoConquista, 'platina'>[] = ['partidas', 'yaku', 'eclipse', 'tutorial']
+const NIVEIS: readonly NivelConquista[] = ['bronze', 'prata', 'ouro', 'platina']
+
+/**
+ * Conquistas do Perfil: a contagem por nível, a Platina e os grupos (Partidas,
+ * Yaku, Eclipse e Tutorial) que abrem e fecham, para a lista de 50 não
+ * esticar o Perfil. As ganhas mostram a data, as outras o que falta.
+ */
 export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista[] }) {
   const { t, idioma, numero } = useI18n()
+  const { euId } = useEu()
   const idTitulo = useId()
   const dataDe = (id: string) => ganhas.find((conquista) => conquista.id === id)?.data
   const formatarData = (iso: string) => new Intl.DateTimeFormat(idioma, { dateStyle: 'short' }).format(new Date(iso))
-  const total = CONQUISTAS.filter(({ id }) => dataDe(id)).length
+  const contar = (regras: readonly RegraConquista[]) => regras.filter(({ id }) => dataDe(id)).length
+  const nome = (id: string) => t(`profile.badges.${id}.name`)
+
+  const linha = ({ id, nivel, grupo }: RegraConquista) => {
+    const data = dataDe(id)
+    const ajuda = grupo === 'yaku' ? t('profile.badges.yakuHelp', { yaku: nome(id) }) : t(`profile.badges.${id}.help`)
+    const icone = ICONES[id] ?? (grupo === 'yaku' ? 'fa-scroll' : 'fa-star')
+    return (
+      <li key={id} className={`perfil-conquista perfil-conquista--${nivel}${data ? ' perfil-conquista--ganha' : ''}`}>
+        <i className={`fas ${icone} perfil-conquista__icone`} aria-hidden="true" />
+        <div>
+          <strong>{nome(id)}</strong>
+          <span>
+            {t(`profile.badges.tiers.${nivel}`)} · {data ? t('profile.badges.earned', { date: formatarData(data) }) : ajuda}
+          </span>
+        </div>
+        {!data && <i className="fas fa-lock perfil-conquista__cadeado" role="img" aria-label={t('profile.badges.locked')} />}
+      </li>
+    )
+  }
 
   return (
     <section className="perfil-cartao perfil-conquistas" aria-labelledby={idTitulo}>
       <h2 id={idTitulo}>
         {t('profile.badges.title')}
         <span>
-          {numero(total)} / {numero(CONQUISTAS.length)}
+          {numero(contar(CONQUISTAS))} / {numero(CONQUISTAS.length)}
         </span>
       </h2>
-      <ul>
-        {CONQUISTAS.map(({ id }) => {
-          const data = dataDe(id)
+      <ul className="perfil-conquistas__niveis">
+        {NIVEIS.map((nivel) => {
+          const doNivel = CONQUISTAS.filter((regra) => regra.nivel === nivel)
           return (
-            <li key={id} className={`perfil-conquista${data ? ' perfil-conquista--ganha' : ''}`}>
-              <i className={`fas ${ICONES[id] ?? 'fa-star'} perfil-conquista__icone`} aria-hidden="true" />
-              <div>
-                <strong>{t(`profile.badges.${id}.name`)}</strong>
-                <span>
-                  {data ? t('profile.badges.earned', { date: formatarData(data) }) : t(`profile.badges.${id}.help`)}
-                </span>
-              </div>
-              {!data && <i className="fas fa-lock perfil-conquista__cadeado" role="img" aria-label={t('profile.badges.locked')} />}
+            <li key={nivel} className={`perfil-nivel perfil-nivel--${nivel}`}>
+              {t(`profile.badges.tiers.${nivel}`)}{' '}
+              <strong>
+                {numero(contar(doNivel))}/{numero(doNivel.length)}
+              </strong>
             </li>
           )
         })}
       </ul>
+      {!euId && <p className="perfil-conquistas__eu">{t('profile.badges.noMe')}</p>}
+
+      <ul className="perfil-conquistas__lista">{CONQUISTAS.filter(({ grupo }) => grupo === 'platina').map(linha)}</ul>
+      {GRUPOS.map((grupo) => {
+        const doGrupo = CONQUISTAS.filter((regra) => regra.grupo === grupo)
+        return (
+          <details key={grupo} className="perfil-conquistas__grupo">
+            <summary>
+              {t(`profile.badges.groups.${grupo}`)}
+              <span>
+                {numero(contar(doGrupo))} / {numero(doGrupo.length)}
+                <i className="fas fa-chevron-down" aria-hidden="true" />
+              </span>
+            </summary>
+            {grupo === 'yaku' && <p className="perfil-conquistas__nota">{t('profile.badges.yakuNote')}</p>}
+            <ul className="perfil-conquistas__lista">{doGrupo.map(linha)}</ul>
+          </details>
+        )
+      })}
     </section>
   )
 }

@@ -6,7 +6,7 @@
 
 - **Perfil do jogador**: na primeira vez que você abre o Perfil, o app pergunta como você quer ser chamado. Dá para pular, e o nome muda depois pelo lápis. O Perfil mostra seu nome, o XP, o Desafio do dia (em breve) e quantos módulos do tutorial você já concluiu.
 - **XP e ranks**: o Tutorial agora dá XP. São 5 XP por módulo concluído e 10 XP no primeiro acerto de cada pergunta. Os módulos que você já tinha concluído contam na hora. O XP sobe o seu rank, de Novato 1 até Celestial, e o Perfil mostra o rank, a barra até o próximo e um aviso quando você sobe.
-- **Conquistas**: o Perfil mostra suas conquistas. Por enquanto são seis, do Tutorial e do rank, como Primeiro passo, Pronto para jogar e Livro do Riichi. As que faltam aparecem apagadas, com o que falta fazer.
+- **Conquistas**: são 50, como num jogo de console, com Bronze, Prata, Ouro e uma Platina para quem ganhar todas. Tem do Tutorial e do rank, das partidas (primeira vitória, 10, 20 e 50 rons, 10 tsumos, Mangan até Yakuman, Nagashi Mangan, 1º lugar e De virada), uma para cada Yaku e três do Dora Eclipse. As de partida contam as partidas de quem está marcado como "Este sou eu" no Ranking, inclusive as que você já jogou, com a data de cada uma. Os Yaku contam quando a mão foi montada na calculadora. Ganhou uma numa partida, aparece "Conquista desbloqueada" no topo da tela. No Perfil, elas ficam em grupos que abrem e fecham, com as que faltam apagadas e o que falta fazer.
 - **Levar o progresso para outro celular**: no Perfil, ao lado do lápis, o botão de exportar gera um arquivo com nome, XP, conquistas e Tutorial, e o de importar traz esse arquivo em outro aparelho. Antes de importar, o app pede confirmação e guarda uma cópia do progresso que estava ali.
 
 ## 8.5.0 - 2026-12-02

@@ -64,6 +64,173 @@
       "rank-especialista": {
         "name": "고수",
         "help": "고수 1 랭크에 도달하세요."
+      },
+      "tiers": {
+        "bronze": "브론즈",
+        "prata": "실버",
+        "ouro": "골드",
+        "platina": "플래티넘"
+      },
+      "groups": {
+        "partidas": "대국",
+        "yaku": "역",
+        "eclipse": "Eclipse",
+        "tutorial": "튜토리얼과 랭크"
+      },
+      "noMe": "대국 업적은 랭킹에서 \"이 사람이 나\"로 표시한 플레이어의 대국으로 세요. 거기서 내 플레이어를 표시하세요.",
+      "unlocked": "업적 달성: {{name}}",
+      "unlockedMany": "업적 {{count}}개 달성",
+      "yakuHelp": "{{yaku}}(으)로 화료하세요.",
+      "yakuNote": "역이 저장되는, 계산기에서 만든 손만 세요.",
+      "platina": {
+        "name": "모든 업적 달성",
+        "help": "다른 업적을 모두 달성하세요."
+      },
+      "primeira-vitoria": {
+        "name": "첫 화료",
+        "help": "대국에서 론이나 쯔모로 화료하세요."
+      },
+      "ron-10": {
+        "name": "론 10회",
+        "help": "론으로 10번 화료하세요."
+      },
+      "ron-20": {
+        "name": "론 20회",
+        "help": "론으로 20번 화료하세요."
+      },
+      "ron-50": {
+        "name": "론 50회",
+        "help": "론으로 50번 화료하세요."
+      },
+      "tsumo-10": {
+        "name": "쯔모 10회",
+        "help": "쯔모로 10번 화료하세요."
+      },
+      "yakuman": {
+        "name": "첫 역만",
+        "help": "역만으로 화료하세요. 헤아림 역만도 세요."
+      },
+      "nagashi": {
+        "name": "유국만관",
+        "help": "유국만관으로 국을 끝내세요."
+      },
+      "primeiro-lugar": {
+        "name": "1위",
+        "help": "대국을 1위로 끝내세요."
+      },
+      "primeiro-lugar-10": {
+        "name": "1위 10회",
+        "help": "대국을 10번 1위로 끝내세요."
+      },
+      "de-virada": {
+        "name": "역전",
+        "help": "마지막 국을 꼴찌로 시작해 1위로 끝내세요."
+      },
+      "eclipse-partida": {
+        "name": "Eclipse 아래에서",
+        "help": "Dora Eclipse를 켠 대국을 끝내세요."
+      },
+      "eclipse-sombra": {
+        "name": "Shadow 속에서",
+        "help": "Eclipse 대국에서 Shadow가 있는 손으로 화료하세요. 계산기에서 만든 손만 세요."
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse의 주인",
+        "help": "Eclipse 대국을 1위로 끝내세요."
+      },
+      "mangan": {
+        "name": "만관",
+        "help": "만관 이상으로 화료하세요."
+      },
+      "haneman": {
+        "name": "하네만",
+        "help": "하네만 이상으로 화료하세요."
+      },
+      "baiman": {
+        "name": "배만",
+        "help": "배만 이상으로 화료하세요."
+      },
+      "sanbaiman": {
+        "name": "삼배만",
+        "help": "삼배만 이상으로 화료하세요."
+      },
+      "yaku-riichi": {
+        "name": "리치"
+      },
+      "yaku-ippatsu": {
+        "name": "일발"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "멘젠쯔모"
+      },
+      "yaku-pinfu": {
+        "name": "핑후"
+      },
+      "yaku-iipeikou": {
+        "name": "이페코"
+      },
+      "yaku-tanyao": {
+        "name": "탕야오"
+      },
+      "yaku-yakuhai": {
+        "name": "역패"
+      },
+      "yaku-haitei": {
+        "name": "해저로월"
+      },
+      "yaku-houtei": {
+        "name": "하저로어"
+      },
+      "yaku-rinshan": {
+        "name": "영상개화"
+      },
+      "yaku-chankan": {
+        "name": "창깡"
+      },
+      "yaku-double-riichi": {
+        "name": "더블 리치"
+      },
+      "yaku-chiitoitsu": {
+        "name": "치또이쯔"
+      },
+      "yaku-chanta": {
+        "name": "찬타"
+      },
+      "yaku-ittsu": {
+        "name": "일기통관"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "삼색동순"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "삼색동각"
+      },
+      "yaku-toitoi": {
+        "name": "또이또이"
+      },
+      "yaku-san-ankou": {
+        "name": "산안커"
+      },
+      "yaku-sankantsu": {
+        "name": "산깡쯔"
+      },
+      "yaku-shousangen": {
+        "name": "소삼원"
+      },
+      "yaku-honroutou": {
+        "name": "혼노두"
+      },
+      "yaku-honitsu": {
+        "name": "혼일색"
+      },
+      "yaku-junchan": {
+        "name": "준찬타"
+      },
+      "yaku-ryanpeikou": {
+        "name": "량페코"
+      },
+      "yaku-chinitsu": {
+        "name": "청일색"
       }
     },
     "progress": {

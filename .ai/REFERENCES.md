@@ -47,6 +47,8 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 ## Perfil
 
+- **Troféus do Xbox e do PlayStation** (lembrados pelo usuário em 03/12/2026): a ideia de conquistas com níveis Bronze, Prata e Ouro, uma Platina por ganhar todas e uma lista de uns 50 por jogo. Aproveitado só o formato (níveis, Platina, quantidade e o aviso "Conquista desbloqueada"). Nomes, ícones e textos são do app.
+
 - **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
 
 ## Analisador de descarte

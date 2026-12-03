@@ -64,6 +64,173 @@
       "rank-especialista": {
         "name": "上級者",
         "help": "上級者1に到達する。"
+      },
+      "tiers": {
+        "bronze": "ブロンズ",
+        "prata": "シルバー",
+        "ouro": "ゴールド",
+        "platina": "プラチナ"
+      },
+      "groups": {
+        "partidas": "対局",
+        "yaku": "役",
+        "eclipse": "Eclipse",
+        "tutorial": "チュートリアルとランク"
+      },
+      "noMe": "対局の実績は、ランキングで「これは自分」にしたプレイヤーの対局で数えます。そこで自分のプレイヤーを選んでください。",
+      "unlocked": "実績解除：{{name}}",
+      "unlockedMany": "{{count}}個の実績を解除",
+      "yakuHelp": "{{yaku}}で和了する。",
+      "yakuNote": "役を記録する、電卓で作った手だけが数えられます。",
+      "platina": {
+        "name": "全実績達成",
+        "help": "ほかの実績をすべて達成する。"
+      },
+      "primeira-vitoria": {
+        "name": "初和了",
+        "help": "対局でロンかツモで和了する。"
+      },
+      "ron-10": {
+        "name": "ロン10回",
+        "help": "ロンで10回和了する。"
+      },
+      "ron-20": {
+        "name": "ロン20回",
+        "help": "ロンで20回和了する。"
+      },
+      "ron-50": {
+        "name": "ロン50回",
+        "help": "ロンで50回和了する。"
+      },
+      "tsumo-10": {
+        "name": "ツモ10回",
+        "help": "ツモで10回和了する。"
+      },
+      "yakuman": {
+        "name": "初役満",
+        "help": "役満で和了する。数え役満も数えます。"
+      },
+      "nagashi": {
+        "name": "流し満貫",
+        "help": "流し満貫で局を終える。"
+      },
+      "primeiro-lugar": {
+        "name": "トップ",
+        "help": "対局を1位で終える。"
+      },
+      "primeiro-lugar-10": {
+        "name": "トップ10回",
+        "help": "対局を10回1位で終える。"
+      },
+      "de-virada": {
+        "name": "逆転",
+        "help": "最後の局をラスで迎えて、1位で終える。"
+      },
+      "eclipse-partida": {
+        "name": "Eclipseの下で",
+        "help": "Dora Eclipseをオンにした対局を終える。"
+      },
+      "eclipse-sombra": {
+        "name": "Shadowの中で",
+        "help": "Eclipseの対局でShadowのある手で和了する。電卓で作った手だけが数えられます。"
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipseの覇者",
+        "help": "Eclipseの対局を1位で終える。"
+      },
+      "mangan": {
+        "name": "満貫",
+        "help": "満貫以上の手で和了する。"
+      },
+      "haneman": {
+        "name": "跳満",
+        "help": "跳満以上の手で和了する。"
+      },
+      "baiman": {
+        "name": "倍満",
+        "help": "倍満以上の手で和了する。"
+      },
+      "sanbaiman": {
+        "name": "三倍満",
+        "help": "三倍満以上の手で和了する。"
+      },
+      "yaku-riichi": {
+        "name": "立直"
+      },
+      "yaku-ippatsu": {
+        "name": "一発"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "門前清自摸和"
+      },
+      "yaku-pinfu": {
+        "name": "平和"
+      },
+      "yaku-iipeikou": {
+        "name": "一盃口"
+      },
+      "yaku-tanyao": {
+        "name": "断幺九"
+      },
+      "yaku-yakuhai": {
+        "name": "役牌"
+      },
+      "yaku-haitei": {
+        "name": "海底摸月"
+      },
+      "yaku-houtei": {
+        "name": "河底撈魚"
+      },
+      "yaku-rinshan": {
+        "name": "嶺上開花"
+      },
+      "yaku-chankan": {
+        "name": "槍槓"
+      },
+      "yaku-double-riichi": {
+        "name": "ダブル立直"
+      },
+      "yaku-chiitoitsu": {
+        "name": "七対子"
+      },
+      "yaku-chanta": {
+        "name": "混全帯幺九"
+      },
+      "yaku-ittsu": {
+        "name": "一気通貫"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "三色同順"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "三色同刻"
+      },
+      "yaku-toitoi": {
+        "name": "対々和"
+      },
+      "yaku-san-ankou": {
+        "name": "三暗刻"
+      },
+      "yaku-sankantsu": {
+        "name": "三槓子"
+      },
+      "yaku-shousangen": {
+        "name": "小三元"
+      },
+      "yaku-honroutou": {
+        "name": "混老頭"
+      },
+      "yaku-honitsu": {
+        "name": "混一色"
+      },
+      "yaku-junchan": {
+        "name": "純全帯幺九"
+      },
+      "yaku-ryanpeikou": {
+        "name": "二盃口"
+      },
+      "yaku-chinitsu": {
+        "name": "清一色"
       }
     },
     "progress": {

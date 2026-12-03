@@ -2,51 +2,147 @@ import {
   MODULOS_PARA_JOGAR,
   modulosParaConcluir,
 } from '@/dominios/aprender-a-jogar/logica/modulos'
-import type { PerfilJogador } from '@/dominios/perfil/logica/perfil'
+import { ORDEM_PATAMAR, type Patamar } from '@/dominios/centerpiece/logica/resumoPartida'
+import type { Conquista, PerfilJogador } from '@/dominios/perfil/logica/perfil'
+import { YAKUS_CONQUISTA, type MarcoPartidas, type SituacaoPartidas, type YakuConquista } from './partidasConquistas'
 import { RANKS } from './ranks'
 
 /**
- * Conquistas (spec gamificacao.md Goal 6). Por enquanto só as que dá para
- * ganhar com o que o app tem (decisão do usuário em 03/12/2026): Tutorial e
- * rank de XP. As da spec que dependem do Quiz e do Desafio do dia entram com
- * eles. Uma vez ganha, a conquista fica, mesmo que o progresso mude.
+ * Conquistas no estilo dos troféus de console (spec gamificacao.md Goal 6 e
+ * pedido do usuário em 03/12/2026): 50, com níveis Bronze, Prata, Ouro e uma
+ * Platina por ganhar todas as outras. As do Tutorial e do rank contam o
+ * progresso deste aparelho. As de partida contam as partidas de quem está
+ * marcado como "Este sou eu" e ficam com a data da partida em que saíram. Uma
+ * vez ganha, a conquista fica, mesmo que o progresso mude.
  */
-export interface SituacaoConquistas {
+export type NivelConquista = 'bronze' | 'prata' | 'ouro' | 'platina'
+export type GrupoConquista = 'platina' | 'tutorial' | 'partidas' | 'yaku' | 'eclipse'
+
+export interface ProgressoConquistas {
   /** Módulos concluídos do Tutorial (os dois livros). */
   concluidos: readonly string[]
   xp: number
 }
 
-export interface RegraConquista {
+interface RegraBase {
   id: string
-  alcancada: (situacao: SituacaoConquistas) => boolean
+  nivel: NivelConquista
+  grupo: GrupoConquista
 }
 
-const todosConcluidos = (modulos: readonly string[], { concluidos }: SituacaoConquistas) =>
+export type RegraConquista = RegraBase &
+  (
+    | { fonte: 'progresso'; alcancada: (progresso: ProgressoConquistas) => boolean }
+    | { fonte: 'partidas'; alcancada: (partidas: SituacaoPartidas) => boolean }
+    | { fonte: 'todas' }
+  )
+
+export const ID_PLATINA = 'platina'
+
+const todosConcluidos = (modulos: readonly string[], { concluidos }: ProgressoConquistas) =>
   modulos.every((id) => concluidos.includes(id))
 
 const xpDoRank = (familia: string) => RANKS.find((rank) => rank.familia === familia)?.xp ?? Infinity
 
+const chegouAo = (patamar: Patamar) => (partidas: SituacaoPartidas) =>
+  partidas.maiorPatamar !== null && ORDEM_PATAMAR.indexOf(partidas.maiorPatamar) >= ORDEM_PATAMAR.indexOf(patamar)
+
+/** Os Yaku mais raros valem mais. */
+const NIVEL_DO_YAKU: Partial<Record<YakuConquista, NivelConquista>> = {
+  haitei: 'prata',
+  houtei: 'prata',
+  rinshan: 'prata',
+  'double-riichi': 'prata',
+  chanta: 'prata',
+  ittsu: 'prata',
+  'sanshoku-doujun': 'prata',
+  'san-ankou': 'prata',
+  shousangen: 'prata',
+  junchan: 'prata',
+  chinitsu: 'prata',
+  chankan: 'ouro',
+  'sanshoku-doukou': 'ouro',
+  sankantsu: 'ouro',
+  honroutou: 'ouro',
+  ryanpeikou: 'ouro',
+}
+
+const progresso = (
+  id: string,
+  nivel: NivelConquista,
+  alcancada: (progresso: ProgressoConquistas) => boolean,
+): RegraConquista => ({ id, nivel, grupo: 'tutorial', fonte: 'progresso', alcancada })
+
+const partida = (
+  id: string,
+  nivel: NivelConquista,
+  alcancada: (partidas: SituacaoPartidas) => boolean,
+  grupo: GrupoConquista = 'partidas',
+): RegraConquista => ({ id, nivel, grupo, fonte: 'partidas', alcancada })
+
 export const CONQUISTAS: readonly RegraConquista[] = [
-  { id: 'primeiro-modulo', alcancada: ({ concluidos }) => concluidos.length > 0 },
-  { id: 'pronto-para-jogar', alcancada: (situacao) => todosConcluidos(MODULOS_PARA_JOGAR, situacao) },
-  { id: 'livro-riichi', alcancada: (situacao) => todosConcluidos(modulosParaConcluir('riichi'), situacao) },
-  { id: 'livro-mcr', alcancada: (situacao) => todosConcluidos(modulosParaConcluir('mcr'), situacao) },
-  { id: 'rank-adepto', alcancada: ({ xp }) => xp >= xpDoRank('adepto') },
-  { id: 'rank-especialista', alcancada: ({ xp }) => xp >= xpDoRank('especialista') },
+  { id: ID_PLATINA, nivel: 'platina', grupo: 'platina', fonte: 'todas' },
+
+  progresso('primeiro-modulo', 'bronze', ({ concluidos }) => concluidos.length > 0),
+  progresso('pronto-para-jogar', 'bronze', (situacao) => todosConcluidos(MODULOS_PARA_JOGAR, situacao)),
+  progresso('livro-riichi', 'ouro', (situacao) => todosConcluidos(modulosParaConcluir('riichi'), situacao)),
+  progresso('livro-mcr', 'ouro', (situacao) => todosConcluidos(modulosParaConcluir('mcr'), situacao)),
+  progresso('rank-adepto', 'prata', ({ xp }) => xp >= xpDoRank('adepto')),
+  progresso('rank-especialista', 'ouro', ({ xp }) => xp >= xpDoRank('especialista')),
+
+  partida('primeira-vitoria', 'bronze', ({ vitorias }) => vitorias >= 1),
+  partida('ron-10', 'bronze', ({ ron }) => ron >= 10),
+  partida('ron-20', 'prata', ({ ron }) => ron >= 20),
+  partida('ron-50', 'ouro', ({ ron }) => ron >= 50),
+  partida('tsumo-10', 'prata', ({ tsumo }) => tsumo >= 10),
+  partida('mangan', 'bronze', chegouAo('mangan')),
+  partida('haneman', 'bronze', chegouAo('haneman')),
+  partida('baiman', 'prata', chegouAo('baiman')),
+  partida('sanbaiman', 'ouro', chegouAo('sanbaiman')),
+  partida('yakuman', 'ouro', chegouAo('yakuman')),
+  partida('nagashi', 'ouro', ({ nagashi }) => nagashi >= 1),
+  partida('primeiro-lugar', 'bronze', ({ primeiros }) => primeiros >= 1),
+  partida('primeiro-lugar-10', 'ouro', ({ primeiros }) => primeiros >= 10),
+  partida('de-virada', 'ouro', ({ viradas }) => viradas >= 1),
+
+  partida('eclipse-partida', 'bronze', ({ eclipse }) => eclipse.partidas >= 1, 'eclipse'),
+  partida('eclipse-sombra', 'prata', ({ eclipse }) => eclipse.sombras >= 1, 'eclipse'),
+  partida('eclipse-primeiro', 'prata', ({ eclipse }) => eclipse.primeiros >= 1, 'eclipse'),
+
+  ...YAKUS_CONQUISTA.map((yaku) =>
+    partida(`yaku-${yaku}`, NIVEL_DO_YAKU[yaku] ?? 'bronze', ({ yakus }) => yakus.includes(yaku), 'yaku'),
+  ),
 ]
 
-/** Guarda com a data de hoje as conquistas alcançadas que ainda não estavam no perfil. */
+/**
+ * Guarda as conquistas alcançadas que ainda não estavam no perfil. As de
+ * partida ficam com a data da partida em que saíram (o `historico`, em ordem),
+ * as outras com a de agora. Devolve o mesmo perfil quando não há nada novo.
+ */
 export function desbloquearConquistas(
   perfil: PerfilJogador,
-  situacao: SituacaoConquistas,
+  situacao: ProgressoConquistas,
   agora: Date,
+  historico: readonly MarcoPartidas[] = [],
 ): PerfilJogador {
   const ganhas = new Set(perfil.conquistas.map((conquista) => conquista.id))
-  const novas = CONQUISTAS.filter((regra) => !ganhas.has(regra.id) && regra.alcancada(situacao))
-  if (novas.length === 0) return perfil
-  return {
-    ...perfil,
-    conquistas: [...perfil.conquistas, ...novas.map(({ id }) => ({ id, data: agora.toISOString() }))],
+  const novas: Conquista[] = []
+  const ganhar = (id: string, data: string) => {
+    if (ganhas.has(id)) return
+    ganhas.add(id)
+    novas.push({ id, data })
   }
+
+  for (const marco of historico) {
+    for (const regra of CONQUISTAS) {
+      if (regra.fonte === 'partidas' && regra.alcancada(marco.partidas)) ganhar(regra.id, marco.data)
+    }
+  }
+  for (const regra of CONQUISTAS) {
+    if (regra.fonte === 'progresso' && regra.alcancada(situacao)) ganhar(regra.id, agora.toISOString())
+  }
+  if (CONQUISTAS.every(({ id }) => id === ID_PLATINA || ganhas.has(id))) ganhar(ID_PLATINA, agora.toISOString())
+
+  if (novas.length === 0) return perfil
+  return { ...perfil, conquistas: [...perfil.conquistas, ...novas] }
 }

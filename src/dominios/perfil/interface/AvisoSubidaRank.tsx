@@ -1,40 +1,71 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
-import type { Rank } from '@/dominios/gamificacao/logica/ranks'
-import { assinarSubidaRank } from '../persistencia/xpLocal'
+import { assinarConquistasNovas, assinarSubidaRank } from '../persistencia/xpLocal'
 import { nomeDoRank } from './nomeRank'
 import './aviso-subida-rank.css'
 
-/** Quanto tempo o aviso fica na tela. */
+/** Quanto tempo cada aviso fica na tela. */
 const TEMPO_AVISO = 4000
 
+interface Aviso {
+  chave: number
+  icone: string
+  texto: string
+}
+
+let proximaChave = 0
+
 /**
- * "Você subiu para Adepto 1!": aviso passageiro no topo, por cima de tudo
- * (também do Tutorial, de onde vem o XP hoje). Tocar fecha.
+ * "Você subiu para Adepto 1!" e "Conquista desbloqueada": avisos passageiros no
+ * topo, por cima de tudo (também do Tutorial e da partida). Chegando vários,
+ * aparecem um depois do outro. Tocar fecha.
  */
 export default function AvisoSubidaRank() {
   const { t } = useI18n()
-  const [rank, setRank] = useState<Rank | null>(null)
+  const [fila, setFila] = useState<Aviso[]>([])
+  const atual = fila[0]
 
-  useEffect(() => assinarSubidaRank(setRank), [])
   useEffect(() => {
-    if (!rank) return
-    const tempo = window.setTimeout(() => setRank(null), TEMPO_AVISO)
+    const enfileirar = (icone: string, texto: string) =>
+      setFila((anterior) => [...anterior, { chave: (proximaChave += 1), icone, texto }])
+    const pararRank = assinarSubidaRank((rank) =>
+      enfileirar('fa-medal', t('profile.rankUp', { rank: nomeDoRank(rank, t) })),
+    )
+    const pararConquistas = assinarConquistasNovas((ids) =>
+      enfileirar(
+        'fa-trophy',
+        ids.length === 1
+          ? t('profile.badges.unlocked', { name: t(`profile.badges.${ids[0]}.name`) })
+          : t('profile.badges.unlockedMany', { count: ids.length }),
+      ),
+    )
+    return () => {
+      pararRank()
+      pararConquistas()
+    }
+  }, [t])
+
+  const fechar = () => setFila((anterior) => anterior.slice(1))
+
+  useEffect(() => {
+    if (!atual) return
+    const tempo = window.setTimeout(() => setFila((anterior) => anterior.slice(1)), TEMPO_AVISO)
     return () => window.clearTimeout(tempo)
-  }, [rank])
+  }, [atual])
 
   return createPortal(
     <div className="aviso-subida-rank__regiao" role="status" aria-live="polite">
-      {rank && (
+      {atual && (
         <button
+          key={atual.chave}
           type="button"
           className="aviso-subida-rank"
-          aria-label={`${t('profile.rankUp', { rank: nomeDoRank(rank, t) })} ${t('actions.close')}`}
-          onClick={() => setRank(null)}
+          aria-label={`${atual.texto} ${t('actions.close')}`}
+          onClick={fechar}
         >
-          <i className="fas fa-medal" aria-hidden="true" />
-          <span>{t('profile.rankUp', { rank: nomeDoRank(rank, t) })}</span>
+          <i className={`fas ${atual.icone}`} aria-hidden="true" />
+          <span>{atual.texto}</span>
         </button>
       )}
     </div>,

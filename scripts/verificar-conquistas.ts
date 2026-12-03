@@ -12,7 +12,13 @@ import {
   modulosParaConcluir,
 } from '../src/dominios/aprender-a-jogar/logica/modulos'
 import { MODULOS_MCR_OPCIONAIS } from '../src/dominios/aprender-a-jogar/conteudo/mcr/modulos'
-import { CONQUISTAS, desbloquearConquistas } from '../src/dominios/gamificacao/logica/conquistas'
+import type { Cadeira, Partida } from '../src/dominios/centerpiece/logica/partida'
+import { CONQUISTAS, desbloquearConquistas, ID_PLATINA } from '../src/dominios/gamificacao/logica/conquistas'
+import {
+  historicoDasPartidas,
+  YAKUS_CONQUISTA,
+  yakuDoNome,
+} from '../src/dominios/gamificacao/logica/partidasConquistas'
 import { eventosDoTutorial } from '../src/dominios/gamificacao/logica/xp'
 import { criarPerfil, type PerfilJogador } from '../src/dominios/perfil/logica/perfil'
 import { montarProgresso, nomeDoArquivoProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
@@ -22,7 +28,11 @@ import {
   exportarProgresso,
   importarProgresso,
 } from '../src/dominios/perfil/persistencia/progressoLocal'
-import { ganharXp } from '../src/dominios/perfil/persistencia/xpLocal'
+import {
+  assinarConquistasNovas,
+  ganharXp,
+  verificarConquistasDasPartidas,
+} from '../src/dominios/perfil/persistencia/xpLocal'
 
 let testes = 0
 function teste(nome: string, corpo: () => void) {
@@ -179,6 +189,203 @@ teste('progresso: importar arquivo sem Tutorial apaga o Tutorial daqui', () => {
   importarProgresso(arquivo(perfilNovo(), null), DEPOIS)
   assert.equal(dados.get(CHAVE_TUTORIAL), undefined)
   assert.ok(dados.get(CHAVE_ANTES_DE_IMPORTAR)?.includes('pedras'))
+})
+
+// ─── Conquistas de partida ────────────────────────────────────────────────────
+
+type Pontos = [number, number, number, number]
+const porCadeira = <T,>([leste, sul, oeste, norte]: [T, T, T, T]) => ({ 0: leste, 1: sul, 2: oeste, 3: norte })
+const placar = (pontos: Pontos) => ({
+  pontos: porCadeira(pontos),
+  cadeiraDealer: 0 as const,
+  rodadaVento: 'leste' as const,
+  rodadaNumero: 1 as const,
+  honba: 0,
+  palitos: 0,
+  riichi: [],
+})
+
+interface Batida {
+  tipo: 'ron' | 'tsumo'
+  vencedor: Cadeira
+  han?: number
+  fu?: number
+  yakuman?: number
+  yaku?: string[]
+  antes?: Pontos
+}
+
+function evento({ tipo, vencedor, han = 1, fu = 30, yakuman, yaku, antes = [25000, 25000, 25000, 25000] }: Batida) {
+  return {
+    id: `e${Math.random()}`,
+    em: AGORA.toISOString(),
+    tipo,
+    rodada: { vento: 'leste', numero: 1, honba: 0 },
+    variacao: porCadeira([0, 0, 0, 0]),
+    placarAntes: placar(antes),
+    detalhe: {
+      vencedores: [vencedor],
+      pagador: tipo === 'ron' ? ((vencedor + 1) % 4) : undefined,
+      han,
+      fu,
+      yakuman,
+      maosMontadas: yaku
+        ? [{ cadeira: vencedor, montada: { resultado: { yaku: yaku.map((nome) => [nome, 1, false]), han, fu, yakuman: 0 } } }]
+        : undefined,
+    },
+  }
+}
+
+function partidaTeste({
+  id,
+  data,
+  eventos = [],
+  colocacaoDoEu = 2,
+  eclipse = false,
+  status = 'finalizada',
+  euNaCadeira = 0,
+}: {
+  id: string
+  data: string
+  eventos?: unknown[]
+  colocacaoDoEu?: number
+  eclipse?: boolean
+  status?: 'finalizada' | 'em_andamento'
+  euNaCadeira?: Cadeira
+}): Partida {
+  const ids = ['outro-1', 'outro-2', 'outro-3']
+  ids.splice(euNaCadeira, 0, 'eu')
+  return {
+    id,
+    config: { regrasCalculo: { eclipse } },
+    assentos: porCadeira(ids.map((jogadorId) => ({ jogadorId, ventoInicial: 'leste' })) as never),
+    placar: placar([25000, 25000, 25000, 25000]),
+    eventos,
+    status,
+    criadaEm: data,
+    finalizadaEm: data,
+    resultado: [{ cadeira: euNaCadeira, jogadorId: 'eu', colocacao: colocacaoDoEu }],
+  } as unknown as Partida
+}
+
+teste('conquistas: são 50, com uma Platina', () => {
+  assert.equal(CONQUISTAS.length, 50)
+  assert.deepEqual(
+    CONQUISTAS.filter(({ nivel }) => nivel === 'platina').map(({ id }) => id),
+    [ID_PLATINA],
+  )
+  assert.equal(CONQUISTAS.filter(({ grupo }) => grupo === 'yaku').length, YAKUS_CONQUISTA.length)
+})
+
+teste('partidas: sem "eu" marcado, nada conta', () => {
+  const partidas = [partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', colocacaoDoEu: 1 })]
+  assert.deepEqual(historicoDasPartidas(partidas, null), [])
+})
+
+teste('partidas: nomes da mão montada viram Yaku', () => {
+  assert.equal(yakuDoNome('Riichi'), 'riichi')
+  assert.equal(yakuDoNome('Yakuhai Haku'), 'yakuhai')
+  assert.equal(yakuDoNome('Bakaze Ton'), 'yakuhai')
+  assert.equal(yakuDoNome('Jikaze Nan'), 'yakuhai')
+  assert.equal(yakuDoNome('Toitoihou'), 'toitoi')
+  assert.equal(yakuDoNome('Dora'), null)
+  assert.equal(yakuDoNome('Sombra'), null)
+})
+
+teste('partidas: ron, tsumo, patamar e Yaku só do "eu"', () => {
+  const partida = partidaTeste({
+    id: 'p1',
+    data: '2026-11-01T10:00:00Z',
+    eventos: [
+      evento({ tipo: 'ron', vencedor: 0, han: 6, yaku: ['Riichi', 'Yakuhai Chun', 'Tanyao'] }),
+      evento({ tipo: 'tsumo', vencedor: 0, han: 2 }),
+      evento({ tipo: 'ron', vencedor: 1, yakuman: 1, yaku: ['Pinfu'] }),
+    ],
+  })
+  const [marco] = historicoDasPartidas([partida], 'eu')
+  assert.equal(marco.partidas.ron, 1)
+  assert.equal(marco.partidas.tsumo, 1)
+  assert.equal(marco.partidas.vitorias, 2)
+  assert.equal(marco.partidas.maiorPatamar, 'haneman')
+  assert.deepEqual(marco.partidas.yakus, ['riichi', 'tanyao', 'yakuhai'])
+})
+
+teste('partidas: em andamento e W.O. não contam, e o "eu" pode estar em qualquer cadeira', () => {
+  const partidas = [
+    partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', status: 'em_andamento', colocacaoDoEu: 1 }),
+    { ...partidaTeste({ id: 'p2', data: '2026-11-02T10:00:00Z', colocacaoDoEu: 1 }), wo: { ausentes: [1] } } as Partida,
+    partidaTeste({
+      id: 'p3',
+      data: '2026-11-03T10:00:00Z',
+      euNaCadeira: 2,
+      colocacaoDoEu: 1,
+      eventos: [evento({ tipo: 'ron', vencedor: 2 })],
+    }),
+  ]
+  const historico = historicoDasPartidas(partidas, 'eu')
+  assert.equal(historico.length, 1)
+  assert.equal(historico[0].partidas.primeiros, 1)
+  assert.equal(historico[0].partidas.ron, 1)
+})
+
+teste('partidas: de virada é começar a última mão em último e terminar em 1º', () => {
+  const ultimaEmUltimo = evento({ tipo: 'ron', vencedor: 0, antes: [8000, 30000, 31000, 31000] })
+  const virou = partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', colocacaoDoEu: 1, eventos: [ultimaEmUltimo] })
+  assert.equal(historicoDasPartidas([virou], 'eu')[0].partidas.viradas, 1)
+  const empatado = evento({ tipo: 'ron', vencedor: 0, antes: [8000, 8000, 42000, 42000] })
+  const naoVirou = partidaTeste({ id: 'p2', data: '2026-11-01T10:00:00Z', colocacaoDoEu: 1, eventos: [empatado] })
+  assert.equal(historicoDasPartidas([naoVirou], 'eu')[0].partidas.viradas, 0)
+  const segundo = partidaTeste({ id: 'p3', data: '2026-11-01T10:00:00Z', colocacaoDoEu: 2, eventos: [ultimaEmUltimo] })
+  assert.equal(historicoDasPartidas([segundo], 'eu')[0].partidas.viradas, 0)
+})
+
+teste('partidas: Eclipse conta partida, 1º lugar e Sombra só com o Eclipse ligado', () => {
+  const comSombra = evento({ tipo: 'ron', vencedor: 0, yaku: ['Riichi', 'Sombra'] })
+  const eclipse = partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', eclipse: true, colocacaoDoEu: 1, eventos: [comSombra] })
+  const comum = partidaTeste({ id: 'p2', data: '2026-11-02T10:00:00Z', colocacaoDoEu: 1, eventos: [comSombra] })
+  const [, depois] = historicoDasPartidas([eclipse, comum], 'eu')
+  assert.deepEqual(depois.partidas.eclipse, { partidas: 1, primeiros: 1, sombras: 1 })
+  assert.equal(depois.partidas.primeiros, 2)
+})
+
+teste('partidas: a conquista fica com a data da partida em que saiu', () => {
+  const rons = (quantos: number) => Array.from({ length: quantos }, () => evento({ tipo: 'ron', vencedor: 0 }))
+  const partidas = [
+    partidaTeste({ id: 'b', data: '2026-11-05T10:00:00Z', eventos: rons(6) }),
+    partidaTeste({ id: 'a', data: '2026-11-01T10:00:00Z', eventos: rons(5) }),
+  ]
+  const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, historicoDasPartidas(partidas, 'eu'))
+  const dataDe = (id: string) => perfil.conquistas.find((conquista) => conquista.id === id)?.data
+  assert.equal(dataDe('primeira-vitoria'), '2026-11-01T10:00:00Z')
+  assert.equal(dataDe('ron-10'), '2026-11-05T10:00:00Z')
+  assert.equal(dataDe('ron-20'), undefined)
+})
+
+teste('Platina: sai quando todas as outras estão ganhas', () => {
+  const quaseTudo = CONQUISTAS.filter(({ id }) => id !== ID_PLATINA && id !== 'yaku-chinitsu').map(({ id }) => ({
+    id,
+    data: AGORA.toISOString(),
+  }))
+  const semUma = desbloquearConquistas({ ...perfilNovo(), conquistas: quaseTudo }, situacao([]), DEPOIS)
+  assert.ok(!ids(semUma).includes(ID_PLATINA))
+  const comChinitsu = { ...perfilNovo(), conquistas: [...quaseTudo, { id: 'yaku-chinitsu', data: AGORA.toISOString() }] }
+  const tudo = desbloquearConquistas(comChinitsu, situacao([]), DEPOIS)
+  assert.equal(tudo.conquistas.at(-1)?.id, ID_PLATINA)
+  assert.equal(tudo.conquistas.at(-1)?.data, DEPOIS.toISOString())
+})
+
+teste('aviso: conquista nova de partida avisa, a da abertura não', () => {
+  armazenamento({ [CHAVE_PERFIL]: JSON.stringify(perfilNovo()) })
+  const avisos: string[][] = []
+  const parar = assinarConquistasNovas((novas) => avisos.push(novas))
+  const primeira = [partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', eventos: [evento({ tipo: 'tsumo', vencedor: 0 })] })]
+  verificarConquistasDasPartidas(primeira, 'eu', { silencioso: true })
+  const segunda = [...primeira, partidaTeste({ id: 'p2', data: '2026-11-02T10:00:00Z', colocacaoDoEu: 1 })]
+  verificarConquistasDasPartidas(segunda, 'eu')
+  verificarConquistasDasPartidas(segunda, 'eu')
+  parar()
+  assert.deepEqual(avisos, [['primeiro-lugar']])
+  assert.deepEqual(ids(lerPerfil()!), ['primeira-vitoria', 'primeiro-lugar'])
 })
 
 console.log(`Conquistas e progresso: ${testes} testes ok.`)

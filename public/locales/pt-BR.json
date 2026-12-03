@@ -64,6 +64,173 @@
       "rank-especialista": {
         "name": "Especialista",
         "help": "Chegue ao rank Especialista 1."
+      },
+      "tiers": {
+        "bronze": "Bronze",
+        "prata": "Prata",
+        "ouro": "Ouro",
+        "platina": "Platina"
+      },
+      "groups": {
+        "partidas": "Partidas",
+        "yaku": "Yaku",
+        "eclipse": "Eclipse",
+        "tutorial": "Tutorial e rank"
+      },
+      "noMe": "As conquistas de partida contam as partidas de quem está marcado como \"Este sou eu\" no Ranking. Marque o seu jogador lá.",
+      "unlocked": "Conquista desbloqueada: {{name}}",
+      "unlockedMany": "{{count}} conquistas desbloqueadas",
+      "yakuHelp": "Ganhe uma mão com {{yaku}}.",
+      "yakuNote": "Só contam as mãos montadas na calculadora, que guardam os Yaku.",
+      "platina": {
+        "name": "Tudo conquistado",
+        "help": "Ganhe todas as outras conquistas."
+      },
+      "primeira-vitoria": {
+        "name": "Primeira vitória",
+        "help": "Ganhe uma mão numa partida, por ron ou tsumo."
+      },
+      "ron-10": {
+        "name": "Dez rons",
+        "help": "Ganhe 10 mãos por ron."
+      },
+      "ron-20": {
+        "name": "Vinte rons",
+        "help": "Ganhe 20 mãos por ron."
+      },
+      "ron-50": {
+        "name": "Cinquenta rons",
+        "help": "Ganhe 50 mãos por ron."
+      },
+      "tsumo-10": {
+        "name": "Dez tsumos",
+        "help": "Ganhe 10 mãos por tsumo."
+      },
+      "yakuman": {
+        "name": "Primeiro Yakuman",
+        "help": "Ganhe uma mão de Yakuman. Kazoe Yakuman também conta."
+      },
+      "nagashi": {
+        "name": "Nagashi Mangan",
+        "help": "Termine uma mão com Nagashi Mangan."
+      },
+      "primeiro-lugar": {
+        "name": "Topo da mesa",
+        "help": "Termine uma partida em 1º lugar."
+      },
+      "primeiro-lugar-10": {
+        "name": "Dez topos",
+        "help": "Termine 10 partidas em 1º lugar."
+      },
+      "de-virada": {
+        "name": "De virada",
+        "help": "Comece a última mão da partida em último e termine em 1º."
+      },
+      "eclipse-partida": {
+        "name": "Sob o Eclipse",
+        "help": "Termine uma partida com o Dora Eclipse ligado."
+      },
+      "eclipse-sombra": {
+        "name": "Na sombra",
+        "help": "Ganhe uma mão com Sombra numa partida com Eclipse. Só conta a mão montada na calculadora."
+      },
+      "eclipse-primeiro": {
+        "name": "Dono do Eclipse",
+        "help": "Termine em 1º lugar uma partida com Eclipse."
+      },
+      "mangan": {
+        "name": "Mangan",
+        "help": "Ganhe uma mão de Mangan ou maior."
+      },
+      "haneman": {
+        "name": "Haneman",
+        "help": "Ganhe uma mão de Haneman ou maior."
+      },
+      "baiman": {
+        "name": "Baiman",
+        "help": "Ganhe uma mão de Baiman ou maior."
+      },
+      "sanbaiman": {
+        "name": "Sanbaiman",
+        "help": "Ganhe uma mão de Sanbaiman ou maior."
+      },
+      "yaku-riichi": {
+        "name": "Riichi"
+      },
+      "yaku-ippatsu": {
+        "name": "Ippatsu"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "Menzen Tsumo"
+      },
+      "yaku-pinfu": {
+        "name": "Pinfu"
+      },
+      "yaku-iipeikou": {
+        "name": "Iipeikou"
+      },
+      "yaku-tanyao": {
+        "name": "Tan'yao"
+      },
+      "yaku-yakuhai": {
+        "name": "Yakuhai"
+      },
+      "yaku-haitei": {
+        "name": "Haitei Raoyue"
+      },
+      "yaku-houtei": {
+        "name": "Houtei Raoyui"
+      },
+      "yaku-rinshan": {
+        "name": "Rinshan Kaihou"
+      },
+      "yaku-chankan": {
+        "name": "Chankan"
+      },
+      "yaku-double-riichi": {
+        "name": "Double Riichi"
+      },
+      "yaku-chiitoitsu": {
+        "name": "Chiitoitsu"
+      },
+      "yaku-chanta": {
+        "name": "Chanta"
+      },
+      "yaku-ittsu": {
+        "name": "Ittsu"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "Sanshoku Doujun"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "Sanshoku Doukou"
+      },
+      "yaku-toitoi": {
+        "name": "Toitoi"
+      },
+      "yaku-san-ankou": {
+        "name": "San Ankou"
+      },
+      "yaku-sankantsu": {
+        "name": "Sankantsu"
+      },
+      "yaku-shousangen": {
+        "name": "Shousangen"
+      },
+      "yaku-honroutou": {
+        "name": "Honroutou"
+      },
+      "yaku-honitsu": {
+        "name": "Honitsu"
+      },
+      "yaku-junchan": {
+        "name": "Junchan"
+      },
+      "yaku-ryanpeikou": {
+        "name": "Ryanpeikou"
+      },
+      "yaku-chinitsu": {
+        "name": "Chinitsu"
       }
     },
     "progress": {

@@ -1,7 +1,10 @@
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import type { Partida } from '@/dominios/centerpiece/logica/partida'
 import { desbloquearConquistas } from '@/dominios/gamificacao/logica/conquistas'
+import { historicoDasPartidas } from '@/dominios/gamificacao/logica/partidasConquistas'
 import { rankDoXp, type Rank } from '@/dominios/gamificacao/logica/ranks'
 import { aplicarEventoXp, dataLocal, eventosDoTutorial, type EventoXp } from '@/dominios/gamificacao/logica/xp'
+import type { PerfilJogador } from '../logica/perfil'
 import { garantirPerfil, lerPerfil, salvarPerfil } from './perfilLocal'
 
 /**
@@ -16,10 +19,29 @@ export function assinarSubidaRank(ouvinte: (rank: Rank) => void): () => void {
   return () => ouvintesSubida.delete(ouvinte)
 }
 
+const ouvintesConquistas = new Set<(ids: string[]) => void>()
+
+/** Conquistas novas (os ids), para o aviso "Conquista desbloqueada". */
+export function assinarConquistasNovas(ouvinte: (ids: string[]) => void): () => void {
+  ouvintesConquistas.add(ouvinte)
+  return () => ouvintesConquistas.delete(ouvinte)
+}
+
+/** Grava o perfil novo e avisa o que mudou, menos quando `silencioso`. */
+function gravarEAvisar(antes: PerfilJogador, depois: PerfilJogador, silencioso: boolean) {
+  if (depois === antes) return
+  salvarPerfil(depois)
+  if (silencioso) return
+  const rank = rankDoXp(depois.xp)
+  if (rank.indice > rankDoXp(antes.xp).indice) ouvintesSubida.forEach((ouvinte) => ouvinte(rank.rank))
+  const novas = depois.conquistas.slice(antes.conquistas.length).map(({ id }) => id)
+  if (novas.length > 0) ouvintesConquistas.forEach((ouvinte) => ouvinte(novas))
+}
+
 /**
  * Conta os eventos no perfil (os já contados não somam de novo) e guarda as
  * conquistas alcançadas. Sem perfil (o app sempre cria um na abertura), nada
- * acontece. Ao subir de rank, avisa o toast, menos quando `silencioso`.
+ * acontece. Avisa a subida de rank e as conquistas novas, menos quando `silencioso`.
  */
 export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
   const atual = lerPerfil()
@@ -28,13 +50,24 @@ export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
   const hoje = dataLocal(agora)
   const comXp = eventos.reduce((parcial, evento) => aplicarEventoXp(parcial, evento, hoje).perfil, atual)
   const { concluidos } = lerProgressoGuia('riichi')
-  const perfil = desbloquearConquistas(comXp, { concluidos, xp: comXp.xp }, agora)
-  if (perfil === atual) return
-  salvarPerfil(perfil)
-  const depois = rankDoXp(perfil.xp)
-  if (!silencioso && depois.indice > rankDoXp(atual.xp).indice) {
-    ouvintesSubida.forEach((ouvinte) => ouvinte(depois.rank))
-  }
+  gravarEAvisar(atual, desbloquearConquistas(comXp, { concluidos, xp: comXp.xp }, agora), silencioso)
+}
+
+/**
+ * Conquistas das partidas do jogador marcado como "Este sou eu". Roda na
+ * abertura e a cada mudança nas partidas. Na abertura e ao trocar o "eu", sem
+ * aviso: é o que já tinha acontecido.
+ */
+export function verificarConquistasDasPartidas(
+  partidas: readonly Partida[],
+  euId: string | null,
+  { silencioso = false } = {},
+) {
+  const atual = lerPerfil()
+  if (!atual) return
+  const { concluidos } = lerProgressoGuia('riichi')
+  const historico = historicoDasPartidas(partidas, euId)
+  gravarEAvisar(atual, desbloquearConquistas(atual, { concluidos, xp: atual.xp }, new Date(), historico), silencioso)
 }
 
 /**

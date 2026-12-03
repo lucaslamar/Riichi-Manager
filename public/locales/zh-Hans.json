@@ -64,6 +64,173 @@
       "rank-especialista": {
         "name": "高手",
         "help": "达到高手1段位。"
+      },
+      "tiers": {
+        "bronze": "铜",
+        "prata": "银",
+        "ouro": "金",
+        "platina": "白金"
+      },
+      "groups": {
+        "partidas": "对局",
+        "yaku": "役",
+        "eclipse": "Eclipse",
+        "tutorial": "教程与段位"
+      },
+      "noMe": "对局成就统计在排名中标为“这是我”的玩家的对局。请在那里标记你的玩家。",
+      "unlocked": "成就解锁：{{name}}",
+      "unlockedMany": "解锁了 {{count}} 个成就",
+      "yakuHelp": "以{{yaku}}和牌。",
+      "yakuNote": "只计算在计算器中组好的手牌，因为它们会记下役。",
+      "platina": {
+        "name": "全部达成",
+        "help": "达成其他所有成就。"
+      },
+      "primeira-vitoria": {
+        "name": "首次和牌",
+        "help": "在对局中以荣和或自摸和牌。"
+      },
+      "ron-10": {
+        "name": "荣和10次",
+        "help": "以荣和和牌10次。"
+      },
+      "ron-20": {
+        "name": "荣和20次",
+        "help": "以荣和和牌20次。"
+      },
+      "ron-50": {
+        "name": "荣和50次",
+        "help": "以荣和和牌50次。"
+      },
+      "tsumo-10": {
+        "name": "自摸10次",
+        "help": "以自摸和牌10次。"
+      },
+      "yakuman": {
+        "name": "首个役满",
+        "help": "以役满和牌。累计役满也算。"
+      },
+      "nagashi": {
+        "name": "流局满贯",
+        "help": "以流局满贯结束一局。"
+      },
+      "primeiro-lugar": {
+        "name": "一位",
+        "help": "以第1名结束一场对局。"
+      },
+      "primeiro-lugar-10": {
+        "name": "十次一位",
+        "help": "以第1名结束10场对局。"
+      },
+      "de-virada": {
+        "name": "逆转",
+        "help": "以末位进入最后一局，并以第1名结束。"
+      },
+      "eclipse-partida": {
+        "name": "Eclipse之下",
+        "help": "结束一场开启Dora Eclipse的对局。"
+      },
+      "eclipse-sombra": {
+        "name": "身在Shadow",
+        "help": "在Eclipse对局中带着Shadow和牌。只计算在计算器中组好的手牌。"
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse之主",
+        "help": "以第1名结束一场Eclipse对局。"
+      },
+      "mangan": {
+        "name": "满贯",
+        "help": "以满贯或更大的手牌和牌。"
+      },
+      "haneman": {
+        "name": "跳满",
+        "help": "以跳满或更大的手牌和牌。"
+      },
+      "baiman": {
+        "name": "倍满",
+        "help": "以倍满或更大的手牌和牌。"
+      },
+      "sanbaiman": {
+        "name": "三倍满",
+        "help": "以三倍满或更大的手牌和牌。"
+      },
+      "yaku-riichi": {
+        "name": "立直"
+      },
+      "yaku-ippatsu": {
+        "name": "一发"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "门前清自摸和"
+      },
+      "yaku-pinfu": {
+        "name": "平和"
+      },
+      "yaku-iipeikou": {
+        "name": "一杯口"
+      },
+      "yaku-tanyao": {
+        "name": "断幺九"
+      },
+      "yaku-yakuhai": {
+        "name": "役牌"
+      },
+      "yaku-haitei": {
+        "name": "海底摸月"
+      },
+      "yaku-houtei": {
+        "name": "河底捞鱼"
+      },
+      "yaku-rinshan": {
+        "name": "岭上开花"
+      },
+      "yaku-chankan": {
+        "name": "抢杠"
+      },
+      "yaku-double-riichi": {
+        "name": "两立直"
+      },
+      "yaku-chiitoitsu": {
+        "name": "七对子"
+      },
+      "yaku-chanta": {
+        "name": "混全带幺九"
+      },
+      "yaku-ittsu": {
+        "name": "一气通贯"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "三色同顺"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "三色同刻"
+      },
+      "yaku-toitoi": {
+        "name": "对对和"
+      },
+      "yaku-san-ankou": {
+        "name": "三暗刻"
+      },
+      "yaku-sankantsu": {
+        "name": "三杠子"
+      },
+      "yaku-shousangen": {
+        "name": "小三元"
+      },
+      "yaku-honroutou": {
+        "name": "混老头"
+      },
+      "yaku-honitsu": {
+        "name": "混一色"
+      },
+      "yaku-junchan": {
+        "name": "纯全带幺九"
+      },
+      "yaku-ryanpeikou": {
+        "name": "二杯口"
+      },
+      "yaku-chinitsu": {
+        "name": "清一色"
       }
     },
     "progress": {

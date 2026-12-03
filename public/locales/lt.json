@@ -64,6 +64,173 @@
       "rank-especialista": {
         "name": "Ekspertas",
         "help": "Pasiekite rangą Ekspertas 1."
+      },
+      "tiers": {
+        "bronze": "Bronza",
+        "prata": "Sidabras",
+        "ouro": "Auksas",
+        "platina": "Platina"
+      },
+      "groups": {
+        "partidas": "Partijos",
+        "yaku": "Yaku",
+        "eclipse": "Eclipse",
+        "tutorial": "Mokymas ir rangas"
+      },
+      "noMe": "Partijų pasiekimai skaičiuoja žaidėjo, pažymėto „Tai aš esu“ reitinge, partijas. Pažymėkite ten savo žaidėją.",
+      "unlocked": "Pasiekimas atrakintas: {{name}}",
+      "unlockedMany": "Atrakinta pasiekimų: {{count}}",
+      "yakuHelp": "Laimėkite ranką su {{yaku}}.",
+      "yakuNote": "Skaičiuojamos tik skaičiuoklėje sudėtos rankos, nes jos išsaugo Yaku.",
+      "platina": {
+        "name": "Viskas pasiekta",
+        "help": "Gaukite visus kitus pasiekimus."
+      },
+      "primeira-vitoria": {
+        "name": "Pirma pergalė",
+        "help": "Laimėkite ranką partijoje, ron arba tsumo."
+      },
+      "ron-10": {
+        "name": "Dešimt ron",
+        "help": "Laimėkite 10 rankų ron."
+      },
+      "ron-20": {
+        "name": "Dvidešimt ron",
+        "help": "Laimėkite 20 rankų ron."
+      },
+      "ron-50": {
+        "name": "Penkiasdešimt ron",
+        "help": "Laimėkite 50 rankų ron."
+      },
+      "tsumo-10": {
+        "name": "Dešimt tsumo",
+        "help": "Laimėkite 10 rankų tsumo."
+      },
+      "yakuman": {
+        "name": "Pirmas Yakuman",
+        "help": "Laimėkite Yakuman ranką. Kazoe Yakuman irgi skaičiuojamas."
+      },
+      "nagashi": {
+        "name": "Nagashi Mangan",
+        "help": "Užbaikite ranką su Nagashi Mangan."
+      },
+      "primeiro-lugar": {
+        "name": "Stalo viršūnė",
+        "help": "Užbaikite partiją 1-oje vietoje."
+      },
+      "primeiro-lugar-10": {
+        "name": "Dešimt pirmų vietų",
+        "help": "Užbaikite 10 partijų 1-oje vietoje."
+      },
+      "de-virada": {
+        "name": "Atsigavimas",
+        "help": "Paskutinę partijos ranką pradėkite paskutinėje vietoje ir baikite 1-oje."
+      },
+      "eclipse-partida": {
+        "name": "Po Eclipse",
+        "help": "Užbaikite partiją su įjungtu Dora Eclipse."
+      },
+      "eclipse-sombra": {
+        "name": "Šešėlyje",
+        "help": "Laimėkite ranką su Shadow Eclipse partijoje. Skaičiuojama tik skaičiuoklėje sudėta ranka."
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse valdovas",
+        "help": "Užbaikite Eclipse partiją 1-oje vietoje."
+      },
+      "mangan": {
+        "name": "Mangan",
+        "help": "Laimėkite Mangan ar didesnę ranką."
+      },
+      "haneman": {
+        "name": "Haneman",
+        "help": "Laimėkite Haneman ar didesnę ranką."
+      },
+      "baiman": {
+        "name": "Baiman",
+        "help": "Laimėkite Baiman ar didesnę ranką."
+      },
+      "sanbaiman": {
+        "name": "Sanbaiman",
+        "help": "Laimėkite Sanbaiman ar didesnę ranką."
+      },
+      "yaku-riichi": {
+        "name": "Riichi"
+      },
+      "yaku-ippatsu": {
+        "name": "Ippatsu"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "Menzen Tsumo"
+      },
+      "yaku-pinfu": {
+        "name": "Pinfu"
+      },
+      "yaku-iipeikou": {
+        "name": "Iipeikou"
+      },
+      "yaku-tanyao": {
+        "name": "Tan'yao"
+      },
+      "yaku-yakuhai": {
+        "name": "Yakuhai"
+      },
+      "yaku-haitei": {
+        "name": "Haitei Raoyue"
+      },
+      "yaku-houtei": {
+        "name": "Houtei Raoyui"
+      },
+      "yaku-rinshan": {
+        "name": "Rinshan Kaihou"
+      },
+      "yaku-chankan": {
+        "name": "Chankan"
+      },
+      "yaku-double-riichi": {
+        "name": "Double Riichi"
+      },
+      "yaku-chiitoitsu": {
+        "name": "Chiitoitsu"
+      },
+      "yaku-chanta": {
+        "name": "Chanta"
+      },
+      "yaku-ittsu": {
+        "name": "Ittsu"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "Sanshoku Doujun"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "Sanshoku Doukou"
+      },
+      "yaku-toitoi": {
+        "name": "Toitoi"
+      },
+      "yaku-san-ankou": {
+        "name": "San Ankou"
+      },
+      "yaku-sankantsu": {
+        "name": "Sankantsu"
+      },
+      "yaku-shousangen": {
+        "name": "Shousangen"
+      },
+      "yaku-honroutou": {
+        "name": "Honroutou"
+      },
+      "yaku-honitsu": {
+        "name": "Honitsu"
+      },
+      "yaku-junchan": {
+        "name": "Junchan"
+      },
+      "yaku-ryanpeikou": {
+        "name": "Ryanpeikou"
+      },
+      "yaku-chinitsu": {
+        "name": "Chinitsu"
       }
     },
     "progress": {
