@@ -14,6 +14,7 @@ import { inicialDoNome, TAMANHO_MAXIMO_NOME } from '../logica/perfil'
 import { lerPerfil, salvarIdentidade } from '../persistencia/perfilLocal'
 import AvatarPerfil from './AvatarPerfil'
 import BotoesProgresso, { type AvisoProgresso } from './BotoesProgresso'
+import EscolherEu from './EscolherEu'
 import ListaConquistas from './ListaConquistas'
 import ModalAvatar from './ModalAvatar'
 import ModalNomePerfil from './ModalNomePerfil'
@@ -105,6 +106,7 @@ export default function PaginaPerfil() {
             <span>{proximo ? t('profile.nextRank', { rank: nomeDoRank(proximo, t) }) : t('profile.maxRank')}</span>
           </p>
         </div>
+        <EscolherEu />
         {aviso && (
           <p className={`perfil-aviso perfil-aviso--${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>
             {aviso.texto}

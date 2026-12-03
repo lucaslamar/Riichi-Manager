@@ -148,7 +148,6 @@
       "me": {
         "label": "Quem é você nas partidas?",
         "none": "Ninguém",
-        "help": "As conquistas de partida e o \"Você ×\" do Ranking contam as partidas desse jogador. Vale só neste aparelho.",
         "empty": "Cadastre o seu nome em Jogadores para as conquistas de partida contarem."
       },
       "unlocked": "Conquista desbloqueada: {{name}}",

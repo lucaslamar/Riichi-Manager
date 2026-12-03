@@ -148,7 +148,6 @@
       "me": {
         "label": "Who are you in matches?",
         "none": "Nobody",
-        "help": "Match achievements and the Ranking's \"You ×\" count this player's matches. Only on this device.",
         "empty": "Register your name in Players so match achievements count."
       },
       "unlocked": "Achievement unlocked: {{name}}",

@@ -26,6 +26,10 @@ interface PropsSeletorJogador {
   aoDesmarcar?: (jogadorId: string) => void
   /** Onde o jogador escolhido está (ex.: "Leste"), no lugar de "Já escolhido". */
   rotuloEscolhido?: (jogadorId: string) => string
+  /** Só escolher (o "eu" do Perfil): sem a estrela de favorito e sem "+ Novo jogador". */
+  soEscolher?: boolean
+  /** Texto da lista vazia, no lugar do que manda criar acima. */
+  textoVazio?: string
 }
 
 /**
@@ -43,6 +47,8 @@ export default function SeletorJogador({
   aoFechar,
   aoDesmarcar,
   rotuloEscolhido,
+  soEscolher = false,
+  textoVazio,
 }: PropsSeletorJogador) {
   const { t, idioma } = useI18n()
   const { jogadores, adicionar, favoritar } = useJogadores()
@@ -139,15 +145,17 @@ export default function SeletorJogador({
             <span className="selo-jogador">{rotuloEscolhido?.(jogador.id) ?? t('players.alreadyChosen')}</span>
           )}
         </button>
-        <button
-          type="button"
-          className={`estrela-jogador${jogador.favorito ? ' estrela-jogador--ativa' : ''}`}
-          aria-pressed={!!jogador.favorito}
-          aria-label={t(jogador.favorito ? 'players.unfavorite' : 'players.favorite', { name: partes.principal })}
-          onClick={() => favoritar(jogador.id, !jogador.favorito)}
-        >
-          <i className={`${jogador.favorito ? 'fas' : 'far'} fa-star`} aria-hidden="true" />
-        </button>
+        {!soEscolher && (
+          <button
+            type="button"
+            className={`estrela-jogador${jogador.favorito ? ' estrela-jogador--ativa' : ''}`}
+            aria-pressed={!!jogador.favorito}
+            aria-label={t(jogador.favorito ? 'players.unfavorite' : 'players.favorite', { name: partes.principal })}
+            onClick={() => favoritar(jogador.id, !jogador.favorito)}
+          >
+            <i className={`${jogador.favorito ? 'fas' : 'far'} fa-star`} aria-hidden="true" />
+          </button>
+        )}
       </li>
     )
   }
@@ -214,18 +222,20 @@ export default function SeletorJogador({
             />
           </div>
 
-          <button
-            type="button"
-            className="btn-contorno botao-novo-jogador"
-            onClick={() => setCriando(true)}
-          >
-            <i className="fas fa-plus" aria-hidden="true" />
-            {t('players.new')}
-          </button>
+          {!soEscolher && (
+            <button
+              type="button"
+              className="btn-contorno botao-novo-jogador"
+              onClick={() => setCriando(true)}
+            >
+              <i className="fas fa-plus" aria-hidden="true" />
+              {t('players.new')}
+            </button>
+          )}
 
           {visiveis.length === 0 ? (
             <p className="vazio-jogadores">
-              {busca ? t('players.noResults') : t('players.emptyChooser')}
+              {busca ? t('players.noResults') : (textoVazio ?? t('players.emptyChooser'))}
             </p>
           ) : (
             <>

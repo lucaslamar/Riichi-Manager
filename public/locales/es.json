@@ -148,7 +148,6 @@
       "me": {
         "label": "¿Quién eres en las partidas?",
         "none": "Nadie",
-        "help": "Los logros de partida y el \"Tú ×\" del Ranking cuentan las partidas de este jugador. Solo en este dispositivo.",
         "empty": "Registra tu nombre en Jugadores para que cuenten los logros de partida."
       },
       "unlocked": "Logro desbloqueado: {{name}}",

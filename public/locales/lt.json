@@ -148,7 +148,6 @@
       "me": {
         "label": "Kas jūs esate partijose?",
         "none": "Niekas",
-        "help": "Partijų pasiekimai ir reitingo „Jūs ×“ skaičiuoja šio žaidėjo partijas. Tik šiame įrenginyje.",
         "empty": "Įrašykite savo vardą skiltyje Žaidėjai, kad būtų skaičiuojami partijų pasiekimai."
       },
       "unlocked": "Pasiekimas atrakintas: {{name}}",

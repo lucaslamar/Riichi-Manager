@@ -1,37 +1,46 @@
-import { useId } from 'react'
+import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
-import { ordenarJogadores } from '@/dominios/jogadores/logica/jogadores'
+import SeletorJogador from '@/dominios/jogadores/interface/componentes/SeletorJogador'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
+import { partesDoNome } from '@/dominios/jogadores/logica/jogadores'
 
 /**
- * "Quem é você nas partidas?": o único lugar onde se marca o jogador deste
- * aparelho. As conquistas de partida e o "Você × outro" do Ranking usam esse jogador.
+ * "Quem é você nas partidas?", embaixo do XP: o único lugar onde se escolhe o
+ * jogador deste aparelho. Abre a mesma folha de escolher jogador das partidas
+ * (busca, recentes, favoritos e "+ Novo jogador"). As conquistas de partida e o
+ * "Você ×" do Ranking usam esse jogador.
  */
 export default function EscolherEu() {
-  const { t, idioma } = useI18n()
+  const { t } = useI18n()
   const { jogadores } = useJogadores()
   const { euId, definirEu } = useEu()
-  const idCampo = useId()
-  const opcoes = ordenarJogadores(
-    jogadores.filter((jogador) => !jogador.arquivado || jogador.id === euId),
-    idioma,
-  )
-
-  if (opcoes.length === 0) return <p className="perfil-conquistas__nota">{t('profile.badges.me.empty')}</p>
+  const [aberto, setAberto] = useState(false)
+  const eu = jogadores.find((jogador) => jogador.id === euId)
 
   return (
-    <div className="perfil-eu">
-      <label htmlFor={idCampo}>{t('profile.badges.me.label')}</label>
-      <select id={idCampo} value={euId ?? ''} onChange={(evento) => definirEu(evento.target.value || null)}>
-        <option value="">{t('profile.badges.me.none')}</option>
-        {opcoes.map((jogador) => (
-          <option key={jogador.id} value={jogador.id}>
-            {jogador.nome}
-          </option>
-        ))}
-      </select>
-      <p className="perfil-conquistas__nota">{t('profile.badges.me.help')}</p>
-    </div>
+    <>
+      <button type="button" className="perfil-eu" aria-haspopup="dialog" onClick={() => setAberto(true)}>
+        <i className={`fas ${eu ? 'fa-user-check' : 'fa-user'} perfil-eu__icone`} aria-hidden="true" />
+        <span className="perfil-eu__textos">
+          <span className="perfil-eu__rotulo">{t('profile.badges.me.label')}</span>
+          <span className="perfil-eu__valor">{eu ? partesDoNome(eu).principal : t('profile.badges.me.none')}</span>
+        </span>
+        <i className="fas fa-chevron-right perfil-eu__seta" aria-hidden="true" />
+      </button>
+      {aberto && (
+        <SeletorJogador
+          titulo={t('profile.badges.me.label')}
+          soEscolher
+          textoVazio={t('profile.badges.me.empty')}
+          // Você já vem primeiro, com o selo "Você": tocar de novo volta para "Ninguém".
+          aoEscolher={(jogador) => {
+            definirEu(jogador.id === euId ? null : jogador.id)
+            setAberto(false)
+          }}
+          aoFechar={() => setAberto(false)}
+        />
+      )}
+    </>
   )
 }

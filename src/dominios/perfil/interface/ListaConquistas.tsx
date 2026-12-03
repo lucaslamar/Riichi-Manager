@@ -7,7 +7,6 @@ import {
   type RegraConquista,
 } from '@/dominios/gamificacao/logica/conquistas'
 import type { Conquista } from '../logica/perfil'
-import EscolherEu from './EscolherEu'
 import { ajudaDaConquista, nomeDaConquista } from './textoConquista'
 
 const ICONES: Record<string, string> = {
@@ -124,7 +123,6 @@ export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista
           )
         })}
       </ul>
-      <EscolherEu />
 
       <ul className="perfil-conquistas__lista">{CONQUISTAS.filter(({ grupo }) => grupo === 'platina').map(linha)}</ul>
       {GRUPOS.map((grupo) => {

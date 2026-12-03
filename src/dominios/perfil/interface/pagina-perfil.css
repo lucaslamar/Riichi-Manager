@@ -206,6 +206,61 @@
 }
 
 /* Exportar, importar e o lápis, lado a lado no canto do cabeçalho. */
+/* "Quem é você nas partidas?", embaixo do XP: uma linha de 44px que abre a folha
+   de escolher jogador, como os ajustes do sistema. */
+.perfil-eu {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  border: 0;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 10px 0 0;
+  background: none;
+  color: var(--texto-principal);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.perfil-eu:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.perfil-eu__icone {
+  width: 22px;
+  color: var(--primario);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.perfil-eu__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.perfil-eu__rotulo {
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+}
+
+.perfil-eu__valor {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-eu__seta {
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+}
+
 .perfil-acoes {
   grid-area: acoes;
   display: flex;
@@ -387,27 +442,7 @@
   color: var(--texto-principal);
 }
 
-.perfil-eu {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.perfil-eu label {
-  font-weight: 800;
-}
-
-.perfil-eu select {
-  min-height: 44px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 12px;
-  padding: 0 12px;
-  background: var(--superficie);
-  color: var(--texto-principal);
-  font: inherit;
-}
-
-.perfil-eu .perfil-conquistas__nota {
+.perfil-conquistas__nota {
   margin: 0;
 }
 
