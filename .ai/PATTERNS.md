@@ -44,6 +44,7 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - Ação principal presa embaixo: `position: fixed` (ou `sticky`) com `bottom: var(--altura-barra-inferior)` e fundo sólido. Na faixa de iPad 11" a variável já soma a área segura. Fora dela, some `env(safe-area-inset-bottom)` uma vez só.
 - Folha com conteúdo longo: cabeçalho fixo e corpo com `overflow-y: auto` e `overscroll-behavior: contain`, com altura máxima pela altura visível.
 - Aviso passageiro (como o de instalar) fica acima da barra inferior e das dicas, nunca por cima de botão principal, e some quando uma folha abre.
+- Tela nova na barra inferior entra em `ITENS_BARRA` (`navegacao.ts`) e a do menu em `ITENS_SO_NO_MENU`. A barra tem 5 telas mais o Mais: outra tela só com nova decisão do usuário.
 - Ajuste para uma classe de iPad entra numa faixa de media query própria, que não alcance as referências travadas (iPad mini e Pro 13). Nada de detectar aparelho pelo navegador.
 
 ## Modos de jogo

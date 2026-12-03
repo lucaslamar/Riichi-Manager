@@ -10,7 +10,14 @@
     "tagline": "리치 마작 생태계",
     "adHidden": "광고 영역을 사용할 수 없습니다"
   },
+  "profile": {
+    "soon": "곧 제공: 랭크, XP, 오늘의 도전, 내 게임, 통계."
+  },
   "menu": {
+    "profile": "프로필",
+    "learn": "배우기",
+    "handCalculatorMini": "계산기",
+    "quickCalculatorMini": "판·부",
     "app": "앱",
     "language": "언어",
     "handCalculator": "손패 계산기",

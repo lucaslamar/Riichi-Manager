@@ -10,7 +10,14 @@
     "tagline": "Ecosistema de Riichi Mahjong",
     "adHidden": "Espacio publicitario no disponible"
   },
+  "profile": {
+    "soon": "Pronto: tu rango, XP, el Desafío del día, Tu juego y las Estadísticas."
+  },
   "menu": {
+    "profile": "Perfil",
+    "learn": "Aprender",
+    "handCalculatorMini": "Calc",
+    "quickCalculatorMini": "Han Fu",
     "app": "App",
     "language": "Idioma",
     "handCalculator": "Calculadora de Mano",

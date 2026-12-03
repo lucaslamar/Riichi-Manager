@@ -6,6 +6,7 @@ import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { empilharCamada } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
 import { IconeMenu } from './IconeMenu'
 import {
+  FORA_DO_MAIS,
   SUBITENS_NAVEGACAO,
   navegacaoDoModo,
   type DestinoComSubitens,
@@ -31,9 +32,9 @@ interface PropsCabecalho {
 /**
  * Cabeçalho, barra inferior (celular em pé e tablet; no celular deitado o CSS a põe
  * de pé, como trilho à esquerda) e sidebar fixa (telas grandes).
- * A barra mostra a página da tela aberta (as principais ou as do Mais), sempre com
- * o "Mais" no fim, que abre o menu lateral com todas as telas. Ao chegar deslizando
- * numa tela da outra página, a barra troca junto, para mostrar onde se está.
+ * A barra mostra Perfil, Aprender, as calculadoras e a Partida, com o "Mais" no
+ * fim, que abre o menu lateral com as outras telas (Centerpiece, Ranking, Sorteador,
+ * Ajustes) e de novo as da barra.
  */
 export default function Cabecalho({
   telaAtual,
@@ -44,18 +45,7 @@ export default function Cabecalho({
 }: PropsCabecalho) {
   const { t } = useI18n()
   const { modo } = useModoJogo()
-  const { paginas, itens } = navegacaoDoModo(modo)
-  const pagina = Math.max(
-    0,
-    paginas.findIndex((itensDaPagina) => itensDaPagina.some((item) => item.destino === telaAtual)),
-  )
-  // Só anima ao trocar de página, não ao abrir o app: guarda a página anterior.
-  const paginaAnterior = useRef(pagina)
-  const trocou = useRef(false)
-  if (pagina !== paginaAnterior.current) {
-    trocou.current = true
-    paginaAnterior.current = pagina
-  }
+  const { barra, itens } = navegacaoDoModo(modo)
   const [maisAberto, setMaisAberto] = useState(false)
   const botaoMaisRef = useRef<HTMLButtonElement | null>(null)
   const menuRef = useRef<HTMLElement | null>(null)
@@ -135,11 +125,12 @@ export default function Cabecalho({
     </button>
   )
 
-  const listaItens = (
+  /** No Mais, sem os itens que já estão na barra ao lado dele. */
+  const listaItens = (noMais: boolean) => (
     <section className="drawer-secao">
       <h2>{t('menu.app')}</h2>
       <div className="drawer-itens">
-        {itens.map((item) => {
+        {itens.filter((item) => !noMais || !FORA_DO_MAIS.has(item.destino)).map((item) => {
           const ativo = item.destino === telaAtual
           return (
             <Fragment key={item.destino}>
@@ -178,11 +169,8 @@ export default function Cabecalho({
 
   const barraInferior = createPortal(
     <nav className="barra-navegacao-inferior" aria-label={t('global.navigation')}>
-      <div
-        key={pagina}
-        className={`barra-pagina${trocou.current ? ` barra-pagina--${pagina === 1 ? 'segunda' : 'primeira'}` : ''}`}
-      >
-        {paginas[pagina].map((item) => {
+      <div className="barra-pagina">
+        {barra.map((item) => {
           const ativo = item.destino === telaAtual
           return (
             <button
@@ -195,7 +183,10 @@ export default function Cabecalho({
               onClick={() => escolher(item.destino)}
             >
               <IconeMenu icone={item.icone} />
-              <span>{t(item.chaveCurta ?? item.chave)}</span>
+              <span className={item.chaveMinima ? 'rotulo-tab--completo' : undefined}>
+                {t(item.chaveCurta ?? item.chave)}
+              </span>
+              {item.chaveMinima && <span className="rotulo-tab--minimo">{t(item.chaveMinima)}</span>}
             </button>
           )
         })}
@@ -243,7 +234,7 @@ export default function Cabecalho({
               <i className="fas fa-xmark" aria-hidden="true" />
             </button>
           </div>
-          {listaItens}
+          {listaItens(true)}
         </nav>
       </div>,
       document.body,
@@ -261,7 +252,7 @@ export default function Cabecalho({
             <div id={ID_TITULO_TELA} className="cabecalho-tela" />
 
             <nav className="sidebar-navegacao-desktop" aria-label={t('global.navigation')}>
-              {listaItens}
+              {listaItens(false)}
             </nav>
           </div>
         </div>

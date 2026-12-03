@@ -10,7 +10,14 @@
     "tagline": "Riichi Mahjong ecosystem",
     "adHidden": "Ad space unavailable"
   },
+  "profile": {
+    "soon": "Coming soon: your rank, XP, the Daily challenge, Your game and Statistics."
+  },
   "menu": {
+    "profile": "Profile",
+    "learn": "Learn",
+    "handCalculatorMini": "Calc",
+    "quickCalculatorMini": "Han Fu",
     "app": "App",
     "language": "Language",
     "handCalculator": "Hand Calculator",

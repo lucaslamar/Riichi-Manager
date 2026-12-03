@@ -10,7 +10,14 @@
     "tagline": "Riichi Mahjong ekosistema",
     "adHidden": "Reklamos vieta neprieinama"
   },
+  "profile": {
+    "soon": "Netrukus: jūsų rangas, XP, dienos iššūkis, jūsų žaidimas ir statistika."
+  },
   "menu": {
+    "profile": "Profilis",
+    "learn": "Mokytis",
+    "handCalculatorMini": "Skaič.",
+    "quickCalculatorMini": "Han Fu",
     "app": "Programėlė",
     "language": "Kalba",
     "handCalculator": "Rankos skaičiuoklė",

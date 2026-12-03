@@ -1,0 +1,25 @@
+/* Perfil provisório: a mesma superfície da tela Ajustes, com o aviso centralizado. */
+.pagina-perfil {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 720px);
+  margin-inline: auto;
+  border-radius: var(--raio);
+  padding: 32px 20px;
+  background: var(--branco);
+  color: var(--escuro);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.pagina-perfil__icone {
+  font-size: 3rem;
+  color: var(--cor-texto-suave, #748399);
+}
+
+.pagina-perfil p {
+  margin: 0;
+  max-width: 32ch;
+  color: var(--cor-texto-suave, #748399);
+}

@@ -10,7 +10,14 @@
     "tagline": "立直麻将生态",
     "adHidden": "广告位不可用"
   },
+  "profile": {
+    "soon": "即将推出：段位、XP、每日挑战、你的对局和统计。"
+  },
   "menu": {
+    "profile": "个人",
+    "learn": "学习",
+    "handCalculatorMini": "计算器",
+    "quickCalculatorMini": "番符",
     "app": "应用",
     "language": "语言",
     "handCalculator": "手牌计算器",

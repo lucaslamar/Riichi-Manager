@@ -1,8 +1,8 @@
 /**
- * Ordem da navegação: as páginas da barra inferior, que também são a ordem dos
- * gestos de deslizar (da última volta para a primeira). 'aprender' é o guia, que
- * abre por cima da tela. Idioma e os ajustes do app ficam na engrenagem de cada
- * tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu lateral.
+ * Ordem da navegação: os itens da barra inferior, que também são a ordem dos
+ * gestos de deslizar. 'aprender' é o guia, que abre por cima da tela. As outras
+ * telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
+ * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu.
  */
 import type { TelaPrincipal } from '@/app/App'
 import type { ModoJogo } from '@/compartilhado/modo-jogo/tipos'
@@ -16,23 +16,43 @@ interface ItemNavegacao {
   icone: string
   /** Rótulo curto da barra inferior, onde o nome completo seria cortado. */
   chaveCurta?: string
+  /** Rótulo da barra no celular, onde seis itens dividem a largura. */
+  chaveMinima?: string
 }
 
-export const PAGINAS_NAVEGACAO: readonly (readonly ItemNavegacao[])[] = [
-  [
-    { destino: 'calculadora', chave: 'menu.handCalculator', icone: 'um-pin', chaveCurta: 'menu.handCalculatorShort' },
-    { destino: 'calculadoraRapida', chave: 'menu.quickCalculator', icone: 'palito-riichi', chaveCurta: 'menu.quickCalculatorShort' },
-    { destino: 'centerpiece', chave: 'menu.centerpiece', icone: 'centerpiece' },
-    // Partidas com pontos, histórico, jogadores e ranking (o simples fica no Centerpiece).
-    { destino: 'partidas', chave: 'menu.matches', icone: 'fa-gamepad', chaveCurta: 'menu.matchesShort' },
-  ],
-  [
-    // Ranking logo depois de Partida: abre direto na lista, com Jogadores no cabeçalho.
-    { destino: 'ranking', chave: 'menu.ranking', icone: 'fa-ranking-star' },
-    { destino: 'sorteadorVentos', chave: 'menu.windDraw', icone: 'chapeu-helice', chaveCurta: 'menu.windDrawShort' },
-    { destino: 'aprender', chave: 'learn.title', icone: 'fa-book-open', chaveCurta: 'learn.short' },
-  ],
+/** Barra inferior, com o Mais no fim. O app abre na Calculadora, o 3º item. */
+export const ITENS_BARRA: readonly ItemNavegacao[] = [
+  { destino: 'perfil', chave: 'menu.profile', icone: 'fa-circle-user' },
+  { destino: 'aprender', chave: 'menu.learn', icone: 'fa-graduation-cap' },
+  {
+    destino: 'calculadora',
+    chave: 'menu.handCalculator',
+    icone: 'um-pin',
+    chaveCurta: 'menu.handCalculatorShort',
+    chaveMinima: 'menu.handCalculatorMini',
+  },
+  {
+    destino: 'calculadoraRapida',
+    chave: 'menu.quickCalculator',
+    icone: 'palito-riichi',
+    chaveCurta: 'menu.quickCalculatorShort',
+    chaveMinima: 'menu.quickCalculatorMini',
+  },
+  // Partidas com pontos, histórico, jogadores e ranking (o simples fica no Centerpiece).
+  { destino: 'partidas', chave: 'menu.matches', icone: 'fa-gamepad', chaveCurta: 'menu.matchesShort' },
 ]
+
+/** Telas que só aparecem no Mais e na sidebar. */
+const ITENS_SO_NO_MENU: readonly ItemNavegacao[] = [
+  // Ranking logo depois de Partida: abre direto na lista, com Jogadores no cabeçalho.
+  { destino: 'ranking', chave: 'menu.ranking', icone: 'fa-ranking-star' },
+  { destino: 'centerpiece', chave: 'menu.centerpiece', icone: 'centerpiece' },
+  { destino: 'sorteadorVentos', chave: 'menu.windDraw', icone: 'chapeu-helice', chaveCurta: 'menu.windDrawShort' },
+  { destino: 'regras', chave: 'menu.rules', icone: 'fa-gear', chaveCurta: 'menu.rulesShort' },
+]
+
+/** Fora do Mais, porque já estão na barra ao lado dele. A sidebar mostra todos. */
+export const FORA_DO_MAIS: ReadonlySet<DestinoNavegacao> = new Set(['perfil', 'aprender'])
 
 /** Telas de dentro da Mesa partida e do Ranking que o menu lateral abre direto. */
 export type SubtelaPartida =
@@ -69,20 +89,13 @@ export const SUBITENS_NAVEGACAO: Record<DestinoComSubitens, readonly SubitemNave
   ],
 }
 
-/** Menu lateral (Mais e sidebar): as telas da barra e, no fim, a tela Ajustes. */
-export const ITENS_NAVEGACAO: readonly ItemNavegacao[] = [
-  ...PAGINAS_NAVEGACAO.flat(),
-  { destino: 'regras', chave: 'menu.rules', icone: 'fa-gear', chaveCurta: 'menu.rulesShort' },
-]
+/** Menu lateral (Mais e sidebar): as telas da barra e, depois, as do menu. */
+export const ITENS_NAVEGACAO: readonly ItemNavegacao[] = [...ITENS_BARRA, ...ITENS_SO_NO_MENU]
 
 /** Ordem do carrossel de telas ao deslizar: só as telas da barra. */
-export const ORDEM_TELAS: readonly DestinoTela[] = PAGINAS_NAVEGACAO.flat().flatMap(({ destino }) =>
+export const ORDEM_TELAS: readonly DestinoTela[] = ITENS_BARRA.flatMap(({ destino }) =>
   destino === 'idioma' ? [] : [destino],
 )
-
-export function paginaDoDestino(destino: DestinoTela): number {
-  return PAGINAS_NAVEGACAO.findIndex((pagina) => pagina.some((item) => item.destino === destino))
-}
 
 /**
  * Telas que não existem no modo Chinês (MCR): Han e Fu (o MCR não tem fu) e
@@ -97,12 +110,12 @@ const OCULTAS_NO_MCR: ReadonlySet<DestinoNavegacao> = new Set([
 const SO_NO_MCR: ReadonlySet<DestinoNavegacao> = new Set(['placarMcr'])
 
 interface NavegacaoDoModo {
-  paginas: readonly (readonly ItemNavegacao[])[]
+  barra: readonly ItemNavegacao[]
   itens: readonly ItemNavegacao[]
   ordem: readonly DestinoTela[]
 }
 
-const NAVEGACAO_RIICHI: NavegacaoDoModo = { paginas: PAGINAS_NAVEGACAO, itens: ITENS_NAVEGACAO, ordem: ORDEM_TELAS }
+const NAVEGACAO_RIICHI: NavegacaoDoModo = { barra: ITENS_BARRA, itens: ITENS_NAVEGACAO, ordem: ORDEM_TELAS }
 
 /** No MCR, a Calculadora de Mão é a chinesa, no mesmo lugar da japonesa. */
 const paraMcr = (item: ItemNavegacao): ItemNavegacao =>
@@ -116,20 +129,18 @@ const ITEM_PLACAR_MCR: ItemNavegacao = {
   chaveCurta: 'menu.scoreMcrShort',
 }
 
-/** Como no Riichi: o Placar vem logo depois do Centerpiece. */
-const comExtrasMcr = (itens: ItemNavegacao[]) => [...itens.slice(0, 2), ITEM_PLACAR_MCR, ...itens.slice(2)]
+/** Sem as telas do Riichi e com o Placar logo depois da Calculadora, onde ficaria a Partida. */
+const doMcr = (itens: readonly ItemNavegacao[]) => {
+  const semRiichi = itens.filter((item) => !OCULTAS_NO_MCR.has(item.destino)).map(paraMcr)
+  const posicao = semRiichi.findIndex((item) => item.destino === 'calculadora') + 1
+  return [...semRiichi.slice(0, posicao), ITEM_PLACAR_MCR, ...semRiichi.slice(posicao)]
+}
 
-const ITENS_BARRA_MCR = comExtrasMcr(
-  PAGINAS_NAVEGACAO.flat()
-    .filter((item) => !OCULTAS_NO_MCR.has(item.destino))
-    .map(paraMcr),
-)
-/** Quatro telas por página na barra, como no Riichi: o Tutorial fica na segunda. */
-const PAGINAS_MCR = [ITENS_BARRA_MCR.slice(0, 4), ITENS_BARRA_MCR.slice(4)]
+const ITENS_BARRA_MCR = doMcr(ITENS_BARRA)
 
 const NAVEGACAO_MCR: NavegacaoDoModo = {
-  paginas: PAGINAS_MCR,
-  itens: comExtrasMcr(ITENS_NAVEGACAO.filter((item) => !OCULTAS_NO_MCR.has(item.destino)).map(paraMcr)),
+  barra: ITENS_BARRA_MCR,
+  itens: doMcr(ITENS_NAVEGACAO),
   ordem: ITENS_BARRA_MCR.flatMap(({ destino }) => (destino === 'idioma' ? [] : [destino])),
 }
 
