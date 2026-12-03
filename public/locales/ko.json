@@ -13,6 +13,12 @@
   "profile": {
     "soon": "곧 제공: 랭크, XP, 오늘의 도전, 내 게임, 통계."
   },
+  "learnHub": {
+    "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",
+    "quiz": "퀴즈",
+    "training": "훈련",
+    "soon": "곧 제공"
+  },
   "menu": {
     "profile": "프로필",
     "learn": "배우기",

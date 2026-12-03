@@ -20,6 +20,7 @@ import PaginaCalculadoraHanFu from '@/dominios/calculadora-han-fu/interface/pagi
 import PaginaSorteadorVentos from '@/dominios/sorteador-ventos/interface/paginas/PaginaSorteadorVentos'
 import PaginaRegras from '@/dominios/configuracoes/interface/PaginaRegras'
 import GuiaAprender from '@/dominios/aprender-a-jogar/interface/GuiaAprender'
+import PaginaAprender from '@/dominios/aprender-a-jogar/interface/PaginaAprender'
 import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
 import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
 
@@ -29,6 +30,8 @@ const PaginaCenterpiece = lazy(
 
 export type TelaPrincipal =
   | 'perfil'
+  /** Hub do Aprender (Tutorial, Quiz, Treino). O Tutorial abre o guia por cima. */
+  | 'aprender'
   | 'calculadora'
   | 'calculadoraRapida'
   | 'sorteadorVentos'
@@ -123,11 +126,10 @@ export default function App() {
   const proximaTela =
     indiceTela >= 0 ? (ordemTelas[indiceTela + 1] ?? ordemTelas[0]) : undefined
 
-  // Deslizar até o Aprender abre o guia por cima, e até o Idioma abre a folha
-  // por cima. Ao fechar, a pessoa volta para a tela de onde deslizou.
-  const irPara = (destino: TelaPrincipal | 'aprender' | 'idioma') => {
-    if (destino === 'aprender') abrirGuia()
-    else if (destino === 'idioma') setIdiomaAberto(true)
+  // Deslizar até o Idioma abre a folha por cima. Ao fechar, a pessoa volta para
+  // a tela de onde deslizou.
+  const irPara = (destino: TelaPrincipal | 'idioma') => {
+    if (destino === 'idioma') setIdiomaAberto(true)
     else navegar(destino)
   }
   // Na capa do guia, deslizar vai para a tela vizinha do Aprender na barra.
@@ -139,13 +141,18 @@ export default function App() {
   // Leitor de tela: a cada troca, o foco vai para o título da tela nova (TituloTela).
   // O guia e as telas sem título no cabeçalho só têm o nome anunciado.
   const { t } = useI18n()
-  const telaAnunciada = guia ? 'aprender' : tela
+  // O guia abre por cima do hub do Aprender, que tem título próprio.
+  const telaAnunciada = guia ? 'tutorial' : tela
   const ultimaAnunciada = useRef(telaAnunciada)
   useEffect(() => {
     if (ultimaAnunciada.current === telaAnunciada) return
     ultimaAnunciada.current = telaAnunciada
     const espera = window.setTimeout(() => {
-      if (telaAnunciada !== 'aprender' && document.querySelector(SELETOR_TITULO_TELA)) {
+      if (telaAnunciada === 'tutorial') {
+        anunciar(t('learn.title'))
+        return
+      }
+      if (document.querySelector(SELETOR_TITULO_TELA)) {
         focarTituloTela()
         return
       }
@@ -173,10 +180,9 @@ export default function App() {
     <>
       <AtalhosNarracao />
       <Cabecalho
-        telaAtual={guia ? 'aprender' : tela}
+        telaAtual={tela}
         aoNavegar={navegar}
         aoNavegarSubtela={navegarSubtela}
-        aoAbrirAprender={() => abrirGuia()}
         aoAbrirIdioma={() => setIdiomaAberto(true)}
       />
 
@@ -221,6 +227,12 @@ export default function App() {
           )}
         </Suspense>
         {tela === 'perfil' && <PaginaPerfil />}
+        {/* O mesmo invólucro do hub da Partida: acerta a altura com a barra inferior. */}
+        {tela === 'aprender' && (
+          <section className="ptd-modulo">
+            <PaginaAprender aoAbrirTutorial={abrirGuia} />
+          </section>
+        )}
         {tela === 'regras' && <PaginaRegras />}
         {/* O mesmo invólucro do módulo de Partida do Riichi: acerta a altura com a barra inferior. */}
         {tela === 'placarMcr' && (

@@ -13,6 +13,12 @@
   "profile": {
     "soon": "Coming soon: your rank, XP, the Daily challenge, Your game and Statistics."
   },
+  "learnHub": {
+    "tutorialHelp": "Learn to play from scratch, page by page.",
+    "quiz": "Quiz",
+    "training": "Training",
+    "soon": "Coming soon"
+  },
   "menu": {
     "profile": "Profile",
     "learn": "Learn",

@@ -54,6 +54,7 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - Antes de criar uma tela para um modo, parametrize a do Riichi pelo `useModoJogo()` ou por props, com o conteúdo e as regras do modo. O Riichi deve continuar idêntico, conferido por testes e no navegador.
 - Texto que muda com o modo é chave em `modo.<modo>` nos locales, não `if` de modo no JSX.
 - Exemplos: o Guia de bolso (`ModalYakus`) e o Tutorial (`GuiaAprender`, com `conteudoGuia(idioma)` no Riichi e `criarConteudoMcr(t)` no MCR) são os mesmos nos dois modos. A Nova partida do placar MCR usa `CardAssento`, `sortearAssentos` e as classes `ptd-*` da Nova partida do Riichi.
+- Hub de módulo (Partida, Placar MCR, Aprender): `TituloTela` com a engrenagem e a lista de cartões `ptd-cards` / `ptd-card-inicio`, importando `partida.css`. Cartão sem ação vira `disabled`, nunca some.
 
 ## Manutenção e refatoração
 

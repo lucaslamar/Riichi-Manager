@@ -13,6 +13,12 @@
   "profile": {
     "soon": "即将推出：段位、XP、每日挑战、你的对局和统计。"
   },
+  "learnHub": {
+    "tutorialHelp": "从零开始，一页一页学会打牌。",
+    "quiz": "测验",
+    "training": "训练",
+    "soon": "即将推出"
+  },
   "menu": {
     "profile": "个人",
     "learn": "学习",

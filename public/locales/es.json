@@ -13,6 +13,12 @@
   "profile": {
     "soon": "Pronto: tu rango, XP, el Desafío del día, Tu juego y las Estadísticas."
   },
+  "learnHub": {
+    "tutorialHelp": "Aprende a jugar desde cero, página por página.",
+    "quiz": "Quiz",
+    "training": "Entrenamiento",
+    "soon": "Próximamente"
+  },
   "menu": {
     "profile": "Perfil",
     "learn": "Aprender",

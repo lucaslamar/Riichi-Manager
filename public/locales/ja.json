@@ -13,6 +13,12 @@
   "profile": {
     "soon": "近日公開：ランク、XP、今日のチャレンジ、あなたの対局、統計。"
   },
+  "learnHub": {
+    "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",
+    "quiz": "クイズ",
+    "training": "トレーニング",
+    "soon": "近日公開"
+  },
   "menu": {
     "profile": "プロフィール",
     "learn": "学ぶ",
