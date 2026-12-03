@@ -8,7 +8,7 @@
 
 ### Alterado
 
-- **MPSZ só pelo botão**: na Calculadora, deslizar o dedo para a direita não abre mais a notação MPSZ. Ela abre só pelo botão MPSZ. Os outros gestos continuam: na finalização, o dedo para a direita volta para a edição da mão, e o dedo para a esquerda segue para a próxima tela.
+- **MPSZ só pelo botão**: na Calculadora, deslizar o dedo para a direita não abre mais a notação MPSZ. Ela abre só pelo botão MPSZ. Agora o dedo para a direita volta para o Aprender (e dele para o Perfil), como nas outras telas. Na finalização ele continua voltando para a edição da mão, e o dedo para a esquerda segue para a próxima tela.
 - **Deslizar segue o menu inteiro**: depois da Partida vêm Ranking, Centerpiece, Sorteador de Ventos e Configurações, e só então volta ao Perfil. Antes, da Partida o deslize voltava direto ao Perfil.
 - **Perfil no Mais**: o Perfil agora aparece também no menu Mais.
 - **"Partida" no menu**: o item "Mesa partida" passou a se chamar só "Partida".

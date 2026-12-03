@@ -44,6 +44,8 @@ interface PropsPaginaCalculadoraMao {
   entradaFixa?: 'pedras' | 'notacao'
   /** Tela seguinte na ordem da barra inferior (Han e Fu). */
   aoIrParaProximaTela?: () => void
+  /** Tela anterior na ordem do menu (Aprender). */
+  aoIrParaTelaAnterior?: () => void
   /**
    * Falso quando outra tela está aberta. A página continua montada (a mão em
    * andamento fica guardada), mas não desenha nada nem escuta gestos.
@@ -58,6 +60,7 @@ export default function PaginaCalculadoraMao({
   contextoCenterpiece,
   entradaFixa,
   aoIrParaProximaTela,
+  aoIrParaTelaAnterior,
   visivel = true,
   aoVoltar,
 }: PropsPaginaCalculadoraMao = {}) {
@@ -125,12 +128,14 @@ export default function PaginaCalculadoraMao({
     setEntradaNotacao(entradaFixa === 'notacao')
   }, [entradaFixa])
 
-  // Dedo para a esquerda segue a barra inferior (próxima tela). Dedo para a direita
-  // só volta da finalização para a edição da mão (o mesmo do botão "Editar mão").
-  // O MPSZ abre só pelo botão.
+  // Dedo para a esquerda vai para a próxima tela e para a direita volta para a
+  // anterior (Aprender). Na finalização, a direita volta para a edição da mão (o
+  // mesmo do botão "Editar mão"). O MPSZ abre só pelo botão.
   useDeslizeHorizontal({
     ativo: visivel,
-    aoDeslizarDireita: finalizandoMao ? calculadora.voltarParaMontagem : aoVoltar,
+    aoDeslizarDireita: finalizandoMao
+      ? calculadora.voltarParaMontagem
+      : (aoVoltar ?? aoIrParaTelaAnterior),
     aoDeslizarEsquerda: aoVoltar ?? aoIrParaProximaTela,
   })
 

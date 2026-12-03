@@ -187,12 +187,14 @@ export default function App() {
           <CalculadoraMaoChinesa
             visivel={tela === 'calculadora'}
             aoIrParaProximaTela={proximaTela && (() => irPara(proximaTela))}
+            aoIrParaTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
             entradaFixa={entradaDoSimples ?? undefined}
             aoVoltar={entradaDoSimples ? voltarAoSimples : undefined}
           />
         )}
         <PaginaCalculadoraMao
           aoIrParaProximaTela={() => navegar('calculadoraRapida')}
+          aoIrParaTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
           visivel={tela === 'calculadora' && !isChines}
           entradaFixa={entradaDoSimples ?? undefined}
           aoVoltar={entradaDoSimples ? voltarAoSimples : undefined}
