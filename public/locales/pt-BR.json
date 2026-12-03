@@ -363,7 +363,89 @@
     "tutorialHelp": "Aprenda a jogar do zero, página por página.",
     "quiz": "Quiz",
     "training": "Treino",
-    "soon": "Em breve"
+    "soon": "Em breve",
+    "trainingHelp": "Exercícios de shanten, esperas e mais."
+  },
+  "training": {
+    "title": "Treino",
+    "path": "Trilha sugerida",
+    "minutes": "~{{n}} min",
+    "seeGuide": "Ver no Guia",
+    "seeGuideLabel": "Ver {{name}} no Guia de bolso",
+    "friend": "Desafiar um amigo",
+    "friendHelp": "Mande uma mão para alguém resolver.",
+    "difficulty": {
+      "label": "Dificuldade",
+      "easy": "Fácil",
+      "medium": "Médio",
+      "hard": "Difícil"
+    },
+    "levels": {
+      "beginner": "Iniciante",
+      "intermediate": "Intermediário",
+      "advanced": "Avançado"
+    },
+    "modes": {
+      "shanten": {
+        "name": "Contar shanten",
+        "help": "Quanto falta para a mão chegar ao tenpai?",
+        "question": "Quantos shanten tem esta mão?",
+        "hint": "Tenpai é 0: falta uma pedra para bater."
+      },
+      "esperas": {
+        "name": "Esperas",
+        "help": "Ache todas as pedras que completam a mão."
+      },
+      "ukeire": {
+        "name": "Pedras úteis",
+        "help": "Quais pedras deixam a mão mais perto do tenpai?"
+      },
+      "descarte": {
+        "name": "Melhor descarte",
+        "help": "Escolha a pedra que mais acelera a mão."
+      },
+      "descarteIishanten": {
+        "name": "Descarte iishanten",
+        "help": "Todos mantêm 1-shanten. Qual aceita mais pedras?"
+      },
+      "yaku": {
+        "name": "Reconhecer Yaku",
+        "help": "Marque todos os Yaku da mão pronta."
+      },
+      "pontos": {
+        "name": "Calcular pontos",
+        "help": "Diga o han, o fu e os pontos da mão."
+      }
+    },
+    "forms": {
+      "normal": "4 grupos e um par",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "progressLabel": "Pergunta {{n}} de {{total}}",
+      "options": "Respostas"
+    },
+    "feedback": {
+      "right": "Certo!",
+      "wrong": "Não foi dessa vez",
+      "xp": "+{{n}} XP",
+      "xpCap": "Limite de XP do Treino de hoje atingido",
+      "answer": "Resposta: {{answer}}",
+      "closest": "Forma mais perto: {{form}}",
+      "useful": "Pedras úteis, {{tiles}} no total",
+      "waits": "Esperas, {{tiles}} no total",
+      "remaining": "{{tile}}, restam {{n}}",
+      "next": "Próxima",
+      "finish": "Ver resultado"
+    },
+    "result": {
+      "score": "Acertos: {{n}} de {{total}}",
+      "perfect": "10 de 10! +{{n}} XP de bônus",
+      "xp": "XP ganho: {{n}}",
+      "again": "Jogar de novo",
+      "back": "Voltar ao Treino"
+    }
   },
   "menu": {
     "profile": "Perfil",

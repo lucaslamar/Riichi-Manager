@@ -363,7 +363,89 @@
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",
     "quiz": "Quiz",
     "training": "Entrenamiento",
-    "soon": "Próximamente"
+    "soon": "Próximamente",
+    "trainingHelp": "Ejercicios de shanten, esperas y más."
+  },
+  "training": {
+    "title": "Entrenamiento",
+    "path": "Ruta sugerida",
+    "minutes": "~{{n}} min",
+    "seeGuide": "Ver en la Guía",
+    "seeGuideLabel": "Ver {{name}} en la Guía de bolsillo",
+    "friend": "Desafiar a un amigo",
+    "friendHelp": "Envía una mano para que alguien la resuelva.",
+    "difficulty": {
+      "label": "Dificultad",
+      "easy": "Fácil",
+      "medium": "Media",
+      "hard": "Difícil"
+    },
+    "levels": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "modes": {
+      "shanten": {
+        "name": "Contar shanten",
+        "help": "¿Cuánto le falta a la mano para tenpai?",
+        "question": "¿Cuántos shanten tiene esta mano?",
+        "hint": "Tenpai es 0: falta una ficha para ganar."
+      },
+      "esperas": {
+        "name": "Esperas",
+        "help": "Encuentra todas las fichas que completan la mano."
+      },
+      "ukeire": {
+        "name": "Fichas útiles",
+        "help": "¿Qué fichas acercan la mano al tenpai?"
+      },
+      "descarte": {
+        "name": "Mejor descarte",
+        "help": "Elige la ficha que más acelera la mano."
+      },
+      "descarteIishanten": {
+        "name": "Descarte iishanten",
+        "help": "Todos mantienen 1-shanten. ¿Cuál acepta más fichas?"
+      },
+      "yaku": {
+        "name": "Reconocer Yaku",
+        "help": "Marca todos los Yaku de la mano terminada."
+      },
+      "pontos": {
+        "name": "Calcular puntos",
+        "help": "Di el han, el fu y los puntos de la mano."
+      }
+    },
+    "forms": {
+      "normal": "4 grupos y un par",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "progressLabel": "Pregunta {{n}} de {{total}}",
+      "options": "Respuestas"
+    },
+    "feedback": {
+      "right": "¡Correcto!",
+      "wrong": "Esta vez no",
+      "xp": "+{{n}} XP",
+      "xpCap": "Límite de XP de Entrenamiento de hoy alcanzado",
+      "answer": "Respuesta: {{answer}}",
+      "closest": "Forma más cercana: {{form}}",
+      "useful": "Fichas útiles, {{tiles}} en total",
+      "waits": "Esperas, {{tiles}} en total",
+      "remaining": "{{tile}}, quedan {{n}}",
+      "next": "Siguiente",
+      "finish": "Ver resultado"
+    },
+    "result": {
+      "score": "Aciertos: {{n}} de {{total}}",
+      "perfect": "¡10 de 10! +{{n}} XP de bonificación",
+      "xp": "XP ganada: {{n}}",
+      "again": "Jugar de nuevo",
+      "back": "Volver al Entrenamiento"
+    }
   },
   "menu": {
     "profile": "Perfil",

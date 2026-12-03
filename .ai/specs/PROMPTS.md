@@ -123,7 +123,7 @@ Spec: gamificacao.md → Goal 6 and export/import in "Storage". Badges list in P
 Commit: "feat: adiciona conquistas e exportacao de progresso".
 ```
 
-## 15 · Treino: hub + Contar shanten
+## ✅ 15 · Treino: hub + Contar shanten
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-shanten.
 Spec: centro-treinamento.md → Goal 1 and "Contar shanten" row of Goal 2. Treino hub with mode cards (others "em breve"), 10-question sessions, 3 difficulties, feedback card. XP per Goal 5.

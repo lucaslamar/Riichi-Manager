@@ -363,7 +363,89 @@
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",
     "quiz": "クイズ",
     "training": "トレーニング",
-    "soon": "近日公開"
+    "soon": "近日公開",
+    "trainingHelp": "向聴数や待ちなどの練習。"
+  },
+  "training": {
+    "title": "トレーニング",
+    "path": "おすすめの順番",
+    "minutes": "約{{n}}分",
+    "seeGuide": "ガイドで見る",
+    "seeGuideLabel": "ポケットガイドで{{name}}を見る",
+    "friend": "友だちに挑戦",
+    "friendHelp": "手牌を送って解いてもらおう。",
+    "difficulty": {
+      "label": "難易度",
+      "easy": "やさしい",
+      "medium": "ふつう",
+      "hard": "むずかしい"
+    },
+    "levels": {
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "上級"
+    },
+    "modes": {
+      "shanten": {
+        "name": "向聴数を数える",
+        "help": "聴牌まであとどれくらい？",
+        "question": "この手は何向聴？",
+        "hint": "聴牌は0：あと1枚で和了。"
+      },
+      "esperas": {
+        "name": "待ち",
+        "help": "手を完成させる牌をすべて見つけよう。"
+      },
+      "ukeire": {
+        "name": "有効牌",
+        "help": "聴牌に近づく牌はどれ？"
+      },
+      "descarte": {
+        "name": "最善の打牌",
+        "help": "手を一番早く進める牌を選ぼう。"
+      },
+      "descarteIishanten": {
+        "name": "一向聴の打牌",
+        "help": "どれを切っても一向聴。受け入れが最も広いのは？"
+      },
+      "yaku": {
+        "name": "役を見つける",
+        "help": "和了形の役をすべて選ぼう。"
+      },
+      "pontos": {
+        "name": "点数を計算",
+        "help": "翻、符、点数を答えよう。"
+      }
+    },
+    "forms": {
+      "normal": "4面子1雀頭",
+      "chiitoitsu": "七対子",
+      "kokushi": "国士無双"
+    },
+    "session": {
+      "progressLabel": "{{total}}問中{{n}}問目",
+      "options": "回答"
+    },
+    "feedback": {
+      "right": "正解！",
+      "wrong": "残念",
+      "xp": "+{{n}} XP",
+      "xpCap": "今日のトレーニングXPは上限に達しました",
+      "answer": "答え：{{answer}}",
+      "closest": "一番近い形：{{form}}",
+      "useful": "有効牌、合計{{tiles}}枚",
+      "waits": "待ち、合計{{tiles}}枚",
+      "remaining": "{{tile}}、残り{{n}}枚",
+      "next": "次へ",
+      "finish": "結果を見る"
+    },
+    "result": {
+      "score": "正解：{{total}}問中{{n}}問",
+      "perfect": "10問全問正解！ボーナス +{{n}} XP",
+      "xp": "獲得XP：{{n}}",
+      "again": "もう一度",
+      "back": "トレーニングに戻る"
+    }
   },
   "menu": {
     "profile": "プロフィール",

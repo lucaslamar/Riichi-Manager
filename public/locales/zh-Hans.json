@@ -363,7 +363,89 @@
     "tutorialHelp": "从零开始，一页一页学会打牌。",
     "quiz": "测验",
     "training": "训练",
-    "soon": "即将推出"
+    "soon": "即将推出",
+    "trainingHelp": "向听数、听牌等练习。"
+  },
+  "training": {
+    "title": "训练",
+    "path": "推荐顺序",
+    "minutes": "约{{n}}分钟",
+    "seeGuide": "在指南中查看",
+    "seeGuideLabel": "在口袋指南中查看{{name}}",
+    "friend": "挑战好友",
+    "friendHelp": "发一手牌让别人来解。",
+    "difficulty": {
+      "label": "难度",
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "levels": {
+      "beginner": "入门",
+      "intermediate": "中级",
+      "advanced": "高级"
+    },
+    "modes": {
+      "shanten": {
+        "name": "数向听",
+        "help": "这手牌离听牌还有多远？",
+        "question": "这手牌是几向听？",
+        "hint": "听牌是0：再来一张就和牌。"
+      },
+      "esperas": {
+        "name": "听牌",
+        "help": "找出所有能让这手牌和牌的牌。"
+      },
+      "ukeire": {
+        "name": "有效牌",
+        "help": "哪些牌能让这手牌更接近听牌？"
+      },
+      "descarte": {
+        "name": "最佳打牌",
+        "help": "选出最能加快这手牌的那张。"
+      },
+      "descarteIishanten": {
+        "name": "一向听打牌",
+        "help": "打哪张都还是一向听。哪张进张最多？"
+      },
+      "yaku": {
+        "name": "认出役",
+        "help": "选出和牌中的所有役。"
+      },
+      "pontos": {
+        "name": "计算点数",
+        "help": "说出这手牌的番、符和点数。"
+      }
+    },
+    "forms": {
+      "normal": "4组面子加1对雀头",
+      "chiitoitsu": "七对子",
+      "kokushi": "国士无双"
+    },
+    "session": {
+      "progressLabel": "第{{n}}题，共{{total}}题",
+      "options": "答案"
+    },
+    "feedback": {
+      "right": "答对了！",
+      "wrong": "这次没答对",
+      "xp": "+{{n}} XP",
+      "xpCap": "今天的训练 XP 已达上限",
+      "answer": "答案：{{answer}}",
+      "closest": "最接近的牌型：{{form}}",
+      "useful": "有效牌，共{{tiles}}张",
+      "waits": "听牌，共{{tiles}}张",
+      "remaining": "{{tile}}，剩{{n}}张",
+      "next": "下一题",
+      "finish": "查看结果"
+    },
+    "result": {
+      "score": "答对：{{n}}/{{total}}",
+      "perfect": "10题全对！奖励 +{{n}} XP",
+      "xp": "获得 XP：{{n}}",
+      "again": "再来一次",
+      "back": "返回训练"
+    }
   },
   "menu": {
     "profile": "个人",

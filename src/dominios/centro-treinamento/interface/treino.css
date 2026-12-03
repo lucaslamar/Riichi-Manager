@@ -1,0 +1,419 @@
+/*
+ * Treino (Aprender → Treino): a trilha de modos e a tela da sessão. Usa a largura
+ * e o respiro do hub da Partida (.ptd-inicio, partida.css) e só os tokens de cor.
+ */
+
+.treino {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* ─── Dificuldade ─────────────────────────────────────────────────────────── */
+
+.treino-dificuldade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+
+.treino-dificuldade > span {
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.treino-segmentado {
+  display: flex;
+  flex: 1;
+  min-width: 240px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--superficie);
+}
+
+.treino-segmentado button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: var(--texto-principal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.treino-segmentado button + button {
+  border-left: 1px solid var(--linha-divisoria);
+}
+
+.treino-segmentado button.ativo {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+/* ─── Trilha de modos ─────────────────────────────────────────────────────── */
+
+.treino-subtitulo {
+  margin: 4px 0 -4px;
+  font-size: 1rem;
+}
+
+.treino-modos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-modo {
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 12px;
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.treino-modo-abrir {
+  display: grid;
+  grid-template-columns: 22px 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px 8px;
+  border: none;
+  background: transparent;
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.treino-modo-abrir:disabled {
+  cursor: default;
+}
+
+.treino-modo.em-breve .treino-modo-abrir > :not(.treino-modo-texto),
+.treino-modo.em-breve .treino-modo-texto > strong,
+.treino-modo.em-breve .treino-modo-texto > span:not(.treino-modo-chips) {
+  opacity: 0.55;
+}
+
+.treino-modo-numero {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--info-fundo);
+  color: var(--info-texto);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.treino-modo-icone {
+  color: var(--primario);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.treino-modo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.treino-modo-texto > span {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+.treino-modo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.treino-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.treino-modo-seta {
+  color: var(--texto-apoio);
+}
+
+.treino-modo-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 0 14px 8px 74px;
+}
+
+.treino-modo-rodape .fileira-pedras {
+  margin: 0;
+}
+
+.treino-modo-rodape .yaku-tile {
+  --yaku-pedra: 20px;
+}
+
+.treino-ver-guia {
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--primario);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Desafiar um amigo: sem número na trilha, o ícone ocupa o começo. */
+.treino-modo-abrir.treino-amigo {
+  grid-template-columns: 28px minmax(0, 1fr);
+  padding-bottom: 12px;
+}
+
+/* O Guia aberto pelo "Ver no Guia" para o bloco abaixo das abas presas no topo. */
+.yaku-modal .glossario-bloco[data-secao] {
+  scroll-margin-top: 72px;
+}
+
+/* ─── Sessão ──────────────────────────────────────────────────────────────── */
+
+.treino-progresso {
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.treino-pergunta .fileira-pedras {
+  margin-bottom: 0;
+}
+
+.treino-enunciado {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+}
+
+.treino-enunciado:focus {
+  outline: none;
+}
+
+.treino-dica {
+  margin: 4px 0 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.treino-opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.treino-opcao {
+  min-height: 48px;
+  padding: 0 8px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.treino-opcao:disabled {
+  cursor: default;
+}
+
+.treino-opcao.certa {
+  border: 2px solid var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-opcao.errada {
+  border: 2px solid var(--texto-erro);
+  color: var(--texto-erro);
+}
+
+/* ─── Correção ────────────────────────────────────────────────────────────── */
+
+.treino-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--linha-divisoria);
+  border-left: 4px solid var(--texto-positivo);
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.treino-feedback.errada {
+  border-left-color: var(--texto-erro);
+}
+
+.treino-feedback p {
+  margin: 0;
+}
+
+.treino-feedback-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.treino-feedback-topo h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.treino-feedback-topo h3:focus {
+  outline: none;
+}
+
+.treino-feedback.certa .treino-feedback-topo i {
+  color: var(--texto-positivo);
+}
+
+.treino-feedback.errada .treino-feedback-topo i {
+  color: var(--texto-erro);
+}
+
+.treino-xp {
+  color: var(--primario);
+  font-weight: 800;
+}
+
+.treino-feedback-rotulo {
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.treino-uteis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-uteis li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.treino-uteis .yaku-tile {
+  --yaku-pedra: 28px;
+}
+
+.treino-botao-principal,
+.treino-botao-secundario {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.treino-botao-principal {
+  border: none;
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+.treino-botao-secundario {
+  border: 1px solid var(--linha-divisoria);
+  background: var(--superficie);
+  color: var(--texto-principal);
+}
+
+/* ─── Resultado ───────────────────────────────────────────────────────────── */
+
+.treino-resultado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 14px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 12px;
+  background: var(--superficie);
+  text-align: center;
+}
+
+.treino-resultado h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.treino-resultado h2:focus {
+  outline: none;
+}
+
+.treino-resultado p {
+  margin: 0;
+}
+
+.treino-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-marcas li {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--sobre-primario);
+  font-size: 0.8rem;
+}
+
+.treino-marcas li.certa {
+  background: var(--texto-positivo);
+}
+
+.treino-marcas li.errada {
+  background: var(--texto-erro);
+}
+
+.treino-resultado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.treino-resultado-acoes button {
+  flex: 1 1 160px;
+}

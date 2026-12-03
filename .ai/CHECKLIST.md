@@ -43,3 +43,9 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Não regressão da Calculadora de Mão: `npm run test:furiten`, `test:batida`, `test:yakus-locais` e `test:chiitoitsu-quatro`, e no navegador o fluxo completo (Ron/Tsumo, dora, riichi, Finalizar mão). O selo Sai substitui o da Compra quando a recomendada é a própria compra. Com mão completa nada do analisador aparece. Com 13 pedras aparece só a linha de shanten.
 - Pedras no texto: `npm run test:notacao` confere os tokens e as mãos do `quiz-riichi.json`.
 - Ao mexer no ranking, meça o tempo: a primeira análise do dia é a mais lenta (cache vazio).
+
+## Treino
+
+- `npm run test:treino`: geradores com semente (mãos válidas, resposta igual ao motor, faixa da dificuldade, sem mão repetida na sessão) e XP (2 × dificuldade, uma vez por acerto, 150 por dia, +10 no 10 de 10). Modo novo: some o gerador ao teste com as mesmas checagens.
+- No navegador (celular de 320 e 375px): Aprender → Treino abre a trilha, a dificuldade troca, o modo pronto abre a sessão e os outros não. Responder mostra a correção com o XP, Próxima avança e a 10ª leva ao resultado. O XP entra no Perfil e para no limite do dia. "Ver no Guia" abre o Guia de bolso no bloco Esperas. A seta e o deslize voltam um nível. No modo Chinês, o cartão Treino continua "Em breve".
+- Não regressão do progresso: o Treino só escreve XP pelo `ganharXp`, sem chave própria no localStorage.

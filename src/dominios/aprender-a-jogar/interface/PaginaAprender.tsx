@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
+import PaginaTreino from '@/dominios/centro-treinamento/interface/PaginaTreino'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
 
@@ -14,10 +17,16 @@ interface EntradaHub {
 
 /**
  * Aprender em cartões, no formato do hub da Partida: o Tutorial abre o livro por
- * cima da tela. Quiz e Treino ainda não existem e ficam desativados com "Em breve".
+ * cima da tela e o Treino abre a trilha de modos no lugar do hub. O Quiz ainda não
+ * existe e fica desativado com "Em breve", como o Treino no modo Chinês (o treino é
+ * das regras do Riichi).
  */
 export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
   const { t } = useI18n()
+  const { isChines } = useModoJogo()
+  const [treinoAberto, setTreinoAberto] = useState(false)
+
+  if (treinoAberto && !isChines) return <PaginaTreino aoVoltar={() => setTreinoAberto(false)} />
 
   const entradas: EntradaHub[] = [
     {
@@ -28,7 +37,13 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
       aoTocar: aoAbrirTutorial,
     },
     { chave: 'quiz', icone: 'fa-circle-question', titulo: t('learnHub.quiz'), texto: t('learnHub.soon') },
-    { chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') },
+    {
+      chave: 'treino',
+      icone: 'fa-bullseye',
+      titulo: t('learnHub.training'),
+      texto: isChines ? t('learnHub.soon') : t('learnHub.trainingHelp'),
+      aoTocar: isChines ? undefined : () => setTreinoAberto(true),
+    },
   ]
 
   return (

@@ -363,7 +363,89 @@
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",
     "quiz": "퀴즈",
     "training": "훈련",
-    "soon": "곧 제공"
+    "soon": "곧 제공",
+    "trainingHelp": "향청수, 대기 등 연습."
+  },
+  "training": {
+    "title": "훈련",
+    "path": "추천 순서",
+    "minutes": "약 {{n}}분",
+    "seeGuide": "가이드에서 보기",
+    "seeGuideLabel": "포켓 가이드에서 {{name}} 보기",
+    "friend": "친구에게 도전",
+    "friendHelp": "손패를 보내 친구가 풀게 해 보세요.",
+    "difficulty": {
+      "label": "난이도",
+      "easy": "쉬움",
+      "medium": "보통",
+      "hard": "어려움"
+    },
+    "levels": {
+      "beginner": "초급",
+      "intermediate": "중급",
+      "advanced": "고급"
+    },
+    "modes": {
+      "shanten": {
+        "name": "향청수 세기",
+        "help": "텐파이까지 얼마나 남았을까요?",
+        "question": "이 손패는 몇 향청일까요?",
+        "hint": "텐파이는 0: 한 장만 더 있으면 화료."
+      },
+      "esperas": {
+        "name": "대기",
+        "help": "손패를 완성하는 패를 모두 찾으세요."
+      },
+      "ukeire": {
+        "name": "유효패",
+        "help": "텐파이에 가까워지는 패는 무엇일까요?"
+      },
+      "descarte": {
+        "name": "최선의 버림패",
+        "help": "손패를 가장 빠르게 하는 패를 고르세요."
+      },
+      "descarteIishanten": {
+        "name": "1향청 버림패",
+        "help": "무엇을 버려도 1향청. 가장 넓게 받는 것은?"
+      },
+      "yaku": {
+        "name": "역 찾기",
+        "help": "완성된 손패의 역을 모두 고르세요."
+      },
+      "pontos": {
+        "name": "점수 계산",
+        "help": "판, 부, 점수를 맞혀 보세요."
+      }
+    },
+    "forms": {
+      "normal": "4몸통 1머리",
+      "chiitoitsu": "치또이쯔",
+      "kokushi": "국사무쌍"
+    },
+    "session": {
+      "progressLabel": "{{total}}문제 중 {{n}}번째",
+      "options": "답"
+    },
+    "feedback": {
+      "right": "정답!",
+      "wrong": "아쉬워요",
+      "xp": "+{{n}} XP",
+      "xpCap": "오늘의 훈련 XP 한도에 도달했어요",
+      "answer": "정답: {{answer}}",
+      "closest": "가장 가까운 형태: {{form}}",
+      "useful": "유효패, 총 {{tiles}}장",
+      "waits": "대기, 총 {{tiles}}장",
+      "remaining": "{{tile}}, {{n}}장 남음",
+      "next": "다음",
+      "finish": "결과 보기"
+    },
+    "result": {
+      "score": "정답: {{total}}문제 중 {{n}}개",
+      "perfect": "10문제 모두 정답! 보너스 +{{n}} XP",
+      "xp": "획득 XP: {{n}}",
+      "again": "다시 하기",
+      "back": "훈련으로 돌아가기"
+    }
   },
   "menu": {
     "profile": "프로필",

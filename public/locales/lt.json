@@ -363,7 +363,89 @@
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
     "quiz": "Viktorina",
     "training": "Treniruotė",
-    "soon": "Netrukus"
+    "soon": "Netrukus",
+    "trainingHelp": "Pratimai: shanten, laukimai ir kt."
+  },
+  "training": {
+    "title": "Treniruotė",
+    "path": "Siūlomas kelias",
+    "minutes": "~{{n}} min.",
+    "seeGuide": "Žiūrėti gide",
+    "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
+    "friend": "Mesti iššūkį draugui",
+    "friendHelp": "Nusiųskite ranką, kad kas nors ją išspręstų.",
+    "difficulty": {
+      "label": "Sunkumas",
+      "easy": "Lengva",
+      "medium": "Vidutinė",
+      "hard": "Sunki"
+    },
+    "levels": {
+      "beginner": "Pradedantiesiems",
+      "intermediate": "Vidutinis",
+      "advanced": "Pažengusiems"
+    },
+    "modes": {
+      "shanten": {
+        "name": "Skaičiuokite shanten",
+        "help": "Kiek rankai trūksta iki tenpai?",
+        "question": "Kiek shanten turi ši ranka?",
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio."
+      },
+      "esperas": {
+        "name": "Laukimai",
+        "help": "Raskite visus akmenėlius, kurie užbaigia ranką."
+      },
+      "ukeire": {
+        "name": "Naudingi akmenėliai",
+        "help": "Kurie akmenėliai priartina ranką prie tenpai?"
+      },
+      "descarte": {
+        "name": "Geriausias išmetimas",
+        "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką."
+      },
+      "descarteIishanten": {
+        "name": "Išmetimas iishanten",
+        "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?"
+      },
+      "yaku": {
+        "name": "Atpažinkite Yaku",
+        "help": "Pažymėkite visus baigtos rankos Yaku."
+      },
+      "pontos": {
+        "name": "Skaičiuokite taškus",
+        "help": "Pasakykite rankos han, fu ir taškus."
+      }
+    },
+    "forms": {
+      "normal": "4 grupės ir pora",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "progressLabel": "Klausimas {{n}} iš {{total}}",
+      "options": "Atsakymai"
+    },
+    "feedback": {
+      "right": "Teisingai!",
+      "wrong": "Šį kartą ne",
+      "xp": "+{{n}} XP",
+      "xpCap": "Šiandienos treniruotės XP riba pasiekta",
+      "answer": "Atsakymas: {{answer}}",
+      "closest": "Artimiausia forma: {{form}}",
+      "useful": "Naudingi akmenėliai, iš viso {{tiles}}",
+      "waits": "Laukimai, iš viso {{tiles}}",
+      "remaining": "{{tile}}, liko {{n}}",
+      "next": "Kitas",
+      "finish": "Rezultatas"
+    },
+    "result": {
+      "score": "Teisingi: {{n}} iš {{total}}",
+      "perfect": "10 iš 10! +{{n}} premijos XP",
+      "xp": "Gauta XP: {{n}}",
+      "again": "Žaisti dar kartą",
+      "back": "Atgal į treniruotę"
+    }
   },
   "menu": {
     "profile": "Profilis",

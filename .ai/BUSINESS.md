@@ -255,7 +255,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 
 - A Calculadora de Mão é sempre a tela de abertura, mesmo sendo o 3º item da barra, ao abrir o app e o PWA. O app não lembra a última aba.
 - O Centerpiece saiu da barra e fica no Mais, com a mesma tela.
-- Aprender é um hub (8.5.0, spec gamificacao.md Goal 1): Tutorial, Quiz e Treino. O Tutorial é o livro de sempre, nunca travado por resultado de quiz. Quiz e Treino aparecem como "Em breve" até existirem.
+- Aprender é um hub (8.5.0, spec gamificacao.md Goal 1): Tutorial, Quiz e Treino. O Tutorial é o livro de sempre, nunca travado por resultado de quiz. O Quiz aparece como "Em breve" até existir. O Treino existe desde a 8.7.0 (ver "Treino"), e no modo Chinês continua "Em breve".
 - O Tutorial não tem quiz (decisão do usuário em 03/12/2026, que troca a de 02/12): o livro é só de leitura, e o módulo conclui ao chegar na sua última página. As perguntas que ficavam no fim dos módulos e no meio da página de kuikae, do Riichi e do MCR, continuam guardadas no conteúdo para entrar no banco do Quiz, que é uma tela à parte. Quem tinha parado numa tela de quiz volta na tela depois daquele módulo.
 
 ## Perfil do jogador (spec gamificacao.md Goal 2, 8.6.0)
@@ -276,6 +276,17 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Quiz novo (passos 08 a 10), Treino, Desafio do dia e Mãos salvas entram como fontes novas, com os valores da spec (acerto 10 × dificuldade, repetição 2, revisar erro 5, estrelas 10/20/30, Teste Geral 100).
 - Subir de rank mostra "Você subiu para Adepto 1!". O XP retroativo não mostra.
 - Rank e XP ficam no topo do Perfil, não na tela Estatísticas, que é das partidas (decisão do usuário em 03/12/2026).
+
+## Treino (spec centro-treinamento.md Goals 1, 2 e 5, 8.7.0)
+
+- O Treino abre pelo cartão do hub do Aprender. É a trilha sugerida com os 7 modos da spec, na ordem: Contar shanten, Esperas, Pedras úteis, Melhor descarte, Descarte iishanten, Reconhecer Yaku e Calcular pontos. Cada cartão diz o nível do modo (Iniciante, Intermediário ou Avançado) e o tempo de uma sessão. Os modos que ainda não existem e o Desafiar um amigo aparecem como "Em breve". Só no modo Riichi: o treino usa as formas do Riichi (padrão, Chiitoitsu e Kokushi), e no modo Chinês o cartão Treino continua "Em breve".
+- A dificuldade (Fácil, Médio ou Difícil) é escolhida na trilha e vale para a sessão que abrir. Não fica salva: volta para Fácil ao sair do Aprender.
+- Sessão de 10 perguntas, sem repetir mão, geradas na hora com a mesma construção do `scripts/gerar_desafios.py` (mão completa, tira e põe pedras). Sair no meio descarta a sessão, e o XP dos acertos já ficou no perfil.
+- Contar shanten: 13 pedras de mão fechada, resposta de 0 (Tenpai) a 4. O shanten conta Chiitoitsu e Kokushi. Fácil pede mãos de 0 ou 1 shanten, Médio de 1 ou 2 e Difícil de 2 ou 3, como no banco de desafios.
+- Depois de cada resposta, a correção mostra certo ou errado, o XP ganho, a resposta certa, a forma mais perto (4 grupos e um par, Chiitoitsu ou Kokushi) e as pedras úteis com quantas restam de cada (4 menos as da mão). Em tenpai, as pedras úteis são as esperas.
+- XP: 2 × dificuldade por acerto, no máximo 150 XP por dia somando todos os modos, e +10 na sessão com 10 acertos (fora desse limite, como está na tabela da spec). Cada acerto é um evento com o id da sessão e o número da pergunta. Acerto que passa do limite do dia mostra "Limite de XP do Treino de hoje atingido".
+- Ainda sem contadores por modo (`riichi-treino-v1` da spec): entram quando houver taxa de acerto por modo ou conquistas do Treino. Até lá, os acertos não ficam contados por modo.
+- O "Analisar mão" da correção fica para o passo do Melhor descarte (18), onde a mão tem 14 pedras. O analisador de descarte é da mão de 14.
 
 ## Conquistas e arquivo de progresso (spec gamificacao.md Goal 6 e "Storage", 8.6.0)
 

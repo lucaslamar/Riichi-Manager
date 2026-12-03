@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## Não lançado
+
+### Adicionado
+
+- **Treino**: no Aprender, o cartão Treino agora abre uma trilha de exercícios. O primeiro é Contar shanten: aparece uma mão de 13 pedras e você diz quantos shanten ela tem, de Tenpai a 4. São 10 perguntas por vez, em Fácil, Médio ou Difícil. Depois de cada resposta, o app mostra a resposta certa, a forma mais perto e as pedras úteis com quantas restam. Cada acerto vale 2 XP por nível de dificuldade, até 150 XP por dia, e acertar as 10 dá mais 10 XP. Os outros modos aparecem como "Em breve", e o "Ver no Guia" abre o Guia de bolso nas formas de espera.
+
 ## 8.6.0 - 2026-12-03
 
 ### Adicionado

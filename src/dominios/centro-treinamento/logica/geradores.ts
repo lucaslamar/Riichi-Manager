@@ -1,0 +1,143 @@
+import { TOTAL_TIPOS } from '@/dominios/analisador-descarte/logica/pedras'
+import {
+  shantenChiitoitsu,
+  shantenContagem,
+  shantenKokushi,
+  shantenPadrao,
+} from '@/dominios/analisador-descarte/logica/shanten'
+import type { Dificuldade, FormaMaisProxima, PerguntaShanten } from './tipos'
+
+/**
+ * Mãos do Treino, montadas na hora com a mesma construção do
+ * `scripts/gerar_desafios.py` (mão completa, depois tira e põe pedras). O
+ * sorteio vem de `aleatorio`, `Math.random` por padrão (os testes passam outro).
+ */
+export type Aleatorio = () => number
+
+const HONRAS = 27
+const NAIPES = 'mpsz'
+
+const sortearAte = (aleatorio: Aleatorio, limite: number) => Math.floor(aleatorio() * limite)
+const sortearDe = <T>(aleatorio: Aleatorio, lista: readonly T[]) => lista[sortearAte(aleatorio, lista.length)]
+
+/** Um grupo (sequência ou trinca) que ainda cabe na mão, ou null depois de 50 tentativas. */
+function sortearGrupo(aleatorio: Aleatorio, contagem: number[], naipes: number[], honras: boolean): number[] | null {
+  for (let tentativa = 0; tentativa < 50; tentativa++) {
+    if (honras && aleatorio() < 0.18) {
+      const honra = HONRAS + sortearAte(aleatorio, 7)
+      if (contagem[honra] <= 1) return [honra, honra, honra]
+      continue
+    }
+    const base = 9 * sortearDe(aleatorio, naipes)
+    let grupo: number[]
+    if (aleatorio() < 0.7) {
+      const inicio = base + sortearAte(aleatorio, 7)
+      grupo = [inicio, inicio + 1, inicio + 2]
+    } else {
+      const pedra = base + sortearAte(aleatorio, 9)
+      grupo = [pedra, pedra, pedra]
+    }
+    const cabe = grupo.every((pedra) => contagem[pedra] + grupo.filter((outra) => outra === pedra).length <= 4)
+    if (cabe) return grupo
+  }
+  return null
+}
+
+/** Naipes da mão pela dificuldade: um naipe só fica mais difícil de ler. */
+function naipesDaMao(aleatorio: Aleatorio, dificuldade: Dificuldade): { naipes: number[]; honras: boolean } {
+  if (dificuldade === 3 && aleatorio() < 0.6) return { naipes: [sortearAte(aleatorio, 3)], honras: aleatorio() < 0.3 }
+  if (dificuldade === 2) {
+    const fora = sortearAte(aleatorio, 3)
+    return { naipes: [0, 1, 2].filter((naipe) => naipe !== fora), honras: aleatorio() < 0.5 }
+  }
+  return { naipes: [0, 1, 2], honras: true }
+}
+
+/** Mão completa de 14 pedras (4 grupos e um par), em contagem de 34 posições. */
+export function maoCompleta(aleatorio: Aleatorio, dificuldade: Dificuldade): number[] {
+  for (;;) {
+    const { naipes, honras } = naipesDaMao(aleatorio, dificuldade)
+    const contagem = new Array<number>(TOTAL_TIPOS).fill(0)
+    let montou = true
+    for (let grupo = 0; grupo < 4 && montou; grupo++) {
+      const pedras = sortearGrupo(aleatorio, contagem, naipes, honras)
+      if (!pedras) montou = false
+      else for (const pedra of pedras) contagem[pedra]++
+    }
+    if (!montou) continue
+    const pares = contagem
+      .map((_, pedra) => pedra)
+      .filter(
+        (pedra) =>
+          contagem[pedra] <= 2 && (naipes.includes(Math.floor(pedra / 9)) || (honras && pedra >= HONRAS)),
+      )
+    if (pares.length === 0) continue
+    contagem[sortearDe(aleatorio, pares)] += 2
+    return contagem
+  }
+}
+
+function tirarPedras(aleatorio: Aleatorio, contagem: number[], quantas: number) {
+  for (let vez = 0; vez < quantas; vez++) {
+    const pedras = contagem.flatMap((quantidade, pedra) => Array<number>(quantidade).fill(pedra))
+    contagem[sortearDe(aleatorio, pedras)]--
+  }
+}
+
+function porPedras(aleatorio: Aleatorio, contagem: number[], quantas: number) {
+  for (let vez = 0; vez < quantas; vez++) {
+    for (;;) {
+      const pedra = sortearAte(aleatorio, TOTAL_TIPOS)
+      if (contagem[pedra] < 4) {
+        contagem[pedra]++
+        break
+      }
+    }
+  }
+}
+
+/** Contagem em notação compacta, por naipe ("77888m12334s666z"). */
+export function contagemEmMpsz(contagem: number[]): string {
+  return [...NAIPES]
+    .map((naipe, posicao) => {
+      const numeros = contagem
+        .slice(posicao * 9, posicao * 9 + 9)
+        .flatMap((quantidade, indice) => Array<string>(quantidade).fill(String(indice + 1)))
+        .join('')
+      return numeros ? `${numeros}${naipe}` : ''
+    })
+    .join('')
+}
+
+/** A forma (padrão, Chiitoitsu ou Kokushi) que está mais perto de completar. */
+export function formaMaisProxima(contagem: number[]): FormaMaisProxima {
+  const padrao = shantenPadrao(contagem, 0)
+  const chiitoitsu = shantenChiitoitsu(contagem)
+  const kokushi = shantenKokushi(contagem)
+  if (kokushi < padrao && kokushi < chiitoitsu) return 'kokushi'
+  if (chiitoitsu < padrao) return 'chiitoitsu'
+  return 'normal'
+}
+
+/** Shanten que cada dificuldade pede (o mesmo do banco de desafios). */
+const SHANTEN_DA_DIFICULDADE: Record<Dificuldade, number[]> = { 1: [0, 1], 2: [1, 2], 3: [2, 3] }
+
+/** Contar shanten: 13 pedras com 0 a 3 de shanten, conforme a dificuldade. */
+export function gerarShanten(dificuldade: Dificuldade, aleatorio: Aleatorio = Math.random): PerguntaShanten {
+  const aceitos = SHANTEN_DA_DIFICULDADE[dificuldade]
+  for (;;) {
+    const contagem = maoCompleta(aleatorio, Math.max(1, dificuldade - 1) as Dificuldade)
+    const trocas = 1 + sortearAte(aleatorio, 4)
+    tirarPedras(aleatorio, contagem, trocas + 1)
+    porPedras(aleatorio, contagem, trocas)
+    const shanten = shantenContagem(contagem, 0)
+    if (!aceitos.includes(shanten)) continue
+    return {
+      tipo: 'shanten',
+      dificuldade,
+      mao: contagemEmMpsz(contagem),
+      resposta: shanten,
+      forma: formaMaisProxima(contagem),
+    }
+  }
+}

@@ -363,7 +363,89 @@
     "tutorialHelp": "Learn to play from scratch, page by page.",
     "quiz": "Quiz",
     "training": "Training",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "trainingHelp": "Drills for shanten, waits and more."
+  },
+  "training": {
+    "title": "Training",
+    "path": "Suggested path",
+    "minutes": "~{{n}} min",
+    "seeGuide": "See in Guide",
+    "seeGuideLabel": "See {{name}} in the Pocket Guide",
+    "friend": "Challenge a friend",
+    "friendHelp": "Send a hand for someone to solve.",
+    "difficulty": {
+      "label": "Difficulty",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "modes": {
+      "shanten": {
+        "name": "Count shanten",
+        "help": "How far is the hand from tenpai?",
+        "question": "What is this hand's shanten?",
+        "hint": "Tenpai is 0: one tile away from winning."
+      },
+      "esperas": {
+        "name": "Waits",
+        "help": "Find every tile that completes the hand."
+      },
+      "ukeire": {
+        "name": "Useful tiles",
+        "help": "Which tiles bring the hand closer to tenpai?"
+      },
+      "descarte": {
+        "name": "Best discard",
+        "help": "Pick the tile that speeds up the hand the most."
+      },
+      "descarteIishanten": {
+        "name": "1-shanten discard",
+        "help": "Every discard keeps 1-shanten. Which accepts the most tiles?"
+      },
+      "yaku": {
+        "name": "Spot the Yaku",
+        "help": "Mark every Yaku in the finished hand."
+      },
+      "pontos": {
+        "name": "Count points",
+        "help": "Tell the han, fu and points of the hand."
+      }
+    },
+    "forms": {
+      "normal": "4 groups and a pair",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "progressLabel": "Question {{n}} of {{total}}",
+      "options": "Answers"
+    },
+    "feedback": {
+      "right": "Correct!",
+      "wrong": "Not this time",
+      "xp": "+{{n}} XP",
+      "xpCap": "Today's Training XP limit reached",
+      "answer": "Answer: {{answer}}",
+      "closest": "Closest shape: {{form}}",
+      "useful": "Useful tiles, {{tiles}} in total",
+      "waits": "Waits, {{tiles}} in total",
+      "remaining": "{{tile}}, {{n}} left",
+      "next": "Next",
+      "finish": "See result"
+    },
+    "result": {
+      "score": "Correct: {{n}} of {{total}}",
+      "perfect": "10 out of 10! +{{n}} bonus XP",
+      "xp": "XP earned: {{n}}",
+      "again": "Play again",
+      "back": "Back to Training"
+    }
   },
   "menu": {
     "profile": "Profile",
