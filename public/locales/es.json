@@ -400,6 +400,8 @@
       "ukeire": {
         "name": "Fichas útiles",
         "help": "¿Qué fichas acercan la mano al tenpai?",
+        "question": "¿Qué fichas acercan esta mano al tenpai?",
+        "hint": "La mano está en 1-shanten. Marca todas las fichas útiles y confirma.",
         "why": "Dos manos con el mismo shanten pueden avanzar a ritmos muy distintos. Contar las fichas útiles muestra qué forma recibe más robos y llega antes al tenpai."
       },
       "descarte": {
@@ -444,6 +446,7 @@
       "remaining": "{{tile}}, quedan {{n}}",
       "next": "Siguiente",
       "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano.",
+      "keyboardLegendUseful": "En el teclado, ✓ verde son las fichas útiles que marcaste, + son las que faltaron y ✗ rojo las que no ayudan a la mano.",
       "streakBonus": "¡+{{xp}} XP por {{n}} aciertos seguidos!"
     },
     "settings": {

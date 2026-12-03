@@ -15,10 +15,13 @@ import {
   contagemEmMpsz,
   dificuldadeDasEsperas,
   dificuldadeDoShanten,
+  dificuldadeDoUkeire,
   formaMaisProxima,
   gerarEsperas,
   gerarShanten,
+  gerarUkeire,
   maoCompleta,
+  ukeireDaMao,
   type Aleatorio,
 } from '../src/dominios/centro-treinamento/logica/geradores'
 import {
@@ -109,11 +112,11 @@ teste('mesma semente, mesmas perguntas', () => {
   assert.deepEqual(gerarShanten(comSemente(7)), gerarShanten(comSemente(7)))
 })
 
-teste('pedras dos ajustes: sem honras, só man e pin e um naipe só, nos dois modos', () => {
+teste('pedras dos ajustes: sem honras, só man e pin e um naipe só, nos três modos', () => {
   const aleatorio = comSemente(11)
   for (const pedras of PEDRAS_TREINO) {
     for (let vez = 0; vez < 120; vez++) {
-      for (const pergunta of [gerarShanten(aleatorio, pedras), gerarEsperas(aleatorio, pedras)]) {
+      for (const pergunta of [gerarShanten(aleatorio, pedras), gerarEsperas(aleatorio, pedras), gerarUkeire(aleatorio, pedras)]) {
         pedrasValidas(pergunta.mao, 13)
         const contagem = contarPedras(parseMao(pergunta.mao))
         assert.ok(cabeNasPedras(contagem, pedras), `${pergunta.mao} não cabe em ${pedras}`)
@@ -126,7 +129,7 @@ teste('pedras dos ajustes: sem honras, só man e pin e um naipe só, nos dois mo
 })
 
 teste('base: 100 mãos por modo, sem repetir, respostas do motor e todas as pedras dos ajustes', () => {
-  for (const modo of ['shanten', 'esperas'] as ModoComPerguntas[]) {
+  for (const modo of ['shanten', 'esperas', 'ukeire'] as ModoComPerguntas[]) {
     const base = BASE[modo] as MaoBase[]
     assert.equal(base.length, 100)
     assert.equal(new Set(base.map(({ mao }) => mao)).size, 100, `${modo} repete mão`)
@@ -135,9 +138,12 @@ teste('base: 100 mãos por modo, sem repetir, respostas do motor e todas as pedr
       const pergunta = perguntaDaMao(modo, item)
       const contagem = contarPedras(parseMao(item.mao))
       if (pergunta.tipo === 'shanten') assert.ok(pergunta.resposta >= 0 && pergunta.resposta <= 4, item.mao)
-      else {
+      else if (pergunta.tipo === 'esperas') {
         assert.ok(pergunta.resposta.length >= 1, item.mao)
         assert.equal(pergunta.dificuldade, dificuldadeDasEsperas(pergunta.resposta.length, contagem), item.mao)
+      } else {
+        assert.equal(shantenContagem(contagem, 0), 1, item.mao)
+        assert.ok(pergunta.resposta.length >= 1, item.mao)
       }
     }
     for (const pedras of PEDRAS_TREINO) {
@@ -207,6 +213,29 @@ teste('esperas: 13 pedras em tenpai, misturando 1, 2 e 3 a 9 esperas', () => {
   assert.deepEqual([...faixas].sort(), [1, 2, 3], 'uma, duas e três ou mais esperas aparecem')
 })
 
+teste('pedras úteis: 13 pedras em 1-shanten, conjunto e total iguais ao motor e às pedras úteis da correção', () => {
+  const aleatorio = comSemente(17)
+  const faixas = new Set<number>()
+  for (let vez = 0; vez < 300; vez++) {
+    const pergunta = gerarUkeire(aleatorio)
+    pedrasValidas(pergunta.mao, 13)
+    const contagem = contarPedras(parseMao(pergunta.mao))
+    assert.equal(shantenContagem(contagem, 0), 1)
+    const uteis = pedrasUteis(pergunta.mao)
+    assert.deepEqual(pergunta.resposta, uteis.map(({ pedra }) => pedra), pergunta.mao)
+    assert.equal(pergunta.total, uteis.reduce((soma, { restantes }) => soma + restantes, 0))
+    assert.equal(pergunta.dificuldade, dificuldadeDoUkeire(pergunta.resposta.length))
+    faixas.add(dificuldadeDoUkeire(pergunta.resposta.length))
+  }
+  assert.deepEqual([...faixas].sort(), [1, 2, 3], 'poucas, algumas e muitas pedras úteis aparecem')
+  // 1567p45777s1333z do banco (20261201-04): 1p, 3s, 6s e 1z, 14 no total.
+  const banco = ukeireDaMao(contarPedras(parseMao('1567p45777s1333z')))
+  assert.deepEqual(banco, { pedras: ['1p', '3s', '6s', '1z'], total: 14 })
+  const pergunta = perguntaDaMao('ukeire', { mao: '1567p45777s1333z' })
+  assert.equal(acertou(pergunta, ['6s', '1z', '1p', '3s']), true)
+  assert.equal(acertou(pergunta, ['1p', '3s', '6s']), false, 'faltou uma')
+})
+
 teste('esperas: só o conjunto exato está certo, em qualquer ordem', () => {
   const pergunta = { tipo: 'esperas', dificuldade: 1, mao: '11123m456p789s55z', resposta: ['1m', '4m', '5z'] } as const
   const correta = { ...pergunta, resposta: [...pergunta.resposta] }
@@ -261,7 +290,7 @@ teste('modos: 7 e só os prontos abrem o treino', () => {
   assert.equal(MODOS_TREINO.length, 7)
   assert.deepEqual(
     MODOS_TREINO.filter(({ disponivel }) => disponivel).map(({ id }) => id),
-    ['shanten', 'esperas'],
+    ['shanten', 'esperas', 'ukeire'],
   )
 })
 

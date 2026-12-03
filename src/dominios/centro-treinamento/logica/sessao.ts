@@ -9,9 +9,12 @@ import {
   cabeNasPedras,
   dificuldadeDasEsperas,
   dificuldadeDoShanten,
+  dificuldadeDoUkeire,
   formaMaisProxima,
   gerarEsperas,
   gerarShanten,
+  gerarUkeire,
+  ukeireDaMao,
   type Aleatorio,
 } from './geradores'
 import type { AjustesTreino, Dificuldade, MaoBase, PedrasTreino, PerguntaTreino, RespostaTreino } from './tipos'
@@ -24,6 +27,7 @@ const GERADORES: Record<
 > = {
   shanten: gerarShanten,
   esperas: gerarEsperas,
+  ukeire: gerarUkeire,
 }
 
 /** Mãos guardadas no aparelho por modo. Passou disso, sai a mais antiga. */
@@ -39,6 +43,10 @@ export function perguntaDaMao(modo: ModoComPerguntas, { mao }: MaoBase): Pergunt
     const esperas = pedrasQueCompletam(contagem, 0)
     const dificuldade = dificuldadeDasEsperas(esperas.length, contagem)
     return { tipo: 'esperas', dificuldade, mao, resposta: esperas.map(codigoPedra) }
+  }
+  if (modo === 'ukeire') {
+    const { pedras, total } = ukeireDaMao(contagem)
+    return { tipo: 'ukeire', dificuldade: dificuldadeDoUkeire(pedras.length), mao, resposta: pedras, total }
   }
   const shanten = shantenContagem(contagem, 0)
   const dificuldade = dificuldadeDoShanten(shanten, contagem)
@@ -92,7 +100,9 @@ export function mesmoConjunto(primeiro: readonly string[], segundo: readonly str
 }
 
 export function acertou(pergunta: PerguntaTreino, resposta: RespostaTreino): boolean {
-  if (pergunta.tipo === 'esperas') return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta)
+  if (pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') {
+    return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta)
+  }
   return pergunta.resposta === resposta
 }
 

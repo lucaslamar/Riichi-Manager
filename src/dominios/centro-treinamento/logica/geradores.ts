@@ -6,7 +6,14 @@ import {
   shantenKokushi,
   shantenPadrao,
 } from '@/dominios/analisador-descarte/logica/shanten'
-import type { Dificuldade, FormaMaisProxima, PedrasTreino, PerguntaEsperas, PerguntaShanten } from './tipos'
+import type {
+  Dificuldade,
+  FormaMaisProxima,
+  PedrasTreino,
+  PerguntaEsperas,
+  PerguntaShanten,
+  PerguntaUkeire,
+} from './tipos'
 
 /**
  * Mãos do Treino, montadas na hora com a mesma construção do
@@ -249,6 +256,58 @@ export function gerarEsperas(aleatorio: Aleatorio = Math.random, pedras: PedrasT
       dificuldade: dificuldadeDasEsperas(esperas.length, contagem),
       mao: contagemEmMpsz(contagem),
       resposta: esperas.map(codigoPedra),
+    }
+  }
+}
+
+/** Pedras que baixam o shanten de 13 pedras e quantas restam de cada (4 menos as da mão), como o ukeire do motor.py. */
+export function ukeireDaMao(contagem: number[]): { pedras: string[]; total: number } {
+  const shanten = shantenContagem(contagem, 0)
+  const pedras: string[] = []
+  let total = 0
+  for (let pedra = 0; pedra < TOTAL_TIPOS; pedra++) {
+    if (contagem[pedra] >= 4) continue
+    contagem[pedra]++
+    if (shantenContagem(contagem, 0) < shanten) {
+      pedras.push(codigoPedra(pedra))
+      total += 5 - contagem[pedra]
+    }
+    contagem[pedra]--
+  }
+  return { pedras, total }
+}
+
+/** Dificuldade pelas pedras úteis diferentes (as faixas do banco de desafios): até 4 fácil, até 8 médio, 9 ou mais difícil. */
+export function dificuldadeDoUkeire(tipos: number): Dificuldade {
+  if (tipos <= 4) return 1
+  return tipos <= 8 ? 2 : 3
+}
+
+/** Quantas pedras úteis diferentes cada pergunta mira: poucas, algumas ou muitas, para variar. */
+const FAIXAS_DE_UKEIRE: [number, number][] = [
+  [1, 4],
+  [5, 8],
+  [9, 34],
+]
+
+/** Pedras úteis: 13 pedras em 1-shanten, com a quantidade de pedras úteis e o estilo da mão sorteados. */
+export function gerarUkeire(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaUkeire {
+  let [minimo, maximo] = sortearDe(aleatorio, FAIXAS_DE_UKEIRE)
+  for (let tentativa = 1; ; tentativa++) {
+    if (tentativa % TENTATIVAS_POR_ALVO === 0) [minimo, maximo] = sortearDe(aleatorio, FAIXAS_DE_UKEIRE)
+    const estilo = sortearEstilo(aleatorio, pedras)
+    const contagem = maoDoEstilo(aleatorio, estilo, 0.1)
+    tirarPedras(aleatorio, contagem, 2)
+    porPedras(aleatorio, contagem, 1, pedrasDoEstilo(estilo))
+    if (shantenContagem(contagem, 0) !== 1) continue
+    const uteis = ukeireDaMao(contagem)
+    if (uteis.pedras.length < minimo || uteis.pedras.length > maximo) continue
+    return {
+      tipo: 'ukeire',
+      dificuldade: dificuldadeDoUkeire(uteis.pedras.length),
+      mao: contagemEmMpsz(contagem),
+      resposta: uteis.pedras,
+      total: uteis.total,
     }
   }
 }

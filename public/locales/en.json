@@ -400,6 +400,8 @@
       "ukeire": {
         "name": "Useful tiles",
         "help": "Which tiles bring the hand closer to tenpai?",
+        "question": "Which tiles bring this hand closer to tenpai?",
+        "hint": "The hand is 1-shanten. Select every useful tile and confirm.",
         "why": "Two hands with the same shanten can move at very different speeds. Counting useful tiles shows which shape gets more draws and reaches tenpai first."
       },
       "descarte": {
@@ -444,6 +446,7 @@
       "remaining": "{{tile}}, {{n}} left",
       "next": "Next",
       "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand.",
+      "keyboardLegendUseful": "On the keyboard, green ✓ are the useful tiles you selected, + are the ones you missed and red ✗ are the ones that do not help the hand.",
       "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
     },
     "settings": {

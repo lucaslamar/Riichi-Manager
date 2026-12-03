@@ -22,7 +22,18 @@ export interface PerguntaEsperas {
   resposta: string[]
 }
 
-export type PerguntaTreino = PerguntaShanten | PerguntaEsperas
+/** Pedras úteis: 13 pedras em 1-shanten, marcar todas as que baixam o shanten. */
+export interface PerguntaUkeire {
+  tipo: 'ukeire'
+  dificuldade: Dificuldade
+  mao: string
+  /** Pedras que baixam o shanten, no código mpsz. */
+  resposta: string[]
+  /** Quantas dessas pedras ainda restam (4 menos as da mão). */
+  total: number
+}
+
+export type PerguntaTreino = PerguntaShanten | PerguntaEsperas | PerguntaUkeire
 
 /** O que a pessoa respondeu: o shanten escolhido ou as pedras marcadas. */
 export type RespostaTreino = number | string[]

@@ -3,7 +3,7 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { TecladoSelecaoPedras } from '@/compartilhado/interface/TecladoSelecaoPedras'
 
 /**
- * Marcar todas as esperas no teclado e confirmar. Depois de responder, o teclado
+ * Marcar todas as esperas (ou as pedras úteis) no teclado e confirmar. Depois de responder, o teclado
  * mostra a correção (as certas, as que faltaram e as erradas). O Confirmar fica
  * preso embaixo, longe do teclado, onde depois aparece a correção.
  */

@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.8.0 - 2026-12-03
+
+### Adicionado
+
+- **Treino de Pedras úteis**: um modo novo no Aprender. A mão está a uma pedra do tenpai (1-shanten), e você marca no teclado todas as pedras que deixam a mão mais perto dele. Só vale se marcar todas e nenhuma a mais. A correção mostra cada pedra útil com quantas restam e o total.
+
 ## 8.7.0 - 2026-12-03
 
 ### Adicionado

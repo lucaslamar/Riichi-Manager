@@ -400,6 +400,8 @@
       "ukeire": {
         "name": "Pedras úteis",
         "help": "Quais pedras deixam a mão mais perto do tenpai?",
+        "question": "Quais pedras deixam a mão mais perto do tenpai?",
+        "hint": "A mão está em 1-shanten. Marque todas as pedras úteis e confirme.",
         "why": "Duas mãos com o mesmo shanten podem andar em ritmos bem diferentes. Contar as pedras úteis mostra qual forma recebe mais compras e chega antes ao tenpai."
       },
       "descarte": {
@@ -444,6 +446,7 @@
       "remaining": "{{tile}}, restam {{n}}",
       "next": "Próxima",
       "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão.",
+      "keyboardLegendUseful": "No teclado, ✓ verde são as pedras úteis que você marcou, + são as que faltaram e ✗ vermelho as que não ajudam a mão.",
       "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
     },
     "settings": {

@@ -8,7 +8,7 @@
  * Uso: npm run gerar:base-treino
  */
 import { writeFileSync } from 'node:fs'
-import { gerarEsperas, gerarShanten, type Aleatorio } from '../src/dominios/centro-treinamento/logica/geradores'
+import { gerarEsperas, gerarShanten, gerarUkeire, type Aleatorio } from '../src/dominios/centro-treinamento/logica/geradores'
 import type { ModoComPerguntas } from '../src/dominios/centro-treinamento/logica/sessao'
 import type { MaoBase, PedrasTreino } from '../src/dominios/centro-treinamento/logica/tipos'
 
@@ -25,7 +25,7 @@ function comSemente(semente: number): Aleatorio {
   }
 }
 
-const GERADORES = { shanten: gerarShanten, esperas: gerarEsperas }
+const GERADORES = { shanten: gerarShanten, esperas: gerarEsperas, ukeire: gerarUkeire }
 
 function baseDoModo(modo: ModoComPerguntas, aleatorio: Aleatorio): MaoBase[] {
   const base: MaoBase[] = []
@@ -41,11 +41,13 @@ function baseDoModo(modo: ModoComPerguntas, aleatorio: Aleatorio): MaoBase[] {
 }
 
 const aleatorio = comSemente(20261203)
-const base = { shanten: baseDoModo('shanten', aleatorio), esperas: baseDoModo('esperas', aleatorio) }
+const base: Record<ModoComPerguntas, MaoBase[]> = {
+  shanten: baseDoModo('shanten', aleatorio),
+  esperas: baseDoModo('esperas', aleatorio),
+  ukeire: baseDoModo('ukeire', aleatorio),
+}
 const destino = 'src/dominios/centro-treinamento/dados/base-treino.json'
 const linhas = (lista: MaoBase[]) => lista.map((item) => `    ${JSON.stringify(item)}`).join(',\n')
-writeFileSync(
-  destino,
-  `{\n  "shanten": [\n${linhas(base.shanten)}\n  ],\n  "esperas": [\n${linhas(base.esperas)}\n  ]\n}\n`,
-)
-console.log(`Base do Treino: ${base.shanten.length} de shanten e ${base.esperas.length} de esperas em ${destino}.`)
+const blocos = Object.entries(base).map(([modo, lista]) => `  "${modo}": [\n${linhas(lista)}\n  ]`)
+writeFileSync(destino, `{\n${blocos.join(',\n')}\n}\n`)
+console.log(`Base do Treino: ${Object.entries(base).map(([modo, lista]) => `${lista.length} de ${modo}`).join(', ')} em ${destino}.`)

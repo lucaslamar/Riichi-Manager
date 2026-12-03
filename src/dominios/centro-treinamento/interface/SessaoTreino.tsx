@@ -102,7 +102,7 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
             aoResponder={treino.responder}
           />
         )}
-        {pergunta.tipo === 'esperas' && (
+        {(pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') && (
           <RespostaEsperas
             key={numero}
             resposta={respondida ? (respondida.resposta as string[]) : null}

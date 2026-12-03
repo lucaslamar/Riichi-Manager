@@ -400,6 +400,8 @@
       "ukeire": {
         "name": "Naudingi akmenėliai",
         "help": "Kurie akmenėliai priartina ranką prie tenpai?",
+        "question": "Kurie akmenys priartina šią ranką prie tenpai?",
+        "hint": "Ranka yra 1-shanten. Pažymėkite visus naudingus akmenis ir patvirtinkite.",
         "why": "Dvi rankos su tuo pačiu shanten gali judėti labai skirtingu greičiu. Naudingų akmenų skaičiavimas parodo, kuri forma gauna daugiau traukimų ir anksčiau pasiekia tenpai."
       },
       "descarte": {
@@ -444,6 +446,7 @@
       "remaining": "{{tile}}, liko {{n}}",
       "next": "Kitas",
       "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
+      "keyboardLegendUseful": "Klaviatūroje žalia ✓ – naudingi akmenys, kuriuos pažymėjote, + – praleisti, o raudona ✗ – nepadedantys rankai.",
       "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
     },
     "settings": {

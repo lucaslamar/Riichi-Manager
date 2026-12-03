@@ -65,6 +65,9 @@ export function CartaoFeedback({
           {!resposta.certa && <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegend')}</p>}
         </>
       )}
+      {pergunta.tipo === 'ukeire' && !resposta.certa && (
+        <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegendUseful')}</p>
+      )}
 
       <p className="treino-feedback-rotulo">
         {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {
