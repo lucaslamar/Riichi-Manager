@@ -6,11 +6,15 @@ import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import type { ModoComPerguntas } from '../logica/sessao'
+import type { RespostaYaku as RespostaDosYaku } from '../logica/tipos'
+import { BatidaTreino } from './BatidaTreino'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
 import { RespostaDescarte } from './RespostaDescarte'
 import { RespostaEsperas } from './RespostaEsperas'
+import { RespostaPontos } from './RespostaPontos'
 import { RespostaShanten } from './RespostaShanten'
+import { RespostaYaku } from './RespostaYaku'
 import { useTreino } from './useTreino'
 import './treino.css'
 
@@ -93,7 +97,10 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           {t(`training.modes.${modo}.question`)}
         </h2>
         <p className="treino-dica">{t(`training.modes.${modo}.hint`)}</p>
-        {pergunta.tipo !== 'descarte' && pergunta.tipo !== 'descarteIishanten' && <MaoTreino mao={pergunta.mao} />}
+        {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && <BatidaTreino batida={pergunta.batida} />}
+        {(pergunta.tipo === 'shanten' || pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') && (
+          <MaoTreino mao={pergunta.mao} />
+        )}
       </div>
       <div ref={respostaRef}>
         {(pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') && (
@@ -115,6 +122,21 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
             key={numero}
             resposta={respondida ? (respondida.resposta as string[]) : null}
             certas={pergunta.resposta}
+            aoResponder={treino.responder}
+          />
+        )}
+        {pergunta.tipo === 'yaku' && (
+          <RespostaYaku
+            key={numero}
+            pergunta={pergunta}
+            resposta={respondida ? (respondida.resposta as RespostaDosYaku) : null}
+            aoResponder={treino.responder}
+          />
+        )}
+        {pergunta.tipo === 'pontos' && (
+          <RespostaPontos
+            pergunta={pergunta}
+            resposta={respondida ? (respondida.resposta as number) : null}
             aoResponder={treino.responder}
           />
         )}

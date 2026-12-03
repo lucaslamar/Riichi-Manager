@@ -54,7 +54,7 @@ function baseDoModo(modo: ModoComPerguntas, aleatorio: Aleatorio): MaoBase[] {
 }
 
 const aleatorio = comSemente(20261203)
-const base: Record<ModoComPerguntas, MaoBase[]> = {
+const base: Record<Exclude<ModoComPerguntas, 'yaku' | 'pontos'>, MaoBase[]> = {
   shanten: baseDoModo('shanten', aleatorio),
   esperas: baseDoModo('esperas', aleatorio),
   ukeire: baseDoModo('ukeire', aleatorio),

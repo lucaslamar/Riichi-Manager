@@ -419,13 +419,17 @@
         "why": "No 1-shanten quase todo descarte parece igual, mas um deles costuma aceitar bem mais pedras. É aqui que os jogadores experientes abrem vantagem."
       },
       "yaku": {
+        "question": "Quais Yaku a mão tem?",
+        "hint": "Marque todos os Yaku e conte as doras. Só vale com tudo certo.",
         "name": "Reconhecer Yaku",
         "help": "Marque todos os Yaku da mão pronta.",
         "why": "Sem Yaku não dá para bater. Reconhecer os Yaku da mão evita ficar sem saída e mostra caminhos para mãos mais caras."
       },
       "pontos": {
+        "question": "Quanto a mão vale?",
+        "hint": "Escolha o que cada um paga. A correção mostra o han e o fu.",
         "name": "Calcular pontos",
-        "help": "Diga o han, o fu e os pontos da mão.",
+        "help": "Escolha quanto a mão vale e veja o han e o fu.",
         "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
       }
     },
@@ -435,12 +439,27 @@
       "kokushi": "Kokushi"
     },
     "session": {
+      "winningTile": "Pedra da batida",
+      "doraIndicator": "Indicador de dora",
+      "uraIndicator": "Indicador de Ura-dora",
+      "yakuList": "Yaku da mão",
+      "less": "Menos {{name}}",
+      "more": "Mais {{name}}",
       "options": "Respostas",
       "confirm": "Confirmar",
       "discardLabel": "Mão: toque na pedra para descartar",
       "discardTile": "Descartar {{tile}}"
     },
     "feedback": {
+      "yakuLegend": "Na lista, ✓ verde são os Yaku que você marcou certo, + são os que faltaram e ✗ vermelho os que a mão não tem.",
+      "yakuRight": "certo",
+      "yakuMissed": "faltou marcar",
+      "yakuWrong": "a mão não tem",
+      "wasCount": "eram {{n}}",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} de cada",
+      "paySplit": "{{ko}} / {{oya}}",
       "right": "Certo!",
       "wrong": "Não foi dessa vez",
       "acceptableTitle": "Aceitável",

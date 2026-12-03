@@ -483,3 +483,208 @@
   min-height: 44px;
   margin-top: 4px;
 }
+
+/* ─── Yaku e Pontos: mão pronta com o contexto da batida ─────────────────── */
+
+.treino-contexto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-contexto li {
+  padding: 4px 10px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-size: 0.8125rem;
+}
+
+.treino-contexto li.destaque {
+  border-color: var(--primario);
+  background: var(--info-fundo);
+  font-weight: 700;
+}
+
+.treino-indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+}
+
+.treino-indicadores > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.treino-indicadores dt {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+.treino-indicadores dd {
+  margin: 0;
+}
+
+.treino-indicadores .yaku-tile {
+  width: 30px;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+}
+
+/* Lista de Yaku para marcar: o estado tem ícone além da cor. */
+.treino-resposta-yaku {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.treino-yaku {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-yaku-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.treino-yaku-item:disabled {
+  cursor: default;
+}
+
+.treino-yaku-item.marcado {
+  border: 2px solid var(--primario);
+  background: var(--info-fundo);
+}
+
+.treino-yaku-item.certo {
+  border: 2px solid var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-yaku-item.faltou {
+  border: 2px dashed var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-yaku-item.errado {
+  border: 2px solid var(--texto-erro);
+  color: var(--texto-erro);
+}
+
+.treino-doras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treino-contador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.treino-contador.errado {
+  border: 2px solid var(--texto-erro);
+}
+
+.treino-contador-nome {
+  flex: 1;
+  font-weight: 600;
+}
+
+.treino-contador button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--info-fundo);
+  color: var(--primario);
+  cursor: pointer;
+}
+
+.treino-contador button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.treino-contador output {
+  min-width: 2ch;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.treino-contador-certo {
+  padding-right: 8px;
+  color: var(--texto-erro);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.treino-resposta-yaku .treino-confirmar:disabled {
+  cursor: default;
+  background: color-mix(in srgb, var(--primario) 45%, var(--superficie));
+}
+
+/* Pontos: o valor em cima e, depois de responder, o han e o fu de cada um. */
+.treino-opcao-pontos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  font-size: 1.0625rem;
+}
+
+.treino-opcao-pontos small {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.treino-yaku-han {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-yaku-han li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}

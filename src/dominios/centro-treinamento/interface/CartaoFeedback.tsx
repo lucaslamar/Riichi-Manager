@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
+import { dorasDaBatida, NOME_DA_DORA } from '../logica/batida'
 import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
-import type { PerguntaDescarte, PerguntaTreino } from '../logica/tipos'
+import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, PerguntaYaku } from '../logica/tipos'
 import { ModalAnalisarMao } from './ModalAnalisarMao'
+import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 import type { RespostaDada } from './useTreino'
 
 /** Descartes mostrados na correção: os 4 melhores e, se ficou de fora, o escolhido. */
@@ -36,6 +39,38 @@ function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte;
   )
 }
 
+/** Yaku e Pontos: cada Yaku com o han, as doras contadas, o han e o fu da mão (e o que paga, nos Pontos). */
+function CorrecaoBatida({ pergunta }: { pergunta: PerguntaYaku | PerguntaPontos }) {
+  const { t, idioma } = useI18n()
+  const doras = dorasDaBatida(pergunta.batida)
+  const linhas: [string, number][] = [
+    ...pergunta.yakuComHan,
+    ...(Object.keys(NOME_DA_DORA) as (keyof typeof NOME_DA_DORA)[])
+      .filter((dora) => doras[dora] > 0)
+      .map((dora): [string, number] => [NOME_DA_DORA[dora], doras[dora]]),
+  ]
+  const valor =
+    pergunta.tipo === 'pontos'
+      ? pergunta.opcoes[pergunta.resposta]
+      : { han: pergunta.han, fu: pergunta.fu, limite: null, pagamento: null }
+  return (
+    <>
+      <ul className="treino-yaku-han">
+        {linhas.map(([nome, han]) => (
+          <li key={nome}>
+            <span>{nomeYakuExibido(nome, idioma)}</span>
+            <span>{t('training.feedback.han', { han })}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="treino-feedback-rotulo">
+        {textoDoHanFu(t, valor)}
+        {valor.pagamento && ` · ${textoDoPagamento(t, idioma, valor.pagamento)}`}
+      </p>
+    </>
+  )
+}
+
 /**
  * Correção depois de cada resposta: certo ou errado, o XP, a resposta certa e as
  * pedras úteis da mão com quantas restam (as esperas, quando está em tenpai). Nas
@@ -54,8 +89,9 @@ export function CartaoFeedback({
   const tituloRef = useRef<HTMLHeadingElement>(null)
   const [analisando, setAnalisando] = useState(false)
   const descarte = pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten'
-  // Na mão de 14 do descarte, as pedras úteis são de cada descarte (na lista de descartes).
-  const uteis = useMemo(() => (descarte ? [] : pedrasUteis(pergunta.mao)), [descarte, pergunta.mao])
+  const batida = pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos'
+  // Na mão de 14 do descarte, as pedras úteis são de cada descarte (na lista de descartes). A mão pronta não tem.
+  const uteis = useMemo(() => (descarte || batida ? [] : pedrasUteis(pergunta.mao)), [descarte, batida, pergunta.mao])
   const totalUteis = uteis.reduce((soma, { restantes }) => soma + restantes, 0)
   const tenpai = pergunta.tipo === 'esperas' || (pergunta.tipo === 'shanten' && pergunta.resposta === 0)
   const classe = resposta.nota === 1 ? 'certa' : resposta.nota === 0.5 ? 'aceitavel' : 'errada'
@@ -113,7 +149,12 @@ export function CartaoFeedback({
         </>
       )}
 
-      {!descarte && (
+      {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && <CorrecaoBatida pergunta={pergunta} />}
+      {pergunta.tipo === 'yaku' && !resposta.certa && (
+        <p className="treino-feedback-legenda">{t('training.feedback.yakuLegend')}</p>
+      )}
+
+      {!descarte && !batida && (
         <>
           <p className="treino-feedback-rotulo">
             {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {

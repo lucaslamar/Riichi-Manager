@@ -419,13 +419,17 @@
         "why": "En 1-shanten casi todos los descartes parecen iguales, pero uno suele aceptar muchas más fichas. Aquí es donde los jugadores con experiencia sacan ventaja."
       },
       "yaku": {
+        "question": "¿Qué Yaku tiene la mano?",
+        "hint": "Marca todos los Yaku y cuenta las doras. Solo vale si todo está bien.",
         "name": "Reconocer Yaku",
         "help": "Marca todos los Yaku de la mano terminada.",
         "why": "Sin Yaku no se puede ganar. Reconocer los Yaku de la mano evita quedarse sin salida y muestra caminos hacia manos más caras."
       },
       "pontos": {
+        "question": "¿Cuánto vale la mano?",
+        "hint": "Elige lo que paga cada uno. La corrección muestra el han y el fu.",
         "name": "Calcular puntos",
-        "help": "Di el han, el fu y los puntos de la mano.",
+        "help": "Elige cuánto vale la mano y mira el han y el fu.",
         "why": "Saber el han, el fu y los puntos te deja revisar el marcador, decidir cuándo vale la pena arriesgar y entender cuánto vale de verdad cada mano."
       }
     },
@@ -435,12 +439,27 @@
       "kokushi": "Kokushi"
     },
     "session": {
+      "winningTile": "Ficha ganadora",
+      "doraIndicator": "Indicador de dora",
+      "uraIndicator": "Indicador de Ura-dora",
+      "yakuList": "Yaku de la mano",
+      "less": "Menos {{name}}",
+      "more": "Más {{name}}",
       "options": "Respuestas",
       "confirm": "Confirmar",
       "discardLabel": "Mano: toca una ficha para descartarla",
       "discardTile": "Descartar {{tile}}"
     },
     "feedback": {
+      "yakuLegend": "En la lista, ✓ verde son los Yaku que marcaste bien, + los que faltaron y ✗ rojo los que la mano no tiene.",
+      "yakuRight": "bien",
+      "yakuMissed": "faltó marcar",
+      "yakuWrong": "la mano no lo tiene",
+      "wasCount": "eran {{n}}",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} cada uno",
+      "paySplit": "{{ko}} / {{oya}}",
       "right": "¡Correcto!",
       "wrong": "Esta vez no",
       "acceptableTitle": "Aceptable",

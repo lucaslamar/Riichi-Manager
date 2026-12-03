@@ -419,13 +419,17 @@
         "why": "At 1-shanten almost every discard looks the same, but one of them usually accepts many more tiles. This is where experienced players pull ahead."
       },
       "yaku": {
+        "question": "Which Yaku does the hand have?",
+        "hint": "Mark every Yaku and count the dora. It only counts if everything is right.",
         "name": "Spot the Yaku",
         "help": "Mark every Yaku in the finished hand.",
         "why": "Without a Yaku you cannot win. Recognizing the Yaku in your hand keeps you from getting stuck and shows paths to more valuable hands."
       },
       "pontos": {
+        "question": "How much is the hand worth?",
+        "hint": "Pick what each player pays. The answer shows the han and fu.",
         "name": "Count points",
-        "help": "Tell the han, fu and points of the hand.",
+        "help": "Pick how much the hand is worth and see its han and fu.",
         "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
       }
     },
@@ -435,12 +439,27 @@
       "kokushi": "Kokushi"
     },
     "session": {
+      "winningTile": "Winning tile",
+      "doraIndicator": "Dora indicator",
+      "uraIndicator": "Ura-dora indicator",
+      "yakuList": "Yaku in the hand",
+      "less": "Fewer {{name}}",
+      "more": "More {{name}}",
       "options": "Answers",
       "confirm": "Confirm",
       "discardLabel": "Hand: tap a tile to discard it",
       "discardTile": "Discard {{tile}}"
     },
     "feedback": {
+      "yakuLegend": "In the list, green ✓ are the Yaku you marked right, + are the ones you missed and red ✗ the ones the hand does not have.",
+      "yakuRight": "right",
+      "yakuMissed": "missed",
+      "yakuWrong": "not in the hand",
+      "wasCount": "it was {{n}}",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} all",
+      "paySplit": "{{ko}} / {{oya}}",
       "right": "Correct!",
       "wrong": "Not this time",
       "acceptableTitle": "Acceptable",

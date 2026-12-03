@@ -20,6 +20,7 @@ import {
   ukeireDaMao,
   type Aleatorio,
 } from './geradores'
+import { gerarPontos, gerarYaku } from './batida'
 import type {
   AjustesTreino,
   Dificuldade,
@@ -28,6 +29,7 @@ import type {
   PedrasTreino,
   PerguntaTreino,
   RespostaTreino,
+  RespostaYaku,
 } from './tipos'
 
 export type ModoComPerguntas = PerguntaTreino['tipo']
@@ -41,7 +43,12 @@ const GERADORES: Record<
   ukeire: gerarUkeire,
   descarte: gerarDescarte,
   descarteIishanten: gerarDescarteIishanten,
+  yaku: gerarYaku,
+  pontos: gerarPontos,
 }
+
+/** Yaku e Pontos: a mão pronta vem com o contexto da batida, que a base não guarda. Sempre gerada na hora. */
+export const MODOS_SEM_BASE: readonly ModoComPerguntas[] = ['yaku', 'pontos']
 
 /** Mãos guardadas no aparelho por modo. Passou disso, sai a mais antiga. */
 export const LIMITE_MAOS_SALVAS = 500
@@ -98,6 +105,7 @@ export function proximaPergunta(
   for (let tentativa = 0; tentativa < 20 && recentes.has(pergunta.mao); tentativa++) {
     pergunta = GERADORES[modo](aleatorio, ajustes.pedras)
   }
+  if (MODOS_SEM_BASE.includes(modo)) return { pergunta, nova: null }
   const existe = conhecidas.some(({ mao }) => mao === pergunta.mao)
   return { pergunta, nova: existe ? null : { mao: pergunta.mao } }
 }
@@ -113,6 +121,13 @@ export function mesmoConjunto(primeiro: readonly string[], segundo: readonly str
   return unicos.size === new Set(segundo).size && segundo.every((pedra) => unicos.has(pedra))
 }
 
+/** Yaku: todos marcados e só eles, e as doras contadas certas. */
+function mesmosYaku(certa: RespostaYaku, dada: RespostaYaku): boolean {
+  return (
+    mesmoConjunto(certa.yaku, dada.yaku) && certa.dora === dada.dora && certa.ura === dada.ura && certa.aka === dada.aka
+  )
+}
+
 /** Nota da resposta: 1 acerto, 0,5 descarte aceitável (decisão do usuário em 03/12/2026) e 0 erro. */
 export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTreino): NotaTreino {
   if (pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') {
@@ -120,6 +135,7 @@ export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTrein
     if (pergunta.resposta.includes(resposta)) return 1
     return pergunta.aceitaveis.includes(resposta) ? 0.5 : 0
   }
+  if (pergunta.tipo === 'yaku') return typeof resposta === 'object' && !Array.isArray(resposta) && mesmosYaku(pergunta.resposta, resposta) ? 1 : 0
   if (pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') {
     return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta) ? 1 : 0
   }

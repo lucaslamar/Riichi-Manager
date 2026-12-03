@@ -56,10 +56,76 @@ export interface PerguntaDescarte {
   opcoes: OpcaoTreinoDescarte[]
 }
 
-export type PerguntaTreino = PerguntaShanten | PerguntaEsperas | PerguntaUkeire | PerguntaDescarte
+/** Mão pronta e o contexto da batida, no mesmo formato das batidas do banco de desafios. */
+export interface Batida {
+  /** As 14 pedras, com a vencedora ("0" é o 5 vermelho). */
+  mao: string
+  pedraVencedora: string
+  vitoria: 'ron' | 'tsumo'
+  ventoRodada: string
+  ventoAssento: string
+  riichi: boolean
+  indicadorDora: string
+  indicadorUra: string | null
+  honba: number
+}
 
-/** O que a pessoa respondeu: o shanten escolhido, as pedras marcadas ou a pedra descartada. */
-export type RespostaTreino = number | string[] | string
+/** Ron: um jogador paga tudo. Tsumo: filho paga `ko` e o dealer paga `oya`, ou todos pagam `todos` (dealer bateu). */
+export type Pagamento = { ron: number } | { ko: number; oya: number } | { todos: number }
+
+/** Marcar os Yaku e contar Dora, Ura-dora e Aka dora. Só vale com tudo certo. */
+export interface RespostaYaku {
+  /** Ids do motor da Calculadora ("Menzen Tsumo"), sem as doras. */
+  yaku: string[]
+  dora: number
+  ura: number
+  aka: number
+}
+
+/** Reconhecer Yaku: a lista tem os Yaku da mão misturados com parecidos (decisão do usuário em 03/12/2026). */
+export interface PerguntaYaku {
+  tipo: 'yaku'
+  dificuldade: Dificuldade
+  mao: string
+  batida: Batida
+  resposta: RespostaYaku
+  /** Yaku da lista, na ordem de estudo. */
+  opcoes: string[]
+  /** Yaku do motor com o han de cada um, para a correção. */
+  yakuComHan: [string, number][]
+  han: number
+  fu: number
+}
+
+/** Um valor possível da mão: o han, o fu, o patamar (Mangan e acima) e o que cada um paga. */
+export interface OpcaoPontos {
+  han: number
+  fu: number
+  limite: string | null
+  pagamento: Pagamento
+}
+
+/** Calcular pontos: escolher entre 4 valores, a resposta é a posição do certo. */
+export interface PerguntaPontos {
+  tipo: 'pontos'
+  dificuldade: Dificuldade
+  mao: string
+  batida: Batida
+  resposta: number
+  opcoes: OpcaoPontos[]
+  yakuComHan: [string, number][]
+}
+
+export type PerguntaTreino =
+  | PerguntaShanten
+  | PerguntaEsperas
+  | PerguntaUkeire
+  | PerguntaDescarte
+  | PerguntaYaku
+  | PerguntaPontos
+
+/** O que a pessoa respondeu: o shanten ou o valor escolhido, as pedras marcadas, a pedra descartada ou os Yaku. */
+export type RespostaTreino = number | string[] | string | RespostaYaku
 
 /** Acerto inteiro, meio acerto (descarte aceitável) ou erro. */
 export type NotaTreino = 1 | 0.5 | 0

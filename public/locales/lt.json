@@ -419,13 +419,17 @@
         "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
       },
       "yaku": {
+        "question": "Kokie Yaku yra rankoje?",
+        "hint": "Pažymėkite visus Yaku ir suskaičiuokite dora. Įskaitoma tik kai viskas teisinga.",
         "name": "Atpažinkite Yaku",
         "help": "Pažymėkite visus baigtos rankos Yaku.",
         "why": "Be Yaku laimėti negalima. Atpažindami rankos Yaku išvengsite aklavietės ir pamatysite kelius į brangesnes rankas."
       },
       "pontos": {
+        "question": "Kiek verta ranka?",
+        "hint": "Pasirinkite, kiek moka kiekvienas. Atsakyme matysite han ir fu.",
         "name": "Skaičiuokite taškus",
-        "help": "Pasakykite rankos han, fu ir taškus.",
+        "help": "Pasirinkite, kiek verta ranka, ir pažiūrėkite han ir fu.",
         "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
       }
     },
@@ -435,12 +439,27 @@
       "kokushi": "Kokushi"
     },
     "session": {
+      "winningTile": "Laimintis akmenėlis",
+      "doraIndicator": "Dora indikatorius",
+      "uraIndicator": "Ura-dora indikatorius",
+      "yakuList": "Rankos Yaku",
+      "less": "Mažiau: {{name}}",
+      "more": "Daugiau: {{name}}",
       "options": "Atsakymai",
       "confirm": "Patvirtinti",
       "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
       "discardTile": "Išmesti {{tile}}"
     },
     "feedback": {
+      "yakuLegend": "Sąraše žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
+      "yakuRight": "teisingai",
+      "yakuMissed": "praleista",
+      "yakuWrong": "rankoje nėra",
+      "wasCount": "buvo {{n}}",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} kiekvienas",
+      "paySplit": "{{ko}} / {{oya}}",
       "right": "Teisingai!",
       "wrong": "Šį kartą ne",
       "acceptableTitle": "Priimtina",

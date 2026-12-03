@@ -56,7 +56,7 @@ export function useTreino(modo: ModoComPerguntas) {
 
   const sortear = (comAjustes: AjustesTreino): PerguntaTreino => {
     const salvas = lerMaosSalvas(modo)
-    const conhecidas = [...(BASE[modo] as MaoBase[]), ...salvas]
+    const conhecidas = [...((BASE as Partial<Record<ModoComPerguntas, MaoBase[]>>)[modo] ?? []), ...salvas]
     const { pergunta, nova } = proximaPergunta(modo, comAjustes, conhecidas, new Set(recentes.current))
     if (nova) salvarMaosSalvas(modo, guardarMao(salvas, nova))
     recentes.current = [...recentes.current, pergunta.mao].slice(-RECENTES_SEM_REPETIR)

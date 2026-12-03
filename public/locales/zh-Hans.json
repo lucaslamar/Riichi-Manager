@@ -419,13 +419,17 @@
         "why": "一向听时几乎每张打牌看起来都一样，但通常有一张能接受多得多的牌。老手就是在这里拉开差距的。"
       },
       "yaku": {
+        "question": "这手牌有哪些役？",
+        "hint": "选出所有役并数清宝牌。全部正确才算对。",
         "name": "认出役",
         "help": "选出和牌中的所有役。",
         "why": "没有役就不能和牌。认出手牌里的役，能避免走投无路，也能看到通往更大牌的路。"
       },
       "pontos": {
+        "question": "这手牌值多少点？",
+        "hint": "选出每家要付的点数。答案会显示番和符。",
         "name": "计算点数",
-        "help": "说出这手牌的番、符和点数。",
+        "help": "选出这手牌的点数，再看番和符。",
         "why": "会算番、符和点数，就能核对分数、判断什么时候值得冒险，并明白每手牌真正值多少。"
       }
     },
@@ -435,12 +439,27 @@
       "kokushi": "国士无双"
     },
     "session": {
+      "winningTile": "和牌",
+      "doraIndicator": "宝牌指示牌",
+      "uraIndicator": "里宝牌指示牌",
+      "yakuList": "这手牌的役",
+      "less": "减少{{name}}",
+      "more": "增加{{name}}",
       "options": "答案",
       "confirm": "确认",
       "discardLabel": "手牌：点击一张牌打出",
       "discardTile": "打出{{tile}}"
     },
     "feedback": {
+      "yakuLegend": "列表中绿色 ✓ 是选对的役，+ 是漏选的，红色 ✗ 是这手牌没有的。",
+      "yakuRight": "正确",
+      "yakuMissed": "漏选",
+      "yakuWrong": "没有这个役",
+      "wasCount": "应为 {{n}}",
+      "han": "{{han}}番",
+      "hanFu": "{{han}}番{{fu}}符",
+      "payAll": "每家 {{n}}",
+      "paySplit": "{{ko}} / {{oya}}",
       "right": "答对了！",
       "wrong": "这次没答对",
       "acceptableTitle": "可接受",

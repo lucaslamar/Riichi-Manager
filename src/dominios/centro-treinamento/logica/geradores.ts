@@ -81,7 +81,7 @@ export function cabeNasPedras(contagem: number[], pedras: PedrasTreino): boolean
 }
 
 /** Naipes e honras de uma mão. */
-interface Estilo {
+export interface Estilo {
   naipes: number[]
   honras: boolean
 }
@@ -91,7 +91,7 @@ interface Estilo {
  * (pedido do usuário em 03/12/2026, no lugar de Fácil, Médio e Difícil): um
  * naipe só, como o Simples do mjlab, dois naipes ou todos, com ou sem honras.
  */
-function sortearEstilo(aleatorio: Aleatorio, pedras: PedrasTreino): Estilo {
+export function sortearEstilo(aleatorio: Aleatorio, pedras: PedrasTreino): Estilo {
   const permitidos = naipesPermitidos(pedras)
   const sorte = aleatorio()
   if (pedras === 'umNaipe' || sorte < 0.3) {
@@ -143,7 +143,7 @@ function maoDePares(aleatorio: Aleatorio, estilo: Estilo): number[] | null {
 }
 
 /** Mão completa no estilo: às vezes sete pares, quase sempre 4 grupos e um par. */
-function maoDoEstilo(aleatorio: Aleatorio, estilo: Estilo, chanceDePares: number): number[] {
+export function maoDoEstilo(aleatorio: Aleatorio, estilo: Estilo, chanceDePares: number): number[] {
   return (aleatorio() < chanceDePares && maoDePares(aleatorio, estilo)) || maoCompleta(aleatorio, estilo)
 }
 

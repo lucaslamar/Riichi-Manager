@@ -6,6 +6,7 @@
 
 - **Treino de Pedras úteis**: um modo novo no Aprender. A mão está a uma pedra do tenpai (1-shanten), e você marca no teclado todas as pedras que deixam a mão mais perto dele. Só vale se marcar todas e nenhuma a mais. A correção mostra cada pedra útil com quantas restam e o total.
 - **Treino de Descarte**: dois modos novos, Melhor descarte e Descarte iishanten. Toque na pedra da mão que você descartaria. A melhor fica verde e as aceitáveis (mesmo shanten, até 2 pedras úteis a menos) ficam amarelas e valem meio acerto, com metade do XP. A correção lista os melhores descartes com o shanten e as pedras úteis de cada um, e o botão "Analisar mão" abre a análise de descarte completa daquela mão.
+- **Treino de Yaku e Pontos**: os dois últimos modos do Treino. Cada mão vem pronta, com ron ou tsumo, os ventos, Riichi às vezes e os indicadores de dora. Em Reconhecer Yaku, marque na lista todos os Yaku da mão (ela mistura os certos com parecidos) e conte Dora, Ura-dora e Aka dora no − e +. Só vale com tudo certo. Em Calcular pontos, escolha entre 4 valores o que cada um paga. Depois de responder, cada valor mostra o han e o fu. A correção dos dois lista cada Yaku com o han, as doras e o total da mão. Os resultados vêm da própria Calculadora de Mão.
 
 ## 8.7.0 - 2026-12-03
 

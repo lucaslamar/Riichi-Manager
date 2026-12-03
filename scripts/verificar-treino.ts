@@ -43,6 +43,20 @@ import {
   servePara,
   type ModoComPerguntas,
 } from '../src/dominios/centro-treinamento/logica/sessao'
+import {
+  dificuldadeDosPontos,
+  dificuldadeDoYaku,
+  dorasDaBatida,
+  ehOya,
+  gerarBatida,
+  gerarPontos,
+  gerarYaku,
+  opcaoDePontos,
+  pagamentoDoResultado,
+  resultadoDaBatida,
+  totalDoPagamento,
+  yakuSemDoras,
+} from '../src/dominios/centro-treinamento/logica/batida'
 import { MODOS_TREINO } from '../src/dominios/centro-treinamento/logica/modos'
 import { PEDRAS_TREINO, type MaoBase } from '../src/dominios/centro-treinamento/logica/tipos'
 import { aplicarEventoXp, FONTES_XP } from '../src/dominios/gamificacao/logica/xp'
@@ -330,11 +344,80 @@ teste('XP: +10 a cada 10 acertos seguidos, fora do limite dos acertos', () => {
   assert.equal(aplicarEventoXp(primeiro.perfil, eventoDaSequencia('s1', 20), hoje).ganho, 10)
 })
 
+teste('batida: mão pronta com Yaku pelo motor, sem Yakuman, nas pedras dos ajustes, doras contadas à parte', () => {
+  const aleatorio = comSemente(20)
+  for (const pedras of PEDRAS_TREINO) {
+    for (let vez = 0; vez < 150; vez++) {
+      const { batida, resultado } = gerarBatida(aleatorio, pedras)
+      pedrasValidas(batida.mao, 14)
+      assert.ok(cabeNasPedras(contarPedras(parseMao(batida.mao)), pedras), `${batida.mao} fora de ${pedras}`)
+      assert.ok(parseMao(batida.mao).includes(batida.pedraVencedora), batida.mao)
+      assert.equal(batida.indicadorUra !== null, batida.riichi, 'Ura-dora só com Riichi')
+      assert.ok(!resultado.semYaku && resultado.agari !== null && resultado.yakuman === 0, batida.mao)
+      assert.ok(yakuSemDoras(resultado).length >= 1, batida.mao)
+      // O han do motor é a soma dos Yaku e das doras contadas à parte (Dora, Ura-dora e Aka dora).
+      const { dora, ura, aka } = dorasDaBatida(batida)
+      const hanDosYaku = resultado.yaku
+        .filter(([nome]) => !['Dora', 'Dora manual', 'Uradora', 'Akadora'].includes(nome))
+        .reduce((soma, [, han]) => soma + han, 0)
+      assert.equal(hanDosYaku + dora + ura + aka, resultado.han, `${batida.mao} ${JSON.stringify(resultado.yaku)}`)
+    }
+  }
+})
+
+teste('Yaku: lista com os da mão e parecidos, e só vale tudo certo (Yaku e doras)', () => {
+  const aleatorio = comSemente(21)
+  for (let vez = 0; vez < 200; vez++) {
+    const pergunta = gerarYaku(aleatorio)
+    const { resposta, opcoes } = pergunta
+    assert.ok(resposta.yaku.every((nome) => opcoes.includes(nome)), 'a lista tem todos os Yaku da mão')
+    assert.ok(opcoes.length >= 9 && new Set(opcoes).size === opcoes.length, opcoes.join())
+    assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: [...resposta.yaku].reverse() }), 1)
+    assert.equal(notaDaResposta(pergunta, { ...resposta, dora: resposta.dora + 1 }), 0, 'dora errada')
+    assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: resposta.yaku.slice(1) }), 0, 'faltou um Yaku')
+    const sobra = opcoes.find((nome) => !resposta.yaku.includes(nome))!
+    assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: [...resposta.yaku, sobra] }), 0, 'marcou um a mais')
+  }
+  assert.equal(dificuldadeDoYaku(2, { dora: 0, ura: 0, aka: 0 }), 1)
+  assert.equal(dificuldadeDoYaku(2, { dora: 1, ura: 0, aka: 0 }), 2)
+  assert.equal(dificuldadeDoYaku(3, { dora: 0, ura: 2, aka: 1 }), 3)
+})
+
+teste('pontos: 4 valores com pagamentos diferentes, o certo é o do motor, e a tabela bate com o motor', () => {
+  const aleatorio = comSemente(22)
+  for (let vez = 0; vez < 300; vez++) {
+    const pergunta = gerarPontos(aleatorio)
+    const { batida, opcoes, resposta } = pergunta
+    assert.equal(opcoes.length, 4)
+    assert.equal(new Set(opcoes.map(({ pagamento }) => JSON.stringify(pagamento))).size, 4, 'pagamentos repetidos')
+    const resultado = resultadoDaBatida(batida)
+    const certa = opcoes[resposta]
+    assert.deepEqual(certa.pagamento, pagamentoDoResultado(resultado, ehOya(batida)))
+    assert.deepEqual(opcaoDePontos(certa.han, certa.fu, batida.vitoria, ehOya(batida)).pagamento, certa.pagamento)
+    assert.equal(notaDaResposta(pergunta, resposta), 1)
+    assert.equal(notaDaResposta(pergunta, (resposta + 1) % 4), 0)
+    const totais = opcoes.map(({ pagamento }) => totalDoPagamento(pagamento))
+    assert.deepEqual(totais, [...totais].sort((um, outro) => um - outro), 'do menor para o maior')
+  }
+  assert.equal(dificuldadeDosPontos('Mangan', 'tsumo'), 1)
+  assert.equal(dificuldadeDosPontos(null, 'ron'), 2)
+  assert.equal(dificuldadeDosPontos(null, 'tsumo'), 3)
+})
+
+teste('Yaku e Pontos: sempre mão nova, nunca guardada no aparelho', () => {
+  const aleatorio = comSemente(23)
+  for (const modo of ['yaku', 'pontos'] as ModoComPerguntas[]) {
+    const { pergunta, nova } = proximaPergunta(modo, { pedras: 'todas' }, [], new Set(), aleatorio)
+    assert.equal(pergunta.tipo, modo)
+    assert.equal(nova, null)
+  }
+})
+
 teste('modos: 7 e só os prontos abrem o treino', () => {
   assert.equal(MODOS_TREINO.length, 7)
   assert.deepEqual(
     MODOS_TREINO.filter(({ disponivel }) => disponivel).map(({ id }) => id),
-    ['shanten', 'esperas', 'ukeire', 'descarte', 'descarteIishanten'],
+    ['shanten', 'esperas', 'ukeire', 'descarte', 'descarteIishanten', 'yaku', 'pontos'],
   )
 })
 
