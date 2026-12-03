@@ -206,19 +206,19 @@
 }
 
 /* Exportar, importar e o lápis, lado a lado no canto do cabeçalho. */
-/* "Quem é você nas partidas?", embaixo do XP: uma linha de 44px que abre a folha
-   de escolher jogador, como os ajustes do sistema. */
+/* "Quem é você nas partidas?", no Editar depois do Clube: um campo do formulário,
+   com a borda das entradas, que abre a folha de escolher jogador. */
 .perfil-eu {
   display: flex;
-  grid-column: 1 / -1;
+  width: 100%;
   min-height: 52px;
   align-items: center;
   gap: 12px;
-  margin-top: 10px;
-  border: 0;
-  border-top: 1px solid var(--linha-divisoria);
-  padding: 10px 0 0;
-  background: none;
+  margin-top: 12px;
+  border: 2px solid var(--entrada-borda);
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: var(--superficie);
   color: var(--texto-principal);
   font: inherit;
   text-align: start;

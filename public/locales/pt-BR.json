@@ -154,7 +154,7 @@
       "unlockedMany": "{{count}} conquistas desbloqueadas",
       "yakuHelp": "Ganhe uma mão com {{yaku}}.",
       "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as marcadas com \"Essa mão é minha\".",
-      "handsNote": "Contam as mãos marcadas com \"Essa mão é minha\" no resultado das calculadoras do Riichi e do Chinês.",
+      "handsNote": "Contam as mãos marcadas com \"Essa mão é minha\" na finalização das calculadoras do Riichi e do Chinês.",
       "localYakuNote": "Regras da casa: só saem com o Yaku local ligado nas regras de cálculo. A Platina pede só um deles.",
       "hands": {
         "name": "{{count}} mãos batidas",

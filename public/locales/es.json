@@ -154,7 +154,7 @@
       "unlockedMany": "{{count}} logros desbloqueados",
       "yakuHelp": "Gana una mano con {{yaku}}.",
       "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las marcadas con \"Esta mano es mía\".",
-      "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" en el resultado de las calculadoras de Riichi y Chino.",
+      "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" al finalizar la mano en las calculadoras de Riichi y Chino.",
       "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. El Platino pide solo uno.",
       "hands": {
         "name": "{{count}} manos ganadas",

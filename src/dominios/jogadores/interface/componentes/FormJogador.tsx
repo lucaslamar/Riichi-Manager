@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import {
   PLATAFORMAS,
@@ -20,13 +20,15 @@ interface PropsFormJogador {
   aoCancelar: () => void
   /** O Perfil aceita nome vazio (fica o nome padrão) e mais curto. */
   nomeOpcional?: { tamanhoMaximo: number; padrao: string }
+  /** Campo extra logo depois do Clube (no Perfil, o "Quem é você nas partidas?"). */
+  depoisDoClube?: ReactNode
 }
 
 /**
  * Nome, apelido, clube e os nicks nos sites, usado ao criar e ao editar um
  * jogador e no Perfil. Quem chama decide o que fazer ao salvar.
  */
-export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpcional }: PropsFormJogador) {
+export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpcional, depoisDoClube }: PropsFormJogador) {
   const { t } = useI18n()
   const { jogadores } = useJogadores()
   const id = useId()
@@ -127,6 +129,7 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
           ))}
         </ul>
       )}
+      {depoisDoClube}
 
       {/* Sempre aberto, separado por uma divisória (pedido do usuário em 03/12/2026: sem seta de abrir). */}
       <section className="contas-jogador" aria-labelledby={`${id}-contas`}>

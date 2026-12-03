@@ -154,7 +154,7 @@
       "unlockedMany": "Atrakinta pasiekimų: {{count}}",
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
       "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir pažymėtos „Ši ranka mano“.",
-      "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ Riichi ir kiniškos skaičiuoklės rezultate.",
+      "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
       "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Platinai užtenka vieno.",
       "hands": {
         "name": "{{count}} laimėtų rankų",

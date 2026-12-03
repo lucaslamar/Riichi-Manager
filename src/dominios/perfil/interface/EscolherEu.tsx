@@ -6,10 +6,10 @@ import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import { partesDoNome } from '@/dominios/jogadores/logica/jogadores'
 
 /**
- * "Quem é você nas partidas?", embaixo do XP: o único lugar onde se escolhe o
- * jogador deste aparelho. Abre a mesma folha de escolher jogador das partidas
- * (busca, recentes, favoritos e "+ Novo jogador"). As conquistas de partida e o
- * "Você ×" do Ranking usam esse jogador.
+ * "Quem é você nas partidas?", no Editar do Perfil, depois do Clube: o único
+ * lugar onde se escolhe o jogador deste aparelho. Abre a folha de escolher
+ * jogador das partidas, só para escolher (sem favoritar nem cadastrar). As conquistas de partida e o
+ * "Você ×" do Ranking usam esse jogador. Vale na hora, sem esperar o Salvar.
  */
 export default function EscolherEu() {
   const { t } = useI18n()

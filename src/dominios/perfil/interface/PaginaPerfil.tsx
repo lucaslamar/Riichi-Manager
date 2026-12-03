@@ -106,7 +106,6 @@ export default function PaginaPerfil() {
             <span>{proximo ? t('profile.nextRank', { rank: nomeDoRank(proximo, t) }) : t('profile.maxRank')}</span>
           </p>
         </div>
-        <EscolherEu />
         {aviso && (
           <p className={`perfil-aviso perfil-aviso--${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>
             {aviso.texto}
@@ -154,6 +153,7 @@ export default function PaginaPerfil() {
           <FormJogador
             inicial={perfil ?? undefined}
             nomeOpcional={{ tamanhoMaximo: TAMANHO_MAXIMO_NOME, padrao: t('profile.defaultName') }}
+            depoisDoClube={<EscolherEu />}
             aoSalvar={(dados) => {
               salvarIdentidade(dados)
               setNomeAberto(null)
