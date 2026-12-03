@@ -56,21 +56,6 @@ const dado = (x: number, y: number, angulo: number, pontos: [number, number][], 
   </g>
 )
 
-/**
- * Um palito de pontos no leque, girado em volta do pé. Os pontos pretos são as
- * marcas do palito (o de 100 tem 8, o de 10.000 tem 4 e o vermelho do meio), e
- * o fundo cobre o palito de trás.
- */
-const palito = (angulo: number, pontos: [number, number][], vermelho = false) => (
-  <g transform={`rotate(${angulo} 32 58)`}>
-    <rect x="27" y="12" width="10" height="46" rx="5" {...traco} strokeWidth={2.5} style={{ fill: 'var(--superficie)' }} />
-    {pontos.map(([px, py]) => (
-      <circle key={`${px}-${py}`} cx={px} cy={py} r="1.3" fill="currentColor" />
-    ))}
-    {vermelho && <circle cx="32" cy="35" r="2.6" fill="#e40303" />}
-  </g>
-)
-
 /** Quatro peças de quebra-cabeça, cada uma com o encaixe entrando na vizinha. */
 const PECAS = [
   { x: 10, y: 10, cor: '#e53935', encaixe: [34.5, 21] },
@@ -103,27 +88,6 @@ const DESENHOS: Record<string, ReactNode> = {
     <g transform="rotate(-35 32 32)">
       <rect x="4" y="27" width="56" height="10" rx="5" {...traco} />
       <circle cx="32" cy="32" r="3" fill="#e40303" />
-    </g>
-  ),
-  palitos: (
-    <g transform="translate(0 -5)">
-      {palito(-42, [
-        [30.5, 17],
-        [33.5, 17],
-        [30.5, 21],
-        [33.5, 21],
-        [30.5, 49],
-        [33.5, 49],
-        [30.5, 53],
-        [33.5, 53],
-      ])}
-      {palito(42, [
-        [32, 19],
-        [32, 24],
-        [32, 46],
-        [32, 51],
-      ], true)}
-      {palito(0, [], true)}
     </g>
   ),
   dados: (

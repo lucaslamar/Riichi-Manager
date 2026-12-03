@@ -66,7 +66,6 @@ const PEDRAS: Avatar[] = [
 export const AVATARES: readonly Avatar[] = [
   ...PEDRAS,
   desenho('palito', 'mahjong'),
-  desenho('palitos', 'mahjong'),
   desenho('dados', 'mahjong'),
 
   ...['rato', 'boi', 'tigre', 'coelho', 'dragao', 'serpente', 'cavalo', 'cabra', 'macaco', 'galo', 'cao', 'porco'].map(
@@ -110,6 +109,11 @@ export const AVATARES: readonly Avatar[] = [
   { id: 'cmc', grupo: 'timesClubes', desenho: { tipo: 'imagem', arquivo: 'avatares/cmc.png' } },
 ]
 
+/** Fotos que saíram do catálogo e a que ficou no lugar (os palitos de pontos saíram em 03/12/2026). */
+const SUBSTITUTAS: Record<string, string> = { palitos: 'palito' }
+
 export function avatarDoId(id: string | undefined): Avatar | undefined {
-  return id ? AVATARES.find((avatar) => avatar.id === id) : undefined
+  if (!id) return undefined
+  const atual = SUBSTITUTAS[id] ?? id
+  return AVATARES.find((avatar) => avatar.id === atual)
 }

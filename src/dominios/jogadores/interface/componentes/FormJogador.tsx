@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import {
-  contasPreenchidas,
   PLATAFORMAS,
   TAMANHO_MAXIMO_CONTA,
   type ContasOnline,
@@ -129,11 +128,11 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
         </ul>
       )}
 
-      <details className="contas-jogador" open={contasPreenchidas(inicial?.contas).length > 0}>
-        <summary>
+      {/* Sempre aberto, separado por uma divisória (pedido do usuário em 03/12/2026: sem seta de abrir). */}
+      <section className="contas-jogador" aria-labelledby={`${id}-contas`}>
+        <h3 id={`${id}-contas`} className="contas-jogador__titulo">
           {t('players.accounts')}
-          <i className="fas fa-chevron-down" aria-hidden="true" />
-        </summary>
+        </h3>
         {PLATAFORMAS.map(({ id: plataforma, nome: site }) => (
           <fieldset key={plataforma} className="conta-jogador">
             <legend>{site}</legend>
@@ -154,7 +153,7 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
             ))}
           </fieldset>
         ))}
-      </details>
+      </section>
 
       <div className="acoes-form-jogador">
         <button type="button" className="btn-contorno" onClick={aoCancelar}>

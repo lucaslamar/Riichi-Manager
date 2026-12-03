@@ -71,44 +71,17 @@
 }
 
 /* Nicks nos sites: fechados, para o formulário não ficar comprido. */
+/* Nicks nos sites: seção sempre aberta, com divisória em cima. */
 .contas-jogador {
-  margin-top: 12px;
+  margin-top: 16px;
   border-top: 1px solid var(--linha-divisoria);
+  padding-top: 12px;
 }
 
-.contas-jogador summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  list-style: none;
-  cursor: pointer;
-}
-
-.contas-jogador summary::-webkit-details-marker {
-  display: none;
-}
-
-.contas-jogador summary i {
-  font-size: 0.8rem;
-  transition: transform 150ms ease;
-}
-
-.contas-jogador[open] summary i {
-  transform: rotate(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contas-jogador summary i {
-    transition: none;
-  }
-}
-
-.contas-jogador summary:focus-visible {
-  outline: 2px solid var(--primario);
-  outline-offset: 2px;
+.contas-jogador__titulo {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
 }
 
 .conta-jogador {
@@ -123,8 +96,9 @@
 .conta-jogador legend {
   margin-bottom: 6px;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 700;
+  color: var(--texto-apoio);
 }
 
 /* Contas preenchidas, na tela do jogador e no Perfil. */

@@ -201,6 +201,7 @@ teste('fotos: ids únicos, grupo conhecido e desenho para cada uma', () => {
     }
   }
   assert.equal(avatarDoId('nao-existe'), undefined)
+  assert.equal(avatarDoId('palitos')?.id, 'palito', 'os palitos de pontos saíram: fica o palito de riichi')
 })
 
 teste('fotos: todas as pedras, e as fotos salvas antes continuam valendo', () => {
