@@ -75,6 +75,8 @@
         "partidas": "対局",
         "yaku": "役",
         "eclipse": "Eclipse",
+        "mcr": "中国麻雀",
+        "app": "アプリ",
         "tutorial": "チュートリアルとランク"
       },
       "noMe": "対局の実績は、ランキングで「これは自分」にしたプレイヤーの対局で数えます。そこで自分のプレイヤーを選んでください。",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Eclipseの覇者",
         "help": "Eclipseの対局を1位で終える。"
+      },
+      "mcr-partida": {
+        "name": "中国麻雀の卓",
+        "help": "スコアボードで中国麻雀（MCR）の対局を終える。"
+      },
+      "mcr-calculadora": {
+        "name": "中国麻雀の電卓",
+        "help": "中国麻雀の電卓で有効な手を計算する。"
+      },
+      "foto-mao": {
+        "name": "手牌の写真",
+        "help": "結果の共有ボタンから手牌の画像を保存か共有する。"
+      },
+      "postar-redes": {
+        "name": "SNSへ",
+        "help": "スマホの共有メニューから手牌の画像を送る。"
       },
       "mangan": {
         "name": "満貫",

@@ -75,6 +75,8 @@
         "partidas": "Partidas",
         "yaku": "Yaku",
         "eclipse": "Eclipse",
+        "mcr": "Mahjong Chino",
+        "app": "En la app",
         "tutorial": "Tutorial y rango"
       },
       "noMe": "Los logros de partida cuentan las partidas del jugador marcado como \"Este soy yo\" en el Ranking. Marca tu jugador allí.",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Dueño del Eclipse",
         "help": "Termina 1.º una partida con Eclipse."
+      },
+      "mcr-partida": {
+        "name": "Mesa china",
+        "help": "Termina una partida de Mahjong Chino (MCR) en el Marcador."
+      },
+      "mcr-calculadora": {
+        "name": "Calculadora china",
+        "help": "Calcula una mano válida en la calculadora de Mahjong Chino."
+      },
+      "foto-mao": {
+        "name": "Foto de la mano",
+        "help": "Guarda o comparte la imagen de una mano, con el botón de compartir del resultado."
+      },
+      "postar-redes": {
+        "name": "En las redes",
+        "help": "Envía la imagen de una mano con el menú de compartir del celular."
       },
       "mangan": {
         "name": "Mangan",

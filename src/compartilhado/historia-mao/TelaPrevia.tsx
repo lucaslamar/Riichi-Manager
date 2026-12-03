@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { baixarArquivo, salvarArquivo } from '@/compartilhado/adaptadores/arquivo'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { URL_DO_APP } from '@/compartilhado/marca/url-app'
+import { avisarImagemSalva } from './eventos'
 import { enderecoDoMascote, MASCOTE_QR_SRC } from './mascote'
 import MascoteQr from './MascoteQr'
 import HanCarimbo from './HanCarimbo'
@@ -127,11 +128,15 @@ export default function TelaPrevia({
     if (!arquivo) return
     void salvarArquivo(arquivo.name, arquivo, arquivo.type).then((resultado) => {
       if (resultado === 'baixado') setAviso(t('historiaMao.salva'))
+      if (resultado === 'baixado' || resultado === 'compartilhado') avisarImagemSalva(resultado)
     })
   }
 
   const salvar = () => {
-    if (arquivo && baixarArquivo(arquivo) === 'baixado') setAviso(t('historiaMao.salva'))
+    if (arquivo && baixarArquivo(arquivo) === 'baixado') {
+      setAviso(t('historiaMao.salva'))
+      avisarImagemSalva('baixado')
+    }
   }
 
   const resumoVisivel = dados.resumo.toLowerCase() !== (dados.patamar ?? '').toLowerCase()

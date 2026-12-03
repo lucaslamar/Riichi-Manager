@@ -75,6 +75,8 @@
         "partidas": "对局",
         "yaku": "役",
         "eclipse": "Eclipse",
+        "mcr": "国标麻将",
+        "app": "应用",
         "tutorial": "教程与段位"
       },
       "noMe": "对局成就统计在排名中标为“这是我”的玩家的对局。请在那里标记你的玩家。",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Eclipse之主",
         "help": "以第1名结束一场Eclipse对局。"
+      },
+      "mcr-partida": {
+        "name": "国标牌桌",
+        "help": "在计分板上打完一场国标麻将（MCR）对局。"
+      },
+      "mcr-calculadora": {
+        "name": "国标计算器",
+        "help": "在国标麻将计算器中算出一手有效的牌。"
+      },
+      "foto-mao": {
+        "name": "手牌照片",
+        "help": "用结果里的分享按钮保存或分享一手牌的图片。"
+      },
+      "postar-redes": {
+        "name": "发到社交网络",
+        "help": "用手机的分享菜单发送一手牌的图片。"
       },
       "mangan": {
         "name": "满贯",

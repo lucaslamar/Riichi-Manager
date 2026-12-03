@@ -75,6 +75,8 @@
         "partidas": "대국",
         "yaku": "역",
         "eclipse": "Eclipse",
+        "mcr": "중국 마작",
+        "app": "앱",
         "tutorial": "튜토리얼과 랭크"
       },
       "noMe": "대국 업적은 랭킹에서 \"이 사람이 나\"로 표시한 플레이어의 대국으로 세요. 거기서 내 플레이어를 표시하세요.",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Eclipse의 주인",
         "help": "Eclipse 대국을 1위로 끝내세요."
+      },
+      "mcr-partida": {
+        "name": "중국 마작 대국",
+        "help": "점수판에서 중국 마작(MCR) 대국을 끝내세요."
+      },
+      "mcr-calculadora": {
+        "name": "중국 마작 계산기",
+        "help": "중국 마작 계산기로 올바른 손을 계산하세요."
+      },
+      "foto-mao": {
+        "name": "손패 사진",
+        "help": "결과의 공유 버튼으로 손패 이미지를 저장하거나 공유하세요."
+      },
+      "postar-redes": {
+        "name": "SNS로",
+        "help": "휴대폰의 공유 메뉴로 손패 이미지를 보내세요."
       },
       "mangan": {
         "name": "만관",

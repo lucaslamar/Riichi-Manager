@@ -7,6 +7,7 @@ import { ESTILO_MELD } from '@/dominios/calculadora-mao/interface/constantes'
 import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.css'
 import { pedrasDaChamada, type CondicoesMcr, type Flor, type MaoChinesa } from '../logica/montagem'
 import type { FanContado } from '../logica/tipos'
+import { registrarAcao } from '@/dominios/perfil/persistencia/xpLocal'
 import { PedrasChamada } from './MaoChinesaAtual'
 import BotaoCompartilharMao from '@/compartilhado/historia-mao/BotaoCompartilharMao'
 import type { DadosHistoria } from '@/compartilhado/historia-mao/comporHistoria'
@@ -125,6 +126,12 @@ export default function ModalResultadoMcr({
   const idDescricao = useId()
   const { fan, pagamento } = resultado
   const invalida = !fan.batida || !fan.valido
+
+  // Conquista "Calculadora chinesa": a primeira mão válida calculada.
+  useEffect(() => {
+    if (!invalida) registrarAcao('mcr-calculadora')
+  }, [invalida])
+
   const linhas = linhasDoResultado(fan.fans, fan.flores)
   const [aberta, setAberta] = useState<string | null>(null)
   const linhaAberta = linhas.find((linha) => linha.chave === aberta)

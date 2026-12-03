@@ -24,7 +24,7 @@ import PaginaAprender from '@/dominios/aprender-a-jogar/interface/PaginaAprender
 import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
 import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
 import AvisoSubidaRank from '@/dominios/perfil/interface/AvisoSubidaRank'
-import ConquistasDasPartidas from '@/dominios/perfil/interface/ConquistasDasPartidas'
+import VigiaConquistas from '@/dominios/perfil/interface/VigiaConquistas'
 
 const PaginaCenterpiece = lazy(
   () => import('@/dominios/centerpiece/interface/paginas/PaginaCenterpiece'),
@@ -264,7 +264,7 @@ export default function App() {
       )}
 
       <AvisoSubidaRank />
-      <ConquistasDasPartidas />
+      <VigiaConquistas />
     </>
   )
 }

@@ -75,6 +75,8 @@
         "partidas": "Matches",
         "yaku": "Yaku",
         "eclipse": "Eclipse",
+        "mcr": "Chinese Mahjong",
+        "app": "Around the app",
         "tutorial": "Tutorial and rank"
       },
       "noMe": "Match achievements count the matches of the player marked as \"This is me\" in the Ranking. Mark your player there.",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Eclipse master",
         "help": "Finish an Eclipse match in 1st place."
+      },
+      "mcr-partida": {
+        "name": "Chinese table",
+        "help": "Finish a Chinese Mahjong (MCR) match in the Scoreboard."
+      },
+      "mcr-calculadora": {
+        "name": "Chinese calculator",
+        "help": "Calculate a valid hand in the Chinese Mahjong calculator."
+      },
+      "foto-mao": {
+        "name": "Hand photo",
+        "help": "Save or share the image of a hand, from the share button on the result."
+      },
+      "postar-redes": {
+        "name": "On social media",
+        "help": "Send the image of a hand through your phone's share menu."
       },
       "mangan": {
         "name": "Mangan",

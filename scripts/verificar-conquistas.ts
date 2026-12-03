@@ -13,6 +13,7 @@ import {
 } from '../src/dominios/aprender-a-jogar/logica/modulos'
 import { MODULOS_MCR_OPCIONAIS } from '../src/dominios/aprender-a-jogar/conteudo/mcr/modulos'
 import type { Cadeira, Partida } from '../src/dominios/centerpiece/logica/partida'
+import type { PlacarMcr } from '../src/dominios/placar-mcr/logica/placar'
 import { CONQUISTAS, desbloquearConquistas, ID_PLATINA } from '../src/dominios/gamificacao/logica/conquistas'
 import {
   historicoDasPartidas,
@@ -31,6 +32,7 @@ import {
 import {
   assinarConquistasNovas,
   ganharXp,
+  registrarAcao,
   verificarConquistasDasPartidas,
 } from '../src/dominios/perfil/persistencia/xpLocal'
 
@@ -268,8 +270,8 @@ function partidaTeste({
   } as unknown as Partida
 }
 
-teste('conquistas: são 50, com uma Platina', () => {
-  assert.equal(CONQUISTAS.length, 50)
+teste('conquistas: são 54, com uma Platina', () => {
+  assert.equal(CONQUISTAS.length, 54)
   assert.deepEqual(
     CONQUISTAS.filter(({ nivel }) => nivel === 'platina').map(({ id }) => id),
     [ID_PLATINA],
@@ -379,13 +381,59 @@ teste('aviso: conquista nova de partida avisa, a da abertura não', () => {
   const avisos: string[][] = []
   const parar = assinarConquistasNovas((novas) => avisos.push(novas))
   const primeira = [partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', eventos: [evento({ tipo: 'tsumo', vencedor: 0 })] })]
-  verificarConquistasDasPartidas(primeira, 'eu', { silencioso: true })
+  verificarConquistasDasPartidas(primeira, [], 'eu', { silencioso: true })
   const segunda = [...primeira, partidaTeste({ id: 'p2', data: '2026-11-02T10:00:00Z', colocacaoDoEu: 1 })]
-  verificarConquistasDasPartidas(segunda, 'eu')
-  verificarConquistasDasPartidas(segunda, 'eu')
+  verificarConquistasDasPartidas(segunda, [], 'eu')
+  verificarConquistasDasPartidas(segunda, [], 'eu')
   parar()
   assert.deepEqual(avisos, [['primeiro-lugar']])
   assert.deepEqual(ids(lerPerfil()!), ['primeira-vitoria', 'primeiro-lugar'])
+})
+
+const placarMcr = (id: string, finalizadoEm: string | null, jogadorIds = ['eu', 'a', 'b', 'c']) =>
+  ({ id, criadoEm: '2026-11-01T09:00:00Z', jogadorIds, maos: [], finalizadoEm }) as unknown as PlacarMcr
+
+teste('MCR: placar finalizado com o "eu" dá Mesa chinesa, com a data do placar', () => {
+  const placares = [
+    placarMcr('aberto', null),
+    placarMcr('sem-eu', '2026-11-02T10:00:00Z', ['a', 'b', 'c', 'd']),
+    placarMcr('meu', '2026-11-03T10:00:00Z'),
+  ]
+  const historico = historicoDasPartidas([], 'eu', placares)
+  assert.equal(historico.length, 1)
+  assert.equal(historico[0].partidas.mcr, 1)
+  const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, historico)
+  assert.deepEqual(perfil.conquistas, [{ id: 'mcr-partida', data: '2026-11-03T10:00:00Z' }])
+})
+
+teste('MCR: placares e partidas do Riichi entram juntos, em ordem de data', () => {
+  const partidas = [partidaTeste({ id: 'p1', data: '2026-11-05T10:00:00Z', colocacaoDoEu: 1 })]
+  const historico = historicoDasPartidas(partidas, 'eu', [placarMcr('m1', '2026-11-04T10:00:00Z')])
+  assert.deepEqual(
+    historico.map(({ data, partidas: situacao }) => [data, situacao.mcr, situacao.primeiros]),
+    [
+      ['2026-11-04T10:00:00Z', 1, 0],
+      ['2026-11-05T10:00:00Z', 1, 1],
+    ],
+  )
+})
+
+teste('ação: calculadora chinesa e foto da mão saem na hora, uma vez só, com aviso', () => {
+  armazenamento({ [CHAVE_PERFIL]: JSON.stringify(perfilNovo()) })
+  const avisos: string[][] = []
+  const parar = assinarConquistasNovas((novas) => avisos.push(novas))
+  registrarAcao('mcr-calculadora')
+  registrarAcao('mcr-calculadora')
+  registrarAcao('foto-mao', 'postar-redes')
+  registrarAcao('nao-existe')
+  parar()
+  assert.deepEqual(avisos, [['mcr-calculadora'], ['foto-mao', 'postar-redes']])
+  assert.deepEqual(ids(lerPerfil()!), ['mcr-calculadora', 'foto-mao', 'postar-redes'])
+})
+
+teste('ação: só a conquista de ação pedida, não as de partida', () => {
+  const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, [], ['primeiro-lugar', 'foto-mao'])
+  assert.deepEqual(ids(perfil), ['foto-mao'])
 })
 
 console.log(`Conquistas e progresso: ${testes} testes ok.`)

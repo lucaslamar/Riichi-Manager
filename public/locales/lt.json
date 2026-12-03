@@ -75,6 +75,8 @@
         "partidas": "Partijos",
         "yaku": "Yaku",
         "eclipse": "Eclipse",
+        "mcr": "Kiniškas madžongas",
+        "app": "Programėlėje",
         "tutorial": "Mokymas ir rangas"
       },
       "noMe": "Partijų pasiekimai skaičiuoja žaidėjo, pažymėto „Tai aš esu“ reitinge, partijas. Pažymėkite ten savo žaidėją.",
@@ -137,6 +139,22 @@
       "eclipse-primeiro": {
         "name": "Eclipse valdovas",
         "help": "Užbaikite Eclipse partiją 1-oje vietoje."
+      },
+      "mcr-partida": {
+        "name": "Kiniškas stalas",
+        "help": "Užbaikite kiniško madžongo (MCR) partiją rezultatų lentoje."
+      },
+      "mcr-calculadora": {
+        "name": "Kiniška skaičiuoklė",
+        "help": "Apskaičiuokite tinkamą ranką kiniško madžongo skaičiuoklėje."
+      },
+      "foto-mao": {
+        "name": "Rankos nuotrauka",
+        "help": "Išsaugokite arba pasidalykite rankos vaizdu rezultato dalijimosi mygtuku."
+      },
+      "postar-redes": {
+        "name": "Socialiniuose tinkluose",
+        "help": "Išsiųskite rankos vaizdą telefono dalijimosi meniu."
       },
       "mangan": {
         "name": "Mangan",

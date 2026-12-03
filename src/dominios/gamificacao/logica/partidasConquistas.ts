@@ -1,4 +1,5 @@
 import { cadeirasDaPartida, type Cadeira, type Partida } from '@/dominios/centerpiece/logica/partida'
+import type { PlacarMcr } from '@/dominios/placar-mcr/logica/placar'
 import {
   contadoresDaPartida,
   ORDEM_PATAMAR,
@@ -94,6 +95,8 @@ export interface SituacaoPartidas {
   viradas: number
   yakus: readonly YakuConquista[]
   eclipse: { partidas: number; primeiros: number; sombras: number }
+  /** Placares do MCR finalizados. */
+  mcr: number
 }
 
 export const PARTIDAS_VAZIAS: SituacaoPartidas = {
@@ -106,6 +109,7 @@ export const PARTIDAS_VAZIAS: SituacaoPartidas = {
   viradas: 0,
   yakus: [],
   eclipse: { partidas: 0, primeiros: 0, sombras: 0 },
+  mcr: 0,
 }
 
 /** A situação logo depois de cada partida do "eu", da mais antiga à mais nova. */
@@ -178,21 +182,38 @@ function somarPartida(atual: SituacaoPartidas, partida: Partida, eu: Cadeira): S
       primeiros: atual.eclipse.primeiros + (eclipse && primeiro ? 1 : 0),
       sombras: atual.eclipse.sombras + sombras,
     },
+    mcr: atual.mcr,
   }
 }
 
-/** As partidas finalizadas do "eu" (sem as mesas de W.O. não jogadas), acumuladas em ordem. */
-export function historicoDasPartidas(partidas: readonly Partida[], euId: string | null): MarcoPartidas[] {
+/**
+ * As partidas finalizadas do "eu" (sem as mesas de W.O. não jogadas) e os
+ * placares do MCR finalizados com ele na mesa, acumulados em ordem de data.
+ */
+export function historicoDasPartidas(
+  partidas: readonly Partida[],
+  euId: string | null,
+  placaresMcr: readonly PlacarMcr[] = [],
+): MarcoPartidas[] {
   if (!euId) return []
-  const minhas = partidas
+  const doRiichi = partidas
     .filter((partida) => partida.status === 'finalizada' && !partida.wo)
-    .map((partida) => ({ partida, eu: cadeiraDe(partida, euId) }))
-    .filter((item): item is { partida: Partida; eu: Cadeira } => item.eu !== undefined)
-    .sort((uma, outra) => dataDaPartida(uma.partida).localeCompare(dataDaPartida(outra.partida)))
+    .flatMap((partida) => {
+      const eu = cadeiraDe(partida, euId)
+      if (eu === undefined) return []
+      return [{ data: dataDaPartida(partida), somar: (atual: SituacaoPartidas) => somarPartida(atual, partida, eu) }]
+    })
+  const doMcr = placaresMcr.flatMap((placar) =>
+    placar.finalizadoEm && placar.jogadorIds.includes(euId)
+      ? [{ data: placar.finalizadoEm, somar: (atual: SituacaoPartidas) => ({ ...atual, mcr: atual.mcr + 1 }) }]
+      : [],
+  )
 
   let atual = PARTIDAS_VAZIAS
-  return minhas.map(({ partida, eu }) => {
-    atual = somarPartida(atual, partida, eu)
-    return { data: dataDaPartida(partida), partidas: atual }
-  })
+  return [...doRiichi, ...doMcr]
+    .sort((uma, outra) => uma.data.localeCompare(outra.data))
+    .map(({ data, somar }) => {
+      atual = somar(atual)
+      return { data, partidas: atual }
+    })
 }

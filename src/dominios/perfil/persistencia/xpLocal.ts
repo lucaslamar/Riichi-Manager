@@ -1,5 +1,6 @@
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
 import type { Partida } from '@/dominios/centerpiece/logica/partida'
+import type { PlacarMcr } from '@/dominios/placar-mcr/logica/placar'
 import { desbloquearConquistas } from '@/dominios/gamificacao/logica/conquistas'
 import { historicoDasPartidas } from '@/dominios/gamificacao/logica/partidasConquistas'
 import { rankDoXp, type Rank } from '@/dominios/gamificacao/logica/ranks'
@@ -54,20 +55,29 @@ export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
 }
 
 /**
- * Conquistas das partidas do jogador marcado como "Este sou eu". Roda na
+ * Conquistas das partidas (do Riichi e do MCR) do jogador marcado como "Este sou eu". Roda na
  * abertura e a cada mudança nas partidas. Na abertura e ao trocar o "eu", sem
  * aviso: é o que já tinha acontecido.
  */
 export function verificarConquistasDasPartidas(
   partidas: readonly Partida[],
+  placaresMcr: readonly PlacarMcr[],
   euId: string | null,
   { silencioso = false } = {},
 ) {
   const atual = lerPerfil()
   if (!atual) return
   const { concluidos } = lerProgressoGuia('riichi')
-  const historico = historicoDasPartidas(partidas, euId)
+  const historico = historicoDasPartidas(partidas, euId, placaresMcr)
   gravarEAvisar(atual, desbloquearConquistas(atual, { concluidos, xp: atual.xp }, new Date(), historico), silencioso)
+}
+
+/** Conquistas de ação (usar a calculadora chinesa, salvar a foto da mão), ganhas na hora, com aviso. */
+export function registrarAcao(...ids: string[]) {
+  const atual = lerPerfil()
+  if (!atual) return
+  const { concluidos } = lerProgressoGuia('riichi')
+  gravarEAvisar(atual, desbloquearConquistas(atual, { concluidos, xp: atual.xp }, new Date(), [], ids), false)
 }
 
 /**

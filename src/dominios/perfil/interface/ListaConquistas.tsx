@@ -34,14 +34,18 @@ const ICONES: Record<string, string> = {
   'eclipse-partida': 'fa-moon',
   'eclipse-sombra': 'fa-circle-half-stroke',
   'eclipse-primeiro': 'fa-sun',
+  'mcr-partida': 'fa-users',
+  'mcr-calculadora': 'fa-calculator',
+  'foto-mao': 'fa-camera',
+  'postar-redes': 'fa-share-nodes',
 }
 
-const GRUPOS: readonly Exclude<GrupoConquista, 'platina'>[] = ['partidas', 'yaku', 'eclipse', 'tutorial']
+const GRUPOS: readonly Exclude<GrupoConquista, 'platina'>[] = ['partidas', 'yaku', 'eclipse', 'mcr', 'app', 'tutorial']
 const NIVEIS: readonly NivelConquista[] = ['bronze', 'prata', 'ouro', 'platina']
 
 /**
  * Conquistas do Perfil: a contagem por nível, a Platina e os grupos (Partidas,
- * Yaku, Eclipse e Tutorial) que abrem e fecham, para a lista de 50 não
+ * Yaku, Eclipse, Mahjong Chinês, No app e Tutorial) que abrem e fecham, para a lista não
  * esticar o Perfil. As ganhas mostram a data, as outras o que falta.
  */
 export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista[] }) {

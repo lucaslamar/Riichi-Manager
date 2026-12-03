@@ -9,14 +9,14 @@ import { RANKS } from './ranks'
 
 /**
  * Conquistas no estilo dos troféus de console (spec gamificacao.md Goal 6 e
- * pedido do usuário em 03/12/2026): 50, com níveis Bronze, Prata, Ouro e uma
+ * pedido do usuário em 03/12/2026): 54, com níveis Bronze, Prata, Ouro e uma
  * Platina por ganhar todas as outras. As do Tutorial e do rank contam o
  * progresso deste aparelho. As de partida contam as partidas de quem está
  * marcado como "Este sou eu" e ficam com a data da partida em que saíram. Uma
  * vez ganha, a conquista fica, mesmo que o progresso mude.
  */
 export type NivelConquista = 'bronze' | 'prata' | 'ouro' | 'platina'
-export type GrupoConquista = 'platina' | 'tutorial' | 'partidas' | 'yaku' | 'eclipse'
+export type GrupoConquista = 'platina' | 'tutorial' | 'partidas' | 'yaku' | 'eclipse' | 'mcr' | 'app'
 
 export interface ProgressoConquistas {
   /** Módulos concluídos do Tutorial (os dois livros). */
@@ -34,6 +34,8 @@ export type RegraConquista = RegraBase &
   (
     | { fonte: 'progresso'; alcancada: (progresso: ProgressoConquistas) => boolean }
     | { fonte: 'partidas'; alcancada: (partidas: SituacaoPartidas) => boolean }
+    /** Ganha na hora em que a pessoa faz algo no app (`registrarAcao`). */
+    | { fonte: 'acao' }
     | { fonte: 'todas' }
   )
 
@@ -109,6 +111,12 @@ export const CONQUISTAS: readonly RegraConquista[] = [
   partida('eclipse-sombra', 'prata', ({ eclipse }) => eclipse.sombras >= 1, 'eclipse'),
   partida('eclipse-primeiro', 'prata', ({ eclipse }) => eclipse.primeiros >= 1, 'eclipse'),
 
+  partida('mcr-partida', 'bronze', ({ mcr }) => mcr >= 1, 'mcr'),
+  { id: 'mcr-calculadora', nivel: 'bronze', grupo: 'mcr', fonte: 'acao' },
+
+  { id: 'foto-mao', nivel: 'bronze', grupo: 'app', fonte: 'acao' },
+  { id: 'postar-redes', nivel: 'bronze', grupo: 'app', fonte: 'acao' },
+
   ...YAKUS_CONQUISTA.map((yaku) =>
     partida(`yaku-${yaku}`, NIVEL_DO_YAKU[yaku] ?? 'bronze', ({ yakus }) => yakus.includes(yaku), 'yaku'),
   ),
@@ -117,13 +125,15 @@ export const CONQUISTAS: readonly RegraConquista[] = [
 /**
  * Guarda as conquistas alcançadas que ainda não estavam no perfil. As de
  * partida ficam com a data da partida em que saíram (o `historico`, em ordem),
- * as outras com a de agora. Devolve o mesmo perfil quando não há nada novo.
+ * as outras com a de agora. `acoes` são as conquistas de ação que acabaram de
+ * acontecer. Devolve o mesmo perfil quando não há nada novo.
  */
 export function desbloquearConquistas(
   perfil: PerfilJogador,
   situacao: ProgressoConquistas,
   agora: Date,
   historico: readonly MarcoPartidas[] = [],
+  acoes: readonly string[] = [],
 ): PerfilJogador {
   const ganhas = new Set(perfil.conquistas.map((conquista) => conquista.id))
   const novas: Conquista[] = []
@@ -140,6 +150,7 @@ export function desbloquearConquistas(
   }
   for (const regra of CONQUISTAS) {
     if (regra.fonte === 'progresso' && regra.alcancada(situacao)) ganhar(regra.id, agora.toISOString())
+    if (regra.fonte === 'acao' && acoes.includes(regra.id)) ganhar(regra.id, agora.toISOString())
   }
   if (CONQUISTAS.every(({ id }) => id === ID_PLATINA || ganhas.has(id))) ganhar(ID_PLATINA, agora.toISOString())
 
