@@ -1,0 +1,58 @@
+import { criarPerfil, interpretarPerfil, limparNome, type PerfilJogador } from '../logica/perfil'
+
+/**
+ * O perfil mora numa chave versionada do localStorage. As telas leem pela
+ * memória (`lerPerfil`) e são avisadas de cada gravação (`assinarPerfil`).
+ * Sem armazenamento (janela anônima, dados bloqueados), o perfil vale só
+ * enquanto o app está aberto.
+ */
+export const CHAVE_PERFIL = 'riichi-perfil-v1'
+/** Cópia de um perfil salvo que não deu para ler, guardada antes de gravar outro. */
+export const CHAVE_COPIA_PERFIL = 'riichi-perfil-v1-copia'
+
+let memoria: PerfilJogador | null | undefined
+const ouvintes = new Set<() => void>()
+
+function lerDoArmazenamento(): PerfilJogador | null {
+  try {
+    const texto = window.localStorage.getItem(CHAVE_PERFIL)
+    if (texto === null) return null
+    const perfil = interpretarPerfil(JSON.parse(texto))
+    if (!perfil) window.localStorage.setItem(CHAVE_COPIA_PERFIL, texto)
+    return perfil
+  } catch {
+    return null
+  }
+}
+
+/** O perfil deste aparelho, ou `null` se ainda não foi criado. */
+export function lerPerfil(): PerfilJogador | null {
+  if (memoria === undefined) memoria = lerDoArmazenamento()
+  return memoria
+}
+
+export function salvarPerfil(perfil: PerfilJogador) {
+  memoria = perfil
+  try {
+    window.localStorage.setItem(CHAVE_PERFIL, JSON.stringify(perfil))
+  } catch {
+    // Sem armazenamento: fica só na memória.
+  }
+  ouvintes.forEach((ouvinte) => ouvinte())
+}
+
+/** Cria o perfil com o nome (vazio = nome padrão) ou só troca o nome. */
+export function definirNome(nome: string) {
+  const atual = lerPerfil() ?? criarPerfil('', new Date())
+  salvarPerfil({ ...atual, nome: limparNome(nome) })
+}
+
+export function assinarPerfil(ouvinte: () => void): () => void {
+  ouvintes.add(ouvinte)
+  return () => ouvintes.delete(ouvinte)
+}
+
+/** Só para os testes: esquece a memória e lê o armazenamento de novo. */
+export function reiniciarMemoriaPerfil() {
+  memoria = undefined
+}

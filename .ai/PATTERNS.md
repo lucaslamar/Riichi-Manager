@@ -39,6 +39,7 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - Busca que roda no celular tem prazo em `performance.now()`, além do orçamento: o tempo do aparelho manda.
 - Antes de oferecer "sortear de novo", confirme que o resultado pode mudar (sorteio, e não classificação ou grade pronta).
 - Pedra citada em texto de conteúdo (quiz, explicação) vai como token `[3s]` e passa por `TextoComPedras`. Só vira pedra o token com naipe que existe (`[0m]` a `[9s]`, `[1z]` a `[7z]`). `[3]` sem naipe fica como texto. Mão inteira vai na notação compacta e passa por `FileiraPedras`.
+- Dado novo no localStorage usa chave versionada (`riichi-perfil-v1`) e é lido por uma função pura que valida cada campo. Valor salvo que não dá para ler ganha uma cópia (`…-copia`) antes de ser trocado. Nunca apague nem reescreva o progresso de outro domínio: leia só.
 - Texto novo entra nos 7 idiomas: o `test:i18n` falha se faltar uma chave.
 - O glossário do Aprender usa `doGlossario(id)` sempre que o termo existe no Guia de bolso, para as duas telas dizerem a mesma coisa. Texto próprio só para termos que são só do guia (como Genbutsu e Suji).
 - Altura de tela e de folha usa `dvh`, nunca `vh`: no iPad e no celular, `100vh` é maior que a área visível com a barra do navegador. Troque só em contêineres de tela e folhas, não em busca e troca global.

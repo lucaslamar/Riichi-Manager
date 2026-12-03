@@ -1,25 +1,176 @@
-/* Perfil provisório: a mesma superfície da tela Ajustes, com o aviso centralizado. */
+/* Perfil: cartões empilhados na largura da tela Ajustes. Cores só pelos tokens. */
 .pagina-perfil {
   display: grid;
-  justify-items: center;
+  align-content: start;
   gap: 12px;
   width: min(100%, 720px);
   margin-inline: auto;
+  color: var(--texto-principal);
+}
+
+.perfil-cartao {
   border-radius: var(--raio);
-  padding: 32px 20px;
-  background: var(--branco);
-  color: var(--escuro);
+  padding: 16px;
+  background: var(--superficie);
   box-shadow: var(--sombra);
-  text-align: center;
 }
 
-.pagina-perfil__icone {
-  font-size: 3rem;
-  color: var(--cor-texto-suave, #748399);
+/* ─── Cabeçalho: avatar, nome e XP ──────────────────────────────────────── */
+.perfil-cabecalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
 }
 
-.pagina-perfil p {
+.perfil-avatar {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.perfil-identidade {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.perfil-nome {
+  overflow: hidden;
   margin: 0;
-  max-width: 32ch;
-  color: var(--cor-texto-suave, #748399);
+  font-size: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-xp {
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.9rem;
+}
+
+.perfil-editar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-apoio);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.perfil-editar:hover {
+  background: var(--linha-divisoria);
+}
+
+.perfil-editar:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* ─── Desafio do dia (em breve) ─────────────────────────────────────────── */
+.perfil-desafio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto-apoio);
+}
+
+.perfil-desafio > i {
+  font-size: 1.5rem;
+}
+
+.perfil-desafio div {
+  display: grid;
+  gap: 2px;
+}
+
+.perfil-desafio strong {
+  color: var(--texto-principal);
+}
+
+/* ─── Resumo ────────────────────────────────────────────────────────────── */
+.perfil-resumo h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.perfil-resumo dl {
+  display: grid;
+  margin: 0;
+}
+
+.perfil-resumo dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 10px 0;
+}
+
+.perfil-resumo dl > div:first-child {
+  border-top: 0;
+}
+
+.perfil-resumo dt {
+  color: var(--texto-apoio);
+}
+
+.perfil-resumo dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Modal do nome ─────────────────────────────────────────────────────── */
+.modal-nome-perfil__form {
+  display: grid;
+  gap: 8px;
+}
+
+.modal-nome-perfil__form label {
+  font-weight: 700;
+}
+
+.entrada-perfil {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--entrada-borda);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--texto-principal);
+  background: var(--superficie);
+  font: inherit;
+  /* 16px: o iOS não dá zoom no campo. */
+  font-size: 1rem;
+}
+
+.entrada-perfil::placeholder {
+  color: var(--texto-apoio);
+}
+
+.entrada-perfil:focus-visible {
+  border-color: var(--primario);
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+}
+
+.modal-nome-perfil__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.modal-nome-perfil__acoes button {
+  min-height: 44px;
 }

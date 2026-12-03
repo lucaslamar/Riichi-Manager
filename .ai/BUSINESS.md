@@ -257,6 +257,12 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Aprender é um hub (8.5.0, spec gamificacao.md Goal 1): Tutorial, Quiz e Treino. O Tutorial é o livro de sempre, nunca travado por resultado de quiz. Quiz e Treino aparecem como "Em breve" até existirem.
 - Os quizzes de cada módulo do livro continuam dentro do Tutorial (decisão do usuário em 02/12/2026). Tirar as perguntas do livro e pôr o botão "Fazer o quiz deste capítulo" fica para quando a tela do Quiz existir.
 
+## Perfil do jogador (spec gamificacao.md Goal 2, 8.6.0)
+
+- Um perfil por aparelho, só local: sem login nem servidor.
+- Na primeira abertura (também a primeira depois da atualização), o app pergunta "Como você quer ser chamado?". Dá para pular (Depois, X, Esc ou toque fora): o perfil é criado com o nome vazio e a tela mostra o nome padrão do idioma ("Jogador"). A pergunta não volta, e o nome muda pelo lápis do Perfil. Nome com até 24 letras.
+- Resumo do Perfil (decisão do usuário em 03/12/2026): mostra só "Módulos do tutorial X / Y", do livro do modo atual. Taxa de acerto, níveis, estrelas, descarte certo e "Ver estatísticas" ficam de fora até o Quiz e o Treino existirem. O Desafio do dia aparece como "Em breve".
+
 ## Analisador de descarte (pedido do usuário em 01/12/2026)
 
 - Shanten: −1 completa, 0 tenpai, n = n-shanten. Vale o menor entre a forma padrão (4 grupos + par, cada meld é um grupo pronto), Chiitoitsu e Kokushi, os dois últimos só com a mão fechada (kan fechado conta como meld).

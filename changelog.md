@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## Não lançado
+
+### Adicionado
+
+- **Perfil do jogador**: na primeira abertura o app pergunta como você quer ser chamado. Dá para pular, e o nome muda depois pelo lápis do Perfil. O Perfil mostra seu nome, o XP, o Desafio do dia (em breve) e quantos módulos do tutorial você já concluiu.
+
 ## 8.5.0 - 2026-12-02
 
 ### Alterado

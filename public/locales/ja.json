@@ -11,7 +11,18 @@
     "adHidden": "広告スペースは利用できません"
   },
   "profile": {
-    "soon": "近日公開：ランク、XP、今日のチャレンジ、あなたの対局、統計。"
+    "defaultName": "プレイヤー",
+    "nameQuestion": "何と呼べばいいですか？",
+    "nameHelp": "名前はこの端末にだけ保存されます。あとでプロフィールから変更できます。",
+    "nameLabel": "名前",
+    "editName": "名前を編集",
+    "start": "はじめる",
+    "later": "あとで",
+    "save": "保存",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "今日のチャレンジ",
+    "summary": "まとめ",
+    "tutorialModules": "チュートリアルのモジュール"
   },
   "learnHub": {
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",

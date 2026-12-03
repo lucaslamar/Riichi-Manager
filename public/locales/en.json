@@ -11,7 +11,18 @@
     "adHidden": "Ad space unavailable"
   },
   "profile": {
-    "soon": "Coming soon: your rank, XP, the Daily challenge, Your game and Statistics."
+    "defaultName": "Player",
+    "nameQuestion": "What should we call you?",
+    "nameHelp": "Your name stays on this device only. You can change it later in Profile.",
+    "nameLabel": "Your name",
+    "editName": "Edit name",
+    "start": "Start",
+    "later": "Later",
+    "save": "Save",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "Daily challenge",
+    "summary": "Summary",
+    "tutorialModules": "Tutorial modules"
   },
   "learnHub": {
     "tutorialHelp": "Learn to play from scratch, page by page.",

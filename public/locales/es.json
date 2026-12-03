@@ -11,7 +11,18 @@
     "adHidden": "Espacio publicitario no disponible"
   },
   "profile": {
-    "soon": "Pronto: tu rango, XP, el Desafío del día, Tu juego y las Estadísticas."
+    "defaultName": "Jugador",
+    "nameQuestion": "¿Cómo quieres que te llamemos?",
+    "nameHelp": "El nombre queda solo en este dispositivo. Puedes cambiarlo después en el Perfil.",
+    "nameLabel": "Tu nombre",
+    "editName": "Editar nombre",
+    "start": "Empezar",
+    "later": "Después",
+    "save": "Guardar",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "Desafío del día",
+    "summary": "Resumen",
+    "tutorialModules": "Módulos del tutorial"
   },
   "learnHub": {
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",

@@ -102,7 +102,7 @@ Spec: gamificacao.md → Goal 1. Aprender becomes a hub (Tutorial · Quiz · Tre
 Commit: "refactor: transforma aprender em hub".
 ```
 
-## 12 · Perfil
+## ✅ 12 · Perfil
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/perfil.
 Spec: gamificacao.md → Goal 2 and "Storage". Name modal on first launch (skippable), profile screen in the Perfil tab, placeholder "Desafio do dia — em breve". No XP yet (show 0).

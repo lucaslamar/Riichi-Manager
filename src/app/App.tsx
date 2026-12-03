@@ -23,6 +23,8 @@ import GuiaAprender from '@/dominios/aprender-a-jogar/interface/GuiaAprender'
 import PaginaAprender from '@/dominios/aprender-a-jogar/interface/PaginaAprender'
 import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
 import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
+import ModalNomePerfil from '@/dominios/perfil/interface/ModalNomePerfil'
+import { lerPerfil } from '@/dominios/perfil/persistencia/perfilLocal'
 
 const PaginaCenterpiece = lazy(
   () => import('@/dominios/centerpiece/interface/paginas/PaginaCenterpiece'),
@@ -54,6 +56,8 @@ export default function App() {
   const [jogadoresSorteio, setJogadoresSorteio] = useState<3 | 4>(4)
   const [entradaDoSimples, setEntradaDoSimples] = useState<'pedras' | 'notacao' | null>(null)
   const [idiomaAberto, setIdiomaAberto] = useState(false)
+  // Primeira abertura (ou a primeira depois da atualização que trouxe o Perfil): pergunta o nome.
+  const [perguntarNome, setPerguntarNome] = useState(() => !lerPerfil())
   /** Subitem do menu lateral: a Mesa partida abre direto nesta tela. `chave` remonta a cada toque. */
   const [subtela, setSubtela] = useState<{ tela: SubtelaPartida; chave: number } | null>(null)
   // Contador próprio: `navegar` zera a subtela no mesmo ciclo, então a chave não pode vir dela.
@@ -260,6 +264,8 @@ export default function App() {
           }}
         />
       )}
+
+      {perguntarNome && <ModalNomePerfil primeiraVez aoFechar={() => setPerguntarNome(false)} />}
     </>
   )
 }

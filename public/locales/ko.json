@@ -11,7 +11,18 @@
     "adHidden": "광고 영역을 사용할 수 없습니다"
   },
   "profile": {
-    "soon": "곧 제공: 랭크, XP, 오늘의 도전, 내 게임, 통계."
+    "defaultName": "플레이어",
+    "nameQuestion": "어떻게 불러 드릴까요?",
+    "nameHelp": "이름은 이 기기에만 저장됩니다. 나중에 프로필에서 바꿀 수 있어요.",
+    "nameLabel": "이름",
+    "editName": "이름 편집",
+    "start": "시작",
+    "later": "나중에",
+    "save": "저장",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "오늘의 도전",
+    "summary": "요약",
+    "tutorialModules": "튜토리얼 모듈"
   },
   "learnHub": {
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",

@@ -1,0 +1,73 @@
+/**
+ * Perfil do jogador: um por aparelho, só local (sem login nem servidor).
+ * Funções puras: quem lê e grava é `persistencia/perfilLocal.ts`.
+ */
+
+/** Maior nome aceito, para caber no cartão do Perfil em 320px. */
+export const TAMANHO_MAXIMO_NOME = 24
+
+export interface Conquista {
+  id: string
+  /** Data ISO de quando foi desbloqueada. */
+  data: string
+}
+
+export interface PerfilJogador {
+  versao: 1
+  /** Vazio quando a pessoa pulou o nome: a tela mostra o nome padrão do idioma. */
+  nome: string
+  criadoEm: string
+  xp: number
+  /** Ids dos eventos de XP já contados: o mesmo evento nunca conta duas vezes. */
+  eventosXp: string[]
+  conquistas: Conquista[]
+  /** Mãos salvas (passo 26 das specs). Por enquanto sempre vazio. */
+  maosSalvas: unknown[]
+}
+
+export function limparNome(nome: string): string {
+  return nome.trim().replace(/\s+/g, ' ').slice(0, TAMANHO_MAXIMO_NOME)
+}
+
+export function criarPerfil(nome: string, agora: Date): PerfilJogador {
+  return {
+    versao: 1,
+    nome: limparNome(nome),
+    criadoEm: agora.toISOString(),
+    xp: 0,
+    eventosXp: [],
+    conquistas: [],
+    maosSalvas: [],
+  }
+}
+
+/** Inicial do avatar: a primeira letra do nome (ou do nome padrão). */
+export function inicialDoNome(nome: string): string {
+  return [...nome.trim()][0]?.toLocaleUpperCase() ?? '?'
+}
+
+const ehTexto = (valor: unknown): valor is string => typeof valor === 'string'
+
+function ehConquista(valor: unknown): valor is Conquista {
+  const conquista = valor as Conquista
+  return typeof valor === 'object' && valor !== null && ehTexto(conquista.id) && ehTexto(conquista.data)
+}
+
+/**
+ * Lê o perfil salvo. Devolve `null` quando o dado não é um perfil desta versão:
+ * quem chama guarda uma cópia antes de gravar outro por cima.
+ */
+export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
+  if (typeof salvo !== 'object' || salvo === null) return null
+  const perfil = salvo as Partial<PerfilJogador>
+  if (perfil.versao !== 1 || !ehTexto(perfil.nome) || !ehTexto(perfil.criadoEm)) return null
+  return {
+    versao: 1,
+    nome: limparNome(perfil.nome),
+    criadoEm: perfil.criadoEm,
+    xp: typeof perfil.xp === 'number' && Number.isFinite(perfil.xp) ? Math.max(0, perfil.xp) : 0,
+    eventosXp: Array.isArray(perfil.eventosXp) ? perfil.eventosXp.filter(ehTexto) : [],
+    conquistas: Array.isArray(perfil.conquistas) ? perfil.conquistas.filter(ehConquista) : [],
+    maosSalvas: Array.isArray(perfil.maosSalvas) ? perfil.maosSalvas : [],
+  }
+}

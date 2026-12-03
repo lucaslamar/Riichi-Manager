@@ -11,7 +11,18 @@
     "adHidden": "Reklamos vieta neprieinama"
   },
   "profile": {
-    "soon": "Netrukus: jūsų rangas, XP, dienos iššūkis, jūsų žaidimas ir statistika."
+    "defaultName": "Žaidėjas",
+    "nameQuestion": "Kaip jus vadinti?",
+    "nameHelp": "Vardas saugomas tik šiame įrenginyje. Vėliau jį galite pakeisti profilyje.",
+    "nameLabel": "Jūsų vardas",
+    "editName": "Keisti vardą",
+    "start": "Pradėti",
+    "later": "Vėliau",
+    "save": "Išsaugoti",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "Dienos iššūkis",
+    "summary": "Santrauka",
+    "tutorialModules": "Mokymo moduliai"
   },
   "learnHub": {
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",

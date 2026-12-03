@@ -29,6 +29,11 @@ async function abrir(page: Page, nome: string) {
 async function preparar(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem('riichi-manager-dica-tela-cheia', '1')
+    // Perfil já criado: a pergunta do nome da primeira abertura não cobre as telas.
+    localStorage.setItem(
+      'riichi-perfil-v1',
+      JSON.stringify({ versao: 1, nome: '', criadoEm: '2026-01-01T00:00:00.000Z', xp: 0, eventosXp: [], conquistas: [], maosSalvas: [] }),
+    )
   })
   await page.goto('/Riichi-Manager/')
   await page.waitForSelector('.item-tab-inferior, .item-menu-global', { state: 'attached' })
