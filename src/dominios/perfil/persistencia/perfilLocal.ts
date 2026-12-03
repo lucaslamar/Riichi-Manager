@@ -41,10 +41,18 @@ export function salvarPerfil(perfil: PerfilJogador) {
   ouvintes.forEach((ouvinte) => ouvinte())
 }
 
-/** Cria o perfil com o nome (vazio = nome padrão) ou só troca o nome. */
+/**
+ * Cria o perfil sem nome na abertura do app, para o XP contar desde o
+ * começo. O nome é perguntado depois, no primeiro acesso ao Perfil.
+ */
+export function garantirPerfil() {
+  if (!lerPerfil()) salvarPerfil(criarPerfil('', new Date()))
+}
+
+/** Troca o nome (vazio = nome padrão) e marca a pergunta como respondida. */
 export function definirNome(nome: string) {
   const atual = lerPerfil() ?? criarPerfil('', new Date())
-  salvarPerfil({ ...atual, nome: limparNome(nome) })
+  salvarPerfil({ ...atual, nome: limparNome(nome), nomePerguntado: true })
 }
 
 export function assinarPerfil(ouvinte: () => void): () => void {

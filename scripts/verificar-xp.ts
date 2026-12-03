@@ -16,7 +16,7 @@ import {
 } from '../src/dominios/gamificacao/logica/xp'
 import { criarPerfil, interpretarPerfil } from '../src/dominios/perfil/logica/perfil'
 import { CHAVE_PERFIL, reiniciarMemoriaPerfil } from '../src/dominios/perfil/persistencia/perfilLocal'
-import { aplicarXpRetroativo, assinarSubidaRank, ganharXp } from '../src/dominios/perfil/persistencia/xpLocal'
+import { aplicarXpRetroativo, assinarSubidaRank, ganharXp, iniciarPerfil } from '../src/dominios/perfil/persistencia/xpLocal'
 
 let testes = 0
 function teste(nome: string, corpo: () => void) {
@@ -147,6 +147,14 @@ teste('retroativo: sem perfil ainda, nada é criado', () => {
   const dados = armazenamento({ [CHAVE_TUTORIAL]: progresso(['pedras']) })
   aplicarXpRetroativo()
   assert.equal(dados.get(CHAVE_PERFIL), undefined)
+})
+
+teste('abertura do app: perfil novo já recebe o XP do Tutorial concluído', () => {
+  const dados = armazenamento({ [CHAVE_TUTORIAL]: progresso(['pedras', 'mesa']) })
+  iniciarPerfil()
+  const perfil = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(perfil.xp, 10)
+  assert.equal(perfil.nomePerguntado, false)
 })
 
 teste('subida de rank avisa uma vez, com o rank novo', () => {

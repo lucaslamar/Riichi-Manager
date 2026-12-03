@@ -22,6 +22,8 @@ export interface PerfilJogador {
   versao: 1
   /** Vazio quando a pessoa pulou o nome: a tela mostra o nome padrão do idioma. */
   nome: string
+  /** A pergunta do nome já apareceu (no primeiro acesso ao Perfil). */
+  nomePerguntado: boolean
   criadoEm: string
   xp: number
   /** Ids dos eventos de XP já contados: o mesmo evento nunca conta duas vezes. */
@@ -41,6 +43,7 @@ export function criarPerfil(nome: string, agora: Date): PerfilJogador {
   return {
     versao: 1,
     nome: limparNome(nome),
+    nomePerguntado: limparNome(nome) !== '',
     criadoEm: agora.toISOString(),
     xp: 0,
     eventosXp: [],
@@ -83,6 +86,8 @@ export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
   return {
     versao: 1,
     nome: limparNome(perfil.nome),
+    // Perfil sem o campo, com nome, já respondeu a pergunta.
+    nomePerguntado: perfil.nomePerguntado === true || limparNome(perfil.nome) !== '',
     criadoEm: perfil.criadoEm,
     xp: typeof perfil.xp === 'number' && Number.isFinite(perfil.xp) ? Math.max(0, perfil.xp) : 0,
     eventosXp: Array.isArray(perfil.eventosXp) ? perfil.eventosXp.filter(ehTexto) : [],

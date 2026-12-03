@@ -1,7 +1,7 @@
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
 import { rankDoXp, type Rank } from '@/dominios/gamificacao/logica/ranks'
 import { aplicarEventoXp, dataLocal, eventosDoTutorial, type EventoXp } from '@/dominios/gamificacao/logica/xp'
-import { lerPerfil, salvarPerfil } from './perfilLocal'
+import { garantirPerfil, lerPerfil, salvarPerfil } from './perfilLocal'
 
 /**
  * Porta de entrada do XP para as telas: o Tutorial chama `ganharXp` ao
@@ -17,8 +17,8 @@ export function assinarSubidaRank(ouvinte: (rank: Rank) => void): () => void {
 
 /**
  * Conta os eventos no perfil (os já contados não somam de novo). Sem perfil
- * ainda, nada acontece: o XP retroativo é aplicado quando ele é criado. Ao
- * subir de rank, avisa o toast, menos quando `silencioso`.
+ * (o app sempre cria um na abertura), nada acontece. Ao subir de rank, avisa
+ * o toast, menos quando `silencioso`.
  */
 export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
   const atual = lerPerfil()
@@ -39,4 +39,10 @@ export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
  */
 export function aplicarXpRetroativo() {
   ganharXp(eventosDoTutorial(lerProgressoGuia('riichi').concluidos), { silencioso: true })
+}
+
+/** Na abertura do app: o perfil (sem nome, se ainda não existe) e o XP retroativo. */
+export function iniciarPerfil() {
+  garantirPerfil()
+  aplicarXpRetroativo()
 }

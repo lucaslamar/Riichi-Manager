@@ -10,6 +10,7 @@ import {
   CHAVE_COPIA_PERFIL,
   CHAVE_PERFIL,
   definirNome,
+  garantirPerfil,
   lerPerfil,
   reiniciarMemoriaPerfil,
 } from '../src/dominios/perfil/persistencia/perfilLocal'
@@ -45,6 +46,7 @@ teste('perfil novo começa com 0 XP e listas vazias', () => {
   assert.deepEqual(perfil, {
     versao: 1,
     nome: 'Ana',
+    nomePerguntado: true,
     criadoEm: AGORA.toISOString(),
     xp: 0,
     eventosXp: [],
@@ -80,17 +82,30 @@ teste('versão desconhecida não é lida como perfil', () => {
   assert.equal(interpretarPerfil('texto'), null)
 })
 
-teste('sem perfil salvo: nada é lido e a primeira abertura pergunta o nome', () => {
-  armazenamento()
+teste('abertura do app: cria o perfil sem nome e sem perguntar', () => {
+  const dados = armazenamento()
   assert.equal(lerPerfil(), null)
+  garantirPerfil()
+  const salvo = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(salvo.nome, '')
+  assert.equal(salvo.nomePerguntado, false)
+  garantirPerfil()
+  assert.equal(JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null').criadoEm, salvo.criadoEm, 'não recria')
 })
 
-teste('pular o nome cria o perfil com o nome vazio (nome padrão na tela)', () => {
+teste('pular o nome no Perfil deixa o nome padrão e a pergunta não volta', () => {
   const dados = armazenamento()
+  garantirPerfil()
   definirNome('')
   const salvo = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
   assert.equal(salvo.nome, '')
-  assert.equal(salvo.xp, 0)
+  assert.equal(salvo.nomePerguntado, true)
+})
+
+teste('perfil salvo sem o campo da pergunta: com nome já respondeu, sem nome ainda não', () => {
+  const salvo = { versao: 1, criadoEm: AGORA.toISOString() }
+  assert.equal(interpretarPerfil({ ...salvo, nome: 'Rin' })?.nomePerguntado, true)
+  assert.equal(interpretarPerfil({ ...salvo, nome: '' })?.nomePerguntado, false)
 })
 
 teste('trocar o nome mantém o resto do perfil', () => {

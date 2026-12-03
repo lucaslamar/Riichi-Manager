@@ -260,7 +260,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 ## Perfil do jogador (spec gamificacao.md Goal 2, 8.6.0)
 
 - Um perfil por aparelho, só local: sem login nem servidor.
-- Na primeira abertura (também a primeira depois da atualização), o app pergunta "Como você quer ser chamado?". Dá para pular (Depois, X, Esc ou toque fora): o perfil é criado com o nome vazio e a tela mostra o nome padrão do idioma ("Jogador"). A pergunta não volta, e o nome muda pelo lápis do Perfil. Nome com até 24 letras.
+- O perfil é criado sem nome na abertura do app, sem perguntar nada, para o XP contar desde o começo. "Como você quer ser chamado?" aparece no primeiro acesso ao Perfil, não na abertura (decisão do usuário em 03/12/2026: o app abre na Calculadora, muitas vezes no meio da partida, e o nome só é usado no Perfil). Dá para pular (Depois, X, Esc ou toque fora): fica o nome padrão do idioma ("Jogador"). A pergunta não volta, e o nome muda pelo lápis do Perfil. Nome com até 24 letras.
 - Resumo do Perfil (decisão do usuário em 03/12/2026): mostra só "Módulos do tutorial X / Y", do livro do modo atual. Taxa de acerto, níveis, estrelas, descarte certo e "Ver estatísticas" ficam de fora até o Quiz e o Treino existirem. O Desafio do dia aparece como "Em breve".
 
 ## XP e ranks (spec gamificacao.md Goals 3 e 5, 8.6.0)

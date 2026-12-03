@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "玩家",
     "nameQuestion": "我们该怎么称呼你？",
-    "nameHelp": "名字只保存在这台设备上，之后可以在个人资料里修改。",
+    "nameHelp": "名字只保存在这台设备上，之后可以点铅笔修改。",
     "nameLabel": "你的名字",
     "editName": "编辑名字",
     "start": "开始",

@@ -17,6 +17,7 @@ import { iniciarInstalacao } from './compartilhado/adaptadores/instalacao'
 import { I18nProvider } from './compartilhado/i18n/I18nProvider'
 import { ModoJogoProvider } from './compartilhado/modo-jogo/ModoJogoProvider'
 import { PreferenciasProvider } from './compartilhado/preferencias/PreferenciasProvider'
+import { iniciarPerfil } from './dominios/perfil/persistencia/xpLocal'
 import { iniciarArmazenamento } from './services/storage/iniciarArmazenamento'
 
 // O service worker só existe no build; no dev ele ia guardar arquivos velhos.
@@ -27,7 +28,9 @@ const elementoRaiz = document.getElementById('app')!
 
 // Os dados vêm do banco local (IndexedDB): abre antes da primeira tela, para
 // todas as telas já lerem tudo pronto. Se falhar, segue no localStorage.
-void iniciarArmazenamento().finally(() =>
+// O perfil (e o XP do progresso que já existia) também fica pronto antes.
+void iniciarArmazenamento().finally(() => {
+  iniciarPerfil()
   createRoot(elementoRaiz).render(
     <StrictMode>
       <PreferenciasProvider>
@@ -38,5 +41,5 @@ void iniciarArmazenamento().finally(() =>
         </ModoJogoProvider>
       </PreferenciasProvider>
     </StrictMode>,
-  ),
-)
+  )
+})

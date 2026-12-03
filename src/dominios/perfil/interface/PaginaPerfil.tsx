@@ -6,6 +6,7 @@ import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
 import { inicialDoNome } from '../logica/perfil'
+import { lerPerfil } from '../persistencia/perfilLocal'
 import ModalNomePerfil from './ModalNomePerfil'
 import { nomeDoRank } from './nomeRank'
 import { usePerfil } from './usePerfil'
@@ -19,7 +20,10 @@ export default function PaginaPerfil() {
   const { t, numero } = useI18n()
   const { modo } = useModoJogo()
   const perfil = usePerfil()
-  const [editando, setEditando] = useState(false)
+  // Primeiro acesso ao Perfil: pergunta o nome. Depois, só pelo lápis.
+  const [nomeAberto, setNomeAberto] = useState<'primeiraVez' | 'editar' | null>(() =>
+    lerPerfil()?.nomePerguntado === false ? 'primeiraVez' : null,
+  )
   const idResumo = useId()
 
   const nome = perfil?.nome || t('profile.defaultName')
@@ -49,7 +53,7 @@ export default function PaginaPerfil() {
           className="perfil-editar"
           aria-label={t('profile.editName')}
           title={t('profile.editName')}
-          onClick={() => setEditando(true)}
+          onClick={() => setNomeAberto('editar')}
         >
           <i className="fas fa-pen" aria-hidden="true" />
         </button>
@@ -95,8 +99,12 @@ export default function PaginaPerfil() {
         </dl>
       </section>
 
-      {editando && (
-        <ModalNomePerfil nomeAtual={perfil?.nome ?? ''} aoFechar={() => setEditando(false)} />
+      {nomeAberto && (
+        <ModalNomePerfil
+          primeiraVez={nomeAberto === 'primeiraVez'}
+          nomeAtual={perfil?.nome ?? ''}
+          aoFechar={() => setNomeAberto(null)}
+        />
       )}
     </section>
   )

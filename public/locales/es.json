@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "Jugador",
     "nameQuestion": "¿Cómo quieres que te llamemos?",
-    "nameHelp": "El nombre queda solo en este dispositivo. Puedes cambiarlo después en el Perfil.",
+    "nameHelp": "El nombre queda solo en este dispositivo. Puedes cambiarlo después con el lápiz.",
     "nameLabel": "Tu nombre",
     "editName": "Editar nombre",
     "start": "Empezar",

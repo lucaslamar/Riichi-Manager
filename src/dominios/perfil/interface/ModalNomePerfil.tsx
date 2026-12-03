@@ -6,16 +6,16 @@ import { definirNome } from '../persistencia/perfilLocal'
 import './pagina-perfil.css'
 
 interface PropsModalNomePerfil {
-  /** Primeira abertura: "Começar" e "Depois". Editar: "Salvar" e "Cancelar". */
+  /** Primeiro acesso ao Perfil: "Começar" e "Depois". Editar: "Salvar" e "Cancelar". */
   primeiraVez?: boolean
   nomeAtual?: string
   aoFechar: () => void
 }
 
 /**
- * "Como você quer ser chamado?". Na primeira abertura, pular (Depois, X, Esc
- * ou toque fora) cria o perfil com o nome padrão, e a pergunta não volta: o
- * nome muda depois pelo lápis do Perfil.
+ * "Como você quer ser chamado?", no primeiro acesso ao Perfil. Pular (Depois,
+ * X, Esc ou toque fora) deixa o nome padrão, e a pergunta não volta: o nome
+ * muda depois pelo lápis do Perfil.
  */
 export default function ModalNomePerfil({ primeiraVez = false, nomeAtual = '', aoFechar }: PropsModalNomePerfil) {
   const { t } = useI18n()
