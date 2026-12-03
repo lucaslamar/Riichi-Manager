@@ -5,6 +5,8 @@
  * Uso: npm run test:notacao
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { dividirTextoComPedras, parseMao, parseMaoGrupos } from '../src/compartilhado/mahjong/notacao'
 import { parseHand } from '../src/dominios/calculadora-mao/logica/parseHand'
 import {
   chamadasPossiveis,
@@ -252,6 +254,35 @@ caso('teclado: número depois da chamada marcada', () => {
   assert.deepEqual(sequenciasChiComNumero('2'), ['123', '234'])
   assert.deepEqual(sequenciasChiComNumero('9'), ['789'])
   assert.deepEqual(sequenciasChiComNumero('0'), ['340', '406', '067'])
+})
+
+caso('dividirTextoComPedras: tokens viram pedras, o resto fica texto', () => {
+  assert.deepEqual(dividirTextoComPedras('Tenpai: falta apenas um [9p]'), [
+    { texto: 'Tenpai: falta apenas um ' },
+    { pedra: '9p' },
+  ])
+  assert.deepEqual(dividirTextoComPedras('[1z][0m] e [7z]'), [
+    { pedra: '1z' },
+    { pedra: '0m' },
+    { texto: ' e ' },
+    { pedra: '7z' },
+  ])
+  assert.deepEqual(dividirTextoComPedras('[1][2][3] e [8z]'), [{ texto: '[1][2][3] e [8z]' }])
+  assert.deepEqual(dividirTextoComPedras(''), [])
+})
+
+caso('parseMaoGrupos: um bloco por naipe escrito', () => {
+  assert.deepEqual(parseMaoGrupos('123m 55z'), [['1m', '2m', '3m'], ['5z', '5z']])
+})
+
+caso('quiz-riichi.json: todo token com naipe e toda mão viram pedras', () => {
+  const quiz = readFileSync(new URL('../public/quiz/pt-BR/quiz-riichi.json', import.meta.url), 'utf8')
+  for (const [token] of quiz.matchAll(/\[\d[mpsz]\]/g)) {
+    assert.ok(dividirTextoComPedras(token).every((trecho) => 'pedra' in trecho), token)
+  }
+  for (const [, mao] of quiz.matchAll(/"mao": "([^"]*)"/g)) {
+    assert.equal(parseMao(mao).join('').length, mao.replace(/[mpsz]/g, '').length * 2, mao)
+  }
 })
 
 let falhas = 0

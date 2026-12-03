@@ -66,7 +66,7 @@ Spec: navegacao.md → Goal 3. Remove only the swipe-left gesture in the calcula
 Commit: "fix: remove gesto de deslizar para mpsz na calculadora".
 ```
 
-## 07 · Pedras dentro do texto
+## ✅ 07 · Pedras dentro do texto
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/texto-com-pedras.
 Spec: quiz.md → "Data format" and Goal 2. Create TextoComPedras ([3s] tokens → tile images) and a tile-row component for "mao" strings. Use parseMao from step 01.

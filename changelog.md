@@ -2,6 +2,10 @@
 
 ## 8.4.0 - 2026-12-02
 
+### Adicionado
+
+- **Pedras no texto**: base do novo quiz. Os textos podem citar pedras como [3s] e elas aparecem desenhadas no meio da frase, e a mão da pergunta aparece como fileira de pedras. Ainda não há tela usando, chega com o banco de perguntas.
+
 ### Alterado
 
 - **MPSZ só pelo botão**: na Calculadora, deslizar o dedo para a direita não abre mais a notação MPSZ. Ela abre só pelo botão MPSZ. Os outros gestos continuam: na finalização, o dedo para a direita volta para a edição da mão, e o dedo para a esquerda segue para a próxima tela da barra.
