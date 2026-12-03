@@ -407,11 +407,15 @@
       "descarte": {
         "name": "Melhor descarte",
         "help": "Escolha a pedra que mais acelera a mão.",
+        "question": "Qual pedra você descarta?",
+        "hint": "Toque na pedra que mais acelera a mão.",
         "why": "Cada turno termina num descarte. Treinar a melhor pedra para soltar junta shanten e pedras úteis na decisão que mais se repete numa partida."
       },
       "descarteIishanten": {
         "name": "Descarte iishanten",
         "help": "Todos mantêm 1-shanten. Qual aceita mais pedras?",
+        "question": "Qual descarte aceita mais pedras?",
+        "hint": "A mão fica em 1-shanten com vários descartes. Toque no que deixa mais pedras úteis.",
         "why": "No 1-shanten quase todo descarte parece igual, mas um deles costuma aceitar bem mais pedras. É aqui que os jogadores experientes abrem vantagem."
       },
       "yaku": {
@@ -432,11 +436,20 @@
     },
     "session": {
       "options": "Respostas",
-      "confirm": "Confirmar"
+      "confirm": "Confirmar",
+      "discardLabel": "Mão: toque na pedra para descartar",
+      "discardTile": "Descartar {{tile}}"
     },
     "feedback": {
       "right": "Certo!",
       "wrong": "Não foi dessa vez",
+      "acceptableTitle": "Aceitável",
+      "best": "Melhor",
+      "acceptable": "Aceitável",
+      "acceptableHelp": "Mesmo shanten, com até 2 pedras úteis a menos que a melhor. Vale meio acerto.",
+      "usefulCount": "{{n}} pedras úteis",
+      "yourChoice": "(sua escolha)",
+      "analyze": "Analisar mão",
       "xp": "+{{n}} XP",
       "xpCap": "Limite de XP do Treino de hoje atingido",
       "answer": "Resposta: {{answer}}",

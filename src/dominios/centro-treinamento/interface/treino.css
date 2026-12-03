@@ -395,3 +395,91 @@
   color: var(--texto-apoio);
   font-size: 0.8125rem;
 }
+
+/* ─── Descarte: tocar na pedra da mão ─────────────────────────────────────── */
+
+.treino-pedra-descarte {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.treino-pedra-descarte:disabled {
+  cursor: default;
+}
+
+.treino-pedra-descarte:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.treino-pedra-descarte.melhor {
+  border-color: var(--texto-positivo);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--texto-positivo) 60%, transparent);
+}
+
+.treino-pedra-descarte.aceitavel {
+  border-color: var(--texto-aviso);
+}
+
+.treino-pedra-descarte.errada {
+  border-color: var(--texto-erro);
+}
+
+.treino-pedra-descarte.apagada {
+  opacity: 0.5;
+}
+
+.treino-feedback.aceitavel {
+  border-color: var(--texto-aviso);
+  background: color-mix(in srgb, var(--texto-aviso) 12%, var(--superficie));
+}
+
+.treino-feedback.aceitavel .treino-feedback-topo h3 {
+  color: var(--texto-aviso);
+}
+
+.treino-feedback.aceitavel .treino-botao-principal {
+  background: var(--texto-aviso);
+}
+
+/* Os melhores descartes: a pedra, o shanten que fica, as pedras úteis e o selo. */
+.treino-descartes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-descartes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.treino-descartes li.escolhida {
+  background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+}
+
+.treino-descartes .yaku-tile {
+  --yaku-pedra: 24px;
+}
+
+.treino-descartes strong {
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.treino-botao-analisar {
+  min-height: 44px;
+  margin-top: 4px;
+}

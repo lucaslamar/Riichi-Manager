@@ -1,11 +1,40 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
-import type { PerguntaTreino } from '../logica/tipos'
+import type { PerguntaDescarte, PerguntaTreino } from '../logica/tipos'
+import { ModalAnalisarMao } from './ModalAnalisarMao'
 import type { RespostaDada } from './useTreino'
+
+/** Descartes mostrados na correção: os 4 melhores e, se ficou de fora, o escolhido. */
+const DESCARTES_NA_CORRECAO = 4
+
+function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte; escolhida: string }) {
+  const { t } = useI18n()
+  const linhas = pergunta.opcoes.slice(0, DESCARTES_NA_CORRECAO)
+  const fora = pergunta.opcoes.find(({ pedra }) => pedra === escolhida && !linhas.some((linha) => linha.pedra === pedra))
+  const rotulo = (pedra: string) => {
+    if (pergunta.resposta.includes(pedra)) return t('training.feedback.best')
+    if (pergunta.aceitaveis.includes(pedra)) return t('training.feedback.acceptable')
+    return null
+  }
+  return (
+    <ul className="treino-descartes">
+      {[...linhas, ...(fora ? [fora] : [])].map(({ pedra, shanten, total }) => (
+        <li key={pedra} className={pedra === escolhida ? 'escolhida' : undefined}>
+          <PedraYaku pedra={pedra} />
+          <span>
+            {rotuloShanten(t, shanten)} · {t('training.feedback.usefulCount', { n: total })}
+          </span>
+          {rotulo(pedra) && <strong>{rotulo(pedra)}</strong>}
+          {pedra === escolhida && <span className="sr-only">{t('training.feedback.yourChoice')}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 /**
  * Correção depois de cada resposta: certo ou errado, o XP, a resposta certa e as
@@ -23,9 +52,15 @@ export function CartaoFeedback({
 }) {
   const { t } = useI18n()
   const tituloRef = useRef<HTMLHeadingElement>(null)
-  const uteis = useMemo(() => pedrasUteis(pergunta.mao), [pergunta.mao])
+  const [analisando, setAnalisando] = useState(false)
+  const descarte = pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten'
+  // Na mão de 14 do descarte, as pedras úteis são de cada descarte (na lista de descartes).
+  const uteis = useMemo(() => (descarte ? [] : pedrasUteis(pergunta.mao)), [descarte, pergunta.mao])
   const totalUteis = uteis.reduce((soma, { restantes }) => soma + restantes, 0)
-  const tenpai = pergunta.tipo === 'esperas' || pergunta.resposta === 0
+  const tenpai = pergunta.tipo === 'esperas' || (pergunta.tipo === 'shanten' && pergunta.resposta === 0)
+  const classe = resposta.nota === 1 ? 'certa' : resposta.nota === 0.5 ? 'aceitavel' : 'errada'
+  const titulo = resposta.nota === 1 ? 'right' : resposta.nota === 0.5 ? 'acceptableTitle' : 'wrong'
+  const icone = resposta.nota === 1 ? 'fa-circle-check' : resposta.nota === 0.5 ? 'fa-circle-half-stroke' : 'fa-circle-xmark'
   const forma = useMemo(() => (pergunta.tipo === 'esperas' ? formaDaEspera(pergunta.mao) : null), [pergunta])
 
   useEffect(() => {
@@ -33,13 +68,12 @@ export function CartaoFeedback({
   }, [])
 
   return (
-    <section className={`treino-feedback ${resposta.certa ? 'certa' : 'errada'}`} aria-labelledby="treino-feedback-titulo">
+    <section className={`treino-feedback ${classe}`} aria-labelledby="treino-feedback-titulo">
       <header className="treino-feedback-topo">
         <h3 id="treino-feedback-titulo" ref={tituloRef} tabIndex={-1}>
-          <i className={`fas ${resposta.certa ? 'fa-circle-check' : 'fa-circle-xmark'}`} aria-hidden="true" />{' '}
-          {t(resposta.certa ? 'training.feedback.right' : 'training.feedback.wrong')}
+          <i className={`fas ${icone}`} aria-hidden="true" /> {t(`training.feedback.${titulo}`)}
         </h3>
-        {resposta.certa && (
+        {resposta.nota > 0 && (
           <span className="treino-xp">
             {resposta.xp > 0 ? t('training.feedback.xp', { n: resposta.xp }) : t('training.feedback.xpCap')}
           </span>
@@ -69,24 +103,39 @@ export function CartaoFeedback({
         <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegendUseful')}</p>
       )}
 
-      <p className="treino-feedback-rotulo">
-        {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {
-          kinds: uteis.length,
-          tiles: totalUteis,
-        })}
-      </p>
-      <ul className="treino-uteis">
-        {uteis.map(({ pedra, restantes }) => (
-          <li key={pedra} aria-label={t('training.feedback.remaining', { tile: nomePedraAcessivel(pedra), n: restantes })}>
-            <PedraYaku pedra={pedra} />
-            <span aria-hidden="true">×{restantes}</span>
-          </li>
-        ))}
-      </ul>
+      {descarte && typeof resposta.resposta === 'string' && (
+        <>
+          {resposta.nota === 0.5 && <p className="treino-feedback-legenda">{t('training.feedback.acceptableHelp')}</p>}
+          <CorrecaoDescarte pergunta={pergunta} escolhida={resposta.resposta} />
+          <button type="button" className="btn-contorno treino-botao-analisar" onClick={() => setAnalisando(true)}>
+            <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.feedback.analyze')}
+          </button>
+        </>
+      )}
+
+      {!descarte && (
+        <>
+          <p className="treino-feedback-rotulo">
+            {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {
+              kinds: uteis.length,
+              tiles: totalUteis,
+            })}
+          </p>
+          <ul className="treino-uteis">
+            {uteis.map(({ pedra, restantes }) => (
+              <li key={pedra} aria-label={t('training.feedback.remaining', { tile: nomePedraAcessivel(pedra), n: restantes })}>
+                <PedraYaku pedra={pedra} />
+                <span aria-hidden="true">×{restantes}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <button type="button" className="treino-botao-principal" onClick={aoAvancar}>
         {t('training.feedback.next')}
       </button>
+      {analisando && <ModalAnalisarMao mao={pergunta.mao} aoFechar={() => setAnalisando(false)} />}
     </section>
   )
 }

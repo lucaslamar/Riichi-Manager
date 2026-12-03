@@ -407,11 +407,15 @@
       "descarte": {
         "name": "最佳打牌",
         "help": "选出最能加快这手牌的那张。",
+        "question": "你打哪张牌？",
+        "hint": "点击最能推进手牌的那张牌。",
         "why": "每一巡都以打牌结束。练习最佳打牌，就是把向听数和有效牌合在对局中最常做的判断里。"
       },
       "descarteIishanten": {
         "name": "一向听打牌",
         "help": "打哪张都还是一向听。哪张进张最多？",
+        "question": "哪个打牌进张最多？",
+        "hint": "有几种打法都能保持一向听。点击剩下有效牌最多的那张。",
         "why": "一向听时几乎每张打牌看起来都一样，但通常有一张能接受多得多的牌。老手就是在这里拉开差距的。"
       },
       "yaku": {
@@ -432,11 +436,20 @@
     },
     "session": {
       "options": "答案",
-      "confirm": "确认"
+      "confirm": "确认",
+      "discardLabel": "手牌：点击一张牌打出",
+      "discardTile": "打出{{tile}}"
     },
     "feedback": {
       "right": "答对了！",
       "wrong": "这次没答对",
+      "acceptableTitle": "可接受",
+      "best": "最佳",
+      "acceptable": "可接受",
+      "acceptableHelp": "向听数相同，有效牌比最佳少 2 张以内。算半个正确。",
+      "usefulCount": "有效牌 {{n}} 张",
+      "yourChoice": "（你的选择）",
+      "analyze": "分析手牌",
       "xp": "+{{n}} XP",
       "xpCap": "今天的训练 XP 已达上限",
       "answer": "答案：{{answer}}",

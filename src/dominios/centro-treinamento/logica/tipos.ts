@@ -33,10 +33,36 @@ export interface PerguntaUkeire {
   total: number
 }
 
-export type PerguntaTreino = PerguntaShanten | PerguntaEsperas | PerguntaUkeire
+/** Um descarte da mão de 14: o shanten que fica e quantas pedras úteis sobram (o total do ukeire). */
+export interface OpcaoTreinoDescarte {
+  pedra: string
+  shanten: number
+  total: number
+}
 
-/** O que a pessoa respondeu: o shanten escolhido ou as pedras marcadas. */
-export type RespostaTreino = number | string[]
+/**
+ * Melhor descarte e Descarte iishanten: 14 pedras, tocar a que sai. Melhor é a de
+ * menor shanten e mais pedras úteis. Aceitável é a de mesmo shanten com até 2
+ * pedras úteis a menos (a regra do banco de desafios).
+ */
+export interface PerguntaDescarte {
+  tipo: 'descarte' | 'descarteIishanten'
+  dificuldade: Dificuldade
+  mao: string
+  /** As melhores (mais de uma quando empatam). */
+  resposta: string[]
+  aceitaveis: string[]
+  /** Todos os descartes, do melhor ao pior. */
+  opcoes: OpcaoTreinoDescarte[]
+}
+
+export type PerguntaTreino = PerguntaShanten | PerguntaEsperas | PerguntaUkeire | PerguntaDescarte
+
+/** O que a pessoa respondeu: o shanten escolhido, as pedras marcadas ou a pedra descartada. */
+export type RespostaTreino = number | string[] | string
+
+/** Acerto inteiro, meio acerto (descarte aceitável) ou erro. */
+export type NotaTreino = 1 | 0.5 | 0
 
 /** Pedras que podem aparecer na mão (como no Practice do mjlab): todas, sem honras, só man e pin ou um naipe só. */
 export type PedrasTreino = 'todas' | 'semHonras' | 'doisNaipes' | 'umNaipe'

@@ -407,11 +407,15 @@
       "descarte": {
         "name": "Geriausias išmetimas",
         "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką.",
+        "question": "Kurį akmenį išmetate?",
+        "hint": "Palieskite akmenį, kuris labiausiai pagreitina ranką.",
         "why": "Kiekvienas ėjimas baigiasi išmetimu. Treniruodami geriausią išmetamą akmenį sujungiate shanten ir naudingus akmenis į dažniausią partijos sprendimą."
       },
       "descarteIishanten": {
         "name": "Išmetimas iishanten",
         "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?",
+        "question": "Kuris išmetimas priima daugiausia akmenų?",
+        "hint": "Keli išmetimai palieka ranką 1-shanten. Palieskite tą, po kurio lieka daugiausia naudingų akmenų.",
         "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
       },
       "yaku": {
@@ -432,11 +436,20 @@
     },
     "session": {
       "options": "Atsakymai",
-      "confirm": "Patvirtinti"
+      "confirm": "Patvirtinti",
+      "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
+      "discardTile": "Išmesti {{tile}}"
     },
     "feedback": {
       "right": "Teisingai!",
       "wrong": "Šį kartą ne",
+      "acceptableTitle": "Priimtina",
+      "best": "Geriausias",
+      "acceptable": "Priimtinas",
+      "acceptableHelp": "Tas pats shanten, iki 2 naudingų akmenų mažiau nei geriausias. Vertas pusės teisingo atsakymo.",
+      "usefulCount": "{{n}} naudingi akmenys",
+      "yourChoice": "(jūsų pasirinkimas)",
+      "analyze": "Analizuoti ranką",
       "xp": "+{{n}} XP",
       "xpCap": "Šiandienos treniruotės XP riba pasiekta",
       "answer": "Atsakymas: {{answer}}",

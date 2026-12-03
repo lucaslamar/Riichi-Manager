@@ -8,6 +8,7 @@ import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/Ped
 import type { ModoComPerguntas } from '../logica/sessao'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
+import { RespostaDescarte } from './RespostaDescarte'
 import { RespostaEsperas } from './RespostaEsperas'
 import { RespostaShanten } from './RespostaShanten'
 import { useTreino } from './useTreino'
@@ -41,7 +42,7 @@ function paiDeRolagem(elemento: HTMLElement): HTMLElement {
  * e depois outra mão. Os ajustes do cabeçalho escolhem as pedras da mão.
  */
 export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair: () => void }) {
-  const { t } = useI18n()
+  const { t, idioma } = useI18n()
   const treino = useTreino(modo)
   const { pergunta, respondida, numero } = treino
   useVoltarPorDeslize(aoSair)
@@ -78,7 +79,7 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
       />
       <p className="treino-placar" role="status">
         <span>
-          {t('training.stats.correct', { correct: treino.acertos, answered: treino.respondidas })}
+          {t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
         </span>
         {treino.sequencia > 0 && (
           <span className="treino-sequencia">
@@ -92,9 +93,16 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           {t(`training.modes.${modo}.question`)}
         </h2>
         <p className="treino-dica">{t(`training.modes.${modo}.hint`)}</p>
-        <MaoTreino mao={pergunta.mao} />
+        {pergunta.tipo !== 'descarte' && pergunta.tipo !== 'descarteIishanten' && <MaoTreino mao={pergunta.mao} />}
       </div>
       <div ref={respostaRef}>
+        {(pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') && (
+          <RespostaDescarte
+            pergunta={pergunta}
+            resposta={respondida ? (respondida.resposta as string) : null}
+            aoResponder={treino.responder}
+          />
+        )}
         {pergunta.tipo === 'shanten' && (
           <RespostaShanten
             resposta={respondida ? (respondida.resposta as number) : null}

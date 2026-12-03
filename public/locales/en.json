@@ -407,11 +407,15 @@
       "descarte": {
         "name": "Best discard",
         "help": "Pick the tile that speeds up the hand the most.",
+        "question": "Which tile do you discard?",
+        "hint": "Tap the tile that speeds up the hand the most.",
         "why": "Every turn ends with a discard. Practicing the best tile to let go combines shanten and useful tiles in the decision you make most often in a game."
       },
       "descarteIishanten": {
         "name": "1-shanten discard",
         "help": "Every discard keeps 1-shanten. Which accepts the most tiles?",
+        "question": "Which discard accepts the most tiles?",
+        "hint": "Several discards keep the hand 1-shanten. Tap the one that leaves the most useful tiles.",
         "why": "At 1-shanten almost every discard looks the same, but one of them usually accepts many more tiles. This is where experienced players pull ahead."
       },
       "yaku": {
@@ -432,11 +436,20 @@
     },
     "session": {
       "options": "Answers",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "discardLabel": "Hand: tap a tile to discard it",
+      "discardTile": "Discard {{tile}}"
     },
     "feedback": {
       "right": "Correct!",
       "wrong": "Not this time",
+      "acceptableTitle": "Acceptable",
+      "best": "Best",
+      "acceptable": "Acceptable",
+      "acceptableHelp": "Same shanten, with up to 2 fewer useful tiles than the best. Worth half a correct answer.",
+      "usefulCount": "{{n}} useful tiles",
+      "yourChoice": "(your choice)",
+      "analyze": "Analyze hand",
       "xp": "+{{n}} XP",
       "xpCap": "Today's Training XP limit reached",
       "answer": "Answer: {{answer}}",

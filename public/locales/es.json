@@ -407,11 +407,15 @@
       "descarte": {
         "name": "Mejor descarte",
         "help": "Elige la ficha que más acelera la mano.",
+        "question": "¿Qué ficha descartas?",
+        "hint": "Toca la ficha que más acelera la mano.",
         "why": "Cada turno termina con un descarte. Practicar la mejor ficha para soltar junta shanten y fichas útiles en la decisión que más se repite en una partida."
       },
       "descarteIishanten": {
         "name": "Descarte iishanten",
         "help": "Todos mantienen 1-shanten. ¿Cuál acepta más fichas?",
+        "question": "¿Qué descarte acepta más fichas?",
+        "hint": "Varios descartes dejan la mano en 1-shanten. Toca el que deja más fichas útiles.",
         "why": "En 1-shanten casi todos los descartes parecen iguales, pero uno suele aceptar muchas más fichas. Aquí es donde los jugadores con experiencia sacan ventaja."
       },
       "yaku": {
@@ -432,11 +436,20 @@
     },
     "session": {
       "options": "Respuestas",
-      "confirm": "Confirmar"
+      "confirm": "Confirmar",
+      "discardLabel": "Mano: toca una ficha para descartarla",
+      "discardTile": "Descartar {{tile}}"
     },
     "feedback": {
       "right": "¡Correcto!",
       "wrong": "Esta vez no",
+      "acceptableTitle": "Aceptable",
+      "best": "Mejor",
+      "acceptable": "Aceptable",
+      "acceptableHelp": "Mismo shanten, con hasta 2 fichas útiles menos que la mejor. Vale medio acierto.",
+      "usefulCount": "{{n}} fichas útiles",
+      "yourChoice": "(tu elección)",
+      "analyze": "Analizar mano",
       "xp": "+{{n}} XP",
       "xpCap": "Límite de XP de Entrenamiento de hoy alcanzado",
       "answer": "Respuesta: {{answer}}",

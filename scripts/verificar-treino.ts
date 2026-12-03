@@ -18,8 +18,12 @@ import {
   dificuldadeDoUkeire,
   formaMaisProxima,
   gerarEsperas,
+  classificarDescartes,
+  gerarDescarte,
+  gerarDescarteIishanten,
   gerarShanten,
   gerarUkeire,
+  opcoesDeDescarte,
   maoCompleta,
   ukeireDaMao,
   type Aleatorio,
@@ -32,6 +36,7 @@ import {
   guardarMao,
   LIMITE_MAOS_SALVAS,
   mesmoConjunto,
+  notaDaResposta,
   pedrasUteis,
   perguntaDaMao,
   proximaPergunta,
@@ -129,21 +134,23 @@ teste('pedras dos ajustes: sem honras, só man e pin e um naipe só, nos três m
 })
 
 teste('base: 100 mãos por modo, sem repetir, respostas do motor e todas as pedras dos ajustes', () => {
-  for (const modo of ['shanten', 'esperas', 'ukeire'] as ModoComPerguntas[]) {
+  for (const modo of ['shanten', 'esperas', 'ukeire', 'descarte', 'descarteIishanten'] as ModoComPerguntas[]) {
     const base = BASE[modo] as MaoBase[]
     assert.equal(base.length, 100)
     assert.equal(new Set(base.map(({ mao }) => mao)).size, 100, `${modo} repete mão`)
     for (const item of base) {
-      pedrasValidas(item.mao, 13)
+      pedrasValidas(item.mao, modo.startsWith('descarte') ? 14 : 13)
       const pergunta = perguntaDaMao(modo, item)
       const contagem = contarPedras(parseMao(item.mao))
       if (pergunta.tipo === 'shanten') assert.ok(pergunta.resposta >= 0 && pergunta.resposta <= 4, item.mao)
       else if (pergunta.tipo === 'esperas') {
         assert.ok(pergunta.resposta.length >= 1, item.mao)
         assert.equal(pergunta.dificuldade, dificuldadeDasEsperas(pergunta.resposta.length, contagem), item.mao)
-      } else {
+      } else if (pergunta.tipo === 'ukeire') {
         assert.equal(shantenContagem(contagem, 0), 1, item.mao)
         assert.ok(pergunta.resposta.length >= 1, item.mao)
+      } else {
+        assert.ok(pergunta.resposta.length >= 1 && pergunta.resposta.length <= 2, item.mao)
       }
     }
     for (const pedras of PEDRAS_TREINO) {
@@ -236,6 +243,38 @@ teste('pedras úteis: 13 pedras em 1-shanten, conjunto e total iguais ao motor e
   assert.equal(acertou(pergunta, ['1p', '3s', '6s']), false, 'faltou uma')
 })
 
+teste('descarte: melhor, aceitável e errada pelo shanten e pelas pedras úteis (regra do banco)', () => {
+  // 20261201-05 e -06 do banco: o motor.py dá 4z (33 pedras) e 5z (37 pedras).
+  const banco = opcoesDeDescarte(contarPedras(parseMao('333678m23p23445s4z')))
+  assert.deepEqual(banco[0], { pedra: '4z', shanten: 1, total: 33 })
+  assert.deepEqual(banco[1], { pedra: '4s', shanten: 1, total: 17 })
+  assert.deepEqual(opcoesDeDescarte(contarPedras(parseMao('11m5p3334788889s5z')))[0], { pedra: '5z', shanten: 1, total: 37 })
+  const aleatorio = comSemente(18)
+  const notas = new Set<number>()
+  for (let vez = 0; vez < 120; vez++) {
+    for (const pergunta of [gerarDescarte(aleatorio), gerarDescarteIishanten(aleatorio)]) {
+      pedrasValidas(pergunta.mao, 14)
+      const contagem = contarPedras(parseMao(pergunta.mao))
+      const opcoes = opcoesDeDescarte(contagem)
+      const { melhores, aceitaveis } = classificarDescartes(opcoes)
+      assert.deepEqual(pergunta.resposta, melhores)
+      assert.deepEqual(pergunta.aceitaveis, aceitaveis)
+      const [melhor] = opcoes
+      for (const pedra of aceitaveis) {
+        const opcao = opcoes.find((outra) => outra.pedra === pedra)!
+        assert.equal(opcao.shanten, melhor.shanten)
+        assert.ok(melhor.total - opcao.total >= 1 && melhor.total - opcao.total <= 2)
+      }
+      if (pergunta.tipo === 'descarteIishanten') {
+        assert.equal(melhor.shanten, 1)
+        assert.ok(opcoes.filter(({ shanten }) => shanten === 1).length >= 3)
+      } else assert.ok(melhor.shanten >= 1 && melhor.shanten <= 2)
+      for (const { pedra } of opcoes) notas.add(notaDaResposta(pergunta, pedra))
+    }
+  }
+  assert.deepEqual([...notas].sort(), [0, 0.5, 1], 'aparecem melhores, aceitáveis e erradas')
+})
+
 teste('esperas: só o conjunto exato está certo, em qualquer ordem', () => {
   const pergunta = { tipo: 'esperas', dificuldade: 1, mao: '11123m456p789s55z', resposta: ['1m', '4m', '5z'] } as const
   const correta = { ...pergunta, resposta: [...pergunta.resposta] }
@@ -276,6 +315,11 @@ teste('XP: 2 × dificuldade por acerto, uma vez só, até 150 por dia', () => {
   assert.equal(aplicarEventoXp(perfil, eventoDoAcerto('s2', 1, 1), '2026-12-04').ganho, 2, 'no dia seguinte volta a contar')
 })
 
+teste('XP: o descarte aceitável vale metade (meio acerto)', () => {
+  assert.equal(eventoDoAcerto('s1', 1, 3, 0.5).xp, 3)
+  assert.equal(eventoDoAcerto('s1', 1, 1, 0.5).xp, 1)
+})
+
 teste('XP: +10 a cada 10 acertos seguidos, fora do limite dos acertos', () => {
   const hoje = '2026-12-03'
   let perfil = criarPerfil('Teste', new Date(2026, 11, 3))
@@ -290,7 +334,7 @@ teste('modos: 7 e só os prontos abrem o treino', () => {
   assert.equal(MODOS_TREINO.length, 7)
   assert.deepEqual(
     MODOS_TREINO.filter(({ disponivel }) => disponivel).map(({ id }) => id),
-    ['shanten', 'esperas', 'ukeire'],
+    ['shanten', 'esperas', 'ukeire', 'descarte', 'descarteIishanten'],
   )
 })
 

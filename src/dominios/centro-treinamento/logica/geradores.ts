@@ -12,6 +12,8 @@ import type {
   PedrasTreino,
   PerguntaEsperas,
   PerguntaShanten,
+  OpcaoTreinoDescarte,
+  PerguntaDescarte,
   PerguntaUkeire,
 } from './tipos'
 
@@ -309,5 +311,101 @@ export function gerarUkeire(aleatorio: Aleatorio = Math.random, pedras: PedrasTr
       resposta: uteis.pedras,
       total: uteis.total,
     }
+  }
+}
+
+/** Cada descarte possível da mão de 14, do melhor (menor shanten, mais pedras úteis) ao pior. */
+export function opcoesDeDescarte(contagem: number[]): OpcaoTreinoDescarte[] {
+  const opcoes: OpcaoTreinoDescarte[] = []
+  for (let pedra = 0; pedra < TOTAL_TIPOS; pedra++) {
+    if (contagem[pedra] === 0) continue
+    contagem[pedra]--
+    opcoes.push({ pedra: codigoPedra(pedra), shanten: shantenContagem(contagem, 0), total: ukeireDaMao(contagem).total })
+    contagem[pedra]++
+  }
+  return opcoes.sort((uma, outra) => uma.shanten - outra.shanten || outra.total - uma.total)
+}
+
+/** Até quantas pedras úteis a menos que a melhor um descarte de mesmo shanten ainda é aceitável. */
+export const FOLGA_ACEITAVEL = 2
+
+/** As melhores (empatadas no topo) e as aceitáveis (mesmo shanten, até 2 pedras úteis a menos). */
+export function classificarDescartes(opcoes: OpcaoTreinoDescarte[]) {
+  const [melhor] = opcoes
+  const mesmoShanten = opcoes.filter(({ shanten }) => shanten === melhor.shanten)
+  return {
+    melhores: mesmoShanten.filter(({ total }) => total === melhor.total).map(({ pedra }) => pedra),
+    aceitaveis: mesmoShanten
+      .filter(({ total }) => total < melhor.total && melhor.total - total <= FOLGA_ACEITAVEL)
+      .map(({ pedra }) => pedra),
+  }
+}
+
+/**
+ * Dificuldade pela distância entre a melhor e a primeira que não é melhor nem
+ * aceitável (as margens do banco de desafios): shanten pior ou 8 pedras úteis
+ * a menos é fácil, 4 a 7 é médio, menos que isso é difícil.
+ */
+export function dificuldadeDoDescarte(opcoes: OpcaoTreinoDescarte[]): Dificuldade {
+  const [melhor] = opcoes
+  const { melhores, aceitaveis } = classificarDescartes(opcoes)
+  const seguinte = opcoes.find(({ pedra }) => !melhores.includes(pedra) && !aceitaveis.includes(pedra))
+  if (!seguinte || seguinte.shanten > melhor.shanten) return 1
+  const distancia = melhor.total - seguinte.total
+  if (distancia >= 8) return 1
+  return distancia >= 4 ? 2 : 3
+}
+
+export function perguntaDeDescarte(tipo: PerguntaDescarte['tipo'], contagem: number[]): PerguntaDescarte {
+  const opcoes = opcoesDeDescarte(contagem)
+  const { melhores, aceitaveis } = classificarDescartes(opcoes)
+  return {
+    tipo,
+    dificuldade: dificuldadeDoDescarte(opcoes),
+    mao: contagemEmMpsz(contagem),
+    resposta: melhores,
+    aceitaveis,
+    opcoes,
+  }
+}
+
+/** Mão de 14 pedras a 1 ou 2 shanten (mais pedras trocadas que na de 13), no estilo sorteado. */
+function maoDeQuatorze(aleatorio: Aleatorio, pedras: PedrasTreino): number[] {
+  const estilo = sortearEstilo(aleatorio, pedras)
+  const contagem = maoDoEstilo(aleatorio, estilo, 0.1)
+  const trocas = 2 + sortearAte(aleatorio, 2)
+  tirarPedras(aleatorio, contagem, trocas)
+  porPedras(aleatorio, contagem, trocas, pedrasDoEstilo(estilo))
+  return contagem
+}
+
+/** Melhor descarte: 14 pedras a 1 ou 2 shanten, com no máximo duas melhores e a dificuldade sorteada. */
+export function gerarDescarte(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaDescarte {
+  let alvo = 1 + sortearAte(aleatorio, 3)
+  for (let tentativa = 1; ; tentativa++) {
+    if (tentativa % TENTATIVAS_POR_ALVO === 0) alvo = 1 + sortearAte(aleatorio, 3)
+    const contagem = maoDeQuatorze(aleatorio, pedras)
+    const shanten = shantenContagem(contagem, 0)
+    if (shanten < 1 || shanten > 2) continue
+    const pergunta = perguntaDeDescarte('descarte', contagem)
+    if (pergunta.resposta.length > 2 || pergunta.dificuldade !== alvo) continue
+    return pergunta
+  }
+}
+
+/**
+ * Descarte iishanten: 14 pedras em que pelo menos três descartes diferentes
+ * mantêm o 1-shanten, e a escolha é a que aceita mais pedras.
+ */
+export function gerarDescarteIishanten(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaDescarte {
+  let alvo = 1 + sortearAte(aleatorio, 3)
+  for (let tentativa = 1; ; tentativa++) {
+    if (tentativa % TENTATIVAS_POR_ALVO === 0) alvo = 1 + sortearAte(aleatorio, 3)
+    const contagem = maoDeQuatorze(aleatorio, pedras)
+    if (shantenContagem(contagem, 0) !== 1) continue
+    const pergunta = perguntaDeDescarte('descarteIishanten', contagem)
+    const mantem = pergunta.opcoes.filter(({ shanten }) => shanten === 1).length
+    if (mantem < 3 || pergunta.resposta.length > 2 || pergunta.dificuldade !== alvo) continue
+    return pergunta
   }
 }

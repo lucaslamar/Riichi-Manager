@@ -2,16 +2,16 @@ import { useRef, useState } from 'react'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import BASE from '../dados/base-treino.json'
 import {
-  acertou,
   eventoDaSequencia,
   eventoDoAcerto,
   guardarMao,
+  notaDaResposta,
   novoIdSessao,
   proximaPergunta,
   SEQUENCIA_DO_BONUS,
   type ModoComPerguntas,
 } from '../logica/sessao'
-import type { AjustesTreino, MaoBase, PerguntaTreino, RespostaTreino } from '../logica/tipos'
+import type { AjustesTreino, MaoBase, NotaTreino, PerguntaTreino, RespostaTreino } from '../logica/tipos'
 import {
   lerAjustesTreino,
   lerMaosSalvas,
@@ -25,6 +25,8 @@ const RECENTES_SEM_REPETIR = 50
 export interface RespostaDada {
   resposta: RespostaTreino
   certa: boolean
+  /** 1 acerto, 0,5 descarte aceitável, 0 erro. */
+  nota: NotaTreino
   /** XP que entrou no perfil com esta resposta (0 no erro ou no limite do dia). */
   xp: number
   /** XP do bônus da sequência, quando esta resposta fechou 10 seguidas. */
@@ -37,6 +39,7 @@ interface EstadoTreino {
   numero: number
   respondida: RespostaDada | null
   respondidas: number
+  /** Soma das notas: o descarte aceitável conta meio. */
   acertos: number
   sequencia: number
 }
@@ -71,17 +74,19 @@ export function useTreino(modo: ModoComPerguntas) {
 
   const responder = (resposta: RespostaTreino) => {
     if (estado.respondida) return
-    const certa = acertou(estado.pergunta, resposta)
+    const nota = notaDaResposta(estado.pergunta, resposta)
+    const certa = nota === 1
     const respondidas = estado.respondidas + 1
-    const sequencia = certa ? estado.sequencia + 1 : 0
-    const xp = certa ? ganharXp([eventoDoAcerto(id, respondidas, estado.pergunta.dificuldade)]) : 0
+    // O aceitável não soma nem zera a sequência.
+    const sequencia = certa ? estado.sequencia + 1 : nota === 0 ? 0 : estado.sequencia
+    const xp = nota > 0 ? ganharXp([eventoDoAcerto(id, respondidas, estado.pergunta.dificuldade, nota)]) : 0
     const fechouSequencia = certa && sequencia % SEQUENCIA_DO_BONUS === 0
     const bonus = fechouSequencia ? ganharXp([eventoDaSequencia(id, respondidas)]) : 0
     setEstado({
       ...estado,
-      respondida: { resposta, certa, xp, bonus },
+      respondida: { resposta, certa, nota, xp, bonus },
       respondidas,
-      acertos: estado.acertos + (certa ? 1 : 0),
+      acertos: estado.acertos + nota,
       sequencia,
     })
   }

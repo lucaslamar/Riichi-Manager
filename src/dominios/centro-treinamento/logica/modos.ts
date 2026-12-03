@@ -23,8 +23,8 @@ export const MODOS_TREINO: ModoTreino[] = [
   { id: 'shanten', icone: 'fa-stairs', secaoGuia: 'esperas', disponivel: 'shanten' },
   { id: 'esperas', icone: 'fa-hourglass-half', secaoGuia: 'esperas', disponivel: 'esperas' },
   { id: 'ukeire', icone: 'fa-layer-group', secaoGuia: 'esperas', disponivel: 'ukeire' },
-  { id: 'descarte', icone: 'fa-hand-pointer', secaoGuia: 'esperas' },
-  { id: 'descarteIishanten', icone: 'fa-scale-balanced', secaoGuia: 'esperas' },
+  { id: 'descarte', icone: 'fa-hand-pointer', secaoGuia: 'esperas', disponivel: 'descarte' },
+  { id: 'descarteIishanten', icone: 'fa-scale-balanced', secaoGuia: 'esperas', disponivel: 'descarteIishanten' },
   { id: 'yaku', icone: 'fa-star' },
   { id: 'pontos', icone: 'fa-coins' },
 ]

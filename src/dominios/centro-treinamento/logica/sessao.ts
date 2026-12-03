@@ -11,13 +11,24 @@ import {
   dificuldadeDoShanten,
   dificuldadeDoUkeire,
   formaMaisProxima,
+  gerarDescarte,
+  gerarDescarteIishanten,
   gerarEsperas,
   gerarShanten,
   gerarUkeire,
+  perguntaDeDescarte,
   ukeireDaMao,
   type Aleatorio,
 } from './geradores'
-import type { AjustesTreino, Dificuldade, MaoBase, PedrasTreino, PerguntaTreino, RespostaTreino } from './tipos'
+import type {
+  AjustesTreino,
+  Dificuldade,
+  MaoBase,
+  NotaTreino,
+  PedrasTreino,
+  PerguntaTreino,
+  RespostaTreino,
+} from './tipos'
 
 export type ModoComPerguntas = PerguntaTreino['tipo']
 
@@ -28,6 +39,8 @@ const GERADORES: Record<
   shanten: gerarShanten,
   esperas: gerarEsperas,
   ukeire: gerarUkeire,
+  descarte: gerarDescarte,
+  descarteIishanten: gerarDescarteIishanten,
 }
 
 /** Mãos guardadas no aparelho por modo. Passou disso, sai a mais antiga. */
@@ -44,6 +57,7 @@ export function perguntaDaMao(modo: ModoComPerguntas, { mao }: MaoBase): Pergunt
     const dificuldade = dificuldadeDasEsperas(esperas.length, contagem)
     return { tipo: 'esperas', dificuldade, mao, resposta: esperas.map(codigoPedra) }
   }
+  if (modo === 'descarte' || modo === 'descarteIishanten') return perguntaDeDescarte(modo, contagem)
   if (modo === 'ukeire') {
     const { pedras, total } = ukeireDaMao(contagem)
     return { tipo: 'ukeire', dificuldade: dificuldadeDoUkeire(pedras.length), mao, resposta: pedras, total }
@@ -99,11 +113,21 @@ export function mesmoConjunto(primeiro: readonly string[], segundo: readonly str
   return unicos.size === new Set(segundo).size && segundo.every((pedra) => unicos.has(pedra))
 }
 
-export function acertou(pergunta: PerguntaTreino, resposta: RespostaTreino): boolean {
-  if (pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') {
-    return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta)
+/** Nota da resposta: 1 acerto, 0,5 descarte aceitável (decisão do usuário em 03/12/2026) e 0 erro. */
+export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTreino): NotaTreino {
+  if (pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') {
+    if (typeof resposta !== 'string') return 0
+    if (pergunta.resposta.includes(resposta)) return 1
+    return pergunta.aceitaveis.includes(resposta) ? 0.5 : 0
   }
-  return pergunta.resposta === resposta
+  if (pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') {
+    return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta) ? 1 : 0
+  }
+  return pergunta.resposta === resposta ? 1 : 0
+}
+
+export function acertou(pergunta: PerguntaTreino, resposta: RespostaTreino): boolean {
+  return notaDaResposta(pergunta, resposta) === 1
 }
 
 /** Pedras que baixam o shanten da mão e quantas ainda restam (4 menos as da mão). */
@@ -124,8 +148,12 @@ export function formaDaEspera(mao: string): FormaEspera | null {
  * usuário em 03/12/2026, no lugar do 10 de 10 da sessão). A chave junta o id da
  * abertura do modo e o número da resposta, para cada acerto contar uma vez só.
  */
-export function eventoDoAcerto(idSessao: string, numero: number, dificuldade: Dificuldade): EventoXp {
-  return { fonte: FONTES_XP.treinoAcerto, chave: `${idSessao}-${numero}`, xp: FONTES_XP.treinoAcerto.xp * dificuldade }
+export function eventoDoAcerto(idSessao: string, numero: number, dificuldade: Dificuldade, nota: NotaTreino = 1): EventoXp {
+  return {
+    fonte: FONTES_XP.treinoAcerto,
+    chave: `${idSessao}-${numero}`,
+    xp: FONTES_XP.treinoAcerto.xp * dificuldade * nota,
+  }
 }
 
 /** Acertos seguidos que valem o bônus. */
