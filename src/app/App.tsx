@@ -102,12 +102,11 @@ export default function App() {
   const sorteadorDoSimples =
     simplesAberto && (tela === 'sorteadorVentos' || tela === 'calculadoraRapida')
 
-  // Deslizar segue a ordem da barra inferior; o Centerpiece trata o próprio gesto
+  // Deslizar segue a ordem do menu (barra e, depois, Mais); o Centerpiece trata o próprio gesto
   // (Pointer Events, com a tela acompanhando). Dedo para a esquerda vai para a
   // tela seguinte e para a direita volta para a anterior. Os gestos da
   // Calculadora de Mão ficam na própria página (a finalização tem um caso a mais).
-  // Carrossel infinito: depois da última tela (Configurações) vem a folha de
-  // Idioma e, dela, a Calculadora de novo.
+  // Carrossel infinito: depois da última tela (Configurações) volta ao Perfil.
   const { modo, isChines } = useModoJogo()
   const { itens: itensNavegacao, ordem: ordemTelas } = navegacaoDoModo(modo)
   // Trocar de modo numa tela que não existe no outro: a Calculadora de Mão troca

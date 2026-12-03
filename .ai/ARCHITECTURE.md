@@ -111,11 +111,11 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 ## Navegação (desde a 8.3.0)
 
 - Barra inferior numa página só (`ITENS_BARRA` em `navegacao.ts`): Perfil, Aprender, Calculadora, Han e Fu, Partida e Mais. A barra em duas páginas e a animação de troca de página saíram.
-- Centerpiece, Ranking, Sorteador de Ventos e Ajustes ficam só no menu (`ITENS_SO_NO_MENU`), com as telas e rotas de antes. O Mais lista as telas da barra e as do menu, menos Perfil e Aprender (`FORA_DO_MAIS`), e a sidebar do PC lista todas.
+- Centerpiece, Ranking, Sorteador de Ventos e Ajustes ficam só no menu (`ITENS_SO_NO_MENU`), com as telas e rotas de antes. O Mais lista as telas da barra e as do menu, menos o Aprender (`FORA_DO_MAIS`). O Perfil aparece no Mais desde a 8.4.0 (pedido do usuário). A sidebar do PC lista todas. No menu, a tela de partidas se chama "Partida" (antes "Mesa partida").
 - O App abre sempre na Calculadora (`useState('calculadora')`), sem lembrar a última aba.
 - Aprender abre o `GuiaAprender` por cima, como o antigo item Tutorial. Perfil é a tela `perfil` (`src/dominios/perfil`), por enquanto só um aviso de "em breve".
-- O carrossel de deslizar segue só a barra. Sorteador aberto pelo Centerpiece simples continua voltando para ele ao deslizar, mesmo fora da barra.
-- Na Calculadora (japonesa e chinesa), deslizar não abre mais o MPSZ (desde a 8.4.0): ele abre só pelo botão MPSZ. O dedo para a direita só volta da finalização para a edição da mão, e o dedo para a esquerda segue a barra.
+- O carrossel de deslizar segue a ordem do menu (desde a 8.4.0, pedido do usuário): Perfil, Aprender, Calculadora, Han e Fu, Partida, Ranking, Centerpiece, Sorteador de Ventos e Configurações, e da última volta ao Perfil. Na 8.3.0 ele seguia só a barra e voltava ao Perfil depois da Partida. Sorteador aberto pelo Centerpiece simples continua voltando para ele ao deslizar, mesmo fora da barra.
+- Na Calculadora (japonesa e chinesa), deslizar não abre mais o MPSZ (desde a 8.4.0): ele abre só pelo botão MPSZ. O dedo para a direita só volta da finalização para a edição da mão, e o dedo para a esquerda segue o carrossel.
 - `chaveMinima` é o rótulo da barra abaixo de 768px ("Calc", "Han Fu"), e `chaveCurta` o do tablet.
 
 - Testes: `npm run test:analisador` (`scripts/verificar-analisador-descarte.ts`), seguindo o padrão `scripts/verificar-*.ts` do projeto em vez de `__tests__`.

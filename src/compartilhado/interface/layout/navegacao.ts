@@ -1,6 +1,6 @@
 /**
- * Ordem da navegação: os itens da barra inferior, que também são a ordem dos
- * gestos de deslizar. 'aprender' é o guia, que abre por cima da tela. As outras
+ * Ordem da navegação: os itens da barra inferior e, depois, os do menu. Essa é
+ * também a ordem dos gestos de deslizar. 'aprender' é o guia, que abre por cima da tela. As outras
  * telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
  * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu.
  */
@@ -51,8 +51,8 @@ const ITENS_SO_NO_MENU: readonly ItemNavegacao[] = [
   { destino: 'regras', chave: 'menu.rules', icone: 'fa-gear', chaveCurta: 'menu.rulesShort' },
 ]
 
-/** Fora do Mais, porque já estão na barra ao lado dele. A sidebar mostra todos. */
-export const FORA_DO_MAIS: ReadonlySet<DestinoNavegacao> = new Set(['perfil', 'aprender'])
+/** Fora do Mais, porque já está na barra ao lado dele. O Perfil aparece também no Mais. A sidebar mostra todos. */
+export const FORA_DO_MAIS: ReadonlySet<DestinoNavegacao> = new Set(['aprender'])
 
 /** Telas de dentro da Mesa partida e do Ranking que o menu lateral abre direto. */
 export type SubtelaPartida =
@@ -92,10 +92,11 @@ export const SUBITENS_NAVEGACAO: Record<DestinoComSubitens, readonly SubitemNave
 /** Menu lateral (Mais e sidebar): as telas da barra e, depois, as do menu. */
 export const ITENS_NAVEGACAO: readonly ItemNavegacao[] = [...ITENS_BARRA, ...ITENS_SO_NO_MENU]
 
-/** Ordem do carrossel de telas ao deslizar: só as telas da barra. */
-export const ORDEM_TELAS: readonly DestinoTela[] = ITENS_BARRA.flatMap(({ destino }) =>
-  destino === 'idioma' ? [] : [destino],
-)
+const ordemDos = (itens: readonly ItemNavegacao[]): DestinoTela[] =>
+  itens.flatMap(({ destino }) => (destino === 'idioma' ? [] : [destino]))
+
+/** Ordem do carrossel ao deslizar: a do menu (Partida, Ranking, Centerpiece…). Depois da última, volta ao Perfil. */
+export const ORDEM_TELAS: readonly DestinoTela[] = ordemDos(ITENS_NAVEGACAO)
 
 /**
  * Telas que não existem no modo Chinês (MCR): Han e Fu (o MCR não tem fu) e
@@ -136,12 +137,12 @@ const doMcr = (itens: readonly ItemNavegacao[]) => {
   return [...semRiichi.slice(0, posicao), ITEM_PLACAR_MCR, ...semRiichi.slice(posicao)]
 }
 
-const ITENS_BARRA_MCR = doMcr(ITENS_BARRA)
+const ITENS_NAVEGACAO_MCR = doMcr(ITENS_NAVEGACAO)
 
 const NAVEGACAO_MCR: NavegacaoDoModo = {
-  barra: ITENS_BARRA_MCR,
-  itens: doMcr(ITENS_NAVEGACAO),
-  ordem: ITENS_BARRA_MCR.flatMap(({ destino }) => (destino === 'idioma' ? [] : [destino])),
+  barra: doMcr(ITENS_BARRA),
+  itens: ITENS_NAVEGACAO_MCR,
+  ordem: ordemDos(ITENS_NAVEGACAO_MCR),
 }
 
 export function navegacaoDoModo(modo: ModoJogo): NavegacaoDoModo {
