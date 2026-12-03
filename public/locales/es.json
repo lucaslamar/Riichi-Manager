@@ -98,6 +98,11 @@
       "santo": "Santo",
       "celestial": "Celestial"
     },
+    "myHand": {
+      "label": "Esta mano es mía",
+      "why": "¿Por qué marcarla?",
+      "help": "Actívalo cuando hayas sido tú quien ganó esta mano. Pasa a contar en los logros de tu Perfil: manos ganadas, Yaku, límite, Yaku locales y fan. Viene desactivado para no contar manos de estudio ni las de otros."
+    },
     "badges": {
       "title": "Logros",
       "earned": "Conseguido el {{date}}",
@@ -134,7 +139,9 @@
       },
       "groups": {
         "partidas": "Partidas",
+        "maos": "Manos ganadas",
         "yaku": "Yaku",
+        "yakuLocal": "Yaku locales",
         "eclipse": "Eclipse",
         "mcr": "Mahjong Chino",
         "app": "En la app",
@@ -144,10 +151,28 @@
       "unlocked": "Logro desbloqueado: {{name}}",
       "unlockedMany": "{{count}} logros desbloqueados",
       "yakuHelp": "Gana una mano con {{yaku}}.",
-      "yakuNote": "Solo cuentan las manos armadas en la calculadora, que guardan los Yaku.",
+      "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las marcadas con \"Esta mano es mía\".",
+      "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" en el resultado de las calculadoras de Riichi y Chino.",
+      "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. No cuentan para el Platino.",
+      "hands": {
+        "name": "{{count}} manos ganadas",
+        "help": "Marca {{count}} manos como tuyas en el resultado de la calculadora."
+      },
+      "fan": {
+        "name": "Mano de {{fan}} fan",
+        "help": "Gana una mano de {{fan}} fan o más en Mahjong Chino, en el Marcador o en la calculadora."
+      },
+      "honba-8": {
+        "name": "Ocho honba",
+        "help": "Gana una mano con 8 honba o más en la mesa. En algunas reglas locales es el Paarenchan, que vale Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Dora llameante",
+        "help": "Gana una mano en la que contó la Dora llameante: indicador 5 rojo y su dora en la mano."
+      },
       "platina": {
         "name": "Todo conseguido",
-        "help": "Consigue todos los demás logros."
+        "help": "Consigue todos los demás logros, menos los de Yaku locales."
       },
       "primeira-vitoria": {
         "name": "Primera victoria",

@@ -14,14 +14,24 @@ import {
 import { MODULOS_MCR_OPCIONAIS } from '../src/dominios/aprender-a-jogar/conteudo/mcr/modulos'
 import type { Cadeira, Partida } from '../src/dominios/centerpiece/logica/partida'
 import type { PlacarMcr } from '../src/dominios/placar-mcr/logica/placar'
-import { CONQUISTAS, desbloquearConquistas, ID_PLATINA } from '../src/dominios/gamificacao/logica/conquistas'
+import {
+  CONQUISTAS,
+  CONQUISTAS_DA_PLATINA,
+  desbloquearConquistas,
+  ID_PLATINA,
+} from '../src/dominios/gamificacao/logica/conquistas'
 import {
   historicoDasPartidas,
+  resumirMaoRiichi,
   YAKUS_CONQUISTA,
   yakuDoNome,
 } from '../src/dominios/gamificacao/logica/partidasConquistas'
+import { YAKUS_LOCAIS } from '../src/dominios/calculadora-mao/logica/yakusLocais'
+import { usouDoraFlamejante } from '../src/dominios/calculadora-mao/logica/calculo-mao'
+import { configuracaoPadrao, type Mao } from '../src/dominios/calculadora-mao/logica/mao'
+import type { ResultadoMao } from '../src/compartilhado/mahjong/pontuacao'
 import { eventosDoTutorial } from '../src/dominios/gamificacao/logica/xp'
-import { criarPerfil, type PerfilJogador } from '../src/dominios/perfil/logica/perfil'
+import { criarPerfil, interpretarPerfil, type MaoMinha, type PerfilJogador } from '../src/dominios/perfil/logica/perfil'
 import { montarProgresso, nomeDoArquivoProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
 import { CHAVE_PERFIL, lerPerfil, reiniciarMemoriaPerfil } from '../src/dominios/perfil/persistencia/perfilLocal'
 import {
@@ -31,7 +41,9 @@ import {
 } from '../src/dominios/perfil/persistencia/progressoLocal'
 import {
   assinarConquistasNovas,
+  definirMaoMinha,
   ganharXp,
+  maoEstaMarcada,
   registrarAcao,
   verificarConquistasDasPartidas,
 } from '../src/dominios/perfil/persistencia/xpLocal'
@@ -270,8 +282,10 @@ function partidaTeste({
   } as unknown as Partida
 }
 
-teste('conquistas: são 54, com uma Platina', () => {
-  assert.equal(CONQUISTAS.length, 54)
+teste('conquistas: 69 mais uma por Yaku local, com uma Platina', () => {
+  assert.equal(CONQUISTAS.length, 69 + YAKUS_LOCAIS.length)
+  assert.equal(CONQUISTAS.filter(({ grupo }) => grupo === 'yakuLocal').length, YAKUS_LOCAIS.length)
+  assert.equal(CONQUISTAS.filter(({ grupo }) => grupo === 'maos').length, 6)
   assert.deepEqual(
     CONQUISTAS.filter(({ nivel }) => nivel === 'platina').map(({ id }) => id),
     [ID_PLATINA],
@@ -434,6 +448,113 @@ teste('ação: calculadora chinesa e foto da mão saem na hora, uma vez só, com
 teste('ação: só a conquista de ação pedida, não as de partida', () => {
   const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, [], ['primeiro-lugar', 'foto-mao'])
   assert.deepEqual(ids(perfil), ['foto-mao'])
+})
+
+// ─── Mãos marcadas como minhas, honba, Dora flamejante e fan do MCR ──────────
+
+const maoMinha = (id: string, data: string, extra: Partial<MaoMinha> = {}): MaoMinha => ({ id, data, modo: 'riichi', ...extra })
+
+teste('mãos minhas: 50 mãos marcadas dão a primeira, com a data da 50ª', () => {
+  const maos = Array.from({ length: 50 }, (_, indice) =>
+    maoMinha(`m${indice}`, `2026-11-${String(1 + Math.floor(indice / 2)).padStart(2, '0')}T10:${String(indice).padStart(2, '0')}:00Z`),
+  )
+  const quase = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, historicoDasPartidas([], null, [], maos.slice(1)))
+  assert.ok(!ids(quase).includes('maos-50'))
+  const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, historicoDasPartidas([], null, [], maos))
+  assert.equal(perfil.conquistas.find(({ id }) => id === 'maos-50')?.data, maos[49].data)
+  assert.ok(!ids(perfil).includes('maos-100'))
+})
+
+teste('mãos minhas: contam para Yaku, patamar, Yaku locais, honba e Dora flamejante', () => {
+  const historico = historicoDasPartidas([], null, [], [
+    maoMinha('a', '2026-11-01T10:00:00Z', { yakus: ['chinitsu'], patamar: 'haneman', locais: ['paarenchan'], honba: 8 }),
+    maoMinha('b', '2026-11-02T10:00:00Z', { flamejante: true }),
+    maoMinha('c', '2026-11-03T10:00:00Z', { modo: 'mcr', fan: 24 }),
+  ])
+  const perfil = desbloquearConquistas(perfilNovo(), situacao([]), AGORA, historico)
+  for (const id of ['yaku-chinitsu', 'mangan', 'haneman', 'local-paarenchan', 'honba-8', 'dora-flamejante', 'mcr-fan-8', 'mcr-fan-16', 'mcr-fan-24']) {
+    assert.ok(ids(perfil).includes(id), id)
+  }
+  for (const id of ['baiman', 'mcr-fan-32', 'primeira-vitoria']) assert.ok(!ids(perfil).includes(id), id)
+})
+
+teste('mãos minhas: o resumo da mão do Riichi tira Yaku, Yaku locais, patamar e honba', () => {
+  const resultado = {
+    yaku: [
+      ['Riichi', 1, false],
+      ['Tsubame gaeshi', 1, false],
+      ['Dora', 2, false],
+    ],
+    han: 5,
+    fu: 30,
+    yakuman: 0,
+  } as unknown as ResultadoMao
+  const resumo = resumirMaoRiichi({ honba: 3 } as Mao, resultado)
+  assert.deepEqual(resumo, { yakus: ['riichi'], locais: ['tsubameGaeshi'], patamar: 'mangan', honba: 3, flamejante: false })
+})
+
+teste('Dora flamejante: só com a regra, o Aka dora, o indicador 5 vermelho e a dora na mão', () => {
+  const mao = { pedras: ['6p', '6p', '6p'], melds: [], dora: ['0p'], uradora: [], riichi: null } as unknown as Mao
+  const regras = { ...configuracaoPadrao, akadora: true, doraFlamejante: true, eclipse: false }
+  assert.equal(usouDoraFlamejante(mao, regras), true)
+  assert.equal(usouDoraFlamejante(mao, { ...regras, doraFlamejante: false }), false)
+  assert.equal(usouDoraFlamejante(mao, { ...regras, akadora: false }), false)
+  assert.equal(usouDoraFlamejante({ ...mao, dora: ['5p'] } as Mao, regras), false)
+  assert.equal(usouDoraFlamejante({ ...mao, pedras: ['7p', '7p', '7p'] } as unknown as Mao, regras), false)
+})
+
+teste('partidas: vencer com 8 honba dá Oito honba, com 7 não', () => {
+  const comHonba = (honba: number) => ({ ...evento({ tipo: 'ron', vencedor: 0 }), rodada: { vento: 'leste', numero: 1, honba } })
+  const sete = historicoDasPartidas([partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', eventos: [comHonba(7)] })], 'eu')
+  assert.ok(!ids(desbloquearConquistas(perfilNovo(), situacao([]), AGORA, sete)).includes('honba-8'))
+  const oito = historicoDasPartidas([partidaTeste({ id: 'p1', data: '2026-11-01T10:00:00Z', eventos: [comHonba(8)] })], 'eu')
+  assert.ok(ids(desbloquearConquistas(perfilNovo(), situacao([]), AGORA, oito)).includes('honba-8'))
+})
+
+teste('MCR: o maior fan vencido pelo "eu" no placar conta, o dos outros não', () => {
+  const placar = {
+    ...placarMcr('m1', '2026-11-04T10:00:00Z'),
+    maos: [
+      { tipo: 'vitoria', vencedor: 1, forma: 'ron', descartador: 0, fan: 88 },
+      { tipo: 'vitoria', vencedor: 0, forma: 'tsumo', fan: 32 },
+      { tipo: 'empate' },
+    ],
+  } as unknown as PlacarMcr
+  const historico = historicoDasPartidas([], 'eu', [placar])
+  assert.equal(historico[0].partidas.maiorFanMcr, 32)
+})
+
+teste('Platina: não pede os Yaku locais', () => {
+  assert.ok(CONQUISTAS_DA_PLATINA.every(({ grupo }) => grupo !== 'yakuLocal'))
+  const semLocais = CONQUISTAS_DA_PLATINA.map(({ id }) => ({ id, data: AGORA.toISOString() }))
+  const perfil = desbloquearConquistas({ ...perfilNovo(), conquistas: semLocais }, situacao([]), DEPOIS)
+  assert.equal(perfil.conquistas.at(-1)?.id, ID_PLATINA)
+})
+
+teste('mãos minhas: marcar avisa, marcar de novo não conta duas vezes, desmarcar tira a mão e deixa a conquista', () => {
+  armazenamento({ [CHAVE_PERFIL]: JSON.stringify(perfilNovo()) })
+  const avisos: string[][] = []
+  const parar = assinarConquistasNovas((novas) => avisos.push(novas))
+  const mao = maoMinha('x', '2026-12-03T12:00:00Z', { modo: 'mcr', fan: 8 })
+  definirMaoMinha(mao, true)
+  definirMaoMinha(mao, true)
+  parar()
+  assert.deepEqual(avisos, [['mcr-fan-8']])
+  assert.equal(lerPerfil()!.maosMinhas?.length, 1)
+  assert.equal(maoEstaMarcada('x'), true)
+  definirMaoMinha(mao, false)
+  assert.equal(maoEstaMarcada('x'), false)
+  assert.equal(lerPerfil()!.maosMinhas, undefined)
+  assert.ok(ids(lerPerfil()!).includes('mcr-fan-8'))
+})
+
+teste('mãos minhas: o perfil salvo limpa as mãos estranhas', () => {
+  const salvo = {
+    ...perfilNovo(),
+    maosMinhas: [maoMinha('a', '2026-11-01T10:00:00Z', { honba: 2 }), { id: 1 }, { id: 'b', data: 'x', modo: 'outro' }, null],
+  }
+  assert.deepEqual(interpretarPerfil(salvo)?.maosMinhas, [maoMinha('a', '2026-11-01T10:00:00Z', { honba: 2 })])
+  assert.equal('maosMinhas' in interpretarPerfil(perfilNovo())!, false)
 })
 
 console.log(`Conquistas e progresso: ${testes} testes ok.`)

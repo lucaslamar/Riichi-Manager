@@ -8,6 +8,7 @@ import {
 } from '@/dominios/gamificacao/logica/conquistas'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import type { Conquista } from '../logica/perfil'
+import { ajudaDaConquista, nomeDaConquista } from './textoConquista'
 
 const ICONES: Record<string, string> = {
   platina: 'fa-trophy',
@@ -34,18 +35,46 @@ const ICONES: Record<string, string> = {
   'eclipse-partida': 'fa-moon',
   'eclipse-sombra': 'fa-circle-half-stroke',
   'eclipse-primeiro': 'fa-sun',
+  'honba-8': 'fa-layer-group',
+  'dora-flamejante': 'fa-fire-flame-curved',
   'mcr-partida': 'fa-users',
   'mcr-calculadora': 'fa-calculator',
   'foto-mao': 'fa-camera',
   'postar-redes': 'fa-share-nodes',
 }
 
-const GRUPOS: readonly Exclude<GrupoConquista, 'platina'>[] = ['partidas', 'yaku', 'eclipse', 'mcr', 'app', 'tutorial']
+const GRUPOS: readonly Exclude<GrupoConquista, 'platina'>[] = [
+  'partidas',
+  'maos',
+  'yaku',
+  'yakuLocal',
+  'eclipse',
+  'mcr',
+  'app',
+  'tutorial',
+]
+
+/** Ícone das conquistas em série, pelo grupo ou pelo começo do id. */
+function iconeDe({ id, grupo }: RegraConquista): string {
+  if (ICONES[id]) return ICONES[id]
+  if (grupo === 'maos') return 'fa-hand-sparkles'
+  if (id.startsWith('mcr-fan-')) return 'fa-yin-yang'
+  if (grupo === 'yaku') return 'fa-scroll'
+  if (grupo === 'yakuLocal') return 'fa-house-flag'
+  return 'fa-star'
+}
+
+/** Notas embaixo do título do grupo, com o que conta. */
+const NOTAS: Partial<Record<GrupoConquista, string>> = {
+  maos: 'profile.badges.handsNote',
+  yaku: 'profile.badges.yakuNote',
+  yakuLocal: 'profile.badges.localYakuNote',
+}
 const NIVEIS: readonly NivelConquista[] = ['bronze', 'prata', 'ouro', 'platina']
 
 /**
  * Conquistas do Perfil: a contagem por nível, a Platina e os grupos (Partidas,
- * Yaku, Eclipse, Mahjong Chinês, No app e Tutorial) que abrem e fecham, para a lista não
+ * Mãos batidas, Yaku, Yaku locais, Eclipse, Mahjong Chinês, No app e Tutorial) que abrem e fecham, para a lista não
  * esticar o Perfil. As ganhas mostram a data, as outras o que falta.
  */
 export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista[] }) {
@@ -55,17 +84,17 @@ export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista
   const dataDe = (id: string) => ganhas.find((conquista) => conquista.id === id)?.data
   const formatarData = (iso: string) => new Intl.DateTimeFormat(idioma, { dateStyle: 'short' }).format(new Date(iso))
   const contar = (regras: readonly RegraConquista[]) => regras.filter(({ id }) => dataDe(id)).length
-  const nome = (id: string) => t(`profile.badges.${id}.name`)
 
-  const linha = ({ id, nivel, grupo }: RegraConquista) => {
+  const linha = (regra: RegraConquista) => {
+    const { id, nivel } = regra
     const data = dataDe(id)
-    const ajuda = grupo === 'yaku' ? t('profile.badges.yakuHelp', { yaku: nome(id) }) : t(`profile.badges.${id}.help`)
-    const icone = ICONES[id] ?? (grupo === 'yaku' ? 'fa-scroll' : 'fa-star')
+    const ajuda = ajudaDaConquista(id, t)
+    const icone = iconeDe(regra)
     return (
       <li key={id} className={`perfil-conquista perfil-conquista--${nivel}${data ? ' perfil-conquista--ganha' : ''}`}>
         <i className={`fas ${icone} perfil-conquista__icone`} aria-hidden="true" />
         <div>
-          <strong>{nome(id)}</strong>
+          <strong>{nomeDaConquista(id, t)}</strong>
           <span>
             {t(`profile.badges.tiers.${nivel}`)} · {data ? t('profile.badges.earned', { date: formatarData(data) }) : ajuda}
           </span>
@@ -110,7 +139,7 @@ export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista
                 <i className="fas fa-chevron-down" aria-hidden="true" />
               </span>
             </summary>
-            {grupo === 'yaku' && <p className="perfil-conquistas__nota">{t('profile.badges.yakuNote')}</p>}
+            {NOTAS[grupo] && <p className="perfil-conquistas__nota">{t(NOTAS[grupo])}</p>}
             <ul className="perfil-conquistas__lista">{doGrupo.map(linha)}</ul>
           </details>
         )

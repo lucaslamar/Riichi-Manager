@@ -72,6 +72,16 @@ function contarDorasPorIndicadores(
   }, 0)
 }
 
+/**
+ * A Dora flamejante contou nesta mão: a regra ligada (sem Eclipse, que já dobra
+ * tudo) e alguma dora de um indicador 5 vermelho na mão, no dora ou no uradora.
+ */
+export function usouDoraFlamejante(mao: Mao, config: ConfiguracaoCalculo): boolean {
+  if (!doraFlamejanteAtiva(config) || config.eclipse) return false
+  const indicadores = [...mao.dora, ...(mao.riichi ? mao.uradora : [])]
+  return contarDorasPorIndicadores(mao, indicadores, true) > contarDorasPorIndicadores(mao, indicadores, false)
+}
+
 /** Eclipse: cada pedra da mão igual a um indicador é uma Sombra (−1 han). */
 function contarSombras(mao: Mao, indicadores: string[]): number {
   const pedrasFisicas = pedrasDaMaoFisica(mao)

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { assinarConquistasNovas, assinarSubidaRank } from '../persistencia/xpLocal'
 import { nomeDoRank } from './nomeRank'
+import { nomeDaConquista } from './textoConquista'
 import './aviso-subida-rank.css'
 
 /** Quanto tempo cada aviso fica na tela. */
@@ -36,7 +37,7 @@ export default function AvisoSubidaRank() {
       enfileirar(
         'fa-trophy',
         ids.length === 1
-          ? t('profile.badges.unlocked', { name: t(`profile.badges.${ids[0]}.name`) })
+          ? t('profile.badges.unlocked', { name: nomeDaConquista(ids[0], t) })
           : t('profile.badges.unlockedMany', { count: ids.length }),
       ),
     )

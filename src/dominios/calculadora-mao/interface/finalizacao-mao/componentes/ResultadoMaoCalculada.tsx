@@ -188,6 +188,7 @@ export default function ResultadoMaoCalculada({
           chomboFuriten={chomboFuriten}
           maoInvalida={resultadoMaoInvalida}
           chomboMangan={estado.configuracao.chomboMangan}
+          regras={estado.configuracao}
           descricaoAcessivel={descreverResultado()}
           aoFechar={fecharModalResultado}
           aoUsarMao={resultadoValido ? aoUsarMao : undefined}

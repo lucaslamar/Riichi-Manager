@@ -98,6 +98,11 @@
       "santo": "Saint",
       "celestial": "Celestial"
     },
+    "myHand": {
+      "label": "This hand is mine",
+      "why": "Why mark it?",
+      "help": "Turn it on when you were the one who won this hand. It then counts toward your Profile achievements: hands won, Yaku, limit hands, local yaku and fan. It starts off so study hands and other people's hands don't count."
+    },
     "badges": {
       "title": "Achievements",
       "earned": "Earned on {{date}}",
@@ -134,7 +139,9 @@
       },
       "groups": {
         "partidas": "Matches",
+        "maos": "Hands won",
         "yaku": "Yaku",
+        "yakuLocal": "Local yaku",
         "eclipse": "Eclipse",
         "mcr": "Chinese Mahjong",
         "app": "Around the app",
@@ -144,10 +151,28 @@
       "unlocked": "Achievement unlocked: {{name}}",
       "unlockedMany": "{{count}} achievements unlocked",
       "yakuHelp": "Win a hand with {{yaku}}.",
-      "yakuNote": "Only hands built in the calculator count, since they keep the Yaku.",
+      "yakuNote": "Counts hands built in the calculator during a match and hands marked \"This hand is mine\".",
+      "handsNote": "Counts the hands marked \"This hand is mine\" on the Riichi and Chinese calculator results.",
+      "localYakuNote": "House rules: they only unlock with the local yaku turned on in the scoring rules. They don't count toward Platinum.",
+      "hands": {
+        "name": "{{count}} hands won",
+        "help": "Mark {{count}} hands as yours on the calculator result."
+      },
+      "fan": {
+        "name": "{{fan}}-fan hand",
+        "help": "Win a hand of {{fan}} fan or more in Chinese Mahjong, on the Scoreboard or in the calculator."
+      },
+      "honba-8": {
+        "name": "Eight honba",
+        "help": "Win a hand with 8 or more honba on the table. Under some local rules it's Paarenchan, worth a Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Flaming dora",
+        "help": "Win a hand where Flaming dora counted: a red 5 indicator and its dora in your hand."
+      },
       "platina": {
         "name": "All achieved",
-        "help": "Earn every other achievement."
+        "help": "Earn every other achievement, except the local yaku ones."
       },
       "primeira-vitoria": {
         "name": "First win",

@@ -1,4 +1,9 @@
+import type { ConfiguracaoCalculo, ResultadoMao } from '@/compartilhado/mahjong/pontuacao'
+import { usouDoraFlamejante } from '@/dominios/calculadora-mao/logica/calculo-mao'
+import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
+import { YAKUS_LOCAIS } from '@/dominios/calculadora-mao/logica/yakusLocais'
 import { cadeirasDaPartida, type Cadeira, type Partida } from '@/dominios/centerpiece/logica/partida'
+import type { MaoMinha } from '@/dominios/perfil/logica/perfil'
 import type { PlacarMcr } from '@/dominios/placar-mcr/logica/placar'
 import {
   contadoresDaPartida,
@@ -12,7 +17,9 @@ import {
  * O que as partidas do jogador marcado como "Este sou eu" já renderam para as
  * conquistas (decisão do usuário em 03/12/2026). Ron, tsumo, patamar, Nagashi,
  * colocação e virada saem de qualquer partida finalizada. O Yaku e a Sombra só
- * saem de mão montada na calculadora, que guarda a lista de Yaku.
+ * saem de mão montada na calculadora, que guarda a lista de Yaku. As mãos que a
+ * pessoa marca como "Essa mão é minha" na calculadora também contam para tudo
+ * (pedido do usuário em 03/12/2026), menos as vitórias e as colocações.
  */
 export const YAKUS_CONQUISTA = [
   'riichi',
@@ -84,6 +91,33 @@ export function yakuDoNome(nome: string): YakuConquista | null {
   return YAKU_DO_NOME[nome] ?? null
 }
 
+/** O id do Yaku local pelo nome que a calculadora guarda na mão. */
+const LOCAL_DO_NOME = new Map(YAKUS_LOCAIS.map((yaku) => [yaku.nome, yaku.id]))
+
+export const IDS_YAKUS_LOCAIS = YAKUS_LOCAIS.map((yaku) => yaku.id)
+
+/** O que uma mão batida do Riichi rende para as conquistas, guardado em `MaoMinha`. */
+export type ResumoMaoRiichi = Pick<MaoMinha, 'yakus' | 'locais' | 'patamar' | 'honba' | 'flamejante'>
+
+/** A mão pode faltar nas partidas antigas, que só guardavam o resultado. */
+export function resumirMaoRiichi(
+  mao: Mao | undefined,
+  resultado: ResultadoMao,
+  regras?: ConfiguracaoCalculo,
+): ResumoMaoRiichi {
+  const nomes = (resultado.yaku ?? []).map(([nome]) => nome)
+  const yakus = [...new Set(nomes.flatMap((nome) => yakuDoNome(nome) ?? []))]
+  const locais = [...new Set(nomes.flatMap((nome) => LOCAL_DO_NOME.get(nome) ?? []))]
+  const patamar = patamarDaMao(resultado.han, resultado.fu, resultado.yakuman)
+  return {
+    yakus,
+    locais,
+    ...(patamar ? { patamar } : {}),
+    honba: mao?.honba ?? 0,
+    flamejante: mao && regras ? usouDoraFlamejante(mao, regras) : false,
+  }
+}
+
 export interface SituacaoPartidas {
   ron: number
   tsumo: number
@@ -97,6 +131,15 @@ export interface SituacaoPartidas {
   eclipse: { partidas: number; primeiros: number; sombras: number }
   /** Placares do MCR finalizados. */
   mcr: number
+  /** Mãos marcadas como "Essa mão é minha" na calculadora (Riichi e MCR). */
+  maos: number
+  yakusLocais: readonly string[]
+  /** O maior honba numa mão vencida. */
+  maiorHonba: number
+  /** Mãos vencidas em que a Dora flamejante contou. */
+  flamejante: number
+  /** O maior fan numa mão vencida do MCR (placar ou calculadora). */
+  maiorFanMcr: number
 }
 
 export const PARTIDAS_VAZIAS: SituacaoPartidas = {
@@ -110,6 +153,11 @@ export const PARTIDAS_VAZIAS: SituacaoPartidas = {
   yakus: [],
   eclipse: { partidas: 0, primeiros: 0, sombras: 0 },
   mcr: 0,
+  maos: 0,
+  yakusLocais: [],
+  maiorHonba: 0,
+  flamejante: 0,
+  maiorFanMcr: 0,
 }
 
 /** A situação logo depois de cada partida do "eu", da mais antiga à mais nova. */
@@ -154,18 +202,23 @@ function somarPartida(atual: SituacaoPartidas, partida: Partida, eu: Cadeira): S
   }
 
   const yakus = new Set(atual.yakus)
+  const locais = new Set(atual.yakusLocais)
+  let maiorHonba = atual.maiorHonba
+  let flamejante = 0
   let sombras = 0
   let nagashi = 0
   for (const evento of partida.eventos ?? []) {
     const detalhe = evento.detalhe
     if (evento.tipo === 'ryukyoku' && detalhe?.nagashi?.includes(eu)) nagashi += 1
     if ((evento.tipo !== 'ron' && evento.tipo !== 'tsumo') || !detalhe?.vencedores?.includes(eu)) continue
+    maiorHonba = Math.max(maiorHonba, evento.rodada?.honba ?? 0)
     const montada = detalhe.maosMontadas?.find((mao) => mao.cadeira === eu)?.montada
-    for (const [nome] of montada?.resultado.yaku ?? []) {
-      const yaku = yakuDoNome(nome)
-      if (yaku) yakus.add(yaku)
-      if (nome === 'Sombra' && eclipse) sombras += 1
-    }
+    if (!montada) continue
+    const resumoMao = resumirMaoRiichi(montada.mao, montada.resultado, montada.regras)
+    resumoMao.yakus?.forEach((yaku) => yakus.add(yaku as YakuConquista))
+    resumoMao.locais?.forEach((local) => locais.add(local))
+    if (resumoMao.flamejante) flamejante += 1
+    if (eclipse && montada.resultado.yaku.some(([nome]) => nome === 'Sombra')) sombras += 1
   }
 
   return {
@@ -183,34 +236,77 @@ function somarPartida(atual: SituacaoPartidas, partida: Partida, eu: Cadeira): S
       sombras: atual.eclipse.sombras + sombras,
     },
     mcr: atual.mcr,
+    maos: atual.maos,
+    yakusLocais: IDS_YAKUS_LOCAIS.filter((id) => locais.has(id)),
+    maiorHonba,
+    flamejante: atual.flamejante + flamejante,
+    maiorFanMcr: atual.maiorFanMcr,
   }
 }
 
+const ehPatamar = (valor: string | undefined): Patamar | null =>
+  ORDEM_PATAMAR.includes(valor as Patamar) ? (valor as Patamar) : null
+
+/** Uma mão marcada como "Essa mão é minha" na calculadora. */
+function somarMaoMinha(atual: SituacaoPartidas, mao: MaoMinha): SituacaoPartidas {
+  const yakus = new Set<string>([...atual.yakus, ...(mao.yakus ?? [])])
+  const locais = new Set([...atual.yakusLocais, ...(mao.locais ?? [])])
+  return {
+    ...atual,
+    maos: atual.maos + 1,
+    maiorPatamar: maiorEntre(atual.maiorPatamar, ehPatamar(mao.patamar)),
+    yakus: YAKUS_CONQUISTA.filter((yaku) => yakus.has(yaku)),
+    yakusLocais: IDS_YAKUS_LOCAIS.filter((id) => locais.has(id)),
+    maiorHonba: Math.max(atual.maiorHonba, mao.honba ?? 0),
+    flamejante: atual.flamejante + (mao.flamejante ? 1 : 0),
+    maiorFanMcr: Math.max(atual.maiorFanMcr, mao.fan ?? 0),
+  }
+}
+
+/** O maior fan que o "eu" venceu num placar do MCR. */
+function maiorFanDoPlacar(placar: PlacarMcr, euId: string): number {
+  return placar.maos.reduce(
+    (maior, mao) => (mao.tipo === 'vitoria' && placar.jogadorIds[mao.vencedor] === euId ? Math.max(maior, mao.fan) : maior),
+    0,
+  )
+}
+
 /**
- * As partidas finalizadas do "eu" (sem as mesas de W.O. não jogadas) e os
- * placares do MCR finalizados com ele na mesa, acumulados em ordem de data.
+ * As partidas finalizadas do "eu" (sem as mesas de W.O. não jogadas), os
+ * placares do MCR finalizados com ele na mesa e as mãos marcadas como "Essa
+ * mão é minha", acumulados em ordem de data. As mãos marcadas valem mesmo sem "eu".
  */
 export function historicoDasPartidas(
   partidas: readonly Partida[],
   euId: string | null,
   placaresMcr: readonly PlacarMcr[] = [],
+  maosMinhas: readonly MaoMinha[] = [],
 ): MarcoPartidas[] {
-  if (!euId) return []
   const doRiichi = partidas
     .filter((partida) => partida.status === 'finalizada' && !partida.wo)
     .flatMap((partida) => {
-      const eu = cadeiraDe(partida, euId)
+      const eu = euId ? cadeiraDe(partida, euId) : undefined
       if (eu === undefined) return []
       return [{ data: dataDaPartida(partida), somar: (atual: SituacaoPartidas) => somarPartida(atual, partida, eu) }]
     })
   const doMcr = placaresMcr.flatMap((placar) =>
-    placar.finalizadoEm && placar.jogadorIds.includes(euId)
-      ? [{ data: placar.finalizadoEm, somar: (atual: SituacaoPartidas) => ({ ...atual, mcr: atual.mcr + 1 }) }]
+    euId && placar.finalizadoEm && placar.jogadorIds.includes(euId)
+      ? [
+          {
+            data: placar.finalizadoEm,
+            somar: (atual: SituacaoPartidas) => ({
+              ...atual,
+              mcr: atual.mcr + 1,
+              maiorFanMcr: Math.max(atual.maiorFanMcr, maiorFanDoPlacar(placar, euId)),
+            }),
+          },
+        ]
       : [],
   )
+  const dasMaos = maosMinhas.map((mao) => ({ data: mao.data, somar: (atual: SituacaoPartidas) => somarMaoMinha(atual, mao) }))
 
   let atual = PARTIDAS_VAZIAS
-  return [...doRiichi, ...doMcr]
+  return [...doRiichi, ...doMcr, ...dasMaos]
     .sort((uma, outra) => uma.data.localeCompare(outra.data))
     .map(({ data, somar }) => {
       atual = somar(atual)

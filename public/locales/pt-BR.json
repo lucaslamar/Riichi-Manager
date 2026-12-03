@@ -98,6 +98,11 @@
       "santo": "Santo",
       "celestial": "Celestial"
     },
+    "myHand": {
+      "label": "Essa mão é minha",
+      "why": "Por que marcar?",
+      "help": "Ligue quando foi você quem bateu essa mão. Ela passa a contar nas conquistas do seu Perfil: mãos batidas, Yaku, patamar, Yaku locais e fan. Vem desligado para não contar mãos de estudo nem as dos outros."
+    },
     "badges": {
       "title": "Conquistas",
       "earned": "Conquistada em {{date}}",
@@ -134,7 +139,9 @@
       },
       "groups": {
         "partidas": "Partidas",
+        "maos": "Mãos batidas",
         "yaku": "Yaku",
+        "yakuLocal": "Yaku locais",
         "eclipse": "Eclipse",
         "mcr": "Mahjong Chinês",
         "app": "No app",
@@ -144,10 +151,28 @@
       "unlocked": "Conquista desbloqueada: {{name}}",
       "unlockedMany": "{{count}} conquistas desbloqueadas",
       "yakuHelp": "Ganhe uma mão com {{yaku}}.",
-      "yakuNote": "Só contam as mãos montadas na calculadora, que guardam os Yaku.",
+      "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as marcadas com \"Essa mão é minha\".",
+      "handsNote": "Contam as mãos marcadas com \"Essa mão é minha\" no resultado das calculadoras do Riichi e do Chinês.",
+      "localYakuNote": "Regras da casa: só saem com o Yaku local ligado nas regras de cálculo. Não contam para a Platina.",
+      "hands": {
+        "name": "{{count}} mãos batidas",
+        "help": "Marque {{count}} mãos como suas no resultado da calculadora."
+      },
+      "fan": {
+        "name": "Mão de {{fan}} fan",
+        "help": "Vença uma mão de {{fan}} fan ou mais no Mahjong Chinês, no Placar ou na calculadora."
+      },
+      "honba-8": {
+        "name": "Oito honba",
+        "help": "Vença uma mão com 8 honba ou mais na mesa. Em algumas regras locais, é o Paarenchan, que vale Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Dora flamejante",
+        "help": "Vença uma mão em que a Dora flamejante contou: indicador 5 vermelho e dora dele na mão."
+      },
       "platina": {
         "name": "Tudo conquistado",
-        "help": "Ganhe todas as outras conquistas."
+        "help": "Ganhe todas as outras, menos as de Yaku locais."
       },
       "primeira-vitoria": {
         "name": "Primeira vitória",

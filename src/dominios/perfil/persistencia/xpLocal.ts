@@ -5,7 +5,7 @@ import { desbloquearConquistas } from '@/dominios/gamificacao/logica/conquistas'
 import { historicoDasPartidas } from '@/dominios/gamificacao/logica/partidasConquistas'
 import { rankDoXp, type Rank } from '@/dominios/gamificacao/logica/ranks'
 import { aplicarEventoXp, dataLocal, eventosDoTutorial, type EventoXp } from '@/dominios/gamificacao/logica/xp'
-import type { PerfilJogador } from '../logica/perfil'
+import { desmarcarMaoMinha, marcarMaoMinha, type MaoMinha, type PerfilJogador } from '../logica/perfil'
 import { garantirPerfil, lerPerfil, salvarPerfil } from './perfilLocal'
 
 /**
@@ -68,7 +68,7 @@ export function verificarConquistasDasPartidas(
   const atual = lerPerfil()
   if (!atual) return
   const { concluidos } = lerProgressoGuia('riichi')
-  const historico = historicoDasPartidas(partidas, euId, placaresMcr)
+  const historico = historicoDasPartidas(partidas, euId, placaresMcr, atual.maosMinhas)
   gravarEAvisar(atual, desbloquearConquistas(atual, { concluidos, xp: atual.xp }, new Date(), historico), silencioso)
 }
 
@@ -78,6 +78,31 @@ export function registrarAcao(...ids: string[]) {
   if (!atual) return
   const { concluidos } = lerProgressoGuia('riichi')
   gravarEAvisar(atual, desbloquearConquistas(atual, { concluidos, xp: atual.xp }, new Date(), [], ids), false)
+}
+
+/** A mão do resultado (pelo id) já está marcada como minha. */
+export function maoEstaMarcada(id: string): boolean {
+  return lerPerfil()?.maosMinhas?.some((mao) => mao.id === id) ?? false
+}
+
+/**
+ * Marca ou desmarca "Essa mão é minha". Ao marcar, confere as conquistas das
+ * mãos marcadas (as das partidas saem pelo `verificarConquistasDasPartidas`),
+ * com aviso. Desmarcar não tira conquista já ganha.
+ */
+export function definirMaoMinha(mao: MaoMinha, minha: boolean) {
+  const atual = lerPerfil()
+  if (!atual) return
+  if (!minha) {
+    gravarEAvisar(atual, desmarcarMaoMinha(atual, mao.id), true)
+    return
+  }
+  const marcado = marcarMaoMinha(atual, mao)
+  const { concluidos } = lerProgressoGuia('riichi')
+  const historico = historicoDasPartidas([], null, [], marcado.maosMinhas)
+  const depois = desbloquearConquistas(marcado, { concluidos, xp: marcado.xp }, new Date(), historico)
+  // As conquistas novas saem da comparação com o perfil antes de marcar.
+  gravarEAvisar(atual, depois, false)
 }
 
 /**

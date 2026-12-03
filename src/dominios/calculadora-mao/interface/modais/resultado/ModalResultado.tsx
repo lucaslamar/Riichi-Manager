@@ -23,6 +23,9 @@ import ExibicaoCompleta, {
 
 import { consumirDestaque, destaqueDoYaku } from './destaqueYaku'
 import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos-integracao'
+import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
+import { resumirMaoRiichi } from '@/dominios/gamificacao/logica/partidasConquistas'
+import MarcarMaoMinha from '@/dominios/perfil/interface/MarcarMaoMinha'
 import './modal-resultado.css'
 
 interface PropsModalResultado {
@@ -42,6 +45,8 @@ interface PropsModalResultado {
   /** Aberta pelo Centerpiece: botão que leva a pontuação para a mesa. */
   aoUsarMao?: () => void
   contextoCenterpiece?: ContextoCenterpieceMao
+  /** Regras da mesa na hora do cálculo: "Essa mão é minha" guarda se a Dora flamejante contou. */
+  regras?: ConfiguracaoCalculo
 }
 
 /**
@@ -62,6 +67,7 @@ export default function ModalResultado({
   aoNovaMao,
   aoUsarMao,
   contextoCenterpiece,
+  regras,
 }: PropsModalResultado) {
   const { t, numero, idioma } = useI18n()
   const [yakuSelecionado, setYakuSelecionado] = useState<string | null>(null)
@@ -263,6 +269,13 @@ export default function ModalResultado({
             aoSelecionarYaku={setYakuSelecionado}
             contextoCenterpiece={contextoCenterpiece}
           />
+          {/* Na partida, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
+          {!contextoCenterpiece && (
+            <MarcarMaoMinha
+              assinatura={JSON.stringify({ mao, regras })}
+              resumo={() => ({ modo: 'riichi', ...resumirMaoRiichi(mao, resultado, regras) })}
+            />
+          )}
           {aoUsarMao && (
             <button
               type="button"

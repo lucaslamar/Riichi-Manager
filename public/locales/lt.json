@@ -98,6 +98,11 @@
       "santo": "Šventasis",
       "celestial": "Dangiškasis"
     },
+    "myHand": {
+      "label": "Ši ranka mano",
+      "why": "Kodėl žymėti?",
+      "help": "Įjunkite, kai šią ranką laimėjote jūs. Tada ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Iš pradžių išjungta, kad nesiskaičiuotų mokomosios ir kitų žmonių rankos."
+    },
     "badges": {
       "title": "Pasiekimai",
       "earned": "Pasiekta {{date}}",
@@ -134,7 +139,9 @@
       },
       "groups": {
         "partidas": "Partijos",
+        "maos": "Laimėtos rankos",
         "yaku": "Yaku",
+        "yakuLocal": "Vietiniai yaku",
         "eclipse": "Eclipse",
         "mcr": "Kiniškas madžongas",
         "app": "Programėlėje",
@@ -144,10 +151,28 @@
       "unlocked": "Pasiekimas atrakintas: {{name}}",
       "unlockedMany": "Atrakinta pasiekimų: {{count}}",
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
-      "yakuNote": "Skaičiuojamos tik skaičiuoklėje sudėtos rankos, nes jos išsaugo Yaku.",
+      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir pažymėtos „Ši ranka mano“.",
+      "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ Riichi ir kiniškos skaičiuoklės rezultate.",
+      "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Į Platiną neįskaičiuojami.",
+      "hands": {
+        "name": "{{count}} laimėtų rankų",
+        "help": "Pažymėkite {{count}} rankų kaip savo skaičiuoklės rezultate."
+      },
+      "fan": {
+        "name": "{{fan}} fan ranka",
+        "help": "Laimėkite {{fan}} fan ar didesnę ranką kiniškame madžonge, švieslentėje ar skaičiuoklėje."
+      },
+      "honba-8": {
+        "name": "Aštuoni honba",
+        "help": "Laimėkite ranką, kai ant stalo 8 ar daugiau honba. Pagal kai kurias vietines taisykles tai Paarenchan, vertas Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Liepsnojanti dora",
+        "help": "Laimėkite ranką, kurioje skaičiavo Liepsnojanti dora: raudonas 5 indikatorius ir jo dora rankoje."
+      },
       "platina": {
         "name": "Viskas pasiekta",
-        "help": "Gaukite visus kitus pasiekimus."
+        "help": "Gaukite visus kitus pasiekimus, išskyrus vietinių yaku."
       },
       "primeira-vitoria": {
         "name": "Pirma pergalė",

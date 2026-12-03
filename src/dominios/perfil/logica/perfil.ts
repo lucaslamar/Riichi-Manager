@@ -20,6 +20,27 @@ export interface XpDoDia {
   porFonte: Record<string, number>
 }
 
+/**
+ * Mão que a pessoa marcou como "Essa mão é minha" no resultado da calculadora
+ * (pedido do usuário em 03/12/2026). Guarda só o que conta para as conquistas.
+ */
+export interface MaoMinha {
+  /** Do resultado mostrado: desmarcar tira esta mão e marcar de novo não conta duas vezes. */
+  id: string
+  /** Data ISO de quando foi marcada. */
+  data: string
+  modo: 'riichi' | 'mcr'
+  /** Ids dos Yaku de conquista (`YAKUS_CONQUISTA`). */
+  yakus?: string[]
+  /** Ids dos Yaku locais. */
+  locais?: string[]
+  patamar?: string
+  honba?: number
+  flamejante?: boolean
+  /** MCR: o fan total da mão. */
+  fan?: number
+}
+
 export interface PerfilJogador {
   versao: 1
   /** Vazio quando a pessoa pulou o nome: a tela mostra o nome padrão do idioma. */
@@ -42,6 +63,7 @@ export interface PerfilJogador {
   conquistas: Conquista[]
   /** Mãos salvas (passo 26 das specs). Por enquanto sempre vazio. */
   maosSalvas: unknown[]
+  maosMinhas?: MaoMinha[]
 }
 
 export function limparNome(nome: string): string {
@@ -72,6 +94,23 @@ export function definirAvatar(perfil: PerfilJogador, avatar: string | null): Per
   const novo = { ...perfil }
   delete novo.avatar
   return avatar ? { ...novo, avatar } : novo
+}
+
+/** Marca a mão como minha. A mesma mão (mesmo id) não entra duas vezes. */
+export function marcarMaoMinha(perfil: PerfilJogador, mao: MaoMinha): PerfilJogador {
+  const maos = perfil.maosMinhas ?? []
+  if (maos.some(({ id }) => id === mao.id)) return perfil
+  return { ...perfil, maosMinhas: [...maos, mao] }
+}
+
+/** Desmarca a mão. As conquistas que ela já deu ficam. */
+export function desmarcarMaoMinha(perfil: PerfilJogador, id: string): PerfilJogador {
+  const maos = perfil.maosMinhas ?? []
+  if (!maos.some((mao) => mao.id === id)) return perfil
+  const restantes = maos.filter((mao) => mao.id !== id)
+  const novo: PerfilJogador = { ...perfil, maosMinhas: restantes }
+  if (restantes.length === 0) delete novo.maosMinhas
+  return novo
 }
 
 export function criarPerfil(nome: string, agora: Date): PerfilJogador {
@@ -109,6 +148,27 @@ function ehConquista(valor: unknown): valor is Conquista {
   return typeof valor === 'object' && valor !== null && ehTexto(conquista.id) && ehTexto(conquista.data)
 }
 
+const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' && Number.isFinite(valor)
+
+function lerMaoMinha(valor: unknown): MaoMinha[] {
+  const mao = valor as MaoMinha
+  if (typeof valor !== 'object' || valor === null || !ehTexto(mao.id) || !ehTexto(mao.data)) return []
+  if (mao.modo !== 'riichi' && mao.modo !== 'mcr') return []
+  return [
+    {
+      id: mao.id,
+      data: mao.data,
+      modo: mao.modo,
+      ...(Array.isArray(mao.yakus) && { yakus: mao.yakus.filter(ehTexto) }),
+      ...(Array.isArray(mao.locais) && { locais: mao.locais.filter(ehTexto) }),
+      ...(ehTexto(mao.patamar) && { patamar: mao.patamar }),
+      ...(ehNumero(mao.honba) && { honba: mao.honba }),
+      ...(mao.flamejante === true && { flamejante: true }),
+      ...(ehNumero(mao.fan) && { fan: mao.fan }),
+    },
+  ]
+}
+
 /**
  * Lê o perfil salvo. Devolve `null` quando o dado não é um perfil desta versão:
  * quem chama guarda uma cópia antes de gravar outro por cima.
@@ -136,5 +196,7 @@ export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
     ...(xpDoDia && { xpDoDia }),
     conquistas: Array.isArray(perfil.conquistas) ? perfil.conquistas.filter(ehConquista) : [],
     maosSalvas: Array.isArray(perfil.maosSalvas) ? perfil.maosSalvas : [],
+    ...(Array.isArray(perfil.maosMinhas) &&
+      perfil.maosMinhas.length > 0 && { maosMinhas: perfil.maosMinhas.flatMap(lerMaoMinha) }),
   }
 }

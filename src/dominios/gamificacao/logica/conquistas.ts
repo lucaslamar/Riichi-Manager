@@ -2,6 +2,7 @@ import {
   MODULOS_PARA_JOGAR,
   modulosParaConcluir,
 } from '@/dominios/aprender-a-jogar/logica/modulos'
+import { YAKUS_LOCAIS, type YakuLocal } from '@/dominios/calculadora-mao/logica/yakusLocais'
 import { ORDEM_PATAMAR, type Patamar } from '@/dominios/centerpiece/logica/resumoPartida'
 import type { Conquista, PerfilJogador } from '@/dominios/perfil/logica/perfil'
 import { YAKUS_CONQUISTA, type MarcoPartidas, type SituacaoPartidas, type YakuConquista } from './partidasConquistas'
@@ -9,14 +10,33 @@ import { RANKS } from './ranks'
 
 /**
  * Conquistas no estilo dos troféus de console (spec gamificacao.md Goal 6 e
- * pedido do usuário em 03/12/2026): 54, com níveis Bronze, Prata, Ouro e uma
- * Platina por ganhar todas as outras. As do Tutorial e do rank contam o
+ * pedidos do usuário em 03/12/2026), com níveis Bronze, Prata, Ouro e uma
+ * Platina por ganhar todas as outras, menos as de Yaku locais (como troféus de
+ * DLC: regras da casa que nem toda mesa liga). As do Tutorial e do rank contam o
  * progresso deste aparelho. As de partida contam as partidas de quem está
  * marcado como "Este sou eu" e ficam com a data da partida em que saíram. Uma
  * vez ganha, a conquista fica, mesmo que o progresso mude.
  */
 export type NivelConquista = 'bronze' | 'prata' | 'ouro' | 'platina'
-export type GrupoConquista = 'platina' | 'tutorial' | 'partidas' | 'yaku' | 'eclipse' | 'mcr' | 'app'
+export type GrupoConquista =
+  | 'platina'
+  | 'tutorial'
+  | 'partidas'
+  | 'maos'
+  | 'yaku'
+  | 'yakuLocal'
+  | 'eclipse'
+  | 'mcr'
+  | 'app'
+
+/** Grupos que a Platina não exige. */
+export const GRUPOS_FORA_DA_PLATINA: readonly GrupoConquista[] = ['yakuLocal']
+
+/** Mãos marcadas como "Essa mão é minha" (pedido do usuário em 03/12/2026). */
+export const MARCOS_MAOS = [50, 100, 200, 300, 500, 1000] as const
+
+/** Fan de uma mão do MCR: 8 é a mínima e as do meio fazem o papel de Mangan, Haneman… */
+export const MARCOS_FAN_MCR = [8, 16, 24, 32, 48, 64, 88] as const
 
 export interface ProgressoConquistas {
   /** Módulos concluídos do Tutorial (os dois livros). */
@@ -69,6 +89,32 @@ const NIVEL_DO_YAKU: Partial<Record<YakuConquista, NivelConquista>> = {
   ryanpeikou: 'ouro',
 }
 
+const NIVEL_DOS_MARCOS_MAOS: Record<(typeof MARCOS_MAOS)[number], NivelConquista> = {
+  50: 'bronze',
+  100: 'bronze',
+  200: 'prata',
+  300: 'prata',
+  500: 'ouro',
+  1000: 'ouro',
+}
+
+const NIVEL_DO_FAN: Record<(typeof MARCOS_FAN_MCR)[number], NivelConquista> = {
+  8: 'bronze',
+  16: 'bronze',
+  24: 'prata',
+  32: 'prata',
+  48: 'ouro',
+  64: 'ouro',
+  88: 'ouro',
+}
+
+/** Yaku local pelo valor: 1 e 2 han Bronze, mais que isso e Mangan Prata, Yakuman Ouro. */
+function nivelDoYakuLocal({ categoria }: YakuLocal): NivelConquista {
+  if (categoria === 'yakuman' || categoria === 'duplo') return 'ouro'
+  if (categoria === 'han1' || categoria === 'han2') return 'bronze'
+  return 'prata'
+}
+
 const progresso = (
   id: string,
   nivel: NivelConquista,
@@ -106,6 +152,10 @@ export const CONQUISTAS: readonly RegraConquista[] = [
   partida('primeiro-lugar', 'bronze', ({ primeiros }) => primeiros >= 1),
   partida('primeiro-lugar-10', 'ouro', ({ primeiros }) => primeiros >= 10),
   partida('de-virada', 'ouro', ({ viradas }) => viradas >= 1),
+  partida('honba-8', 'ouro', ({ maiorHonba }) => maiorHonba >= 8),
+  partida('dora-flamejante', 'prata', ({ flamejante }) => flamejante >= 1),
+
+  ...MARCOS_MAOS.map((marco) => partida(`maos-${marco}`, NIVEL_DOS_MARCOS_MAOS[marco], ({ maos }) => maos >= marco, 'maos')),
 
   partida('eclipse-partida', 'bronze', ({ eclipse }) => eclipse.partidas >= 1, 'eclipse'),
   partida('eclipse-sombra', 'prata', ({ eclipse }) => eclipse.sombras >= 1, 'eclipse'),
@@ -113,6 +163,9 @@ export const CONQUISTAS: readonly RegraConquista[] = [
 
   partida('mcr-partida', 'bronze', ({ mcr }) => mcr >= 1, 'mcr'),
   { id: 'mcr-calculadora', nivel: 'bronze', grupo: 'mcr', fonte: 'acao' },
+  ...MARCOS_FAN_MCR.map((fan) =>
+    partida(`mcr-fan-${fan}`, NIVEL_DO_FAN[fan], ({ maiorFanMcr }) => maiorFanMcr >= fan, 'mcr'),
+  ),
 
   { id: 'foto-mao', nivel: 'bronze', grupo: 'app', fonte: 'acao' },
   { id: 'postar-redes', nivel: 'bronze', grupo: 'app', fonte: 'acao' },
@@ -120,7 +173,16 @@ export const CONQUISTAS: readonly RegraConquista[] = [
   ...YAKUS_CONQUISTA.map((yaku) =>
     partida(`yaku-${yaku}`, NIVEL_DO_YAKU[yaku] ?? 'bronze', ({ yakus }) => yakus.includes(yaku), 'yaku'),
   ),
+
+  ...YAKUS_LOCAIS.map((local) =>
+    partida(`local-${local.id}`, nivelDoYakuLocal(local), ({ yakusLocais }) => yakusLocais.includes(local.id), 'yakuLocal'),
+  ),
 ]
+
+/** As conquistas que a Platina exige. */
+export const CONQUISTAS_DA_PLATINA = CONQUISTAS.filter(
+  ({ id, grupo }) => id !== ID_PLATINA && !GRUPOS_FORA_DA_PLATINA.includes(grupo),
+)
 
 /**
  * Guarda as conquistas alcançadas que ainda não estavam no perfil. As de
@@ -152,7 +214,7 @@ export function desbloquearConquistas(
     if (regra.fonte === 'progresso' && regra.alcancada(situacao)) ganhar(regra.id, agora.toISOString())
     if (regra.fonte === 'acao' && acoes.includes(regra.id)) ganhar(regra.id, agora.toISOString())
   }
-  if (CONQUISTAS.every(({ id }) => id === ID_PLATINA || ganhas.has(id))) ganhar(ID_PLATINA, agora.toISOString())
+  if (CONQUISTAS_DA_PLATINA.every(({ id }) => ganhas.has(id))) ganhar(ID_PLATINA, agora.toISOString())
 
   if (novas.length === 0) return perfil
   return { ...perfil, conquistas: [...perfil.conquistas, ...novas] }

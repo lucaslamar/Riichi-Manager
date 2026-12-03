@@ -8,6 +8,7 @@ import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.cs
 import { pedrasDaChamada, type CondicoesMcr, type Flor, type MaoChinesa } from '../logica/montagem'
 import type { FanContado } from '../logica/tipos'
 import { registrarAcao } from '@/dominios/perfil/persistencia/xpLocal'
+import MarcarMaoMinha from '@/dominios/perfil/interface/MarcarMaoMinha'
 import { PedrasChamada } from './MaoChinesaAtual'
 import BotaoCompartilharMao from '@/compartilhado/historia-mao/BotaoCompartilharMao'
 import type { DadosHistoria } from '@/compartilhado/historia-mao/comporHistoria'
@@ -302,6 +303,13 @@ export default function ModalResultadoMcr({
         <p className="mcr-resultado__total">
           {t('mcr.resultado.fanTotal', { total: numero(fan.fanTotal) })}
         </p>
+      )}
+      {/* Aberta pelo Placar, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
+      {!invalida && !aoUsarResultado && (
+        <MarcarMaoMinha
+          assinatura={JSON.stringify({ mao, condicoes })}
+          resumo={() => ({ modo: 'mcr', fan: fan.fanTotal })}
+        />
       )}
       {fan.batida && fan.flores > 0 && (
         <p className="mcr-resultado__detalhe">
