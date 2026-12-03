@@ -316,18 +316,21 @@ const DESENHOS: Record<string, ReactNode> = {
       {punho(32, 15.5, 17, '#ffffff')}
     </>
   ),
+  // Faixas em número ímpar (vermelho em cima e embaixo) e um aro vermelho: no tema escuro,
+  // as faixas pretas somem no fundo e o círculo parecia cortado.
   flamengo: (
     <>
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((faixa) => (
+      {[0, 1, 2, 3, 4, 5, 6].map((faixa) => (
         <rect
           key={faixa}
           x="0"
-          y={faixa * 8}
+          y={(faixa * 64) / 7}
           width="64"
-          height="8.5"
+          height={64 / 7 + 0.5}
           fill={faixa % 2 === 0 ? '#c4161c' : '#111111'}
         />
       ))}
+      <circle cx="32" cy="32" r="30.5" fill="none" stroke="#c4161c" strokeWidth={3} />
     </>
   ),
 }
