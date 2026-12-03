@@ -1,9 +1,28 @@
 # Changelog - Riichi Manager
 
+## 8.6.0 - 2026-12-03
+
+### Adicionado
+
+- **Perfil do jogador**: na primeira vez que você abre o Perfil, o app pergunta como você quer ser chamado. Dá para pular, e o nome muda depois pelo lápis. O Perfil mostra seu nome, o XP, o Desafio do dia (em breve) e quantos módulos do tutorial você já concluiu.
+- **Apelido, clube e nicks nos sites**: pelo lápis do Perfil, dá para pôr apelido, clube e o nick e o ID no Mahjong Soul, no Tenhou, no Riichi City e na Praça Riichi. Com apelido, ele aparece em destaque e o nome fica embaixo. No cadastro de jogadores, cada jogador também ganhou os nicks nos sites, que aparecem na tela dele.
+- **Foto do Perfil**: toque no avatar para escolher uma foto. Tem todas as pedras do mahjong, com a face preenchendo a bola, o palito de riichi, dados no 6 e 1, os 12 animais do zodíaco chinês em vermelho e dourado, as 22 cartas do tarô em desenho próprio com moldura dourada, cruz, Bíblia e terço, a bandeira LGBTQIA+, o quebra-cabeça do autismo, o símbolo de pessoa com deficiência, Vidas Negras Importam, Girl Power, o rubro-negro do Flamengo e o logo do CMC.
+- **XP e ranks**: o Tutorial agora dá XP. São 5 XP por módulo concluído. Os módulos que você já tinha concluído contam na hora. O XP sobe o seu rank, de Novato 1 até Celestial, e o Perfil mostra o rank, a barra até o próximo e um aviso quando você sobe.
+- **Conquistas**: são 126, como num jogo de console, com Bronze, Prata, Ouro e uma Platina para quem ganhar todas. Tem do Tutorial e do rank, das partidas (primeira vitória, 10, 20 e 50 rons, 10 tsumos, Mangan até Yakuman, Nagashi Mangan, 1º lugar e De virada), uma para cada Yaku, três do Dora Eclipse, do Mahjong Chinês (terminar uma partida no Placar, calcular uma mão na calculadora e vencer mãos de 8 a 88 fan), Oito honba, Dora flamejante, de 50 a 1000 mãos batidas, uma para cada Yaku local (a Platina pede só um) e duas da foto da mão (salvar a imagem e compartilhar nas redes). As de partida contam as partidas do jogador que você escolhe em "Quem é você nas partidas?", no lápis do Perfil, inclusive as que você já jogou, com a data de cada uma. Os Yaku contam quando a mão foi montada na calculadora. Ganhou uma numa partida, aparece "Conquista desbloqueada" no topo da tela. No Perfil, elas ficam em grupos que abrem e fecham, com as que faltam apagadas e o que falta fazer.
+- **Essa mão é minha**: na finalização da calculadora do Riichi e do Chinês, depois das Condições especiais, toque em "Essa mão é minha" quando foi você quem bateu a mão. Ao calcular, ela conta nas conquistas do Perfil, como as mãos batidas, os Yaku e o fan. Vem desligado, e o "?" da seção explica o porquê.
+- **Levar o progresso para outro celular**: no Perfil, ao lado do lápis, o botão de exportar gera um arquivo com nome, XP, conquistas e Tutorial, e o de importar traz esse arquivo em outro aparelho. Antes de importar, o app pede confirmação e guarda uma cópia do progresso que estava ali.
+
+### Alterado
+
+- **Quem é você, só no Perfil**: o "Este sou eu" saiu da tela do jogador no Ranking. Agora você escolhe quem é você no lápis do Perfil, logo depois do Clube, na mesma lista de jogadores das partidas. A comparação "Você ×" do Ranking leva para lá quando ninguém está escolhido.
+- **Mais aceso**: no Ranking, em Jogadores e nas outras telas que ficam no Mais, a barra de baixo marca o Mais.
+- **Perfil deitado**: com o celular deitado, o Perfil fica em duas colunas, com você, o desafio e o resumo à esquerda e as conquistas à direita. Os botões do cabeçalho descem para uma linha própria, e o nome não é mais cortado.
+
 ## 8.5.0 - 2026-12-02
 
 ### Alterado
 
+- **Tutorial sem quiz**: o livro do Tutorial agora é só de leitura, e o módulo é concluído na última página. As perguntas vão para a tela do Quiz, que está chegando. Se você tinha parado num quiz, o livro continua do módulo seguinte.
 - **Aprender em cartões**: a aba Aprender agora abre uma tela com Tutorial, Quiz e Treino, no mesmo formato da Partida. O Tutorial abre o livro de sempre, e fechar o livro volta para essa tela. Quiz e Treino aparecem como "Em breve".
 
 ## 8.4.0 - 2026-12-02

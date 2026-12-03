@@ -7,6 +7,8 @@ import { ESTILO_MELD } from '@/dominios/calculadora-mao/interface/constantes'
 import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.css'
 import { pedrasDaChamada, type CondicoesMcr, type Flor, type MaoChinesa } from '../logica/montagem'
 import type { FanContado } from '../logica/tipos'
+import { registrarAcao } from '@/dominios/perfil/persistencia/xpLocal'
+import { useRegistrarMaoMinha } from '@/dominios/perfil/interface/useRegistrarMaoMinha'
 import { PedrasChamada } from './MaoChinesaAtual'
 import BotaoCompartilharMao from '@/compartilhado/historia-mao/BotaoCompartilharMao'
 import type { DadosHistoria } from '@/compartilhado/historia-mao/comporHistoria'
@@ -112,6 +114,7 @@ export default function ModalResultadoMcr({
   aoFechar,
   aoNovaMao,
   aoUsarResultado,
+  maoMinha = false,
 }: {
   mao: MaoChinesa
   condicoes: CondicoesMcr
@@ -120,11 +123,24 @@ export default function ModalResultadoMcr({
   aoNovaMao: () => void
   /** Aberta pelo Placar: leva o fan da mão para a mesa, como no Centerpiece do Riichi. */
   aoUsarResultado?: () => void
+  /** "Essa mão é minha" ligado na finalização: a mão entra nas conquistas do Perfil. */
+  maoMinha?: boolean
 }) {
   const { t, numero } = useI18n()
   const idDescricao = useId()
   const { fan, pagamento } = resultado
   const invalida = !fan.batida || !fan.valido
+
+  // Conquista "Calculadora chinesa": a primeira mão válida calculada.
+  useEffect(() => {
+    if (!invalida) registrarAcao('mcr-calculadora')
+  }, [invalida])
+
+  useRegistrarMaoMinha(JSON.stringify({ mao, condicoes }), maoMinha && !invalida && !aoUsarResultado, () => ({
+    modo: 'mcr',
+    fan: fan.fanTotal,
+  }))
+
   const linhas = linhasDoResultado(fan.fans, fan.flores)
   const [aberta, setAberta] = useState<string | null>(null)
   const linhaAberta = linhas.find((linha) => linha.chave === aberta)

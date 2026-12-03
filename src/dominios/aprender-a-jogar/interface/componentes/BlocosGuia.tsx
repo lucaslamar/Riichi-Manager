@@ -255,11 +255,13 @@ function QuizGuia({
   resposta,
   hand,
   opcoes,
+  aoAcertar,
 }: {
   pergunta: ReactNode
   resposta: ReactNode
   hand?: string
   opcoes?: OpcaoQuiz[]
+  aoAcertar?: () => void
 }) {
   const { t } = useI18n()
   // Uma escolha só: na hora aparecem a certa (em verde), a escolhida errada
@@ -288,7 +290,10 @@ function QuizGuia({
                   errada ? ' guia-quiz__opcao--errada' : ''
                 }`}
                 disabled={respondida}
-                onClick={() => setEscolhida(indice)}
+                onClick={() => {
+                  setEscolhida(indice)
+                  if (opcao.correct) aoAcertar?.()
+                }}
               >
                 {opcao.mpsz && (
                   <PedrasExemplo
@@ -458,11 +463,14 @@ export default function BlocosGuia({
   blocos,
   termos,
   aoAbrirFerramenta,
+  aoAcertarQuiz,
 }: {
   blocos: TutorialBlock[]
   /** Termos que a página explica (não viram link nela). */
   termos?: string[]
   aoAbrirFerramenta: (ferramenta: FerramentaGuia) => void
+  /** Pergunta de múltipla escolha respondida certo (o XP do Tutorial). */
+  aoAcertarQuiz?: () => void
 }) {
   const { t } = useI18n()
   const ligar = criarLigadorTermos(termos)
@@ -547,6 +555,7 @@ export default function BlocosGuia({
                 resposta={linhaTexto(bloco.answer, ligar)}
                 hand={bloco.hand}
                 opcoes={bloco.options}
+                aoAcertar={aoAcertarQuiz}
               />
             )
           case 'sticks':

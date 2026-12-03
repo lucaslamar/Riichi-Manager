@@ -102,21 +102,21 @@ Spec: gamificacao.md → Goal 1. Aprender becomes a hub (Tutorial · Quiz · Tre
 Commit: "refactor: transforma aprender em hub".
 ```
 
-## 12 · Perfil
+## ✅ 12 · Perfil
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/perfil.
 Spec: gamificacao.md → Goal 2 and "Storage". Name modal on first launch (skippable), profile screen in the Perfil tab, placeholder "Desafio do dia — em breve". No XP yet (show 0).
 Commit: "feat: adiciona perfil do jogador".
 ```
 
-## 13 · XP e ranks
+## ✅ 13 · XP e ranks
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/xp-ranks.
 Spec: gamificacao.md → Goal 3 and Goal 5. Idempotent XP events with optional daily caps, ranks Novice→Celestial, retroactive XP from existing progress, rank-up toast, XP line in Estatísticas. Hook quiz + tutorial + existing trainer.
 Commit: "feat: adiciona xp e ranks".
 ```
 
-## 14 · Conquistas e backup
+## ✅ 14 · Conquistas e backup
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/conquistas-backup.
 Spec: gamificacao.md → Goal 6 and export/import in "Storage". Badges list in Perfil, export/import progress as JSON.

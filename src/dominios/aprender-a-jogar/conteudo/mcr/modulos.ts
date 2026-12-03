@@ -25,3 +25,6 @@ export const MODULOS_MCR = [
   'mcr-diferencas',
   'mcr-equivalentes',
 ]
+
+/** Módulos da Parte 6 (Para quem vem do Riichi), opcional: fora do rank e do livro concluído. */
+export const MODULOS_MCR_OPCIONAIS = ['mcr-diferencas', 'mcr-equivalentes']

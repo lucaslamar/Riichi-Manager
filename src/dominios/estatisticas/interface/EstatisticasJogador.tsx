@@ -40,7 +40,7 @@ export default function EstatisticasJogador({
   semPosicoes?: boolean
   /** A tela do torneio já mostra a maior mão no topo. */
   semMaiorDeTodos?: boolean
-  /** Com ele, o detalhe do Ranking compara "Este sou eu" com este jogador. */
+  /** Com ele, o detalhe do Ranking compara o "eu" com este jogador. */
   aoMarcarEu?: () => void
 }) {
   const { t, idioma } = useI18n()

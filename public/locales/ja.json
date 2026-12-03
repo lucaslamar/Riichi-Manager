@@ -11,7 +11,353 @@
     "adHidden": "広告スペースは利用できません"
   },
   "profile": {
-    "soon": "近日公開：ランク、XP、今日のチャレンジ、あなたの対局、統計。"
+    "defaultName": "プレイヤー",
+    "nameQuestion": "何と呼べばいいですか？",
+    "nameHelp": "名前はこの端末にだけ保存されます。あとで鉛筆アイコンから変更できます。",
+    "nameLabel": "名前",
+    "editName": "プロフィールを編集",
+    "start": "はじめる",
+    "later": "あとで",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "今日のチャレンジ",
+    "summary": "まとめ",
+    "tutorialModules": "チュートリアルのモジュール",
+    "rankLevel": "{{rank}}{{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "次：{{rank}}",
+    "maxRank": "最高ランク",
+    "xpBar": "次のランクまでのXP",
+    "rankUp": "{{rank}}に昇格しました！",
+    "avatars": {
+      "title": "プロフィール画像",
+      "change": "画像を変更",
+      "initial": "名前の頭文字",
+      "groups": {
+        "mahjong": "麻雀",
+        "zodiaco": "十二支",
+        "taro": "タロット",
+        "fe": "信仰",
+        "causas": "支援",
+        "timesClubes": "チームとクラブ"
+      },
+      "items": {
+        "palito": "リーチ棒",
+        "dados": "サイコロ",
+        "rato": "子（ねずみ）",
+        "boi": "丑（うし）",
+        "tigre": "寅（とら）",
+        "coelho": "卯（うさぎ）",
+        "dragao": "辰（りゅう）",
+        "serpente": "巳（へび）",
+        "cavalo": "午（うま）",
+        "cabra": "未（ひつじ）",
+        "macaco": "申（さる）",
+        "galo": "酉（とり）",
+        "cao": "戌（いぬ）",
+        "porco": "亥（いのしし）",
+        "louco": "愚者",
+        "mago": "魔術師",
+        "sacerdotisa": "女教皇",
+        "imperatriz": "女帝",
+        "imperador": "皇帝",
+        "hierofante": "教皇",
+        "enamorados": "恋人",
+        "carro": "戦車",
+        "forca": "力",
+        "eremita": "隠者",
+        "roda": "運命の輪",
+        "justica": "正義",
+        "enforcado": "吊された男",
+        "morte": "死神",
+        "temperanca": "節制",
+        "diabo": "悪魔",
+        "torre": "塔",
+        "estrela": "星",
+        "lua": "月",
+        "sol": "太陽",
+        "julgamento": "審判",
+        "mundo": "世界",
+        "biblia": "聖書",
+        "cruz": "十字架",
+        "terco": "ロザリオ",
+        "lgbt": "LGBTQIA+の旗",
+        "autismo": "自閉症（パズル）",
+        "pcd": "障害のある人",
+        "vidasNegras": "ブラック・ライヴズ・マター",
+        "girlPower": "ガールパワー",
+        "flamengo": "フラメンゴの赤と黒",
+        "cmc": "CMC"
+      }
+    },
+    "ranks": {
+      "novato": "初心者",
+      "adepto": "熟練者",
+      "especialista": "上級者",
+      "mestre": "名人",
+      "santo": "聖者",
+      "celestial": "天人"
+    },
+    "myHand": {
+      "label": "これは自分の手",
+      "help": "この手を和了したのが自分のときにオンにします。プロフィールの実績（和了した手、役、満貫以上、ローカル役、番）に数えられます。練習の手や他人の手を数えないよう、最初はオフです。"
+    },
+    "badges": {
+      "title": "実績",
+      "earned": "{{date}}に達成",
+      "locked": "未達成",
+      "primeiro-modulo": {
+        "name": "はじめの一歩",
+        "help": "チュートリアルのモジュールを1つ終える。"
+      },
+      "pronto-para-jogar": {
+        "name": "対局の準備完了",
+        "help": "リーチ麻雀チュートリアルのパート1を終える。"
+      },
+      "livro-riichi": {
+        "name": "リーチの本",
+        "help": "リーチ麻雀チュートリアルの全モジュールを終える。"
+      },
+      "livro-mcr": {
+        "name": "MCRの本",
+        "help": "中国麻雀チュートリアルを終える。任意のパートは数えません。"
+      },
+      "rank-adepto": {
+        "name": "熟練者",
+        "help": "熟練者1に到達する。"
+      },
+      "rank-especialista": {
+        "name": "上級者",
+        "help": "上級者1に到達する。"
+      },
+      "tiers": {
+        "bronze": "ブロンズ",
+        "prata": "シルバー",
+        "ouro": "ゴールド",
+        "platina": "プラチナ"
+      },
+      "groups": {
+        "partidas": "対局",
+        "maos": "和了した手",
+        "yaku": "役",
+        "yakuLocal": "ローカル役",
+        "eclipse": "Eclipse",
+        "mcr": "中国麻雀",
+        "app": "アプリ",
+        "tutorial": "チュートリアルとランク"
+      },
+      "me": {
+        "label": "対局でのあなたは？",
+        "none": "なし",
+        "empty": "対局の実績を数えるには、プレイヤーで自分の名前を登録してください。"
+      },
+      "unlocked": "実績解除：{{name}}",
+      "unlockedMany": "{{count}}個の実績を解除",
+      "yakuHelp": "{{yaku}}で和了する。",
+      "yakuNote": "対局中に電卓で作った手と、「これは自分の手」にした手を数えます。",
+      "handsNote": "リーチ麻雀と中国麻雀の電卓で、手の仕上げで「これは自分の手」にした手を数えます。",
+      "localYakuNote": "ハウスルール：計算ルールでそのローカル役をオンにしたときだけ達成できます。プラチナにはどれかひとつで十分です。",
+      "hands": {
+        "name": "{{count}}回和了",
+        "help": "電卓の結果で{{count}}回、自分の手としてマークする。"
+      },
+      "fan": {
+        "name": "{{fan}}番の手",
+        "help": "中国麻雀で{{fan}}番以上の手で和了する（スコアボードまたは電卓）。"
+      },
+      "honba-8": {
+        "name": "八本場",
+        "help": "8本場以上で和了する。一部のローカルルールでは八連荘で、役満になります。"
+      },
+      "dora-flamejante": {
+        "name": "炎のドラ",
+        "help": "炎のドラが数えられた手で和了する：赤5の表示牌とそのドラが手にあること。"
+      },
+      "platina": {
+        "name": "全実績達成",
+        "help": "ほかの実績をすべて達成する。ローカル役はひとつで十分です。"
+      },
+      "primeira-vitoria": {
+        "name": "初和了",
+        "help": "対局でロンかツモで和了する。"
+      },
+      "ron-10": {
+        "name": "ロン10回",
+        "help": "ロンで10回和了する。"
+      },
+      "ron-20": {
+        "name": "ロン20回",
+        "help": "ロンで20回和了する。"
+      },
+      "ron-50": {
+        "name": "ロン50回",
+        "help": "ロンで50回和了する。"
+      },
+      "tsumo-10": {
+        "name": "ツモ10回",
+        "help": "ツモで10回和了する。"
+      },
+      "yakuman": {
+        "name": "初役満",
+        "help": "役満で和了する。数え役満も数えます。"
+      },
+      "nagashi": {
+        "name": "流し満貫",
+        "help": "流し満貫で局を終える。"
+      },
+      "primeiro-lugar": {
+        "name": "トップ",
+        "help": "対局を1位で終える。"
+      },
+      "primeiro-lugar-10": {
+        "name": "トップ10回",
+        "help": "対局を10回1位で終える。"
+      },
+      "de-virada": {
+        "name": "逆転",
+        "help": "最後の局をラスで迎えて、1位で終える。"
+      },
+      "eclipse-partida": {
+        "name": "Eclipseの下で",
+        "help": "Dora Eclipseをオンにした対局を終える。"
+      },
+      "eclipse-sombra": {
+        "name": "Shadowの中で",
+        "help": "Eclipseの対局でShadowのある手で和了する。電卓で作った手だけが数えられます。"
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipseの覇者",
+        "help": "Eclipseの対局を1位で終える。"
+      },
+      "mcr-partida": {
+        "name": "中国麻雀の卓",
+        "help": "スコアボードで中国麻雀（MCR）の対局を終える。"
+      },
+      "mcr-calculadora": {
+        "name": "中国麻雀の電卓",
+        "help": "中国麻雀の電卓で有効な手を計算する。"
+      },
+      "foto-mao": {
+        "name": "手牌の写真",
+        "help": "結果の共有ボタンから手牌の画像を保存か共有する。"
+      },
+      "postar-redes": {
+        "name": "SNSへ",
+        "help": "スマホの共有メニューから手牌の画像を送る。"
+      },
+      "mangan": {
+        "name": "満貫",
+        "help": "満貫以上の手で和了する。"
+      },
+      "haneman": {
+        "name": "跳満",
+        "help": "跳満以上の手で和了する。"
+      },
+      "baiman": {
+        "name": "倍満",
+        "help": "倍満以上の手で和了する。"
+      },
+      "sanbaiman": {
+        "name": "三倍満",
+        "help": "三倍満以上の手で和了する。"
+      },
+      "yaku-riichi": {
+        "name": "立直"
+      },
+      "yaku-ippatsu": {
+        "name": "一発"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "門前清自摸和"
+      },
+      "yaku-pinfu": {
+        "name": "平和"
+      },
+      "yaku-iipeikou": {
+        "name": "一盃口"
+      },
+      "yaku-tanyao": {
+        "name": "断幺九"
+      },
+      "yaku-yakuhai": {
+        "name": "役牌"
+      },
+      "yaku-haitei": {
+        "name": "海底摸月"
+      },
+      "yaku-houtei": {
+        "name": "河底撈魚"
+      },
+      "yaku-rinshan": {
+        "name": "嶺上開花"
+      },
+      "yaku-chankan": {
+        "name": "槍槓"
+      },
+      "yaku-double-riichi": {
+        "name": "ダブル立直"
+      },
+      "yaku-chiitoitsu": {
+        "name": "七対子"
+      },
+      "yaku-chanta": {
+        "name": "混全帯幺九"
+      },
+      "yaku-ittsu": {
+        "name": "一気通貫"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "三色同順"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "三色同刻"
+      },
+      "yaku-toitoi": {
+        "name": "対々和"
+      },
+      "yaku-san-ankou": {
+        "name": "三暗刻"
+      },
+      "yaku-sankantsu": {
+        "name": "三槓子"
+      },
+      "yaku-shousangen": {
+        "name": "小三元"
+      },
+      "yaku-honroutou": {
+        "name": "混老頭"
+      },
+      "yaku-honitsu": {
+        "name": "混一色"
+      },
+      "yaku-junchan": {
+        "name": "純全帯幺九"
+      },
+      "yaku-ryanpeikou": {
+        "name": "二盃口"
+      },
+      "yaku-chinitsu": {
+        "name": "清一色"
+      }
+    },
+    "progress": {
+      "export": "進捗を書き出す",
+      "import": "進捗を読み込む",
+      "imported": "進捗を読み込みました。",
+      "confirmTitle": "進捗を読み込みますか？",
+      "confirmText": "この端末の進捗（名前、XP、実績、チュートリアル）は {{date}} のファイルの内容に置き換わります。今の進捗のコピーはこの端末に残ります。",
+      "result": {
+        "compartilhado": "ファイルを送りました。",
+        "baixado": "ダウンロードフォルダに保存しました。",
+        "falhou": "ファイルを作れませんでした。もう一度お試しください。"
+      },
+      "errors": {
+        "naoEhJson": "有効な進捗ファイルではありません。プロフィールで書き出した .json を選んでください。",
+        "naoEhProgresso": "プロフィールの進捗ファイルではありません。対局のバックアップは「対局」にあります。",
+        "versaoNova": "新しいバージョンのアプリのファイルです。アプリを更新してもう一度お試しください。",
+        "corrompido": "ファイルが不完全か壊れています。もう一方の端末で書き出し直してください。",
+        "falhouImportar": "読み込めませんでした。もう一度お試しください。"
+      }
+    }
   },
   "learnHub": {
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",
@@ -801,7 +1147,6 @@
     "module": "モジュール{{number}}",
     "part": "パート{{number}}",
     "glossary": "用語集",
-    "quiz": "クイズ",
     "seeAnswer": "答えを見る",
     "done": "完了",
     "previousPage": "前のページ",
@@ -971,7 +1316,6 @@
     "favorite": "{{name}} をお気に入りに追加",
     "unfavorite": "{{name}} をお気に入りから外す",
     "itsMe": "自分です",
-    "markAsMe": "これは自分",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -1010,6 +1354,12 @@
     "undoDelete": "Undo",
     "deletedName": "{{name}} (deleted)",
     "club": "Club (optional)",
+    "accounts": "オンラインのニックネーム",
+    "accountNick": "ニックネーム",
+    "accountId": "ID",
+    "accountNickOn": "{{site}}のニックネーム",
+    "accountIdOn": "{{site}}のID",
+    "accountIdValue": "ID {{id}}",
     "clubSuggestions": "Clubs already used",
     "deleteImpactOne": "{{name}} appears in 1 game. The history keeps the name and the others' points do not change, but the player leaves the ranking. Archiving keeps everything.",
     "notMe": "This is not me"
@@ -3750,9 +4100,8 @@
       "lead": "あなたのリード:{{name}}が追いつくには",
       "missing": "比較するには、二人とも現在のフィルターでランキングに入っている必要があります。",
       "mark": "自分を設定すると{{name}}と比較できます。",
-      "markHow": "ランキングで自分の名前を開き「これは自分」をタップ。",
-      "markHowMouse": "ランキングで自分の名前を開き「これは自分」をクリック。",
-      "markButton": "ランキングへ"
+      "markHow": "プロフィールの実績で、自分が誰かを選んでください。",
+      "markButton": "プロフィールへ"
     }
   },
   "historiaMao": {

@@ -1,7 +1,7 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { ConteudoTutorial, TutorialModule } from '../../conteudo/tipos'
-import { idCapaParte, idQuizModulo, type PaginaLivro } from '../../logica/livro'
+import { idCapaParte, type PaginaLivro } from '../../logica/livro'
 
 /**
  * Índice do guia: as partes do livro (cada uma com os seus módulos e as
@@ -74,24 +74,7 @@ export default function IndiceGuia({
               </li>
             )
           })}
-          {modulo.quiz && (
-            <li>
-              <button
-                type="button"
-                // Qualquer pergunta do quiz marca a linha; tocar leva à primeira.
-                aria-current={
-                  atual?.tipo === 'quiz' && atual.modulo.id === modulo.id ? 'page' : undefined
-                }
-                onClick={() => aoIrPara(indiceDe(idQuizModulo(modulo)))}
-              >
-                <span className="guia-indice__numero">
-                  <i className="fas fa-question" aria-hidden="true" />
-                </span>
-                {t('learn.quiz')}
-              </button>
-            </li>
-          )}
-          {/* A leitura indicada vem depois do quiz do último módulo, como no livro. */}
+          {/* A leitura indicada vem depois do último módulo, como no livro. */}
           {leitura && modulo === ultimoModulo && (
             <li>
               <button

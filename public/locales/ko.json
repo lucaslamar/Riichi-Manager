@@ -11,7 +11,353 @@
     "adHidden": "광고 영역을 사용할 수 없습니다"
   },
   "profile": {
-    "soon": "곧 제공: 랭크, XP, 오늘의 도전, 내 게임, 통계."
+    "defaultName": "플레이어",
+    "nameQuestion": "어떻게 불러 드릴까요?",
+    "nameHelp": "이름은 이 기기에만 저장됩니다. 나중에 연필 버튼으로 바꿀 수 있어요.",
+    "nameLabel": "이름",
+    "editName": "프로필 편집",
+    "start": "시작",
+    "later": "나중에",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "오늘의 도전",
+    "summary": "요약",
+    "tutorialModules": "튜토리얼 모듈",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "다음: {{rank}}",
+    "maxRank": "최고 랭크",
+    "xpBar": "다음 랭크까지 XP",
+    "rankUp": "{{rank}}(으)로 승급했어요!",
+    "avatars": {
+      "title": "프로필 사진",
+      "change": "사진 바꾸기",
+      "initial": "이름 첫 글자",
+      "groups": {
+        "mahjong": "마작",
+        "zodiaco": "띠",
+        "taro": "타로",
+        "fe": "신앙",
+        "causas": "함께하는 마음",
+        "timesClubes": "팀과 클럽"
+      },
+      "items": {
+        "palito": "리치봉",
+        "dados": "주사위",
+        "rato": "쥐",
+        "boi": "소",
+        "tigre": "호랑이",
+        "coelho": "토끼",
+        "dragao": "용",
+        "serpente": "뱀",
+        "cavalo": "말",
+        "cabra": "양",
+        "macaco": "원숭이",
+        "galo": "닭",
+        "cao": "개",
+        "porco": "돼지",
+        "louco": "바보",
+        "mago": "마법사",
+        "sacerdotisa": "여사제",
+        "imperatriz": "여황제",
+        "imperador": "황제",
+        "hierofante": "교황",
+        "enamorados": "연인",
+        "carro": "전차",
+        "forca": "힘",
+        "eremita": "은둔자",
+        "roda": "운명의 수레바퀴",
+        "justica": "정의",
+        "enforcado": "매달린 사람",
+        "morte": "죽음",
+        "temperanca": "절제",
+        "diabo": "악마",
+        "torre": "탑",
+        "estrela": "별",
+        "lua": "달",
+        "sol": "태양",
+        "julgamento": "심판",
+        "mundo": "세계",
+        "biblia": "성경",
+        "cruz": "십자가",
+        "terco": "묵주",
+        "lgbt": "LGBTQIA+ 깃발",
+        "autismo": "자폐 (퍼즐)",
+        "pcd": "장애인",
+        "vidasNegras": "흑인의 생명도 소중하다",
+        "girlPower": "걸 파워",
+        "flamengo": "플라멩구 빨강과 검정",
+        "cmc": "CMC"
+      }
+    },
+    "ranks": {
+      "novato": "초보",
+      "adepto": "숙련",
+      "especialista": "고수",
+      "mestre": "명인",
+      "santo": "성인",
+      "celestial": "천상"
+    },
+    "myHand": {
+      "label": "내 손이에요",
+      "help": "이 손을 화료한 사람이 나일 때 켜세요. 프로필 업적(화료한 손, 역, 만관 이상, 로컬 역, 판)에 들어가요. 연습한 손이나 다른 사람의 손이 세지지 않도록 처음에는 꺼져 있어요."
+    },
+    "badges": {
+      "title": "업적",
+      "earned": "{{date}} 달성",
+      "locked": "아직 달성하지 않음",
+      "primeiro-modulo": {
+        "name": "첫걸음",
+        "help": "튜토리얼 모듈 하나를 마치세요."
+      },
+      "pronto-para-jogar": {
+        "name": "대국 준비 완료",
+        "help": "리치 튜토리얼 파트 1을 마치세요."
+      },
+      "livro-riichi": {
+        "name": "리치 책",
+        "help": "리치 튜토리얼의 모든 모듈을 마치세요."
+      },
+      "livro-mcr": {
+        "name": "MCR 책",
+        "help": "중국 마작 튜토리얼을 마치세요. 선택 파트는 세지 않아요."
+      },
+      "rank-adepto": {
+        "name": "숙련",
+        "help": "숙련 1 랭크에 도달하세요."
+      },
+      "rank-especialista": {
+        "name": "고수",
+        "help": "고수 1 랭크에 도달하세요."
+      },
+      "tiers": {
+        "bronze": "브론즈",
+        "prata": "실버",
+        "ouro": "골드",
+        "platina": "플래티넘"
+      },
+      "groups": {
+        "partidas": "대국",
+        "maos": "화료한 손",
+        "yaku": "역",
+        "yakuLocal": "로컬 역",
+        "eclipse": "Eclipse",
+        "mcr": "중국 마작",
+        "app": "앱",
+        "tutorial": "튜토리얼과 랭크"
+      },
+      "me": {
+        "label": "대국에서 당신은 누구인가요?",
+        "none": "없음",
+        "empty": "대국 업적이 세어지려면 플레이어에서 내 이름을 등록하세요."
+      },
+      "unlocked": "업적 달성: {{name}}",
+      "unlockedMany": "업적 {{count}}개 달성",
+      "yakuHelp": "{{yaku}}(으)로 화료하세요.",
+      "yakuNote": "대국 중 계산기에서 만든 손과 \"내 손이에요\"로 표시한 손을 세요.",
+      "handsNote": "리치와 중국 마작 계산기의 손 마무리에서 \"내 손이에요\"로 표시한 손을 세요.",
+      "localYakuNote": "하우스 룰: 계산 규칙에서 그 로컬 역을 켰을 때만 달성돼요. 플래티넘에는 하나만 있으면 돼요.",
+      "hands": {
+        "name": "{{count}}번 화료",
+        "help": "계산기 결과에서 {{count}}개의 손을 내 손으로 표시하세요."
+      },
+      "fan": {
+        "name": "{{fan}}판 손",
+        "help": "중국 마작에서 {{fan}}판 이상의 손으로 화료하세요(점수판 또는 계산기)."
+      },
+      "honba-8": {
+        "name": "8본장",
+        "help": "8본장 이상에서 화료하세요. 일부 로컬 룰에서는 팔연장으로 역만이에요."
+      },
+      "dora-flamejante": {
+        "name": "불꽃 도라",
+        "help": "불꽃 도라가 계산된 손으로 화료하세요: 적5 표시패와 그 도라가 손에 있어야 해요."
+      },
+      "platina": {
+        "name": "모든 업적 달성",
+        "help": "다른 업적을 모두 달성하세요. 로컬 역은 하나면 돼요."
+      },
+      "primeira-vitoria": {
+        "name": "첫 화료",
+        "help": "대국에서 론이나 쯔모로 화료하세요."
+      },
+      "ron-10": {
+        "name": "론 10회",
+        "help": "론으로 10번 화료하세요."
+      },
+      "ron-20": {
+        "name": "론 20회",
+        "help": "론으로 20번 화료하세요."
+      },
+      "ron-50": {
+        "name": "론 50회",
+        "help": "론으로 50번 화료하세요."
+      },
+      "tsumo-10": {
+        "name": "쯔모 10회",
+        "help": "쯔모로 10번 화료하세요."
+      },
+      "yakuman": {
+        "name": "첫 역만",
+        "help": "역만으로 화료하세요. 헤아림 역만도 세요."
+      },
+      "nagashi": {
+        "name": "유국만관",
+        "help": "유국만관으로 국을 끝내세요."
+      },
+      "primeiro-lugar": {
+        "name": "1위",
+        "help": "대국을 1위로 끝내세요."
+      },
+      "primeiro-lugar-10": {
+        "name": "1위 10회",
+        "help": "대국을 10번 1위로 끝내세요."
+      },
+      "de-virada": {
+        "name": "역전",
+        "help": "마지막 국을 꼴찌로 시작해 1위로 끝내세요."
+      },
+      "eclipse-partida": {
+        "name": "Eclipse 아래에서",
+        "help": "Dora Eclipse를 켠 대국을 끝내세요."
+      },
+      "eclipse-sombra": {
+        "name": "Shadow 속에서",
+        "help": "Eclipse 대국에서 Shadow가 있는 손으로 화료하세요. 계산기에서 만든 손만 세요."
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse의 주인",
+        "help": "Eclipse 대국을 1위로 끝내세요."
+      },
+      "mcr-partida": {
+        "name": "중국 마작 대국",
+        "help": "점수판에서 중국 마작(MCR) 대국을 끝내세요."
+      },
+      "mcr-calculadora": {
+        "name": "중국 마작 계산기",
+        "help": "중국 마작 계산기로 올바른 손을 계산하세요."
+      },
+      "foto-mao": {
+        "name": "손패 사진",
+        "help": "결과의 공유 버튼으로 손패 이미지를 저장하거나 공유하세요."
+      },
+      "postar-redes": {
+        "name": "SNS로",
+        "help": "휴대폰의 공유 메뉴로 손패 이미지를 보내세요."
+      },
+      "mangan": {
+        "name": "만관",
+        "help": "만관 이상으로 화료하세요."
+      },
+      "haneman": {
+        "name": "하네만",
+        "help": "하네만 이상으로 화료하세요."
+      },
+      "baiman": {
+        "name": "배만",
+        "help": "배만 이상으로 화료하세요."
+      },
+      "sanbaiman": {
+        "name": "삼배만",
+        "help": "삼배만 이상으로 화료하세요."
+      },
+      "yaku-riichi": {
+        "name": "리치"
+      },
+      "yaku-ippatsu": {
+        "name": "일발"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "멘젠쯔모"
+      },
+      "yaku-pinfu": {
+        "name": "핑후"
+      },
+      "yaku-iipeikou": {
+        "name": "이페코"
+      },
+      "yaku-tanyao": {
+        "name": "탕야오"
+      },
+      "yaku-yakuhai": {
+        "name": "역패"
+      },
+      "yaku-haitei": {
+        "name": "해저로월"
+      },
+      "yaku-houtei": {
+        "name": "하저로어"
+      },
+      "yaku-rinshan": {
+        "name": "영상개화"
+      },
+      "yaku-chankan": {
+        "name": "창깡"
+      },
+      "yaku-double-riichi": {
+        "name": "더블 리치"
+      },
+      "yaku-chiitoitsu": {
+        "name": "치또이쯔"
+      },
+      "yaku-chanta": {
+        "name": "찬타"
+      },
+      "yaku-ittsu": {
+        "name": "일기통관"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "삼색동순"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "삼색동각"
+      },
+      "yaku-toitoi": {
+        "name": "또이또이"
+      },
+      "yaku-san-ankou": {
+        "name": "산안커"
+      },
+      "yaku-sankantsu": {
+        "name": "산깡쯔"
+      },
+      "yaku-shousangen": {
+        "name": "소삼원"
+      },
+      "yaku-honroutou": {
+        "name": "혼노두"
+      },
+      "yaku-honitsu": {
+        "name": "혼일색"
+      },
+      "yaku-junchan": {
+        "name": "준찬타"
+      },
+      "yaku-ryanpeikou": {
+        "name": "량페코"
+      },
+      "yaku-chinitsu": {
+        "name": "청일색"
+      }
+    },
+    "progress": {
+      "export": "진행 상황 내보내기",
+      "import": "진행 상황 가져오기",
+      "imported": "진행 상황을 가져왔어요.",
+      "confirmTitle": "진행 상황을 가져올까요?",
+      "confirmText": "이 기기의 진행 상황(이름, XP, 업적, 튜토리얼)이 {{date}} 파일의 내용으로 바뀌어요. 지금 진행 상황의 사본은 이 기기에 남아요.",
+      "result": {
+        "compartilhado": "파일을 보냈어요.",
+        "baixado": "다운로드 폴더에 저장했어요.",
+        "falhou": "파일을 만들지 못했어요. 다시 시도해 주세요."
+      },
+      "errors": {
+        "naoEhJson": "올바른 진행 상황 파일이 아니에요. 프로필에서 내보낸 .json을 고르세요.",
+        "naoEhProgresso": "프로필 진행 상황 파일이 아니에요. 대국 백업은 대국에 있어요.",
+        "versaoNova": "더 새로운 버전의 앱에서 만든 파일이에요. 앱을 업데이트하고 다시 시도해 주세요.",
+        "corrompido": "파일이 불완전하거나 손상됐어요. 다른 기기에서 다시 내보내 주세요.",
+        "falhouImportar": "가져오지 못했어요. 다시 시도해 주세요."
+      }
+    }
   },
   "learnHub": {
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",
@@ -801,7 +1147,6 @@
     "module": "모듈 {{number}}",
     "part": "파트 {{number}}",
     "glossary": "용어집",
-    "quiz": "퀴즈",
     "seeAnswer": "정답 보기",
     "done": "완료",
     "previousPage": "이전 페이지",
@@ -971,7 +1316,6 @@
     "favorite": "{{name}} 즐겨찾기",
     "unfavorite": "{{name}} 즐겨찾기 해제",
     "itsMe": "나예요",
-    "markAsMe": "이 사람이 나",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -1010,6 +1354,12 @@
     "undoDelete": "Undo",
     "deletedName": "{{name}} (deleted)",
     "club": "Club (optional)",
+    "accounts": "온라인 닉네임",
+    "accountNick": "닉네임",
+    "accountId": "ID",
+    "accountNickOn": "{{site}} 닉네임",
+    "accountIdOn": "{{site}} ID",
+    "accountIdValue": "ID {{id}}",
     "clubSuggestions": "Clubs already used",
     "deleteImpactOne": "{{name}} appears in 1 game. The history keeps the name and the others' points do not change, but the player leaves the ranking. Archiving keeps everything.",
     "notMe": "This is not me"
@@ -3750,9 +4100,8 @@
       "lead": "내 리드: {{name}}이(가) 따라잡으려면",
       "missing": "비교하려면 두 사람 모두 현재 필터로 랭킹에 있어야 합니다.",
       "mark": "나를 지정하면 {{name}}와(과) 비교할 수 있습니다.",
-      "markHow": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
-      "markHowMouse": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
-      "markButton": "랭킹으로"
+      "markHow": "프로필의 업적에서 내가 누구인지 고르세요.",
+      "markButton": "프로필로"
     }
   },
   "historiaMao": {

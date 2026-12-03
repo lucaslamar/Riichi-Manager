@@ -70,6 +70,66 @@
   min-height: 44px;
 }
 
+/* Nicks nos sites: fechados, para o formulário não ficar comprido. */
+/* Nicks nos sites: seção sempre aberta, com divisória em cima. */
+.contas-jogador {
+  margin-top: 16px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding-top: 12px;
+}
+
+.contas-jogador__titulo {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.conta-jogador {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  border: 0;
+  padding: 0;
+}
+
+.conta-jogador legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto-apoio);
+}
+
+/* Contas preenchidas, na tela do jogador e no Perfil. */
+.lista-contas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.lista-contas li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.lista-contas strong {
+  font-weight: 700;
+}
+
+.lista-contas span {
+  color: var(--texto-apoio);
+}
+
+.lista-contas .lista-contas__nick {
+  color: var(--texto-principal);
+}
+
 /* ─── Tela Jogadores ──────────────────────────────────────────────────────── */
 .pagina-jogadores {
   width: min(100%, 640px);

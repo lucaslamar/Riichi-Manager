@@ -1,0 +1,81 @@
+import type { PerfilJogador } from '@/dominios/perfil/logica/perfil'
+
+/**
+ * Fontes de XP (spec gamificacao.md Goal 3). Fonte nova entra aqui com um id,
+ * o XP e, se precisar, um limite por dia.
+ */
+export interface FonteXp {
+  id: string
+  xp: number
+  /** XP máximo por dia (data local) vindo desta fonte. */
+  limiteDiario?: number
+}
+
+export const FONTES_XP = {
+  /** Módulo do Tutorial concluído pela primeira vez. */
+  tutorialModulo: { id: 'tutorial-modulo', xp: 5 },
+  // O Tutorial não tem mais perguntas (decisão do usuário em 03/12/2026). O XP
+  // já ganho com elas (eventos 'tutorial-pergunta:…') fica no perfil, e esse
+  // id não deve ser usado de novo.
+  // Quiz novo (passos 08 a 10 das specs): o acerto chama `ganharXp` com esta
+  // fonte e `xp: 10 × dificuldade`; as outras linhas da tabela entram como
+  // fontes novas (repetição 2, revisar erros 5, estrelas 10/20/30, Teste Geral 100).
+  quizAcerto: { id: 'quiz-acerto', xp: 10 },
+} satisfies Record<string, FonteXp>
+
+export interface EventoXp {
+  fonte: FonteXp
+  /** O que foi feito (ex.: o id do módulo). Com a fonte, dá o id do evento. */
+  chave: string
+  /** XP deste evento, quando difere do da fonte (ex.: pela dificuldade). */
+  xp?: number
+}
+
+export const idDoEvento = (evento: EventoXp) => `${evento.fonte.id}:${evento.chave}`
+
+/** Data local no formato AAAA-MM-DD: o "dia" dos limites diários. */
+export function dataLocal(agora: Date): string {
+  const doisDigitos = (numero: number) => String(numero).padStart(2, '0')
+  return `${agora.getFullYear()}-${doisDigitos(agora.getMonth() + 1)}-${doisDigitos(agora.getDate())}`
+}
+
+/**
+ * Conta um evento de XP no perfil. Idempotente: evento já contado não soma de
+ * novo. Com limite diário, soma só o que cabe no dia, e um evento que não
+ * coube em nada não é marcado (pode contar em outro dia).
+ */
+export function aplicarEventoXp(
+  perfil: PerfilJogador,
+  evento: EventoXp,
+  hoje: string,
+): { perfil: PerfilJogador; ganho: number } {
+  const id = idDoEvento(evento)
+  if (perfil.eventosXp.includes(id)) return { perfil, ganho: 0 }
+
+  const { fonte } = evento
+  const xp = Math.max(0, evento.xp ?? fonte.xp)
+  const doDia = perfil.xpDoDia?.data === hoje ? perfil.xpDoDia.porFonte : {}
+  const ganho =
+    fonte.limiteDiario === undefined
+      ? xp
+      : Math.min(xp, Math.max(0, fonte.limiteDiario - (doDia[fonte.id] ?? 0)))
+  if (ganho === 0 && xp > 0) return { perfil, ganho: 0 }
+
+  return {
+    ganho,
+    perfil: {
+      ...perfil,
+      xp: perfil.xp + ganho,
+      eventosXp: [...perfil.eventosXp, id],
+      xpDoDia:
+        fonte.limiteDiario === undefined
+          ? perfil.xpDoDia
+          : { data: hoje, porFonte: { ...doDia, [fonte.id]: (doDia[fonte.id] ?? 0) + ganho } },
+    },
+  }
+}
+
+/** XP retroativo: os módulos do Tutorial já concluídos antes do XP existir. */
+export function eventosDoTutorial(concluidos: readonly string[]): EventoXp[] {
+  return concluidos.map((chave) => ({ fonte: FONTES_XP.tutorialModulo, chave }))
+}

@@ -1,25 +1,585 @@
-/* Perfil provisório: a mesma superfície da tela Ajustes, com o aviso centralizado. */
+/* Perfil: cartões empilhados na largura da tela Ajustes. Cores só pelos tokens. */
 .pagina-perfil {
   display: grid;
-  justify-items: center;
+  align-content: start;
   gap: 12px;
   width: min(100%, 720px);
   margin-inline: auto;
+  color: var(--texto-principal);
+}
+
+.perfil-cartao {
   border-radius: var(--raio);
-  padding: 32px 20px;
-  background: var(--branco);
-  color: var(--escuro);
+  padding: 16px;
+  background: var(--superficie);
   box-shadow: var(--sombra);
+}
+
+/* ─── Cabeçalho: avatar, nome e XP ──────────────────────────────────────── */
+/* Os botões ficam na linha do nome, e o rank usa a largura embaixo deles. */
+.perfil-cabecalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'avatar nome acoes'
+    'avatar detalhe detalhe'
+    'avatar rank rank';
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.perfil-avatar {
+  grid-area: avatar;
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Com foto, fundo claro e o desenho na cor do tema. */
+.perfil-avatar--foto,
+.perfil-avatar--opcao {
+  background: var(--superficie);
+  color: var(--primario-forte);
+  box-shadow: inset 0 0 0 2px var(--linha-divisoria);
+}
+
+.perfil-avatar:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Câmera no canto: a foto troca ao tocar. */
+.perfil-avatar__trocar {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid var(--superficie);
+  border-radius: 50%;
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+  font-size: 0.7rem;
+}
+
+.perfil-avatar > :not(.perfil-avatar__trocar) {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.perfil-detalhe {
+  grid-area: detalhe;
+  overflow: hidden;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Fotos do Perfil ───────────────────────────────────────────────────── */
+.avatar-icone {
+  font-size: 1.7rem;
+}
+
+.avatar-desenho {
+  width: 72%;
+  height: 72%;
+}
+
+.avatar-desenho--cheio,
+.avatar-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A face da pedra preenche a bola, e o desenho fica inteiro no meio. */
+.avatar-pedra {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--pedra-face, var(--branco));
+}
+
+.avatar-pedra img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.perfil-contas h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+/* ─── Escolher a foto ───────────────────────────────────────────────────── */
+.modal-avatar__grupo h3 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+}
+
+.modal-avatar__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-avatar__grade .perfil-avatar[aria-pressed='true'] {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.perfil-identidade {
+  display: contents;
+}
+
+.perfil-nome {
+  grid-area: nome;
+  overflow: hidden;
+  margin: 0;
+  font-size: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-rank {
+  grid-area: rank;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--primario-forte);
+  font-weight: 800;
+}
+
+/* Barra de XP na largura toda do cartão, embaixo do avatar e do nome. */
+.perfil-progresso {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.perfil-barra {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--linha-divisoria);
+}
+
+.perfil-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primario-forte);
+}
+
+.perfil-xp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exportar, importar e o lápis, lado a lado no canto do cabeçalho. */
+/* "Quem é você nas partidas?", no Editar depois do Clube: um campo do formulário,
+   com a borda das entradas, que abre a folha de escolher jogador. */
+.perfil-eu {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  border: 2px solid var(--entrada-borda);
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.perfil-eu:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.perfil-eu__icone {
+  width: 22px;
+  color: var(--primario);
+  font-size: 1.1rem;
   text-align: center;
 }
 
-.pagina-perfil__icone {
-  font-size: 3rem;
-  color: var(--cor-texto-suave, #748399);
+.perfil-eu__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
 }
 
-.pagina-perfil p {
+.perfil-eu__rotulo {
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+}
+
+.perfil-eu__valor {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-eu__seta {
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+}
+
+.perfil-acoes {
+  grid-area: acoes;
+  display: flex;
+}
+
+.perfil-aviso {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+
+.perfil-aviso--ok {
+  color: var(--texto-positivo);
+}
+
+.perfil-aviso--erro {
+  color: var(--texto-erro);
+}
+
+.perfil-editar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-apoio);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.perfil-editar:hover {
+  background: var(--linha-divisoria);
+}
+
+.perfil-editar:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* ─── Desafio do dia (em breve) ─────────────────────────────────────────── */
+.perfil-desafio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto-apoio);
+}
+
+.perfil-desafio > i {
+  font-size: 1.5rem;
+}
+
+.perfil-desafio div {
+  display: grid;
+  gap: 2px;
+}
+
+.perfil-desafio strong {
+  color: var(--texto-principal);
+}
+
+/* ─── Resumo ────────────────────────────────────────────────────────────── */
+.perfil-resumo h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.perfil-resumo dl {
+  display: grid;
   margin: 0;
-  max-width: 32ch;
-  color: var(--cor-texto-suave, #748399);
+}
+
+.perfil-resumo dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 10px 0;
+}
+
+.perfil-resumo dl > div:first-child {
+  border-top: 0;
+}
+
+.perfil-resumo dt {
+  color: var(--texto-apoio);
+}
+
+.perfil-resumo dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Modal do nome ─────────────────────────────────────────────────────── */
+.modal-nome-perfil__form {
+  display: grid;
+  gap: 8px;
+}
+
+.modal-nome-perfil__form label {
+  font-weight: 700;
+}
+
+.entrada-perfil {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--entrada-borda);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--texto-principal);
+  background: var(--superficie);
+  font: inherit;
+  /* 16px: o iOS não dá zoom no campo. */
+  font-size: 1rem;
+}
+
+.entrada-perfil::placeholder {
+  color: var(--texto-apoio);
+}
+
+.entrada-perfil:focus-visible {
+  border-color: var(--primario);
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+}
+
+.modal-nome-perfil__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.modal-nome-perfil__acoes button {
+  min-height: 44px;
+}
+
+/* ─── Conquistas ────────────────────────────────────────────────────────── */
+.perfil-conquistas h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.perfil-conquistas h2 span,
+.perfil-conquistas summary span {
+  color: var(--texto-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-conquistas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Contagem por nível, como os troféus de console. */
+.perfil-conquistas .perfil-conquistas__niveis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.perfil-nivel {
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--texto-apoio);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-nivel strong {
+  color: var(--texto-principal);
+}
+
+.perfil-conquistas__nota {
+  margin: 0;
+}
+
+.perfil-conquistas__nota {
+  margin: 0 0 8px;
+  color: var(--texto-apoio);
+  font-size: 0.9rem;
+}
+
+.perfil-conquistas__lista {
+  display: grid;
+}
+
+.perfil-conquistas__grupo {
+  border-top: 1px solid var(--linha-divisoria);
+}
+
+.perfil-conquistas__grupo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.perfil-conquistas__grupo summary::-webkit-details-marker {
+  display: none;
+}
+
+.perfil-conquistas__grupo summary i {
+  margin-left: 10px;
+  font-size: 0.8rem;
+  transition: transform 150ms ease;
+}
+
+.perfil-conquistas__grupo[open] summary i {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-conquistas__grupo summary i {
+    transition: none;
+  }
+}
+
+.perfil-conquistas__grupo summary:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.perfil-conquista {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 10px 0;
+  color: var(--texto-apoio);
+}
+
+.perfil-conquistas__lista:first-of-type .perfil-conquista:first-child {
+  border-top: 0;
+}
+
+.perfil-conquista div {
+  display: grid;
+  gap: 2px;
+}
+
+.perfil-conquista span {
+  font-size: 0.85rem;
+}
+
+.perfil-conquista__icone {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--linha-divisoria);
+  font-size: 1.1rem;
+}
+
+.perfil-conquista--ganha {
+  color: var(--texto-principal);
+}
+
+.perfil-conquista--ganha .perfil-conquista__icone {
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+}
+
+/* A Platina ganha leva um anel em volta do troféu. */
+.perfil-conquista--platina.perfil-conquista--ganha .perfil-conquista__icone {
+  box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--primario-forte);
+}
+
+.perfil-conquista__cadeado {
+  font-size: 0.85rem;
+}
+
+/* ─── Celular deitado ───────────────────────────────────────────────────── */
+/* Com pouca altura, duas colunas: à esquerda o cabeçalho, os nicks, o desafio e o
+   resumo, e à direita as Conquistas, que são a parte longa. A última linha é 1fr:
+   a altura das Conquistas vai toda para ela e não estica os cartões da esquerda. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1200px) {
+  .pagina-perfil {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    align-items: start;
+    width: 100%;
+  }
+
+  .pagina-perfil > .perfil-cartao {
+    grid-column: 1;
+  }
+
+  .pagina-perfil > .perfil-conquistas {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  /* Na coluna estreita, os botões dividiam a linha com o nome e o cortavam: vão para
+     uma linha própria, embaixo do avatar. */
+  .perfil-cabecalho {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'avatar nome'
+      'avatar detalhe'
+      'avatar rank'
+      'acoes acoes';
+  }
+
+  .perfil-acoes {
+    margin-left: -10px;
+  }
 }

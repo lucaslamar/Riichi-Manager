@@ -6,7 +6,8 @@ import { MODULOS_MCR } from '../conteudo/mcr/modulos'
  * O armazenamento pode faltar (janela anônima, dados bloqueados): o guia
  * funciona do mesmo jeito, só sem lembrar.
  */
-const CHAVE = 'riichi-manager-aprender-a-jogar'
+export const CHAVE_PROGRESSO_GUIA = 'riichi-manager-aprender-a-jogar'
+const CHAVE = CHAVE_PROGRESSO_GUIA
 
 /** Ordem atual dos módulos. Sobe quando páginas mudam de número. */
 const VERSAO = 2

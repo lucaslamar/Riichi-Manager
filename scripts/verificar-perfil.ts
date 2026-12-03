@@ -1,0 +1,231 @@
+/**
+ * Testes do perfil do jogador: leitura do salvo, cópia de um perfil que não dá
+ * para ler (nunca apagado sem cópia) e o nome.
+ *
+ * Uso: npm run test:perfil
+ */
+import assert from 'node:assert/strict'
+import { AVATARES, avatarDoId, GRUPOS_AVATAR } from '../src/dominios/perfil/logica/avatares'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import CartaTaro from '../src/dominios/perfil/interface/CartaTaro'
+import DesenhoAvatar from '../src/dominios/perfil/interface/DesenhoAvatar'
+import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome } from '../src/dominios/perfil/logica/perfil'
+import {
+  CHAVE_COPIA_PERFIL,
+  CHAVE_PERFIL,
+  definirNome,
+  garantirPerfil,
+  lerPerfil,
+  reiniciarMemoriaPerfil,
+  salvarAvatar,
+  salvarIdentidade,
+} from '../src/dominios/perfil/persistencia/perfilLocal'
+
+let testes = 0
+function teste(nome: string, corpo: () => void) {
+  try {
+    corpo()
+    testes += 1
+  } catch (erro) {
+    console.error(`Falhou: ${nome}`)
+    throw erro
+  }
+}
+
+/** Um localStorage em memória, novo a cada teste. */
+function armazenamento(inicial: Record<string, string> = {}) {
+  const dados = new Map(Object.entries(inicial))
+  const localStorage = {
+    getItem: (chave: string) => dados.get(chave) ?? null,
+    setItem: (chave: string, valor: string) => void dados.set(chave, valor),
+    removeItem: (chave: string) => void dados.delete(chave),
+  }
+  ;(globalThis as { window?: unknown }).window = { localStorage }
+  reiniciarMemoriaPerfil()
+  return dados
+}
+
+const AGORA = new Date('2026-12-03T12:00:00.000Z')
+
+teste('perfil novo começa com 0 XP e listas vazias', () => {
+  const perfil = criarPerfil('  Ana  ', AGORA)
+  assert.deepEqual(perfil, {
+    versao: 1,
+    nome: 'Ana',
+    nomePerguntado: true,
+    criadoEm: AGORA.toISOString(),
+    xp: 0,
+    eventosXp: [],
+    conquistas: [],
+    maosSalvas: [],
+  })
+})
+
+teste('nome: espaços juntados e no máximo 24 letras', () => {
+  assert.equal(limparNome('  Mão   de  ferro '), 'Mão de ferro')
+  assert.equal(limparNome('x'.repeat(40)).length, 24)
+  assert.equal(inicialDoNome('ana'), 'A')
+  assert.equal(inicialDoNome(''), '?')
+})
+
+teste('perfil salvo é lido e campos estranhos são descartados', () => {
+  const perfil = interpretarPerfil({
+    versao: 1,
+    nome: 'Rin',
+    criadoEm: AGORA.toISOString(),
+    xp: 120,
+    eventosXp: ['a', 3, 'b'],
+    conquistas: [{ id: 'x', data: '2026-01-01' }, { id: 1 }],
+  })
+  assert.equal(perfil?.xp, 120)
+  assert.deepEqual(perfil?.eventosXp, ['a', 'b'])
+  assert.equal(perfil?.conquistas.length, 1)
+  assert.deepEqual(perfil?.maosSalvas, [])
+})
+
+teste('versão desconhecida não é lida como perfil', () => {
+  assert.equal(interpretarPerfil({ versao: 2, nome: 'Rin', criadoEm: 'x' }), null)
+  assert.equal(interpretarPerfil('texto'), null)
+})
+
+teste('abertura do app: cria o perfil sem nome e sem perguntar', () => {
+  const dados = armazenamento()
+  assert.equal(lerPerfil(), null)
+  garantirPerfil()
+  const salvo = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(salvo.nome, '')
+  assert.equal(salvo.nomePerguntado, false)
+  garantirPerfil()
+  assert.equal(JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null').criadoEm, salvo.criadoEm, 'não recria')
+})
+
+teste('pular o nome no Perfil deixa o nome padrão e a pergunta não volta', () => {
+  const dados = armazenamento()
+  garantirPerfil()
+  definirNome('')
+  const salvo = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(salvo.nome, '')
+  assert.equal(salvo.nomePerguntado, true)
+})
+
+teste('perfil salvo sem o campo da pergunta: com nome já respondeu, sem nome ainda não', () => {
+  const salvo = { versao: 1, criadoEm: AGORA.toISOString() }
+  assert.equal(interpretarPerfil({ ...salvo, nome: 'Rin' })?.nomePerguntado, true)
+  assert.equal(interpretarPerfil({ ...salvo, nome: '' })?.nomePerguntado, false)
+})
+
+teste('trocar o nome mantém o resto do perfil', () => {
+  const antes = { ...criarPerfil('Ana', AGORA), xp: 300, eventosXp: ['tutorial-modulo:pedras'] }
+  const dados = armazenamento({ [CHAVE_PERFIL]: JSON.stringify(antes) })
+  definirNome('Bia')
+  const depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(depois.nome, 'Bia')
+  assert.equal(depois.xp, 300)
+  assert.deepEqual(depois.eventosXp, ['tutorial-modulo:pedras'])
+  assert.equal(depois.criadoEm, AGORA.toISOString())
+})
+
+teste('perfil salvo que não dá para ler ganha cópia antes de ser trocado', () => {
+  const estranho = JSON.stringify({ versao: 9, nome: 'Velho' })
+  const dados = armazenamento({ [CHAVE_PERFIL]: estranho })
+  assert.equal(lerPerfil(), null)
+  assert.equal(dados.get(CHAVE_COPIA_PERFIL), estranho)
+  definirNome('Novo')
+  assert.equal(dados.get(CHAVE_COPIA_PERFIL), estranho)
+})
+
+teste('outras chaves do app não são tocadas', () => {
+  const progresso = JSON.stringify({ pagina: 'mesa', concluidos: ['pedras'], versao: 2 })
+  const dados = armazenamento({ 'riichi-manager-aprender-a-jogar': progresso })
+  definirNome('Ana')
+  assert.equal(dados.get('riichi-manager-aprender-a-jogar'), progresso)
+})
+
+teste('apelido, clube e contas: salvos limpos, e o vazio sai do perfil', () => {
+  const antes = { ...criarPerfil('Ana', AGORA), xp: 120 }
+  const dados = armazenamento({ [CHAVE_PERFIL]: JSON.stringify(antes) })
+  salvarIdentidade({
+    nome: ' Ana  Lima ',
+    apelido: ' Aninha ',
+    clube: 'Clube  do Leste',
+    contas: { tenhou: { nick: ' ana ', id: '' }, 'mahjong-soul': { nick: '', id: '' } },
+  })
+  let depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(depois.nome, 'Ana Lima')
+  assert.equal(depois.apelido, 'Aninha')
+  assert.equal(depois.clube, 'Clube do Leste')
+  assert.deepEqual(depois.contas, { tenhou: { nick: 'ana' } })
+  assert.equal(depois.xp, 120)
+
+  salvarIdentidade({ nome: 'Ana', apelido: '', clube: '', contas: {} })
+  depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal('apelido' in depois, false)
+  assert.equal('clube' in depois, false)
+  assert.equal('contas' in depois, false)
+})
+
+teste('perfil antigo, sem os campos novos, continua igual', () => {
+  const antigo = criarPerfil('Ana', AGORA)
+  assert.deepEqual(interpretarPerfil(JSON.parse(JSON.stringify(antigo))), antigo)
+})
+
+teste('contas estranhas no arquivo são descartadas', () => {
+  const lido = interpretarPerfil({
+    ...criarPerfil('Ana', AGORA),
+    contas: { tenhou: { nick: 3, id: 'ID123' }, outroSite: { nick: 'x' }, 'riichi-city': 'texto' },
+  })
+  assert.deepEqual(lido?.contas, { tenhou: { id: 'ID123' } })
+})
+
+teste('foto: escolher, trocar e voltar para a inicial', () => {
+  const dados = armazenamento({ [CHAVE_PERFIL]: JSON.stringify(criarPerfil('Ana', AGORA)) })
+  salvarAvatar('tigre')
+  assert.equal(JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null').avatar, 'tigre')
+  salvarAvatar(null)
+  assert.equal('avatar' in JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null'), false)
+})
+
+teste('fotos: ids únicos, grupo conhecido e desenho para cada uma', () => {
+  assert.equal(new Set(AVATARES.map(({ id }) => id)).size, AVATARES.length)
+  assert.equal(AVATARES.filter(({ grupo }) => grupo === 'zodiaco').length, 12)
+  assert.equal(AVATARES.filter(({ grupo }) => grupo === 'taro').length, 22)
+  for (const avatar of AVATARES) {
+    assert.ok(GRUPOS_AVATAR.includes(avatar.grupo), avatar.id)
+    if (avatar.desenho.tipo === 'desenho') {
+      assert.match(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })), /^<svg/, avatar.id)
+    }
+    if (avatar.desenho.tipo === 'carta') {
+      const carta = renderToStaticMarkup(createElement(CartaTaro, { id: avatar.id, numeral: avatar.desenho.numeral }))
+      assert.ok(carta.includes(`>${avatar.desenho.numeral}</text>`), avatar.id)
+    }
+  }
+  assert.equal(avatarDoId('nao-existe'), undefined)
+  assert.equal(avatarDoId('palitos')?.id, 'palito', 'os palitos de pontos saíram: fica o palito de riichi')
+})
+
+teste('fotos: todas as pedras, e as fotos salvas antes continuam valendo', () => {
+  assert.equal(AVATARES.filter(({ desenho }) => desenho.tipo === 'pedra').length, 37)
+  for (const id of ['chun', 'hatsu', 'haku', 'ton', 'pin1', 'sou1', 'cmc', 'flamengo', 'louco']) {
+    assert.ok(avatarDoId(id), id)
+  }
+  assert.deepEqual(
+    AVATARES.filter(({ grupo }) => grupo === 'fe').map(({ id }) => id),
+    ['cruz', 'biblia', 'terco'],
+  )
+})
+
+teste('fotos: dados no 6 e 1, causas novas e zodíaco no medalhão vermelho', () => {
+  const dados = renderToStaticMarkup(createElement(DesenhoAvatar, { id: 'dados' }))
+  assert.equal(dados.match(/<circle/g)?.length, 7, '6 pontos num dado e 1 no outro')
+  assert.deepEqual(
+    AVATARES.filter(({ grupo }) => grupo === 'causas').map(({ id }) => id),
+    ['lgbt', 'autismo', 'pcd', 'vidasNegras', 'girlPower'],
+  )
+  for (const avatar of AVATARES.filter(({ grupo }) => grupo === 'zodiaco')) {
+    assert.deepEqual(avatar.desenho, { tipo: 'desenho', cheio: true }, avatar.id)
+    assert.ok(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })).includes('#b3121b'), avatar.id)
+  }
+})
+
+console.log(`Perfil: ${testes} testes ok.`)

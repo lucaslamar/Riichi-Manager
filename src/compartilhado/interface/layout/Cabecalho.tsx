@@ -105,10 +105,13 @@ export default function Cabecalho({
     }
   }, [maisAberto])
 
+  // Tela que não está na barra (Ranking, Jogadores, Configurações...): ela mora no Mais,
+  // então é o Mais que fica marcado.
+  const naMais = !barra.some((item) => item.destino === telaAtual)
   const botaoMais = (
     <button
       ref={botaoMaisRef}
-      className="item-tab-inferior item-tab-mais"
+      className={`item-tab-inferior item-tab-mais${naMais ? ' ativo' : ''}`}
       type="button"
       aria-label={t('menu.moreOptions')}
       aria-haspopup="dialog"

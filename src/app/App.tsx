@@ -23,6 +23,8 @@ import GuiaAprender from '@/dominios/aprender-a-jogar/interface/GuiaAprender'
 import PaginaAprender from '@/dominios/aprender-a-jogar/interface/PaginaAprender'
 import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
 import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
+import AvisoSubidaRank from '@/dominios/perfil/interface/AvisoSubidaRank'
+import VigiaConquistas from '@/dominios/perfil/interface/VigiaConquistas'
 
 const PaginaCenterpiece = lazy(
   () => import('@/dominios/centerpiece/interface/paginas/PaginaCenterpiece'),
@@ -221,6 +223,7 @@ export default function App() {
               telaInicial={tela === 'partidas' || tela === 'ranking' ? subtela?.tela : undefined}
               aoAbrirSorteador={abrirSorteadorDoSimples}
               aoAbrirCalculo={abrirCalculoDoSimples}
+              aoAbrirPerfil={() => navegar('perfil')}
               aoTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
               aoProximaTela={proximaTela && (() => irPara(proximaTela))}
             />
@@ -260,6 +263,9 @@ export default function App() {
           }}
         />
       )}
+
+      <AvisoSubidaRank />
+      <VigiaConquistas />
     </>
   )
 }

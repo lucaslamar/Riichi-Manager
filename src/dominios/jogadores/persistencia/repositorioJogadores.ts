@@ -1,4 +1,5 @@
 import type { ArmazenamentoChaveValor } from '../../../compartilhado/persistencia/armazenamento'
+import { limparContas } from '../logica/contasOnline'
 import { JOGADORES_PADRAO, type Jogador } from '../logica/jogadores'
 
 const CHAVE = 'riichi-manager-jogadores'
@@ -20,7 +21,11 @@ export function carregarJogadores(armazenamento: ArmazenamentoChaveValor): Jogad
   if (!salvo) return [...JOGADORES_PADRAO]
   try {
     const lido = JSON.parse(salvo) as { jogadores?: unknown }
-    return Array.isArray(lido.jogadores) ? lido.jogadores.filter(ehJogador) : []
+    if (!Array.isArray(lido.jogadores)) return []
+    return lido.jogadores.filter(ehJogador).map(({ contas, ...jogador }) => {
+      const limpas = limparContas(contas)
+      return limpas ? { ...jogador, contas: limpas } : jogador
+    })
   } catch {
     return []
   }

@@ -4,8 +4,8 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { salvarArquivo } from '@/compartilhado/adaptadores/arquivo'
 import { svgParaPng } from '@/compartilhado/adaptadores/imagem'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
-import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import FormJogador from '@/dominios/jogadores/interface/componentes/FormJogador'
+import ListaContas from '@/dominios/jogadores/interface/componentes/ListaContas'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { partidasFiltradas } from '../../logica/filtrosRanking'
 import {
@@ -49,17 +49,18 @@ export default function PaginaJogador({
   jogadorId,
   aoVoltar,
   aoTrocarJogador,
+  aoAbrirPerfil,
 }: {
   jogadorId: string
   aoVoltar: () => void
   aoTrocarJogador: (id: string) => void
+  /** O "Você × outro" sem você marcado leva ao Perfil, onde se escolhe quem é você. */
+  aoAbrirPerfil: () => void
 }) {
   const { t, numero, idioma } = useI18n()
   const { jogadores, editar, favoritar } = useJogadores()
-  const { euId, definirEu } = useEu()
   const [editando, setEditando] = useState(false)
   const jogador = jogadores.find((item) => item.id === jogadorId)
-  const souEu = euId === jogadorId
   // As partidas do modo: no Chinês, os placares MCR, como no Ranking.
   const { partidas, filtros } = useRankingGeral()
   const { isChines } = useModoJogo()
@@ -134,6 +135,7 @@ export default function PaginaJogador({
             <strong>{nome.principal}</strong>
           )}
           {nome.apoio && <small>{nome.apoio}</small>}
+          <ListaContas contas={jogador?.contas} className="anl-contas" />
           <span className="anl-resumo">
             {t('match.player.summary', {
               count: resumo.partidas,
@@ -142,16 +144,6 @@ export default function PaginaJogador({
             })}
           </span>
           <span className="anl-marcas">
-            {/* "Este sou eu": fica em evidência no Ranking e no seletor. */}
-            <button
-              type="button"
-              className={`anl-sou-eu${souEu ? ' anl-sou-eu--ativo' : ''}`}
-              aria-pressed={souEu}
-              onClick={() => definirEu(souEu ? null : jogadorId)}
-            >
-              <i className={`fas ${souEu ? 'fa-user-check' : 'fa-user'}`} aria-hidden="true" />
-              {t(souEu ? 'players.itsMe' : 'players.markAsMe')}
-            </button>
             {/* Favorito: aparece no grupo Favoritos ao escolher jogador. */}
             {jogador && (
               <button
@@ -196,7 +188,7 @@ export default function PaginaJogador({
           escopo={{ tipo: 'geral' }}
           jogadorId={jogadorId}
           semPosicoes
-          aoMarcarEu={aoVoltar}
+          aoMarcarEu={aoAbrirPerfil}
         />
       </section>
 

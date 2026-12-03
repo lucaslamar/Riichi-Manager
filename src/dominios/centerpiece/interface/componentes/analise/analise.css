@@ -35,6 +35,14 @@
   font-size: 1.3rem;
 }
 
+.anl-cabecalho-texto .anl-contas {
+  margin: 4px 0 2px;
+}
+
+.anl-cabecalho-texto .anl-contas strong {
+  font-size: inherit;
+}
+
 .anl-cabecalho-texto small,
 .anl-resumo {
   color: var(--texto-apoio);
@@ -294,7 +302,7 @@
   }
 }
 
-/* "Este sou eu" no cabeçalho do jogador. */
+/* Botão de marca no cabeçalho do jogador (Favorito). */
 .anl-sou-eu {
   display: inline-flex;
   align-self: flex-start;
@@ -350,7 +358,7 @@
   line-height: 1;
 }
 
-/* Marcas do jogador: Este sou eu e Favorito, lado a lado. */
+/* Marcas do jogador no cabeçalho. */
 .anl-marcas {
   display: flex;
   flex-wrap: wrap;

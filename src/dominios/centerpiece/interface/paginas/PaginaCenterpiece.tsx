@@ -77,6 +77,8 @@ interface PropsCenterpiece {
   aoAbrirSorteador: (jogadores: 3 | 4) => void
   /** Atalhos de cálculo do simples: Calculadora de Mão, Han e Fu ou a Mão já na notação. */
   aoAbrirCalculo: (calculo: 'mao' | 'hanFu' | 'mpsz') => void
+  /** Do "Você × outro" no jogador do Ranking, para escolher quem é você. */
+  aoAbrirPerfil: () => void
   /**
    * 'simples': o botão Centerpiece da barra, que abre direto a mesa simples.
    * 'partidas': Mesa partida, o menu das partidas com pontos.
@@ -96,6 +98,7 @@ interface PropsCenterpiece {
 function TelasCenterpiece({
   aoAbrirSorteador,
   aoAbrirCalculo,
+  aoAbrirPerfil,
   modo,
   aoTelaAnterior,
   aoProximaTela,
@@ -313,6 +316,7 @@ function TelasCenterpiece({
         jogadorId={tela.id}
         aoVoltar={voltar}
         aoTrocarJogador={(id) => trocar({ nome: 'jogador', id })}
+        aoAbrirPerfil={aoAbrirPerfil}
       />
     )
   }

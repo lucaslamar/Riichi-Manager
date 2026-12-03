@@ -45,6 +45,18 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 - Riichi Wiki, yakuman local Nanboku sensou (American Civil War): inspirou o Aniversário do Cerrado, com a data e a região formadas pelas pedras.
 - Tela de entrada dividida (ilustração com bolinhas de página à esquerda e cartão com o formulário num painel colorido à direita), mostrada pelo usuário em 26/11/2026: inspirou a prévia do Compartilhar a mão com o celular deitado. Aproveitado: a divisão em duas metades, o painel de cor do app e as ações num cartão com nome escrito. Substituída em 26/11/2026 pela imagem com o trilho fino de ícones, a pedido do usuário.
 
+## Perfil
+
+- **Troféus do Xbox e do PlayStation** (lembrados pelo usuário em 03/12/2026): a ideia de conquistas com níveis Bronze, Prata e Ouro, uma Platina por ganhar todas e uma lista de uns 50 por jogo. Aproveitado só o formato (níveis, Platina, quantidade e o aviso "Conquista desbloqueada"). Nomes, ícones e textos são do app.
+
+- **Logo do CMC** (enviado pelo usuário em 03/12/2026, que tem permissão para usá-lo): virou uma das fotos do Perfil, recortado em círculo em `public/avatares/cmc.png`.
+
+- **Clube do Tarô de Lord of the Mysteries** (pedido do usuário em 03/12/2026): os 22 arcanos maiores como fotos do Perfil. Aproveitados os nomes clássicos das cartas e, das cartas da animação mostradas pelo usuário, só o estilo geral: art nouveau, moldura dourada, numeral no alto e tons de joia. O desenho é próprio, sem personagens nem a arte da série: cada carta tem um emblema do arcano (chapéu de bobo, lemniscata, balança, torre com raio e outros).
+
+- **Símbolos de causas** (pedido do usuário em 03/12/2026): a bandeira arco-íris de seis faixas, o quebra-cabeça colorido do autismo (pedido do usuário, no lugar do infinito em arco-íris da primeira versão), o Símbolo Internacional de Acesso para pessoa com deficiência (cadeira de rodas branca no fundo azul, pedido do usuário), o punho erguido preto no fundo amarelo de Vidas Negras Importam (o fundo preto sumia no tema escuro) e o símbolo de Vênus com o punho de Girl Power. O punho e a cadeira de rodas são os ícones hand-fist e wheelchair do Font Awesome Free (CC BY 4.0).
+
+- **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
+
 ## Analisador de descarte
 
 - **Ferramentas de eficiência (tenhou 牌理 e simuladores de descarte)**: formato da tabela Todos os descartes (descarte, pedras úteis, total) e da explicação em texto ao tocar numa linha. Nada copiado, só a ideia de apresentação. O botão Conferir no tenhou só abre `tenhou.net/2/?q=<mão em MPSZ>` numa aba nova, depois de avisar: nada do tenhou roda no app.

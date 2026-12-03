@@ -18,6 +18,7 @@ export type TopicoAjuda =
   | 'mcrVentos'
   | 'mcrFlores'
   | 'mcrCondicoes'
+  | 'maoMinha'
 
 /** Um trecho da explicação; com `subtitulo` quando a seção agrupa assuntos. */
 export interface BlocoAjuda {
@@ -64,6 +65,10 @@ interface ConteudoAjuda {
 }
 
 export const TOPICOS_AJUDA: Record<TopicoAjuda, ConteudoAjuda> = {
+  maoMinha: {
+    titulo: 'profile.badges.title',
+    blocos: [{ paragrafos: ['profile.myHand.help'] }],
+  },
   furiten: {
     termosProprios: ['furiten'],
     titulo: 'calculator.furiten',
