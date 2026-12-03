@@ -11,8 +11,8 @@ import { RANKS } from './ranks'
 /**
  * Conquistas no estilo dos troféus de console (spec gamificacao.md Goal 6 e
  * pedidos do usuário em 03/12/2026), com níveis Bronze, Prata, Ouro e uma
- * Platina por ganhar todas as outras, menos as de Yaku locais (como troféus de
- * DLC: regras da casa que nem toda mesa liga). As do Tutorial e do rank contam o
+ * Platina por ganhar todas as outras. Dos Yaku locais (regras da casa que nem
+ * toda mesa liga), a Platina pede só um, qualquer um. As do Tutorial e do rank contam o
  * progresso deste aparelho. As de partida contam as partidas de quem está
  * marcado como "Este sou eu" e ficam com a data da partida em que saíram. Uma
  * vez ganha, a conquista fica, mesmo que o progresso mude.
@@ -29,8 +29,8 @@ export type GrupoConquista =
   | 'mcr'
   | 'app'
 
-/** Grupos que a Platina não exige. */
-export const GRUPOS_FORA_DA_PLATINA: readonly GrupoConquista[] = ['yakuLocal']
+/** Grupos de que a Platina pede só uma conquista, qualquer uma (decisão do usuário em 03/12/2026). */
+export const GRUPOS_UMA_PARA_PLATINA: readonly GrupoConquista[] = ['yakuLocal']
 
 /** Mãos marcadas como "Essa mão é minha" (pedido do usuário em 03/12/2026). */
 export const MARCOS_MAOS = [50, 100, 200, 300, 500, 1000] as const
@@ -179,10 +179,18 @@ export const CONQUISTAS: readonly RegraConquista[] = [
   ),
 ]
 
-/** As conquistas que a Platina exige. */
+/** As conquistas que a Platina exige todas. */
 export const CONQUISTAS_DA_PLATINA = CONQUISTAS.filter(
-  ({ id, grupo }) => id !== ID_PLATINA && !GRUPOS_FORA_DA_PLATINA.includes(grupo),
+  ({ id, grupo }) => id !== ID_PLATINA && !GRUPOS_UMA_PARA_PLATINA.includes(grupo),
 )
+
+/** Todas as de `CONQUISTAS_DA_PLATINA` e uma de cada grupo de `GRUPOS_UMA_PARA_PLATINA`. */
+function platinaAlcancada(ganhas: ReadonlySet<string>): boolean {
+  return (
+    CONQUISTAS_DA_PLATINA.every(({ id }) => ganhas.has(id)) &&
+    GRUPOS_UMA_PARA_PLATINA.every((grupo) => CONQUISTAS.some((regra) => regra.grupo === grupo && ganhas.has(regra.id)))
+  )
+}
 
 /**
  * Guarda as conquistas alcançadas que ainda não estavam no perfil. As de
@@ -214,7 +222,7 @@ export function desbloquearConquistas(
     if (regra.fonte === 'progresso' && regra.alcancada(situacao)) ganhar(regra.id, agora.toISOString())
     if (regra.fonte === 'acao' && acoes.includes(regra.id)) ganhar(regra.id, agora.toISOString())
   }
-  if (CONQUISTAS_DA_PLATINA.every(({ id }) => ganhas.has(id))) ganhar(ID_PLATINA, agora.toISOString())
+  if (platinaAlcancada(ganhas)) ganhar(ID_PLATINA, agora.toISOString())
 
   if (novas.length === 0) return perfil
   return { ...perfil, conquistas: [...perfil.conquistas, ...novas] }

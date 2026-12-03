@@ -153,7 +153,7 @@
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
       "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir pažymėtos „Ši ranka mano“.",
       "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ Riichi ir kiniškos skaičiuoklės rezultate.",
-      "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Į Platiną neįskaičiuojami.",
+      "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Platinai užtenka vieno.",
       "hands": {
         "name": "{{count}} laimėtų rankų",
         "help": "Pažymėkite {{count}} rankų kaip savo skaičiuoklės rezultate."
@@ -172,7 +172,7 @@
       },
       "platina": {
         "name": "Viskas pasiekta",
-        "help": "Gaukite visus kitus pasiekimus, išskyrus vietinių yaku."
+        "help": "Gaukite visus kitus pasiekimus. Iš vietinių yaku užtenka vieno."
       },
       "primeira-vitoria": {
         "name": "Pirma pergalė",

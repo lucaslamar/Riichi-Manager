@@ -153,7 +153,7 @@
       "yakuHelp": "Gana una mano con {{yaku}}.",
       "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las marcadas con \"Esta mano es mía\".",
       "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" en el resultado de las calculadoras de Riichi y Chino.",
-      "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. No cuentan para el Platino.",
+      "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. El Platino pide solo uno.",
       "hands": {
         "name": "{{count}} manos ganadas",
         "help": "Marca {{count}} manos como tuyas en el resultado de la calculadora."
@@ -172,7 +172,7 @@
       },
       "platina": {
         "name": "Todo conseguido",
-        "help": "Consigue todos los demás logros, menos los de Yaku locales."
+        "help": "Consigue todos los demás logros. De los Yaku locales, basta uno."
       },
       "primeira-vitoria": {
         "name": "Primera victoria",

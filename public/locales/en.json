@@ -153,7 +153,7 @@
       "yakuHelp": "Win a hand with {{yaku}}.",
       "yakuNote": "Counts hands built in the calculator during a match and hands marked \"This hand is mine\".",
       "handsNote": "Counts the hands marked \"This hand is mine\" on the Riichi and Chinese calculator results.",
-      "localYakuNote": "House rules: they only unlock with the local yaku turned on in the scoring rules. They don't count toward Platinum.",
+      "localYakuNote": "House rules: they only unlock with the local yaku turned on in the scoring rules. Platinum needs only one of them.",
       "hands": {
         "name": "{{count}} hands won",
         "help": "Mark {{count}} hands as yours on the calculator result."
@@ -172,7 +172,7 @@
       },
       "platina": {
         "name": "All achieved",
-        "help": "Earn every other achievement, except the local yaku ones."
+        "help": "Earn every other achievement. For local yaku, one is enough."
       },
       "primeira-vitoria": {
         "name": "First win",

@@ -524,10 +524,13 @@ teste('MCR: o maior fan vencido pelo "eu" no placar conta, o dos outros não', (
   assert.equal(historico[0].partidas.maiorFanMcr, 32)
 })
 
-teste('Platina: não pede os Yaku locais', () => {
+teste('Platina: dos Yaku locais, pede só um', () => {
   assert.ok(CONQUISTAS_DA_PLATINA.every(({ grupo }) => grupo !== 'yakuLocal'))
   const semLocais = CONQUISTAS_DA_PLATINA.map(({ id }) => ({ id, data: AGORA.toISOString() }))
-  const perfil = desbloquearConquistas({ ...perfilNovo(), conquistas: semLocais }, situacao([]), DEPOIS)
+  const semNenhum = desbloquearConquistas({ ...perfilNovo(), conquistas: semLocais }, situacao([]), DEPOIS)
+  assert.ok(!ids(semNenhum).includes(ID_PLATINA))
+  const comUm = [...semLocais, { id: 'local-kanburi', data: AGORA.toISOString() }]
+  const perfil = desbloquearConquistas({ ...perfilNovo(), conquistas: comUm }, situacao([]), DEPOIS)
   assert.equal(perfil.conquistas.at(-1)?.id, ID_PLATINA)
 })
 
