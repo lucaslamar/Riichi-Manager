@@ -366,6 +366,18 @@
     "soon": "Coming soon",
     "trainingHelp": "Drills for shanten, waits and more."
   },
+  "tileKeyboard": {
+    "label": "Tile keyboard",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honors",
+    "states": {
+      "certa": "correct",
+      "faltou": "missed",
+      "errada": "does not complete"
+    }
+  },
   "training": {
     "title": "Training",
     "path": "Suggested path",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "Waits",
-        "help": "Find every tile that completes the hand."
+        "help": "Find every tile that completes the hand.",
+        "question": "Which tiles complete this hand?",
+        "hint": "Mark every wait and confirm."
       },
       "ukeire": {
         "name": "Useful tiles",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "Question {{n}} of {{total}}",
-      "options": "Answers"
+      "options": "Answers",
+      "confirm": "Confirm"
     },
     "feedback": {
       "right": "Correct!",
@@ -437,7 +452,8 @@
       "waits": "Waits, {{tiles}} in total",
       "remaining": "{{tile}}, {{n}} left",
       "next": "Next",
-      "finish": "See result"
+      "finish": "See result",
+      "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand."
     },
     "result": {
       "score": "Correct: {{n}} of {{total}}",

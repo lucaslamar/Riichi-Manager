@@ -366,6 +366,18 @@
     "soon": "Em breve",
     "trainingHelp": "Exercícios de shanten, esperas e mais."
   },
+  "tileKeyboard": {
+    "label": "Teclado de pedras",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honras",
+    "states": {
+      "certa": "certa",
+      "faltou": "faltou marcar",
+      "errada": "não completa"
+    }
+  },
   "training": {
     "title": "Treino",
     "path": "Trilha sugerida",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "Esperas",
-        "help": "Ache todas as pedras que completam a mão."
+        "help": "Ache todas as pedras que completam a mão.",
+        "question": "Quais pedras completam esta mão?",
+        "hint": "Marque todas as esperas e confirme."
       },
       "ukeire": {
         "name": "Pedras úteis",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "Pergunta {{n}} de {{total}}",
-      "options": "Respostas"
+      "options": "Respostas",
+      "confirm": "Confirmar"
     },
     "feedback": {
       "right": "Certo!",
@@ -437,7 +452,8 @@
       "waits": "Esperas, {{tiles}} no total",
       "remaining": "{{tile}}, restam {{n}}",
       "next": "Próxima",
-      "finish": "Ver resultado"
+      "finish": "Ver resultado",
+      "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão."
     },
     "result": {
       "score": "Acertos: {{n}} de {{total}}",

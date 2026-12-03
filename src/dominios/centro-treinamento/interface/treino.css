@@ -417,3 +417,21 @@
 .treino-resultado-acoes button {
   flex: 1 1 160px;
 }
+
+/* ─── Esperas: teclado de marcar e Confirmar ──────────────────────────────── */
+
+.treino-resposta-pedras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treino-resposta-pedras .treino-botao-principal:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.treino-feedback-legenda {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}

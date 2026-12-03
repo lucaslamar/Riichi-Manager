@@ -1,10 +1,11 @@
 import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { contar } from '@/dominios/analisador-descarte/logica/pedras'
+import { classificarEspera } from '@/dominios/analisador-descarte/logica/esperas'
 import { shantenContagem } from '@/dominios/analisador-descarte/logica/shanten'
 import { ukeireDe } from '@/dominios/analisador-descarte/logica/ukeire'
-import type { PedraUkeire } from '@/dominios/analisador-descarte/logica/tipos'
+import type { FormaEspera, PedraUkeire } from '@/dominios/analisador-descarte/logica/tipos'
 import { FONTES_XP, type EventoXp } from '@/dominios/gamificacao/logica/xp'
-import { gerarShanten, type Aleatorio } from './geradores'
+import { gerarEsperas, gerarShanten, type Aleatorio } from './geradores'
 import type { Dificuldade, PerguntaTreino, RespostaTreino } from './tipos'
 
 /** Uma sessão do Treino tem sempre 10 perguntas (spec centro-treinamento.md, Goal 2). */
@@ -14,6 +15,7 @@ export type ModoComPerguntas = PerguntaTreino['tipo']
 
 const GERADORES: Record<ModoComPerguntas, (dificuldade: Dificuldade, aleatorio: Aleatorio) => PerguntaTreino> = {
   shanten: gerarShanten,
+  esperas: gerarEsperas,
 }
 
 /** As 10 perguntas da sessão, sem repetir mão. */
@@ -33,7 +35,14 @@ export function gerarSessao(
   return perguntas
 }
 
+/** Mesmo conjunto de pedras, sem olhar a ordem (esperas: tem que marcar todas e só elas). */
+export function mesmoConjunto(primeiro: readonly string[], segundo: readonly string[]): boolean {
+  const unicos = new Set(primeiro)
+  return unicos.size === new Set(segundo).size && segundo.every((pedra) => unicos.has(pedra))
+}
+
 export function acertou(pergunta: PerguntaTreino, resposta: RespostaTreino): boolean {
+  if (pergunta.tipo === 'esperas') return Array.isArray(resposta) && mesmoConjunto(pergunta.resposta, resposta)
   return pergunta.resposta === resposta
 }
 
@@ -42,6 +51,11 @@ export function pedrasUteis(mao: string): PedraUkeire[] {
   const contagem = contar(parseMao(mao))
   const shanten = shantenContagem(contagem, 0)
   return ukeireDe(contagem, { alvo: 'eficiencia', melds: [], pedrasValor: [] }, shanten, contagem)
+}
+
+/** Forma da espera de uma mão em tenpai (ryanmen, kanchan, múltipla…), ou null fora do tenpai. */
+export function formaDaEspera(mao: string): FormaEspera | null {
+  return classificarEspera(contar(parseMao(mao)), 0)?.forma ?? null
 }
 
 /**

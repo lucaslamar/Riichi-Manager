@@ -130,7 +130,7 @@ Spec: centro-treinamento.md → Goal 1 and "Contar shanten" row of Goal 2. Trein
 Commit: "feat: adiciona treino de contar shanten".
 ```
 
-## 16 · Treino: Esperas
+## ✅ 16 · Treino: Esperas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-esperas.
 Spec: centro-treinamento.md → "Esperas" row of Goal 2 and "Layout — daily puzzle". Multi-select tile keyboard (reusable), exact-set check.

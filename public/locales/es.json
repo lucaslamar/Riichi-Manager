@@ -366,6 +366,18 @@
     "soon": "Próximamente",
     "trainingHelp": "Ejercicios de shanten, esperas y más."
   },
+  "tileKeyboard": {
+    "label": "Teclado de fichas",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honores",
+    "states": {
+      "certa": "correcta",
+      "faltou": "faltó marcar",
+      "errada": "no completa"
+    }
+  },
   "training": {
     "title": "Entrenamiento",
     "path": "Ruta sugerida",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "Esperas",
-        "help": "Encuentra todas las fichas que completan la mano."
+        "help": "Encuentra todas las fichas que completan la mano.",
+        "question": "¿Qué fichas completan esta mano?",
+        "hint": "Marca todas las esperas y confirma."
       },
       "ukeire": {
         "name": "Fichas útiles",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "Pregunta {{n}} de {{total}}",
-      "options": "Respuestas"
+      "options": "Respuestas",
+      "confirm": "Confirmar"
     },
     "feedback": {
       "right": "¡Correcto!",
@@ -437,7 +452,8 @@
       "waits": "Esperas, {{tiles}} en total",
       "remaining": "{{tile}}, quedan {{n}}",
       "next": "Siguiente",
-      "finish": "Ver resultado"
+      "finish": "Ver resultado",
+      "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano."
     },
     "result": {
       "score": "Aciertos: {{n}} de {{total}}",

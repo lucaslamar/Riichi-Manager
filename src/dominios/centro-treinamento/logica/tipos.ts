@@ -14,7 +14,15 @@ export interface PerguntaShanten {
   forma: FormaMaisProxima
 }
 
-export type PerguntaTreino = PerguntaShanten
+export interface PerguntaEsperas {
+  tipo: 'esperas'
+  dificuldade: Dificuldade
+  mao: string
+  /** Todas as pedras que completam a mão, no código mpsz ("2s"). */
+  resposta: string[]
+}
 
-/** O que a pessoa respondeu: o shanten escolhido. */
-export type RespostaTreino = number
+export type PerguntaTreino = PerguntaShanten | PerguntaEsperas
+
+/** O que a pessoa respondeu: o shanten escolhido ou as pedras marcadas. */
+export type RespostaTreino = number | string[]

@@ -366,6 +366,18 @@
     "soon": "곧 제공",
     "trainingHelp": "향청수, 대기 등 연습."
   },
+  "tileKeyboard": {
+    "label": "패 키보드",
+    "man": "만수",
+    "pin": "통수",
+    "sou": "삭수",
+    "honors": "자패",
+    "states": {
+      "certa": "정답",
+      "faltou": "빠뜨림",
+      "errada": "완성 안 됨"
+    }
+  },
   "training": {
     "title": "훈련",
     "path": "추천 순서",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "대기",
-        "help": "손패를 완성하는 패를 모두 찾으세요."
+        "help": "손패를 완성하는 패를 모두 찾으세요.",
+        "question": "이 손패를 완성하는 패는?",
+        "hint": "대기를 모두 고르고 확인하세요."
       },
       "ukeire": {
         "name": "유효패",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "{{total}}문제 중 {{n}}번째",
-      "options": "답"
+      "options": "답",
+      "confirm": "확인"
     },
     "feedback": {
       "right": "정답!",
@@ -437,7 +452,8 @@
       "waits": "대기, 총 {{tiles}}장",
       "remaining": "{{tile}}, {{n}}장 남음",
       "next": "다음",
-      "finish": "결과 보기"
+      "finish": "결과 보기",
+      "keyboardLegend": "키보드에서 초록 ✓는 고른 대기, +는 빠뜨린 대기, 빨간 ✗는 손패를 완성하지 않는 패예요."
     },
     "result": {
       "score": "정답: {{total}}문제 중 {{n}}개",

@@ -366,6 +366,18 @@
     "soon": "近日公開",
     "trainingHelp": "向聴数や待ちなどの練習。"
   },
+  "tileKeyboard": {
+    "label": "牌のキーボード",
+    "man": "萬子",
+    "pin": "筒子",
+    "sou": "索子",
+    "honors": "字牌",
+    "states": {
+      "certa": "正解",
+      "faltou": "選び忘れ",
+      "errada": "和了にならない"
+    }
+  },
   "training": {
     "title": "トレーニング",
     "path": "おすすめの順番",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "待ち",
-        "help": "手を完成させる牌をすべて見つけよう。"
+        "help": "手を完成させる牌をすべて見つけよう。",
+        "question": "この手を完成させる牌は？",
+        "hint": "待ちをすべて選んで確定しよう。"
       },
       "ukeire": {
         "name": "有効牌",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "{{total}}問中{{n}}問目",
-      "options": "回答"
+      "options": "回答",
+      "confirm": "確定"
     },
     "feedback": {
       "right": "正解！",
@@ -437,7 +452,8 @@
       "waits": "待ち、合計{{tiles}}枚",
       "remaining": "{{tile}}、残り{{n}}枚",
       "next": "次へ",
-      "finish": "結果を見る"
+      "finish": "結果を見る",
+      "keyboardLegend": "キーボードの緑の✓は選んだ待ち、+は選び忘れた待ち、赤の✗は和了にならない牌です。"
     },
     "result": {
       "score": "正解：{{total}}問中{{n}}問",

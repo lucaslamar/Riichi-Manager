@@ -3,13 +3,14 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
-import { pedrasUteis } from '../logica/sessao'
+import { formaDaEspera, pedrasUteis } from '../logica/sessao'
 import type { PerguntaTreino } from '../logica/tipos'
 import type { RespostaDada } from './useSessaoTreino'
 
 /**
  * Correção depois de cada resposta: certo ou errado, o XP, a resposta certa e as
- * pedras úteis da mão com quantas restam (as esperas, quando está em tenpai).
+ * pedras úteis da mão com quantas restam (as esperas, quando está em tenpai). Nas
+ * Esperas, a forma da espera, e a correção pedra a pedra fica no próprio teclado.
  */
 export function CartaoFeedback({
   pergunta,
@@ -26,7 +27,8 @@ export function CartaoFeedback({
   const tituloRef = useRef<HTMLHeadingElement>(null)
   const uteis = useMemo(() => pedrasUteis(pergunta.mao), [pergunta.mao])
   const totalUteis = uteis.reduce((soma, { restantes }) => soma + restantes, 0)
-  const tenpai = pergunta.resposta === 0
+  const tenpai = pergunta.tipo === 'esperas' || pergunta.resposta === 0
+  const forma = useMemo(() => (pergunta.tipo === 'esperas' ? formaDaEspera(pergunta.mao) : null), [pergunta])
 
   useEffect(() => {
     tituloRef.current?.focus()
@@ -46,11 +48,19 @@ export function CartaoFeedback({
         )}
       </header>
 
-      <p>
-        {t('training.feedback.answer', { answer: rotuloShanten(t, pergunta.resposta) })}
-        {' · '}
-        {t('training.feedback.closest', { form: t(`training.forms.${pergunta.forma}`) })}
-      </p>
+      {pergunta.tipo === 'shanten' && (
+        <p>
+          {t('training.feedback.answer', { answer: rotuloShanten(t, pergunta.resposta) })}
+          {' · '}
+          {t('training.feedback.closest', { form: t(`training.forms.${pergunta.forma}`) })}
+        </p>
+      )}
+      {pergunta.tipo === 'esperas' && (
+        <>
+          {forma && <p>{t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${forma}`) })}</p>}
+          {!resposta.certa && <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegend')}</p>}
+        </>
+      )}
 
       <p className="treino-feedback-rotulo">
         {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {

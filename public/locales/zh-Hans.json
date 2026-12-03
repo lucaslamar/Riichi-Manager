@@ -366,6 +366,18 @@
     "soon": "即将推出",
     "trainingHelp": "向听数、听牌等练习。"
   },
+  "tileKeyboard": {
+    "label": "牌键盘",
+    "man": "万子",
+    "pin": "筒子",
+    "sou": "索子",
+    "honors": "字牌",
+    "states": {
+      "certa": "正确",
+      "faltou": "漏选",
+      "errada": "不能和牌"
+    }
+  },
   "training": {
     "title": "训练",
     "path": "推荐顺序",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "听牌",
-        "help": "找出所有能让这手牌和牌的牌。"
+        "help": "找出所有能让这手牌和牌的牌。",
+        "question": "哪些牌能让这手牌和牌？",
+        "hint": "选出所有听牌再确认。"
       },
       "ukeire": {
         "name": "有效牌",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "第{{n}}题，共{{total}}题",
-      "options": "答案"
+      "options": "答案",
+      "confirm": "确认"
     },
     "feedback": {
       "right": "答对了！",
@@ -437,7 +452,8 @@
       "waits": "听牌，共{{tiles}}张",
       "remaining": "{{tile}}，剩{{n}}张",
       "next": "下一题",
-      "finish": "查看结果"
+      "finish": "查看结果",
+      "keyboardLegend": "键盘上绿色 ✓ 是你选对的听牌，+ 是漏选的，红色 ✗ 是不能和牌的牌。"
     },
     "result": {
       "score": "答对：{{n}}/{{total}}",

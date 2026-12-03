@@ -28,7 +28,7 @@ export interface ModoTreino {
 /** Trilha sugerida (spec centro-treinamento.md, Goal 1), na ordem de estudo. */
 export const MODOS_TREINO: ModoTreino[] = [
   { id: 'shanten', icone: 'fa-stairs', nivel: 'iniciante', minutos: 3, exemplo: '2468m3579p', secaoGuia: 'esperas', disponivel: 'shanten' },
-  { id: 'esperas', icone: 'fa-hourglass-half', nivel: 'iniciante', minutos: 4, exemplo: '3456s', secaoGuia: 'esperas' },
+  { id: 'esperas', icone: 'fa-hourglass-half', nivel: 'iniciante', minutos: 4, exemplo: '3456s', secaoGuia: 'esperas', disponivel: 'esperas' },
   { id: 'ukeire', icone: 'fa-layer-group', nivel: 'intermediario', minutos: 5, exemplo: '24m68p', secaoGuia: 'esperas' },
   { id: 'descarte', icone: 'fa-hand-pointer', nivel: 'intermediario', minutos: 4, exemplo: '1z45m', secaoGuia: 'esperas' },
   { id: 'descarteIishanten', icone: 'fa-scale-balanced', nivel: 'avancado', minutos: 5, exemplo: '3445m', secaoGuia: 'esperas' },

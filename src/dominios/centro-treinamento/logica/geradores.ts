@@ -1,11 +1,12 @@
-import { TOTAL_TIPOS } from '@/dominios/analisador-descarte/logica/pedras'
+import { pedrasQueCompletam } from '@/dominios/analisador-descarte/logica/esperas'
+import { codigoPedra, TOTAL_TIPOS } from '@/dominios/analisador-descarte/logica/pedras'
 import {
   shantenChiitoitsu,
   shantenContagem,
   shantenKokushi,
   shantenPadrao,
 } from '@/dominios/analisador-descarte/logica/shanten'
-import type { Dificuldade, FormaMaisProxima, PerguntaShanten } from './tipos'
+import type { Dificuldade, FormaMaisProxima, PerguntaEsperas, PerguntaShanten } from './tipos'
 
 /**
  * Mãos do Treino, montadas na hora com a mesma construção do
@@ -139,5 +140,28 @@ export function gerarShanten(dificuldade: Dificuldade, aleatorio: Aleatorio = Ma
       resposta: shanten,
       forma: formaMaisProxima(contagem),
     }
+  }
+}
+
+/**
+ * Dificuldade de uma mão em tenpai pelas esperas: três ou mais esperas, ou duas
+ * com 8 pedras ou mais num naipe, é difícil. Duas com 6 ou mais num naipe é média.
+ */
+export function dificuldadeDasEsperas(esperas: number, contagem: number[]): Dificuldade {
+  const maiorNaipe = Math.max(...[0, 9, 18].map((inicio) => contagem.slice(inicio, inicio + 9).reduce((soma, quantidade) => soma + quantidade, 0)))
+  if (esperas >= 3 || (maiorNaipe >= 8 && esperas >= 2)) return 3
+  if (esperas === 2) return maiorNaipe >= 6 ? 2 : 1
+  return 1
+}
+
+/** Esperas: 13 pedras em tenpai, com 1 a 9 esperas, na dificuldade pedida. */
+export function gerarEsperas(dificuldade: Dificuldade, aleatorio: Aleatorio = Math.random): PerguntaEsperas {
+  for (;;) {
+    const contagem = maoCompleta(aleatorio, dificuldade)
+    tirarPedras(aleatorio, contagem, 1)
+    const esperas = pedrasQueCompletam(contagem, 0)
+    if (esperas.length === 0 || esperas.length > 9) continue
+    if (dificuldadeDasEsperas(esperas.length, contagem) !== dificuldade) continue
+    return { tipo: 'esperas', dificuldade, mao: contagemEmMpsz(contagem), resposta: esperas.map(codigoPedra) }
   }
 }

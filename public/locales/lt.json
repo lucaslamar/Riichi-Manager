@@ -366,6 +366,18 @@
     "soon": "Netrukus",
     "trainingHelp": "Pratimai: shanten, laukimai ir kt."
   },
+  "tileKeyboard": {
+    "label": "Akmenėlių klaviatūra",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Garbės akmenėliai",
+    "states": {
+      "certa": "teisingas",
+      "faltou": "praleistas",
+      "errada": "neužbaigia"
+    }
+  },
   "training": {
     "title": "Treniruotė",
     "path": "Siūlomas kelias",
@@ -394,7 +406,9 @@
       },
       "esperas": {
         "name": "Laukimai",
-        "help": "Raskite visus akmenėlius, kurie užbaigia ranką."
+        "help": "Raskite visus akmenėlius, kurie užbaigia ranką.",
+        "question": "Kurie akmenėliai užbaigia šią ranką?",
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite."
       },
       "ukeire": {
         "name": "Naudingi akmenėliai",
@@ -424,7 +438,8 @@
     },
     "session": {
       "progressLabel": "Klausimas {{n}} iš {{total}}",
-      "options": "Atsakymai"
+      "options": "Atsakymai",
+      "confirm": "Patvirtinti"
     },
     "feedback": {
       "right": "Teisingai!",
@@ -437,7 +452,8 @@
       "waits": "Laukimai, iš viso {{tiles}}",
       "remaining": "{{tile}}, liko {{n}}",
       "next": "Kitas",
-      "finish": "Rezultatas"
+      "finish": "Rezultatas",
+      "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia."
     },
     "result": {
       "score": "Teisingi: {{n}} iš {{total}}",

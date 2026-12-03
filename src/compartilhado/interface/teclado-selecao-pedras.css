@@ -1,0 +1,95 @@
+/*
+ * Teclado de marcar várias pedras (TecladoSelecaoPedras): 9 colunas iguais, as
+ * honras centralizadas embaixo dos naipes, pedra com a face e a borda das pedras
+ * da calculadora. Cabe sem rolar de lado no iPhone SE (320px).
+ */
+.teclado-selecao {
+  --teclado-selecao-vao: clamp(3px, 1.2vw, 6px);
+  display: grid;
+  gap: var(--teclado-selecao-vao);
+  width: 100%;
+  max-width: calc(9 * 52px + 8 * 6px);
+  margin: 0 auto;
+}
+
+.teclado-selecao-linha {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--teclado-selecao-vao);
+}
+
+/* Honras: 7 pedras nas colunas 2 a 8. */
+.teclado-selecao-linha.naipe-z > :first-child {
+  grid-column-start: 2;
+}
+
+.teclado-selecao-pedra {
+  position: relative;
+  aspect-ratio: 0.72 / 1;
+  min-width: 0;
+  padding: 1px;
+  border: 2px solid var(--pedra-borda, #dde1e7);
+  border-radius: 6px;
+  background: var(--pedra-face, var(--branco));
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.teclado-selecao-pedra > .tile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.teclado-selecao-pedra:disabled {
+  cursor: default;
+}
+
+.teclado-selecao-pedra.marcada {
+  border-color: var(--primario);
+  background: var(--info-fundo);
+  transform: translateY(-2px);
+}
+
+.teclado-selecao-pedra.certa {
+  border-color: var(--texto-positivo);
+}
+
+/* Faltou marcar: o contorno verde brilha, para a resposta certa aparecer inteira. */
+.teclado-selecao-pedra.faltou {
+  border-color: var(--texto-positivo);
+  border-style: dashed;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--texto-positivo) 35%, transparent);
+}
+
+.teclado-selecao-pedra.errada {
+  border-color: var(--texto-erro);
+  opacity: 0.8;
+}
+
+/* Selo no canto, para o estado não depender só da cor. */
+.teclado-selecao-selo {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-size: 0.625rem;
+}
+
+.teclado-selecao-pedra.certa .teclado-selecao-selo,
+.teclado-selecao-pedra.faltou .teclado-selecao-selo {
+  background: var(--texto-positivo);
+}
+
+.teclado-selecao-pedra.errada .teclado-selecao-selo {
+  background: var(--texto-erro);
+}

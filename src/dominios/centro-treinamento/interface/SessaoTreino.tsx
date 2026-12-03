@@ -5,6 +5,7 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { PERGUNTAS_POR_SESSAO, type ModoComPerguntas } from '../logica/sessao'
 import type { Dificuldade } from '../logica/tipos'
 import { CartaoFeedback } from './CartaoFeedback'
+import { RespostaEsperas } from './RespostaEsperas'
 import { RespostaShanten } from './RespostaShanten'
 import { ResultadoSessao } from './ResultadoSessao'
 import { useSessaoTreino } from './useSessaoTreino'
@@ -75,6 +76,14 @@ export function SessaoTreino({
         <RespostaShanten
           resposta={respondida ? (respondida.resposta as number) : null}
           certa={pergunta.resposta}
+          aoResponder={sessao.responder}
+        />
+      )}
+      {pergunta.tipo === 'esperas' && (
+        <RespostaEsperas
+          key={indice}
+          resposta={respondida ? (respondida.resposta as string[]) : null}
+          certas={pergunta.resposta}
           aoResponder={sessao.responder}
         />
       )}
