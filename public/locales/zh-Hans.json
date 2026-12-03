@@ -36,6 +36,56 @@
       "mestre": "大师",
       "santo": "圣手",
       "celestial": "天人"
+    },
+    "badges": {
+      "title": "成就",
+      "earned": "{{date}} 达成",
+      "locked": "尚未达成",
+      "primeiro-modulo": {
+        "name": "第一步",
+        "help": "完成一个教程模块。"
+      },
+      "pronto-para-jogar": {
+        "name": "可以开打了",
+        "help": "完成立直麻将教程的第 1 部分。"
+      },
+      "livro-riichi": {
+        "name": "立直之书",
+        "help": "完成立直麻将教程的所有模块。"
+      },
+      "livro-mcr": {
+        "name": "国标之书",
+        "help": "完成国标麻将教程。选修部分不计入。"
+      },
+      "rank-adepto": {
+        "name": "熟手",
+        "help": "达到熟手1段位。"
+      },
+      "rank-especialista": {
+        "name": "高手",
+        "help": "达到高手1段位。"
+      }
+    },
+    "progress": {
+      "title": "你的进度",
+      "help": "用 .json 文件把名字、XP、成就和教程带到另一台设备。",
+      "export": "导出进度",
+      "import": "导入进度",
+      "imported": "进度已导入。",
+      "confirmTitle": "导入进度？",
+      "confirmText": "这台设备的进度（名字、XP、成就和教程）将替换为 {{date}} 的文件内容。当前进度的副本会保留在这台设备上。",
+      "result": {
+        "compartilhado": "文件已发送。",
+        "baixado": "文件已保存到下载文件夹。",
+        "falhou": "无法生成文件，请重试。"
+      },
+      "errors": {
+        "naoEhJson": "这个文件不是有效的进度。请选择从个人资料导出的 .json。",
+        "naoEhProgresso": "这个文件不是个人资料的进度。对局备份在“对局”里。",
+        "versaoNova": "这个文件来自更新版本的应用。请更新后重试。",
+        "corrompido": "文件不完整或已损坏。请在另一台设备上重新导出。",
+        "falhouImportar": "无法导入，请重试。"
+      }
     }
   },
   "learnHub": {

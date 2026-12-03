@@ -7,14 +7,17 @@ import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progr
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
 import { inicialDoNome } from '../logica/perfil'
 import { lerPerfil } from '../persistencia/perfilLocal'
+import CartaoProgresso from './CartaoProgresso'
+import ListaConquistas from './ListaConquistas'
 import ModalNomePerfil from './ModalNomePerfil'
 import { nomeDoRank } from './nomeRank'
 import { usePerfil } from './usePerfil'
 import './pagina-perfil.css'
 
 /**
- * Perfil do jogador: nome, rank e XP, o lugar do Desafio do dia (ainda em breve) e o
- * resumo do que já existe no app (módulos do Tutorial do modo atual).
+ * Perfil do jogador: nome, rank e XP, o lugar do Desafio do dia (ainda em breve),
+ * o resumo do que já existe no app (módulos do Tutorial do modo atual), as
+ * conquistas e o arquivo de progresso para trocar de aparelho.
  */
 export default function PaginaPerfil() {
   const { t, numero } = useI18n()
@@ -98,6 +101,9 @@ export default function PaginaPerfil() {
           </div>
         </dl>
       </section>
+
+      <ListaConquistas ganhas={perfil?.conquistas ?? []} />
+      <CartaoProgresso />
 
       {nomeAberto && (
         <ModalNomePerfil

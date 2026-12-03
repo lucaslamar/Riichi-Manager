@@ -36,6 +36,56 @@
       "mestre": "Mestre",
       "santo": "Santo",
       "celestial": "Celestial"
+    },
+    "badges": {
+      "title": "Conquistas",
+      "earned": "Conquistada em {{date}}",
+      "locked": "Ainda não conquistada",
+      "primeiro-modulo": {
+        "name": "Primeiro passo",
+        "help": "Conclua um módulo do Tutorial."
+      },
+      "pronto-para-jogar": {
+        "name": "Pronto para jogar",
+        "help": "Conclua a Parte 1 do Tutorial do Riichi."
+      },
+      "livro-riichi": {
+        "name": "Livro do Riichi",
+        "help": "Conclua todos os módulos do Tutorial do Riichi."
+      },
+      "livro-mcr": {
+        "name": "Livro do MCR",
+        "help": "Conclua o Tutorial do Mahjong Chinês. A parte opcional não conta."
+      },
+      "rank-adepto": {
+        "name": "Adepto",
+        "help": "Chegue ao rank Adepto 1."
+      },
+      "rank-especialista": {
+        "name": "Especialista",
+        "help": "Chegue ao rank Especialista 1."
+      }
+    },
+    "progress": {
+      "title": "Seu progresso",
+      "help": "Leve nome, XP, conquistas e o Tutorial para outro aparelho num arquivo .json.",
+      "export": "Exportar progresso",
+      "import": "Importar progresso",
+      "imported": "Progresso importado.",
+      "confirmTitle": "Importar progresso?",
+      "confirmText": "O progresso deste aparelho (nome, XP, conquistas e Tutorial) vai ser trocado pelo do arquivo de {{date}}. Uma cópia do atual fica guardada neste aparelho.",
+      "result": {
+        "compartilhado": "Arquivo enviado.",
+        "baixado": "Arquivo baixado na pasta de downloads.",
+        "falhou": "Não foi possível gerar o arquivo. Tente de novo."
+      },
+      "errors": {
+        "naoEhJson": "Esse arquivo não é um progresso válido. Escolha o .json exportado pelo Perfil.",
+        "naoEhProgresso": "Esse arquivo não é um progresso do Perfil. O backup de partidas fica em Partida.",
+        "versaoNova": "Esse arquivo veio de uma versão mais nova do app. Atualize e tente de novo.",
+        "corrompido": "O arquivo está incompleto ou corrompido. Exporte de novo no outro aparelho.",
+        "falhouImportar": "Não foi possível importar. Tente de novo."
+      }
     }
   },
   "learnHub": {

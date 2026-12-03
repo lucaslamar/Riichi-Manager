@@ -36,6 +36,56 @@
       "mestre": "Maestro",
       "santo": "Santo",
       "celestial": "Celestial"
+    },
+    "badges": {
+      "title": "Logros",
+      "earned": "Conseguido el {{date}}",
+      "locked": "Aún no conseguido",
+      "primeiro-modulo": {
+        "name": "Primer paso",
+        "help": "Completa un módulo del Tutorial."
+      },
+      "pronto-para-jogar": {
+        "name": "Listo para jugar",
+        "help": "Completa la Parte 1 del Tutorial de Riichi."
+      },
+      "livro-riichi": {
+        "name": "Libro de Riichi",
+        "help": "Completa todos los módulos del Tutorial de Riichi."
+      },
+      "livro-mcr": {
+        "name": "Libro de MCR",
+        "help": "Completa el Tutorial de Mahjong Chino. La parte opcional no cuenta."
+      },
+      "rank-adepto": {
+        "name": "Adepto",
+        "help": "Llega al rango Adepto 1."
+      },
+      "rank-especialista": {
+        "name": "Experto",
+        "help": "Llega al rango Experto 1."
+      }
+    },
+    "progress": {
+      "title": "Tu progreso",
+      "help": "Lleva tu nombre, XP, logros y el Tutorial a otro dispositivo en un archivo .json.",
+      "export": "Exportar progreso",
+      "import": "Importar progreso",
+      "imported": "Progreso importado.",
+      "confirmTitle": "¿Importar progreso?",
+      "confirmText": "El progreso de este dispositivo (nombre, XP, logros y Tutorial) se cambiará por el del archivo del {{date}}. Una copia del actual queda guardada en este dispositivo.",
+      "result": {
+        "compartilhado": "Archivo enviado.",
+        "baixado": "Archivo descargado en la carpeta de descargas.",
+        "falhou": "No se pudo generar el archivo. Inténtalo de nuevo."
+      },
+      "errors": {
+        "naoEhJson": "Este archivo no es un progreso válido. Elige el .json exportado desde el Perfil.",
+        "naoEhProgresso": "Este archivo no es un progreso del Perfil. La copia de partidas está en Partida.",
+        "versaoNova": "Este archivo viene de una versión más nueva de la app. Actualiza e inténtalo de nuevo.",
+        "corrompido": "El archivo está incompleto o dañado. Expórtalo de nuevo en el otro dispositivo.",
+        "falhouImportar": "No se pudo importar. Inténtalo de nuevo."
+      }
     }
   },
   "learnHub": {

@@ -36,6 +36,56 @@
       "mestre": "Meistras",
       "santo": "Šventasis",
       "celestial": "Dangiškasis"
+    },
+    "badges": {
+      "title": "Pasiekimai",
+      "earned": "Pasiekta {{date}}",
+      "locked": "Dar nepasiekta",
+      "primeiro-modulo": {
+        "name": "Pirmas žingsnis",
+        "help": "Užbaikite vieną mokymo modulį."
+      },
+      "pronto-para-jogar": {
+        "name": "Pasiruošę žaisti",
+        "help": "Užbaikite Riichi mokymo 1 dalį."
+      },
+      "livro-riichi": {
+        "name": "Riichi knyga",
+        "help": "Užbaikite visus Riichi mokymo modulius."
+      },
+      "livro-mcr": {
+        "name": "MCR knyga",
+        "help": "Užbaikite kiniško madžongo mokymą. Pasirenkama dalis neskaičiuojama."
+      },
+      "rank-adepto": {
+        "name": "Įgudęs",
+        "help": "Pasiekite rangą Įgudęs 1."
+      },
+      "rank-especialista": {
+        "name": "Ekspertas",
+        "help": "Pasiekite rangą Ekspertas 1."
+      }
+    },
+    "progress": {
+      "title": "Jūsų pažanga",
+      "help": "Perkelkite vardą, XP, pasiekimus ir mokymą į kitą įrenginį .json faile.",
+      "export": "Eksportuoti pažangą",
+      "import": "Importuoti pažangą",
+      "imported": "Pažanga importuota.",
+      "confirmTitle": "Importuoti pažangą?",
+      "confirmText": "Šio įrenginio pažanga (vardas, XP, pasiekimai ir mokymas) bus pakeista {{date}} failo duomenimis. Dabartinės pažangos kopija liks šiame įrenginyje.",
+      "result": {
+        "compartilhado": "Failas išsiųstas.",
+        "baixado": "Failas išsaugotas atsisiuntimų aplanke.",
+        "falhou": "Nepavyko sukurti failo. Bandykite dar kartą."
+      },
+      "errors": {
+        "naoEhJson": "Šis failas nėra tinkama pažanga. Pasirinkite .json, eksportuotą iš profilio.",
+        "naoEhProgresso": "Šis failas nėra profilio pažanga. Partijų atsarginė kopija yra skiltyje Partija.",
+        "versaoNova": "Šis failas iš naujesnės programos versijos. Atnaujinkite ir bandykite dar kartą.",
+        "corrompido": "Failas nepilnas arba sugadintas. Eksportuokite jį dar kartą kitame įrenginyje.",
+        "falhouImportar": "Nepavyko importuoti. Bandykite dar kartą."
+      }
     }
   },
   "learnHub": {

@@ -36,6 +36,56 @@
       "mestre": "명인",
       "santo": "성인",
       "celestial": "천상"
+    },
+    "badges": {
+      "title": "업적",
+      "earned": "{{date}} 달성",
+      "locked": "아직 달성하지 않음",
+      "primeiro-modulo": {
+        "name": "첫걸음",
+        "help": "튜토리얼 모듈 하나를 마치세요."
+      },
+      "pronto-para-jogar": {
+        "name": "대국 준비 완료",
+        "help": "리치 튜토리얼 파트 1을 마치세요."
+      },
+      "livro-riichi": {
+        "name": "리치 책",
+        "help": "리치 튜토리얼의 모든 모듈을 마치세요."
+      },
+      "livro-mcr": {
+        "name": "MCR 책",
+        "help": "중국 마작 튜토리얼을 마치세요. 선택 파트는 세지 않아요."
+      },
+      "rank-adepto": {
+        "name": "숙련",
+        "help": "숙련 1 랭크에 도달하세요."
+      },
+      "rank-especialista": {
+        "name": "고수",
+        "help": "고수 1 랭크에 도달하세요."
+      }
+    },
+    "progress": {
+      "title": "내 진행 상황",
+      "help": "이름, XP, 업적, 튜토리얼을 .json 파일로 다른 기기에 옮길 수 있어요.",
+      "export": "진행 상황 내보내기",
+      "import": "진행 상황 가져오기",
+      "imported": "진행 상황을 가져왔어요.",
+      "confirmTitle": "진행 상황을 가져올까요?",
+      "confirmText": "이 기기의 진행 상황(이름, XP, 업적, 튜토리얼)이 {{date}} 파일의 내용으로 바뀌어요. 지금 진행 상황의 사본은 이 기기에 남아요.",
+      "result": {
+        "compartilhado": "파일을 보냈어요.",
+        "baixado": "다운로드 폴더에 저장했어요.",
+        "falhou": "파일을 만들지 못했어요. 다시 시도해 주세요."
+      },
+      "errors": {
+        "naoEhJson": "올바른 진행 상황 파일이 아니에요. 프로필에서 내보낸 .json을 고르세요.",
+        "naoEhProgresso": "프로필 진행 상황 파일이 아니에요. 대국 백업은 대국에 있어요.",
+        "versaoNova": "더 새로운 버전의 앱에서 만든 파일이에요. 앱을 업데이트하고 다시 시도해 주세요.",
+        "corrompido": "파일이 불완전하거나 손상됐어요. 다른 기기에서 다시 내보내 주세요.",
+        "falhouImportar": "가져오지 못했어요. 다시 시도해 주세요."
+      }
     }
   },
   "learnHub": {

@@ -209,3 +209,106 @@
 .modal-nome-perfil__acoes button {
   min-height: 44px;
 }
+
+/* ─── Conquistas ────────────────────────────────────────────────────────── */
+.perfil-conquistas h2,
+.perfil-progresso-arquivo h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.perfil-conquistas h2 span {
+  color: var(--texto-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil-conquistas ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-conquista {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 10px 0;
+  color: var(--texto-apoio);
+}
+
+.perfil-conquista:first-child {
+  border-top: 0;
+}
+
+.perfil-conquista div {
+  display: grid;
+  gap: 2px;
+}
+
+.perfil-conquista span {
+  font-size: 0.85rem;
+}
+
+.perfil-conquista__icone {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--linha-divisoria);
+  font-size: 1.1rem;
+}
+
+.perfil-conquista--ganha {
+  color: var(--texto-principal);
+}
+
+.perfil-conquista--ganha .perfil-conquista__icone {
+  background: var(--primario-forte);
+  color: var(--sobre-primario);
+}
+
+.perfil-conquista__cadeado {
+  font-size: 0.85rem;
+}
+
+/* ─── Arquivo de progresso ──────────────────────────────────────────────── */
+.perfil-progresso-arquivo p {
+  margin: 0 0 12px;
+  color: var(--texto-apoio);
+}
+
+.perfil-progresso-arquivo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.perfil-progresso-arquivo__acoes button {
+  display: inline-flex;
+  flex: 1 1 160px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.perfil-progresso-arquivo .perfil-aviso-ok,
+.perfil-progresso-arquivo .perfil-aviso-erro {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.perfil-progresso-arquivo .perfil-aviso-ok {
+  color: var(--texto-positivo);
+}
+
+.perfil-progresso-arquivo .perfil-aviso-erro {
+  color: var(--texto-erro);
+}

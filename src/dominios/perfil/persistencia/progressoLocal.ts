@@ -1,0 +1,46 @@
+import { CHAVE_PROGRESSO_GUIA } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import { montarProgresso, type ArquivoProgresso } from '../logica/progresso'
+import { CHAVE_PERFIL, garantirPerfil, lerPerfil, salvarPerfil } from './perfilLocal'
+import { aplicarXpRetroativo } from './xpLocal'
+
+/** Cópia do progresso deste aparelho, guardada antes de importar outro por cima. */
+export const CHAVE_ANTES_DE_IMPORTAR = 'riichi-progresso-antes-de-importar'
+
+function lerTutorial(): Record<string, unknown> | null {
+  try {
+    const salvo: unknown = JSON.parse(window.localStorage.getItem(CHAVE_PROGRESSO_GUIA) ?? 'null')
+    return typeof salvo === 'object' && salvo !== null && !Array.isArray(salvo)
+      ? (salvo as Record<string, unknown>)
+      : null
+  } catch {
+    return null
+  }
+}
+
+export function exportarProgresso(appVersion: string, agora: Date): ArquivoProgresso {
+  garantirPerfil()
+  const perfil = lerPerfil()
+  if (!perfil) throw new Error('Perfil indisponível para exportar.')
+  return montarProgresso(perfil, lerTutorial(), appVersion, agora)
+}
+
+/**
+ * Troca o progresso deste aparelho pelo do arquivo (decisão do usuário em
+ * 03/12/2026: substitui, não junta). Antes, guarda o que havia aqui em
+ * `CHAVE_ANTES_DE_IMPORTAR`, como estava salvo.
+ */
+export function importarProgresso(progresso: ArquivoProgresso, agora: Date) {
+  const armazenamento = window.localStorage
+  armazenamento.setItem(
+    CHAVE_ANTES_DE_IMPORTAR,
+    JSON.stringify({
+      copiadoEm: agora.toISOString(),
+      perfil: armazenamento.getItem(CHAVE_PERFIL),
+      tutorial: armazenamento.getItem(CHAVE_PROGRESSO_GUIA),
+    }),
+  )
+  if (progresso.tutorial) armazenamento.setItem(CHAVE_PROGRESSO_GUIA, JSON.stringify(progresso.tutorial))
+  else armazenamento.removeItem(CHAVE_PROGRESSO_GUIA)
+  salvarPerfil(progresso.perfil)
+  aplicarXpRetroativo()
+}

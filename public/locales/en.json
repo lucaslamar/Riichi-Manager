@@ -36,6 +36,56 @@
       "mestre": "Master",
       "santo": "Saint",
       "celestial": "Celestial"
+    },
+    "badges": {
+      "title": "Achievements",
+      "earned": "Earned on {{date}}",
+      "locked": "Not earned yet",
+      "primeiro-modulo": {
+        "name": "First step",
+        "help": "Finish a Tutorial module."
+      },
+      "pronto-para-jogar": {
+        "name": "Ready to play",
+        "help": "Finish Part 1 of the Riichi Tutorial."
+      },
+      "livro-riichi": {
+        "name": "Riichi book",
+        "help": "Finish every module of the Riichi Tutorial."
+      },
+      "livro-mcr": {
+        "name": "MCR book",
+        "help": "Finish the Chinese Mahjong Tutorial. The optional part does not count."
+      },
+      "rank-adepto": {
+        "name": "Adept",
+        "help": "Reach the Adept 1 rank."
+      },
+      "rank-especialista": {
+        "name": "Expert",
+        "help": "Reach the Expert 1 rank."
+      }
+    },
+    "progress": {
+      "title": "Your progress",
+      "help": "Take your name, XP, achievements and Tutorial to another device in a .json file.",
+      "export": "Export progress",
+      "import": "Import progress",
+      "imported": "Progress imported.",
+      "confirmTitle": "Import progress?",
+      "confirmText": "This device's progress (name, XP, achievements and Tutorial) will be replaced by the file from {{date}}. A copy of the current one stays on this device.",
+      "result": {
+        "compartilhado": "File sent.",
+        "baixado": "File saved to your downloads folder.",
+        "falhou": "Could not create the file. Try again."
+      },
+      "errors": {
+        "naoEhJson": "This file is not valid progress. Choose the .json exported from Profile.",
+        "naoEhProgresso": "This file is not Profile progress. The game backup is under Match.",
+        "versaoNova": "This file came from a newer version of the app. Update and try again.",
+        "corrompido": "The file is incomplete or corrupted. Export it again on the other device.",
+        "falhouImportar": "Could not import. Try again."
+      }
     }
   },
   "learnHub": {

@@ -273,6 +273,15 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Subir de rank mostra "Você subiu para Adepto 1!". O XP retroativo não mostra.
 - Rank e XP ficam no topo do Perfil, não na tela Estatísticas, que é das partidas (decisão do usuário em 03/12/2026).
 
+## Conquistas e arquivo de progresso (spec gamificacao.md Goal 6 e "Storage", 8.6.0)
+
+- Só as conquistas que dá para ganhar com o que o app tem hoje (decisão do usuário em 03/12/2026): Primeiro passo (um módulo do Tutorial), Pronto para jogar (a Parte 1 do Tutorial do Riichi, os módulos antes da primeira parte com marco), Livro do Riichi (todos os módulos do Riichi), Livro do MCR (o Tutorial do MCR sem a parte opcional), Adepto (chegar a Adepto 1) e Especialista (chegar a Especialista 1).
+- A conquista é ganha quando o XP muda (inclusive o retroativo da abertura) e fica com a data do dia. Depois de ganha não some, mesmo que o progresso mude ou um arquivo importado não a tenha mais alcançada.
+- O Perfil lista todas: as ganhas com a data e as outras apagadas, com cadeado e o que falta fazer.
+- Exportar progresso gera `riichi-manager-progresso-AAAA-MM-DD.json` com o perfil (nome, XP, eventos, conquistas) e o progresso do Tutorial. É separado do backup de partidas.
+- Importar progresso substitui, não junta (decisão do usuário em 03/12/2026): depois de confirmar, o perfil e o Tutorial deste aparelho viram os do arquivo. Antes, uma cópia dos dois como estavam fica guardada no aparelho (`riichi-progresso-antes-de-importar`). Arquivo sem Tutorial deixa o Tutorial daqui zerado (a cópia guarda o anterior). Depois de importar, o XP retroativo dos módulos do arquivo é aplicado.
+- Arquivo que não é JSON, que não é de progresso (como o backup de partidas), de versão mais nova do app ou incompleto é recusado com o motivo, sem mexer em nada.
+
 ## Analisador de descarte (pedido do usuário em 01/12/2026)
 
 - Shanten: −1 completa, 0 tenpai, n = n-shanten. Vale o menor entre a forma padrão (4 grupos + par, cada meld é um grupo pronto), Chiitoitsu e Kokushi, os dois últimos só com a mão fechada (kan fechado conta como meld).

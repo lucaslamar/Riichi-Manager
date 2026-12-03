@@ -116,7 +116,7 @@ Spec: gamificacao.md → Goal 3 and Goal 5. Idempotent XP events with optional d
 Commit: "feat: adiciona xp e ranks".
 ```
 
-## 14 · Conquistas e backup
+## ✅ 14 · Conquistas e backup
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/conquistas-backup.
 Spec: gamificacao.md → Goal 6 and export/import in "Storage". Badges list in Perfil, export/import progress as JSON.
