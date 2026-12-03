@@ -67,8 +67,6 @@
       }
     },
     "progress": {
-      "title": "Jūsų pažanga",
-      "help": "Perkelkite vardą, XP, pasiekimus ir mokymą į kitą įrenginį .json faile.",
       "export": "Eksportuoti pažangą",
       "import": "Importuoti pažangą",
       "imported": "Pažanga importuota.",

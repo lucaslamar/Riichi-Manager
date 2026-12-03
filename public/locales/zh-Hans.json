@@ -67,8 +67,6 @@
       }
     },
     "progress": {
-      "title": "你的进度",
-      "help": "用 .json 文件把名字、XP、成就和教程带到另一台设备。",
       "export": "导出进度",
       "import": "导入进度",
       "imported": "进度已导入。",

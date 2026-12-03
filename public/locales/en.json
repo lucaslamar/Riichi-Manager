@@ -67,8 +67,6 @@
       }
     },
     "progress": {
-      "title": "Your progress",
-      "help": "Take your name, XP, achievements and Tutorial to another device in a .json file.",
       "export": "Export progress",
       "import": "Import progress",
       "imported": "Progress imported.",

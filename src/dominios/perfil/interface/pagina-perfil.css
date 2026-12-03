@@ -16,14 +16,19 @@
 }
 
 /* ─── Cabeçalho: avatar, nome e XP ──────────────────────────────────────── */
+/* Os botões ficam na linha do nome, e o rank usa a largura embaixo deles. */
 .perfil-cabecalho {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'avatar nome acoes'
+    'avatar rank rank';
   align-items: center;
-  gap: 14px;
+  gap: 4px 14px;
 }
 
 .perfil-avatar {
+  grid-area: avatar;
   display: grid;
   width: 56px;
   height: 56px;
@@ -36,12 +41,11 @@
 }
 
 .perfil-identidade {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
+  display: contents;
 }
 
 .perfil-nome {
+  grid-area: nome;
   overflow: hidden;
   margin: 0;
   font-size: 1.25rem;
@@ -50,6 +54,8 @@
 }
 
 .perfil-rank {
+  grid-area: rank;
+  align-self: start;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -63,6 +69,7 @@
   display: grid;
   grid-column: 1 / -1;
   gap: 6px;
+  margin-top: 10px;
 }
 
 .perfil-barra {
@@ -88,6 +95,26 @@
   color: var(--texto-apoio);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Exportar, importar e o lápis, lado a lado no canto do cabeçalho. */
+.perfil-acoes {
+  grid-area: acoes;
+  display: flex;
+}
+
+.perfil-aviso {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+
+.perfil-aviso--ok {
+  color: var(--texto-positivo);
+}
+
+.perfil-aviso--erro {
+  color: var(--texto-erro);
 }
 
 .perfil-editar {
@@ -211,8 +238,7 @@
 }
 
 /* ─── Conquistas ────────────────────────────────────────────────────────── */
-.perfil-conquistas h2,
-.perfil-progresso-arquivo h2 {
+.perfil-conquistas h2 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -276,39 +302,4 @@
 
 .perfil-conquista__cadeado {
   font-size: 0.85rem;
-}
-
-/* ─── Arquivo de progresso ──────────────────────────────────────────────── */
-.perfil-progresso-arquivo p {
-  margin: 0 0 12px;
-  color: var(--texto-apoio);
-}
-
-.perfil-progresso-arquivo__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.perfil-progresso-arquivo__acoes button {
-  display: inline-flex;
-  flex: 1 1 160px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-}
-
-.perfil-progresso-arquivo .perfil-aviso-ok,
-.perfil-progresso-arquivo .perfil-aviso-erro {
-  margin: 12px 0 0;
-  font-weight: 700;
-}
-
-.perfil-progresso-arquivo .perfil-aviso-ok {
-  color: var(--texto-positivo);
-}
-
-.perfil-progresso-arquivo .perfil-aviso-erro {
-  color: var(--texto-erro);
 }

@@ -7,7 +7,7 @@ import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progr
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
 import { inicialDoNome } from '../logica/perfil'
 import { lerPerfil } from '../persistencia/perfilLocal'
-import CartaoProgresso from './CartaoProgresso'
+import BotoesProgresso, { type AvisoProgresso } from './BotoesProgresso'
 import ListaConquistas from './ListaConquistas'
 import ModalNomePerfil from './ModalNomePerfil'
 import { nomeDoRank } from './nomeRank'
@@ -16,8 +16,8 @@ import './pagina-perfil.css'
 
 /**
  * Perfil do jogador: nome, rank e XP, o lugar do Desafio do dia (ainda em breve),
- * o resumo do que já existe no app (módulos do Tutorial do modo atual), as
- * conquistas e o arquivo de progresso para trocar de aparelho.
+ * o resumo do que já existe no app (módulos do Tutorial do modo atual) e as
+ * conquistas. Ao lado do lápis, exportar e importar o progresso.
  */
 export default function PaginaPerfil() {
   const { t, numero } = useI18n()
@@ -27,6 +27,7 @@ export default function PaginaPerfil() {
   const [nomeAberto, setNomeAberto] = useState<'primeiraVez' | 'editar' | null>(() =>
     lerPerfil()?.nomePerguntado === false ? 'primeiraVez' : null,
   )
+  const [aviso, setAviso] = useState<AvisoProgresso | null>(null)
   const idResumo = useId()
 
   const nome = perfil?.nome || t('profile.defaultName')
@@ -51,15 +52,18 @@ export default function PaginaPerfil() {
             {nomeDoRank(rank, t)}
           </p>
         </div>
-        <button
-          type="button"
-          className="perfil-editar"
-          aria-label={t('profile.editName')}
-          title={t('profile.editName')}
-          onClick={() => setNomeAberto('editar')}
-        >
-          <i className="fas fa-pen" aria-hidden="true" />
-        </button>
+        <div className="perfil-acoes">
+          <BotoesProgresso aoAvisar={setAviso} />
+          <button
+            type="button"
+            className="perfil-editar"
+            aria-label={t('profile.editName')}
+            title={t('profile.editName')}
+            onClick={() => setNomeAberto('editar')}
+          >
+            <i className="fas fa-pen" aria-hidden="true" />
+          </button>
+        </div>
         <div className="perfil-progresso">
           <div
             className="perfil-barra"
@@ -80,6 +84,11 @@ export default function PaginaPerfil() {
             <span>{proximo ? t('profile.nextRank', { rank: nomeDoRank(proximo, t) }) : t('profile.maxRank')}</span>
           </p>
         </div>
+        {aviso && (
+          <p className={`perfil-aviso perfil-aviso--${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>
+            {aviso.texto}
+          </p>
+        )}
       </div>
 
       <div className="perfil-cartao perfil-desafio">
@@ -103,7 +112,6 @@ export default function PaginaPerfil() {
       </section>
 
       <ListaConquistas ganhas={perfil?.conquistas ?? []} />
-      <CartaoProgresso />
 
       {nomeAberto && (
         <ModalNomePerfil
