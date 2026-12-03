@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
-import { SecaoTreino } from '@/dominios/centro-treinamento/interface/SecaoTreino'
+import { BotaoAjudaModo } from '@/dominios/centro-treinamento/interface/BotaoAjudaModo'
 import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
+import { MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
 import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
-import type { Dificuldade } from '@/dominios/centro-treinamento/logica/tipos'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
 
@@ -16,23 +16,35 @@ interface EntradaHub {
   titulo: string
   texto: string
   aoTocar?: () => void
+  /** "?" no canto do cartão, para explicar o modo do Treino. */
+  ajuda?: ReactNode
 }
 
 /**
  * Aprender em cartões, no formato do hub da Partida: o Tutorial abre o livro por
- * cima da tela e o Quiz ainda não existe ("Em breve"). No Riichi, os modos do Treino
- * ficam logo abaixo, e tocar num deles abre a sessão no lugar do hub. No modo Chinês
- * o Treino é um cartão "Em breve" (o treino é das regras do Riichi).
+ * cima da tela e o Quiz ainda não existe ("Em breve"). No Riichi, cada modo do
+ * Treino é um cartão do mesmo tamanho, com o "?" que explica o modo, e tocar num
+ * modo pronto abre o treino no lugar do hub. No modo Chinês o Treino é um cartão
+ * "Em breve" (o treino é das regras do Riichi).
  */
 export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
   const { t } = useI18n()
   const { isChines } = useModoJogo()
   const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
-  const [dificuldade, setDificuldade] = useState<Dificuldade>(1)
 
-  if (modoAberto && !isChines) {
-    return <SessaoTreino modo={modoAberto} dificuldade={dificuldade} aoSair={() => setModoAberto(null)} />
-  }
+  if (modoAberto && !isChines) return <SessaoTreino modo={modoAberto} aoSair={() => setModoAberto(null)} />
+
+  const modosTreino: EntradaHub[] = MODOS_TREINO.map((modo) => {
+    const { disponivel } = modo
+    return {
+      chave: modo.id,
+      icone: modo.icone,
+      titulo: t(`training.modes.${modo.id}.name`),
+      texto: disponivel ? t(`training.modes.${modo.id}.help`) : t('learnHub.soon'),
+      aoTocar: disponivel ? () => setModoAberto(disponivel) : undefined,
+      ajuda: <BotaoAjudaModo modo={modo} />,
+    }
+  })
 
   const entradas: EntradaHub[] = [
     {
@@ -43,32 +55,34 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
       aoTocar: aoAbrirTutorial,
     },
     { chave: 'quiz', icone: 'fa-circle-question', titulo: t('learnHub.quiz'), texto: t('learnHub.soon') },
+    ...(isChines
+      ? [{ chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') }]
+      : [
+          ...modosTreino,
+          { chave: 'amigo', icone: 'fa-handshake', titulo: t('training.friend'), texto: t('learnHub.soon') },
+        ]),
   ]
-  if (isChines) {
-    entradas.push({ chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') })
-  }
 
   return (
-    <section className={`ptd-inicio pagina-aprender ${isChines ? '' : 'com-treino'}`}>
+    <section className="ptd-inicio pagina-aprender">
       <TituloTela titulo={t('menu.learn')} acoes={<BotaoConfiguracoes />} />
       <div className="ptd-cards">
         {entradas.map((entrada) => (
-          <button
-            key={entrada.chave}
-            type="button"
-            className="ptd-card-inicio"
-            disabled={!entrada.aoTocar}
-            onClick={entrada.aoTocar}
-          >
-            <i className={`fas ${entrada.icone}`} aria-hidden="true" />
-            <strong>{entrada.titulo}</strong>
-            <span>{entrada.texto}</span>
-          </button>
+          <div key={entrada.chave} className={`aprender-cartao ${entrada.ajuda ? 'com-ajuda' : ''}`}>
+            <button
+              type="button"
+              className="ptd-card-inicio"
+              disabled={!entrada.aoTocar}
+              onClick={entrada.aoTocar}
+            >
+              <i className={`fas ${entrada.icone}`} aria-hidden="true" />
+              <strong>{entrada.titulo}</strong>
+              <span>{entrada.texto}</span>
+            </button>
+            {entrada.ajuda}
+          </div>
         ))}
       </div>
-      {!isChines && (
-        <SecaoTreino dificuldade={dificuldade} aoMudarDificuldade={setDificuldade} aoComecar={setModoAberto} />
-      )}
     </section>
   )
 }

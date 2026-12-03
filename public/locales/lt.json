@@ -378,58 +378,54 @@
     }
   },
   "training": {
-    "title": "Treniruotė",
-    "path": "Siūlomas kelias",
-    "minutes": "~{{n}} min.",
     "seeGuide": "Žiūrėti gide",
     "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
     "friend": "Mesti iššūkį draugui",
-    "friendHelp": "Nusiųskite ranką, kad kas nors ją išspręstų.",
     "difficulty": {
       "label": "Sunkumas",
-      "button": "Klausimų sunkumas: {{level}}. Keisti",
-      "help": "Galioja visiems režimams. Kuo sunkiau, tuo daugiau XP už teisingą atsakymą.",
       "easy": "Lengva",
       "medium": "Vidutinė",
       "hard": "Sunki"
-    },
-    "levels": {
-      "beginner": "Pradedantiesiems",
-      "intermediate": "Vidutinis",
-      "advanced": "Pažengusiems"
     },
     "modes": {
       "shanten": {
         "name": "Skaičiuokite shanten",
         "help": "Kiek rankai trūksta iki tenpai?",
         "question": "Kiek shanten turi ši ranka?",
-        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio."
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio.",
+        "why": "Žinoti, kiek akmenų trūksta iki tenpai, yra kiekvieno sprendimo prie stalo pagrindas. Greitai skaičiuodami shanten žinosite, kada spausti, kada keisti planą ir kada gintis."
       },
       "esperas": {
         "name": "Laukimai",
         "help": "Raskite visus akmenėlius, kurie užbaigia ranką.",
         "question": "Kurie akmenėliai užbaigia šią ranką?",
-        "hint": "Pažymėkite visus laukimus ir patvirtinkite."
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite.",
+        "why": "Nepastebėję visų laukimų, skelbiate riichi su blogesne ranka, nei manote, nejučia patenkate į furiten ir praleidžiate laimintį akmenį. Iškart perskaityti laukimai paverčia tenpai pergalėmis."
       },
       "ukeire": {
         "name": "Naudingi akmenėliai",
-        "help": "Kurie akmenėliai priartina ranką prie tenpai?"
+        "help": "Kurie akmenėliai priartina ranką prie tenpai?",
+        "why": "Dvi rankos su tuo pačiu shanten gali judėti labai skirtingu greičiu. Naudingų akmenų skaičiavimas parodo, kuri forma gauna daugiau traukimų ir anksčiau pasiekia tenpai."
       },
       "descarte": {
         "name": "Geriausias išmetimas",
-        "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką."
+        "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką.",
+        "why": "Kiekvienas ėjimas baigiasi išmetimu. Treniruodami geriausią išmetamą akmenį sujungiate shanten ir naudingus akmenis į dažniausią partijos sprendimą."
       },
       "descarteIishanten": {
         "name": "Išmetimas iishanten",
-        "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?"
+        "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?",
+        "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
       },
       "yaku": {
         "name": "Atpažinkite Yaku",
-        "help": "Pažymėkite visus baigtos rankos Yaku."
+        "help": "Pažymėkite visus baigtos rankos Yaku.",
+        "why": "Be Yaku laimėti negalima. Atpažindami rankos Yaku išvengsite aklavietės ir pamatysite kelius į brangesnes rankas."
       },
       "pontos": {
         "name": "Skaičiuokite taškus",
-        "help": "Pasakykite rankos han, fu ir taškus."
+        "help": "Pasakykite rankos han, fu ir taškus.",
+        "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
       }
     },
     "forms": {
@@ -438,7 +434,6 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "progressLabel": "Klausimas {{n}} iš {{total}}",
       "options": "Atsakymai",
       "confirm": "Patvirtinti"
     },
@@ -453,15 +448,26 @@
       "waits": "Laukimai, iš viso {{tiles}}",
       "remaining": "{{tile}}, liko {{n}}",
       "next": "Kitas",
-      "finish": "Rezultatas",
-      "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia."
+      "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
+      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
     },
-    "result": {
-      "score": "Teisingi: {{n}} iš {{total}}",
-      "perfect": "10 iš 10! +{{n}} premijos XP",
-      "xp": "Gauta XP: {{n}}",
-      "again": "Žaisti dar kartą",
-      "back": "Atgal į treniruotę"
+    "settings": {
+      "button": "Treniruotės nustatymai",
+      "title": "Nustatymai",
+      "help": "Galioja tik šiam režimui ir išsaugomi. Kuo sunkiau, tuo daugiau XP už teisingą atsakymą.",
+      "tiles": "Rankos akmenys"
+    },
+    "tiles": {
+      "todas": "Visi",
+      "semHonras": "Be garbės akmenų",
+      "doisNaipes": "Tik man ir pin"
+    },
+    "stats": {
+      "correct": "{{correct}} iš {{answered}} teisingai",
+      "streak": "{{n}} iš eilės"
+    },
+    "help": {
+      "button": "Ką treniruoja „{{name}}“?"
     }
   },
   "menu": {

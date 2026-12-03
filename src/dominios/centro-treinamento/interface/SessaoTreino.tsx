@@ -5,13 +5,13 @@ import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInter
 import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
-import { PERGUNTAS_POR_SESSAO, type ModoComPerguntas } from '../logica/sessao'
-import type { Dificuldade } from '../logica/tipos'
+import type { ModoComPerguntas } from '../logica/sessao'
+import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
 import { RespostaEsperas } from './RespostaEsperas'
 import { RespostaShanten } from './RespostaShanten'
-import { ResultadoSessao } from './ResultadoSessao'
-import { useSessaoTreino } from './useSessaoTreino'
+import { useTreino } from './useTreino'
+import './treino.css'
 
 /** A mão da pergunta em destaque: pedras grandes, 7 por linha no celular em pé e 13 no largo. */
 function MaoTreino({ mao }: { mao: string }) {
@@ -26,62 +26,38 @@ function MaoTreino({ mao }: { mao: string }) {
   )
 }
 
-/** Tela de uma sessão: a pergunta, a mão, o jeito de responder e a correção. */
-export function SessaoTreino({
-  modo,
-  dificuldade,
-  aoSair,
-}: {
-  modo: ModoComPerguntas
-  dificuldade: Dificuldade
-  aoSair: () => void
-}) {
+/**
+ * Tela de um modo do Treino, sem fim: a mão, o jeito de responder e a correção,
+ * e depois outra mão. A engrenagem do cabeçalho abre a dificuldade e as pedras.
+ */
+export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair: () => void }) {
   const { t } = useI18n()
-  const sessao = useSessaoTreino(modo, dificuldade)
-  const { pergunta, respondida, indice, terminou } = sessao
+  const treino = useTreino(modo)
+  const { pergunta, respondida, numero } = treino
   useVoltarPorDeslize(aoSair)
 
   // A pergunta nova traz o enunciado para a tela, com o foco nele para o leitor de tela.
   const enunciadoRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    if (terminou) return
     enunciadoRef.current?.focus()
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [indice, terminou])
-
-  const titulo = t(`training.modes.${modo}.name`)
-  const progresso = (
-    <span
-      className="treino-progresso"
-      role="status"
-      aria-label={t('training.session.progressLabel', {
-        n: Math.min(indice + 1, PERGUNTAS_POR_SESSAO),
-        total: PERGUNTAS_POR_SESSAO,
-      })}
-    >
-      {Math.min(indice + 1, PERGUNTAS_POR_SESSAO)}/{PERGUNTAS_POR_SESSAO}
-    </span>
-  )
-
-  if (terminou) {
-    return (
-      <section className="ptd-inicio treino">
-        <TituloTela titulo={titulo} aoVoltar={aoSair} />
-        <ResultadoSessao
-          acertos={sessao.acertos}
-          respostas={sessao.respostas}
-          bonus={sessao.bonus}
-          xpTotal={sessao.xpTotal}
-          aoRecomecar={sessao.recomecar}
-          aoVoltar={aoSair}
-        />
-      </section>
-    )
-  }
+  }, [numero])
 
   return (
     <section className="ptd-inicio treino">
-      <TituloTela titulo={titulo} aoVoltar={aoSair} acoes={progresso} />
+      <TituloTela
+        titulo={t(`training.modes.${modo}.name`)}
+        aoVoltar={aoSair}
+        acoes={<BotaoAjustesTreino ajustes={treino.ajustes} aoMudar={treino.mudarAjustes} />}
+      />
+      <p className="treino-placar" role="status">
+        <span>{t('training.stats.correct', { correct: treino.acertos, answered: treino.respondidas })}</span>
+        {treino.sequencia > 0 && (
+          <span className="treino-sequencia">
+            <i className="fas fa-fire" aria-hidden="true" /> {t('training.stats.streak', { n: treino.sequencia })}
+          </span>
+        )}
+      </p>
       <div className="treino-pergunta">
         <h2 ref={enunciadoRef} tabIndex={-1} className="treino-enunciado">
           {t(`training.modes.${modo}.question`)}
@@ -93,25 +69,18 @@ export function SessaoTreino({
         <RespostaShanten
           resposta={respondida ? (respondida.resposta as number) : null}
           certa={pergunta.resposta}
-          aoResponder={sessao.responder}
+          aoResponder={treino.responder}
         />
       )}
       {pergunta.tipo === 'esperas' && (
         <RespostaEsperas
-          key={indice}
+          key={numero}
           resposta={respondida ? (respondida.resposta as string[]) : null}
           certas={pergunta.resposta}
-          aoResponder={sessao.responder}
+          aoResponder={treino.responder}
         />
       )}
-      {respondida && (
-        <CartaoFeedback
-          pergunta={pergunta}
-          resposta={respondida}
-          ultima={indice === PERGUNTAS_POR_SESSAO - 1}
-          aoAvancar={sessao.avancar}
-        />
-      )}
+      {respondida && <CartaoFeedback pergunta={pergunta} resposta={respondida} aoAvancar={treino.avancar} />}
     </section>
   )
 }

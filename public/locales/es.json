@@ -378,58 +378,54 @@
     }
   },
   "training": {
-    "title": "Entrenamiento",
-    "path": "Ruta sugerida",
-    "minutes": "~{{n}} min",
     "seeGuide": "Ver en la Guía",
     "seeGuideLabel": "Ver {{name}} en la Guía de bolsillo",
     "friend": "Desafiar a un amigo",
-    "friendHelp": "Envía una mano para que alguien la resuelva.",
     "difficulty": {
       "label": "Dificultad",
-      "button": "Dificultad de las preguntas: {{level}}. Cambiar",
-      "help": "Vale para todos los modos. Cuanto más difícil, más XP por acierto.",
       "easy": "Fácil",
       "medium": "Media",
       "hard": "Difícil"
-    },
-    "levels": {
-      "beginner": "Principiante",
-      "intermediate": "Intermedio",
-      "advanced": "Avanzado"
     },
     "modes": {
       "shanten": {
         "name": "Contar shanten",
         "help": "¿Cuánto le falta a la mano para tenpai?",
         "question": "¿Cuántos shanten tiene esta mano?",
-        "hint": "Tenpai es 0: falta una ficha para ganar."
+        "hint": "Tenpai es 0: falta una ficha para ganar.",
+        "why": "Saber cuántas fichas faltan para el tenpai es la base de toda decisión en la mesa. Quien cuenta el shanten rápido sabe cuándo acelerar, cuándo cambiar de plan y cuándo defender."
       },
       "esperas": {
         "name": "Esperas",
         "help": "Encuentra todas las fichas que completan la mano.",
         "question": "¿Qué fichas completan esta mano?",
-        "hint": "Marca todas las esperas y confirma."
+        "hint": "Marca todas las esperas y confirma.",
+        "why": "Quien no ve todas sus esperas declara riichi con una mano peor de lo que cree, cae en furiten sin darse cuenta y deja pasar la ficha ganadora. Leer las esperas al instante convierte el tenpai en victorias."
       },
       "ukeire": {
         "name": "Fichas útiles",
-        "help": "¿Qué fichas acercan la mano al tenpai?"
+        "help": "¿Qué fichas acercan la mano al tenpai?",
+        "why": "Dos manos con el mismo shanten pueden avanzar a ritmos muy distintos. Contar las fichas útiles muestra qué forma recibe más robos y llega antes al tenpai."
       },
       "descarte": {
         "name": "Mejor descarte",
-        "help": "Elige la ficha que más acelera la mano."
+        "help": "Elige la ficha que más acelera la mano.",
+        "why": "Cada turno termina con un descarte. Practicar la mejor ficha para soltar junta shanten y fichas útiles en la decisión que más se repite en una partida."
       },
       "descarteIishanten": {
         "name": "Descarte iishanten",
-        "help": "Todos mantienen 1-shanten. ¿Cuál acepta más fichas?"
+        "help": "Todos mantienen 1-shanten. ¿Cuál acepta más fichas?",
+        "why": "En 1-shanten casi todos los descartes parecen iguales, pero uno suele aceptar muchas más fichas. Aquí es donde los jugadores con experiencia sacan ventaja."
       },
       "yaku": {
         "name": "Reconocer Yaku",
-        "help": "Marca todos los Yaku de la mano terminada."
+        "help": "Marca todos los Yaku de la mano terminada.",
+        "why": "Sin Yaku no se puede ganar. Reconocer los Yaku de la mano evita quedarse sin salida y muestra caminos hacia manos más caras."
       },
       "pontos": {
         "name": "Calcular puntos",
-        "help": "Di el han, el fu y los puntos de la mano."
+        "help": "Di el han, el fu y los puntos de la mano.",
+        "why": "Saber el han, el fu y los puntos te deja revisar el marcador, decidir cuándo vale la pena arriesgar y entender cuánto vale de verdad cada mano."
       }
     },
     "forms": {
@@ -438,7 +434,6 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "progressLabel": "Pregunta {{n}} de {{total}}",
       "options": "Respuestas",
       "confirm": "Confirmar"
     },
@@ -453,15 +448,26 @@
       "waits": "Esperas, {{tiles}} en total",
       "remaining": "{{tile}}, quedan {{n}}",
       "next": "Siguiente",
-      "finish": "Ver resultado",
-      "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano."
+      "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano.",
+      "streakBonus": "¡+{{xp}} XP por {{n}} aciertos seguidos!"
     },
-    "result": {
-      "score": "Aciertos: {{n}} de {{total}}",
-      "perfect": "¡10 de 10! +{{n}} XP de bonificación",
-      "xp": "XP ganada: {{n}}",
-      "again": "Jugar de nuevo",
-      "back": "Volver al Entrenamiento"
+    "settings": {
+      "button": "Ajustes del entrenamiento",
+      "title": "Ajustes",
+      "help": "Valen solo para este modo y se guardan. Cuanto más difícil, más XP por acierto.",
+      "tiles": "Fichas de la mano"
+    },
+    "tiles": {
+      "todas": "Todas",
+      "semHonras": "Sin honores",
+      "doisNaipes": "Solo man y pin"
+    },
+    "stats": {
+      "correct": "{{correct}} de {{answered}} correctas",
+      "streak": "{{n}} seguidas"
+    },
+    "help": {
+      "button": "¿Qué entrena {{name}}?"
     }
   },
   "menu": {

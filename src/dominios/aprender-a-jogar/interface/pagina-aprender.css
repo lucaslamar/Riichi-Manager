@@ -4,26 +4,23 @@
   opacity: 0.55;
 }
 
-/* Riichi: Tutorial e Quiz em cima e a trilha do Treino embaixo. Os dois cartões
-   ficam baixos, sem virar os quadrados do hub da Partida, para a trilha aparecer. */
-@media (min-width: 768px) and (min-height: 561px) {
-  .pagina-aprender.com-treino .ptd-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pagina-aprender.com-treino .ptd-card-inicio {
-    aspect-ratio: auto;
-    min-height: 120px;
-  }
+/* Cada cartão mora num invólucro, para o "?" dos modos do Treino ficar no canto sem ir dentro do botão. */
+.aprender-cartao {
+  position: relative;
+  display: flex;
 }
 
-@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
-  .pagina-aprender.com-treino .ptd-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-  }
+.aprender-cartao > .ptd-card-inicio {
+  flex: 1;
+}
 
-  .pagina-aprender.com-treino .ptd-card-inicio {
-    min-height: 88px;
+.aprender-cartao.com-ajuda > .ptd-card-inicio {
+  padding-right: 44px;
+}
+
+/* Tablet e celular deitado: o texto é centralizado no bloco, então o respiro do "?" vai dos dois lados. */
+@media (min-width: 768px) and (min-height: 561px), (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  .aprender-cartao.com-ajuda > .ptd-card-inicio {
+    padding-inline: 40px;
   }
 }

@@ -378,58 +378,54 @@
     }
   },
   "training": {
-    "title": "Treino",
-    "path": "Trilha sugerida",
-    "minutes": "~{{n}} min",
     "seeGuide": "Ver no Guia",
     "seeGuideLabel": "Ver {{name}} no Guia de bolso",
     "friend": "Desafiar um amigo",
-    "friendHelp": "Mande uma mão para alguém resolver.",
     "difficulty": {
       "label": "Dificuldade",
-      "button": "Dificuldade das perguntas: {{level}}. Trocar",
-      "help": "Vale para todos os modos. Quanto mais difícil, mais XP por acerto.",
       "easy": "Fácil",
       "medium": "Médio",
       "hard": "Difícil"
-    },
-    "levels": {
-      "beginner": "Iniciante",
-      "intermediate": "Intermediário",
-      "advanced": "Avançado"
     },
     "modes": {
       "shanten": {
         "name": "Contar shanten",
         "help": "Quanto falta para a mão chegar ao tenpai?",
         "question": "Quantos shanten tem esta mão?",
-        "hint": "Tenpai é 0: falta uma pedra para bater."
+        "hint": "Tenpai é 0: falta uma pedra para bater.",
+        "why": "Saber quantas pedras faltam para o tenpai é a base de toda decisão na mesa. Quem conta o shanten rápido sabe quando acelerar, quando mudar de plano e quando é hora de defender."
       },
       "esperas": {
         "name": "Esperas",
         "help": "Ache todas as pedras que completam a mão.",
         "question": "Quais pedras completam esta mão?",
-        "hint": "Marque todas as esperas e confirme."
+        "hint": "Marque todas as esperas e confirme.",
+        "why": "Quem não enxerga todas as esperas declara riichi numa mão pior do que pensa, cai em furiten sem perceber e deixa passar a pedra que bateria. Ler as esperas na hora transforma tenpai em vitória."
       },
       "ukeire": {
         "name": "Pedras úteis",
-        "help": "Quais pedras deixam a mão mais perto do tenpai?"
+        "help": "Quais pedras deixam a mão mais perto do tenpai?",
+        "why": "Duas mãos com o mesmo shanten podem andar em ritmos bem diferentes. Contar as pedras úteis mostra qual forma recebe mais compras e chega antes ao tenpai."
       },
       "descarte": {
         "name": "Melhor descarte",
-        "help": "Escolha a pedra que mais acelera a mão."
+        "help": "Escolha a pedra que mais acelera a mão.",
+        "why": "Cada turno termina num descarte. Treinar a melhor pedra para soltar junta shanten e pedras úteis na decisão que mais se repete numa partida."
       },
       "descarteIishanten": {
         "name": "Descarte iishanten",
-        "help": "Todos mantêm 1-shanten. Qual aceita mais pedras?"
+        "help": "Todos mantêm 1-shanten. Qual aceita mais pedras?",
+        "why": "No 1-shanten quase todo descarte parece igual, mas um deles costuma aceitar bem mais pedras. É aqui que os jogadores experientes abrem vantagem."
       },
       "yaku": {
         "name": "Reconhecer Yaku",
-        "help": "Marque todos os Yaku da mão pronta."
+        "help": "Marque todos os Yaku da mão pronta.",
+        "why": "Sem Yaku não dá para bater. Reconhecer os Yaku da mão evita ficar sem saída e mostra caminhos para mãos mais caras."
       },
       "pontos": {
         "name": "Calcular pontos",
-        "help": "Diga o han, o fu e os pontos da mão."
+        "help": "Diga o han, o fu e os pontos da mão.",
+        "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
       }
     },
     "forms": {
@@ -438,7 +434,6 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "progressLabel": "Pergunta {{n}} de {{total}}",
       "options": "Respostas",
       "confirm": "Confirmar"
     },
@@ -453,15 +448,26 @@
       "waits": "Esperas, {{tiles}} no total",
       "remaining": "{{tile}}, restam {{n}}",
       "next": "Próxima",
-      "finish": "Ver resultado",
-      "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão."
+      "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão.",
+      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
     },
-    "result": {
-      "score": "Acertos: {{n}} de {{total}}",
-      "perfect": "10 de 10! +{{n}} XP de bônus",
-      "xp": "XP ganho: {{n}}",
-      "again": "Jogar de novo",
-      "back": "Voltar ao Treino"
+    "settings": {
+      "button": "Ajustes do treino",
+      "title": "Ajustes",
+      "help": "Valem só para este modo e ficam salvos. Quanto mais difícil, mais XP por acerto.",
+      "tiles": "Pedras da mão"
+    },
+    "tiles": {
+      "todas": "Todas",
+      "semHonras": "Sem honras",
+      "doisNaipes": "Só man e pin"
+    },
+    "stats": {
+      "correct": "{{correct}} de {{answered}} certas",
+      "streak": "{{n}} seguidas"
+    },
+    "help": {
+      "button": "O que treina {{name}}?"
     }
   },
   "menu": {

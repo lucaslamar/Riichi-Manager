@@ -378,58 +378,54 @@
     }
   },
   "training": {
-    "title": "Training",
-    "path": "Suggested path",
-    "minutes": "~{{n}} min",
     "seeGuide": "See in Guide",
     "seeGuideLabel": "See {{name}} in the Pocket Guide",
     "friend": "Challenge a friend",
-    "friendHelp": "Send a hand for someone to solve.",
     "difficulty": {
       "label": "Difficulty",
-      "button": "Question difficulty: {{level}}. Change",
-      "help": "Applies to every mode. The harder it is, the more XP per correct answer.",
       "easy": "Easy",
       "medium": "Medium",
       "hard": "Hard"
-    },
-    "levels": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced"
     },
     "modes": {
       "shanten": {
         "name": "Count shanten",
         "help": "How far is the hand from tenpai?",
         "question": "What is this hand's shanten?",
-        "hint": "Tenpai is 0: one tile away from winning."
+        "hint": "Tenpai is 0: one tile away from winning.",
+        "why": "Knowing how many tiles you are from tenpai is the base of every decision at the table. Counting shanten fast tells you when to push, when to change plans and when to defend."
       },
       "esperas": {
         "name": "Waits",
         "help": "Find every tile that completes the hand.",
         "question": "Which tiles complete this hand?",
-        "hint": "Mark every wait and confirm."
+        "hint": "Mark every wait and confirm.",
+        "why": "If you miss some of your waits, you call riichi on a worse hand than you think, fall into furiten without noticing and let your winning tile go by. Reading waits on sight turns tenpai into wins."
       },
       "ukeire": {
         "name": "Useful tiles",
-        "help": "Which tiles bring the hand closer to tenpai?"
+        "help": "Which tiles bring the hand closer to tenpai?",
+        "why": "Two hands with the same shanten can move at very different speeds. Counting useful tiles shows which shape gets more draws and reaches tenpai first."
       },
       "descarte": {
         "name": "Best discard",
-        "help": "Pick the tile that speeds up the hand the most."
+        "help": "Pick the tile that speeds up the hand the most.",
+        "why": "Every turn ends with a discard. Practicing the best tile to let go combines shanten and useful tiles in the decision you make most often in a game."
       },
       "descarteIishanten": {
         "name": "1-shanten discard",
-        "help": "Every discard keeps 1-shanten. Which accepts the most tiles?"
+        "help": "Every discard keeps 1-shanten. Which accepts the most tiles?",
+        "why": "At 1-shanten almost every discard looks the same, but one of them usually accepts many more tiles. This is where experienced players pull ahead."
       },
       "yaku": {
         "name": "Spot the Yaku",
-        "help": "Mark every Yaku in the finished hand."
+        "help": "Mark every Yaku in the finished hand.",
+        "why": "Without a Yaku you cannot win. Recognizing the Yaku in your hand keeps you from getting stuck and shows paths to more valuable hands."
       },
       "pontos": {
         "name": "Count points",
-        "help": "Tell the han, fu and points of the hand."
+        "help": "Tell the han, fu and points of the hand.",
+        "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
       }
     },
     "forms": {
@@ -438,7 +434,6 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "progressLabel": "Question {{n}} of {{total}}",
       "options": "Answers",
       "confirm": "Confirm"
     },
@@ -453,15 +448,26 @@
       "waits": "Waits, {{tiles}} in total",
       "remaining": "{{tile}}, {{n}} left",
       "next": "Next",
-      "finish": "See result",
-      "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand."
+      "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand.",
+      "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
     },
-    "result": {
-      "score": "Correct: {{n}} of {{total}}",
-      "perfect": "10 out of 10! +{{n}} bonus XP",
-      "xp": "XP earned: {{n}}",
-      "again": "Play again",
-      "back": "Back to Training"
+    "settings": {
+      "button": "Training settings",
+      "title": "Settings",
+      "help": "They apply only to this mode and are saved. The harder it is, the more XP per correct answer.",
+      "tiles": "Hand tiles"
+    },
+    "tiles": {
+      "todas": "All",
+      "semHonras": "No honors",
+      "doisNaipes": "Man and pin only"
+    },
+    "stats": {
+      "correct": "{{correct}} of {{answered}} correct",
+      "streak": "{{n}} in a row"
+    },
+    "help": {
+      "button": "What does {{name}} train?"
     }
   },
   "menu": {

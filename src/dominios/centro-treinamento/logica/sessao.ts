@@ -1,38 +1,83 @@
 import { parseMao } from '@/compartilhado/mahjong/notacao'
-import { contar } from '@/dominios/analisador-descarte/logica/pedras'
-import { classificarEspera } from '@/dominios/analisador-descarte/logica/esperas'
+import { codigoPedra, contar } from '@/dominios/analisador-descarte/logica/pedras'
+import { classificarEspera, pedrasQueCompletam } from '@/dominios/analisador-descarte/logica/esperas'
 import { shantenContagem } from '@/dominios/analisador-descarte/logica/shanten'
 import { ukeireDe } from '@/dominios/analisador-descarte/logica/ukeire'
 import type { FormaEspera, PedraUkeire } from '@/dominios/analisador-descarte/logica/tipos'
 import { FONTES_XP, type EventoXp } from '@/dominios/gamificacao/logica/xp'
-import { gerarEsperas, gerarShanten, type Aleatorio } from './geradores'
-import type { Dificuldade, PerguntaTreino, RespostaTreino } from './tipos'
-
-/** Uma sessão do Treino tem sempre 10 perguntas (spec centro-treinamento.md, Goal 2). */
-export const PERGUNTAS_POR_SESSAO = 10
+import { cabeNasPedras, formaMaisProxima, gerarEsperas, gerarShanten, type Aleatorio } from './geradores'
+import type {
+  AjustesTreino,
+  Dificuldade,
+  MaoBase,
+  PedrasTreino,
+  PerguntaTreino,
+  RespostaTreino,
+} from './tipos'
 
 export type ModoComPerguntas = PerguntaTreino['tipo']
 
-const GERADORES: Record<ModoComPerguntas, (dificuldade: Dificuldade, aleatorio: Aleatorio) => PerguntaTreino> = {
+const GERADORES: Record<
+  ModoComPerguntas,
+  (dificuldade: Dificuldade, aleatorio: Aleatorio, pedras: PedrasTreino) => PerguntaTreino
+> = {
   shanten: gerarShanten,
   esperas: gerarEsperas,
 }
 
-/** As 10 perguntas da sessão, sem repetir mão. */
-export function gerarSessao(
-  modo: ModoComPerguntas,
-  dificuldade: Dificuldade,
-  aleatorio: Aleatorio = Math.random,
-): PerguntaTreino[] {
-  const perguntas: PerguntaTreino[] = []
-  const maos = new Set<string>()
-  while (perguntas.length < PERGUNTAS_POR_SESSAO) {
-    const pergunta = GERADORES[modo](dificuldade, aleatorio)
-    if (maos.has(pergunta.mao)) continue
-    maos.add(pergunta.mao)
-    perguntas.push(pergunta)
+/** Mãos guardadas no aparelho por modo. Passou disso, sai a mais antiga. */
+export const LIMITE_MAOS_SALVAS = 500
+
+/** Chance de a próxima pergunta vir da base (pronta ou salva) em vez de uma mão nova. */
+const CHANCE_DA_BASE = 0.5
+
+/** A pergunta de uma mão da base: a resposta sai do motor do analisador, nunca da base. */
+export function perguntaDaMao(modo: ModoComPerguntas, { mao, dificuldade }: MaoBase): PerguntaTreino {
+  const contagem = contar(parseMao(mao))
+  if (modo === 'esperas') {
+    return { tipo: 'esperas', dificuldade, mao, resposta: pedrasQueCompletam(contagem, 0).map(codigoPedra) }
   }
-  return perguntas
+  return { tipo: 'shanten', dificuldade, mao, resposta: shantenContagem(contagem, 0), forma: formaMaisProxima(contagem) }
+}
+
+/** A mão da base serve para os ajustes: mesma dificuldade e só pedras permitidas. */
+export function servePara({ mao, dificuldade }: MaoBase, ajustes: AjustesTreino): boolean {
+  return dificuldade === ajustes.dificuldade && cabeNasPedras(contar(parseMao(mao)), ajustes.pedras)
+}
+
+export interface ProximaPergunta {
+  pergunta: PerguntaTreino
+  /** Mão gerada agora que ainda não está na base nem nas salvas: guardar no aparelho. */
+  nova: MaoBase | null
+}
+
+/**
+ * Treino sem fim: metade das vezes uma mão da base que sirva aos ajustes, metade
+ * uma mão nova. Não repete as mãos recentes. A mão nova que ainda não existe
+ * volta em `nova`, para entrar nas salvas e se misturar com a base.
+ */
+export function proximaPergunta(
+  modo: ModoComPerguntas,
+  ajustes: AjustesTreino,
+  conhecidas: readonly MaoBase[],
+  recentes: ReadonlySet<string>,
+  aleatorio: Aleatorio = Math.random,
+): ProximaPergunta {
+  const candidatas = conhecidas.filter((item) => !recentes.has(item.mao) && servePara(item, ajustes))
+  if (candidatas.length > 0 && aleatorio() < CHANCE_DA_BASE) {
+    return { pergunta: perguntaDaMao(modo, candidatas[Math.floor(aleatorio() * candidatas.length)]), nova: null }
+  }
+  let pergunta = GERADORES[modo](ajustes.dificuldade, aleatorio, ajustes.pedras)
+  for (let tentativa = 0; tentativa < 20 && recentes.has(pergunta.mao); tentativa++) {
+    pergunta = GERADORES[modo](ajustes.dificuldade, aleatorio, ajustes.pedras)
+  }
+  const existe = conhecidas.some(({ mao }) => mao === pergunta.mao)
+  return { pergunta, nova: existe ? null : { mao: pergunta.mao, dificuldade: pergunta.dificuldade } }
+}
+
+/** Junta a mão nova às salvas, sem passar do limite (sai a mais antiga). */
+export function guardarMao(salvas: readonly MaoBase[], nova: MaoBase): MaoBase[] {
+  return [...salvas.filter(({ mao }) => mao !== nova.mao), nova].slice(-LIMITE_MAOS_SALVAS)
 }
 
 /** Mesmo conjunto de pedras, sem olhar a ordem (esperas: tem que marcar todas e só elas). */
@@ -60,18 +105,22 @@ export function formaDaEspera(mao: string): FormaEspera | null {
 
 /**
  * XP do Treino (spec centro-treinamento.md, Goal 5): 2 × dificuldade por acerto,
- * com o limite diário da fonte, e +10 na sessão com 10 acertos. A chave junta o
- * id da sessão e a pergunta, para cada acerto contar uma vez só.
+ * com o limite diário da fonte, e +10 a cada 10 acertos seguidos (decisão do
+ * usuário em 03/12/2026, no lugar do 10 de 10 da sessão). A chave junta o id da
+ * abertura do modo e o número da resposta, para cada acerto contar uma vez só.
  */
-export function eventoDoAcerto(idSessao: string, indice: number, dificuldade: Dificuldade): EventoXp {
-  return { fonte: FONTES_XP.treinoAcerto, chave: `${idSessao}-${indice + 1}`, xp: FONTES_XP.treinoAcerto.xp * dificuldade }
+export function eventoDoAcerto(idSessao: string, numero: number, dificuldade: Dificuldade): EventoXp {
+  return { fonte: FONTES_XP.treinoAcerto, chave: `${idSessao}-${numero}`, xp: FONTES_XP.treinoAcerto.xp * dificuldade }
 }
 
-export function eventoDaSessaoPerfeita(idSessao: string): EventoXp {
-  return { fonte: FONTES_XP.treinoSessaoPerfeita, chave: idSessao }
+/** Acertos seguidos que valem o bônus. */
+export const SEQUENCIA_DO_BONUS = 10
+
+export function eventoDaSequencia(idSessao: string, numero: number): EventoXp {
+  return { fonte: FONTES_XP.treinoSequencia, chave: `${idSessao}-${numero}` }
 }
 
-/** Id curto e único o bastante para as chaves de XP de uma sessão. */
+/** Id curto e único o bastante para as chaves de XP de uma abertura do modo. */
 export function novoIdSessao(agora: Date, aleatorio: Aleatorio = Math.random): string {
   return `${agora.getTime().toString(36)}${Math.floor(aleatorio() * 1296).toString(36)}`
 }

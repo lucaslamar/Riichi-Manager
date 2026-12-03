@@ -3,9 +3,9 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
-import { formaDaEspera, pedrasUteis } from '../logica/sessao'
+import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
 import type { PerguntaTreino } from '../logica/tipos'
-import type { RespostaDada } from './useSessaoTreino'
+import type { RespostaDada } from './useTreino'
 
 /**
  * Correção depois de cada resposta: certo ou errado, o XP, a resposta certa e as
@@ -15,12 +15,10 @@ import type { RespostaDada } from './useSessaoTreino'
 export function CartaoFeedback({
   pergunta,
   resposta,
-  ultima,
   aoAvancar,
 }: {
   pergunta: PerguntaTreino
   resposta: RespostaDada
-  ultima: boolean
   aoAvancar: () => void
 }) {
   const { t } = useI18n()
@@ -48,6 +46,12 @@ export function CartaoFeedback({
         )}
       </header>
 
+      {resposta.bonus > 0 && (
+        <p className="treino-bonus">
+          <i className="fas fa-fire" aria-hidden="true" />{' '}
+          {t('training.feedback.streakBonus', { xp: resposta.bonus, n: SEQUENCIA_DO_BONUS })}
+        </p>
+      )}
       {pergunta.tipo === 'shanten' && (
         <p>
           {t('training.feedback.answer', { answer: rotuloShanten(t, pergunta.resposta) })}
@@ -78,7 +82,7 @@ export function CartaoFeedback({
       </ul>
 
       <button type="button" className="treino-botao-principal" onClick={aoAvancar}>
-        {t(ultima ? 'training.feedback.finish' : 'training.feedback.next')}
+        {t('training.feedback.next')}
       </button>
     </section>
   )

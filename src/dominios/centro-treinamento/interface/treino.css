@@ -1,5 +1,5 @@
 /*
- * Treino (dentro do Aprender): a trilha de modos e a tela da sessão. Usa a largura
+ * Treino (modos no Aprender): o "?" dos cartões, os ajustes e a tela do modo. Usa a largura
  * e o respiro do hub da Partida (.ptd-inicio, partida.css) e só os tokens de cor.
  */
 
@@ -15,185 +15,39 @@
   padding-bottom: 340px;
 }
 
-/* ─── Treino no Aprender: título e botão do nível ───────────────────────── */
+/* ─── "?" dos modos no Aprender e ajustes do modo ─────────────────────────── */
 
-.treino-secao {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 24px;
-  padding-bottom: 24px;
-}
-
-.treino-secao-topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.treino-secao-topo h2 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.treino-botao-nivel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 999px;
-  background: var(--superficie);
-  color: var(--texto-principal);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.treino-botao-nivel > i {
-  color: var(--primario);
-}
-
-.treino-nivel-ajuda {
-  margin: 0 0 12px;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
-}
-
-.treino-niveis {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.treino-nivel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 10px;
-  background: var(--superficie);
-  color: var(--texto-principal);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.treino-nivel.ativo {
-  border: 2px solid var(--primario);
-  color: var(--primario);
-}
-
-/* ─── Trilha de modos ─────────────────────────────────────────────────────── */
-
-.treino-modos {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.treino-modo {
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 12px;
-  background: var(--superficie);
-  overflow: hidden;
-}
-
-.treino-modo-abrir {
-  display: grid;
-  grid-template-columns: 22px 28px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 68px;
-  padding: 12px 14px 8px;
-  border: none;
-  background: transparent;
-  color: var(--texto-principal);
-  text-align: left;
-  cursor: pointer;
-}
-
-.treino-modo-abrir:disabled {
-  cursor: default;
-}
-
-.treino-modo.em-breve .treino-modo-abrir > :not(.treino-modo-texto),
-.treino-modo.em-breve .treino-modo-texto > strong,
-.treino-modo.em-breve .treino-modo-texto > span:not(.treino-modo-chips) {
-  opacity: 0.55;
-}
-
-.treino-modo-numero {
+/* Discreto, no canto do cartão do modo, com área de toque de 44px. */
+.treino-ajuda {
+  position: absolute;
+  top: 4px;
+  right: 4px;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--info-fundo);
-  color: var(--info-texto);
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.treino-modo-icone {
-  color: var(--primario);
-  font-size: 1.25rem;
-  text-align: center;
-}
-
-.treino-modo-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.treino-modo-texto > span {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: var(--texto-apoio);
-  font-size: 0.8125rem;
+  cursor: pointer;
 }
 
-.treino-modo-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.treino-chip {
-  padding: 2px 8px;
-  border: 1px solid var(--linha-divisoria);
+.treino-ajuda > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--linha-divisoria);
   border-radius: 999px;
-  color: var(--texto-apoio);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 900;
+  line-height: 1;
 }
 
-.treino-modo-seta {
-  color: var(--texto-apoio);
-}
-
-.treino-modo-rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
-  padding: 0 14px 8px 74px;
-}
-
-.treino-modo-rodape .fileira-pedras {
+.treino-ajuda-texto {
   margin: 0;
-}
-
-.treino-modo-rodape .yaku-tile {
-  --yaku-pedra: 20px;
+  line-height: 1.5;
 }
 
 .treino-ver-guia {
@@ -206,22 +60,73 @@
   cursor: pointer;
 }
 
-/* Desafiar um amigo: sem número na trilha, o ícone ocupa o começo. */
-.treino-modo-abrir.treino-amigo {
-  grid-template-columns: 28px minmax(0, 1fr);
-  padding-bottom: 12px;
-}
-
 /* O Guia aberto pelo "Ver no Guia" para o bloco abaixo das abas presas no topo. */
 .yaku-modal .glossario-bloco[data-secao] {
   scroll-margin-top: 72px;
 }
 
+.treino-ajuste-ajuda {
+  margin: 0 0 12px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.treino-ajuste {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.treino-ajuste legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 800;
+}
+
+.treino-ajuste-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treino-ajuste-opcao {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.treino-ajuste-opcao.ativo {
+  border: 2px solid var(--primario);
+  color: var(--primario);
+}
+
 /* ─── Sessão ──────────────────────────────────────────────────────────────── */
 
-.treino-progresso {
-  padding: 0 8px;
+/* Acertos e sequência, discretos, logo abaixo do cabeçalho. */
+.treino-placar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 4px 0 -8px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.treino-sequencia,
+.treino-bonus {
+  color: var(--primario);
+}
+
+.treino-bonus {
   font-weight: 800;
 }
 
@@ -431,92 +336,15 @@
   --yaku-pedra: 24px;
 }
 
-.treino-botao-principal,
-.treino-botao-secundario {
+.treino-botao-principal {
   min-height: 48px;
   padding: 0 18px;
   border-radius: 10px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.treino-botao-principal {
   border: none;
   background: var(--primario);
   color: var(--sobre-primario);
-}
-
-.treino-botao-secundario {
-  border: 1px solid var(--linha-divisoria);
-  background: var(--superficie);
-  color: var(--texto-principal);
-}
-
-/* ─── Resultado ───────────────────────────────────────────────────────────── */
-
-.treino-resultado {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 24px 14px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 12px;
-  background: var(--superficie);
-  text-align: center;
-}
-
-.treino-resultado h2 {
-  margin: 0;
-  font-size: 1.375rem;
-}
-
-.treino-resultado h2:focus {
-  outline: none;
-}
-
-.treino-resultado p {
-  margin: 0;
-}
-
-.treino-marcas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.treino-marcas li {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  color: var(--sobre-primario);
-  font-size: 0.8rem;
-}
-
-.treino-marcas li.certa {
-  background: var(--texto-positivo);
-}
-
-.treino-marcas li.errada {
-  background: var(--texto-erro);
-}
-
-.treino-resultado-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.treino-resultado-acoes button {
-  flex: 1 1 160px;
 }
 
 /* ─── Esperas: teclado de marcar e Confirmar ──────────────────────────────── */

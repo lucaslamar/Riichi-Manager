@@ -58,6 +58,7 @@
     "test:partida-pausada": "tsx scripts/verificar-partida-pausada.ts",
     "test:forma": "tsx scripts/verificar-forma.ts",
     "gerar:grades": "tsx scripts/gerar-grades-all-leste.ts",
+    "gerar:base-treino": "tsx scripts/gerar-base-treino.ts",
     "test:fan-mcr": "tsx scripts/verificar-fan-mcr.ts",
     "test:placar-mcr": "tsx scripts/verificar-placar-mcr.ts",
     "test:tutorial-mcr": "tsx scripts/verificar-tutorial-mcr.ts",

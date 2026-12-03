@@ -23,8 +23,8 @@ export const FONTES_XP = {
   quizAcerto: { id: 'quiz-acerto', xp: 10 },
   /** Acerto no Treino: `xp: 2 × dificuldade`, até 150 por dia somando todos os modos. */
   treinoAcerto: { id: 'treino-acerto', xp: 2, limiteDiario: 150 },
-  /** Sessão do Treino com 10 acertos em 10. */
-  treinoSessaoPerfeita: { id: 'treino-sessao-perfeita', xp: 10 },
+  /** Treino: a cada 10 acertos seguidos. */
+  treinoSequencia: { id: 'treino-sequencia', xp: 10 },
 } satisfies Record<string, FonteXp>
 
 export interface EventoXp {
