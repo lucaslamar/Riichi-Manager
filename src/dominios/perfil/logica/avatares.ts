@@ -102,7 +102,7 @@ export const AVATARES: readonly Avatar[] = [
 
   desenho('lgbt', 'causas', true),
   desenho('autismo', 'causas'),
-  icone('pcd', 'causas', 'fa-wheelchair'),
+  desenho('pcd', 'causas', true),
   desenho('vidasNegras', 'causas', true),
   desenho('girlPower', 'causas', true),
 
