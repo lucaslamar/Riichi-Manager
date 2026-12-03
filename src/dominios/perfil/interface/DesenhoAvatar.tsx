@@ -37,7 +37,7 @@ const medalhao = (animal: ReactNode) => (
   </>
 )
 
-/** Os pontos do 6. O segundo dado ganha o do meio e dá 7, o "6 7" do meme. */
+/** Os pontos do 6. O outro dado mostra 1, com o ponto vermelho dos dados de mahjong. */
 const PONTOS_SEIS: [number, number][] = [
   [7, 6],
   [19, 6],
@@ -47,12 +47,27 @@ const PONTOS_SEIS: [number, number][] = [
   [19, 20],
 ]
 
-const dado = (x: number, y: number, angulo: number, pontos: [number, number][]) => (
+const dado = (x: number, y: number, angulo: number, pontos: [number, number][], um = false) => (
   <g transform={`rotate(${angulo} ${x + 13} ${y + 13}) translate(${x} ${y})`}>
     <rect width="26" height="26" rx="5" {...traco} strokeWidth={2.5} />
     {pontos.map(([px, py]) => (
-      <circle key={`${px}-${py}`} cx={px} cy={py} r="2.2" fill="currentColor" />
+      <circle key={`${px}-${py}`} cx={px} cy={py} r={um ? 4 : 2.2} fill={um ? '#e40303' : 'currentColor'} />
     ))}
+  </g>
+)
+
+/**
+ * Um palito de pontos no leque, girado em volta do pé. Os pontos pretos são as
+ * marcas do palito (o de 100 tem 8, o de 10.000 tem 4 e o vermelho do meio), e
+ * o fundo cobre o palito de trás.
+ */
+const palito = (angulo: number, pontos: [number, number][], vermelho = false) => (
+  <g transform={`rotate(${angulo} 32 58)`}>
+    <rect x="27" y="12" width="10" height="46" rx="5" {...traco} strokeWidth={2.5} style={{ fill: 'var(--superficie)' }} />
+    {pontos.map(([px, py]) => (
+      <circle key={`${px}-${py}`} cx={px} cy={py} r="1.3" fill="currentColor" />
+    ))}
+    {vermelho && <circle cx="32" cy="35" r="2.6" fill="#e40303" />}
   </g>
 )
 
@@ -91,24 +106,30 @@ const DESENHOS: Record<string, ReactNode> = {
     </g>
   ),
   palitos: (
-    <g {...traco} strokeWidth={2.5}>
-      <rect x="6" y="14" width="52" height="8" rx="4" />
-      <rect x="6" y="28" width="52" height="8" rx="4" />
-      <rect x="6" y="42" width="52" height="8" rx="4" />
-      <circle cx="32" cy="18" r="1.6" fill="#e40303" stroke="none" />
-      {[20, 26, 38, 44].map((x) => (
-        <circle key={x} cx={x} cy="32" r="1.4" fill="currentColor" stroke="none" />
-      ))}
-      {[16, 24, 40, 48].map((x) => (
-        <circle key={x} cx={x} cy="46" r="1.4" fill="currentColor" stroke="none" />
-      ))}
-      <circle cx="32" cy="46" r="1.6" fill="#e40303" stroke="none" />
+    <g transform="translate(0 -5)">
+      {palito(-42, [
+        [30.5, 17],
+        [33.5, 17],
+        [30.5, 21],
+        [33.5, 21],
+        [30.5, 49],
+        [33.5, 49],
+        [30.5, 53],
+        [33.5, 53],
+      ])}
+      {palito(42, [
+        [32, 19],
+        [32, 24],
+        [32, 46],
+        [32, 51],
+      ], true)}
+      {palito(0, [], true)}
     </g>
   ),
   dados: (
     <>
       {dado(3, 18, -12, PONTOS_SEIS)}
-      {dado(35, 20, 10, [...PONTOS_SEIS, [13, 13]])}
+      {dado(35, 20, 10, [[13, 13]], true)}
     </>
   ),
 
