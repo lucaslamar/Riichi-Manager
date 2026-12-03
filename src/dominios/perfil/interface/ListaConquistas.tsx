@@ -6,8 +6,8 @@ import {
   type NivelConquista,
   type RegraConquista,
 } from '@/dominios/gamificacao/logica/conquistas'
-import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import type { Conquista } from '../logica/perfil'
+import EscolherEu from './EscolherEu'
 import { ajudaDaConquista, nomeDaConquista } from './textoConquista'
 
 const ICONES: Record<string, string> = {
@@ -79,7 +79,6 @@ const NIVEIS: readonly NivelConquista[] = ['bronze', 'prata', 'ouro', 'platina']
  */
 export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista[] }) {
   const { t, idioma, numero } = useI18n()
-  const { euId } = useEu()
   const idTitulo = useId()
   const dataDe = (id: string) => ganhas.find((conquista) => conquista.id === id)?.data
   const formatarData = (iso: string) => new Intl.DateTimeFormat(idioma, { dateStyle: 'short' }).format(new Date(iso))
@@ -125,7 +124,7 @@ export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista
           )
         })}
       </ul>
-      {!euId && <p className="perfil-conquistas__eu">{t('profile.badges.noMe')}</p>}
+      <EscolherEu />
 
       <ul className="perfil-conquistas__lista">{CONQUISTAS.filter(({ grupo }) => grupo === 'platina').map(linha)}</ul>
       {GRUPOS.map((grupo) => {

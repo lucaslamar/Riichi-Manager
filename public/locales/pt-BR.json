@@ -146,7 +146,12 @@
         "app": "No app",
         "tutorial": "Tutorial e rank"
       },
-      "noMe": "As conquistas de partida contam as partidas de quem está marcado como \"Este sou eu\" no Ranking. Marque o seu jogador lá.",
+      "me": {
+        "label": "Quem é você nas partidas?",
+        "none": "Ninguém",
+        "help": "As conquistas de partida e o \"Você ×\" do Ranking contam as partidas desse jogador. Vale só neste aparelho.",
+        "empty": "Cadastre o seu nome em Jogadores para as conquistas de partida contarem."
+      },
       "unlocked": "Conquista desbloqueada: {{name}}",
       "unlockedMany": "{{count}} conquistas desbloqueadas",
       "yakuHelp": "Ganhe uma mão com {{yaku}}.",
@@ -1320,7 +1325,6 @@
     "favorite": "Favoritar {{name}}",
     "unfavorite": "Tirar {{name}} dos favoritos",
     "itsMe": "Sou eu",
-    "markAsMe": "Este sou eu",
     "title": "Jogadores",
     "subtitle": "Cadastro usado nas partidas, no torneio e no ranking.",
     "search": "Buscar jogador",
@@ -4142,9 +4146,8 @@
       "lead": "Sua vantagem: o que falta para {{name}} te alcançar",
       "missing": "Para comparar, os dois precisam aparecer no Ranking com os filtros atuais.",
       "mark": "Marque quem é você para se comparar com {{name}}.",
-      "markHow": "Abra o seu nome no Ranking e toque em Este sou eu.",
-      "markHowMouse": "Abra o seu nome no Ranking e clique em Este sou eu.",
-      "markButton": "Ir para o Ranking"
+      "markHow": "Escolha quem é você no Perfil, nas Conquistas.",
+      "markButton": "Ir para o Perfil"
     }
   },
   "historiaMao": {

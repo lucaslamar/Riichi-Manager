@@ -146,7 +146,12 @@
         "app": "Programėlėje",
         "tutorial": "Mokymas ir rangas"
       },
-      "noMe": "Partijų pasiekimai skaičiuoja žaidėjo, pažymėto „Tai aš esu“ reitinge, partijas. Pažymėkite ten savo žaidėją.",
+      "me": {
+        "label": "Kas jūs esate partijose?",
+        "none": "Niekas",
+        "help": "Partijų pasiekimai ir reitingo „Jūs ×“ skaičiuoja šio žaidėjo partijas. Tik šiame įrenginyje.",
+        "empty": "Įrašykite savo vardą skiltyje Žaidėjai, kad būtų skaičiuojami partijų pasiekimai."
+      },
       "unlocked": "Pasiekimas atrakintas: {{name}}",
       "unlockedMany": "Atrakinta pasiekimų: {{count}}",
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
@@ -1334,7 +1339,6 @@
     "favorite": "Pažymėti {{name}} kaip mėgstamą",
     "unfavorite": "Pašalinti {{name}} iš mėgstamų",
     "itsMe": "Tai aš",
-    "markAsMe": "Tai aš esu",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4242,9 +4246,8 @@
       "lead": "Jūsų persvara: ko reikia {{name}}, kad pavytų",
       "missing": "Kad palygintumėte, abu turite būti reitinge su dabartiniais filtrais.",
       "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
-      "markHow": "Atidarykite savo vardą reitinge ir bakstelėkite „Tai aš esu“.",
-      "markHowMouse": "Atidarykite savo vardą reitinge ir spustelėkite „Tai aš esu“.",
-      "markButton": "Į reitingą"
+      "markHow": "Pasirinkite, kas jūs esate, profilio pasiekimuose.",
+      "markButton": "Į profilį"
     }
   },
   "historiaMao": {

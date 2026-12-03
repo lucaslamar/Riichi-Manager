@@ -387,7 +387,30 @@
   color: var(--texto-principal);
 }
 
-.perfil-conquistas__eu,
+.perfil-eu {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.perfil-eu label {
+  font-weight: 800;
+}
+
+.perfil-eu select {
+  min-height: 44px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font: inherit;
+}
+
+.perfil-eu .perfil-conquistas__nota {
+  margin: 0;
+}
+
 .perfil-conquistas__nota {
   margin: 0 0 8px;
   color: var(--texto-apoio);

@@ -146,7 +146,12 @@
         "app": "アプリ",
         "tutorial": "チュートリアルとランク"
       },
-      "noMe": "対局の実績は、ランキングで「これは自分」にしたプレイヤーの対局で数えます。そこで自分のプレイヤーを選んでください。",
+      "me": {
+        "label": "対局でのあなたは？",
+        "none": "なし",
+        "help": "対局の実績とランキングの「あなた ×」は、このプレイヤーの対局で数えます。この端末だけの設定です。",
+        "empty": "対局の実績を数えるには、プレイヤーで自分の名前を登録してください。"
+      },
       "unlocked": "実績解除：{{name}}",
       "unlockedMany": "{{count}}個の実績を解除",
       "yakuHelp": "{{yaku}}で和了する。",
@@ -1313,7 +1318,6 @@
     "favorite": "{{name}} をお気に入りに追加",
     "unfavorite": "{{name}} をお気に入りから外す",
     "itsMe": "自分です",
-    "markAsMe": "これは自分",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4098,9 +4102,8 @@
       "lead": "あなたのリード:{{name}}が追いつくには",
       "missing": "比較するには、二人とも現在のフィルターでランキングに入っている必要があります。",
       "mark": "自分を設定すると{{name}}と比較できます。",
-      "markHow": "ランキングで自分の名前を開き「これは自分」をタップ。",
-      "markHowMouse": "ランキングで自分の名前を開き「これは自分」をクリック。",
-      "markButton": "ランキングへ"
+      "markHow": "プロフィールの実績で、自分が誰かを選んでください。",
+      "markButton": "プロフィールへ"
     }
   },
   "historiaMao": {

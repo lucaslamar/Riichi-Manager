@@ -146,7 +146,12 @@
         "app": "En la app",
         "tutorial": "Tutorial y rango"
       },
-      "noMe": "Los logros de partida cuentan las partidas del jugador marcado como \"Este soy yo\" en el Ranking. Marca tu jugador allí.",
+      "me": {
+        "label": "¿Quién eres en las partidas?",
+        "none": "Nadie",
+        "help": "Los logros de partida y el \"Tú ×\" del Ranking cuentan las partidas de este jugador. Solo en este dispositivo.",
+        "empty": "Registra tu nombre en Jugadores para que cuenten los logros de partida."
+      },
       "unlocked": "Logro desbloqueado: {{name}}",
       "unlockedMany": "{{count}} logros desbloqueados",
       "yakuHelp": "Gana una mano con {{yaku}}.",
@@ -1327,7 +1332,6 @@
     "favorite": "Marcar a {{name}} como favorito",
     "unfavorite": "Quitar a {{name}} de favoritos",
     "itsMe": "Soy yo",
-    "markAsMe": "Este soy yo",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4165,9 +4169,8 @@
       "lead": "Tu ventaja: lo que le falta a {{name}} para alcanzarte",
       "missing": "Para comparar, los dos deben aparecer en el Ranking con los filtros actuales.",
       "mark": "Marca quién eres para compararte con {{name}}.",
-      "markHow": "Abre tu nombre en el Ranking y toca Este soy yo.",
-      "markHowMouse": "Abre tu nombre en el Ranking y haz clic en Este soy yo.",
-      "markButton": "Ir al Ranking"
+      "markHow": "Elige quién eres en el Perfil, en Logros.",
+      "markButton": "Ir al Perfil"
     }
   },
   "historiaMao": {

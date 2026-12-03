@@ -146,7 +146,12 @@
         "app": "Around the app",
         "tutorial": "Tutorial and rank"
       },
-      "noMe": "Match achievements count the matches of the player marked as \"This is me\" in the Ranking. Mark your player there.",
+      "me": {
+        "label": "Who are you in matches?",
+        "none": "Nobody",
+        "help": "Match achievements and the Ranking's \"You ×\" count this player's matches. Only on this device.",
+        "empty": "Register your name in Players so match achievements count."
+      },
       "unlocked": "Achievement unlocked: {{name}}",
       "unlockedMany": "{{count}} achievements unlocked",
       "yakuHelp": "Win a hand with {{yaku}}.",
@@ -1320,7 +1325,6 @@
     "favorite": "Add {{name}} to favorites",
     "unfavorite": "Remove {{name}} from favorites",
     "itsMe": "It's me",
-    "markAsMe": "This is me",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4142,9 +4146,8 @@
       "lead": "Your lead: what {{name}} needs to catch you",
       "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
       "mark": "Mark who you are to compare yourself with {{name}}.",
-      "markHow": "Open your name in the Ranking and tap This is me.",
-      "markHowMouse": "Open your name in the Ranking and click This is me.",
-      "markButton": "Go to the Ranking"
+      "markHow": "Choose who you are in the Profile, under Achievements.",
+      "markButton": "Go to the Profile"
     }
   },
   "historiaMao": {

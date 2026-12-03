@@ -146,7 +146,12 @@
         "app": "앱",
         "tutorial": "튜토리얼과 랭크"
       },
-      "noMe": "대국 업적은 랭킹에서 \"이 사람이 나\"로 표시한 플레이어의 대국으로 세요. 거기서 내 플레이어를 표시하세요.",
+      "me": {
+        "label": "대국에서 당신은 누구인가요?",
+        "none": "없음",
+        "help": "대국 업적과 랭킹의 \"나 ×\"는 이 플레이어의 대국으로 셉니다. 이 기기에서만 적용돼요.",
+        "empty": "대국 업적이 세어지려면 플레이어에서 내 이름을 등록하세요."
+      },
       "unlocked": "업적 달성: {{name}}",
       "unlockedMany": "업적 {{count}}개 달성",
       "yakuHelp": "{{yaku}}(으)로 화료하세요.",
@@ -1313,7 +1318,6 @@
     "favorite": "{{name}} 즐겨찾기",
     "unfavorite": "{{name}} 즐겨찾기 해제",
     "itsMe": "나예요",
-    "markAsMe": "이 사람이 나",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4098,9 +4102,8 @@
       "lead": "내 리드: {{name}}이(가) 따라잡으려면",
       "missing": "비교하려면 두 사람 모두 현재 필터로 랭킹에 있어야 합니다.",
       "mark": "나를 지정하면 {{name}}와(과) 비교할 수 있습니다.",
-      "markHow": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
-      "markHowMouse": "랭킹에서 내 이름을 열고 '이 사람이 나'를 누르세요.",
-      "markButton": "랭킹으로"
+      "markHow": "프로필의 업적에서 내가 누구인지 고르세요.",
+      "markButton": "프로필로"
     }
   },
   "historiaMao": {

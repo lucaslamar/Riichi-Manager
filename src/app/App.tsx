@@ -223,6 +223,7 @@ export default function App() {
               telaInicial={tela === 'partidas' || tela === 'ranking' ? subtela?.tela : undefined}
               aoAbrirSorteador={abrirSorteadorDoSimples}
               aoAbrirCalculo={abrirCalculoDoSimples}
+              aoAbrirPerfil={() => navegar('perfil')}
               aoTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
               aoProximaTela={proximaTela && (() => irPara(proximaTela))}
             />

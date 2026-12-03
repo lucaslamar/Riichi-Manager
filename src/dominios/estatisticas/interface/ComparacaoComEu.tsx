@@ -9,7 +9,7 @@ import DistanciaAte from './DistanciaAte'
 import { useFormatoEstatisticas } from './useFormatoEstatisticas'
 
 /**
- * "Você × outro jogador", no detalhe do jogador do Ranking: quem marcou "Este sou eu"
+ * "Você × outro jogador", no detalhe do jogador do Ranking: quem escolheu quem é no Perfil
  * se compara com qualquer um. No próprio detalhe não aparece.
  */
 export default function ComparacaoComEu({
@@ -27,7 +27,7 @@ export default function ComparacaoComEu({
   formaDe: (jogadorId: string) => number | null
   nome: (jogadorId: string) => string
   regras: RegrasDoModo
-  /** Leva para onde se marca "Este sou eu" (o Ranking). */
+  /** Leva ao Perfil, onde se escolhe quem é você. */
   aoMarcarEu: () => void
 }) {
   const { t, numero } = useI18n()

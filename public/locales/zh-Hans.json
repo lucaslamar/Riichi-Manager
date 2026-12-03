@@ -146,7 +146,12 @@
         "app": "应用",
         "tutorial": "教程与段位"
       },
-      "noMe": "对局成就统计在排名中标为“这是我”的玩家的对局。请在那里标记你的玩家。",
+      "me": {
+        "label": "对局中你是谁？",
+        "none": "无",
+        "help": "对局成就和排名中的“你 ×”统计这位玩家的对局。仅限本设备。",
+        "empty": "在玩家中登记你的名字，对局成就才会计数。"
+      },
       "unlocked": "成就解锁：{{name}}",
       "unlockedMany": "解锁了 {{count}} 个成就",
       "yakuHelp": "以{{yaku}}和牌。",
@@ -1313,7 +1318,6 @@
     "favorite": "收藏 {{name}}",
     "unfavorite": "取消收藏 {{name}}",
     "itsMe": "是我",
-    "markAsMe": "这是我",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -4098,9 +4102,8 @@
       "lead": "你的领先:{{name}}追上你还需要",
       "missing": "要比较,两人都需要在当前筛选的排名中。",
       "mark": "标记你是谁,即可与{{name}}比较。",
-      "markHow": "在排名中打开你的名字,点击“这是我”。",
-      "markHowMouse": "在排名中打开你的名字,点击“这是我”。",
-      "markButton": "前往排名"
+      "markHow": "在个人资料的成就中选择你是谁。",
+      "markButton": "前往个人资料"
     }
   },
   "historiaMao": {

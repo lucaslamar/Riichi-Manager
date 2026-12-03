@@ -2,8 +2,8 @@ import { useSyncExternalStore } from 'react'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 
 /**
- * "Este sou eu": o jogador deste aparelho, que fica em evidência no Ranking e no
- * seletor. Só deste aparelho (não vai no backup): no celular de outra pessoa, o
+ * "Eu": o jogador deste aparelho, escolhido no Perfil (cartão de Conquistas), que
+ * fica em evidência no Ranking e no seletor. Só deste aparelho (não vai no backup): no celular de outra pessoa, o
  * "eu" é outro.
  */
 const CHAVE_EU = 'riichi-manager-eu'

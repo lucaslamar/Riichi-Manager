@@ -7,7 +7,7 @@ import { registrarAcao, verificarConquistasDasPartidas } from '../persistencia/x
 
 /**
  * Sem tela: confere as conquistas de partida quando as partidas, os placares
- * do MCR ou o "Este sou eu" mudam, e as de ação que vêm de outras telas (a
+ * do MCR ou o "eu" mudam, e as de ação que vêm de outras telas (a
  * imagem da mão). Fica num componente próprio para só ele renderizar a cada mão.
  */
 export default function VigiaConquistas() {
