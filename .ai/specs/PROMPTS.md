@@ -95,7 +95,7 @@ Spec: quiz.md → Goals 5, 6, 7. "Revisar erros" mode (reuse existing "questões
 Commit: "feat: adiciona revisar erros e corrige rotulo menzen".
 ```
 
-## 11 · Hub Aprender
+## ✅ 11 · Hub Aprender
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/aprender-hub.
 Spec: gamificacao.md → Goal 1. Aprender becomes a hub (Tutorial · Quiz · Treino placeholder) using the Partida hub pattern. Remove "Iniciar Quiz" from inside lessons, add "Fazer o quiz deste capítulo" at chapter end.

@@ -1,13 +1,13 @@
 /**
  * Ordem da navegação: os itens da barra inferior e, depois, os do menu. Essa é
- * também a ordem dos gestos de deslizar. 'aprender' é o guia, que abre por cima da tela. As outras
- * telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
+ * também a ordem dos gestos de deslizar. 'aprender' é o hub do Aprender, de onde o guia abre
+ * por cima. As outras telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
  * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu.
  */
 import type { TelaPrincipal } from '@/app/App'
 import type { ModoJogo } from '@/compartilhado/modo-jogo/tipos'
 
-export type DestinoTela = TelaPrincipal | 'aprender'
+export type DestinoTela = TelaPrincipal
 export type DestinoNavegacao = DestinoTela | 'idioma'
 
 interface ItemNavegacao {

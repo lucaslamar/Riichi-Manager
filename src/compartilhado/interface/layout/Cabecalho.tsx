@@ -18,13 +18,11 @@ import MarcaAplicacao from './MarcaAplicacao'
 import { ID_TITULO_TELA } from './TituloTela'
 
 interface PropsCabecalho {
-  /** 'aprender' com o guia aberto: o item Tutorial fica marcado. */
+  /** Com o guia aberto, 'aprender': o hub fica embaixo dele. */
   telaAtual: DestinoTela
   aoNavegar: (tela: TelaPrincipal) => void
   /** Abre uma tela de dentro da Mesa partida ou do Ranking (subitens do menu lateral). */
   aoNavegarSubtela: (destino: DestinoComSubitens, subtela: SubtelaPartida) => void
-  /** Abre o guia Aprender a jogar, em tela cheia por cima de qualquer tela. */
-  aoAbrirAprender: () => void
   /** Abre a folha de idiomas (o App a controla, porque ela também é parada do carrossel). */
   aoAbrirIdioma: () => void
 }
@@ -40,7 +38,6 @@ export default function Cabecalho({
   telaAtual,
   aoNavegar,
   aoNavegarSubtela,
-  aoAbrirAprender,
   aoAbrirIdioma,
 }: PropsCabecalho) {
   const { t } = useI18n()
@@ -56,7 +53,6 @@ export default function Cabecalho({
   const escolher = (destino: DestinoNavegacao) => {
     setMaisAberto(false)
     if (destino === 'idioma') aoAbrirIdioma()
-    else if (destino === 'aprender') aoAbrirAprender()
     else aoNavegar(destino)
   }
 

@@ -254,6 +254,8 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 
 - A Calculadora de Mão é sempre a tela de abertura, mesmo sendo o 3º item da barra, ao abrir o app e o PWA. O app não lembra a última aba.
 - O Centerpiece saiu da barra e fica no Mais, com a mesma tela.
+- Aprender é um hub (8.5.0, spec gamificacao.md Goal 1): Tutorial, Quiz e Treino. O Tutorial é o livro de sempre, nunca travado por resultado de quiz. Quiz e Treino aparecem como "Em breve" até existirem.
+- Os quizzes de cada módulo do livro continuam dentro do Tutorial (decisão do usuário em 02/12/2026). Tirar as perguntas do livro e pôr o botão "Fazer o quiz deste capítulo" fica para quando a tela do Quiz existir.
 
 ## Analisador de descarte (pedido do usuário em 01/12/2026)
 

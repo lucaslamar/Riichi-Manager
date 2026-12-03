@@ -1,0 +1,5 @@
+/* Hub do Aprender: os cartões da Partida (partida.css), com os que ainda não existem apagados. */
+.pagina-aprender .ptd-card-inicio:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

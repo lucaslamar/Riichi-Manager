@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.5.0 - 2026-12-02
+
+### Alterado
+
+- **Aprender em cartões**: a aba Aprender agora abre uma tela com Tutorial, Quiz e Treino, no mesmo formato da Partida. O Tutorial abre o livro de sempre, e fechar o livro volta para essa tela. Quiz e Treino aparecem como "Em breve".
+
 ## 8.4.0 - 2026-12-02
 
 ### Adicionado
