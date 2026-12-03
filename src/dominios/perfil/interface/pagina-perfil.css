@@ -511,3 +511,40 @@
 .perfil-conquista__cadeado {
   font-size: 0.85rem;
 }
+
+/* ─── Celular deitado ───────────────────────────────────────────────────── */
+/* Com pouca altura, duas colunas: à esquerda o cabeçalho, os nicks, o desafio e o
+   resumo, e à direita as Conquistas, que são a parte longa. A última linha é 1fr:
+   a altura das Conquistas vai toda para ela e não estica os cartões da esquerda. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1200px) {
+  .pagina-perfil {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    align-items: start;
+    width: 100%;
+  }
+
+  .pagina-perfil > .perfil-cartao {
+    grid-column: 1;
+  }
+
+  .pagina-perfil > .perfil-conquistas {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  /* Na coluna estreita, os botões dividiam a linha com o nome e o cortavam: vão para
+     uma linha própria, embaixo do avatar. */
+  .perfil-cabecalho {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'avatar nome'
+      'avatar detalhe'
+      'avatar rank'
+      'acoes acoes';
+  }
+
+  .perfil-acoes {
+    margin-left: -10px;
+  }
+}

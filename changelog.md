@@ -15,6 +15,7 @@
 ### Alterado
 
 - **Quem é você, só no Perfil**: o "Este sou eu" saiu da tela do jogador no Ranking. Agora você escolhe quem é você numa lista dos jogadores cadastrados, no cartão de Conquistas do Perfil. A comparação "Você ×" do Ranking leva para lá quando ninguém está escolhido.
+- **Perfil deitado**: com o celular deitado, o Perfil fica em duas colunas, com você, o desafio e o resumo à esquerda e as conquistas à direita. Os botões do cabeçalho descem para uma linha própria, e o nome não é mais cortado.
 
 ## 8.5.0 - 2026-12-02
 
