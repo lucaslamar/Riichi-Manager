@@ -29,7 +29,7 @@ import { SeletorVentos, ToggleAgari } from './SeletoresMao'
 import { ContadorOpcao } from './ContadorOpcao'
 import type { CodigoPedra } from '../../../logica/tipos'
 import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos-integracao'
-import SecaoMaoMinha from '@/dominios/perfil/interface/SecaoMaoMinha'
+import SecaoDonoMao from '@/dominios/perfil/interface/SecaoDonoMao'
 
 interface PropsOpcoesMao {
   estado: EstadoCalculadoraMao
@@ -584,12 +584,12 @@ export default function OpcoesMao({
             )}
           </section>
 
-          {/* Na partida, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
+          {/* Na partida, a mão já é de quem venceu: o "De quem é a mão?" é só da calculadora solta. */}
           {!contextoCenterpiece && (
-            <SecaoMaoMinha
+            <SecaoDonoMao
               className={`grupo-opcoes-mao ${classeEtapa(mostrarCondicoes)}`}
-              minha={estado.maoMinha}
-              aoAlternar={estado.alternarMaoMinha}
+              dono={estado.donoMao}
+              aoEscolher={estado.definirDonoMao}
             />
           )}
         </div>

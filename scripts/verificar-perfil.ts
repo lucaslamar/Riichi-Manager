@@ -1,6 +1,7 @@
 /**
  * Testes do perfil do jogador: leitura do salvo, cópia de um perfil que não dá
- * para ler (nunca apagado sem cópia) e o nome.
+ * para ler (nunca apagado sem cópia), o nome e os perfis fantasma (as mãos dos
+ * outros jogadores na calculadora).
  *
  * Uso: npm run test:perfil
  */
@@ -10,7 +11,14 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import CartaTaro from '../src/dominios/perfil/interface/CartaTaro'
 import DesenhoAvatar from '../src/dominios/perfil/interface/DesenhoAvatar'
-import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome } from '../src/dominios/perfil/logica/perfil'
+import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome, type MaoMinha } from '../src/dominios/perfil/logica/perfil'
+import {
+  comDonoRecente,
+  guardarMaoFantasma,
+  interpretarPerfisFantasma,
+  LIMITE_MAOS_FANTASMA,
+  tirarMaoFantasma,
+} from '../src/dominios/perfil/logica/perfisFantasma'
 import {
   CHAVE_COPIA_PERFIL,
   CHAVE_PERFIL,
@@ -226,6 +234,39 @@ teste('fotos: dados no 6 e 1, causas novas e zodíaco no medalhão vermelho', ()
     assert.deepEqual(avatar.desenho, { tipo: 'desenho', cheio: true }, avatar.id)
     assert.ok(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })).includes('#b3121b'), avatar.id)
   }
+})
+
+const maoDe = (id: string): MaoMinha => ({ id, data: '2026-12-03T10:00:00.000Z', modo: 'riichi', yakus: ['riichi'] })
+
+teste('perfil fantasma: guarda as mãos do jogador, sem repetir, até 100', () => {
+  let perfis = guardarMaoFantasma({}, 'ana', maoDe('m1'))
+  perfis = guardarMaoFantasma(perfis, 'ana', maoDe('m1'))
+  assert.equal(perfis.ana.length, 1, 'a mesma mão não entra duas vezes')
+  for (let numero = 2; numero <= LIMITE_MAOS_FANTASMA + 5; numero++) perfis = guardarMaoFantasma(perfis, 'ana', maoDe(`m${numero}`))
+  assert.equal(perfis.ana.length, LIMITE_MAOS_FANTASMA)
+  assert.equal(perfis.ana[0].id, 'm6', 'sai a mais antiga')
+  assert.equal(guardarMaoFantasma(perfis, 'bia', maoDe('b1')).ana.length, LIMITE_MAOS_FANTASMA, 'cada jogador tem as suas')
+})
+
+teste('perfil fantasma: trocar a dona tira a mão e jogador sem mão some', () => {
+  const perfis = guardarMaoFantasma({}, 'ana', maoDe('m1'))
+  assert.deepEqual(tirarMaoFantasma(perfis, 'ana', 'm1'), {})
+  assert.equal(tirarMaoFantasma(perfis, 'ana', 'outra'), perfis)
+  assert.equal(tirarMaoFantasma(perfis, 'bia', 'm1'), perfis)
+})
+
+teste('perfil fantasma: lê o salvo e descarta o que não é mão', () => {
+  assert.deepEqual(interpretarPerfisFantasma(null), {})
+  assert.deepEqual(interpretarPerfisFantasma([1, 2]), {})
+  const lido = interpretarPerfisFantasma({ ana: [maoDe('m1'), { id: 'x' }, 3], bia: 'nada', caio: [] })
+  assert.deepEqual(Object.keys(lido), ['ana'])
+  assert.deepEqual(lido.ana, [maoDe('m1')])
+})
+
+teste('donos recentes: o último escolhido primeiro, sem repetir, até 4', () => {
+  let recentes: string[] = []
+  for (const id of ['a', 'b', 'c', 'd', 'e', 'b']) recentes = comDonoRecente(recentes, id)
+  assert.deepEqual(recentes, ['b', 'e', 'd', 'c'])
 })
 
 console.log(`Perfil: ${testes} testes ok.`)

@@ -98,8 +98,9 @@
       "celestial": "Celestial"
     },
     "myHand": {
-      "label": "Esta mano es mía",
-      "help": "Actívalo cuando hayas sido tú quien ganó esta mano. Pasa a contar en los logros de tu Perfil: manos ganadas, Yaku, límite, Yaku locales y fan. Viene desactivado para no contar manos de estudio ni las de otros."
+      "label": "¿De quién es la mano?",
+      "none": "Nadie",
+      "help": "Elige quién ganó esta mano. Si fuiste tú, cuenta en los logros de tu Perfil: manos ganadas, Yaku, límite, Yaku locales y fan. Si fue otra persona, la mano se guarda en su ficha (las últimas 100). Empieza en Nadie para no contar manos de estudio."
     },
     "badges": {
       "title": "Logros",
@@ -153,8 +154,8 @@
       "unlocked": "Logro desbloqueado: {{name}}",
       "unlockedMany": "{{count}} logros desbloqueados",
       "yakuHelp": "Gana una mano con {{yaku}}.",
-      "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las marcadas con \"Esta mano es mía\".",
-      "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" al finalizar la mano en las calculadoras de Riichi y Chino.",
+      "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las tuyas en \"¿De quién es la mano?\".",
+      "handsNote": "Cuentan las manos en las que te eliges en \"¿De quién es la mano?\" al finalizar la mano en las calculadoras de Riichi y Chino.",
       "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. El Platino pide solo uno.",
       "hands": {
         "name": "{{count}} manos ganadas",
@@ -1429,6 +1430,7 @@
     "favoriteShort": "Favorito",
     "favorited": "En favoritos",
     "recent": "Jugados recientemente",
+    "recentChosen": "Últimos elegidos",
     "favorites": "Favoritos",
     "all": "Todos",
     "me": "Tú",

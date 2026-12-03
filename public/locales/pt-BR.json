@@ -98,8 +98,9 @@
       "celestial": "Celestial"
     },
     "myHand": {
-      "label": "Essa mão é minha",
-      "help": "Ligue quando foi você quem bateu essa mão. Ela passa a contar nas conquistas do seu Perfil: mãos batidas, Yaku, patamar, Yaku locais e fan. Vem desligado para não contar mãos de estudo nem as dos outros."
+      "label": "De quem é a mão?",
+      "none": "Ninguém",
+      "help": "Escolha quem bateu essa mão. Se foi você, ela conta nas conquistas do seu Perfil: mãos batidas, Yaku, patamar, Yaku locais e fan. Se foi outra pessoa, a mão fica guardada no cadastro dela (as últimas 100). Vem em Ninguém para não contar mãos de estudo."
     },
     "badges": {
       "title": "Conquistas",
@@ -153,8 +154,8 @@
       "unlocked": "Conquista desbloqueada: {{name}}",
       "unlockedMany": "{{count}} conquistas desbloqueadas",
       "yakuHelp": "Ganhe uma mão com {{yaku}}.",
-      "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as marcadas com \"Essa mão é minha\".",
-      "handsNote": "Contam as mãos marcadas com \"Essa mão é minha\" na finalização das calculadoras do Riichi e do Chinês.",
+      "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as suas em \"De quem é a mão?\".",
+      "handsNote": "Contam as mãos em que você é escolhido em \"De quem é a mão?\", na finalização das calculadoras do Riichi e do Chinês.",
       "localYakuNote": "Regras da casa: só saem com o Yaku local ligado nas regras de cálculo. A Platina pede só um deles.",
       "hands": {
         "name": "{{count}} mãos batidas",
@@ -1422,6 +1423,7 @@
     "favoriteShort": "Favoritar",
     "favorited": "Favorito",
     "recent": "Últimos jogados",
+    "recentChosen": "Últimos escolhidos",
     "favorites": "Favoritos",
     "all": "Todos",
     "me": "Você",

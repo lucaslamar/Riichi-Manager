@@ -98,8 +98,9 @@
       "celestial": "Dangiškasis"
     },
     "myHand": {
-      "label": "Ši ranka mano",
-      "help": "Įjunkite, kai šią ranką laimėjote jūs. Tada ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Iš pradžių išjungta, kad nesiskaičiuotų mokomosios ir kitų žmonių rankos."
+      "label": "Kieno ranka?",
+      "none": "Niekas",
+      "help": "Pasirinkite, kas laimėjo šią ranką. Jei jūs, ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Jei kitas žmogus, ranka išsaugoma jo įraše (paskutinės 100). Iš pradžių pasirinkta „Niekas“, kad nesiskaičiuotų mokomosios rankos."
     },
     "badges": {
       "title": "Pasiekimai",
@@ -153,8 +154,8 @@
       "unlocked": "Pasiekimas atrakintas: {{name}}",
       "unlockedMany": "Atrakinta pasiekimų: {{count}}",
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
-      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir pažymėtos „Ši ranka mano“.",
-      "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
+      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir jūsų rankos skiltyje „Kieno ranka?“.",
+      "handsNote": "Skaičiuojamos rankos, kuriose skiltyje „Kieno ranka?“ pasirinkti jūs, baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
       "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Platinai užtenka vieno.",
       "hands": {
         "name": "{{count}} laimėtų rankų",
@@ -1436,6 +1437,7 @@
     "favoriteShort": "Pažymėti",
     "favorited": "Mėgstamas",
     "recent": "Neseniai žaidė",
+    "recentChosen": "Neseniai pasirinkti",
     "favorites": "Mėgstami",
     "all": "Visi",
     "me": "Jūs",

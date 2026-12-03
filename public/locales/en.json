@@ -98,8 +98,9 @@
       "celestial": "Celestial"
     },
     "myHand": {
-      "label": "This hand is mine",
-      "help": "Turn it on when you were the one who won this hand. It then counts toward your Profile achievements: hands won, Yaku, limit hands, local yaku and fan. It starts off so study hands and other people's hands don't count."
+      "label": "Whose hand is it?",
+      "none": "Nobody",
+      "help": "Choose who won this hand. If it was you, it counts toward your Profile achievements: hands won, Yaku, limit hands, local yaku and fan. If it was someone else, the hand is saved on that player (the last 100). It starts on Nobody so study hands don't count."
     },
     "badges": {
       "title": "Achievements",
@@ -153,8 +154,8 @@
       "unlocked": "Achievement unlocked: {{name}}",
       "unlockedMany": "{{count}} achievements unlocked",
       "yakuHelp": "Win a hand with {{yaku}}.",
-      "yakuNote": "Counts hands built in the calculator during a match and hands marked \"This hand is mine\".",
-      "handsNote": "Counts the hands marked \"This hand is mine\" when finishing a hand in the Riichi and Chinese calculators.",
+      "yakuNote": "Counts hands built in the calculator during a match and your hands in \"Whose hand is it?\".",
+      "handsNote": "Counts the hands where you are chosen in \"Whose hand is it?\" when finishing a hand in the Riichi and Chinese calculators.",
       "localYakuNote": "House rules: they only unlock with the local yaku turned on in the scoring rules. Platinum needs only one of them.",
       "hands": {
         "name": "{{count}} hands won",
@@ -1422,6 +1423,7 @@
     "favoriteShort": "Favorite",
     "favorited": "Favorited",
     "recent": "Recently played",
+    "recentChosen": "Recently chosen",
     "favorites": "Favorites",
     "all": "All",
     "me": "You",

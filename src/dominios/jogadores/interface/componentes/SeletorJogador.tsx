@@ -30,6 +30,8 @@ interface PropsSeletorJogador {
   soEscolher?: boolean
   /** Texto da lista vazia, no lugar do que manda criar acima. */
   textoVazio?: string
+  /** Quem vem depois de você no topo, no lugar das 4 últimas pessoas que jogaram (ex.: os donos de mão da calculadora). */
+  idsRecentes?: readonly string[]
 }
 
 /**
@@ -49,6 +51,7 @@ export default function SeletorJogador({
   rotuloEscolhido,
   soEscolher = false,
   textoVazio,
+  idsRecentes,
 }: PropsSeletorJogador) {
   const { t, idioma } = useI18n()
   const { jogadores, adicionar, favoritar } = useJogadores()
@@ -87,12 +90,13 @@ export default function SeletorJogador({
   )
 
   const ativos = useMemo(() => jogadores.filter((jogador) => !jogador.arquivado), [jogadores])
-  /** Bloco de cima: você sempre primeiro e as 4 últimas pessoas que jogaram. */
+  /** Bloco de cima: você sempre primeiro e as 4 últimas pessoas que jogaram (ou as `idsRecentes`). */
   const topo = useMemo(() => {
     const eu = ativos.find((jogador) => jogador.id === euId)
-    const ids = jogadoresRecentes(partidas, (id) => id !== euId && ativos.some((jogador) => jogador.id === id), 4)
+    const existe = (id: string) => id !== euId && ativos.some((jogador) => jogador.id === id)
+    const ids = idsRecentes ? idsRecentes.filter(existe).slice(0, 4) : jogadoresRecentes(partidas, existe, 4)
     return [...(eu ? [eu] : []), ...ids.map((id) => ativos.find((jogador) => jogador.id === id)!)]
-  }, [partidas, ativos, euId])
+  }, [partidas, ativos, euId, idsRecentes])
   // Quem já está na mesa, na ordem dos lugares: vira selo no topo.
   const escolhidos = idsEscolhidos
     .map((id) => jogadores.find((jogador) => jogador.id === id))
@@ -240,7 +244,9 @@ export default function SeletorJogador({
           ) : (
             <>
               {/* Sem busca: atalhos antes da lista toda. */}
-              {!busca && topo.length > 0 && grupo(t('players.recent'), topo, 'topo')}
+              {!busca &&
+                topo.length > 0 &&
+                grupo(t(idsRecentes ? 'players.recentChosen' : 'players.recent'), topo, 'topo')}
               {favoritos.length > 0 && grupo(t('players.favorites'), favoritos, 'favoritos')}
               {resto.length > 0 && grupo(busca ? undefined : t('players.all'), resto, 'todos')}
             </>

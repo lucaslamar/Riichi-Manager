@@ -6,6 +6,10 @@
 
 - **Treino**: o Aprender agora tem um cartão para cada modo de treino, do mesmo tamanho do Tutorial, com um "?" que explica por que treinar aquilo. Tem dois modos prontos, e eles não acabam: depois de cada resposta vem outra mão. Em Contar shanten, aparece uma mão de 13 pedras em tamanho grande e você diz quantos shanten ela tem, de Tenpai a 4. Em Esperas, a mão está em tenpai e você marca no teclado de pedras todas as que completam a mão. Só vale se marcar todas e nenhuma a mais. O botão de ajustes no topo escolhe a dificuldade (Fácil, Médio ou Difícil) e as pedras da mão (Todas, Sem honras ou Só man e pin), e cada modo lembra a sua escolha. As mãos saem de uma base pronta e de mãos novas criadas na hora, que ficam guardadas no aparelho para variar sem repetir. Depois de cada resposta, um painel verde ou vermelho aparece embaixo com a resposta certa, as pedras úteis com quantas restam e o botão Próxima. Nas Esperas, o teclado mostra as que você acertou, as que faltaram e as erradas, e o app diz a forma da espera. Cada acerto vale 2 XP por nível de dificuldade, até 150 XP por dia, e cada 10 acertos seguidos dão mais 10 XP. Os outros modos aparecem como "Em breve".
 
+### Alterado
+
+- **De quem é a mão?**: na finalização da calculadora do Riichi e do Chinês, o "Essa mão é minha" virou "De quem é a mão?". Toque no botão e escolha o jogador, com você no topo, os últimos escolhidos ali, os favoritos e todos. A sua mão conta nas conquistas do Perfil, como antes. A mão de outro jogador fica guardada para ele, até 100 mãos por pessoa, para entrar depois nas estatísticas do Ranking. Vem em Ninguém, e tocar de novo em quem está escolhido volta para Ninguém.
+
 ## 8.6.0 - 2026-12-03
 
 ### Adicionado

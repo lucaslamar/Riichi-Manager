@@ -21,7 +21,7 @@ export interface XpDoDia {
 }
 
 /**
- * Mão que a pessoa marcou como "Essa mão é minha" no resultado da calculadora
+ * Mão que a pessoa marcou como sua em "De quem é a mão?" no resultado da calculadora
  * (pedido do usuário em 03/12/2026). Guarda só o que conta para as conquistas.
  */
 export interface MaoMinha {
@@ -150,7 +150,7 @@ function ehConquista(valor: unknown): valor is Conquista {
 
 const ehNumero = (valor: unknown): valor is number => typeof valor === 'number' && Number.isFinite(valor)
 
-function lerMaoMinha(valor: unknown): MaoMinha[] {
+export function lerMaoMinha(valor: unknown): MaoMinha[] {
   const mao = valor as MaoMinha
   if (typeof valor !== 'object' || valor === null || !ehTexto(mao.id) || !ehTexto(mao.data)) return []
   if (mao.modo !== 'riichi' && mao.modo !== 'mcr') return []
