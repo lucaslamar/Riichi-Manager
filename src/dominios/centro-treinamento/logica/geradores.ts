@@ -57,33 +57,55 @@ export function pedrasPermitidas(pedras: PedrasTreino): number[] {
   )
 }
 
-/** A mão só usa pedras que os ajustes deixam (sem honras, ou só man e pin). */
+/** Naipes (0 a 2) que aparecem na mão. */
+function naipesUsados(contagem: number[]): number[] {
+  return [0, 1, 2].filter((naipe) => contagem.slice(naipe * 9, naipe * 9 + 9).some((quantidade) => quantidade > 0))
+}
+
+const temHonra = (contagem: number[]) => contagem.slice(HONRAS).some((quantidade) => quantidade > 0)
+
+/** A mão só usa pedras que os ajustes deixam (sem honras, só man e pin ou um naipe só). */
 export function cabeNasPedras(contagem: number[], pedras: PedrasTreino): boolean {
+  if (pedras === 'umNaipe') return !temHonra(contagem) && naipesUsados(contagem).length === 1
   const permitidas = new Set(pedrasPermitidas(pedras))
   return contagem.every((quantidade, pedra) => quantidade === 0 || permitidas.has(pedra))
 }
 
-/** Naipes da mão pela dificuldade: um naipe só fica mais difícil de ler. */
-function naipesDaMao(
-  aleatorio: Aleatorio,
-  dificuldade: Dificuldade,
-  pedras: PedrasTreino,
-): { naipes: number[]; honras: boolean } {
+/** Naipes e honras de uma mão. */
+interface Estilo {
+  naipes: number[]
+  honras: boolean
+}
+
+/**
+ * Cada mão sorteia o próprio estilo, para nenhuma sair parecida com a anterior
+ * (pedido do usuário em 03/12/2026, no lugar de Fácil, Médio e Difícil): um
+ * naipe só, como o Simples do mjlab, dois naipes ou todos, com ou sem honras.
+ */
+function sortearEstilo(aleatorio: Aleatorio, pedras: PedrasTreino): Estilo {
   const permitidos = naipesPermitidos(pedras)
-  if (dificuldade === 3 && aleatorio() < 0.6) {
-    return { naipes: [sortearDe(aleatorio, permitidos.naipes)], honras: permitidos.honras && aleatorio() < 0.3 }
+  const sorte = aleatorio()
+  if (pedras === 'umNaipe' || sorte < 0.3) {
+    return { naipes: [sortearDe(aleatorio, permitidos.naipes)], honras: permitidos.honras && aleatorio() < 0.35 }
   }
-  if (dificuldade === 2 && permitidos.naipes.length === 3) {
+  if (sorte < 0.6 && permitidos.naipes.length === 3) {
     const fora = sortearAte(aleatorio, 3)
     return { naipes: [0, 1, 2].filter((naipe) => naipe !== fora), honras: permitidos.honras && aleatorio() < 0.5 }
   }
-  return permitidos
+  return { naipes: permitidos.naipes, honras: permitidos.honras && aleatorio() < 0.8 }
+}
+
+/** Pedras (0 a 33) do estilo. */
+function pedrasDoEstilo({ naipes, honras }: Estilo): number[] {
+  return Array.from({ length: TOTAL_TIPOS }, (_, pedra) => pedra).filter((pedra) =>
+    pedra >= HONRAS ? honras : naipes.includes(Math.floor(pedra / 9)),
+  )
 }
 
 /** Mão completa de 14 pedras (4 grupos e um par), em contagem de 34 posições. */
-export function maoCompleta(aleatorio: Aleatorio, dificuldade: Dificuldade, pedras: PedrasTreino = 'todas'): number[] {
+export function maoCompleta(aleatorio: Aleatorio, estilo: Estilo): number[] {
+  const { naipes, honras } = estilo
   for (;;) {
-    const { naipes, honras } = naipesDaMao(aleatorio, dificuldade, pedras)
     const contagem = new Array<number>(TOTAL_TIPOS).fill(0)
     let montou = true
     for (let grupo = 0; grupo < 4 && montou; grupo++) {
@@ -92,16 +114,28 @@ export function maoCompleta(aleatorio: Aleatorio, dificuldade: Dificuldade, pedr
       else for (const pedra of pedras) contagem[pedra]++
     }
     if (!montou) continue
-    const pares = contagem
-      .map((_, pedra) => pedra)
-      .filter(
-        (pedra) =>
-          contagem[pedra] <= 2 && (naipes.includes(Math.floor(pedra / 9)) || (honras && pedra >= HONRAS)),
-      )
+    const pares = pedrasDoEstilo(estilo).filter((pedra) => contagem[pedra] <= 2)
     if (pares.length === 0) continue
     contagem[sortearDe(aleatorio, pares)] += 2
     return contagem
   }
+}
+
+/** Sete pares diferentes (Chiitoitsu completo), quando o estilo tem pedras para isso. */
+function maoDePares(aleatorio: Aleatorio, estilo: Estilo): number[] | null {
+  const pedras = [...pedrasDoEstilo(estilo)]
+  if (pedras.length < 7) return null
+  const contagem = new Array<number>(TOTAL_TIPOS).fill(0)
+  for (let par = 0; par < 7; par++) {
+    const [pedra] = pedras.splice(sortearAte(aleatorio, pedras.length), 1)
+    contagem[pedra] = 2
+  }
+  return contagem
+}
+
+/** Mão completa no estilo: às vezes sete pares, quase sempre 4 grupos e um par. */
+function maoDoEstilo(aleatorio: Aleatorio, estilo: Estilo, chanceDePares: number): number[] {
+  return (aleatorio() < chanceDePares && maoDePares(aleatorio, estilo)) || maoCompleta(aleatorio, estilo)
 }
 
 function tirarPedras(aleatorio: Aleatorio, contagem: number[], quantas: number) {
@@ -146,27 +180,31 @@ export function formaMaisProxima(contagem: number[]): FormaMaisProxima {
   return 'normal'
 }
 
-/** Shanten que cada dificuldade pede (o mesmo do banco de desafios). */
-const SHANTEN_DA_DIFICULDADE: Record<Dificuldade, number[]> = { 1: [0, 1], 2: [1, 2], 3: [2, 3] }
+/** Fácil, médio ou difícil pelo shanten: 0 e 1 fácil, 2 médio, 3 e 4 difícil. Um naipe só sobe um nível. */
+export function dificuldadeDoShanten(shanten: number, contagem: number[]): Dificuldade {
+  const pelaDistancia: Dificuldade = shanten <= 1 ? 1 : shanten === 2 ? 2 : 3
+  const umNaipe = !temHonra(contagem) && naipesUsados(contagem).length === 1
+  return umNaipe ? (Math.min(3, pelaDistancia + 1) as Dificuldade) : pelaDistancia
+}
 
-/** Contar shanten: 13 pedras com 0 a 3 de shanten, conforme a dificuldade. */
-export function gerarShanten(
-  dificuldade: Dificuldade,
-  aleatorio: Aleatorio = Math.random,
-  pedras: PedrasTreino = 'todas',
-): PerguntaShanten {
-  const aceitos = SHANTEN_DA_DIFICULDADE[dificuldade]
-  const permitidas = pedrasPermitidas(pedras)
-  for (;;) {
-    const contagem = maoCompleta(aleatorio, Math.max(1, dificuldade - 1) as Dificuldade, pedras)
-    const trocas = 1 + sortearAte(aleatorio, 4)
+/** Tentativas antes de sortear outro alvo: alguns quase não saem (um naipe só raramente passa de 2-shanten). */
+const TENTATIVAS_POR_ALVO = 300
+
+/** Contar shanten: 13 pedras, com o shanten sorteado de Tenpai a 4 e o estilo da mão também. */
+export function gerarShanten(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaShanten {
+  let alvo = sortearAte(aleatorio, 5)
+  for (let tentativa = 1; ; tentativa++) {
+    if (tentativa % TENTATIVAS_POR_ALVO === 0) alvo = sortearAte(aleatorio, 5)
+    const estilo = sortearEstilo(aleatorio, pedras)
+    const contagem = maoDoEstilo(aleatorio, estilo, 0.15)
+    const trocas = 1 + sortearAte(aleatorio, alvo + 2)
     tirarPedras(aleatorio, contagem, trocas + 1)
-    porPedras(aleatorio, contagem, trocas, permitidas)
+    porPedras(aleatorio, contagem, trocas, pedrasDoEstilo(estilo))
     const shanten = shantenContagem(contagem, 0)
-    if (!aceitos.includes(shanten)) continue
+    if (shanten !== alvo) continue
     return {
       tipo: 'shanten',
-      dificuldade,
+      dificuldade: dificuldadeDoShanten(shanten, contagem),
       mao: contagemEmMpsz(contagem),
       resposta: shanten,
       forma: formaMaisProxima(contagem),
@@ -185,18 +223,32 @@ export function dificuldadeDasEsperas(esperas: number, contagem: number[]): Difi
   return 1
 }
 
-/** Esperas: 13 pedras em tenpai, com 1 a 9 esperas, na dificuldade pedida. */
-export function gerarEsperas(
-  dificuldade: Dificuldade,
-  aleatorio: Aleatorio = Math.random,
-  pedras: PedrasTreino = 'todas',
-): PerguntaEsperas {
-  for (;;) {
-    const contagem = maoCompleta(aleatorio, dificuldade, pedras)
+/** Quantas esperas cada pergunta mira: uma, duas ou três a nove, para variar de verdade. */
+const FAIXAS_DE_ESPERAS: [number, number][] = [
+  [1, 1],
+  [2, 2],
+  [3, 9],
+]
+
+/** Esperas: 13 pedras em tenpai, com 1 a 9 esperas sorteadas e o estilo da mão também. */
+export function gerarEsperas(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaEsperas {
+  const sortearFaixa = () => {
+    const sorte = aleatorio()
+    return FAIXAS_DE_ESPERAS[sorte < 0.25 ? 0 : sorte < 0.6 ? 1 : 2]
+  }
+  let [minimo, maximo] = sortearFaixa()
+  for (let tentativa = 1; ; tentativa++) {
+    if (tentativa % TENTATIVAS_POR_ALVO === 0) [minimo, maximo] = sortearFaixa()
+    const estilo = sortearEstilo(aleatorio, pedras)
+    const contagem = maoDoEstilo(aleatorio, estilo, 0.1)
     tirarPedras(aleatorio, contagem, 1)
     const esperas = pedrasQueCompletam(contagem, 0)
-    if (esperas.length === 0 || esperas.length > 9) continue
-    if (dificuldadeDasEsperas(esperas.length, contagem) !== dificuldade) continue
-    return { tipo: 'esperas', dificuldade, mao: contagemEmMpsz(contagem), resposta: esperas.map(codigoPedra) }
+    if (esperas.length < minimo || esperas.length > maximo) continue
+    return {
+      tipo: 'esperas',
+      dificuldade: dificuldadeDasEsperas(esperas.length, contagem),
+      mao: contagemEmMpsz(contagem),
+      resposta: esperas.map(codigoPedra),
+    }
   }
 }

@@ -382,12 +382,6 @@
     "seeGuide": "ガイドで見る",
     "seeGuideLabel": "ポケットガイドで{{name}}を見る",
     "friend": "友だちに挑戦",
-    "difficulty": {
-      "label": "難易度",
-      "easy": "やさしい",
-      "medium": "ふつう",
-      "hard": "むずかしい"
-    },
     "modes": {
       "shanten": {
         "name": "向聴数を数える",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "トレーニングの設定",
       "title": "設定",
-      "help": "このモードだけに適用され、保存されます。難しいほど正解ごとのXPが増えます。",
+      "help": "このモードだけに適用され、保存されます。手牌はやさしいものから難しいものまで混ざって出題され、難しい手牌ほどXPが多くなります。",
       "tiles": "手牌の牌"
     },
     "tiles": {
       "todas": "すべて",
       "semHonras": "字牌なし",
-      "doisNaipes": "萬子と筒子のみ"
+      "doisNaipes": "萬子と筒子のみ",
+      "umNaipe": "一色のみ"
     },
     "stats": {
       "correct": "{{answered}}問中{{correct}}問正解",

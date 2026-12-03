@@ -65,4 +65,4 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 ## Treino
 
-- **Shanten Training do mjlab** (mjlab.app/en/training/shanten, mostrado pelo usuário em 03/12/2026): a ideia do treino sem fim, em que cada resposta traz outra mão em vez de uma sessão com fim, e dos ajustes de pedras (Normal, No Honor e Two Suit, que viraram Todas, Sem honras e Só man e pin). Ficaram de fora o modo contra o tempo e o placar dos jogadores. Nada de layout, textos ou mãos copiados.
+- **Shanten Training do mjlab** (mjlab.app/en/training/shanten, mostrado pelo usuário em 03/12/2026): a ideia do treino sem fim, em que cada resposta traz outra mão em vez de uma sessão com fim, e dos ajustes de pedras (Normal, No Honor e Two Suit, que viraram Todas, Sem honras e Só man e pin). Do Simples do mjlab, que já mostra mão de um naipe só com várias esperas, veio a mistura sem escolha de dificuldade e a opção Um naipe só (03/12/2026). Ficaram de fora o modo contra o tempo e o placar dos jogadores. Nada de layout, textos ou mãos copiados.

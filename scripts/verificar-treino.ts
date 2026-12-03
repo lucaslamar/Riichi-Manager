@@ -14,6 +14,7 @@ import {
   cabeNasPedras,
   contagemEmMpsz,
   dificuldadeDasEsperas,
+  dificuldadeDoShanten,
   formaMaisProxima,
   gerarEsperas,
   gerarShanten,
@@ -35,12 +36,7 @@ import {
   type ModoComPerguntas,
 } from '../src/dominios/centro-treinamento/logica/sessao'
 import { MODOS_TREINO } from '../src/dominios/centro-treinamento/logica/modos'
-import {
-  DIFICULDADES,
-  PEDRAS_TREINO,
-  type Dificuldade,
-  type MaoBase,
-} from '../src/dominios/centro-treinamento/logica/tipos'
+import { PEDRAS_TREINO, type MaoBase } from '../src/dominios/centro-treinamento/logica/tipos'
 import { aplicarEventoXp, FONTES_XP } from '../src/dominios/gamificacao/logica/xp'
 import { criarPerfil } from '../src/dominios/perfil/logica/perfil'
 
@@ -70,9 +66,9 @@ function teste(nome: string, corpo: () => void) {
 
 teste('mão completa: 14 pedras, nunca mais de 4 iguais, e completa', () => {
   const aleatorio = comSemente(1)
-  for (const dificuldade of DIFICULDADES) {
+  for (const estilo of [{ naipes: [0, 1, 2], honras: true }, { naipes: [1], honras: false }]) {
     for (let vez = 0; vez < 200; vez++) {
-      const contagem = maoCompleta(aleatorio, dificuldade)
+      const contagem = maoCompleta(aleatorio, estilo)
       pedrasValidas(contagemEmMpsz(contagem), 14)
       assert.equal(shantenContagem(contagem, 0), -1)
     }
@@ -84,44 +80,52 @@ teste('notação compacta volta igual pelo parseMao', () => {
   assert.equal(contagemEmMpsz(contagem), '77888m12334s666z')
 })
 
-teste('contar shanten: 13 pedras e shanten da dificuldade (0–1, 1–2, 2–3)', () => {
-  const faixas: Record<Dificuldade, number[]> = { 1: [0, 1], 2: [1, 2], 3: [2, 3] }
+teste('contar shanten: 13 pedras, misturadas de Tenpai a 4-shanten, com a dificuldade da própria mão', () => {
   const aleatorio = comSemente(2)
-  for (const dificuldade of DIFICULDADES) {
-    for (let vez = 0; vez < 150; vez++) {
-      const pergunta = gerarShanten(dificuldade, aleatorio)
-      pedrasValidas(pergunta.mao, 13)
-      const contagem = contarPedras(parseMao(pergunta.mao))
-      assert.equal(pergunta.resposta, shantenContagem(contagem, 0))
-      assert.ok(faixas[dificuldade].includes(pergunta.resposta))
-      assert.equal(pergunta.dificuldade, dificuldade)
-    }
+  const vistos = new Set<number>()
+  const naipes = new Set<number>()
+  for (let vez = 0; vez < 300; vez++) {
+    const pergunta = gerarShanten(aleatorio)
+    pedrasValidas(pergunta.mao, 13)
+    const contagem = contarPedras(parseMao(pergunta.mao))
+    assert.equal(pergunta.resposta, shantenContagem(contagem, 0))
+    assert.equal(pergunta.dificuldade, dificuldadeDoShanten(pergunta.resposta, contagem))
+    vistos.add(pergunta.resposta)
+    naipes.add(new Set(pergunta.mao.replace(/\d/g, '')).size)
   }
+  assert.deepEqual([...vistos].sort(), [0, 1, 2, 3, 4], 'todos os shanten aparecem')
+  assert.ok(naipes.has(1) && naipes.size >= 3, 'mãos de um naipe só e de vários')
+})
+
+teste('dificuldade do shanten: 0 e 1 fácil, 2 médio, 3 e 4 difícil, um naipe sobe um nível', () => {
+  const mistura = contarPedras(parseMao('123m456p789s1123z'))
+  assert.equal(dificuldadeDoShanten(0, mistura), 1)
+  assert.equal(dificuldadeDoShanten(2, mistura), 2)
+  assert.equal(dificuldadeDoShanten(4, mistura), 3)
+  assert.equal(dificuldadeDoShanten(1, contarPedras(parseMao('1112345678999p'))), 2)
 })
 
 teste('mesma semente, mesmas perguntas', () => {
-  assert.deepEqual(gerarShanten(2, comSemente(7)), gerarShanten(2, comSemente(7)))
+  assert.deepEqual(gerarShanten(comSemente(7)), gerarShanten(comSemente(7)))
 })
 
-teste('pedras dos ajustes: sem honras e só man e pin, nos dois modos e nas três dificuldades', () => {
+teste('pedras dos ajustes: sem honras, só man e pin e um naipe só, nos dois modos', () => {
   const aleatorio = comSemente(11)
   for (const pedras of PEDRAS_TREINO) {
-    for (const dificuldade of DIFICULDADES) {
-      for (let vez = 0; vez < 60; vez++) {
-        for (const pergunta of [gerarShanten(dificuldade, aleatorio, pedras), gerarEsperas(dificuldade, aleatorio, pedras)]) {
-          pedrasValidas(pergunta.mao, 13)
-          const contagem = contarPedras(parseMao(pergunta.mao))
-          assert.ok(cabeNasPedras(contagem, pedras), `${pergunta.mao} não cabe em ${pedras}`)
-          if (pedras !== 'todas') assert.ok(!pergunta.mao.includes('z'), `${pergunta.mao} tem honra`)
-          if (pedras === 'doisNaipes') assert.ok(!pergunta.mao.includes('s'), `${pergunta.mao} tem sou`)
-        }
+    for (let vez = 0; vez < 120; vez++) {
+      for (const pergunta of [gerarShanten(aleatorio, pedras), gerarEsperas(aleatorio, pedras)]) {
+        pedrasValidas(pergunta.mao, 13)
+        const contagem = contarPedras(parseMao(pergunta.mao))
+        assert.ok(cabeNasPedras(contagem, pedras), `${pergunta.mao} não cabe em ${pedras}`)
+        if (pedras !== 'todas') assert.ok(!pergunta.mao.includes('z'), `${pergunta.mao} tem honra`)
+        if (pedras === 'doisNaipes') assert.ok(!pergunta.mao.includes('s'), `${pergunta.mao} tem sou`)
+        if (pedras === 'umNaipe') assert.match(pergunta.mao, /^\d+[mps]$/, `${pergunta.mao} tem mais de um naipe`)
       }
     }
   }
 })
 
-teste('base: 100 mãos por modo, sem repetir, na dificuldade gravada e com todas as pedras dos ajustes', () => {
-  const faixas: Record<Dificuldade, number[]> = { 1: [0, 1], 2: [1, 2], 3: [2, 3] }
+teste('base: 100 mãos por modo, sem repetir, respostas do motor e todas as pedras dos ajustes', () => {
   for (const modo of ['shanten', 'esperas'] as ModoComPerguntas[]) {
     const base = BASE[modo] as MaoBase[]
     assert.equal(base.length, 100)
@@ -130,20 +134,21 @@ teste('base: 100 mãos por modo, sem repetir, na dificuldade gravada e com todas
       pedrasValidas(item.mao, 13)
       const pergunta = perguntaDaMao(modo, item)
       const contagem = contarPedras(parseMao(item.mao))
-      if (pergunta.tipo === 'shanten') assert.ok(faixas[item.dificuldade].includes(pergunta.resposta), item.mao)
-      else assert.equal(dificuldadeDasEsperas(pergunta.resposta.length, contagem), item.dificuldade, item.mao)
+      if (pergunta.tipo === 'shanten') assert.ok(pergunta.resposta >= 0 && pergunta.resposta <= 4, item.mao)
+      else {
+        assert.ok(pergunta.resposta.length >= 1, item.mao)
+        assert.equal(pergunta.dificuldade, dificuldadeDasEsperas(pergunta.resposta.length, contagem), item.mao)
+      }
     }
     for (const pedras of PEDRAS_TREINO) {
-      for (const dificuldade of DIFICULDADES) {
-        assert.ok(base.some((item) => servePara(item, { dificuldade, pedras })), `${modo} sem mão ${dificuldade}/${pedras}`)
-      }
+      assert.ok(base.filter((item) => servePara(item, { pedras })).length >= 10, `${modo} com poucas mãos em ${pedras}`)
     }
   }
 })
 
 teste('próxima pergunta: mistura base e mãos novas, sem repetir as recentes, e só guarda a mão que não existia', () => {
   const aleatorio = comSemente(13)
-  const ajustes = { dificuldade: 1 as Dificuldade, pedras: 'todas' as const }
+  const ajustes = { pedras: 'todas' as const }
   let salvas: MaoBase[] = []
   const recentes: string[] = []
   let daBase = 0
@@ -151,7 +156,6 @@ teste('próxima pergunta: mistura base e mãos novas, sem repetir as recentes, e
     const conhecidas = [...(BASE.shanten as MaoBase[]), ...salvas]
     const { pergunta, nova } = proximaPergunta('shanten', ajustes, conhecidas, new Set(recentes.slice(-50)), aleatorio)
     assert.ok(!recentes.slice(-50).includes(pergunta.mao), 'repetiu uma mão recente')
-    assert.equal(pergunta.dificuldade, 1)
     if (nova) {
       assert.ok(!conhecidas.some(({ mao }) => mao === nova.mao), 'guardou uma mão que já existia')
       salvas = guardarMao(salvas, nova)
@@ -163,10 +167,10 @@ teste('próxima pergunta: mistura base e mãos novas, sem repetir as recentes, e
 
 teste('mãos salvas: no máximo 500 por modo, sai a mais antiga', () => {
   let salvas: MaoBase[] = []
-  for (let numero = 0; numero < LIMITE_MAOS_SALVAS + 20; numero++) salvas = guardarMao(salvas, { mao: `m${numero}`, dificuldade: 1 })
+  for (let numero = 0; numero < LIMITE_MAOS_SALVAS + 20; numero++) salvas = guardarMao(salvas, { mao: `m${numero}` })
   assert.equal(salvas.length, LIMITE_MAOS_SALVAS)
   assert.equal(salvas[0].mao, 'm20')
-  assert.equal(guardarMao(salvas, { mao: 'm30', dificuldade: 1 }).length, LIMITE_MAOS_SALVAS, 'a mesma mão não entra duas vezes')
+  assert.equal(guardarMao(salvas, { mao: 'm30' }).length, LIMITE_MAOS_SALVAS, 'a mesma mão não entra duas vezes')
 })
 
 teste('forma mais perto: padrão, Chiitoitsu e Kokushi (inclui no shanten)', () => {
@@ -177,7 +181,7 @@ teste('forma mais perto: padrão, Chiitoitsu e Kokushi (inclui no shanten)', () 
 })
 
 teste('correção do shanten e pedras úteis com quantas restam', () => {
-  const pergunta = gerarShanten(1, comSemente(4))
+  const pergunta = gerarShanten(comSemente(4))
   assert.equal(acertou(pergunta, pergunta.resposta), true)
   assert.equal(acertou(pergunta, pergunta.resposta + 1), false)
   // Tenpai na espera de 1m, 4m e 5z (motor.py): as pedras úteis são as esperas.
@@ -186,20 +190,21 @@ teste('correção do shanten e pedras úteis com quantas restam', () => {
   assert.deepEqual(uteis.map(({ restantes }) => restantes), [1, 4, 2])
 })
 
-teste('esperas: 13 pedras em tenpai, de 1 a 9 esperas, na dificuldade pedida', () => {
+teste('esperas: 13 pedras em tenpai, misturando 1, 2 e 3 a 9 esperas', () => {
   const aleatorio = comSemente(5)
-  for (const dificuldade of DIFICULDADES) {
-    for (let vez = 0; vez < 150; vez++) {
-      const pergunta = gerarEsperas(dificuldade, aleatorio)
-      pedrasValidas(pergunta.mao, 13)
-      const contagem = contarPedras(parseMao(pergunta.mao))
-      assert.equal(shantenContagem(contagem, 0), 0)
-      const esperas = pedrasQueCompletam(contagem, 0)
-      assert.deepEqual(pergunta.resposta, esperas.map(codigoPedra))
-      assert.ok(esperas.length >= 1 && esperas.length <= 9)
-      assert.equal(dificuldadeDasEsperas(esperas.length, contagem), dificuldade)
-    }
+  const faixas = new Set<number>()
+  for (let vez = 0; vez < 300; vez++) {
+    const pergunta = gerarEsperas(aleatorio)
+    pedrasValidas(pergunta.mao, 13)
+    const contagem = contarPedras(parseMao(pergunta.mao))
+    assert.equal(shantenContagem(contagem, 0), 0)
+    const esperas = pedrasQueCompletam(contagem, 0)
+    assert.deepEqual(pergunta.resposta, esperas.map(codigoPedra))
+    assert.ok(esperas.length >= 1 && esperas.length <= 9)
+    assert.equal(pergunta.dificuldade, dificuldadeDasEsperas(esperas.length, contagem))
+    faixas.add(Math.min(3, esperas.length))
   }
+  assert.deepEqual([...faixas].sort(), [1, 2, 3], 'uma, duas e três ou mais esperas aparecem')
 })
 
 teste('esperas: só o conjunto exato está certo, em qualquer ordem', () => {

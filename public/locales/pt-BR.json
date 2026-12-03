@@ -382,12 +382,6 @@
     "seeGuide": "Ver no Guia",
     "seeGuideLabel": "Ver {{name}} no Guia de bolso",
     "friend": "Desafiar um amigo",
-    "difficulty": {
-      "label": "Dificuldade",
-      "easy": "Fácil",
-      "medium": "Médio",
-      "hard": "Difícil"
-    },
     "modes": {
       "shanten": {
         "name": "Contar shanten",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "Ajustes do treino",
       "title": "Ajustes",
-      "help": "Valem só para este modo e ficam salvos. Quanto mais difícil, mais XP por acerto.",
+      "help": "Valem só para este modo e ficam salvos. As mãos vêm misturadas, das simples às difíceis, e as difíceis valem mais XP.",
       "tiles": "Pedras da mão"
     },
     "tiles": {
       "todas": "Todas",
       "semHonras": "Sem honras",
-      "doisNaipes": "Só man e pin"
+      "doisNaipes": "Só man e pin",
+      "umNaipe": "Um naipe só"
     },
     "stats": {
       "correct": "{{correct}} de {{answered}} certas",

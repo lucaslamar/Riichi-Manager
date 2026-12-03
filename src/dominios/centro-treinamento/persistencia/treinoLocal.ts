@@ -1,11 +1,5 @@
 import type { ModoComPerguntas } from '../logica/sessao'
-import {
-  AJUSTES_PADRAO,
-  DIFICULDADES,
-  PEDRAS_TREINO,
-  type AjustesTreino,
-  type MaoBase,
-} from '../logica/tipos'
+import { AJUSTES_PADRAO, PEDRAS_TREINO, type AjustesTreino, type MaoBase } from '../logica/tipos'
 
 /**
  * O Treino guarda no aparelho os ajustes de cada modo e as mãos geradas que
@@ -34,15 +28,12 @@ function gravar<T>(chave: string, modo: ModoComPerguntas, valor: T) {
   }
 }
 
-const ehMaoBase = (item: unknown): item is MaoBase =>
-  typeof (item as MaoBase)?.mao === 'string' && DIFICULDADES.includes((item as MaoBase).dificuldade)
+// As salvas antes de 03/12/2026 têm também a dificuldade, que hoje sai da própria mão.
+const ehMaoBase = (item: unknown): item is MaoBase => typeof (item as MaoBase)?.mao === 'string'
 
 export function lerAjustesTreino(modo: ModoComPerguntas): AjustesTreino {
-  const { dificuldade, pedras } = ler<Partial<AjustesTreino>>(CHAVE_AJUSTES_TREINO)[modo] ?? {}
-  return {
-    dificuldade: dificuldade && DIFICULDADES.includes(dificuldade) ? dificuldade : AJUSTES_PADRAO.dificuldade,
-    pedras: pedras && PEDRAS_TREINO.includes(pedras) ? pedras : AJUSTES_PADRAO.pedras,
-  }
+  const { pedras } = ler<Partial<AjustesTreino>>(CHAVE_AJUSTES_TREINO)[modo] ?? {}
+  return { pedras: pedras && PEDRAS_TREINO.includes(pedras) ? pedras : AJUSTES_PADRAO.pedras }
 }
 
 export function salvarAjustesTreino(modo: ModoComPerguntas, ajustes: AjustesTreino) {

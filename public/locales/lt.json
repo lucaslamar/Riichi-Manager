@@ -382,12 +382,6 @@
     "seeGuide": "Žiūrėti gide",
     "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
     "friend": "Mesti iššūkį draugui",
-    "difficulty": {
-      "label": "Sunkumas",
-      "easy": "Lengva",
-      "medium": "Vidutinė",
-      "hard": "Sunki"
-    },
     "modes": {
       "shanten": {
         "name": "Skaičiuokite shanten",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "Treniruotės nustatymai",
       "title": "Nustatymai",
-      "help": "Galioja tik šiam režimui ir išsaugomi. Kuo sunkiau, tuo daugiau XP už teisingą atsakymą.",
+      "help": "Galioja tik šiam režimui ir išsaugomi. Rankos maišomos nuo paprastų iki sunkių, o už sunkias gaunate daugiau XP.",
       "tiles": "Rankos akmenys"
     },
     "tiles": {
       "todas": "Visi",
       "semHonras": "Be garbės akmenų",
-      "doisNaipes": "Tik man ir pin"
+      "doisNaipes": "Tik man ir pin",
+      "umNaipe": "Tik viena spalva"
     },
     "stats": {
       "correct": "{{correct}} iš {{answered}} teisingai",

@@ -382,12 +382,6 @@
     "seeGuide": "在指南中查看",
     "seeGuideLabel": "在口袋指南中查看{{name}}",
     "friend": "挑战好友",
-    "difficulty": {
-      "label": "难度",
-      "easy": "简单",
-      "medium": "中等",
-      "hard": "困难"
-    },
     "modes": {
       "shanten": {
         "name": "数向听",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "训练设置",
       "title": "设置",
-      "help": "只对这个模式生效并会保存。越难，每答对一题获得的 XP 越多。",
+      "help": "只对这个模式生效并会保存。手牌会从简单到困难混合出现，越难的手牌 XP 越多。",
       "tiles": "手牌的牌"
     },
     "tiles": {
       "todas": "全部",
       "semHonras": "没有字牌",
-      "doisNaipes": "只有万子和筒子"
+      "doisNaipes": "只有万子和筒子",
+      "umNaipe": "只有一种花色"
     },
     "stats": {
       "correct": "{{answered}} 题答对 {{correct}} 题",

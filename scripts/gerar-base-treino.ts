@@ -1,7 +1,8 @@
 /**
  * Gera a base do Treino: 100 mãos por modo, prontas no app para a primeira
- * pergunta sair na hora. Mistura as dificuldades e as pedras (todas, sem honras,
- * só man e pin), sem repetir mão. A resposta não fica na base: o app calcula
+ * pergunta sair na hora. Cada mão sorteia o próprio estilo (um naipe, dois ou
+ * todos, com ou sem honras) e passa pelas pedras dos ajustes (todas, sem honras,
+ * só man e pin, um naipe só), sem repetir mão. A resposta não fica na base: o app calcula
  * pelo motor do analisador.
  *
  * Uso: npm run gerar:base-treino
@@ -9,10 +10,10 @@
 import { writeFileSync } from 'node:fs'
 import { gerarEsperas, gerarShanten, type Aleatorio } from '../src/dominios/centro-treinamento/logica/geradores'
 import type { ModoComPerguntas } from '../src/dominios/centro-treinamento/logica/sessao'
-import { DIFICULDADES, type MaoBase, type PedrasTreino } from '../src/dominios/centro-treinamento/logica/tipos'
+import type { MaoBase, PedrasTreino } from '../src/dominios/centro-treinamento/logica/tipos'
 
 const MAOS_POR_MODO = 100
-const PEDRAS_EM_RODIZIO: PedrasTreino[] = ['todas', 'todas', 'semHonras', 'doisNaipes']
+const PEDRAS_EM_RODIZIO: PedrasTreino[] = ['todas', 'todas', 'semHonras', 'doisNaipes', 'umNaipe']
 
 function comSemente(semente: number): Aleatorio {
   let estado = semente
@@ -30,12 +31,11 @@ function baseDoModo(modo: ModoComPerguntas, aleatorio: Aleatorio): MaoBase[] {
   const base: MaoBase[] = []
   const maos = new Set<string>()
   while (base.length < MAOS_POR_MODO) {
-    const dificuldade = DIFICULDADES[base.length % DIFICULDADES.length]
-    const pedras = PEDRAS_EM_RODIZIO[Math.floor(base.length / DIFICULDADES.length) % PEDRAS_EM_RODIZIO.length]
-    const { mao } = GERADORES[modo](dificuldade, aleatorio, pedras)
+    const pedras = PEDRAS_EM_RODIZIO[base.length % PEDRAS_EM_RODIZIO.length]
+    const { mao } = GERADORES[modo](aleatorio, pedras)
     if (maos.has(mao)) continue
     maos.add(mao)
-    base.push({ mao, dificuldade })
+    base.push({ mao })
   }
   return base
 }

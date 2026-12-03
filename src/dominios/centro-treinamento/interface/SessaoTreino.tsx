@@ -38,7 +38,7 @@ function paiDeRolagem(elemento: HTMLElement): HTMLElement {
 
 /**
  * Tela de um modo do Treino, sem fim: a mão, o jeito de responder e a correção,
- * e depois outra mão. A engrenagem do cabeçalho abre a dificuldade e as pedras.
+ * e depois outra mão. Os ajustes do cabeçalho escolhem as pedras da mão.
  */
 export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair: () => void }) {
   const { t } = useI18n()

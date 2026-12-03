@@ -382,12 +382,6 @@
     "seeGuide": "가이드에서 보기",
     "seeGuideLabel": "포켓 가이드에서 {{name}} 보기",
     "friend": "친구에게 도전",
-    "difficulty": {
-      "label": "난이도",
-      "easy": "쉬움",
-      "medium": "보통",
-      "hard": "어려움"
-    },
     "modes": {
       "shanten": {
         "name": "향청수 세기",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "훈련 설정",
       "title": "설정",
-      "help": "이 모드에만 적용되며 저장됩니다. 어려울수록 정답당 XP가 많아집니다.",
+      "help": "이 모드에만 적용되며 저장됩니다. 손패는 쉬운 것부터 어려운 것까지 섞여서 나오고, 어려운 손패일수록 XP가 많습니다.",
       "tiles": "손패의 패"
     },
     "tiles": {
       "todas": "전체",
       "semHonras": "자패 없음",
-      "doisNaipes": "만수와 통수만"
+      "doisNaipes": "만수와 통수만",
+      "umNaipe": "한 가지 수패만"
     },
     "stats": {
       "correct": "{{answered}}문제 중 {{correct}}문제 정답",

@@ -382,12 +382,6 @@
     "seeGuide": "See in Guide",
     "seeGuideLabel": "See {{name}} in the Pocket Guide",
     "friend": "Challenge a friend",
-    "difficulty": {
-      "label": "Difficulty",
-      "easy": "Easy",
-      "medium": "Medium",
-      "hard": "Hard"
-    },
     "modes": {
       "shanten": {
         "name": "Count shanten",
@@ -455,13 +449,14 @@
     "settings": {
       "button": "Training settings",
       "title": "Settings",
-      "help": "They apply only to this mode and are saved. The harder it is, the more XP per correct answer.",
+      "help": "They apply only to this mode and are saved. Hands come mixed, from simple to hard, and hard ones are worth more XP.",
       "tiles": "Hand tiles"
     },
     "tiles": {
       "todas": "All",
       "semHonras": "No honors",
-      "doisNaipes": "Man and pin only"
+      "doisNaipes": "Man and pin only",
+      "umNaipe": "One suit only"
     },
     "stats": {
       "correct": "{{correct}} of {{answered}} correct",

@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
-import { DIFICULDADES, PEDRAS_TREINO, type AjustesTreino } from '../logica/tipos'
-
-const CHAVE_DIFICULDADE = { 1: 'training.difficulty.easy', 2: 'training.difficulty.medium', 3: 'training.difficulty.hard' }
+import { PEDRAS_TREINO, type AjustesTreino } from '../logica/tipos'
 
 function Opcoes<T extends string | number>({
   rotulo,
@@ -41,7 +39,8 @@ function Opcoes<T extends string | number>({
 
 /**
  * Engrenagem discreta no cabeçalho do modo, como a da Calculadora: abre a
- * dificuldade e as pedras da mão. Trocar vale na hora e traz outra mão.
+ * as pedras da mão. Trocar vale na hora e traz outra mão. Sem dificuldade: as
+ * mãos vêm misturadas (decisão do usuário em 03/12/2026).
  */
 export function BotaoAjustesTreino({
   ajustes,
@@ -73,13 +72,6 @@ export function BotaoAjustesTreino({
           tamanho="pequena"
         >
           <p className="treino-ajuste-ajuda">{t('training.settings.help')}</p>
-          <Opcoes
-            rotulo={t('training.difficulty.label')}
-            opcoes={DIFICULDADES}
-            atual={ajustes.dificuldade}
-            nome={(dificuldade) => t(CHAVE_DIFICULDADE[dificuldade])}
-            aoEscolher={(dificuldade) => aoMudar({ ...ajustes, dificuldade })}
-          />
           <Opcoes
             rotulo={t('training.settings.tiles')}
             opcoes={PEDRAS_TREINO}

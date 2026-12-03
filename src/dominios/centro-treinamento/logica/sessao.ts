@@ -5,21 +5,22 @@ import { shantenContagem } from '@/dominios/analisador-descarte/logica/shanten'
 import { ukeireDe } from '@/dominios/analisador-descarte/logica/ukeire'
 import type { FormaEspera, PedraUkeire } from '@/dominios/analisador-descarte/logica/tipos'
 import { FONTES_XP, type EventoXp } from '@/dominios/gamificacao/logica/xp'
-import { cabeNasPedras, formaMaisProxima, gerarEsperas, gerarShanten, type Aleatorio } from './geradores'
-import type {
-  AjustesTreino,
-  Dificuldade,
-  MaoBase,
-  PedrasTreino,
-  PerguntaTreino,
-  RespostaTreino,
-} from './tipos'
+import {
+  cabeNasPedras,
+  dificuldadeDasEsperas,
+  dificuldadeDoShanten,
+  formaMaisProxima,
+  gerarEsperas,
+  gerarShanten,
+  type Aleatorio,
+} from './geradores'
+import type { AjustesTreino, Dificuldade, MaoBase, PedrasTreino, PerguntaTreino, RespostaTreino } from './tipos'
 
 export type ModoComPerguntas = PerguntaTreino['tipo']
 
 const GERADORES: Record<
   ModoComPerguntas,
-  (dificuldade: Dificuldade, aleatorio: Aleatorio, pedras: PedrasTreino) => PerguntaTreino
+  (aleatorio: Aleatorio, pedras: PedrasTreino) => PerguntaTreino
 > = {
   shanten: gerarShanten,
   esperas: gerarEsperas,
@@ -32,17 +33,21 @@ export const LIMITE_MAOS_SALVAS = 500
 const CHANCE_DA_BASE = 0.5
 
 /** A pergunta de uma mão da base: a resposta sai do motor do analisador, nunca da base. */
-export function perguntaDaMao(modo: ModoComPerguntas, { mao, dificuldade }: MaoBase): PerguntaTreino {
+export function perguntaDaMao(modo: ModoComPerguntas, { mao }: MaoBase): PerguntaTreino {
   const contagem = contar(parseMao(mao))
   if (modo === 'esperas') {
-    return { tipo: 'esperas', dificuldade, mao, resposta: pedrasQueCompletam(contagem, 0).map(codigoPedra) }
+    const esperas = pedrasQueCompletam(contagem, 0)
+    const dificuldade = dificuldadeDasEsperas(esperas.length, contagem)
+    return { tipo: 'esperas', dificuldade, mao, resposta: esperas.map(codigoPedra) }
   }
-  return { tipo: 'shanten', dificuldade, mao, resposta: shantenContagem(contagem, 0), forma: formaMaisProxima(contagem) }
+  const shanten = shantenContagem(contagem, 0)
+  const dificuldade = dificuldadeDoShanten(shanten, contagem)
+  return { tipo: 'shanten', dificuldade, mao, resposta: shanten, forma: formaMaisProxima(contagem) }
 }
 
-/** A mão da base serve para os ajustes: mesma dificuldade e só pedras permitidas. */
-export function servePara({ mao, dificuldade }: MaoBase, ajustes: AjustesTreino): boolean {
-  return dificuldade === ajustes.dificuldade && cabeNasPedras(contar(parseMao(mao)), ajustes.pedras)
+/** A mão da base serve para os ajustes: só pedras permitidas. */
+export function servePara({ mao }: MaoBase, ajustes: AjustesTreino): boolean {
+  return cabeNasPedras(contar(parseMao(mao)), ajustes.pedras)
 }
 
 export interface ProximaPergunta {
@@ -67,12 +72,12 @@ export function proximaPergunta(
   if (candidatas.length > 0 && aleatorio() < CHANCE_DA_BASE) {
     return { pergunta: perguntaDaMao(modo, candidatas[Math.floor(aleatorio() * candidatas.length)]), nova: null }
   }
-  let pergunta = GERADORES[modo](ajustes.dificuldade, aleatorio, ajustes.pedras)
+  let pergunta = GERADORES[modo](aleatorio, ajustes.pedras)
   for (let tentativa = 0; tentativa < 20 && recentes.has(pergunta.mao); tentativa++) {
-    pergunta = GERADORES[modo](ajustes.dificuldade, aleatorio, ajustes.pedras)
+    pergunta = GERADORES[modo](aleatorio, ajustes.pedras)
   }
   const existe = conhecidas.some(({ mao }) => mao === pergunta.mao)
-  return { pergunta, nova: existe ? null : { mao: pergunta.mao, dificuldade: pergunta.dificuldade } }
+  return { pergunta, nova: existe ? null : { mao: pergunta.mao } }
 }
 
 /** Junta a mão nova às salvas, sem passar do limite (sai a mais antiga). */
@@ -104,7 +109,7 @@ export function formaDaEspera(mao: string): FormaEspera | null {
 }
 
 /**
- * XP do Treino (spec centro-treinamento.md, Goal 5): 2 × dificuldade por acerto,
+ * XP do Treino (spec centro-treinamento.md, Goal 5): 2 × dificuldade da mão por acerto,
  * com o limite diário da fonte, e +10 a cada 10 acertos seguidos (decisão do
  * usuário em 03/12/2026, no lugar do 10 de 10 da sessão). A chave junta o id da
  * abertura do modo e o número da resposta, para cada acerto contar uma vez só.
