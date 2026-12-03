@@ -102,12 +102,12 @@ export default function App() {
   const sorteadorDoSimples =
     simplesAberto && (tela === 'sorteadorVentos' || tela === 'calculadoraRapida')
 
-  // Deslizar segue a ordem da barra inferior; o Centerpiece trata o próprio gesto
+  // Deslizar segue a ordem do menu (barra e, depois, Mais); o Centerpiece trata o próprio gesto
   // (Pointer Events, com a tela acompanhando). Dedo para a esquerda vai para a
   // tela seguinte e para a direita volta para a anterior. Os gestos da
   // Calculadora de Mão ficam na própria página (a finalização tem um caso a mais).
-  // Carrossel infinito: depois da última tela (Configurações) vem a folha de
-  // Idioma e, dela, a Calculadora de novo.
+  // Carrossel infinito: depois da última tela (Configurações) volta ao Perfil e,
+  // do Perfil para trás, vai às Configurações.
   const { modo, isChines } = useModoJogo()
   const { itens: itensNavegacao, ordem: ordemTelas } = navegacaoDoModo(modo)
   // Trocar de modo numa tela que não existe no outro: a Calculadora de Mão troca
@@ -118,7 +118,8 @@ export default function App() {
   }, [modo, tela, guia, navegar])
 
   const indiceTela = ordemTelas.indexOf(tela)
-  const telaAnterior = indiceTela > 0 ? ordemTelas[indiceTela - 1] : undefined
+  const telaAnterior =
+    indiceTela >= 0 ? (ordemTelas[indiceTela - 1] ?? ordemTelas[ordemTelas.length - 1]) : undefined
   const proximaTela =
     indiceTela >= 0 ? (ordemTelas[indiceTela + 1] ?? ordemTelas[0]) : undefined
 
@@ -188,12 +189,14 @@ export default function App() {
           <CalculadoraMaoChinesa
             visivel={tela === 'calculadora'}
             aoIrParaProximaTela={proximaTela && (() => irPara(proximaTela))}
+            aoIrParaTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
             entradaFixa={entradaDoSimples ?? undefined}
             aoVoltar={entradaDoSimples ? voltarAoSimples : undefined}
           />
         )}
         <PaginaCalculadoraMao
           aoIrParaProximaTela={() => navegar('calculadoraRapida')}
+          aoIrParaTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}
           visivel={tela === 'calculadora' && !isChines}
           entradaFixa={entradaDoSimples ?? undefined}
           aoVoltar={entradaDoSimples ? voltarAoSimples : undefined}

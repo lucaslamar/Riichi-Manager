@@ -33,7 +33,7 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 ## Desktop
 
-- Marcar no menu lateral o subitem aberto (hoje marca só Mesa partida ou Ranking).
+- Marcar no menu lateral o subitem aberto (hoje marca só Partida ou Ranking).
 - Proposta aguardando aprovação: lista de presença em duas áreas no iPad deitado e PC (nomes de um lado, contagem e Sortear do outro).
 - Han e Fu em monitor grande: o limite de 1360px de 29/11/2026 foi conferido só na Calculadora de Mão.
 - Conferir num iPad de verdade (Safari, teclado do sistema, Split View).

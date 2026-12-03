@@ -29,7 +29,7 @@
     "handCalculatorShort": "Calculadora",
     "windDrawShort": "Sorteador",
     "centerpiece": "Centerpiece",
-    "matches": "Mesa partida",
+    "matches": "Partida",
     "matchesShort": "Partida",
     "ranking": "Ranking",
     "more": "Mais",
@@ -1809,7 +1809,7 @@
     "and": "e",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} de {{name}}",
-    "river": "{{name}} descartou: {{tiles}}.",
+    "river": "{{name}} descartou: {{tiles}}.",
     "redDragon": "dragão vermelho"
   },
   "tournament": {
@@ -2611,7 +2611,7 @@
     "dora": "Indicador de dora: {{tiles}}",
     "uradora": "Indicador de Ura-dora: {{tiles}}",
     "red": "vermelho",
-    "noHand": "Nenhuma mão nesta tela.",
+    "noHand": "Nenhuma mão nesta tela.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4002,7 +4002,7 @@
     "priority": "Prioridade",
     "speed": "Velocidade",
     "value": "Valor",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Descartes",
     "you": "Você",
     "shimocha": "Shimocha",
@@ -4011,7 +4011,7 @@
     "add": "Adicionar",
     "addFor": "Adicionar descarte de {{jogador}}",
     "addTile": "Adicionar {{tile}}",
-    "removeTile": "Tirar {{tile}}",
+    "removeTile": "Tirar {{tile}}",
     "ownDiscardsHint": "Os seus descartes vêm da calculadora e não entram na Mesa (geral). Toque numa pedra para anular o descarte, ou na lixeira para limpar todos.",
     "tiles": "{{count}} pedras",
     "options": "Descartes sugeridos",

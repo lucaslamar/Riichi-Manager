@@ -48,6 +48,7 @@ const CHAMADAS: { tipo: TipoChamada; acao: Meld['tipo']; chave: string }[] = [
 export default function CalculadoraMaoChinesa({
   visivel,
   aoIrParaProximaTela,
+  aoIrParaTelaAnterior,
   condicoesIniciais,
   entradaInicial,
   titulo,
@@ -57,6 +58,8 @@ export default function CalculadoraMaoChinesa({
 }: {
   visivel: boolean
   aoIrParaProximaTela?: () => void
+  /** Tela anterior na ordem do menu (Aprender). */
+  aoIrParaTelaAnterior?: () => void
   /** Aberta pelo Placar: batida e ventos já vêm da mesa. */
   condicoesIniciais?: Partial<CondicoesMcr>
   entradaInicial?: 'pedras' | 'notacao'
@@ -144,14 +147,15 @@ export default function CalculadoraMaoChinesa({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entradaFixa])
 
-  // Mesmos gestos da japonesa: direita volta da finalização ou alterna o MPSZ, esquerda vai para a próxima tela.
+  // Mesmos gestos da japonesa: direita volta da finalização ou para a tela anterior,
+  // esquerda vai para a próxima tela. O MPSZ abre só pelo botão.
   useDeslizeHorizontal({
     ativo: visivel,
     aoDeslizarDireita: calc.finalizando
       ? calc.voltarParaMontagem
       : entradaFixa
         ? aoVoltar
-        : () => (entradaNotacao ? setEntradaNotacao(false) : abrirNotacao()),
+        : aoIrParaTelaAnterior,
     aoDeslizarEsquerda: entradaFixa ? aoVoltar : aoIrParaProximaTela,
   })
 

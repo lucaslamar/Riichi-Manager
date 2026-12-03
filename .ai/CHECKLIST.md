@@ -38,4 +38,5 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 
 - `npm run test:analisador`: a mão do brief (6m 99m 444p 577p 45s 666s, 1-shanten, descarta 6m), mão completa sem recomendação, Chiitoitsu, Kokushi, mão aberta sem as duas, as cinco formas de espera e a múltipla, pedras visíveis, furiten, Hon'itsu, Tan'yao, Toitoi aberto com chi, prioridade Valor, 1-shanten e 2-shanten perfeitos e o tempo por análise. Os casos do `motor.py` (passo 01 das specs) lidos por `parseMao`: 699m444577p45666s é 1-shanten e descarta 6m, 11123m456p789s55z espera 1m, 4m e 5z, e 1112345678999p tem 9 esperas.
 - Não regressão da Calculadora de Mão: `npm run test:furiten`, `test:batida`, `test:yakus-locais` e `test:chiitoitsu-quatro`, e no navegador o fluxo completo (Ron/Tsumo, dora, riichi, Finalizar mão). O selo Sai substitui o da Compra quando a recomendada é a própria compra. Com mão completa nada do analisador aparece. Com 13 pedras aparece só a linha de shanten.
+- Pedras no texto: `npm run test:notacao` confere os tokens e as mãos do `quiz-riichi.json`.
 - Ao mexer no ranking, meça o tempo: a primeira análise do dia é a mais lenta (cache vazio).

@@ -1,0 +1,19 @@
+/* Pedra dentro do texto: do tamanho da letra, alinhada ao meio da linha. */
+.texto-pedra {
+  display: inline-block;
+  margin: 0 1px;
+  vertical-align: middle;
+}
+
+.texto-pedra .yaku-tile {
+  --yaku-pedra: 1.1em;
+}
+
+/* Mão embaixo da pergunta: no tamanho das mãos do Guia. */
+.fileira-pedras {
+  margin: 12px 0 16px;
+}
+
+.fileira-pedras .yaku-tile {
+  --yaku-pedra: clamp(26px, 7.6vw, 40px);
+}

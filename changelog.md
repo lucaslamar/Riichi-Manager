@@ -1,5 +1,18 @@
 # Changelog - Riichi Manager
 
+## 8.4.0 - 2026-12-02
+
+### Adicionado
+
+- **Pedras no texto**: base do novo quiz. Os textos podem citar pedras como [3s] e elas aparecem desenhadas no meio da frase, e a mão da pergunta aparece como fileira de pedras. Ainda não há tela usando, chega com o banco de perguntas.
+
+### Alterado
+
+- **MPSZ só pelo botão**: na Calculadora, deslizar o dedo para a direita não abre mais a notação MPSZ. Ela abre só pelo botão MPSZ. Agora o dedo para a direita volta para o Aprender (e dele para o Perfil), como nas outras telas. Na finalização ele continua voltando para a edição da mão, e o dedo para a esquerda segue para a próxima tela.
+- **Deslizar segue o menu inteiro**: depois da Partida vêm Ranking, Centerpiece, Sorteador de Ventos e Configurações, e só então volta ao Perfil. Para trás também dá a volta: do Perfil, o dedo para a direita leva às Configurações. Antes, da Partida o deslize voltava direto ao Perfil.
+- **Perfil no Mais**: o Perfil agora aparece também no menu Mais.
+- **"Partida" no menu**: o item "Mesa partida" passou a se chamar só "Partida".
+
 ## 8.3.0 - 2026-12-02
 
 ### Alterado

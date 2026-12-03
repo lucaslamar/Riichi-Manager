@@ -120,6 +120,11 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - No Riichi é liso, só a cor da pedra: sem moldura nem linha interna, em qualquer cor de pedra.
 - No Chinês o desenho mistura as cores da arte: verde com vermelho, e verde com rosa nas pretas do tema escuro. A versão de uma cor só foi testada e o usuário preferiu esta (22/11/2026).
 
+## Pedras no texto (8.4.0)
+
+- Pedra dentro do texto: a de face branca do Guia, com 1,1em de largura (acompanha a letra), alinhada ao meio da linha e com 1px de folga de cada lado. O nome acessível é o da pedra, então o leitor de tela lê a frase inteira.
+- Mão embaixo da pergunta: a fileira do Guia, de 26 a 40px por pedra conforme a largura, quebrando linha só entre blocos de naipe.
+
 ## Ilustrações do Aprender
 
 - Desenhadas no app em SVG, em preto e branco como um mangá, com vermelho só no que a pessoa precisa achar (muro morto, indicador, corte, contagem). Nada de imagem de fora.
