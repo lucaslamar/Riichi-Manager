@@ -363,8 +363,7 @@
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
     "quiz": "Viktorina",
     "training": "Treniruotė",
-    "soon": "Netrukus",
-    "trainingHelp": "Pratimai: shanten, laukimai ir kt."
+    "soon": "Netrukus"
   },
   "tileKeyboard": {
     "label": "Akmenėlių klaviatūra",
@@ -388,6 +387,8 @@
     "friendHelp": "Nusiųskite ranką, kad kas nors ją išspręstų.",
     "difficulty": {
       "label": "Sunkumas",
+      "button": "Klausimų sunkumas: {{level}}. Keisti",
+      "help": "Galioja visiems režimams. Kuo sunkiau, tuo daugiau XP už teisingą atsakymą.",
       "easy": "Lengva",
       "medium": "Vidutinė",
       "hard": "Sunki"

@@ -363,8 +363,7 @@
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",
     "quiz": "Quiz",
     "training": "Entrenamiento",
-    "soon": "Próximamente",
-    "trainingHelp": "Ejercicios de shanten, esperas y más."
+    "soon": "Próximamente"
   },
   "tileKeyboard": {
     "label": "Teclado de fichas",
@@ -388,6 +387,8 @@
     "friendHelp": "Envía una mano para que alguien la resuelva.",
     "difficulty": {
       "label": "Dificultad",
+      "button": "Dificultad de las preguntas: {{level}}. Cambiar",
+      "help": "Vale para todos los modos. Cuanto más difícil, más XP por acierto.",
       "easy": "Fácil",
       "medium": "Media",
       "hard": "Difícil"

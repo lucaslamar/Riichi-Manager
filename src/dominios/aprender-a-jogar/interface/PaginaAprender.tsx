@@ -3,7 +3,10 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
-import PaginaTreino from '@/dominios/centro-treinamento/interface/PaginaTreino'
+import { SecaoTreino } from '@/dominios/centro-treinamento/interface/SecaoTreino'
+import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
+import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
+import type { Dificuldade } from '@/dominios/centro-treinamento/logica/tipos'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
 
@@ -17,16 +20,19 @@ interface EntradaHub {
 
 /**
  * Aprender em cartões, no formato do hub da Partida: o Tutorial abre o livro por
- * cima da tela e o Treino abre a trilha de modos no lugar do hub. O Quiz ainda não
- * existe e fica desativado com "Em breve", como o Treino no modo Chinês (o treino é
- * das regras do Riichi).
+ * cima da tela e o Quiz ainda não existe ("Em breve"). No Riichi, os modos do Treino
+ * ficam logo abaixo, e tocar num deles abre a sessão no lugar do hub. No modo Chinês
+ * o Treino é um cartão "Em breve" (o treino é das regras do Riichi).
  */
 export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
   const { t } = useI18n()
   const { isChines } = useModoJogo()
-  const [treinoAberto, setTreinoAberto] = useState(false)
+  const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
+  const [dificuldade, setDificuldade] = useState<Dificuldade>(1)
 
-  if (treinoAberto && !isChines) return <PaginaTreino aoVoltar={() => setTreinoAberto(false)} />
+  if (modoAberto && !isChines) {
+    return <SessaoTreino modo={modoAberto} dificuldade={dificuldade} aoSair={() => setModoAberto(null)} />
+  }
 
   const entradas: EntradaHub[] = [
     {
@@ -37,17 +43,13 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
       aoTocar: aoAbrirTutorial,
     },
     { chave: 'quiz', icone: 'fa-circle-question', titulo: t('learnHub.quiz'), texto: t('learnHub.soon') },
-    {
-      chave: 'treino',
-      icone: 'fa-bullseye',
-      titulo: t('learnHub.training'),
-      texto: isChines ? t('learnHub.soon') : t('learnHub.trainingHelp'),
-      aoTocar: isChines ? undefined : () => setTreinoAberto(true),
-    },
   ]
+  if (isChines) {
+    entradas.push({ chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') })
+  }
 
   return (
-    <section className="ptd-inicio pagina-aprender">
+    <section className={`ptd-inicio pagina-aprender ${isChines ? '' : 'com-treino'}`}>
       <TituloTela titulo={t('menu.learn')} acoes={<BotaoConfiguracoes />} />
       <div className="ptd-cards">
         {entradas.map((entrada) => (
@@ -64,6 +66,9 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
           </button>
         ))}
       </div>
+      {!isChines && (
+        <SecaoTreino dificuldade={dificuldade} aoMudarDificuldade={setDificuldade} aoComecar={setModoAberto} />
+      )}
     </section>
   )
 }

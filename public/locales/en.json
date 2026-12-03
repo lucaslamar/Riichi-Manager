@@ -363,8 +363,7 @@
     "tutorialHelp": "Learn to play from scratch, page by page.",
     "quiz": "Quiz",
     "training": "Training",
-    "soon": "Coming soon",
-    "trainingHelp": "Drills for shanten, waits and more."
+    "soon": "Coming soon"
   },
   "tileKeyboard": {
     "label": "Tile keyboard",
@@ -388,6 +387,8 @@
     "friendHelp": "Send a hand for someone to solve.",
     "difficulty": {
       "label": "Difficulty",
+      "button": "Question difficulty: {{level}}. Change",
+      "help": "Applies to every mode. The harder it is, the more XP per correct answer.",
       "easy": "Easy",
       "medium": "Medium",
       "hard": "Hard"

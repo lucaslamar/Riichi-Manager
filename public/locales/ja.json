@@ -363,8 +363,7 @@
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",
     "quiz": "クイズ",
     "training": "トレーニング",
-    "soon": "近日公開",
-    "trainingHelp": "向聴数や待ちなどの練習。"
+    "soon": "近日公開"
   },
   "tileKeyboard": {
     "label": "牌のキーボード",
@@ -388,6 +387,8 @@
     "friendHelp": "手牌を送って解いてもらおう。",
     "difficulty": {
       "label": "難易度",
+      "button": "問題の難易度：{{level}}。変更",
+      "help": "すべてのモードに適用されます。難しいほど正解ごとのXPが増えます。",
       "easy": "やさしい",
       "medium": "ふつう",
       "hard": "むずかしい"

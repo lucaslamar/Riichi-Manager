@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { FileiraPedras } from '@/compartilhado/interface/TextoComPedras'
-import TituloTela from '@/compartilhado/interface/layout/TituloTela'
-import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
+import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import ModalYakus from '@/dominios/calculadora-mao/interface/modais/yakus/ModalYakus'
 import { MODOS_TREINO, type ModoTreino, type NivelModo } from '../logica/modos'
 import type { ModoComPerguntas } from '../logica/sessao'
 import { DIFICULDADES, type Dificuldade } from '../logica/tipos'
-import { SessaoTreino } from './SessaoTreino'
 import './treino.css'
 
 const CHAVE_NIVEL: Record<NivelModo, string> = {
@@ -31,6 +29,49 @@ function GuiaNaSecao({ secao, aoFechar }: { secao: string; aoFechar: () => void 
     return () => window.clearTimeout(espera)
   }, [secao])
   return <ModalYakus aoFechar={aoFechar} />
+}
+
+/** Botão do nível das perguntas: mostra o atual e abre a escolha numa folha pequena. */
+function BotaoNivel({ dificuldade, aoMudar }: { dificuldade: Dificuldade; aoMudar: (nivel: Dificuldade) => void }) {
+  const { t } = useI18n()
+  const [aberto, setAberto] = useState(false)
+  const atual = t(CHAVE_DIFICULDADE[dificuldade])
+
+  return (
+    <>
+      <button
+        type="button"
+        className="treino-botao-nivel"
+        aria-label={t('training.difficulty.button', { level: atual })}
+        onClick={() => setAberto(true)}
+      >
+        <i className="fas fa-sliders" aria-hidden="true" /> {atual}
+      </button>
+      {aberto && (
+        <Modal titulo={t('training.difficulty.label')} aoFechar={() => setAberto(false)} rotuloFechar={t('actions.close')} tamanho="pequena">
+          <p className="treino-nivel-ajuda">{t('training.difficulty.help')}</p>
+          <div className="treino-niveis" role="radiogroup" aria-label={t('training.difficulty.label')}>
+            {DIFICULDADES.map((opcao) => (
+              <button
+                key={opcao}
+                type="button"
+                role="radio"
+                aria-checked={dificuldade === opcao}
+                className={`treino-nivel ${dificuldade === opcao ? 'ativo' : ''}`}
+                onClick={() => {
+                  aoMudar(opcao)
+                  setAberto(false)
+                }}
+              >
+                <span>{t(CHAVE_DIFICULDADE[opcao])}</span>
+                {dificuldade === opcao && <i className="fas fa-check" aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+        </Modal>
+      )}
+    </>
+  )
 }
 
 function CartaoModo({
@@ -90,76 +131,44 @@ function CartaoModo({
 }
 
 /**
- * Treino (spec centro-treinamento.md, Goal 1): a trilha de modos e a
- * dificuldade das perguntas. Tocar num modo pronto abre uma sessão de 10.
+ * Treino dentro do Aprender (spec centro-treinamento.md, Goal 1): título com o
+ * botão do nível e a trilha de modos. Tocar num modo pronto abre uma sessão de 10.
  */
-export default function PaginaTreino({ aoVoltar }: { aoVoltar: () => void }) {
+export function SecaoTreino({
+  dificuldade,
+  aoMudarDificuldade,
+  aoComecar,
+}: {
+  dificuldade: Dificuldade
+  aoMudarDificuldade: (nivel: Dificuldade) => void
+  aoComecar: (modo: ModoComPerguntas) => void
+}) {
   const { t } = useI18n()
-  const [dificuldade, setDificuldade] = useState<Dificuldade>(1)
-  const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
   const [secaoGuia, setSecaoGuia] = useState<string | null>(null)
-  // Deslizar volta um nível: da sessão para a trilha e da trilha para o hub do Aprender.
-  useVoltarPorDeslize(modoAberto ? () => setModoAberto(null) : aoVoltar)
-
-  if (modoAberto) {
-    return (
-      <SessaoTreino
-        key={`${modoAberto}-${dificuldade}`}
-        modo={modoAberto}
-        dificuldade={dificuldade}
-        aoSair={() => setModoAberto(null)}
-      />
-    )
-  }
 
   return (
-    <section className="ptd-inicio treino">
-      <TituloTela titulo={t('training.title')} aoVoltar={aoVoltar} />
-
-      <div className="treino-dificuldade" role="radiogroup" aria-labelledby="treino-dificuldade-rotulo">
-        <span id="treino-dificuldade-rotulo">{t('training.difficulty.label')}</span>
-        <div className="treino-segmentado">
-          {DIFICULDADES.map((opcao) => (
-            <button
-              key={opcao}
-              type="button"
-              role="radio"
-              aria-checked={dificuldade === opcao}
-              className={dificuldade === opcao ? 'ativo' : ''}
-              onClick={() => setDificuldade(opcao)}
-            >
-              {t(CHAVE_DIFICULDADE[opcao])}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <h2 className="treino-subtitulo">{t('training.path')}</h2>
-      <ol className="treino-modos">
+    <section className="treino-secao" aria-labelledby="treino-secao-titulo">
+      <header className="treino-secao-topo">
+        <h2 id="treino-secao-titulo">{t('training.title')}</h2>
+        <BotaoNivel dificuldade={dificuldade} aoMudar={aoMudarDificuldade} />
+      </header>
+      <ol className="treino-modos" aria-label={t('training.path')}>
         {MODOS_TREINO.map((modo, indice) => (
-          <CartaoModo
-            key={modo.id}
-            modo={modo}
-            numero={indice + 1}
-            aoComecar={setModoAberto}
-            aoVerGuia={setSecaoGuia}
-          />
+          <CartaoModo key={modo.id} modo={modo} numero={indice + 1} aoComecar={aoComecar} aoVerGuia={setSecaoGuia} />
         ))}
-      </ol>
-
-      <div className="treino-modo em-breve">
-        <button type="button" className="treino-modo-abrir treino-amigo" disabled>
-          <i className="fas fa-handshake treino-modo-icone" aria-hidden="true" />
-          <span className="treino-modo-texto">
-            <strong>{t('training.friend')}</strong>
-            <span>{t('training.friendHelp')}</span>
-            <span className="treino-modo-chips">
-              <span className="treino-chip">{t('learnHub.soon')}</span>
+        <li className="treino-modo em-breve">
+          <button type="button" className="treino-modo-abrir treino-amigo" disabled>
+            <i className="fas fa-handshake treino-modo-icone" aria-hidden="true" />
+            <span className="treino-modo-texto">
+              <strong>{t('training.friend')}</strong>
+              <span>{t('training.friendHelp')}</span>
+              <span className="treino-modo-chips">
+                <span className="treino-chip">{t('learnHub.soon')}</span>
+              </span>
             </span>
-          </span>
-        </button>
-      </div>
-
+          </button>
+        </li>
+      </ol>
       {secaoGuia && <GuiaNaSecao secao={secaoGuia} aoFechar={() => setSecaoGuia(null)} />}
     </section>
   )

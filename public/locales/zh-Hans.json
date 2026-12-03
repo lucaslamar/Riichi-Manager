@@ -363,8 +363,7 @@
     "tutorialHelp": "从零开始，一页一页学会打牌。",
     "quiz": "测验",
     "training": "训练",
-    "soon": "即将推出",
-    "trainingHelp": "向听数、听牌等练习。"
+    "soon": "即将推出"
   },
   "tileKeyboard": {
     "label": "牌键盘",
@@ -388,6 +387,8 @@
     "friendHelp": "发一手牌让别人来解。",
     "difficulty": {
       "label": "难度",
+      "button": "题目难度：{{level}}。更改",
+      "help": "适用于所有模式。越难，每答对一题获得的 XP 越多。",
       "easy": "简单",
       "medium": "中等",
       "hard": "困难"
