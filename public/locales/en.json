@@ -99,7 +99,6 @@
     },
     "myHand": {
       "label": "This hand is mine",
-      "why": "Why mark it?",
       "help": "Turn it on when you were the one who won this hand. It then counts toward your Profile achievements: hands won, Yaku, limit hands, local yaku and fan. It starts off so study hands and other people's hands don't count."
     },
     "badges": {

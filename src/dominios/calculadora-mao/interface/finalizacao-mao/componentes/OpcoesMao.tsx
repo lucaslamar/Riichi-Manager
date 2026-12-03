@@ -29,6 +29,7 @@ import { SeletorVentos, ToggleAgari } from './SeletoresMao'
 import { ContadorOpcao } from './ContadorOpcao'
 import type { CodigoPedra } from '../../../logica/tipos'
 import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos-integracao'
+import SecaoMaoMinha from '@/dominios/perfil/interface/SecaoMaoMinha'
 
 interface PropsOpcoesMao {
   estado: EstadoCalculadoraMao
@@ -582,6 +583,15 @@ export default function OpcoesMao({
               <p className="aviso-opcao-indisponivel">{t('sanma.tenhouKitaAviso')}</p>
             )}
           </section>
+
+          {/* Na partida, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
+          {!contextoCenterpiece && (
+            <SecaoMaoMinha
+              className={`grupo-opcoes-mao ${classeEtapa(mostrarCondicoes)}`}
+              minha={estado.maoMinha}
+              aoAlternar={estado.alternarMaoMinha}
+            />
+          )}
         </div>
       </div>
     </div>

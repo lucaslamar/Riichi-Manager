@@ -189,6 +189,7 @@ export default function ResultadoMaoCalculada({
           maoInvalida={resultadoMaoInvalida}
           chomboMangan={estado.configuracao.chomboMangan}
           regras={estado.configuracao}
+          maoMinha={estado.maoMinha}
           descricaoAcessivel={descreverResultado()}
           aoFechar={fecharModalResultado}
           aoUsarMao={resultadoValido ? aoUsarMao : undefined}

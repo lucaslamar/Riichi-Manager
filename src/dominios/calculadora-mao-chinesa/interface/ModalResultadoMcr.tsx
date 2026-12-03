@@ -8,7 +8,7 @@ import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.cs
 import { pedrasDaChamada, type CondicoesMcr, type Flor, type MaoChinesa } from '../logica/montagem'
 import type { FanContado } from '../logica/tipos'
 import { registrarAcao } from '@/dominios/perfil/persistencia/xpLocal'
-import MarcarMaoMinha from '@/dominios/perfil/interface/MarcarMaoMinha'
+import { useRegistrarMaoMinha } from '@/dominios/perfil/interface/useRegistrarMaoMinha'
 import { PedrasChamada } from './MaoChinesaAtual'
 import BotaoCompartilharMao from '@/compartilhado/historia-mao/BotaoCompartilharMao'
 import type { DadosHistoria } from '@/compartilhado/historia-mao/comporHistoria'
@@ -114,6 +114,7 @@ export default function ModalResultadoMcr({
   aoFechar,
   aoNovaMao,
   aoUsarResultado,
+  maoMinha = false,
 }: {
   mao: MaoChinesa
   condicoes: CondicoesMcr
@@ -122,6 +123,8 @@ export default function ModalResultadoMcr({
   aoNovaMao: () => void
   /** Aberta pelo Placar: leva o fan da mão para a mesa, como no Centerpiece do Riichi. */
   aoUsarResultado?: () => void
+  /** "Essa mão é minha" ligado na finalização: a mão entra nas conquistas do Perfil. */
+  maoMinha?: boolean
 }) {
   const { t, numero } = useI18n()
   const idDescricao = useId()
@@ -132,6 +135,11 @@ export default function ModalResultadoMcr({
   useEffect(() => {
     if (!invalida) registrarAcao('mcr-calculadora')
   }, [invalida])
+
+  useRegistrarMaoMinha(JSON.stringify({ mao, condicoes }), maoMinha && !invalida && !aoUsarResultado, () => ({
+    modo: 'mcr',
+    fan: fan.fanTotal,
+  }))
 
   const linhas = linhasDoResultado(fan.fans, fan.flores)
   const [aberta, setAberta] = useState<string | null>(null)
@@ -303,13 +311,6 @@ export default function ModalResultadoMcr({
         <p className="mcr-resultado__total">
           {t('mcr.resultado.fanTotal', { total: numero(fan.fanTotal) })}
         </p>
-      )}
-      {/* Aberta pelo Placar, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
-      {!invalida && !aoUsarResultado && (
-        <MarcarMaoMinha
-          assinatura={JSON.stringify({ mao, condicoes })}
-          resumo={() => ({ modo: 'mcr', fan: fan.fanTotal })}
-        />
       )}
       {fan.batida && fan.flores > 0 && (
         <p className="mcr-resultado__detalhe">

@@ -25,7 +25,7 @@ import { consumirDestaque, destaqueDoYaku } from './destaqueYaku'
 import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos-integracao'
 import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import { resumirMaoRiichi } from '@/dominios/gamificacao/logica/partidasConquistas'
-import MarcarMaoMinha from '@/dominios/perfil/interface/MarcarMaoMinha'
+import { useRegistrarMaoMinha } from '@/dominios/perfil/interface/useRegistrarMaoMinha'
 import './modal-resultado.css'
 
 interface PropsModalResultado {
@@ -47,6 +47,8 @@ interface PropsModalResultado {
   contextoCenterpiece?: ContextoCenterpieceMao
   /** Regras da mesa na hora do cálculo: "Essa mão é minha" guarda se a Dora flamejante contou. */
   regras?: ConfiguracaoCalculo
+  /** "Essa mão é minha" ligado na finalização: a mão entra nas conquistas do Perfil. */
+  maoMinha?: boolean
 }
 
 /**
@@ -68,6 +70,7 @@ export default function ModalResultado({
   aoUsarMao,
   contextoCenterpiece,
   regras,
+  maoMinha = false,
 }: PropsModalResultado) {
   const { t, numero, idioma } = useI18n()
   const [yakuSelecionado, setYakuSelecionado] = useState<string | null>(null)
@@ -75,6 +78,10 @@ export default function ModalResultado({
   const destaque = yakuSelecionado ? destaqueDoYaku(yakuSelecionado, mao) : null
   const destacar = (pedra: CodigoPedra) => (destaque ? consumirDestaque(destaque, pedra) : false)
   const alerta = chomboFuriten || maoInvalida
+  useRegistrarMaoMinha(JSON.stringify({ mao, regras }), maoMinha && !contextoCenterpiece && !alerta, () => ({
+    modo: 'riichi',
+    ...resumirMaoRiichi(mao, resultado, regras),
+  }))
   const chomboOya = mao.ventoAssento === '1'
   const multa = pagamentoChombo({ ...configuracaoPadrao, chomboMangan }, chomboOya)
   const pedraAgari = mao.agariMeld ? null : mao.pedras[mao.indiceAgari]
@@ -269,13 +276,6 @@ export default function ModalResultado({
             aoSelecionarYaku={setYakuSelecionado}
             contextoCenterpiece={contextoCenterpiece}
           />
-          {/* Na partida, a mão já é de quem venceu: o "Essa mão é minha" é só da calculadora solta. */}
-          {!contextoCenterpiece && (
-            <MarcarMaoMinha
-              assinatura={JSON.stringify({ mao, regras })}
-              resumo={() => ({ modo: 'riichi', ...resumirMaoRiichi(mao, resultado, regras) })}
-            />
-          )}
           {aoUsarMao && (
             <button
               type="button"

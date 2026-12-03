@@ -86,6 +86,8 @@ export function useCalculadoraMao(opcoes?: OpcionsCalculadoraMao) {
   const [selecionandoPedraAgari, setSelecionandoPedraAgari] = useState(false)
   const [escolhaChiiPendente, setEscolhaChiiPendente] = useState<EscolhaChiiPendente | null>(null)
   const [mensagemFinalizacao, setMensagemFinalizacao] = useState<string | null>(null)
+  /** "Essa mão é minha", da finalização: volta a desligado quando a mão é desmontada. */
+  const [maoMinha, setMaoMinha] = useState(false)
   const fluxoPreconfiguradoRef = useRef(opcoes?.fluxoCompleto ?? false)
   const [fluxoOpcoes, setFluxoOpcoes] = useState({
     vitoriaDefinida: fluxoPreconfiguradoRef.current,
@@ -370,6 +372,7 @@ export function useCalculadoraMao(opcoes?: OpcionsCalculadoraMao) {
     setSelecionandoPedraAgari(false)
     setEscolhaChiiPendente(null)
     setAssinaturaCalculo(null)
+    setMaoMinha(false)
   }, [setAcaoPendente, slotsUsados])
 
   useEffect(() => {
@@ -503,6 +506,8 @@ export function useCalculadoraMao(opcoes?: OpcionsCalculadoraMao) {
     selecionandoPedraAgari,
     escolhaChiiPendente,
     mensagemFinalizacao,
+    maoMinha,
+    alternarMaoMinha: () => setMaoMinha((atual) => !atual),
     candidatasPedraAgari,
     maoProntaParaFinalizar,
     maoProntaParaEscolherBatida,
