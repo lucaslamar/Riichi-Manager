@@ -26,6 +26,16 @@ function MaoTreino({ mao }: { mao: string }) {
   )
 }
 
+/** O pai que rola a tela (o .conteudo-principal), para levar a resposta para cima do painel. */
+function paiDeRolagem(elemento: HTMLElement): HTMLElement {
+  for (let pai = elemento.parentElement; pai; pai = pai.parentElement) {
+    const { overflowY } = getComputedStyle(pai)
+    if ((overflowY === 'auto' || overflowY === 'scroll') && pai.scrollHeight > pai.clientHeight)
+      return pai
+  }
+  return document.scrollingElement as HTMLElement
+}
+
 /**
  * Tela de um modo do Treino, sem fim: a mão, o jeito de responder e a correção,
  * e depois outra mão. A engrenagem do cabeçalho abre a dificuldade e as pedras.
@@ -43,6 +53,22 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
   }, [numero])
 
+  // O painel da correção fica preso embaixo: a resposta (as opções ou o teclado) sobe
+  // para logo acima dele, para ele não cobrir a certa e a marcada.
+  const respostaRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!respondida) return
+    const quadro = requestAnimationFrame(() => {
+      const resposta = respostaRef.current
+      const painel = document.querySelector<HTMLElement>('.treino-feedback')
+      if (!resposta || !painel || getComputedStyle(painel).position !== 'fixed') return
+      const sobra =
+        resposta.getBoundingClientRect().bottom - (painel.getBoundingClientRect().top - 12)
+      if (sobra > 0) paiDeRolagem(resposta).scrollBy({ top: sobra, behavior: 'smooth' })
+    })
+    return () => cancelAnimationFrame(quadro)
+  }, [respondida])
+
   return (
     <section className="ptd-inicio treino">
       <TituloTela
@@ -51,10 +77,13 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         acoes={<BotaoAjustesTreino ajustes={treino.ajustes} aoMudar={treino.mudarAjustes} />}
       />
       <p className="treino-placar" role="status">
-        <span>{t('training.stats.correct', { correct: treino.acertos, answered: treino.respondidas })}</span>
+        <span>
+          {t('training.stats.correct', { correct: treino.acertos, answered: treino.respondidas })}
+        </span>
         {treino.sequencia > 0 && (
           <span className="treino-sequencia">
-            <i className="fas fa-fire" aria-hidden="true" /> {t('training.stats.streak', { n: treino.sequencia })}
+            <i className="fas fa-fire" aria-hidden="true" />{' '}
+            {t('training.stats.streak', { n: treino.sequencia })}
           </span>
         )}
       </p>
@@ -65,22 +94,26 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         <p className="treino-dica">{t(`training.modes.${modo}.hint`)}</p>
         <MaoTreino mao={pergunta.mao} />
       </div>
-      {pergunta.tipo === 'shanten' && (
-        <RespostaShanten
-          resposta={respondida ? (respondida.resposta as number) : null}
-          certa={pergunta.resposta}
-          aoResponder={treino.responder}
-        />
+      <div ref={respostaRef}>
+        {pergunta.tipo === 'shanten' && (
+          <RespostaShanten
+            resposta={respondida ? (respondida.resposta as number) : null}
+            certa={pergunta.resposta}
+            aoResponder={treino.responder}
+          />
+        )}
+        {pergunta.tipo === 'esperas' && (
+          <RespostaEsperas
+            key={numero}
+            resposta={respondida ? (respondida.resposta as string[]) : null}
+            certas={pergunta.resposta}
+            aoResponder={treino.responder}
+          />
+        )}
+      </div>
+      {respondida && (
+        <CartaoFeedback pergunta={pergunta} resposta={respondida} aoAvancar={treino.avancar} />
       )}
-      {pergunta.tipo === 'esperas' && (
-        <RespostaEsperas
-          key={numero}
-          resposta={respondida ? (respondida.resposta as string[]) : null}
-          certas={pergunta.resposta}
-          aoResponder={treino.responder}
-        />
-      )}
-      {respondida && <CartaoFeedback pergunta={pergunta} resposta={respondida} aoAvancar={treino.avancar} />}
     </section>
   )
 }

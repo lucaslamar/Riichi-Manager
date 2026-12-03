@@ -4,7 +4,8 @@ import { TecladoSelecaoPedras } from '@/compartilhado/interface/TecladoSelecaoPe
 
 /**
  * Marcar todas as esperas no teclado e confirmar. Depois de responder, o teclado
- * mostra a correção (as certas, as que faltaram e as erradas).
+ * mostra a correção (as certas, as que faltaram e as erradas). O Confirmar fica
+ * preso embaixo, longe do teclado, onde depois aparece a correção.
  */
 export function RespostaEsperas({
   resposta,
@@ -30,7 +31,7 @@ export function RespostaEsperas({
       {!resposta && (
         <button
           type="button"
-          className="treino-botao-principal"
+          className="treino-botao-principal treino-confirmar"
           disabled={marcadas.length === 0}
           onClick={() => aoResponder(marcadas)}
         >
