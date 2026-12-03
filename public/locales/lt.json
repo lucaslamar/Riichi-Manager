@@ -38,16 +38,9 @@
         "taro": "Taro",
         "fe": "Tikėjimas",
         "causas": "Idėjos",
-        "times": "Komandos",
-        "clubes": "Klubai"
+        "timesClubes": "Komandos ir klubai"
       },
       "items": {
-        "chun": "Chun (raudonas drakonas)",
-        "hatsu": "Hatsu (žalias drakonas)",
-        "haku": "Haku (baltas drakonas)",
-        "ton": "Ton (Rytų vėjas)",
-        "pin1": "1 Pin",
-        "sou1": "1 Sou",
         "palito": "Riichi lazdelė",
         "palitos": "Taškų lazdelės",
         "dados": "Kauliukai",
@@ -87,6 +80,7 @@
         "mundo": "Pasaulis",
         "biblia": "Biblija",
         "cruz": "Kryžius",
+        "terco": "Rožinis",
         "lgbt": "LGBTQIA+ vėliava",
         "autismo": "Autizmas (vaivorykštinė begalybė)",
         "pcd": "Žmogus su negalia",

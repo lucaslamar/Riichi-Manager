@@ -38,16 +38,9 @@
         "taro": "Tarot",
         "fe": "Fe",
         "causas": "Causas",
-        "times": "Equipos",
-        "clubes": "Clubes"
+        "timesClubes": "Equipos y clubes"
       },
       "items": {
-        "chun": "Chun (dragón rojo)",
-        "hatsu": "Hatsu (dragón verde)",
-        "haku": "Haku (dragón blanco)",
-        "ton": "Ton (viento Este)",
-        "pin1": "1 de Pin",
-        "sou1": "1 de Sou",
         "palito": "Palito de riichi",
         "palitos": "Palitos de puntos",
         "dados": "Dados",
@@ -87,6 +80,7 @@
         "mundo": "El Mundo",
         "biblia": "Biblia",
         "cruz": "Cruz",
+        "terco": "Rosario",
         "lgbt": "Bandera LGBTQIA+",
         "autismo": "Autismo (infinito arcoíris)",
         "pcd": "Persona con discapacidad",

@@ -1,5 +1,6 @@
 import { urlPedra } from '@/dominios/calculadora-mao/interface/constantes'
 import type { Avatar } from '../logica/avatares'
+import CartaTaro from './CartaTaro'
 import DesenhoAvatar from './DesenhoAvatar'
 
 /**
@@ -20,12 +21,7 @@ export default function AvatarPerfil({ avatar, inicial }: { avatar?: Avatar; ini
     case 'icone':
       return <i className={`fas ${desenho.classe} avatar-icone`} aria-hidden="true" />
     case 'carta':
-      return (
-        <span className="avatar-carta">
-          <span className="avatar-carta__numeral">{desenho.numeral}</span>
-          <i className={`fas ${desenho.classe}`} aria-hidden="true" />
-        </span>
-      )
+      return <CartaTaro id={avatar.id} numeral={desenho.numeral} />
     case 'imagem':
       return <img className="avatar-imagem" src={`${import.meta.env.BASE_URL}${desenho.arquivo}`} alt="" />
     case 'desenho':

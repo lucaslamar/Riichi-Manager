@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import { AVATARES, avatarDoId, GRUPOS_AVATAR } from '../src/dominios/perfil/logica/avatares'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import CartaTaro from '../src/dominios/perfil/interface/CartaTaro'
 import DesenhoAvatar from '../src/dominios/perfil/interface/DesenhoAvatar'
 import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome } from '../src/dominios/perfil/logica/perfil'
 import {
@@ -194,8 +195,23 @@ teste('fotos: ids únicos, grupo conhecido e desenho para cada uma', () => {
     if (avatar.desenho.tipo === 'desenho') {
       assert.match(renderToStaticMarkup(createElement(DesenhoAvatar, { id: avatar.id })), /^<svg/, avatar.id)
     }
+    if (avatar.desenho.tipo === 'carta') {
+      const carta = renderToStaticMarkup(createElement(CartaTaro, { id: avatar.id, numeral: avatar.desenho.numeral }))
+      assert.ok(carta.includes(`>${avatar.desenho.numeral}</text>`), avatar.id)
+    }
   }
   assert.equal(avatarDoId('nao-existe'), undefined)
+})
+
+teste('fotos: todas as pedras, e as fotos salvas antes continuam valendo', () => {
+  assert.equal(AVATARES.filter(({ desenho }) => desenho.tipo === 'pedra').length, 37)
+  for (const id of ['chun', 'hatsu', 'haku', 'ton', 'pin1', 'sou1', 'cmc', 'flamengo', 'louco']) {
+    assert.ok(avatarDoId(id), id)
+  }
+  assert.deepEqual(
+    AVATARES.filter(({ grupo }) => grupo === 'fe').map(({ id }) => id),
+    ['cruz', 'biblia', 'terco'],
+  )
 })
 
 console.log(`Perfil: ${testes} testes ok.`)

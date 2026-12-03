@@ -127,30 +127,6 @@
   object-fit: contain;
 }
 
-/* Carta do tarô: o numeral em cima e o símbolo no meio. */
-.avatar-carta {
-  display: grid;
-  width: 48%;
-  height: 72%;
-  grid-template-rows: auto 1fr;
-  place-items: center;
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  padding: 2px 0 4px;
-  font-size: 1rem;
-}
-
-.perfil-avatar > .avatar-carta {
-  border-radius: 4px;
-}
-
-.avatar-carta__numeral {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.55rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
 .perfil-contas h2 {
   margin: 0 0 8px;
   font-size: 1rem;

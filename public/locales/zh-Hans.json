@@ -38,16 +38,9 @@
         "taro": "塔罗",
         "fe": "信仰",
         "causas": "公益",
-        "times": "球队",
-        "clubes": "俱乐部"
+        "timesClubes": "球队与俱乐部"
       },
       "items": {
-        "chun": "红中",
-        "hatsu": "发财",
-        "haku": "白板",
-        "ton": "东风",
-        "pin1": "一筒",
-        "sou1": "一条",
         "palito": "立直棒",
         "palitos": "点棒",
         "dados": "骰子",
@@ -87,6 +80,7 @@
         "mundo": "世界",
         "biblia": "圣经",
         "cruz": "十字架",
+        "terco": "念珠",
         "lgbt": "LGBTQIA+ 旗帜",
         "autismo": "自闭症（彩虹无限符号）",
         "pcd": "残障人士",

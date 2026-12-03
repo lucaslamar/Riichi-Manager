@@ -1,26 +1,34 @@
 /**
- * Fotos do Perfil (pedido do usuário em 03/12/2026). Cada uma é desenhada no
+ * Fotos do Perfil (pedidos do usuário em 03/12/2026). Cada uma é desenhada no
  * app: uma pedra, um ícone, uma carta de tarô, um desenho próprio ou a imagem
- * do clube. O nome de cada uma está em `profile.avatars.items.<id>`.
+ * do clube. O nome está em `rotulo` (as pedras usam os nomes de `tiles.*`) ou,
+ * sem ele, em `profile.avatars.items.<id>`.
  */
 export type DesenhoAvatar =
   | { tipo: 'pedra'; arquivo: string }
   | { tipo: 'icone'; classe: string }
-  | { tipo: 'carta'; numeral: string; classe: string }
+  /** Os 22 arcanos maiores, desenhados pelo app (`CartaTaro`). */
+  | { tipo: 'carta'; numeral: string }
   /** `cheio`: bandeira e time, que ocupam o círculo inteiro. */
   | { tipo: 'desenho'; cheio?: boolean }
   | { tipo: 'imagem'; arquivo: string }
 
-export const GRUPOS_AVATAR = ['mahjong', 'zodiaco', 'taro', 'fe', 'causas', 'times', 'clubes'] as const
+export const GRUPOS_AVATAR = ['mahjong', 'zodiaco', 'taro', 'fe', 'causas', 'timesClubes'] as const
 export type GrupoAvatar = (typeof GRUPOS_AVATAR)[number]
 
 export interface Avatar {
   id: string
   grupo: GrupoAvatar
   desenho: DesenhoAvatar
+  rotulo?: { chave: string; valores?: Record<string, number> }
 }
 
-const pedra = (id: string, arquivo: string): Avatar => ({ id, grupo: 'mahjong', desenho: { tipo: 'pedra', arquivo } })
+const pedra = (id: string, arquivo: string, chave: string, numero?: number): Avatar => ({
+  id,
+  grupo: 'mahjong',
+  desenho: { tipo: 'pedra', arquivo },
+  rotulo: { chave: `tiles.${chave}`, ...(numero && { valores: { number: numero } }) },
+})
 const desenho = (id: string, grupo: GrupoAvatar, cheio = false): Avatar => ({
   id,
   grupo,
@@ -32,19 +40,31 @@ const icone = (id: string, grupo: GrupoAvatar, classe: string): Avatar => ({
   desenho: { tipo: 'icone', classe },
 })
 /** Os 22 arcanos maiores, os do Clube do Tarô de Lord of the Mysteries. */
-const carta = (id: string, numeral: string, classe: string): Avatar => ({
-  id,
-  grupo: 'taro',
-  desenho: { tipo: 'carta', numeral, classe },
-})
+const carta = (id: string, numeral: string): Avatar => ({ id, grupo: 'taro', desenho: { tipo: 'carta', numeral } })
+
+const NUMEROS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+/** Os naipes, com os ids de antes (`pin1`, `sou1`) para a foto salva continuar valendo. */
+const naipe = (prefixo: 'man' | 'pin' | 'sou', arquivo: 'Man' | 'Pin' | 'Sou') => [
+  ...NUMEROS.map((numero) => pedra(`${prefixo}${numero}`, `${arquivo}${numero}`, prefixo, numero)),
+  pedra(`${prefixo}5-aka`, `${arquivo}5-Dora`, `red${arquivo}`),
+]
+
+/** Todas as pedras do Riichi (pedido do usuário em 03/12/2026), com os três 5 vermelhos. */
+const PEDRAS: Avatar[] = [
+  ...naipe('man', 'Man'),
+  ...naipe('pin', 'Pin'),
+  ...naipe('sou', 'Sou'),
+  pedra('ton', 'Ton', 'east'),
+  pedra('nan', 'Nan', 'south'),
+  pedra('shaa', 'Shaa', 'west'),
+  pedra('pei', 'Pei', 'north'),
+  pedra('haku', 'Haku', 'white'),
+  pedra('hatsu', 'Hatsu', 'green'),
+  pedra('chun', 'Chun', 'red'),
+]
 
 export const AVATARES: readonly Avatar[] = [
-  pedra('chun', 'Chun'),
-  pedra('hatsu', 'Hatsu'),
-  pedra('haku', 'Haku'),
-  pedra('ton', 'Ton'),
-  pedra('pin1', 'Pin1'),
-  pedra('sou1', 'Sou1'),
+  ...PEDRAS,
   desenho('palito', 'mahjong'),
   desenho('palitos', 'mahjong'),
   icone('dados', 'mahjong', 'fa-dice'),
@@ -53,39 +73,39 @@ export const AVATARES: readonly Avatar[] = [
     (animal) => desenho(animal, 'zodiaco'),
   ),
 
-  carta('louco', '0', 'fa-person-hiking'),
-  carta('mago', 'I', 'fa-wand-magic-sparkles'),
-  carta('sacerdotisa', 'II', 'fa-scroll'),
-  carta('imperatriz', 'III', 'fa-wheat-awn'),
-  carta('imperador', 'IV', 'fa-crown'),
-  carta('hierofante', 'V', 'fa-key'),
-  carta('enamorados', 'VI', 'fa-heart'),
-  carta('carro', 'VII', 'fa-horse-head'),
-  carta('forca', 'VIII', 'fa-hand-fist'),
-  carta('eremita', 'IX', 'fa-lightbulb'),
-  carta('roda', 'X', 'fa-dharmachakra'),
-  carta('justica', 'XI', 'fa-scale-balanced'),
-  carta('enforcado', 'XII', 'fa-person fa-rotate-180'),
-  carta('morte', 'XIII', 'fa-skull'),
-  carta('temperanca', 'XIV', 'fa-glass-water'),
-  carta('diabo', 'XV', 'fa-fire'),
-  carta('torre', 'XVI', 'fa-chess-rook'),
-  carta('estrela', 'XVII', 'fa-star'),
-  carta('lua', 'XVIII', 'fa-moon'),
-  carta('sol', 'XIX', 'fa-sun'),
-  carta('julgamento', 'XX', 'fa-bullhorn'),
-  carta('mundo', 'XXI', 'fa-earth-americas'),
+  carta('louco', '0'),
+  carta('mago', 'I'),
+  carta('sacerdotisa', 'II'),
+  carta('imperatriz', 'III'),
+  carta('imperador', 'IV'),
+  carta('hierofante', 'V'),
+  carta('enamorados', 'VI'),
+  carta('carro', 'VII'),
+  carta('forca', 'VIII'),
+  carta('eremita', 'IX'),
+  carta('roda', 'X'),
+  carta('justica', 'XI'),
+  carta('enforcado', 'XII'),
+  carta('morte', 'XIII'),
+  carta('temperanca', 'XIV'),
+  carta('diabo', 'XV'),
+  carta('torre', 'XVI'),
+  carta('estrela', 'XVII'),
+  carta('lua', 'XVIII'),
+  carta('sol', 'XIX'),
+  carta('julgamento', 'XX'),
+  carta('mundo', 'XXI'),
 
-  icone('biblia', 'fe', 'fa-book-bible'),
   icone('cruz', 'fe', 'fa-cross'),
+  icone('biblia', 'fe', 'fa-book-bible'),
+  desenho('terco', 'fe'),
 
   desenho('lgbt', 'causas', true),
   desenho('autismo', 'causas'),
   icone('pcd', 'causas', 'fa-wheelchair'),
 
-  desenho('flamengo', 'times', true),
-
-  { id: 'cmc', grupo: 'clubes', desenho: { tipo: 'imagem', arquivo: 'avatares/cmc.png' } },
+  desenho('flamengo', 'timesClubes', true),
+  { id: 'cmc', grupo: 'timesClubes', desenho: { tipo: 'imagem', arquivo: 'avatares/cmc.png' } },
 ]
 
 export function avatarDoId(id: string | undefined): Avatar | undefined {

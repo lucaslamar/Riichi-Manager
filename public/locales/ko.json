@@ -38,16 +38,9 @@
         "taro": "타로",
         "fe": "신앙",
         "causas": "함께하는 마음",
-        "times": "팀",
-        "clubes": "클럽"
+        "timesClubes": "팀과 클럽"
       },
       "items": {
-        "chun": "중 (빨간 용)",
-        "hatsu": "발 (초록 용)",
-        "haku": "백 (하얀 용)",
-        "ton": "동 (동풍)",
-        "pin1": "1통",
-        "sou1": "1삭",
         "palito": "리치봉",
         "palitos": "점봉",
         "dados": "주사위",
@@ -87,6 +80,7 @@
         "mundo": "세계",
         "biblia": "성경",
         "cruz": "십자가",
+        "terco": "묵주",
         "lgbt": "LGBTQIA+ 깃발",
         "autismo": "자폐 (무지개 무한대)",
         "pcd": "장애인",

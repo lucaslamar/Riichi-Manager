@@ -190,6 +190,27 @@ const DESENHOS: Record<string, ReactNode> = {
     </>
   ),
 
+  terco: (
+    <>
+      {Array.from({ length: 16 }, (_, conta) => {
+        // As contas em volta, abertas embaixo, onde desce a corrente da cruz.
+        const angulo = Math.PI / 2 + 0.35 + (conta / 15) * (2 * Math.PI - 0.7)
+        return (
+          <circle
+            key={conta}
+            cx={32 + 17 * Math.cos(angulo)}
+            cy={22 + 15 * Math.sin(angulo)}
+            r={conta % 5 === 0 ? 2.6 : 1.9}
+            fill="currentColor"
+          />
+        )
+      })}
+      <circle cx="32" cy="40" r="2.4" fill="currentColor" />
+      <circle cx="32" cy="45" r="1.9" fill="currentColor" />
+      <path d="M32 49 V62 M26.5 53.5 H37.5" {...traco} strokeWidth={3} />
+    </>
+  ),
+
   lgbt: (
     <>
       {ARCO_IRIS.map((cor, indice) => (

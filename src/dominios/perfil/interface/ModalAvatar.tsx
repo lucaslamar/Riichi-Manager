@@ -49,7 +49,11 @@ export default function ModalAvatar({
           <h3>{t(`profile.avatars.groups.${grupo}`)}</h3>
           <ul className="modal-avatar__grade">
             {AVATARES.filter((avatar) => avatar.grupo === grupo).map((avatar) =>
-              opcao(avatar.id, t(`profile.avatars.items.${avatar.id}`), <AvatarPerfil avatar={avatar} inicial={inicial} />),
+              opcao(
+                avatar.id,
+                t(avatar.rotulo?.chave ?? `profile.avatars.items.${avatar.id}`, avatar.rotulo?.valores),
+                <AvatarPerfil avatar={avatar} inicial={inicial} />,
+              ),
             )}
           </ul>
         </section>

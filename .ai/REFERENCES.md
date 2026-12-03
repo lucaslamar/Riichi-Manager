@@ -51,7 +51,7 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **Logo do CMC** (enviado pelo usuário em 03/12/2026, que tem permissão para usá-lo): virou uma das fotos do Perfil, recortado em círculo em `public/avatares/cmc.png`.
 
-- **Clube do Tarô de Lord of the Mysteries** (pedido do usuário em 03/12/2026): os 22 arcanos maiores como fotos do Perfil. Aproveitados só os nomes clássicos das cartas e a ideia. O desenho é próprio, uma carta com o numeral e um ícone do Font Awesome.
+- **Clube do Tarô de Lord of the Mysteries** (pedido do usuário em 03/12/2026): os 22 arcanos maiores como fotos do Perfil. Aproveitados os nomes clássicos das cartas e, das cartas da animação mostradas pelo usuário, só o estilo geral: art nouveau, moldura dourada, numeral no alto e tons de joia. O desenho é próprio, sem personagens nem a arte da série: cada carta tem um emblema do arcano (chapéu de bobo, lemniscata, balança, torre com raio e outros).
 
 - **Símbolos de causas** (pedido do usuário em 03/12/2026): a bandeira arco-íris de seis faixas, o infinito em arco-íris do autismo (escolhido no lugar do quebra-cabeça, que a comunidade autista rejeita) e o ícone de cadeira de rodas para pessoa com deficiência.
 

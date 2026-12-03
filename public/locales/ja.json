@@ -38,16 +38,9 @@
         "taro": "タロット",
         "fe": "信仰",
         "causas": "支援",
-        "times": "チーム",
-        "clubes": "クラブ"
+        "timesClubes": "チームとクラブ"
       },
       "items": {
-        "chun": "中",
-        "hatsu": "發",
-        "haku": "白",
-        "ton": "東",
-        "pin1": "一筒",
-        "sou1": "一索",
         "palito": "リーチ棒",
         "palitos": "点棒",
         "dados": "サイコロ",
@@ -87,6 +80,7 @@
         "mundo": "世界",
         "biblia": "聖書",
         "cruz": "十字架",
+        "terco": "ロザリオ",
         "lgbt": "LGBTQIA+の旗",
         "autismo": "自閉症（虹色の無限大）",
         "pcd": "障害のある人",
