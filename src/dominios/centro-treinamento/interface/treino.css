@@ -646,10 +646,14 @@
   margin-top: 12px;
 }
 
+/* Separado dos Yaku por uma linha: são duas respostas diferentes. */
 .treino-contador-doras {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linha-divisoria);
 }
 
 .treino-contador-doras .contador-dora-manual {
