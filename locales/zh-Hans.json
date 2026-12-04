@@ -10,7 +10,533 @@
     "tagline": "立直麻将生态",
     "adHidden": "广告位不可用"
   },
+  "profile": {
+    "defaultName": "玩家",
+    "nameQuestion": "我们该怎么称呼你？",
+    "nameHelp": "名字只保存在这台设备上，之后可以点铅笔修改。",
+    "nameLabel": "你的名字",
+    "editName": "编辑资料",
+    "start": "开始",
+    "later": "以后再说",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "每日挑战",
+    "summary": "概览",
+    "tutorialModules": "教程模块",
+    "rankLevel": "{{rank}}{{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "下一级：{{rank}}",
+    "maxRank": "最高段位",
+    "xpBar": "距下一段位的 XP",
+    "rankUp": "你升到了{{rank}}！",
+    "avatars": {
+      "title": "头像",
+      "change": "更换头像",
+      "initial": "名字首字",
+      "groups": {
+        "mahjong": "麻将",
+        "zodiaco": "十二生肖",
+        "taro": "塔罗",
+        "fe": "信仰",
+        "causas": "公益",
+        "timesClubes": "球队与俱乐部"
+      },
+      "items": {
+        "palito": "立直棒",
+        "dados": "骰子",
+        "rato": "鼠",
+        "boi": "牛",
+        "tigre": "虎",
+        "coelho": "兔",
+        "dragao": "龙",
+        "serpente": "蛇",
+        "cavalo": "马",
+        "cabra": "羊",
+        "macaco": "猴",
+        "galo": "鸡",
+        "cao": "狗",
+        "porco": "猪",
+        "louco": "愚者",
+        "mago": "魔术师",
+        "sacerdotisa": "女祭司",
+        "imperatriz": "皇后",
+        "imperador": "皇帝",
+        "hierofante": "教皇",
+        "enamorados": "恋人",
+        "carro": "战车",
+        "forca": "力量",
+        "eremita": "隐士",
+        "roda": "命运之轮",
+        "justica": "正义",
+        "enforcado": "倒吊人",
+        "morte": "死神",
+        "temperanca": "节制",
+        "diabo": "恶魔",
+        "torre": "高塔",
+        "estrela": "星星",
+        "lua": "月亮",
+        "sol": "太阳",
+        "julgamento": "审判",
+        "mundo": "世界",
+        "biblia": "圣经",
+        "cruz": "十字架",
+        "terco": "念珠",
+        "lgbt": "LGBTQIA+ 旗帜",
+        "autismo": "自闭症（拼图）",
+        "pcd": "残障人士",
+        "vidasNegras": "黑人的命也是命",
+        "girlPower": "女孩力量",
+        "flamengo": "弗拉门戈红黑",
+        "cmc": "CMC"
+      }
+    },
+    "ranks": {
+      "novato": "新手",
+      "adepto": "熟手",
+      "especialista": "高手",
+      "mestre": "大师",
+      "santo": "圣手",
+      "celestial": "天人"
+    },
+    "myHand": {
+      "label": "这手是谁的？",
+      "none": "无",
+      "help": "选择是谁和了这手牌。如果是你，它会计入你个人资料的成就：和牌数、役、满贯以上、地方役和番。如果是别人，这手牌会保存在那位玩家的资料里（最近 100 手）。默认是“无”，以免计入练习的手牌。"
+    },
+    "badges": {
+      "title": "成就",
+      "earned": "{{date}} 达成",
+      "locked": "尚未达成",
+      "primeiro-modulo": {
+        "name": "第一步",
+        "help": "完成一个教程模块。"
+      },
+      "pronto-para-jogar": {
+        "name": "可以开打了",
+        "help": "完成立直麻将教程的第 1 部分。"
+      },
+      "livro-riichi": {
+        "name": "立直之书",
+        "help": "完成立直麻将教程的所有模块。"
+      },
+      "livro-mcr": {
+        "name": "国标之书",
+        "help": "完成国标麻将教程。选修部分不计入。"
+      },
+      "rank-adepto": {
+        "name": "熟手",
+        "help": "达到熟手1段位。"
+      },
+      "rank-especialista": {
+        "name": "高手",
+        "help": "达到高手1段位。"
+      },
+      "tiers": {
+        "bronze": "铜",
+        "prata": "银",
+        "ouro": "金",
+        "platina": "白金"
+      },
+      "groups": {
+        "partidas": "对局",
+        "maos": "和牌数",
+        "yaku": "役",
+        "yakuLocal": "地方役",
+        "eclipse": "Eclipse",
+        "mcr": "国标麻将",
+        "app": "应用",
+        "tutorial": "教程与段位"
+      },
+      "me": {
+        "label": "对局中你是谁？",
+        "none": "无",
+        "empty": "在玩家中登记你的名字，对局成就才会计数。"
+      },
+      "unlocked": "成就解锁：{{name}}",
+      "unlockedMany": "解锁了 {{count}} 个成就",
+      "yakuHelp": "以{{yaku}}和牌。",
+      "yakuNote": "计入对局中在计算器组好的手牌，以及在“这手是谁的？”里选了你的手牌。",
+      "handsNote": "计入在立直麻将和国标麻将计算器完成手牌时，在“这手是谁的？”里选了你的手牌。",
+      "localYakuNote": "家规：只有在计算规则中开启该地方役时才能达成。白金只需其中一个。",
+      "hands": {
+        "name": "和牌{{count}}次",
+        "help": "在计算器结果中把{{count}}手牌标记为自己的。"
+      },
+      "fan": {
+        "name": "{{fan}}番的手牌",
+        "help": "在国标麻将中以{{fan}}番或以上和牌（计分板或计算器）。"
+      },
+      "honba-8": {
+        "name": "八本场",
+        "help": "在8本场或以上和牌。在一些地方规则中这是八连庄，算役满。"
+      },
+      "dora-flamejante": {
+        "name": "火焰宝牌",
+        "help": "以火焰宝牌计入的手牌和牌：指示牌是赤5，手里有它的宝牌。"
+      },
+      "platina": {
+        "name": "全部达成",
+        "help": "达成其他所有成就。地方役只需一个。"
+      },
+      "primeira-vitoria": {
+        "name": "首次和牌",
+        "help": "在对局中以荣和或自摸和牌。"
+      },
+      "ron-10": {
+        "name": "荣和10次",
+        "help": "以荣和和牌10次。"
+      },
+      "ron-20": {
+        "name": "荣和20次",
+        "help": "以荣和和牌20次。"
+      },
+      "ron-50": {
+        "name": "荣和50次",
+        "help": "以荣和和牌50次。"
+      },
+      "tsumo-10": {
+        "name": "自摸10次",
+        "help": "以自摸和牌10次。"
+      },
+      "yakuman": {
+        "name": "首个役满",
+        "help": "以役满和牌。累计役满也算。"
+      },
+      "nagashi": {
+        "name": "流局满贯",
+        "help": "以流局满贯结束一局。"
+      },
+      "primeiro-lugar": {
+        "name": "一位",
+        "help": "以第1名结束一场对局。"
+      },
+      "primeiro-lugar-10": {
+        "name": "十次一位",
+        "help": "以第1名结束10场对局。"
+      },
+      "de-virada": {
+        "name": "逆转",
+        "help": "以末位进入最后一局，并以第1名结束。"
+      },
+      "eclipse-partida": {
+        "name": "Eclipse之下",
+        "help": "结束一场开启Dora Eclipse的对局。"
+      },
+      "eclipse-sombra": {
+        "name": "身在Shadow",
+        "help": "在Eclipse对局中带着Shadow和牌。只计算在计算器中组好的手牌。"
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse之主",
+        "help": "以第1名结束一场Eclipse对局。"
+      },
+      "mcr-partida": {
+        "name": "国标牌桌",
+        "help": "在计分板上打完一场国标麻将（MCR）对局。"
+      },
+      "mcr-calculadora": {
+        "name": "国标计算器",
+        "help": "在国标麻将计算器中算出一手有效的牌。"
+      },
+      "foto-mao": {
+        "name": "手牌照片",
+        "help": "用结果里的分享按钮保存或分享一手牌的图片。"
+      },
+      "postar-redes": {
+        "name": "发到社交网络",
+        "help": "用手机的分享菜单发送一手牌的图片。"
+      },
+      "mangan": {
+        "name": "满贯",
+        "help": "以满贯或更大的手牌和牌。"
+      },
+      "haneman": {
+        "name": "跳满",
+        "help": "以跳满或更大的手牌和牌。"
+      },
+      "baiman": {
+        "name": "倍满",
+        "help": "以倍满或更大的手牌和牌。"
+      },
+      "sanbaiman": {
+        "name": "三倍满",
+        "help": "以三倍满或更大的手牌和牌。"
+      },
+      "yaku-riichi": {
+        "name": "立直"
+      },
+      "yaku-ippatsu": {
+        "name": "一发"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "门前清自摸和"
+      },
+      "yaku-pinfu": {
+        "name": "平和"
+      },
+      "yaku-iipeikou": {
+        "name": "一杯口"
+      },
+      "yaku-tanyao": {
+        "name": "断幺九"
+      },
+      "yaku-yakuhai": {
+        "name": "役牌"
+      },
+      "yaku-haitei": {
+        "name": "海底摸月"
+      },
+      "yaku-houtei": {
+        "name": "河底捞鱼"
+      },
+      "yaku-rinshan": {
+        "name": "岭上开花"
+      },
+      "yaku-chankan": {
+        "name": "抢杠"
+      },
+      "yaku-double-riichi": {
+        "name": "两立直"
+      },
+      "yaku-chiitoitsu": {
+        "name": "七对子"
+      },
+      "yaku-chanta": {
+        "name": "混全带幺九"
+      },
+      "yaku-ittsu": {
+        "name": "一气通贯"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "三色同顺"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "三色同刻"
+      },
+      "yaku-toitoi": {
+        "name": "对对和"
+      },
+      "yaku-san-ankou": {
+        "name": "三暗刻"
+      },
+      "yaku-sankantsu": {
+        "name": "三杠子"
+      },
+      "yaku-shousangen": {
+        "name": "小三元"
+      },
+      "yaku-honroutou": {
+        "name": "混老头"
+      },
+      "yaku-honitsu": {
+        "name": "混一色"
+      },
+      "yaku-junchan": {
+        "name": "纯全带幺九"
+      },
+      "yaku-ryanpeikou": {
+        "name": "二杯口"
+      },
+      "yaku-chinitsu": {
+        "name": "清一色"
+      }
+    },
+    "progress": {
+      "export": "导出进度",
+      "import": "导入进度",
+      "imported": "进度已导入。",
+      "confirmTitle": "导入进度？",
+      "confirmText": "这台设备的进度（名字、XP、成就和教程）将替换为 {{date}} 的文件内容。当前进度的副本会保留在这台设备上。",
+      "result": {
+        "compartilhado": "文件已发送。",
+        "baixado": "文件已保存到下载文件夹。",
+        "falhou": "无法生成文件，请重试。"
+      },
+      "errors": {
+        "naoEhJson": "这个文件不是有效的进度。请选择从个人资料导出的 .json。",
+        "naoEhProgresso": "这个文件不是个人资料的进度。对局备份在“对局”里。",
+        "versaoNova": "这个文件来自更新版本的应用。请更新后重试。",
+        "corrompido": "文件不完整或已损坏。请在另一台设备上重新导出。",
+        "falhouImportar": "无法导入，请重试。"
+      }
+    }
+  },
+  "learnHub": {
+    "tutorialHelp": "从零开始，一页一页学会打牌。",
+    "quiz": "测验",
+    "training": "训练",
+    "soon": "即将推出"
+  },
+  "tileKeyboard": {
+    "label": "牌键盘",
+    "man": "万子",
+    "pin": "筒子",
+    "sou": "索子",
+    "honors": "字牌",
+    "states": {
+      "certa": "正确",
+      "faltou": "漏选",
+      "errada": "不能和牌"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "场风 {{round}} · 自风 {{seat}}",
+      "dealer": "庄家",
+      "nonDealer": "闲家",
+      "honba": "{{n}}本场",
+      "sticks": "桌上的立直棒: {{n}}",
+      "label": "手牌: {{tiles}}。{{tile}}{{win}}"
+    },
+    "points": {
+      "was": "应为 {{n}}",
+      "fuFromMangan": "满贯起不计符",
+      "fuDoesNotCount": "这手牌满贯以上，不计符。",
+      "next": "下一步: 点数",
+      "payRon": "放铳者支付",
+      "payAllLabel": "每家支付 (all)",
+      "paySplitLabel": "闲家支付 / 庄家支付",
+      "toastBoth": "+{{n}} 番和符都对！",
+      "toastOne": "+{{n}} 对了一半",
+      "toastNone": "番和符都错了",
+      "title": "{{max}} 分中得 {{n}} 分",
+      "toastYakuRight": "+{{n}} 役种和宝牌正确！",
+      "toastYakuWrong": "役种或宝牌有误",
+      "nextHand": "下一手",
+      "nextHanFu": "下一步：番和符",
+      "breakdown": "役种: +{{yaku}} · 番和符: +{{hanFu}} · 点数: +{{score}}",
+      "fuTotal": "合计: {{fu}}符",
+      "fuRounded": "合计 {{sum}}符，进位为 {{fu}}符"
+    },
+    "yaku": {
+      "right": "役种和宝牌都对了。",
+      "wrong": "答错了。",
+      "missed": "漏选：{{list}}。",
+      "extra": "这手牌没有：{{list}}。",
+      "dorasWere": "宝牌是{{n}}张。",
+      "modalTitle": "这手牌的役",
+      "marked": "已选",
+      "unmark": "移除{{name}}",
+      "search": "搜索役",
+      "noResults": "没有这个名字的役",
+      "done": "完成",
+      "mark": "选择役",
+      "edit": "更改役"
+    },
+    "seeGuide": "在指南中查看",
+    "seeGuideLabel": "在口袋指南中查看{{name}}",
+    "friend": "挑战好友",
+    "modes": {
+      "shanten": {
+        "name": "数向听",
+        "help": "这手牌离听牌还有多远？",
+        "question": "这手牌是几向听？",
+        "hint": "听牌是0：再来一张就和牌。",
+        "why": "知道离听牌还差几张，是牌桌上一切判断的基础。能快速数出向听数，就知道什么时候进攻、什么时候改变计划、什么时候防守。"
+      },
+      "esperas": {
+        "name": "听牌",
+        "help": "找出所有能让这手牌和牌的牌。",
+        "question": "哪些牌能让这手牌和牌？",
+        "hint": "选出所有听牌再确认。",
+        "why": "看漏听牌，就会用比想象中更差的牌立直，不知不觉振听，还会放过和牌。一眼读出听牌，才能把听牌变成和牌。"
+      },
+      "ukeire": {
+        "name": "有效牌",
+        "help": "哪些牌能让这手牌更接近听牌？",
+        "question": "哪些牌能让这手牌更接近听牌？",
+        "hint": "这手牌是一向听。选出所有有效牌并确认。",
+        "why": "向听数相同的两手牌，进展速度可能差很多。数有效牌能看出哪种牌型进张更多、更早听牌。"
+      },
+      "descarte": {
+        "name": "最佳打牌",
+        "help": "选出最能加快这手牌的那张。",
+        "question": "你打哪张牌？",
+        "hint": "点击最能推进手牌的那张牌。",
+        "why": "每一巡都以打牌结束。练习最佳打牌，就是把向听数和有效牌合在对局中最常做的判断里。"
+      },
+      "descarteIishanten": {
+        "name": "一向听打牌",
+        "help": "打哪张都还是一向听。哪张进张最多？",
+        "question": "哪个打牌进张最多？",
+        "hint": "有几种打法都能保持一向听。点击剩下有效牌最多的那张。",
+        "why": "一向听时几乎每张打牌看起来都一样，但通常有一张能接受多得多的牌。老手就是在这里拉开差距的。"
+      },
+      "pontos": {
+        "question": "这手牌值多少点？",
+        "hint": "勾选役种、数宝牌，再算番、符和点数。",
+        "name": "计算点数",
+        "help": "找出役种和宝牌，算出这手牌值多少。",
+        "why": "会算番、符和点数，就能核对分数、判断什么时候值得冒险，并明白每手牌真正值多少。"
+      }
+    },
+    "forms": {
+      "normal": "4组面子加1对雀头",
+      "chiitoitsu": "七对子",
+      "kokushi": "国士无双"
+    },
+    "session": {
+      "options": "答案",
+      "confirm": "确认",
+      "discardLabel": "手牌：点击一张牌打出",
+      "discardTile": "打出{{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "绿色 ✓ 是选对的役，+ 是漏选的，红色 ✗ 是这手牌没有的。",
+      "yakuRight": "正确",
+      "yakuMissed": "漏选",
+      "yakuWrong": "没有这个役",
+      "han": "{{han}}番",
+      "hanFu": "{{han}}番{{fu}}符",
+      "payAll": "每家 {{n}}",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "答对了！",
+      "wrong": "这次没答对",
+      "acceptableTitle": "可接受",
+      "best": "最佳",
+      "acceptable": "可接受",
+      "acceptableHelp": "向听数相同，有效牌比最佳少 2 张以内。算半个正确。",
+      "usefulCount": "有效牌 {{n}} 张",
+      "yourChoice": "（你的选择）",
+      "analyze": "分析手牌",
+      "xp": "+{{n}} XP",
+      "xpCap": "今天的训练 XP 已达上限",
+      "answer": "答案：{{answer}}",
+      "closest": "最接近的牌型：{{form}}",
+      "useful": "有效牌，共{{tiles}}张",
+      "waits": "听牌，共{{tiles}}张",
+      "remaining": "{{tile}}，剩{{n}}张",
+      "next": "下一题",
+      "keyboardLegend": "键盘上绿色 ✓ 是你选对的听牌，+ 是漏选的，红色 ✗ 是不能和牌的牌。",
+      "keyboardLegendUseful": "键盘上绿色 ✓ 是你选中的有效牌，+ 是漏选的牌，红色 ✗ 是对手牌没有帮助的牌。",
+      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！"
+    },
+    "settings": {
+      "button": "训练设置",
+      "title": "设置",
+      "help": "只对这个模式生效并会保存。手牌会从简单到困难混合出现，越难的手牌 XP 越多。",
+      "tiles": "手牌的牌"
+    },
+    "tiles": {
+      "todas": "全部",
+      "semHonras": "没有字牌",
+      "doisNaipes": "只有万子和筒子",
+      "umNaipe": "只有一种花色"
+    },
+    "stats": {
+      "hand": "第 {{n}} 手",
+      "points": "{{n}} 分",
+      "correct": "{{answered}} 题答对 {{correct}} 题",
+      "streak": "连对 {{n}} 题"
+    },
+    "help": {
+      "button": "{{name}}训练什么？"
+    }
+  },
   "menu": {
+    "profile": "个人",
+    "learn": "学习",
+    "handCalculatorMini": "计算器",
+    "quickCalculatorMini": "番符",
     "app": "应用",
     "language": "语言",
     "handCalculator": "手牌计算器",
@@ -22,6 +548,7 @@
     "handCalculatorShort": "计算器",
     "windDrawShort": "抽风位",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "对局桌",
     "matchesShort": "对局",
     "ranking": "排名",
@@ -788,7 +1315,6 @@
     "module": "模块 {{number}}",
     "part": "第 {{number}} 部分",
     "glossary": "术语表",
-    "quiz": "测验",
     "seeAnswer": "查看答案",
     "done": "已完成",
     "previousPage": "上一页",
@@ -952,13 +1478,13 @@
     "favoriteShort": "收藏",
     "favorited": "已收藏",
     "recent": "最近一起打",
+    "recentChosen": "最近选择",
     "favorites": "收藏",
     "all": "全部",
     "me": "你",
     "favorite": "收藏 {{name}}",
     "unfavorite": "取消收藏 {{name}}",
     "itsMe": "是我",
-    "markAsMe": "这是我",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -997,6 +1523,12 @@
     "undoDelete": "Undo",
     "deletedName": "{{name}} (deleted)",
     "club": "Club (optional)",
+    "accounts": "线上昵称",
+    "accountNick": "昵称",
+    "accountId": "ID",
+    "accountNickOn": "{{site}} 昵称",
+    "accountIdOn": "{{site}} ID",
+    "accountIdValue": "ID {{id}}",
     "clubSuggestions": "Clubs already used",
     "deleteImpactOne": "{{name}} appears in 1 game. The history keeps the name and the others' points do not change, but the player leaves the ranking. Archiving keeps everything.",
     "notMe": "This is not me"
@@ -3737,9 +4269,8 @@
       "lead": "你的领先:{{name}}追上你还需要",
       "missing": "要比较,两人都需要在当前筛选的排名中。",
       "mark": "标记你是谁,即可与{{name}}比较。",
-      "markHow": "在排名中打开你的名字,点击“这是我”。",
-      "markHowMouse": "在排名中打开你的名字,点击“这是我”。",
-      "markButton": "前往排名"
+      "markHow": "在个人资料的成就中选择你是谁。",
+      "markButton": "前往个人资料"
     }
   },
   "historiaMao": {

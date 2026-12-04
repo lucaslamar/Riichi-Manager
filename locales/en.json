@@ -10,7 +10,533 @@
     "tagline": "Riichi Mahjong ecosystem",
     "adHidden": "Ad space unavailable"
   },
+  "profile": {
+    "defaultName": "Player",
+    "nameQuestion": "What should we call you?",
+    "nameHelp": "Your name stays on this device only. You can change it later with the pencil.",
+    "nameLabel": "Your name",
+    "editName": "Edit profile",
+    "start": "Start",
+    "later": "Later",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "Daily challenge",
+    "summary": "Summary",
+    "tutorialModules": "Tutorial modules",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "Next: {{rank}}",
+    "maxRank": "Top rank",
+    "xpBar": "XP to the next rank",
+    "rankUp": "You reached {{rank}}!",
+    "avatars": {
+      "title": "Profile picture",
+      "change": "Change picture",
+      "initial": "Name initial",
+      "groups": {
+        "mahjong": "Mahjong",
+        "zodiaco": "Chinese zodiac",
+        "taro": "Tarot",
+        "fe": "Faith",
+        "causas": "Causes",
+        "timesClubes": "Teams and clubs"
+      },
+      "items": {
+        "palito": "Riichi stick",
+        "dados": "Dice",
+        "rato": "Rat",
+        "boi": "Ox",
+        "tigre": "Tiger",
+        "coelho": "Rabbit",
+        "dragao": "Dragon",
+        "serpente": "Snake",
+        "cavalo": "Horse",
+        "cabra": "Goat",
+        "macaco": "Monkey",
+        "galo": "Rooster",
+        "cao": "Dog",
+        "porco": "Pig",
+        "louco": "The Fool",
+        "mago": "The Magician",
+        "sacerdotisa": "The High Priestess",
+        "imperatriz": "The Empress",
+        "imperador": "The Emperor",
+        "hierofante": "The Hierophant",
+        "enamorados": "The Lovers",
+        "carro": "The Chariot",
+        "forca": "Strength",
+        "eremita": "The Hermit",
+        "roda": "Wheel of Fortune",
+        "justica": "Justice",
+        "enforcado": "The Hanged Man",
+        "morte": "Death",
+        "temperanca": "Temperance",
+        "diabo": "The Devil",
+        "torre": "The Tower",
+        "estrela": "The Star",
+        "lua": "The Moon",
+        "sol": "The Sun",
+        "julgamento": "Judgement",
+        "mundo": "The World",
+        "biblia": "Bible",
+        "cruz": "Cross",
+        "terco": "Rosary",
+        "lgbt": "LGBTQIA+ flag",
+        "autismo": "Autism (puzzle)",
+        "pcd": "Person with disability",
+        "vidasNegras": "Black Lives Matter",
+        "girlPower": "Girl Power",
+        "flamengo": "Flamengo red and black",
+        "cmc": "CMC"
+      }
+    },
+    "ranks": {
+      "novato": "Novice",
+      "adepto": "Adept",
+      "especialista": "Expert",
+      "mestre": "Master",
+      "santo": "Saint",
+      "celestial": "Celestial"
+    },
+    "myHand": {
+      "label": "Whose hand is it?",
+      "none": "Nobody",
+      "help": "Choose who won this hand. If it was you, it counts toward your Profile achievements: hands won, Yaku, limit hands, local yaku and fan. If it was someone else, the hand is saved on that player (the last 100). It starts on Nobody so study hands don't count."
+    },
+    "badges": {
+      "title": "Achievements",
+      "earned": "Earned on {{date}}",
+      "locked": "Not earned yet",
+      "primeiro-modulo": {
+        "name": "First step",
+        "help": "Finish a Tutorial module."
+      },
+      "pronto-para-jogar": {
+        "name": "Ready to play",
+        "help": "Finish Part 1 of the Riichi Tutorial."
+      },
+      "livro-riichi": {
+        "name": "Riichi book",
+        "help": "Finish every module of the Riichi Tutorial."
+      },
+      "livro-mcr": {
+        "name": "MCR book",
+        "help": "Finish the Chinese Mahjong Tutorial. The optional part does not count."
+      },
+      "rank-adepto": {
+        "name": "Adept",
+        "help": "Reach the Adept 1 rank."
+      },
+      "rank-especialista": {
+        "name": "Expert",
+        "help": "Reach the Expert 1 rank."
+      },
+      "tiers": {
+        "bronze": "Bronze",
+        "prata": "Silver",
+        "ouro": "Gold",
+        "platina": "Platinum"
+      },
+      "groups": {
+        "partidas": "Matches",
+        "maos": "Hands won",
+        "yaku": "Yaku",
+        "yakuLocal": "Local yaku",
+        "eclipse": "Eclipse",
+        "mcr": "Chinese Mahjong",
+        "app": "Around the app",
+        "tutorial": "Tutorial and rank"
+      },
+      "me": {
+        "label": "Who are you in matches?",
+        "none": "Nobody",
+        "empty": "Register your name in Players so match achievements count."
+      },
+      "unlocked": "Achievement unlocked: {{name}}",
+      "unlockedMany": "{{count}} achievements unlocked",
+      "yakuHelp": "Win a hand with {{yaku}}.",
+      "yakuNote": "Counts hands built in the calculator during a match and your hands in \"Whose hand is it?\".",
+      "handsNote": "Counts the hands where you are chosen in \"Whose hand is it?\" when finishing a hand in the Riichi and Chinese calculators.",
+      "localYakuNote": "House rules: they only unlock with the local yaku turned on in the scoring rules. Platinum needs only one of them.",
+      "hands": {
+        "name": "{{count}} hands won",
+        "help": "Mark {{count}} hands as yours on the calculator result."
+      },
+      "fan": {
+        "name": "{{fan}}-fan hand",
+        "help": "Win a hand of {{fan}} fan or more in Chinese Mahjong, on the Scoreboard or in the calculator."
+      },
+      "honba-8": {
+        "name": "Eight honba",
+        "help": "Win a hand with 8 or more honba on the table. Under some local rules it's Paarenchan, worth a Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Flaming dora",
+        "help": "Win a hand where Flaming dora counted: a red 5 indicator and its dora in your hand."
+      },
+      "platina": {
+        "name": "All achieved",
+        "help": "Earn every other achievement. For local yaku, one is enough."
+      },
+      "primeira-vitoria": {
+        "name": "First win",
+        "help": "Win a hand in a match, by ron or tsumo."
+      },
+      "ron-10": {
+        "name": "Ten rons",
+        "help": "Win 10 hands by ron."
+      },
+      "ron-20": {
+        "name": "Twenty rons",
+        "help": "Win 20 hands by ron."
+      },
+      "ron-50": {
+        "name": "Fifty rons",
+        "help": "Win 50 hands by ron."
+      },
+      "tsumo-10": {
+        "name": "Ten tsumos",
+        "help": "Win 10 hands by tsumo."
+      },
+      "yakuman": {
+        "name": "First Yakuman",
+        "help": "Win a Yakuman hand. Kazoe Yakuman counts too."
+      },
+      "nagashi": {
+        "name": "Nagashi Mangan",
+        "help": "End a hand with Nagashi Mangan."
+      },
+      "primeiro-lugar": {
+        "name": "Top of the table",
+        "help": "Finish a match in 1st place."
+      },
+      "primeiro-lugar-10": {
+        "name": "Ten tops",
+        "help": "Finish 10 matches in 1st place."
+      },
+      "de-virada": {
+        "name": "Comeback",
+        "help": "Start the last hand of the match in last place and finish 1st."
+      },
+      "eclipse-partida": {
+        "name": "Under the Eclipse",
+        "help": "Finish a match with Dora Eclipse on."
+      },
+      "eclipse-sombra": {
+        "name": "In the shadow",
+        "help": "Win a hand with a Shadow in an Eclipse match. Only hands built in the calculator count."
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse master",
+        "help": "Finish an Eclipse match in 1st place."
+      },
+      "mcr-partida": {
+        "name": "Chinese table",
+        "help": "Finish a Chinese Mahjong (MCR) match in the Scoreboard."
+      },
+      "mcr-calculadora": {
+        "name": "Chinese calculator",
+        "help": "Calculate a valid hand in the Chinese Mahjong calculator."
+      },
+      "foto-mao": {
+        "name": "Hand photo",
+        "help": "Save or share the image of a hand, from the share button on the result."
+      },
+      "postar-redes": {
+        "name": "On social media",
+        "help": "Send the image of a hand through your phone's share menu."
+      },
+      "mangan": {
+        "name": "Mangan",
+        "help": "Win a Mangan hand or bigger."
+      },
+      "haneman": {
+        "name": "Haneman",
+        "help": "Win a Haneman hand or bigger."
+      },
+      "baiman": {
+        "name": "Baiman",
+        "help": "Win a Baiman hand or bigger."
+      },
+      "sanbaiman": {
+        "name": "Sanbaiman",
+        "help": "Win a Sanbaiman hand or bigger."
+      },
+      "yaku-riichi": {
+        "name": "Riichi"
+      },
+      "yaku-ippatsu": {
+        "name": "Ippatsu"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "Menzen Tsumo"
+      },
+      "yaku-pinfu": {
+        "name": "Pinfu"
+      },
+      "yaku-iipeikou": {
+        "name": "Iipeikou"
+      },
+      "yaku-tanyao": {
+        "name": "Tan'yao"
+      },
+      "yaku-yakuhai": {
+        "name": "Yakuhai"
+      },
+      "yaku-haitei": {
+        "name": "Haitei Raoyue"
+      },
+      "yaku-houtei": {
+        "name": "Houtei Raoyui"
+      },
+      "yaku-rinshan": {
+        "name": "Rinshan Kaihou"
+      },
+      "yaku-chankan": {
+        "name": "Chankan"
+      },
+      "yaku-double-riichi": {
+        "name": "Double Riichi"
+      },
+      "yaku-chiitoitsu": {
+        "name": "Chiitoitsu"
+      },
+      "yaku-chanta": {
+        "name": "Chanta"
+      },
+      "yaku-ittsu": {
+        "name": "Ittsu"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "Sanshoku Doujun"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "Sanshoku Doukou"
+      },
+      "yaku-toitoi": {
+        "name": "Toitoi"
+      },
+      "yaku-san-ankou": {
+        "name": "San Ankou"
+      },
+      "yaku-sankantsu": {
+        "name": "Sankantsu"
+      },
+      "yaku-shousangen": {
+        "name": "Shousangen"
+      },
+      "yaku-honroutou": {
+        "name": "Honroutou"
+      },
+      "yaku-honitsu": {
+        "name": "Honitsu"
+      },
+      "yaku-junchan": {
+        "name": "Junchan"
+      },
+      "yaku-ryanpeikou": {
+        "name": "Ryanpeikou"
+      },
+      "yaku-chinitsu": {
+        "name": "Chinitsu"
+      }
+    },
+    "progress": {
+      "export": "Export progress",
+      "import": "Import progress",
+      "imported": "Progress imported.",
+      "confirmTitle": "Import progress?",
+      "confirmText": "This device's progress (name, XP, achievements and Tutorial) will be replaced by the file from {{date}}. A copy of the current one stays on this device.",
+      "result": {
+        "compartilhado": "File sent.",
+        "baixado": "File saved to your downloads folder.",
+        "falhou": "Could not create the file. Try again."
+      },
+      "errors": {
+        "naoEhJson": "This file is not valid progress. Choose the .json exported from Profile.",
+        "naoEhProgresso": "This file is not Profile progress. The game backup is under Match.",
+        "versaoNova": "This file came from a newer version of the app. Update and try again.",
+        "corrompido": "The file is incomplete or corrupted. Export it again on the other device.",
+        "falhouImportar": "Could not import. Try again."
+      }
+    }
+  },
+  "learnHub": {
+    "tutorialHelp": "Learn to play from scratch, page by page.",
+    "quiz": "Quiz",
+    "training": "Training",
+    "soon": "Coming soon"
+  },
+  "tileKeyboard": {
+    "label": "Tile keyboard",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honors",
+    "states": {
+      "certa": "correct",
+      "faltou": "missed",
+      "errada": "does not complete"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "Round {{round}} · You {{seat}}",
+      "dealer": "Dealer",
+      "nonDealer": "Non-dealer",
+      "honba": "{{n}} honba",
+      "sticks": "Riichi sticks on the table: {{n}}",
+      "label": "Hand: {{tiles}}. {{win}} on {{tile}}"
+    },
+    "points": {
+      "was": "It was {{n}}",
+      "fuFromMangan": "Fu does not count from Mangan up",
+      "fuDoesNotCount": "The hand is Mangan or more: fu does not count.",
+      "next": "Next: score",
+      "payRon": "The discarder pays",
+      "payAllLabel": "Each player pays (all)",
+      "paySplitLabel": "Non-dealer pays / Dealer pays",
+      "toastBoth": "+{{n}} Han and fu right!",
+      "toastOne": "+{{n}} Half right",
+      "toastNone": "Han and fu wrong",
+      "title": "{{n}} of {{max}} points",
+      "toastYakuRight": "+{{n}} Yaku and dora right!",
+      "toastYakuWrong": "Yaku or dora wrong",
+      "nextHand": "Next hand",
+      "nextHanFu": "Next: han and fu",
+      "breakdown": "Yaku: +{{yaku}} · Han and fu: +{{hanFu}} · Score: +{{score}}",
+      "fuTotal": "Total: {{fu}} fu",
+      "fuRounded": "{{sum}} fu, rounded up to {{fu}} fu"
+    },
+    "yaku": {
+      "right": "You got the Yaku and dora right.",
+      "wrong": "Wrong.",
+      "missed": "Missed: {{list}}.",
+      "extra": "The hand doesn't have: {{list}}.",
+      "dorasWere": "There were {{n}} dora.",
+      "modalTitle": "Yaku in the hand",
+      "marked": "Marked",
+      "unmark": "Remove {{name}}",
+      "search": "Search Yaku",
+      "noResults": "No Yaku with that name",
+      "done": "Done",
+      "mark": "Mark Yaku",
+      "edit": "Change Yaku"
+    },
+    "seeGuide": "See in Guide",
+    "seeGuideLabel": "See {{name}} in the Pocket Guide",
+    "friend": "Challenge a friend",
+    "modes": {
+      "shanten": {
+        "name": "Count shanten",
+        "help": "How far is the hand from tenpai?",
+        "question": "What is this hand's shanten?",
+        "hint": "Tenpai is 0: one tile away from winning.",
+        "why": "Knowing how many tiles you are from tenpai is the base of every decision at the table. Counting shanten fast tells you when to push, when to change plans and when to defend."
+      },
+      "esperas": {
+        "name": "Waits",
+        "help": "Find every tile that completes the hand.",
+        "question": "Which tiles complete this hand?",
+        "hint": "Mark every wait and confirm.",
+        "why": "If you miss some of your waits, you call riichi on a worse hand than you think, fall into furiten without noticing and let your winning tile go by. Reading waits on sight turns tenpai into wins."
+      },
+      "ukeire": {
+        "name": "Useful tiles",
+        "help": "Which tiles bring the hand closer to tenpai?",
+        "question": "Which tiles bring this hand closer to tenpai?",
+        "hint": "The hand is 1-shanten. Select every useful tile and confirm.",
+        "why": "Two hands with the same shanten can move at very different speeds. Counting useful tiles shows which shape gets more draws and reaches tenpai first."
+      },
+      "descarte": {
+        "name": "Best discard",
+        "help": "Pick the tile that speeds up the hand the most.",
+        "question": "Which tile do you discard?",
+        "hint": "Tap the tile that speeds up the hand the most.",
+        "why": "Every turn ends with a discard. Practicing the best tile to let go combines shanten and useful tiles in the decision you make most often in a game."
+      },
+      "descarteIishanten": {
+        "name": "1-shanten discard",
+        "help": "Every discard keeps 1-shanten. Which accepts the most tiles?",
+        "question": "Which discard accepts the most tiles?",
+        "hint": "Several discards keep the hand 1-shanten. Tap the one that leaves the most useful tiles.",
+        "why": "At 1-shanten almost every discard looks the same, but one of them usually accepts many more tiles. This is where experienced players pull ahead."
+      },
+      "pontos": {
+        "question": "How much is the hand worth?",
+        "hint": "Mark the Yaku and count the dora. Then work out han, fu and points.",
+        "name": "Count points",
+        "help": "Find the Yaku and dora and work out what the hand is worth.",
+        "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
+      }
+    },
+    "forms": {
+      "normal": "4 groups and a pair",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "options": "Answers",
+      "confirm": "Confirm",
+      "discardLabel": "Hand: tap a tile to discard it",
+      "discardTile": "Discard {{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "Green ✓ are the Yaku you marked right, + are the ones you missed and red ✗ the ones the hand does not have.",
+      "yakuRight": "right",
+      "yakuMissed": "missed",
+      "yakuWrong": "not in the hand",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} all",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "Correct!",
+      "wrong": "Not this time",
+      "acceptableTitle": "Acceptable",
+      "best": "Best",
+      "acceptable": "Acceptable",
+      "acceptableHelp": "Same shanten, with up to 2 fewer useful tiles than the best. Worth half a correct answer.",
+      "usefulCount": "{{n}} useful tiles",
+      "yourChoice": "(your choice)",
+      "analyze": "Analyze hand",
+      "xp": "+{{n}} XP",
+      "xpCap": "Today's Training XP limit reached",
+      "answer": "Answer: {{answer}}",
+      "closest": "Closest shape: {{form}}",
+      "useful": "Useful tiles, {{tiles}} in total",
+      "waits": "Waits, {{tiles}} in total",
+      "remaining": "{{tile}}, {{n}} left",
+      "next": "Next",
+      "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand.",
+      "keyboardLegendUseful": "On the keyboard, green ✓ are the useful tiles you selected, + are the ones you missed and red ✗ are the ones that do not help the hand.",
+      "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
+    },
+    "settings": {
+      "button": "Training settings",
+      "title": "Settings",
+      "help": "They apply only to this mode and are saved. Hands come mixed, from simple to hard, and hard ones are worth more XP.",
+      "tiles": "Hand tiles"
+    },
+    "tiles": {
+      "todas": "All",
+      "semHonras": "No honors",
+      "doisNaipes": "Man and pin only",
+      "umNaipe": "One suit only"
+    },
+    "stats": {
+      "hand": "Hand {{n}}",
+      "points": "{{n}} points",
+      "correct": "{{correct}} of {{answered}} correct",
+      "streak": "{{n}} in a row"
+    },
+    "help": {
+      "button": "What does {{name}} train?"
+    }
+  },
   "menu": {
+    "profile": "Profile",
+    "learn": "Learn",
+    "handCalculatorMini": "Calc",
+    "quickCalculatorMini": "Han Fu",
     "app": "App",
     "language": "Language",
     "handCalculator": "Hand Calculator",
@@ -22,6 +548,7 @@
     "handCalculatorShort": "Calculator",
     "windDrawShort": "Wind Draw",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "Match table",
     "matchesShort": "Matches",
     "ranking": "Ranking",
@@ -795,7 +1322,6 @@
     "module": "Module {{number}}",
     "part": "Part {{number}}",
     "glossary": "Glossary",
-    "quiz": "Quiz",
     "seeAnswer": "See answer",
     "done": "Done",
     "previousPage": "Previous page",
@@ -959,13 +1485,13 @@
     "favoriteShort": "Favorite",
     "favorited": "Favorited",
     "recent": "Recently played",
+    "recentChosen": "Recently chosen",
     "favorites": "Favorites",
     "all": "All",
     "me": "You",
     "favorite": "Add {{name}} to favorites",
     "unfavorite": "Remove {{name}} from favorites",
     "itsMe": "It's me",
-    "markAsMe": "This is me",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -1004,6 +1530,12 @@
     "undoDelete": "Undo",
     "deletedName": "{{name}} (deleted)",
     "club": "Club (optional)",
+    "accounts": "Online nicknames",
+    "accountNick": "Nickname",
+    "accountId": "ID",
+    "accountNickOn": "Nickname on {{site}}",
+    "accountIdOn": "ID on {{site}}",
+    "accountIdValue": "ID {{id}}",
     "clubSuggestions": "Clubs already used",
     "deleteImpactOne": "{{name}} appears in 1 game. The history keeps the name and the others' points do not change, but the player leaves the ranking. Archiving keeps everything.",
     "notMe": "This is not me"
@@ -3781,9 +4313,8 @@
       "lead": "Your lead: what {{name}} needs to catch you",
       "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
       "mark": "Mark who you are to compare yourself with {{name}}.",
-      "markHow": "Open your name in the Ranking and tap This is me.",
-      "markHowMouse": "Open your name in the Ranking and click This is me.",
-      "markButton": "Go to the Ranking"
+      "markHow": "Choose who you are in the Profile, under Achievements.",
+      "markButton": "Go to the Profile"
     }
   },
   "historiaMao": {

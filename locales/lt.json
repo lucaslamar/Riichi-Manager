@@ -10,7 +10,533 @@
     "tagline": "Riichi Mahjong ekosistema",
     "adHidden": "Reklamos vieta neprieinama"
   },
+  "profile": {
+    "defaultName": "Žaidėjas",
+    "nameQuestion": "Kaip jus vadinti?",
+    "nameHelp": "Vardas saugomas tik šiame įrenginyje. Vėliau jį galite pakeisti pieštuku.",
+    "nameLabel": "Jūsų vardas",
+    "editName": "Keisti profilį",
+    "start": "Pradėti",
+    "later": "Vėliau",
+    "xpTotal": "{{xp}} XP",
+    "dailyChallenge": "Dienos iššūkis",
+    "summary": "Santrauka",
+    "tutorialModules": "Mokymo moduliai",
+    "rankLevel": "{{rank}} {{level}}",
+    "xpProgress": "{{xp}} / {{next}} XP",
+    "nextRank": "Kitas: {{rank}}",
+    "maxRank": "Aukščiausias rangas",
+    "xpBar": "XP iki kito rango",
+    "rankUp": "Pasiekėte rangą {{rank}}!",
+    "avatars": {
+      "title": "Profilio nuotrauka",
+      "change": "Keisti nuotrauką",
+      "initial": "Vardo raidė",
+      "groups": {
+        "mahjong": "Mahjong",
+        "zodiaco": "Kinų zodiakas",
+        "taro": "Taro",
+        "fe": "Tikėjimas",
+        "causas": "Idėjos",
+        "timesClubes": "Komandos ir klubai"
+      },
+      "items": {
+        "palito": "Riichi lazdelė",
+        "dados": "Kauliukai",
+        "rato": "Žiurkė",
+        "boi": "Jautis",
+        "tigre": "Tigras",
+        "coelho": "Triušis",
+        "dragao": "Drakonas",
+        "serpente": "Gyvatė",
+        "cavalo": "Arklys",
+        "cabra": "Ožka",
+        "macaco": "Beždžionė",
+        "galo": "Gaidys",
+        "cao": "Šuo",
+        "porco": "Kiaulė",
+        "louco": "Kvailys",
+        "mago": "Magas",
+        "sacerdotisa": "Žynė",
+        "imperatriz": "Imperatorienė",
+        "imperador": "Imperatorius",
+        "hierofante": "Hierofantas",
+        "enamorados": "Įsimylėjėliai",
+        "carro": "Vežimas",
+        "forca": "Jėga",
+        "eremita": "Atsiskyrėlis",
+        "roda": "Likimo ratas",
+        "justica": "Teisingumas",
+        "enforcado": "Pakaruoklis",
+        "morte": "Mirtis",
+        "temperanca": "Saikingumas",
+        "diabo": "Velnias",
+        "torre": "Bokštas",
+        "estrela": "Žvaigždė",
+        "lua": "Mėnulis",
+        "sol": "Saulė",
+        "julgamento": "Teismas",
+        "mundo": "Pasaulis",
+        "biblia": "Biblija",
+        "cruz": "Kryžius",
+        "terco": "Rožinis",
+        "lgbt": "LGBTQIA+ vėliava",
+        "autismo": "Autizmas (dėlionė)",
+        "pcd": "Žmogus su negalia",
+        "vidasNegras": "Juodaodžių gyvybės svarbios",
+        "girlPower": "Merginų galia",
+        "flamengo": "Flamengo raudona ir juoda",
+        "cmc": "CMC"
+      }
+    },
+    "ranks": {
+      "novato": "Naujokas",
+      "adepto": "Įgudęs",
+      "especialista": "Ekspertas",
+      "mestre": "Meistras",
+      "santo": "Šventasis",
+      "celestial": "Dangiškasis"
+    },
+    "myHand": {
+      "label": "Kieno ranka?",
+      "none": "Niekas",
+      "help": "Pasirinkite, kas laimėjo šią ranką. Jei jūs, ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Jei kitas žmogus, ranka išsaugoma jo įraše (paskutinės 100). Iš pradžių pasirinkta „Niekas“, kad nesiskaičiuotų mokomosios rankos."
+    },
+    "badges": {
+      "title": "Pasiekimai",
+      "earned": "Pasiekta {{date}}",
+      "locked": "Dar nepasiekta",
+      "primeiro-modulo": {
+        "name": "Pirmas žingsnis",
+        "help": "Užbaikite vieną mokymo modulį."
+      },
+      "pronto-para-jogar": {
+        "name": "Pasiruošę žaisti",
+        "help": "Užbaikite Riichi mokymo 1 dalį."
+      },
+      "livro-riichi": {
+        "name": "Riichi knyga",
+        "help": "Užbaikite visus Riichi mokymo modulius."
+      },
+      "livro-mcr": {
+        "name": "MCR knyga",
+        "help": "Užbaikite kiniško madžongo mokymą. Pasirenkama dalis neskaičiuojama."
+      },
+      "rank-adepto": {
+        "name": "Įgudęs",
+        "help": "Pasiekite rangą Įgudęs 1."
+      },
+      "rank-especialista": {
+        "name": "Ekspertas",
+        "help": "Pasiekite rangą Ekspertas 1."
+      },
+      "tiers": {
+        "bronze": "Bronza",
+        "prata": "Sidabras",
+        "ouro": "Auksas",
+        "platina": "Platina"
+      },
+      "groups": {
+        "partidas": "Partijos",
+        "maos": "Laimėtos rankos",
+        "yaku": "Yaku",
+        "yakuLocal": "Vietiniai yaku",
+        "eclipse": "Eclipse",
+        "mcr": "Kiniškas madžongas",
+        "app": "Programėlėje",
+        "tutorial": "Mokymas ir rangas"
+      },
+      "me": {
+        "label": "Kas jūs esate partijose?",
+        "none": "Niekas",
+        "empty": "Įrašykite savo vardą skiltyje Žaidėjai, kad būtų skaičiuojami partijų pasiekimai."
+      },
+      "unlocked": "Pasiekimas atrakintas: {{name}}",
+      "unlockedMany": "Atrakinta pasiekimų: {{count}}",
+      "yakuHelp": "Laimėkite ranką su {{yaku}}.",
+      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir jūsų rankos skiltyje „Kieno ranka?“.",
+      "handsNote": "Skaičiuojamos rankos, kuriose skiltyje „Kieno ranka?“ pasirinkti jūs, baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
+      "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Platinai užtenka vieno.",
+      "hands": {
+        "name": "{{count}} laimėtų rankų",
+        "help": "Pažymėkite {{count}} rankų kaip savo skaičiuoklės rezultate."
+      },
+      "fan": {
+        "name": "{{fan}} fan ranka",
+        "help": "Laimėkite {{fan}} fan ar didesnę ranką kiniškame madžonge, švieslentėje ar skaičiuoklėje."
+      },
+      "honba-8": {
+        "name": "Aštuoni honba",
+        "help": "Laimėkite ranką, kai ant stalo 8 ar daugiau honba. Pagal kai kurias vietines taisykles tai Paarenchan, vertas Yakuman."
+      },
+      "dora-flamejante": {
+        "name": "Liepsnojanti dora",
+        "help": "Laimėkite ranką, kurioje skaičiavo Liepsnojanti dora: raudonas 5 indikatorius ir jo dora rankoje."
+      },
+      "platina": {
+        "name": "Viskas pasiekta",
+        "help": "Gaukite visus kitus pasiekimus. Iš vietinių yaku užtenka vieno."
+      },
+      "primeira-vitoria": {
+        "name": "Pirma pergalė",
+        "help": "Laimėkite ranką partijoje, ron arba tsumo."
+      },
+      "ron-10": {
+        "name": "Dešimt ron",
+        "help": "Laimėkite 10 rankų ron."
+      },
+      "ron-20": {
+        "name": "Dvidešimt ron",
+        "help": "Laimėkite 20 rankų ron."
+      },
+      "ron-50": {
+        "name": "Penkiasdešimt ron",
+        "help": "Laimėkite 50 rankų ron."
+      },
+      "tsumo-10": {
+        "name": "Dešimt tsumo",
+        "help": "Laimėkite 10 rankų tsumo."
+      },
+      "yakuman": {
+        "name": "Pirmas Yakuman",
+        "help": "Laimėkite Yakuman ranką. Kazoe Yakuman irgi skaičiuojamas."
+      },
+      "nagashi": {
+        "name": "Nagashi Mangan",
+        "help": "Užbaikite ranką su Nagashi Mangan."
+      },
+      "primeiro-lugar": {
+        "name": "Stalo viršūnė",
+        "help": "Užbaikite partiją 1-oje vietoje."
+      },
+      "primeiro-lugar-10": {
+        "name": "Dešimt pirmų vietų",
+        "help": "Užbaikite 10 partijų 1-oje vietoje."
+      },
+      "de-virada": {
+        "name": "Atsigavimas",
+        "help": "Paskutinę partijos ranką pradėkite paskutinėje vietoje ir baikite 1-oje."
+      },
+      "eclipse-partida": {
+        "name": "Po Eclipse",
+        "help": "Užbaikite partiją su įjungtu Dora Eclipse."
+      },
+      "eclipse-sombra": {
+        "name": "Šešėlyje",
+        "help": "Laimėkite ranką su Shadow Eclipse partijoje. Skaičiuojama tik skaičiuoklėje sudėta ranka."
+      },
+      "eclipse-primeiro": {
+        "name": "Eclipse valdovas",
+        "help": "Užbaikite Eclipse partiją 1-oje vietoje."
+      },
+      "mcr-partida": {
+        "name": "Kiniškas stalas",
+        "help": "Užbaikite kiniško madžongo (MCR) partiją rezultatų lentoje."
+      },
+      "mcr-calculadora": {
+        "name": "Kiniška skaičiuoklė",
+        "help": "Apskaičiuokite tinkamą ranką kiniško madžongo skaičiuoklėje."
+      },
+      "foto-mao": {
+        "name": "Rankos nuotrauka",
+        "help": "Išsaugokite arba pasidalykite rankos vaizdu rezultato dalijimosi mygtuku."
+      },
+      "postar-redes": {
+        "name": "Socialiniuose tinkluose",
+        "help": "Išsiųskite rankos vaizdą telefono dalijimosi meniu."
+      },
+      "mangan": {
+        "name": "Mangan",
+        "help": "Laimėkite Mangan ar didesnę ranką."
+      },
+      "haneman": {
+        "name": "Haneman",
+        "help": "Laimėkite Haneman ar didesnę ranką."
+      },
+      "baiman": {
+        "name": "Baiman",
+        "help": "Laimėkite Baiman ar didesnę ranką."
+      },
+      "sanbaiman": {
+        "name": "Sanbaiman",
+        "help": "Laimėkite Sanbaiman ar didesnę ranką."
+      },
+      "yaku-riichi": {
+        "name": "Riichi"
+      },
+      "yaku-ippatsu": {
+        "name": "Ippatsu"
+      },
+      "yaku-menzen-tsumo": {
+        "name": "Menzen Tsumo"
+      },
+      "yaku-pinfu": {
+        "name": "Pinfu"
+      },
+      "yaku-iipeikou": {
+        "name": "Iipeikou"
+      },
+      "yaku-tanyao": {
+        "name": "Tan'yao"
+      },
+      "yaku-yakuhai": {
+        "name": "Yakuhai"
+      },
+      "yaku-haitei": {
+        "name": "Haitei Raoyue"
+      },
+      "yaku-houtei": {
+        "name": "Houtei Raoyui"
+      },
+      "yaku-rinshan": {
+        "name": "Rinshan Kaihou"
+      },
+      "yaku-chankan": {
+        "name": "Chankan"
+      },
+      "yaku-double-riichi": {
+        "name": "Double Riichi"
+      },
+      "yaku-chiitoitsu": {
+        "name": "Chiitoitsu"
+      },
+      "yaku-chanta": {
+        "name": "Chanta"
+      },
+      "yaku-ittsu": {
+        "name": "Ittsu"
+      },
+      "yaku-sanshoku-doujun": {
+        "name": "Sanshoku Doujun"
+      },
+      "yaku-sanshoku-doukou": {
+        "name": "Sanshoku Doukou"
+      },
+      "yaku-toitoi": {
+        "name": "Toitoi"
+      },
+      "yaku-san-ankou": {
+        "name": "San Ankou"
+      },
+      "yaku-sankantsu": {
+        "name": "Sankantsu"
+      },
+      "yaku-shousangen": {
+        "name": "Shousangen"
+      },
+      "yaku-honroutou": {
+        "name": "Honroutou"
+      },
+      "yaku-honitsu": {
+        "name": "Honitsu"
+      },
+      "yaku-junchan": {
+        "name": "Junchan"
+      },
+      "yaku-ryanpeikou": {
+        "name": "Ryanpeikou"
+      },
+      "yaku-chinitsu": {
+        "name": "Chinitsu"
+      }
+    },
+    "progress": {
+      "export": "Eksportuoti pažangą",
+      "import": "Importuoti pažangą",
+      "imported": "Pažanga importuota.",
+      "confirmTitle": "Importuoti pažangą?",
+      "confirmText": "Šio įrenginio pažanga (vardas, XP, pasiekimai ir mokymas) bus pakeista {{date}} failo duomenimis. Dabartinės pažangos kopija liks šiame įrenginyje.",
+      "result": {
+        "compartilhado": "Failas išsiųstas.",
+        "baixado": "Failas išsaugotas atsisiuntimų aplanke.",
+        "falhou": "Nepavyko sukurti failo. Bandykite dar kartą."
+      },
+      "errors": {
+        "naoEhJson": "Šis failas nėra tinkama pažanga. Pasirinkite .json, eksportuotą iš profilio.",
+        "naoEhProgresso": "Šis failas nėra profilio pažanga. Partijų atsarginė kopija yra skiltyje Partija.",
+        "versaoNova": "Šis failas iš naujesnės programos versijos. Atnaujinkite ir bandykite dar kartą.",
+        "corrompido": "Failas nepilnas arba sugadintas. Eksportuokite jį dar kartą kitame įrenginyje.",
+        "falhouImportar": "Nepavyko importuoti. Bandykite dar kartą."
+      }
+    }
+  },
+  "learnHub": {
+    "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
+    "quiz": "Viktorina",
+    "training": "Treniruotė",
+    "soon": "Netrukus"
+  },
+  "tileKeyboard": {
+    "label": "Akmenėlių klaviatūra",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Garbės akmenėliai",
+    "states": {
+      "certa": "teisingas",
+      "faltou": "praleistas",
+      "errada": "neužbaigia"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "Ratas {{round}} · Jūs {{seat}}",
+      "dealer": "Dalintojas",
+      "nonDealer": "Ne dalintojas",
+      "honba": "{{n}} honba",
+      "sticks": "Riichi lazdelės ant stalo: {{n}}",
+      "label": "Ranka: {{tiles}}. {{win}} su {{tile}}"
+    },
+    "points": {
+      "was": "Buvo {{n}}",
+      "fuFromMangan": "Nuo Mangan fu neskaičiuojamas",
+      "fuDoesNotCount": "Ranka yra Mangan ar daugiau: fu neskaičiuojamas.",
+      "next": "Toliau: taškai",
+      "payRon": "Moka išmetęs žaidėjas",
+      "payAllLabel": "Kiekvienas moka (all)",
+      "paySplitLabel": "Ne dalintojas moka / Dalintojas moka",
+      "toastBoth": "+{{n}} Han ir fu teisingai!",
+      "toastOne": "+{{n}} Pusė teisingai",
+      "toastNone": "Han ir fu neteisingai",
+      "title": "{{n}} iš {{max}} taškų",
+      "toastYakuRight": "+{{n}} Yaku ir dora teisingi!",
+      "toastYakuWrong": "Neteisingi Yaku arba dora",
+      "nextHand": "Kita ranka",
+      "nextHanFu": "Toliau: han ir fu",
+      "breakdown": "Yaku: +{{yaku}} · Han ir fu: +{{hanFu}} · Taškai: +{{score}}",
+      "fuTotal": "Iš viso: {{fu}} fu",
+      "fuRounded": "Suma {{sum}} fu, apvalinama iki {{fu}} fu"
+    },
+    "yaku": {
+      "right": "Yaku ir dora teisingi.",
+      "wrong": "Neteisingai.",
+      "missed": "Nepažymėjote: {{list}}.",
+      "extra": "Rankoje nėra: {{list}}.",
+      "dorasWere": "Dora buvo {{n}}.",
+      "modalTitle": "Rankos Yaku",
+      "marked": "Pažymėti",
+      "unmark": "Pašalinti {{name}}",
+      "search": "Ieškoti Yaku",
+      "noResults": "Tokio Yaku nėra",
+      "done": "Baigta",
+      "mark": "Žymėti Yaku",
+      "edit": "Keisti Yaku"
+    },
+    "seeGuide": "Žiūrėti gide",
+    "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
+    "friend": "Mesti iššūkį draugui",
+    "modes": {
+      "shanten": {
+        "name": "Skaičiuokite shanten",
+        "help": "Kiek rankai trūksta iki tenpai?",
+        "question": "Kiek shanten turi ši ranka?",
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio.",
+        "why": "Žinoti, kiek akmenų trūksta iki tenpai, yra kiekvieno sprendimo prie stalo pagrindas. Greitai skaičiuodami shanten žinosite, kada spausti, kada keisti planą ir kada gintis."
+      },
+      "esperas": {
+        "name": "Laukimai",
+        "help": "Raskite visus akmenėlius, kurie užbaigia ranką.",
+        "question": "Kurie akmenėliai užbaigia šią ranką?",
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite.",
+        "why": "Nepastebėję visų laukimų, skelbiate riichi su blogesne ranka, nei manote, nejučia patenkate į furiten ir praleidžiate laimintį akmenį. Iškart perskaityti laukimai paverčia tenpai pergalėmis."
+      },
+      "ukeire": {
+        "name": "Naudingi akmenėliai",
+        "help": "Kurie akmenėliai priartina ranką prie tenpai?",
+        "question": "Kurie akmenys priartina šią ranką prie tenpai?",
+        "hint": "Ranka yra 1-shanten. Pažymėkite visus naudingus akmenis ir patvirtinkite.",
+        "why": "Dvi rankos su tuo pačiu shanten gali judėti labai skirtingu greičiu. Naudingų akmenų skaičiavimas parodo, kuri forma gauna daugiau traukimų ir anksčiau pasiekia tenpai."
+      },
+      "descarte": {
+        "name": "Geriausias išmetimas",
+        "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką.",
+        "question": "Kurį akmenį išmetate?",
+        "hint": "Palieskite akmenį, kuris labiausiai pagreitina ranką.",
+        "why": "Kiekvienas ėjimas baigiasi išmetimu. Treniruodami geriausią išmetamą akmenį sujungiate shanten ir naudingus akmenis į dažniausią partijos sprendimą."
+      },
+      "descarteIishanten": {
+        "name": "Išmetimas iishanten",
+        "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?",
+        "question": "Kuris išmetimas priima daugiausia akmenų?",
+        "hint": "Keli išmetimai palieka ranką 1-shanten. Palieskite tą, po kurio lieka daugiausia naudingų akmenų.",
+        "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
+      },
+      "pontos": {
+        "question": "Kiek verta ranka?",
+        "hint": "Pažymėkite Yaku ir suskaičiuokite dora. Tada apskaičiuokite han, fu ir taškus.",
+        "name": "Skaičiuokite taškus",
+        "help": "Raskite Yaku ir dora ir apskaičiuokite, kiek verta ranka.",
+        "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
+      }
+    },
+    "forms": {
+      "normal": "4 grupės ir pora",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "options": "Atsakymai",
+      "confirm": "Patvirtinti",
+      "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
+      "discardTile": "Išmesti {{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "Žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
+      "yakuRight": "teisingai",
+      "yakuMissed": "praleista",
+      "yakuWrong": "rankoje nėra",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} kiekvienas",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "Teisingai!",
+      "wrong": "Šį kartą ne",
+      "acceptableTitle": "Priimtina",
+      "best": "Geriausias",
+      "acceptable": "Priimtinas",
+      "acceptableHelp": "Tas pats shanten, iki 2 naudingų akmenų mažiau nei geriausias. Vertas pusės teisingo atsakymo.",
+      "usefulCount": "{{n}} naudingi akmenys",
+      "yourChoice": "(jūsų pasirinkimas)",
+      "analyze": "Analizuoti ranką",
+      "xp": "+{{n}} XP",
+      "xpCap": "Šiandienos treniruotės XP riba pasiekta",
+      "answer": "Atsakymas: {{answer}}",
+      "closest": "Artimiausia forma: {{form}}",
+      "useful": "Naudingi akmenėliai, iš viso {{tiles}}",
+      "waits": "Laukimai, iš viso {{tiles}}",
+      "remaining": "{{tile}}, liko {{n}}",
+      "next": "Kitas",
+      "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
+      "keyboardLegendUseful": "Klaviatūroje žalia ✓ – naudingi akmenys, kuriuos pažymėjote, + – praleisti, o raudona ✗ – nepadedantys rankai.",
+      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
+    },
+    "settings": {
+      "button": "Treniruotės nustatymai",
+      "title": "Nustatymai",
+      "help": "Galioja tik šiam režimui ir išsaugomi. Rankos maišomos nuo paprastų iki sunkių, o už sunkias gaunate daugiau XP.",
+      "tiles": "Rankos akmenys"
+    },
+    "tiles": {
+      "todas": "Visi",
+      "semHonras": "Be garbės akmenų",
+      "doisNaipes": "Tik man ir pin",
+      "umNaipe": "Tik viena spalva"
+    },
+    "stats": {
+      "hand": "Ranka {{n}}",
+      "points": "{{n}} taškai",
+      "correct": "{{correct}} iš {{answered}} teisingai",
+      "streak": "{{n}} iš eilės"
+    },
+    "help": {
+      "button": "Ką treniruoja „{{name}}“?"
+    }
+  },
   "menu": {
+    "profile": "Profilis",
+    "learn": "Mokytis",
+    "handCalculatorMini": "Skaič.",
+    "quickCalculatorMini": "Han Fu",
     "app": "Programėlė",
     "language": "Kalba",
     "handCalculator": "Rankos skaičiuoklė",
@@ -22,6 +548,7 @@
     "handCalculatorShort": "Skaičiuoklė",
     "windDrawShort": "Burtai",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "Partijos stalas",
     "matchesShort": "Partijos",
     "ranking": "Reitingas",
@@ -809,7 +1336,6 @@
     "module": "Modulis {{number}}",
     "part": "Dalis {{number}}",
     "glossary": "Žodynėlis",
-    "quiz": "Viktorina",
     "seeAnswer": "Žiūrėti atsakymą",
     "done": "Atlikta",
     "previousPage": "Ankstesnis puslapis",
@@ -973,13 +1499,13 @@
     "favoriteShort": "Pažymėti",
     "favorited": "Mėgstamas",
     "recent": "Neseniai žaidė",
+    "recentChosen": "Neseniai pasirinkti",
     "favorites": "Mėgstami",
     "all": "Visi",
     "me": "Jūs",
     "favorite": "Pažymėti {{name}} kaip mėgstamą",
     "unfavorite": "Pašalinti {{name}} iš mėgstamų",
     "itsMe": "Tai aš",
-    "markAsMe": "Tai aš esu",
     "title": "Players",
     "subtitle": "Roster used in games, the tournament and the ranking.",
     "search": "Search players",
@@ -1018,6 +1544,12 @@
     "undoDelete": "Undo",
     "deletedName": "{{name}} (deleted)",
     "club": "Club (optional)",
+    "accounts": "Slapyvardžiai svetainėse",
+    "accountNick": "Slapyvardis",
+    "accountId": "ID",
+    "accountNickOn": "Slapyvardis {{site}}",
+    "accountIdOn": "ID {{site}}",
+    "accountIdValue": "ID {{id}}",
     "clubSuggestions": "Clubs already used",
     "deleteImpactOne": "{{name}} appears in 1 game. The history keeps the name and the others' points do not change, but the player leaves the ranking. Archiving keeps everything.",
     "notMe": "This is not me"
@@ -3881,9 +4413,8 @@
       "lead": "Jūsų persvara: ko reikia {{name}}, kad pavytų",
       "missing": "Kad palygintumėte, abu turite būti reitinge su dabartiniais filtrais.",
       "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
-      "markHow": "Atidarykite savo vardą reitinge ir bakstelėkite „Tai aš esu“.",
-      "markHowMouse": "Atidarykite savo vardą reitinge ir spustelėkite „Tai aš esu“.",
-      "markButton": "Į reitingą"
+      "markHow": "Pasirinkite, kas jūs esate, profilio pasiekimuose.",
+      "markButton": "Į profilį"
     }
   },
   "historiaMao": {
