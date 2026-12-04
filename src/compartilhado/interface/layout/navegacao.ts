@@ -46,7 +46,7 @@ export const ITENS_BARRA: readonly ItemNavegacao[] = [
 const ITENS_SO_NO_MENU: readonly ItemNavegacao[] = [
   // Ranking logo depois de Partida: abre direto na lista, com Jogadores no cabeçalho.
   { destino: 'ranking', chave: 'menu.ranking', icone: 'fa-ranking-star' },
-  { destino: 'centerpiece', chave: 'menu.centerpiece', icone: 'centerpiece' },
+  { destino: 'centerpiece', chave: 'menu.centerpiece', icone: 'centerpiece', chaveCurta: 'menu.centerpieceShort' },
   { destino: 'sorteadorVentos', chave: 'menu.windDraw', icone: 'chapeu-helice', chaveCurta: 'menu.windDrawShort' },
   { destino: 'regras', chave: 'menu.rules', icone: 'fa-gear', chaveCurta: 'menu.rulesShort' },
 ]
