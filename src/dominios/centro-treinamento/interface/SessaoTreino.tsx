@@ -7,7 +7,6 @@ import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constan
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import type { ModoComPerguntas } from '../logica/sessao'
 import type { RespostaPontos as RespostaDosPontos } from '../logica/tipos'
-import { BatidaTreino } from './BatidaTreino'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
 import { RespostaDescarte } from './RespostaDescarte'
@@ -108,7 +107,6 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           {t(`training.modes.${modo}.question`)}
         </h2>
         <p className="treino-dica">{t(`training.modes.${modo}.hint`)}</p>
-        {pergunta.tipo === 'pontos' && <BatidaTreino batida={pergunta.batida} />}
         {(pergunta.tipo === 'shanten' || pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') && (
           <MaoTreino mao={pergunta.mao} />
         )}

@@ -538,12 +538,27 @@
   gap: 4px;
   width: 100%;
   max-width: calc(7 * 60px + 6 * 4px + 24px);
-  margin: 14px auto 0;
+  margin: 0 auto;
   padding: 12px 12px 26px;
+  box-sizing: border-box;
+}
+
+/* Mão, indicadores, Yaku e doras num bloco só, separados por linhas finas. */
+.treino-bloco-mao {
+  margin-top: 14px;
+  overflow: hidden;
   border: 1px solid var(--linha-divisoria);
   border-radius: 14px;
   background: var(--superficie);
-  box-sizing: border-box;
+}
+
+.treino-bloco-mao .indicadores-resultado {
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--linha-divisoria);
+  border-radius: 0;
+  background: transparent;
 }
 
 .treino-pedra-linha {
@@ -605,8 +620,22 @@
   gap: 12px;
 }
 
+.treino-cartao-yaku {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.treino-cartao-yaku .lista-yaku {
+  margin: 0;
+}
+
 .treino-resposta-yaku .modal-resultado .rotulo-lista-resultado {
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .treino-chip-yaku i {
@@ -646,36 +675,6 @@
   margin-top: 12px;
 }
 
-/* O que errou (ou acertou) na etapa dos Yaku, logo abaixo dela. */
-.treino-resultado-etapa {
-  padding: 12px 14px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 12px;
-}
-
-.treino-resultado-etapa p {
-  margin: 0;
-}
-
-.treino-resultado-etapa p + p {
-  margin-top: 6px;
-}
-
-.treino-resultado-etapa.certo {
-  border-color: var(--texto-positivo);
-  color: var(--texto-positivo);
-  font-weight: 700;
-}
-
-.treino-resultado-etapa.errado {
-  border-color: var(--texto-erro);
-}
-
-.treino-resultado-etapa.errado strong,
-.treino-resultado-etapa.errado i {
-  color: var(--texto-erro);
-}
-
 /* A etapa nova desce sem ficar atrás do cabeçalho. */
 .treino-controles-pontos,
 .treino-rotulo-pagamento {
@@ -687,9 +686,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 8px;
-  padding-top: 20px;
-  border-top: 1px solid var(--linha-divisoria);
 }
 
 .treino-contador-doras .contador-dora-manual {
@@ -779,37 +775,47 @@
   display: none;
 }
 
-/* Aviso rápido dos pontos de cada etapa, no topo. */
-.treino-aviso-pontos {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 64px);
-  left: calc(var(--largura-trilho, 0px) + 12px);
-  right: 12px;
-  z-index: 30;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+/* Folha do resultado de cada etapa do Calcular pontos. */
+.treino-modal-etapa__titulo i {
+  margin-right: 4px;
 }
 
-.treino-aviso-pontos span {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--primario);
-  color: var(--sobre-primario);
-  font-weight: 800;
-  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.25);
-  animation: treino-aviso-entra 0.2s ease-out;
+.treino-modal-etapa__titulo.certa i {
+  color: var(--texto-positivo);
 }
 
-@keyframes treino-aviso-entra {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+.treino-modal-etapa__titulo.aceitavel i {
+  color: var(--primario);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .treino-aviso-pontos span {
-    animation: none;
-  }
+.treino-modal-etapa__titulo.errada i {
+  color: var(--texto-erro);
+}
+
+.treino-modal-etapa .treino-xp {
+  margin: 0 0 8px;
+}
+
+.treino-erros-etapa {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding-left: 18px;
+}
+
+.treino-erros-etapa li::marker {
+  color: var(--texto-erro);
+}
+
+.treino-modal-etapa .modal-resultado .rotulo-lista-resultado {
+  margin-top: 12px;
+}
+
+.treino-modal-etapa .treino-botao-principal {
+  width: 100%;
+}
+
+/* Folha fechada: o botão de seguir fica no fim da tela, sem cobrir nada. */
+.treino-seguir .treino-botao-principal {
+  width: 100%;
 }

@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ContadorOpcao } from '@/dominios/calculadora-mao/interface/finalizacao-mao/componentes/ContadorOpcao'
 import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
-import { yakuCertos } from '../logica/batida'
+import { PONTOS_DOS_YAKU, yakuCertos } from '../logica/batida'
 import type { PerguntaDosYaku, RespostaYaku as Resposta } from '../logica/tipos'
+import { ListaYakuTreino } from './ListaYakuTreino'
+import { ModalEtapa } from './ModalEtapa'
 import { ModalMarcarYaku } from './ModalMarcarYaku'
 
 type EstadoItem = 'marcado' | 'certo' | 'faltou' | 'errado'
@@ -38,10 +40,15 @@ export function RespostaYaku({
   pergunta,
   resposta,
   aoResponder,
+  rotuloSeguir,
+  aoSeguir,
 }: {
   pergunta: PerguntaDosYaku
   resposta: Resposta | null
   aoResponder: (resposta: Resposta) => void
+  /** O botão da folha do resultado, que leva à próxima etapa. */
+  rotuloSeguir: string
+  aoSeguir: () => void
 }) {
   const { t, idioma } = useI18n()
   const [marcados, setMarcados] = useState<string[]>([])
@@ -73,7 +80,7 @@ export function RespostaYaku({
 
   return (
     <div className="treino-resposta-yaku">
-      <div className="modal-resultado">
+      <div className="modal-resultado treino-cartao-yaku">
         <div className="rotulo-lista-resultado">{t('calculator.yakuHeading')}</div>
         {itens.length > 0 && (
           <ul className="lista-yaku treino-lista-yaku">
@@ -88,13 +95,13 @@ export function RespostaYaku({
             ))}
           </ul>
         )}
+        {!resposta && (
+          <button type="button" className="btn-contorno treino-botao-marcar-yaku" onClick={() => setAberta(true)}>
+            <i className="fas fa-list-check" aria-hidden="true" />{' '}
+            {t(marcados.length > 0 ? 'training.yaku.edit' : 'training.yaku.mark')}
+          </button>
+        )}
       </div>
-      {!resposta && (
-        <button type="button" className="btn-contorno treino-botao-marcar-yaku" onClick={() => setAberta(true)}>
-          <i className="fas fa-list-check" aria-hidden="true" />{' '}
-          {t(marcados.length > 0 ? 'training.yaku.edit' : 'training.yaku.mark')}
-        </button>
-      )}
       <div className={`treino-contador-doras${dorasErradas ? ' errado' : ''}`}>
         <ContadorOpcao
           className="contador-dora-manual"
@@ -110,25 +117,29 @@ export function RespostaYaku({
         />
       </div>
       {resposta && (
-        <div className={`treino-resultado-etapa ${yakuCertos(certa, resposta) ? 'certo' : 'errado'}`} role="status">
+        <ModalEtapa
+          titulo={
+            yakuCertos(certa, resposta)
+              ? t('training.points.toastYakuRight', { n: PONTOS_DOS_YAKU })
+              : t('training.points.toastYakuWrong')
+          }
+          tom={yakuCertos(certa, resposta) ? 'certa' : 'errada'}
+          rotuloSeguir={rotuloSeguir}
+          aoSeguir={aoSeguir}
+        >
           {yakuCertos(certa, resposta) ? (
-            <p>
-              <i className="fas fa-circle-check" aria-hidden="true" /> {t('training.yaku.right')}
-            </p>
+            <p>{t('training.yaku.right')}</p>
           ) : (
-            <>
-              <p>
-                <i className="fas fa-circle-xmark" aria-hidden="true" /> <strong>{t('training.yaku.wrong')}</strong>
-                {faltaram.length > 0 && ` ${t('training.yaku.missed', { list: lista(faltaram) })}`}
-                {sobraram.length > 0 && ` ${t('training.yaku.extra', { list: lista(sobraram) })}`}
-                {dorasErradas && ` ${t('training.yaku.dorasWere', { n: certa.doras })}`}
-              </p>
-              {(faltaram.length > 0 || sobraram.length > 0) && (
-                <p className="treino-feedback-legenda">{t('training.feedback.yakuLegend')}</p>
-              )}
-            </>
+            <ul className="treino-erros-etapa">
+              {faltaram.length > 0 && <li>{t('training.yaku.missed', { list: lista(faltaram) })}</li>}
+              {sobraram.length > 0 && <li>{t('training.yaku.extra', { list: lista(sobraram) })}</li>}
+              {dorasErradas && <li>{t('training.yaku.dorasWere', { n: certa.doras })}</li>}
+            </ul>
           )}
-        </div>
+          <div className="modal-resultado">
+            <ListaYakuTreino linhas={certa.yaku.map((nome) => [nome, null])} />
+          </div>
+        </ModalEtapa>
       )}
       {!resposta && (
         <button

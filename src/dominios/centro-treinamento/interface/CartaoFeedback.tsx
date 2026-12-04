@@ -7,6 +7,7 @@ import { corrigirHanFu, PONTOS_DA_PONTUACAO, PONTOS_DOS_YAKU, PONTOS_POR_MAO, ya
 import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
 import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, RespostaPontos } from '../logica/tipos'
 import { ModalAnalisarMao } from './ModalAnalisarMao'
+import { ModalEtapa } from './ModalEtapa'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 import type { RespostaDada } from './useTreino'
 
@@ -90,6 +91,26 @@ export function CartaoFeedback({
   useEffect(() => {
     tituloRef.current?.focus()
   }, [])
+
+  // Calcular pontos: o resultado abre numa folha, com o Próxima mão no rodapé.
+  if (pergunta.tipo === 'pontos' && typeof resposta.resposta === 'object' && 'opcao' in resposta.resposta) {
+    return (
+      <ModalEtapa titulo={titulo} tom={classe} rotuloSeguir={t('training.points.nextHand')} aoSeguir={aoAvancar}>
+        {resposta.nota > 0 && (
+          <p className="treino-xp">
+            {resposta.xp > 0 ? t('training.feedback.xp', { n: resposta.xp }) : t('training.feedback.xpCap')}
+          </p>
+        )}
+        {resposta.bonus > 0 && (
+          <p className="treino-bonus">
+            <i className="fas fa-fire" aria-hidden="true" />{' '}
+            {t('training.feedback.streakBonus', { xp: resposta.bonus, n: SEQUENCIA_DO_BONUS })}
+          </p>
+        )}
+        <CorrecaoPontos pergunta={pergunta} resposta={resposta.resposta} />
+      </ModalEtapa>
+    )
+  }
 
   return (
     <section className={`treino-feedback ${classe}`} aria-labelledby="treino-feedback-titulo">

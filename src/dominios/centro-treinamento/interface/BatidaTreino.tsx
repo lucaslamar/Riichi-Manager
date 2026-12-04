@@ -47,7 +47,8 @@ function Indicadores({ dora, ura }: { dora: string; ura?: string }) {
  * Mão pronta do Yaku e dos Pontos: as condições em etiquetas (cor só nas de
  * situação: Riichi e Tsumo), as pedras grandes como nos outros modos (7 por
  * linha em pé), a pedra da batida no fim com borda rosa e "Tsumo" ou "Ron", os
- * indicadores no jeito da Calculadora.
+ * indicadores no jeito da Calculadora. A mão e os indicadores ficam num bloco
+ * só, emendados (pedido do usuário em 03/12/2026).
  */
 export function BatidaTreino({
   batida,
@@ -71,32 +72,34 @@ export function BatidaTreino({
         {batida.honba > 0 && <li>{t('training.hand.honba', { n: batida.honba })}</li>}
         {(batida.varetas ?? 0) > 0 && <li>{t('training.hand.sticks', { n: batida.varetas ?? 0 })}</li>}
       </ul>
-      <div
-        className="treino-mao-linha"
-        role="img"
-        aria-label={t('training.hand.label', {
-          tiles: mao.map(nomePedraAcessivel).join(', '),
-          win: vitoria,
-          tile: nomePedraAcessivel(batida.pedraVencedora),
-        })}
-      >
-        {mao.map((pedra, indice) => (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta
-            key={indice}
-            className="treino-pedra-linha"
-          >
-            <PedraYaku pedra={pedra} />
+      <div className="treino-bloco-mao">
+        <div
+          className="treino-mao-linha"
+          role="img"
+          aria-label={t('training.hand.label', {
+            tiles: mao.map(nomePedraAcessivel).join(', '),
+            win: vitoria,
+            tile: nomePedraAcessivel(batida.pedraVencedora),
+          })}
+        >
+          {mao.map((pedra, indice) => (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta
+              key={indice}
+              className="treino-pedra-linha"
+            >
+              <PedraYaku pedra={pedra} />
+            </span>
+          ))}
+          <span className="treino-pedra-linha treino-pedra-batida">
+            <PedraYaku pedra={batida.pedraVencedora} />
+            <span className="treino-pedra-batida-rotulo" aria-hidden="true">
+              {vitoria}
+            </span>
           </span>
-        ))}
-        <span className="treino-pedra-linha treino-pedra-batida">
-          <PedraYaku pedra={batida.pedraVencedora} />
-          <span className="treino-pedra-batida-rotulo" aria-hidden="true">
-            {vitoria}
-          </span>
-        </span>
+        </div>
+        <Indicadores dora={batida.indicadorDora} ura={batida.indicadorUra ?? undefined} />
       </div>
-      <Indicadores dora={batida.indicadorDora} ura={batida.indicadorUra ?? undefined} />
     </div>
   )
 }
