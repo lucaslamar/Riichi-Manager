@@ -587,11 +587,6 @@
   --modal-borda: var(--linha-divisoria);
 }
 
-.treino-muro {
-  display: grid;
-  gap: 3px;
-}
-
 .treino-lista-yaku {
   margin: 0;
   padding: 0;
