@@ -8,6 +8,7 @@ import { IconeMenu } from './IconeMenu'
 import {
   FORA_DO_MAIS,
   SUBITENS_NAVEGACAO,
+  barraDaTela,
   navegacaoDoModo,
   type DestinoComSubitens,
   type SubtelaPartida,
@@ -32,7 +33,8 @@ interface PropsCabecalho {
  * de pé, como trilho à esquerda) e sidebar fixa (telas grandes).
  * A barra mostra Perfil, Aprender, as calculadoras e a Partida, com o "Mais" no
  * fim, que abre o menu lateral com as outras telas (Centerpiece, Ranking, Sorteador,
- * Ajustes) e de novo as da barra.
+ * Ajustes) e de novo as da barra. Numa tela do Mais, a barra mostra os vizinhos
+ * dela no carrossel (`barraDaTela`).
  */
 export default function Cabecalho({
   telaAtual,
@@ -42,7 +44,9 @@ export default function Cabecalho({
 }: PropsCabecalho) {
   const { t } = useI18n()
   const { modo } = useModoJogo()
-  const { barra, itens } = navegacaoDoModo(modo)
+  const navegacao = navegacaoDoModo(modo)
+  const { itens } = navegacao
+  const barra = barraDaTela(navegacao, telaAtual)
   const [maisAberto, setMaisAberto] = useState(false)
   const botaoMaisRef = useRef<HTMLButtonElement | null>(null)
   const menuRef = useRef<HTMLElement | null>(null)

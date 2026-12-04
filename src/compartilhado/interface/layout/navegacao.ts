@@ -149,6 +149,22 @@ export function navegacaoDoModo(modo: ModoJogo): NavegacaoDoModo {
   return modo === 'mcr' ? NAVEGACAO_MCR : NAVEGACAO_RIICHI
 }
 
+/**
+ * Numa tela do Mais (Ranking, Centerpiece...), a barra mostra os vizinhos dela
+ * no carrossel, seguindo a ordem do menu e com ela no meio, para o deslize
+ * bater com o que se vê (pedido do usuário em 04/12/2026). Nas telas da barra,
+ * e nas que não estão no carrossel, a barra fica a de sempre.
+ */
+export function barraDaTela(
+  { barra, itens }: NavegacaoDoModo,
+  tela: DestinoNavegacao,
+): readonly ItemNavegacao[] {
+  const indice = itens.findIndex((item) => item.destino === tela)
+  if (indice < 0 || barra.some((item) => item.destino === tela)) return barra
+  const antes = Math.floor(barra.length / 2)
+  return barra.map((_, posicao) => itens[(indice - antes + posicao + itens.length) % itens.length])
+}
+
 export function telaExisteNoModo(destino: DestinoNavegacao, modo: ModoJogo): boolean {
   return modo === 'riichi' ? !SO_NO_MCR.has(destino) : !OCULTAS_NO_MCR.has(destino)
 }

@@ -12,6 +12,7 @@
 
 - **Troféus no Perfil**: nas Conquistas, cada nível virou um troféu na sua cor, Bronze, Prata, Ouro e Platina, com um anel em volta que enche conforme você ganha, como na PlayStation.
 - **Teclado das Esperas e das Pedras úteis**: agora fica num bloco em destaque, como o teclado da Calculadora, com Chi, Pon e Kan em cinza, sem toque.
+- **Barra inferior no Mais**: numa tela do Mais, como o Ranking, a barra mostra as telas vizinhas na ordem do deslize, com a atual no meio e marcada. No Ranking aparecem Han Fu, Partida, Ranking, Centerpiece e Sorteador.
 
 ## 8.7.0 - 2026-12-03
 
