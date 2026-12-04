@@ -10,6 +10,7 @@
 
 ### Alterado
 
+- **Troféus no Perfil**: nas Conquistas, cada nível virou um troféu na sua cor, Bronze, Prata, Ouro e Platina, com um anel em volta que enche conforme você ganha, como na PlayStation.
 - **Teclado das Esperas e das Pedras úteis**: agora fica num bloco em destaque, como o teclado da Calculadora, com Chi, Pon e Kan em cinza, sem toque.
 
 ## 8.7.0 - 2026-12-03

@@ -421,25 +421,96 @@
   list-style: none;
 }
 
-/* Contagem por nível, como os troféus de console. */
+/* Um troféu por nível, como na PSN: o anel em volta enche conforme as ganhas. */
 .perfil-conquistas .perfil-conquistas__niveis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.perfil-nivel {
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 999px;
-  padding: 4px 10px;
+.perfil-trofeu {
+  --trofeu-cor: #c98a4b;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
   color: var(--texto-apoio);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
-.perfil-nivel strong {
+.perfil-trofeu--prata {
+  --trofeu-cor: #c4ccd6;
+}
+
+.perfil-trofeu--ouro {
+  --trofeu-cor: #f2c14e;
+}
+
+.perfil-trofeu--platina {
+  --trofeu-cor: #a9c7f0;
+}
+
+.perfil-trofeu__anel {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  place-items: center;
+}
+
+.perfil-trofeu__anel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.perfil-trofeu__anel circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.perfil-trofeu__trilho {
+  stroke: var(--linha-divisoria);
+}
+
+.perfil-trofeu__progresso {
+  stroke: var(--trofeu-cor);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s ease;
+}
+
+/* Sem nenhuma ganha, o traço redondo viraria um ponto: some. */
+.perfil-trofeu:not(.perfil-trofeu--com-ganha) .perfil-trofeu__progresso {
+  stroke: none;
+}
+
+.perfil-trofeu__anel i {
+  color: var(--trofeu-cor);
+  font-size: 1.35rem;
+  opacity: 0.35;
+}
+
+.perfil-trofeu--com-ganha .perfil-trofeu__anel i {
+  opacity: 1;
+}
+
+.perfil-trofeu__nome {
+  font-weight: 700;
+}
+
+.perfil-trofeu strong {
   color: var(--texto-principal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-trofeu__progresso {
+    transition: none;
+  }
 }
 
 .perfil-conquistas__nota {
