@@ -356,6 +356,24 @@
   gap: 12px;
 }
 
+/* O teclado num bloco em destaque, com o fundo do painel do teclado da Calculadora. */
+.treino-bloco-teclado {
+  display: grid;
+  gap: 8px;
+  padding: 10px 6px 8px;
+  border-top: 1px solid var(--cor-borda, var(--linha-divisoria));
+  border-radius: 12px;
+  background: var(--cor-superficie-alt, var(--superficie));
+}
+
+/* Chi, Pon e Kan só de enfeite: cinza e sem toque. */
+.treino-melds-travados {
+  overflow: hidden;
+  pointer-events: none;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
 /* Preso embaixo, acima da barra, no lugar do painel da correção: longe do teclado e à mão do polegar. */
 .treino-confirmar {
   position: fixed;
@@ -513,13 +531,15 @@
 }
 
 /* As 14 pedras numa linha só a partir de 360px: elas encolhem juntas. */
+/* A mão em destaque, do tamanho dos outros modos: 7 por linha em pé, as 14 numa linha deitado. */
 .treino-mao-linha {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
   width: 100%;
-  margin: 14px 0 0;
-  padding: 10px 8px 22px;
+  max-width: calc(7 * 60px + 6 * 4px + 24px);
+  margin: 14px auto 0;
+  padding: 12px 12px 26px;
   border: 1px solid var(--linha-divisoria);
   border-radius: 14px;
   background: var(--superficie);
@@ -528,27 +548,17 @@
 
 .treino-pedra-linha {
   position: relative;
-  flex: 1 1 0;
   min-width: 0;
-  max-width: 44px;
-}
-
-.treino-pedra-linha.novo-naipe {
-  margin-left: 4px;
 }
 
 .treino-pedra-linha .yaku-tile {
   width: 100%;
   height: auto;
   aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* Pedra da batida: separada da mão, com a borda rosa do app e "Tsumo" ou "Ron" embaixo. */
-.treino-pedra-batida {
-  margin-left: 8px;
-}
-
 .treino-pedra-batida .yaku-tile {
   outline: 2px solid var(--rosa-choque);
   outline-offset: 1px;
@@ -566,9 +576,10 @@
   white-space: nowrap;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
   .treino-mao-linha {
-    justify-content: center;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    max-width: calc(14 * 52px + 13 * 4px + 24px);
   }
 }
 
@@ -576,11 +587,9 @@
   --modal-borda: var(--linha-divisoria);
 }
 
-.treino-dora-real {
-  flex-basis: 100%;
-  color: var(--texto-principal);
-  font-size: 0.8125rem;
-  font-weight: 700;
+.treino-muro {
+  display: grid;
+  gap: 3px;
 }
 
 .treino-lista-yaku {

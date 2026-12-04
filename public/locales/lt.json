@@ -385,9 +385,7 @@
       "nonDealer": "Ne dalintojas",
       "honba": "{{n}} honba",
       "sticks": "Riichi lazdelės ant stalo: {{n}}",
-      "label": "Ranka: {{tiles}}. {{win}} su {{tile}}",
-      "dora": "Dora: {{tile}}",
-      "uraDora": "Ura-dora: {{tile}}"
+      "label": "Ranka: {{tiles}}. {{win}} su {{tile}}"
     },
     "points": {
       "was": "Buvo {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
     },
     "settings": {
-      "showDora": "Rodyti tikrą dora",
-      "on": "Įjungta",
-      "off": "Išjungta",
       "button": "Treniruotės nustatymai",
       "title": "Nustatymai",
       "help": "Galioja tik šiam režimui ir išsaugomi. Rankos maišomos nuo paprastų iki sunkių, o už sunkias gaunate daugiau XP.",

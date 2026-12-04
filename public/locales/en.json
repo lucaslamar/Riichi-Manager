@@ -385,9 +385,7 @@
       "nonDealer": "Non-dealer",
       "honba": "{{n}} honba",
       "sticks": "Riichi sticks on the table: {{n}}",
-      "label": "Hand: {{tiles}}. {{win}} on {{tile}}",
-      "dora": "Dora: {{tile}}",
-      "uraDora": "Ura-dora: {{tile}}"
+      "label": "Hand: {{tiles}}. {{win}} on {{tile}}"
     },
     "points": {
       "was": "It was {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
     },
     "settings": {
-      "showDora": "Show the actual dora",
-      "on": "On",
-      "off": "Off",
       "button": "Training settings",
       "title": "Settings",
       "help": "They apply only to this mode and are saved. Hands come mixed, from simple to hard, and hard ones are worth more XP.",

@@ -83,7 +83,6 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           <BotaoAjustesTreino
             ajustes={treino.ajustes}
             aoMudar={treino.mudarAjustes}
-            comDora={modo === 'yaku' || modo === 'pontos'}
           />
         }
       />
@@ -113,7 +112,6 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && (
           <BatidaTreino
             batida={pergunta.batida}
-            mostrarDora={treino.ajustes.mostrarDora}
             yaku={pergunta.tipo === 'pontos' ? pergunta.yakuComHan.map(([nome]) => nome) : undefined}
           />
         )}

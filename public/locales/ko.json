@@ -385,9 +385,7 @@
       "nonDealer": "자",
       "honba": "{{n}}본장",
       "sticks": "공탁 리치봉: {{n}}",
-      "label": "손패: {{tiles}}. {{tile}}(으)로 {{win}}",
-      "dora": "도라: {{tile}}",
-      "uraDora": "뒷도라: {{tile}}"
+      "label": "손패: {{tiles}}. {{tile}}(으)로 {{win}}"
     },
     "points": {
       "was": "정답은 {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!"
     },
     "settings": {
-      "showDora": "실제 도라 보기",
-      "on": "켜짐",
-      "off": "꺼짐",
       "button": "훈련 설정",
       "title": "설정",
       "help": "이 모드에만 적용되며 저장됩니다. 손패는 쉬운 것부터 어려운 것까지 섞여서 나오고, 어려운 손패일수록 XP가 많습니다.",

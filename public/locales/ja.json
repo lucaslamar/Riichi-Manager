@@ -385,9 +385,7 @@
       "nonDealer": "子",
       "honba": "{{n}}本場",
       "sticks": "供託リーチ棒: {{n}}",
-      "label": "手牌: {{tiles}}。{{tile}}で{{win}}",
-      "dora": "ドラ: {{tile}}",
-      "uraDora": "裏ドラ: {{tile}}"
+      "label": "手牌: {{tiles}}。{{tile}}で{{win}}"
     },
     "points": {
       "was": "正解は {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "{{n}}問連続正解で+{{xp}} XP！"
     },
     "settings": {
-      "showDora": "実際のドラを表示",
-      "on": "オン",
-      "off": "オフ",
       "button": "トレーニングの設定",
       "title": "設定",
       "help": "このモードだけに適用され、保存されます。手牌はやさしいものから難しいものまで混ざって出題され、難しい手牌ほどXPが多くなります。",

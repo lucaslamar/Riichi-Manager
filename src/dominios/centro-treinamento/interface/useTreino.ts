@@ -102,8 +102,7 @@ export function useTreino(modo: ModoComPerguntas) {
   const mudarAjustes = (novos: AjustesTreino) => {
     salvarAjustesTreino(modo, novos)
     setAjustes(novos)
-    // Só as pedras trocam a mão. Mostrar a dora vale na mão que está na tela.
-    if (novos.pedras !== ajustes.pedras) trocarPergunta(novos)
+    trocarPergunta(novos)
   }
 
   return { ...estado, ajustes, responder, avancar: () => trocarPergunta(ajustes), mudarAjustes }

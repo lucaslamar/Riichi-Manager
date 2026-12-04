@@ -385,9 +385,7 @@
       "nonDealer": "闲家",
       "honba": "{{n}}本场",
       "sticks": "桌上的立直棒: {{n}}",
-      "label": "手牌: {{tiles}}。{{tile}}{{win}}",
-      "dora": "宝牌: {{tile}}",
-      "uraDora": "里宝牌: {{tile}}"
+      "label": "手牌: {{tiles}}。{{tile}}{{win}}"
     },
     "points": {
       "was": "应为 {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "连对 {{n}} 题，+{{xp}} XP！"
     },
     "settings": {
-      "showDora": "显示实际宝牌",
-      "on": "开",
-      "off": "关",
       "button": "训练设置",
       "title": "设置",
       "help": "只对这个模式生效并会保存。手牌会从简单到困难混合出现，越难的手牌 XP 越多。",

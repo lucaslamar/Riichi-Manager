@@ -172,11 +172,9 @@ export const PEDRAS_TREINO: PedrasTreino[] = ['todas', 'semHonras', 'doisNaipes'
  */
 export interface AjustesTreino {
   pedras: PedrasTreino
-  /** Yaku e Pontos: mostra a dora que o indicador aponta ("Dora: Oeste"). Ligado por padrão. */
-  mostrarDora: boolean
 }
 
-export const AJUSTES_PADRAO: AjustesTreino = { pedras: 'todas', mostrarDora: true }
+export const AJUSTES_PADRAO: AjustesTreino = { pedras: 'todas' }
 
 /** Mão da base (pronta no app) ou gerada e guardada no aparelho. A resposta e a dificuldade saem do motor. */
 export interface MaoBase {

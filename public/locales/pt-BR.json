@@ -385,9 +385,7 @@
       "nonDealer": "Não-dealer",
       "honba": "{{n}} honba",
       "sticks": "Varetas de Riichi na mesa: {{n}}",
-      "label": "Mão: {{tiles}}. {{win}} com {{tile}}",
-      "dora": "Dora: {{tile}}",
-      "uraDora": "Ura-dora: {{tile}}"
+      "label": "Mão: {{tiles}}. {{win}} com {{tile}}"
     },
     "points": {
       "was": "Era {{n}}",
@@ -514,9 +512,6 @@
       "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
     },
     "settings": {
-      "showDora": "Mostrar dora real",
-      "on": "Ligado",
-      "off": "Desligado",
       "button": "Ajustes do treino",
       "title": "Ajustes",
       "help": "Valem só para este modo e ficam salvos. As mãos vêm misturadas, das simples às difíceis, e as difíceis valem mais XP.",

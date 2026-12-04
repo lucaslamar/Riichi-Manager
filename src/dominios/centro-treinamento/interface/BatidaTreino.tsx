@@ -4,47 +4,69 @@ import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constan
 import { PedraSvg } from '@/dominios/calculadora-mao/interface/compartilhado/componentes/PedraSvg'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.css'
-import { doraDoIndicador, ehOya } from '../logica/batida'
+import { ehOya } from '../logica/batida'
 import type { Batida } from '../logica/tipos'
 import { ListaYakuTreino } from './ListaYakuTreino'
 
 const VENTOS = ['east', 'south', 'west', 'north']
 
-/** Como na Calculadora: o indicador aberto e os outros 4 virados. */
-const INDICADORES_NA_PAREDE = 5
+/** Pilhas do muro morto, como na Calculadora: a do indicador e as outras 4 viradas. */
+const PILHAS_DO_MURO = 5
 
-function Indicadores({ rotulo, indicador, mostrarDora }: { rotulo: string; indicador: string; mostrarDora: string | null }) {
+function FileiraDoMuro({ indicador, rotulo }: { indicador: string; rotulo: string }) {
   return (
-    <div className="linha-indicadores-resultado">
-      <strong>{rotulo}</strong>
-      <span className="tiles-indicadores-resultado">
-        <span className="chip-pedra mini">
-          <PedraSvg pedra={indicador} />
-        </span>
-        {Array.from({ length: INDICADORES_NA_PAREDE - 1 }, (_, indice) => (
-          <span key={indice} className="chip-pedra mini indicador-fechado">
-            <PedraSvg virada />
-          </span>
-        ))}
+    <span className="tiles-indicadores-resultado">
+      <span className="chip-pedra mini" role="img" aria-label={`${rotulo}: ${nomePedraAcessivel(indicador)}`}>
+        <PedraSvg pedra={indicador} />
       </span>
-      {mostrarDora && <span className="treino-dora-real">{mostrarDora}</span>}
+      {Array.from({ length: PILHAS_DO_MURO - 1 }, (_, indice) => (
+        <span key={indice} className="chip-pedra mini indicador-fechado" aria-hidden="true">
+          <PedraSvg virada />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/**
+ * Só o indicador de dora fica sozinho. Com o de Ura-dora, os dois vão no mesmo
+ * muro, o Ura embaixo do de dora, como na mesa (pedido do usuário em 03/12/2026).
+ */
+function Indicadores({ dora, ura }: { dora: string; ura?: string }) {
+  const { t } = useI18n()
+  const rotuloDora = t('calculator.doraIndicators')
+  return (
+    <div className="indicadores-resultado treino-indicadores">
+      <div className="linha-indicadores-resultado">
+        <strong>{rotuloDora}</strong>
+        {ura ? (
+          <span className="treino-muro">
+            <FileiraDoMuro indicador={dora} rotulo={rotuloDora} />
+            <FileiraDoMuro indicador={ura} rotulo={t('calculator.uraDoraIndicators')} />
+          </span>
+        ) : (
+          <span className="tiles-indicadores-resultado">
+            <span className="chip-pedra mini" role="img" aria-label={`${rotuloDora}: ${nomePedraAcessivel(dora)}`}>
+              <PedraSvg pedra={dora} />
+            </span>
+          </span>
+        )}
+      </div>
     </div>
   )
 }
 
 /**
  * Mão pronta do Yaku e dos Pontos: as condições em etiquetas (cor só nas de
- * situação: Riichi e Tsumo), as 13 pedras numa linha só, separadas por naipe, a
- * pedra da batida no fim com borda rosa e "Tsumo" ou "Ron", os indicadores no
- * jeito da Calculadora e, nos Pontos, os Yaku da mão sem o han.
+ * situação: Riichi e Tsumo), as pedras grandes como nos outros modos (7 por
+ * linha em pé), a pedra da batida no fim com borda rosa e "Tsumo" ou "Ron", os
+ * indicadores no jeito da Calculadora e, nos Pontos, os Yaku da mão sem o han.
  */
 export function BatidaTreino({
   batida,
-  mostrarDora,
   yaku,
 }: {
   batida: Batida
-  mostrarDora: boolean
   yaku?: string[]
 }) {
   const { t } = useI18n()
@@ -53,8 +75,6 @@ export function BatidaTreino({
   const mao = pedras.filter((_, indice) => indice !== vencedora)
   const vento = (pedra: string) => t(`winds.${VENTOS[Number(pedra[0]) - 1]}`)
   const vitoria = t(`calculator.${batida.vitoria}`)
-  const dora = (indicador: string, chave: string) =>
-    mostrarDora ? t(chave, { tile: nomePedraAcessivel(doraDoIndicador(indicador)) }) : null
 
   return (
     <div className="treino-batida modal-resultado">
@@ -79,7 +99,7 @@ export function BatidaTreino({
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta
             key={indice}
-            className={`treino-pedra-linha${indice > 0 && mao[indice - 1][1] !== pedra[1] ? ' novo-naipe' : ''}`}
+            className="treino-pedra-linha"
           >
             <PedraYaku pedra={pedra} />
           </span>
@@ -91,20 +111,7 @@ export function BatidaTreino({
           </span>
         </span>
       </div>
-      <div className="indicadores-resultado">
-        <Indicadores
-          rotulo={t('calculator.doraIndicators')}
-          indicador={batida.indicadorDora}
-          mostrarDora={dora(batida.indicadorDora, 'training.hand.dora')}
-        />
-        {batida.indicadorUra && (
-          <Indicadores
-            rotulo={t('calculator.uraDoraIndicators')}
-            indicador={batida.indicadorUra}
-            mostrarDora={dora(batida.indicadorUra, 'training.hand.uraDora')}
-          />
-        )}
-      </div>
+      <Indicadores dora={batida.indicadorDora} ura={batida.indicadorUra ?? undefined} />
       {yaku && <ListaYakuTreino linhas={yaku.map((nome) => [nome, null])} />}
     </div>
   )

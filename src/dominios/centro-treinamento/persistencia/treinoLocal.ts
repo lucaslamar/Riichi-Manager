@@ -32,11 +32,8 @@ function gravar<T>(chave: string, modo: ModoComPerguntas, valor: T) {
 const ehMaoBase = (item: unknown): item is MaoBase => typeof (item as MaoBase)?.mao === 'string'
 
 export function lerAjustesTreino(modo: ModoComPerguntas): AjustesTreino {
-  const { pedras, mostrarDora } = ler<Partial<AjustesTreino>>(CHAVE_AJUSTES_TREINO)[modo] ?? {}
-  return {
-    pedras: pedras && PEDRAS_TREINO.includes(pedras) ? pedras : AJUSTES_PADRAO.pedras,
-    mostrarDora: typeof mostrarDora === 'boolean' ? mostrarDora : AJUSTES_PADRAO.mostrarDora,
-  }
+  const { pedras } = ler<Partial<AjustesTreino>>(CHAVE_AJUSTES_TREINO)[modo] ?? {}
+  return { pedras: pedras && PEDRAS_TREINO.includes(pedras) ? pedras : AJUSTES_PADRAO.pedras }
 }
 
 export function salvarAjustesTreino(modo: ModoComPerguntas, ajustes: AjustesTreino) {

@@ -45,12 +45,9 @@ function Opcoes<T extends string | number>({
 export function BotaoAjustesTreino({
   ajustes,
   aoMudar,
-  comDora = false,
 }: {
   ajustes: AjustesTreino
   aoMudar: (ajustes: AjustesTreino) => void
-  /** Yaku e Pontos: o "Mostrar dora real". */
-  comDora?: boolean
 }) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState(false)
@@ -82,15 +79,6 @@ export function BotaoAjustesTreino({
             nome={(pedras) => t(`training.tiles.${pedras}`)}
             aoEscolher={(pedras) => aoMudar({ ...ajustes, pedras })}
           />
-          {comDora && (
-            <Opcoes
-              rotulo={t('training.settings.showDora')}
-              opcoes={['sim', 'nao'] as const}
-              atual={ajustes.mostrarDora ? 'sim' : 'nao'}
-              nome={(opcao) => t(`training.settings.${opcao === 'sim' ? 'on' : 'off'}`)}
-              aoEscolher={(opcao) => aoMudar({ ...ajustes, mostrarDora: opcao === 'sim' })}
-            />
-          )}
         </Modal>
       )}
     </>
