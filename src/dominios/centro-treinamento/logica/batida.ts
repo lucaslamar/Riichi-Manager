@@ -23,6 +23,7 @@ import type {
   PedrasTreino,
   PerguntaPontos,
   PerguntaYaku,
+  RespostaPontos,
 } from './tipos'
 
 /**
@@ -127,8 +128,10 @@ export interface BatidaCalculada {
 
 /**
  * Mão pronta com contexto sorteado: ron ou tsumo, ventos, Riichi às vezes (sempre
- * que a mão não tem outro Yaku), indicadores e às vezes um 5 vermelho. Fica de
- * fora mão de Yakuman e de 13 han ou mais.
+ * que a mão não tem outro Yaku), indicadores, às vezes um 5 vermelho e às vezes
+ * honba e varetas de Riichi na mesa (decisão do usuário em 03/12/2026). O honba
+ * entra no pagamento, as varetas só aparecem. Fica de fora mão de Yakuman e de 13
+ * han ou mais.
  */
 export function gerarBatida(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): BatidaCalculada {
   for (;;) {
@@ -145,7 +148,8 @@ export function gerarBatida(aleatorio: Aleatorio = Math.random, pedras: PedrasTr
       riichi: aleatorio() < 0.6,
       indicadorDora,
       indicadorUra: null,
-      honba: 0,
+      honba: aleatorio() < 0.3 ? 1 + sortearAte(aleatorio, 3) : 0,
+      varetas: aleatorio() < 0.2 ? 1 + sortearAte(aleatorio, 2) : 0,
     }
     let resultado = resultadoDaBatida(batida)
     if (resultado.semYaku && !batida.riichi) {
@@ -224,7 +228,7 @@ export function perguntaDeYaku({ batida, resultado }: BatidaCalculada, aleatorio
     dificuldade: dificuldadeDoYaku(certos.length, doras),
     mao: batida.mao,
     batida,
-    resposta: { yaku: certos, ...doras },
+    resposta: { yaku: certos, doras: doras.dora + doras.ura + doras.aka },
     opcoes: opcoesDeYaku(aleatorio, certos),
     yakuComHan: yakuComHan(resultado),
     han: resultado.han,
@@ -236,16 +240,27 @@ export function gerarYaku(aleatorio: Aleatorio = Math.random, pedras: PedrasTrei
   return perguntaDeYaku(gerarBatida(aleatorio, pedras), aleatorio)
 }
 
-/** O valor de um han e fu para quem bateu (dealer ou não) e do jeito que bateu. */
-export function opcaoDePontos(han: number, fu: number, vitoria: Batida['vitoria'], oya: boolean): OpcaoPontos {
+/** Cada honba vale 300 no ron e 100 de cada um no tsumo. */
+const VALOR_DO_HONBA = 300
+
+/** O valor de um han e fu para quem bateu (dealer ou não), do jeito que bateu, com o honba. */
+export function opcaoDePontos(
+  han: number,
+  fu: number,
+  vitoria: Batida['vitoria'],
+  oya: boolean,
+  honba = 0,
+): OpcaoPontos {
   const pontos = calcularHanFu(han, fu, configuracaoPadrao)
   const { nome } = calcularPatamarHanFu(han, fu, configuracaoPadrao)
+  const ron = honba * VALOR_DO_HONBA
+  const cada = ron / 3
   const pagamento: Pagamento =
     vitoria === 'ron'
-      ? { ron: oya ? pontos.ronOya : pontos.ronKo }
+      ? { ron: (oya ? pontos.ronOya : pontos.ronKo) + ron }
       : oya
-        ? { todos: pontos.tsumoOya }
-        : { ko: pontos.tsumoKo, oya: pontos.tsumoOya }
+        ? { todos: pontos.tsumoOya + cada }
+        : { ko: pontos.tsumoKo + cada, oya: pontos.tsumoOya + cada }
   return { han, fu, limite: nome, pagamento }
 }
 
@@ -265,10 +280,11 @@ export function opcoesDePontos(
   certa: OpcaoPontos,
   vitoria: Batida['vitoria'],
   oya: boolean,
+  honba = 0,
 ): OpcaoPontos[] {
   const chave = (opcao: OpcaoPontos) => JSON.stringify(opcao.pagamento)
   const vizinhas = Array.from({ length: 12 }, (_, posicao) => posicao + 1)
-    .flatMap((han) => fuDoHan(han, vitoria).map((fu) => opcaoDePontos(han, fu, vitoria, oya)))
+    .flatMap((han) => fuDoHan(han, vitoria).map((fu) => opcaoDePontos(han, fu, vitoria, oya, honba)))
     .map((opcao) => ({
       opcao,
       distancia: Math.abs(opcao.han - certa.han) * 2 + Math.abs(opcao.fu - certa.fu) / 10 + aleatorio() * 2,
@@ -302,7 +318,7 @@ export function perguntaDePontos({ batida, resultado }: BatidaCalculada, aleator
     limite: resultado.nome ?? null,
     pagamento: pagamentoDoResultado(resultado, oya),
   }
-  const opcoes = opcoesDePontos(aleatorio, certa, batida.vitoria, oya)
+  const opcoes = opcoesDePontos(aleatorio, certa, batida.vitoria, oya, batida.honba)
   return {
     tipo: 'pontos',
     dificuldade: dificuldadeDosPontos(certa.limite, batida.vitoria),
@@ -311,7 +327,65 @@ export function perguntaDePontos({ batida, resultado }: BatidaCalculada, aleator
     resposta: opcoes.indexOf(certa),
     opcoes,
     yakuComHan: yakuComHan(resultado),
+    han: certa.han,
+    fu: certa.fu,
+    limite: certa.limite,
+    fuDetalhes: resultado.fuDetalhes.map(({ tipo, descricao, fu, pedras, semPedra }) => ({
+      tipo,
+      descricao,
+      fu,
+      ...(pedras ? { pedras } : {}),
+      ...(semPedra ? { semPedra } : {}),
+    })),
   }
+}
+
+/** Han do stepper do Calcular pontos: 1 a 13. */
+export const HAN_DO_TREINO = 13
+
+/** Fu do stepper: só os que existem. */
+export const FU_DO_TREINO = [20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110]
+
+/** Do Mangan (5 han) para cima o fu não conta. */
+export const HAN_DO_MANGAN = 5
+
+/** Patamar de cada han a partir de 5, para o rótulo do stepper. */
+export function patamarDoHan(han: number): string | null {
+  if (han >= 13) return 'Yakuman'
+  if (han >= 11) return 'Sanbaiman'
+  if (han >= 8) return 'Baiman'
+  if (han >= 6) return 'Haneman'
+  return han >= HAN_DO_MANGAN ? 'Mangan' : null
+}
+
+export interface CorrecaoHanFu {
+  pontos: number
+  hanCerto: boolean
+  /** null quando o fu não conta (a mão certa é Mangan ou mais). */
+  fuCerto: boolean | null
+}
+
+/**
+ * Pontos da etapa do han e fu (pedido do usuário em 03/12/2026): só o han ou só o
+ * fu valem 1, os dois valem 3. Do Mangan para cima o fu não conta e o han certo
+ * já vale os 3.
+ */
+export function corrigirHanFu(pergunta: PerguntaPontos, han: number, fu: number | null): CorrecaoHanFu {
+  const hanCerto = han === pergunta.han
+  if (pergunta.han >= HAN_DO_MANGAN) return { pontos: hanCerto ? 3 : 0, hanCerto, fuCerto: null }
+  const fuCerto = fu === pergunta.fu
+  return { pontos: hanCerto && fuCerto ? 3 : hanCerto || fuCerto ? 1 : 0, hanCerto, fuCerto }
+}
+
+/** A pontuação certa vale 2. */
+export const PONTOS_DA_PONTUACAO = 2
+
+/** No máximo 5 por mão: 3 do han e fu e 2 da pontuação. */
+export const PONTOS_POR_MAO = 5
+
+export function pontosDaResposta(pergunta: PerguntaPontos, resposta: RespostaPontos): number {
+  const pontuacao = resposta.opcao === pergunta.resposta ? PONTOS_DA_PONTUACAO : 0
+  return corrigirHanFu(pergunta, resposta.han, resposta.fu).pontos + pontuacao
 }
 
 export function gerarPontos(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaPontos {

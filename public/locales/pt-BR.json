@@ -379,6 +379,44 @@
     }
   },
   "training": {
+    "hand": {
+      "winds": "Rodada {{round}} · Você {{seat}}",
+      "dealer": "Dealer",
+      "nonDealer": "Não-dealer",
+      "honba": "{{n}} honba",
+      "sticks": "Varetas de Riichi na mesa: {{n}}",
+      "label": "Mão: {{tiles}}. {{win}} com {{tile}}",
+      "dora": "Dora: {{tile}}",
+      "uraDora": "Ura-dora: {{tile}}"
+    },
+    "points": {
+      "was": "Era {{n}}",
+      "fuFromMangan": "Fu não conta a partir de Mangan",
+      "fuDoesNotCount": "A mão é Mangan ou mais: o fu não conta.",
+      "next": "Próximo: pontuação",
+      "payRon": "Quem descartou paga",
+      "payAllLabel": "Cada um paga (all)",
+      "paySplitLabel": "Não-dealer paga / Dealer paga",
+      "toastBoth": "+{{n}} Han e fu certos!",
+      "toastOne": "+{{n}} Acertou metade",
+      "toastNone": "Han e fu errados",
+      "toastScore": "+{{n}} Pontuação certa!",
+      "toastScoreWrong": "Pontuação errada",
+      "title": "{{n}} de {{max}} pontos",
+      "breakdown": "Han e fu: +{{hanFu}} · Pontuação: +{{score}}",
+      "fuTotal": "Total: {{fu}} fu",
+      "fuRounded": "Soma {{sum}} fu, arredonda para {{fu}} fu"
+    },
+    "yaku": {
+      "modalTitle": "Yaku da mão",
+      "marked": "Marcados",
+      "unmark": "Tirar {{name}}",
+      "search": "Buscar Yaku",
+      "noResults": "Nenhum Yaku com esse nome",
+      "done": "Pronto",
+      "mark": "Marcar Yaku",
+      "edit": "Mudar Yaku"
+    },
     "seeGuide": "Ver no Guia",
     "seeGuideLabel": "Ver {{name}} no Guia de bolso",
     "friend": "Desafiar um amigo",
@@ -420,14 +458,14 @@
       },
       "yaku": {
         "question": "Quais Yaku a mão tem?",
-        "hint": "Marque todos os Yaku e conte as doras. Só vale com tudo certo.",
+        "hint": "Marque os Yaku e conte as doras na mão. Só vale com tudo certo.",
         "name": "Reconhecer Yaku",
         "help": "Marque todos os Yaku da mão pronta.",
         "why": "Sem Yaku não dá para bater. Reconhecer os Yaku da mão evita ficar sem saída e mostra caminhos para mãos mais caras."
       },
       "pontos": {
         "question": "Quanto a mão vale?",
-        "hint": "Escolha o que cada um paga. A correção mostra o han e o fu.",
+        "hint": "Calcule han, fu e pontos.",
         "name": "Calcular pontos",
         "help": "Escolha quanto a mão vale e veja o han e o fu.",
         "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
@@ -439,19 +477,13 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "winningTile": "Pedra da batida",
-      "doraIndicator": "Indicador de dora",
-      "uraIndicator": "Indicador de Ura-dora",
-      "yakuList": "Yaku da mão",
-      "less": "Menos {{name}}",
-      "more": "Mais {{name}}",
       "options": "Respostas",
       "confirm": "Confirmar",
       "discardLabel": "Mão: toque na pedra para descartar",
       "discardTile": "Descartar {{tile}}"
     },
     "feedback": {
-      "yakuLegend": "Na lista, ✓ verde são os Yaku que você marcou certo, + são os que faltaram e ✗ vermelho os que a mão não tem.",
+      "yakuLegend": "✓ verde são os Yaku que você marcou certo, + são os que faltaram e ✗ vermelho os que a mão não tem.",
       "yakuRight": "certo",
       "yakuMissed": "faltou marcar",
       "yakuWrong": "a mão não tem",
@@ -482,6 +514,9 @@
       "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
     },
     "settings": {
+      "showDora": "Mostrar dora real",
+      "on": "Ligado",
+      "off": "Desligado",
       "button": "Ajustes do treino",
       "title": "Ajustes",
       "help": "Valem só para este modo e ficam salvos. As mãos vêm misturadas, das simples às difíceis, e as difíceis valem mais XP.",
@@ -494,6 +529,8 @@
       "umNaipe": "Um naipe só"
     },
     "stats": {
+      "hand": "Mão {{n}}",
+      "points": "{{n}} pontos",
       "correct": "{{correct}} de {{answered}} certas",
       "streak": "{{n}} seguidas"
     },

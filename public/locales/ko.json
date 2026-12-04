@@ -379,6 +379,44 @@
     }
   },
   "training": {
+    "hand": {
+      "winds": "장풍 {{round}} · 자풍 {{seat}}",
+      "dealer": "친",
+      "nonDealer": "자",
+      "honba": "{{n}}본장",
+      "sticks": "공탁 리치봉: {{n}}",
+      "label": "손패: {{tiles}}. {{tile}}(으)로 {{win}}",
+      "dora": "도라: {{tile}}",
+      "uraDora": "뒷도라: {{tile}}"
+    },
+    "points": {
+      "was": "정답은 {{n}}",
+      "fuFromMangan": "만관부터는 부를 세지 않아요",
+      "fuDoesNotCount": "만관 이상이라 부는 세지 않아요.",
+      "next": "다음: 점수",
+      "payRon": "방총자가 내는 점수",
+      "payAllLabel": "각자 내는 점수 (올)",
+      "paySplitLabel": "자가 냄 / 친이 냄",
+      "toastBoth": "+{{n}} 판과 부 정답!",
+      "toastOne": "+{{n}} 절반 정답",
+      "toastNone": "판과 부 오답",
+      "toastScore": "+{{n}} 점수 정답!",
+      "toastScoreWrong": "점수 오답",
+      "title": "{{max}}점 중 {{n}}점",
+      "breakdown": "판과 부: +{{hanFu}} · 점수: +{{score}}",
+      "fuTotal": "합계: {{fu}}부",
+      "fuRounded": "합계 {{sum}}부, 올려서 {{fu}}부"
+    },
+    "yaku": {
+      "modalTitle": "손패의 역",
+      "marked": "고른 역",
+      "unmark": "{{name}} 빼기",
+      "search": "역 검색",
+      "noResults": "그 이름의 역이 없어요",
+      "done": "완료",
+      "mark": "역 고르기",
+      "edit": "역 바꾸기"
+    },
     "seeGuide": "가이드에서 보기",
     "seeGuideLabel": "포켓 가이드에서 {{name}} 보기",
     "friend": "친구에게 도전",
@@ -420,14 +458,14 @@
       },
       "yaku": {
         "question": "이 손패의 역은?",
-        "hint": "역을 모두 고르고 도라를 세어 보세요. 전부 맞아야 정답이에요.",
+        "hint": "역을 고르고 손패의 도라를 세어 보세요. 전부 맞아야 정답이에요.",
         "name": "역 찾기",
         "help": "완성된 손패의 역을 모두 고르세요.",
         "why": "역이 없으면 화료할 수 없습니다. 손의 역을 알아보면 막히는 일을 피하고 더 비싼 손으로 가는 길이 보입니다."
       },
       "pontos": {
         "question": "이 손패는 몇 점?",
-        "hint": "각자 내는 점수를 고르세요. 정답에서 판과 부를 보여 줘요.",
+        "hint": "판, 부, 점수를 계산해 보세요.",
         "name": "점수 계산",
         "help": "손패의 점수를 고르고 판과 부를 확인해 보세요.",
         "why": "판, 부, 점수를 알면 점수를 확인하고, 언제 승부할지 정하고, 각 손의 진짜 가치를 이해할 수 있습니다."
@@ -439,19 +477,13 @@
       "kokushi": "국사무쌍"
     },
     "session": {
-      "winningTile": "화료패",
-      "doraIndicator": "도라 표시패",
-      "uraIndicator": "뒷도라 표시패",
-      "yakuList": "손패의 역",
-      "less": "{{name}} 줄이기",
-      "more": "{{name}} 늘리기",
       "options": "답",
       "confirm": "확인",
       "discardLabel": "손패: 패를 눌러 버리기",
       "discardTile": "{{tile}} 버리기"
     },
     "feedback": {
-      "yakuLegend": "목록에서 초록 ✓는 맞게 고른 역, +는 빠뜨린 역, 빨간 ✗는 손패에 없는 역이에요.",
+      "yakuLegend": "초록 ✓는 맞게 고른 역, +는 빠뜨린 역, 빨간 ✗는 손패에 없는 역이에요.",
       "yakuRight": "정답",
       "yakuMissed": "빠뜨림",
       "yakuWrong": "손패에 없음",
@@ -482,6 +514,9 @@
       "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!"
     },
     "settings": {
+      "showDora": "실제 도라 보기",
+      "on": "켜짐",
+      "off": "꺼짐",
       "button": "훈련 설정",
       "title": "설정",
       "help": "이 모드에만 적용되며 저장됩니다. 손패는 쉬운 것부터 어려운 것까지 섞여서 나오고, 어려운 손패일수록 XP가 많습니다.",
@@ -494,6 +529,8 @@
       "umNaipe": "한 가지 수패만"
     },
     "stats": {
+      "hand": "{{n}}번째 손패",
+      "points": "{{n}}점",
       "correct": "{{answered}}문제 중 {{correct}}문제 정답",
       "streak": "{{n}}연속"
     },

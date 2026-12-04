@@ -379,6 +379,44 @@
     }
   },
   "training": {
+    "hand": {
+      "winds": "場風 {{round}} · 自風 {{seat}}",
+      "dealer": "親",
+      "nonDealer": "子",
+      "honba": "{{n}}本場",
+      "sticks": "供託リーチ棒: {{n}}",
+      "label": "手牌: {{tiles}}。{{tile}}で{{win}}",
+      "dora": "ドラ: {{tile}}",
+      "uraDora": "裏ドラ: {{tile}}"
+    },
+    "points": {
+      "was": "正解は {{n}}",
+      "fuFromMangan": "満貫以上は符を数えない",
+      "fuDoesNotCount": "満貫以上の手なので、符は数えません。",
+      "next": "次へ: 点数",
+      "payRon": "放銃者の支払い",
+      "payAllLabel": "各自の支払い (オール)",
+      "paySplitLabel": "子の支払い / 親の支払い",
+      "toastBoth": "+{{n}} 翻と符が正解！",
+      "toastOne": "+{{n}} 半分正解",
+      "toastNone": "翻と符が不正解",
+      "toastScore": "+{{n}} 点数が正解！",
+      "toastScoreWrong": "点数が不正解",
+      "title": "{{max}}点中 {{n}}点",
+      "breakdown": "翻と符: +{{hanFu}} · 点数: +{{score}}",
+      "fuTotal": "合計: {{fu}}符",
+      "fuRounded": "合計 {{sum}}符、切り上げて {{fu}}符"
+    },
+    "yaku": {
+      "modalTitle": "手の役",
+      "marked": "選んだ役",
+      "unmark": "{{name}}を外す",
+      "search": "役を検索",
+      "noResults": "その名前の役はありません",
+      "done": "完了",
+      "mark": "役を選ぶ",
+      "edit": "役を変える"
+    },
     "seeGuide": "ガイドで見る",
     "seeGuideLabel": "ポケットガイドで{{name}}を見る",
     "friend": "友だちに挑戦",
@@ -420,14 +458,14 @@
       },
       "yaku": {
         "question": "この手の役は？",
-        "hint": "役をすべて選び、ドラを数えよう。全部合っていれば正解。",
+        "hint": "役を選び、手のドラを数えよう。全部合っていれば正解。",
         "name": "役を見つける",
         "help": "和了形の役をすべて選ぼう。",
         "why": "役がなければ和了れません。手の役を見抜けば行き詰まりを防ぎ、より高い手への道が見えます。"
       },
       "pontos": {
         "question": "この手は何点？",
-        "hint": "支払いを選ぼう。答え合わせで翻と符がわかる。",
+        "hint": "翻、符、点数を計算しよう。",
         "name": "点数を計算",
         "help": "手の点数を選んで、翻と符を確かめよう。",
         "why": "翻・符・点数が分かれば、点数表を確認でき、いつ勝負すべきかを決め、それぞれの手の本当の価値を理解できます。"
@@ -439,19 +477,13 @@
       "kokushi": "国士無双"
     },
     "session": {
-      "winningTile": "和了牌",
-      "doraIndicator": "ドラ表示牌",
-      "uraIndicator": "裏ドラ表示牌",
-      "yakuList": "手の役",
-      "less": "{{name}}を減らす",
-      "more": "{{name}}を増やす",
       "options": "回答",
       "confirm": "確定",
       "discardLabel": "手牌：牌をタップして切る",
       "discardTile": "{{tile}}を切る"
     },
     "feedback": {
-      "yakuLegend": "リストの緑の✓は正しく選んだ役、+は選び忘れた役、赤の✗は手にない役です。",
+      "yakuLegend": "緑の✓は正しく選んだ役、+は選び忘れた役、赤の✗は手にない役です。",
       "yakuRight": "正解",
       "yakuMissed": "選び忘れ",
       "yakuWrong": "手にない",
@@ -482,6 +514,9 @@
       "streakBonus": "{{n}}問連続正解で+{{xp}} XP！"
     },
     "settings": {
+      "showDora": "実際のドラを表示",
+      "on": "オン",
+      "off": "オフ",
       "button": "トレーニングの設定",
       "title": "設定",
       "help": "このモードだけに適用され、保存されます。手牌はやさしいものから難しいものまで混ざって出題され、難しい手牌ほどXPが多くなります。",
@@ -494,6 +529,8 @@
       "umNaipe": "一色のみ"
     },
     "stats": {
+      "hand": "{{n}}局目",
+      "points": "{{n}}点",
       "correct": "{{answered}}問中{{correct}}問正解",
       "streak": "{{n}}連続"
     },

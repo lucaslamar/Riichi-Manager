@@ -117,6 +117,30 @@
   color: var(--cor-texto-suave, #7b8794);
 }
 
+/* Correção do Treino: a borda diz se acertou, e o valor certo aparece ao lado quando errou. */
+.controle-han-fu.certo {
+  border: 2px solid var(--texto-positivo);
+}
+
+.controle-han-fu.errado {
+  border: 2px solid var(--texto-erro);
+}
+
+.controle-han-fu.certo .controle-han-fu-corpo strong {
+  color: var(--texto-positivo);
+}
+
+.controle-han-fu.errado .controle-han-fu-corpo strong {
+  color: var(--texto-erro);
+}
+
+.controle-han-fu-certo {
+  color: var(--texto-positivo);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
 .controle-han-fu-rotulo {
   color: var(--cor-texto-suave, #607080);
   font-size: 0.82rem;
@@ -620,7 +644,31 @@
     min-height: 84px;
   }
 
-  .controle-han-fu-rotulo {
+  /* Correção do Treino: a borda diz se acertou, e o valor certo aparece ao lado quando errou. */
+.controle-han-fu.certo {
+  border: 2px solid var(--texto-positivo);
+}
+
+.controle-han-fu.errado {
+  border: 2px solid var(--texto-erro);
+}
+
+.controle-han-fu.certo .controle-han-fu-corpo strong {
+  color: var(--texto-positivo);
+}
+
+.controle-han-fu.errado .controle-han-fu-corpo strong {
+  color: var(--texto-erro);
+}
+
+.controle-han-fu-certo {
+  color: var(--texto-positivo);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.controle-han-fu-rotulo {
     font-size: 0.72rem;
   }
 

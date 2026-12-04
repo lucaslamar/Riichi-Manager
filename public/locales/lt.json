@@ -379,6 +379,44 @@
     }
   },
   "training": {
+    "hand": {
+      "winds": "Ratas {{round}} · Jūs {{seat}}",
+      "dealer": "Dalintojas",
+      "nonDealer": "Ne dalintojas",
+      "honba": "{{n}} honba",
+      "sticks": "Riichi lazdelės ant stalo: {{n}}",
+      "label": "Ranka: {{tiles}}. {{win}} su {{tile}}",
+      "dora": "Dora: {{tile}}",
+      "uraDora": "Ura-dora: {{tile}}"
+    },
+    "points": {
+      "was": "Buvo {{n}}",
+      "fuFromMangan": "Nuo Mangan fu neskaičiuojamas",
+      "fuDoesNotCount": "Ranka yra Mangan ar daugiau: fu neskaičiuojamas.",
+      "next": "Toliau: taškai",
+      "payRon": "Moka išmetęs žaidėjas",
+      "payAllLabel": "Kiekvienas moka (all)",
+      "paySplitLabel": "Ne dalintojas moka / Dalintojas moka",
+      "toastBoth": "+{{n}} Han ir fu teisingai!",
+      "toastOne": "+{{n}} Pusė teisingai",
+      "toastNone": "Han ir fu neteisingai",
+      "toastScore": "+{{n}} Taškai teisingai!",
+      "toastScoreWrong": "Taškai neteisingai",
+      "title": "{{n}} iš {{max}} taškų",
+      "breakdown": "Han ir fu: +{{hanFu}} · Taškai: +{{score}}",
+      "fuTotal": "Iš viso: {{fu}} fu",
+      "fuRounded": "Suma {{sum}} fu, apvalinama iki {{fu}} fu"
+    },
+    "yaku": {
+      "modalTitle": "Rankos Yaku",
+      "marked": "Pažymėti",
+      "unmark": "Pašalinti {{name}}",
+      "search": "Ieškoti Yaku",
+      "noResults": "Tokio Yaku nėra",
+      "done": "Baigta",
+      "mark": "Žymėti Yaku",
+      "edit": "Keisti Yaku"
+    },
     "seeGuide": "Žiūrėti gide",
     "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
     "friend": "Mesti iššūkį draugui",
@@ -420,14 +458,14 @@
       },
       "yaku": {
         "question": "Kokie Yaku yra rankoje?",
-        "hint": "Pažymėkite visus Yaku ir suskaičiuokite dora. Įskaitoma tik kai viskas teisinga.",
+        "hint": "Pažymėkite Yaku ir suskaičiuokite rankos dora. Įskaitoma tik kai viskas teisinga.",
         "name": "Atpažinkite Yaku",
         "help": "Pažymėkite visus baigtos rankos Yaku.",
         "why": "Be Yaku laimėti negalima. Atpažindami rankos Yaku išvengsite aklavietės ir pamatysite kelius į brangesnes rankas."
       },
       "pontos": {
         "question": "Kiek verta ranka?",
-        "hint": "Pasirinkite, kiek moka kiekvienas. Atsakyme matysite han ir fu.",
+        "hint": "Apskaičiuokite han, fu ir taškus.",
         "name": "Skaičiuokite taškus",
         "help": "Pasirinkite, kiek verta ranka, ir pažiūrėkite han ir fu.",
         "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
@@ -439,19 +477,13 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "winningTile": "Laimintis akmenėlis",
-      "doraIndicator": "Dora indikatorius",
-      "uraIndicator": "Ura-dora indikatorius",
-      "yakuList": "Rankos Yaku",
-      "less": "Mažiau: {{name}}",
-      "more": "Daugiau: {{name}}",
       "options": "Atsakymai",
       "confirm": "Patvirtinti",
       "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
       "discardTile": "Išmesti {{tile}}"
     },
     "feedback": {
-      "yakuLegend": "Sąraše žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
+      "yakuLegend": "Žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
       "yakuRight": "teisingai",
       "yakuMissed": "praleista",
       "yakuWrong": "rankoje nėra",
@@ -482,6 +514,9 @@
       "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
     },
     "settings": {
+      "showDora": "Rodyti tikrą dora",
+      "on": "Įjungta",
+      "off": "Išjungta",
       "button": "Treniruotės nustatymai",
       "title": "Nustatymai",
       "help": "Galioja tik šiam režimui ir išsaugomi. Rankos maišomos nuo paprastų iki sunkių, o už sunkias gaunate daugiau XP.",
@@ -494,6 +529,8 @@
       "umNaipe": "Tik viena spalva"
     },
     "stats": {
+      "hand": "Ranka {{n}}",
+      "points": "{{n}} taškai",
       "correct": "{{correct}} iš {{answered}} teisingai",
       "streak": "{{n}} iš eilės"
     },

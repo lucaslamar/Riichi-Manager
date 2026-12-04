@@ -170,7 +170,8 @@
 
 .treino-dica {
   margin: 4px 0 0;
-  color: var(--texto-apoio);
+  /* Mais contraste que o texto de apoio: é a instrução da pergunta. */
+  color: color-mix(in srgb, var(--texto-principal) 82%, transparent);
   font-size: 0.875rem;
 }
 
@@ -486,6 +487,7 @@
 
 /* ─── Yaku e Pontos: mão pronta com o contexto da batida ─────────────────── */
 
+/* Condições em etiquetas que não parecem botões. Cor só nas de situação (Riichi, Tsumo). */
 .treino-contexto {
   display: flex;
   flex-wrap: wrap;
@@ -496,157 +498,165 @@
 }
 
 .treino-contexto li {
-  padding: 4px 10px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 999px;
-  background: var(--superficie);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+  color: var(--texto-principal);
   font-size: 0.8125rem;
+  font-weight: 600;
 }
 
-.treino-contexto li.destaque {
-  border-color: var(--primario);
-  background: var(--info-fundo);
+.treino-contexto li.situacao {
+  background: color-mix(in srgb, var(--primario) 22%, transparent);
+  color: var(--primario);
+  font-weight: 800;
+}
+
+/* As 14 pedras numa linha só a partir de 360px: elas encolhem juntas. */
+.treino-mao-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 10px 8px 22px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+  box-sizing: border-box;
+}
+
+.treino-pedra-linha {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 44px;
+}
+
+.treino-pedra-linha.novo-naipe {
+  margin-left: 4px;
+}
+
+.treino-pedra-linha .yaku-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+  border-radius: 4px;
+}
+
+/* Pedra da batida: separada da mão, com a borda rosa do app e "Tsumo" ou "Ron" embaixo. */
+.treino-pedra-batida {
+  margin-left: 8px;
+}
+
+.treino-pedra-batida .yaku-tile {
+  outline: 2px solid var(--rosa-choque);
+  outline-offset: 1px;
+}
+
+.treino-pedra-batida-rotulo {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--rosa-choque);
+  font-size: 0.625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .treino-mao-linha {
+    justify-content: center;
+  }
+}
+
+.treino-batida .indicadores-resultado {
+  --modal-borda: var(--linha-divisoria);
+}
+
+.treino-dora-real {
+  flex-basis: 100%;
+  color: var(--texto-principal);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
-.treino-indicadores {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 16px;
-  margin: 10px 0 0;
-}
-
-.treino-indicadores > div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.treino-indicadores dt {
-  color: var(--texto-apoio);
-  font-size: 0.8125rem;
-}
-
-.treino-indicadores dd {
-  margin: 0;
-}
-
-.treino-indicadores .yaku-tile {
-  width: 30px;
-  height: auto;
-  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
-}
-
-/* Lista de Yaku para marcar: o estado tem ícone além da cor. */
-.treino-resposta-yaku {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.treino-yaku {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
+.treino-lista-yaku {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.treino-yaku-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 12px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 10px;
-  background: var(--superficie);
-  color: var(--texto-principal);
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.treino-yaku-item:disabled {
+.treino-lista-yaku .chip-yaku {
   cursor: default;
 }
 
-.treino-yaku-item.marcado {
-  border: 2px solid var(--primario);
-  background: var(--info-fundo);
+/* ─── Reconhecer Yaku: cartões, folha de marcar e contador de doras ───────── */
+
+.treino-resposta-yaku {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.treino-yaku-item.certo {
-  border: 2px solid var(--texto-positivo);
+.treino-resposta-yaku .modal-resultado .rotulo-lista-resultado {
+  margin: 0 0 8px;
+}
+
+.treino-chip-yaku i {
+  font-size: 0.9rem;
+}
+
+.treino-chip-yaku.certo {
+  border-color: var(--texto-positivo);
   color: var(--texto-positivo);
 }
 
-.treino-yaku-item.faltou {
-  border: 2px dashed var(--texto-positivo);
+.treino-chip-yaku.faltou {
+  border: 1px dashed var(--texto-positivo);
   color: var(--texto-positivo);
 }
 
-.treino-yaku-item.errado {
-  border: 2px solid var(--texto-erro);
+.treino-chip-yaku.errado {
+  border-color: var(--texto-erro);
   color: var(--texto-erro);
 }
 
-.treino-doras {
+.treino-botao-marcar-yaku {
+  min-height: 48px;
+}
+
+.treino-modal-yaku .opcao-seletor-jogador[aria-pressed='true'] {
+  color: var(--primario);
+  font-weight: 800;
+}
+
+.treino-yaku-marcado {
+  color: var(--primario);
+}
+
+.treino-modal-yaku-pronto {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.treino-contador-doras {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
-.treino-contador {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 4px 0 12px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 10px;
-  background: var(--superficie);
+.treino-contador-doras .contador-dora-manual {
+  justify-content: space-between;
 }
 
-.treino-contador.errado {
-  border: 2px solid var(--texto-erro);
-}
-
-.treino-contador-nome {
-  flex: 1;
-  font-weight: 600;
-}
-
-.treino-contador button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 8px;
-  background: var(--info-fundo);
-  color: var(--primario);
-  cursor: pointer;
-}
-
-.treino-contador button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.treino-contador output {
-  min-width: 2ch;
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-align: center;
+.treino-contador-doras.errado .contador-dora-manual {
+  border-color: var(--texto-erro);
 }
 
 .treino-contador-certo {
-  padding-right: 8px;
   color: var(--texto-erro);
   font-size: 0.8125rem;
   font-weight: 700;
@@ -657,13 +667,50 @@
   background: color-mix(in srgb, var(--primario) 45%, var(--superficie));
 }
 
-/* Pontos: o valor em cima e, depois de responder, o han e o fu de cada um. */
+/* ─── Calcular pontos: duas etapas ────────────────────────────────────────── */
+
+.treino-resposta-pontos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treino-resposta-pontos .controle-han-fu {
+  min-height: 0;
+  padding: 12px 8px;
+}
+
+.treino-resposta-pontos .aviso-fu-han-fu {
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.treino-arredondamento {
+  margin: 8px 0 0;
+  color: var(--texto-principal);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.treino-detalhe-pontos {
+  --modal-borda: var(--linha-divisoria);
+}
+
+.treino-rotulo-pagamento {
+  margin: 4px 0 0;
+  color: var(--texto-principal);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
 .treino-opcao-pontos {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
+  min-height: 56px;
   padding: 6px 8px;
   font-size: 1.0625rem;
 }
@@ -674,17 +721,57 @@
   font-weight: 600;
 }
 
-.treino-yaku-han {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.treino-placar-pontos {
+  margin-left: auto;
+  color: var(--primario);
+  font-weight: 800;
 }
 
-.treino-yaku-han li {
+.treino-resumo-pontos {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.treino-correcao-batida {
+  --modal-borda: var(--linha-divisoria);
+  --resultado-cartao: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+}
+
+.treino-correcao-batida .divisor-resultado:first-child {
+  display: none;
+}
+
+/* Aviso rápido dos pontos de cada etapa, no topo. */
+.treino-aviso-pontos {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  left: calc(var(--largura-trilho, 0px) + 12px);
+  right: 12px;
+  z-index: 30;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.treino-aviso-pontos span {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(16, 42, 67, 0.25);
+  animation: treino-aviso-entra 0.2s ease-out;
+}
+
+@keyframes treino-aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treino-aviso-pontos span {
+    animation: none;
+  }
 }

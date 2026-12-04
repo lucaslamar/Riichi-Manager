@@ -40,12 +40,14 @@ import {
   pedrasUteis,
   perguntaDaMao,
   proximaPergunta,
+  proximaSequencia,
   servePara,
   type ModoComPerguntas,
 } from '../src/dominios/centro-treinamento/logica/sessao'
 import {
   dificuldadeDosPontos,
   dificuldadeDoYaku,
+  corrigirHanFu,
   dorasDaBatida,
   ehOya,
   gerarBatida,
@@ -53,6 +55,7 @@ import {
   gerarYaku,
   opcaoDePontos,
   pagamentoDoResultado,
+  pontosDaResposta,
   resultadoDaBatida,
   totalDoPagamento,
   yakuSemDoras,
@@ -373,7 +376,9 @@ teste('Yaku: lista com os da mão e parecidos, e só vale tudo certo (Yaku e dor
     assert.ok(resposta.yaku.every((nome) => opcoes.includes(nome)), 'a lista tem todos os Yaku da mão')
     assert.ok(opcoes.length >= 9 && new Set(opcoes).size === opcoes.length, opcoes.join())
     assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: [...resposta.yaku].reverse() }), 1)
-    assert.equal(notaDaResposta(pergunta, { ...resposta, dora: resposta.dora + 1 }), 0, 'dora errada')
+    assert.equal(notaDaResposta(pergunta, { ...resposta, doras: resposta.doras + 1 }), 0, 'doras erradas')
+    const { dora, ura, aka } = dorasDaBatida(pergunta.batida)
+    assert.equal(resposta.doras, dora + ura + aka, 'as doras somam Dora, Ura-dora e Aka dora')
     assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: resposta.yaku.slice(1) }), 0, 'faltou um Yaku')
     const sobra = opcoes.find((nome) => !resposta.yaku.includes(nome))!
     assert.equal(notaDaResposta(pergunta, { ...resposta, yaku: [...resposta.yaku, sobra] }), 0, 'marcou um a mais')
@@ -393,15 +398,67 @@ teste('pontos: 4 valores com pagamentos diferentes, o certo é o do motor, e a t
     const resultado = resultadoDaBatida(batida)
     const certa = opcoes[resposta]
     assert.deepEqual(certa.pagamento, pagamentoDoResultado(resultado, ehOya(batida)))
-    assert.deepEqual(opcaoDePontos(certa.han, certa.fu, batida.vitoria, ehOya(batida)).pagamento, certa.pagamento)
-    assert.equal(notaDaResposta(pergunta, resposta), 1)
-    assert.equal(notaDaResposta(pergunta, (resposta + 1) % 4), 0)
+    assert.deepEqual(opcaoDePontos(certa.han, certa.fu, batida.vitoria, ehOya(batida), batida.honba).pagamento, certa.pagamento)
+    assert.equal(pergunta.han, resultado.han)
+    assert.equal(pergunta.fu, resultado.fu)
+    const soma = pergunta.fuDetalhes.reduce((total, { fu }) => total + fu, 0)
+    assert.ok(pergunta.fu === 25 || Math.ceil(soma / 10) * 10 === pergunta.fu, `fu ${soma} -> ${pergunta.fu}`)
+    const tudoCerto = { han: pergunta.han, fu: pergunta.han >= 5 ? null : pergunta.fu, opcao: resposta }
+    assert.equal(notaDaResposta(pergunta, tudoCerto), 1)
+    assert.equal(notaDaResposta(pergunta, { han: 0, fu: 0, opcao: (resposta + 1) % 4 }), 0)
     const totais = opcoes.map(({ pagamento }) => totalDoPagamento(pagamento))
     assert.deepEqual(totais, [...totais].sort((um, outro) => um - outro), 'do menor para o maior')
   }
   assert.equal(dificuldadeDosPontos('Mangan', 'tsumo'), 1)
   assert.equal(dificuldadeDosPontos(null, 'ron'), 2)
   assert.equal(dificuldadeDosPontos(null, 'tsumo'), 3)
+})
+
+teste('pontos: han e fu valem 1 (um certo) ou 3 (os dois), a pontuação 2, até 5. Do Mangan para cima o han certo já vale 3', () => {
+  const base = gerarPontos(comSemente(30))
+  const comHan = (han: number, fu: number) => ({ ...base, han, fu })
+  const abaixo = comHan(3, 40)
+  assert.deepEqual(corrigirHanFu(abaixo, 3, 40), { pontos: 3, hanCerto: true, fuCerto: true })
+  assert.equal(corrigirHanFu(abaixo, 3, 50).pontos, 1)
+  assert.equal(corrigirHanFu(abaixo, 2, 40).pontos, 1)
+  assert.equal(corrigirHanFu(abaixo, 5, null).pontos, 0)
+  const mangan = comHan(6, 30)
+  assert.deepEqual(corrigirHanFu(mangan, 6, null), { pontos: 3, hanCerto: true, fuCerto: null })
+  assert.equal(corrigirHanFu(mangan, 4, 30).pontos, 0, 'fu não conta do Mangan para cima')
+  assert.equal(pontosDaResposta(abaixo, { han: 3, fu: 40, opcao: abaixo.resposta }), 5)
+  assert.equal(pontosDaResposta(abaixo, { han: 3, fu: 50, opcao: abaixo.resposta }), 3)
+  assert.equal(notaDaResposta(abaixo, { han: 3, fu: 50, opcao: abaixo.resposta }), 3 / 5)
+  assert.equal(eventoDoAcerto('s', 1, 3, 3 / 5).xp, 4, 'XP pelos pontos, arredondado')
+})
+
+teste('sequência: nos Pontos só a mão perfeita soma, o descarte aceitável não mexe', () => {
+  const pontos = gerarPontos(comSemente(31))
+  const descarte = gerarDescarte(comSemente(31))
+  assert.equal(proximaSequencia(pontos, 1, 4), 5)
+  assert.equal(proximaSequencia(pontos, 0.6, 4), 0)
+  assert.equal(proximaSequencia(descarte, 0.5, 4), 4)
+  assert.equal(proximaSequencia(descarte, 0, 4), 0)
+})
+
+teste('fu das mãos especiais pelo motor: Chiitoitsu 25, Pinfu tsumo 20, Pinfu ron 30, e o honba no pagamento', () => {
+  const batida = (mao: string, pedraVencedora: string, vitoria: 'ron' | 'tsumo', honba = 0) => ({
+    mao,
+    pedraVencedora,
+    vitoria,
+    ventoRodada: '1z',
+    ventoAssento: '2z',
+    riichi: true,
+    indicadorDora: '1z',
+    indicadorUra: '1z',
+    honba,
+  })
+  assert.equal(resultadoDaBatida(batida('1199m3355p77s1155z', '5z', 'ron')).fu, 25)
+  assert.equal(resultadoDaBatida(batida('234567m234p66789s', '9s', 'tsumo')).fu, 20)
+  assert.equal(resultadoDaBatida(batida('234567m234p66789s', '9s', 'ron')).fu, 30)
+  const comHonba = resultadoDaBatida(batida('234567m234p66789s', '9s', 'ron', 2))
+  const semHonba = resultadoDaBatida(batida('234567m234p66789s', '9s', 'ron'))
+  assert.equal(pagamentoDoResultado(comHonba, false).ron - pagamentoDoResultado(semHonba, false).ron, 600)
+  assert.deepEqual(opcaoDePontos(2, 30, 'tsumo', false, 1).pagamento, { ko: 600, oya: 1100 })
 })
 
 teste('Yaku e Pontos: sempre mão nova, nunca guardada no aparelho', () => {

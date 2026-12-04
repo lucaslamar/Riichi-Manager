@@ -68,18 +68,22 @@ export interface Batida {
   indicadorDora: string
   indicadorUra: string | null
   honba: number
+  /** Varetas de Riichi na mesa, de rodadas anteriores (só aparecem, não entram no pagamento). */
+  varetas?: number
 }
 
 /** Ron: um jogador paga tudo. Tsumo: filho paga `ko` e o dealer paga `oya`, ou todos pagam `todos` (dealer bateu). */
 export type Pagamento = { ron: number } | { ko: number; oya: number } | { todos: number }
 
-/** Marcar os Yaku e contar Dora, Ura-dora e Aka dora. Só vale com tudo certo. */
+/**
+ * Marcar os Yaku e contar as doras da mão. Só vale com tudo certo. As doras são
+ * um número só, Dora, Ura-dora e Aka dora somados, como o "Doras na mão" da
+ * Calculadora (pedido do usuário em 03/12/2026, no lugar de três contadores).
+ */
 export interface RespostaYaku {
   /** Ids do motor da Calculadora ("Menzen Tsumo"), sem as doras. */
   yaku: string[]
-  dora: number
-  ura: number
-  aka: number
+  doras: number
 }
 
 /** Reconhecer Yaku: a lista tem os Yaku da mão misturados com parecidos (decisão do usuário em 03/12/2026). */
@@ -105,7 +109,20 @@ export interface OpcaoPontos {
   pagamento: Pagamento
 }
 
-/** Calcular pontos: escolher entre 4 valores, a resposta é a posição do certo. */
+/** Uma linha da composição do fu, como o motor da Calculadora dá (chaves i18n e pedras). */
+export interface DetalheFuTreino {
+  tipo: string
+  descricao: string
+  fu: number
+  pedras?: string[]
+  semPedra?: string
+}
+
+/**
+ * Calcular pontos em duas etapas: primeiro o han e o fu, depois o pagamento
+ * entre 4 valores, que saem sempre do han e do fu certos. `resposta` é a
+ * posição do valor certo.
+ */
 export interface PerguntaPontos {
   tipo: 'pontos'
   dificuldade: Dificuldade
@@ -114,6 +131,17 @@ export interface PerguntaPontos {
   resposta: number
   opcoes: OpcaoPontos[]
   yakuComHan: [string, number][]
+  han: number
+  fu: number
+  limite: string | null
+  fuDetalhes: DetalheFuTreino[]
+}
+
+/** As duas etapas do Calcular pontos. Do Mangan para cima o fu não conta e fica null. */
+export interface RespostaPontos {
+  han: number
+  fu: number | null
+  opcao: number
 }
 
 export type PerguntaTreino =
@@ -125,10 +153,13 @@ export type PerguntaTreino =
   | PerguntaPontos
 
 /** O que a pessoa respondeu: o shanten ou o valor escolhido, as pedras marcadas, a pedra descartada ou os Yaku. */
-export type RespostaTreino = number | string[] | string | RespostaYaku
+export type RespostaTreino = number | string[] | string | RespostaYaku | RespostaPontos
 
-/** Acerto inteiro, meio acerto (descarte aceitável) ou erro. */
-export type NotaTreino = 1 | 0.5 | 0
+/**
+ * De 0 a 1: 1 acerto inteiro, 0,5 descarte aceitável, e nos Pontos os pontos da
+ * mão divididos por 5 (decisão do usuário em 03/12/2026: XP pelos pontos).
+ */
+export type NotaTreino = number
 
 /** Pedras que podem aparecer na mão (como no Practice do mjlab): todas, sem honras, só man e pin ou um naipe só. */
 export type PedrasTreino = 'todas' | 'semHonras' | 'doisNaipes' | 'umNaipe'
@@ -141,9 +172,11 @@ export const PEDRAS_TREINO: PedrasTreino[] = ['todas', 'semHonras', 'doisNaipes'
  */
 export interface AjustesTreino {
   pedras: PedrasTreino
+  /** Yaku e Pontos: mostra a dora que o indicador aponta ("Dora: Oeste"). Ligado por padrão. */
+  mostrarDora: boolean
 }
 
-export const AJUSTES_PADRAO: AjustesTreino = { pedras: 'todas' }
+export const AJUSTES_PADRAO: AjustesTreino = { pedras: 'todas', mostrarDora: true }
 
 /** Mão da base (pronta no app) ou gerada e guardada no aparelho. A resposta e a dificuldade saem do motor. */
 export interface MaoBase {

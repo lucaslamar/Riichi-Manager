@@ -379,6 +379,44 @@
     }
   },
   "training": {
+    "hand": {
+      "winds": "Round {{round}} · You {{seat}}",
+      "dealer": "Dealer",
+      "nonDealer": "Non-dealer",
+      "honba": "{{n}} honba",
+      "sticks": "Riichi sticks on the table: {{n}}",
+      "label": "Hand: {{tiles}}. {{win}} on {{tile}}",
+      "dora": "Dora: {{tile}}",
+      "uraDora": "Ura-dora: {{tile}}"
+    },
+    "points": {
+      "was": "It was {{n}}",
+      "fuFromMangan": "Fu does not count from Mangan up",
+      "fuDoesNotCount": "The hand is Mangan or more: fu does not count.",
+      "next": "Next: score",
+      "payRon": "The discarder pays",
+      "payAllLabel": "Each player pays (all)",
+      "paySplitLabel": "Non-dealer pays / Dealer pays",
+      "toastBoth": "+{{n}} Han and fu right!",
+      "toastOne": "+{{n}} Half right",
+      "toastNone": "Han and fu wrong",
+      "toastScore": "+{{n}} Score right!",
+      "toastScoreWrong": "Score wrong",
+      "title": "{{n}} of {{max}} points",
+      "breakdown": "Han and fu: +{{hanFu}} · Score: +{{score}}",
+      "fuTotal": "Total: {{fu}} fu",
+      "fuRounded": "{{sum}} fu, rounded up to {{fu}} fu"
+    },
+    "yaku": {
+      "modalTitle": "Yaku in the hand",
+      "marked": "Marked",
+      "unmark": "Remove {{name}}",
+      "search": "Search Yaku",
+      "noResults": "No Yaku with that name",
+      "done": "Done",
+      "mark": "Mark Yaku",
+      "edit": "Change Yaku"
+    },
     "seeGuide": "See in Guide",
     "seeGuideLabel": "See {{name}} in the Pocket Guide",
     "friend": "Challenge a friend",
@@ -420,14 +458,14 @@
       },
       "yaku": {
         "question": "Which Yaku does the hand have?",
-        "hint": "Mark every Yaku and count the dora. It only counts if everything is right.",
+        "hint": "Mark the Yaku and count the dora in the hand. It only counts if everything is right.",
         "name": "Spot the Yaku",
         "help": "Mark every Yaku in the finished hand.",
         "why": "Without a Yaku you cannot win. Recognizing the Yaku in your hand keeps you from getting stuck and shows paths to more valuable hands."
       },
       "pontos": {
         "question": "How much is the hand worth?",
-        "hint": "Pick what each player pays. The answer shows the han and fu.",
+        "hint": "Work out han, fu and points.",
         "name": "Count points",
         "help": "Pick how much the hand is worth and see its han and fu.",
         "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
@@ -439,19 +477,13 @@
       "kokushi": "Kokushi"
     },
     "session": {
-      "winningTile": "Winning tile",
-      "doraIndicator": "Dora indicator",
-      "uraIndicator": "Ura-dora indicator",
-      "yakuList": "Yaku in the hand",
-      "less": "Fewer {{name}}",
-      "more": "More {{name}}",
       "options": "Answers",
       "confirm": "Confirm",
       "discardLabel": "Hand: tap a tile to discard it",
       "discardTile": "Discard {{tile}}"
     },
     "feedback": {
-      "yakuLegend": "In the list, green ✓ are the Yaku you marked right, + are the ones you missed and red ✗ the ones the hand does not have.",
+      "yakuLegend": "Green ✓ are the Yaku you marked right, + are the ones you missed and red ✗ the ones the hand does not have.",
       "yakuRight": "right",
       "yakuMissed": "missed",
       "yakuWrong": "not in the hand",
@@ -482,6 +514,9 @@
       "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
     },
     "settings": {
+      "showDora": "Show the actual dora",
+      "on": "On",
+      "off": "Off",
       "button": "Training settings",
       "title": "Settings",
       "help": "They apply only to this mode and are saved. Hands come mixed, from simple to hard, and hard ones are worth more XP.",
@@ -494,6 +529,8 @@
       "umNaipe": "One suit only"
     },
     "stats": {
+      "hand": "Hand {{n}}",
+      "points": "{{n}} points",
       "correct": "{{correct}} of {{answered}} correct",
       "streak": "{{n}} in a row"
     },

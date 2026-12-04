@@ -9,6 +9,9 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 ## Aguardando decisão
 
+- **Três jogadores no Treino de Pontos (decisão do usuário em 03/12/2026):** o Calcular pontos é só de 4 jogadores por enquanto. Sanma muda o pagamento do tsumo e tira o 2 a 8 de man.
+- **Unir Calc e Han Fu na barra (pedido do usuário em 03/12/2026, para avaliar):** a ideia é juntar a Calculadora e o Han e Fu num item só da barra, com as duas dentro. Falta o usuário decidir como entra.
+
 - **Quiz novo (passos 08, 09 e 10 de `.ai/specs/PROMPTS.md`):** adiados para depois do hub Aprender (passo 11), por decisão do usuário em 02/12/2026. A spec supõe uma tela de quiz com níveis e "questões para revisar" que o app não tem. Desde 03/12/2026 o livro não mostra mais as perguntas, que ficam guardadas no conteúdo (`modulo.quiz`, Riichi e MCR, nos 7 idiomas) para entrar no banco do Quiz junto com as 120 novas, sem repetir. O banco de 120 perguntas, o desbloqueio por nível, o Teste Geral, o Revisar erros e o "Ver no Guia" entram juntos na tela do Quiz, aberta pelo cartão do hub. O rótulo 门清限定 do passo 10 não existe no card do Riichi em pt-BR (só há 门清 no livro em chinês simplificado, onde está certo).
 
 - **XP que falta (spec gamificacao.md Goals 3 e 5):** a linha de rank e XP na tela Estatísticas fica para quando houver estatísticas do aprendizado. O Treinador de descarte da spec não existe no app. Repetição de acerto (2 XP) e Revisar erros (5 XP) entram com o Quiz novo.

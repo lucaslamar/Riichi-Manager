@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
-import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
-import { dorasDaBatida, NOME_DA_DORA } from '../logica/batida'
+import { corrigirHanFu, dorasDaBatida, NOME_DA_DORA, PONTOS_DA_PONTUACAO, PONTOS_POR_MAO } from '../logica/batida'
 import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
-import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, PerguntaYaku } from '../logica/tipos'
+import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, PerguntaYaku, RespostaPontos } from '../logica/tipos'
+import { ListaYakuTreino } from './ListaYakuTreino'
 import { ModalAnalisarMao } from './ModalAnalisarMao'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 import type { RespostaDada } from './useTreino'
@@ -54,19 +54,28 @@ function CorrecaoBatida({ pergunta }: { pergunta: PerguntaYaku | PerguntaPontos 
       ? pergunta.opcoes[pergunta.resposta]
       : { han: pergunta.han, fu: pergunta.fu, limite: null, pagamento: null }
   return (
-    <>
-      <ul className="treino-yaku-han">
-        {linhas.map(([nome, han]) => (
-          <li key={nome}>
-            <span>{nomeYakuExibido(nome, idioma)}</span>
-            <span>{t('training.feedback.han', { han })}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="modal-resultado treino-correcao-batida">
+      <ListaYakuTreino linhas={linhas} />
       <p className="treino-feedback-rotulo">
         {textoDoHanFu(t, valor)}
         {valor.pagamento && ` · ${textoDoPagamento(t, idioma, valor.pagamento)}`}
       </p>
+    </div>
+  )
+}
+
+/** Pontos: o han e o fu certos com o pagamento, e os pontos de cada etapa. */
+function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resposta: RespostaPontos }) {
+  const { t, idioma } = useI18n()
+  const certa = pergunta.opcoes[pergunta.resposta]
+  const hanFu = corrigirHanFu(pergunta, resposta.han, resposta.fu).pontos
+  const pontuacao = resposta.opcao === pergunta.resposta ? PONTOS_DA_PONTUACAO : 0
+  return (
+    <>
+      <p className="treino-resumo-pontos">
+        {textoDoHanFu(t, certa)} = {textoDoPagamento(t, idioma, certa.pagamento)}
+      </p>
+      <p className="treino-feedback-legenda">{t('training.points.breakdown', { hanFu, score: pontuacao })}</p>
     </>
   )
 }
@@ -94,9 +103,13 @@ export function CartaoFeedback({
   const uteis = useMemo(() => (descarte || batida ? [] : pedrasUteis(pergunta.mao)), [descarte, batida, pergunta.mao])
   const totalUteis = uteis.reduce((soma, { restantes }) => soma + restantes, 0)
   const tenpai = pergunta.tipo === 'esperas' || (pergunta.tipo === 'shanten' && pergunta.resposta === 0)
-  const classe = resposta.nota === 1 ? 'certa' : resposta.nota === 0.5 ? 'aceitavel' : 'errada'
-  const titulo = resposta.nota === 1 ? 'right' : resposta.nota === 0.5 ? 'acceptableTitle' : 'wrong'
-  const icone = resposta.nota === 1 ? 'fa-circle-check' : resposta.nota === 0.5 ? 'fa-circle-half-stroke' : 'fa-circle-xmark'
+  const parcial = resposta.nota > 0 && resposta.nota < 1
+  const classe = resposta.nota === 1 ? 'certa' : parcial ? 'aceitavel' : 'errada'
+  const icone = resposta.nota === 1 ? 'fa-circle-check' : parcial ? 'fa-circle-half-stroke' : 'fa-circle-xmark'
+  const titulo =
+    pergunta.tipo === 'pontos'
+      ? t('training.points.title', { n: Math.round(resposta.nota * PONTOS_POR_MAO), max: PONTOS_POR_MAO })
+      : t(`training.feedback.${resposta.nota === 1 ? 'right' : parcial ? 'acceptableTitle' : 'wrong'}`)
   const forma = useMemo(() => (pergunta.tipo === 'esperas' ? formaDaEspera(pergunta.mao) : null), [pergunta])
 
   useEffect(() => {
@@ -107,7 +120,7 @@ export function CartaoFeedback({
     <section className={`treino-feedback ${classe}`} aria-labelledby="treino-feedback-titulo">
       <header className="treino-feedback-topo">
         <h3 id="treino-feedback-titulo" ref={tituloRef} tabIndex={-1}>
-          <i className={`fas ${icone}`} aria-hidden="true" /> {t(`training.feedback.${titulo}`)}
+          <i className={`fas ${icone}`} aria-hidden="true" /> {titulo}
         </h3>
         {resposta.nota > 0 && (
           <span className="treino-xp">
@@ -149,7 +162,10 @@ export function CartaoFeedback({
         </>
       )}
 
-      {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && <CorrecaoBatida pergunta={pergunta} />}
+      {pergunta.tipo === 'yaku' && <CorrecaoBatida pergunta={pergunta} />}
+      {pergunta.tipo === 'pontos' && typeof resposta.resposta === 'object' && 'opcao' in resposta.resposta && (
+        <CorrecaoPontos pergunta={pergunta} resposta={resposta.resposta} />
+      )}
       {pergunta.tipo === 'yaku' && !resposta.certa && (
         <p className="treino-feedback-legenda">{t('training.feedback.yakuLegend')}</p>
       )}

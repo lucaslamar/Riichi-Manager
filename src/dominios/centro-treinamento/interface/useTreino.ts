@@ -8,9 +8,11 @@ import {
   notaDaResposta,
   novoIdSessao,
   proximaPergunta,
+  proximaSequencia,
   SEQUENCIA_DO_BONUS,
   type ModoComPerguntas,
 } from '../logica/sessao'
+import { PONTOS_POR_MAO } from '../logica/batida'
 import type { AjustesTreino, MaoBase, NotaTreino, PerguntaTreino, RespostaTreino } from '../logica/tipos'
 import {
   lerAjustesTreino,
@@ -41,6 +43,8 @@ interface EstadoTreino {
   respondidas: number
   /** Soma das notas: o descarte aceitável conta meio. */
   acertos: number
+  /** Calcular pontos: soma dos pontos de cada mão (0 a 5). */
+  pontos: number
   sequencia: number
 }
 
@@ -69,6 +73,7 @@ export function useTreino(modo: ModoComPerguntas) {
     respondida: null,
     respondidas: 0,
     acertos: 0,
+    pontos: 0,
     sequencia: 0,
   }))
 
@@ -77,8 +82,7 @@ export function useTreino(modo: ModoComPerguntas) {
     const nota = notaDaResposta(estado.pergunta, resposta)
     const certa = nota === 1
     const respondidas = estado.respondidas + 1
-    // O aceitável não soma nem zera a sequência.
-    const sequencia = certa ? estado.sequencia + 1 : nota === 0 ? 0 : estado.sequencia
+    const sequencia = proximaSequencia(estado.pergunta, nota, estado.sequencia)
     const xp = nota > 0 ? ganharXp([eventoDoAcerto(id, respondidas, estado.pergunta.dificuldade, nota)]) : 0
     const fechouSequencia = certa && sequencia % SEQUENCIA_DO_BONUS === 0
     const bonus = fechouSequencia ? ganharXp([eventoDaSequencia(id, respondidas)]) : 0
@@ -87,6 +91,7 @@ export function useTreino(modo: ModoComPerguntas) {
       respondida: { resposta, certa, nota, xp, bonus },
       respondidas,
       acertos: estado.acertos + nota,
+      pontos: estado.pontos + Math.round(nota * PONTOS_POR_MAO),
       sequencia,
     })
   }
@@ -97,7 +102,8 @@ export function useTreino(modo: ModoComPerguntas) {
   const mudarAjustes = (novos: AjustesTreino) => {
     salvarAjustesTreino(modo, novos)
     setAjustes(novos)
-    trocarPergunta(novos)
+    // Só as pedras trocam a mão. Mostrar a dora vale na mão que está na tela.
+    if (novos.pedras !== ajustes.pedras) trocarPergunta(novos)
   }
 
   return { ...estado, ajustes, responder, avancar: () => trocarPergunta(ajustes), mudarAjustes }

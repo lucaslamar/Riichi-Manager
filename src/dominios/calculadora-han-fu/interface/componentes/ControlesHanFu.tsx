@@ -29,6 +29,15 @@ interface PropsControleNumerico {
   desabilitarControle?: boolean
   descricao?: string | null
   valorExibido?: string
+  /** Correção (Treino): borda verde ou vermelha, com o valor certo ao lado quando errou. */
+  correcao?: CorrecaoControle
+}
+
+/** Estado de um stepper depois de responder no Treino. Trava os botões sem apagar o valor. */
+export interface CorrecaoControle {
+  certo: boolean
+  /** Texto com o valor certo, quando errou ("Era 40"). */
+  valorCerto?: string
 }
 
 function ControleNumericoHanFu({
@@ -46,13 +55,16 @@ function ControleNumericoHanFu({
   desabilitarControle,
   descricao,
   valorExibido,
+  correcao,
 }: PropsControleNumerico) {
-  const menosDesabilitado = desabilitarControle || (desabilitarMenos ?? valor <= minimo)
-  const maisDesabilitado = desabilitarControle || (desabilitarMais ?? valor >= maximo)
+  const travado = desabilitarControle || correcao !== undefined
+  const menosDesabilitado = travado || (desabilitarMenos ?? valor <= minimo)
+  const maisDesabilitado = travado || (desabilitarMais ?? valor >= maximo)
+  const estado = correcao ? (correcao.certo ? 'certo' : 'errado') : ''
 
   return (
     <section
-      className={`controle-han-fu ${desabilitarControle ? 'desabilitado' : ''}`}
+      className={`controle-han-fu ${desabilitarControle ? 'desabilitado' : ''} ${estado}`}
       aria-label={rotulo}
     >
       <span className="controle-han-fu-rotulo">{rotulo}</span>
@@ -78,6 +90,7 @@ function ControleNumericoHanFu({
         </button>
       </div>
       {descricao ? <span className="aviso-fu-han-fu">{descricao}</span> : null}
+      {correcao?.valorCerto && <span className="controle-han-fu-certo">{correcao.valorCerto}</span>}
     </section>
   )
 }
@@ -85,9 +98,17 @@ function ControleNumericoHanFu({
 export function ControleHan({
   han,
   aoMudarHan,
+  maximo = HAN_MAXIMO,
+  descricao,
+  correcao,
 }: {
   han: number
   aoMudarHan: (han: number) => void
+  /** O Treino para em 13. */
+  maximo?: number
+  /** Texto embaixo do número (o patamar, no Treino). */
+  descricao?: string | null
+  correcao?: CorrecaoControle
 }) {
   const { t } = useI18n()
   const yakumanMultiplo = obterYakumanMultiplo(han)
@@ -98,11 +119,13 @@ export function ControleHan({
       rotulo={t('hanFu.han')}
       valor={han}
       minimo={HAN_MINIMO}
-      maximo={HAN_MAXIMO}
+      maximo={maximo}
       ariaMenos={t('hanFu.decreaseHan')}
       ariaMais={t('hanFu.increaseHan')}
       aoMudar={aoMudarHan}
       valorExibido={valorExibido}
+      descricao={descricao}
+      correcao={correcao}
     />
   )
 }
@@ -112,14 +135,21 @@ export function ControleFu({
   han,
   fuDisponiveis,
   aoMudarFu,
+  travarNoLimite,
+  descricaoNoLimite,
+  correcao,
 }: {
   fu: number
   han: number
   fuDisponiveis: number[]
   aoMudarFu: (fu: number) => void
+  /** Treino: do Mangan (5 han) para cima o fu não conta e o stepper trava. */
+  travarNoLimite?: boolean
+  descricaoNoLimite?: string
+  correcao?: CorrecaoControle
 }) {
   const { t } = useI18n()
-  const modoYakuman = obterYakumanMultiplo(han) > 0
+  const modoYakuman = obterYakumanMultiplo(han) > 0 || (travarNoLimite === true && han >= 5)
   const indiceAtual = Math.max(0, fuDisponiveis.indexOf(fu))
   const fuAnterior = fuDisponiveis[Math.max(0, indiceAtual - 1)]
   const proximoFu = fuDisponiveis[Math.min(fuDisponiveis.length - 1, indiceAtual + 1)]
@@ -138,7 +168,16 @@ export function ControleFu({
       desabilitarMenos={indiceAtual <= 0 || modoYakuman}
       desabilitarMais={indiceAtual >= fuDisponiveis.length - 1 || modoYakuman}
       desabilitarControle={modoYakuman}
-      descricao={modoYakuman ? t('hanFu.yakumanFuHint') : han >= 5 ? t('hanFu.limitFuHint') : null}
+      descricao={
+        travarNoLimite && han >= 5
+          ? descricaoNoLimite
+          : modoYakuman
+            ? t('hanFu.yakumanFuHint')
+            : han >= 5
+              ? t('hanFu.limitFuHint')
+              : null
+      }
+      correcao={correcao}
     />
   )
 }

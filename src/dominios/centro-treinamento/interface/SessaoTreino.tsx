@@ -6,7 +6,7 @@ import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import type { ModoComPerguntas } from '../logica/sessao'
-import type { RespostaYaku as RespostaDosYaku } from '../logica/tipos'
+import type { RespostaPontos as RespostaDosPontos, RespostaYaku as RespostaDosYaku } from '../logica/tipos'
 import { BatidaTreino } from './BatidaTreino'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
@@ -79,12 +79,25 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
       <TituloTela
         titulo={t(`training.modes.${modo}.name`)}
         aoVoltar={aoSair}
-        acoes={<BotaoAjustesTreino ajustes={treino.ajustes} aoMudar={treino.mudarAjustes} />}
+        acoes={
+          <BotaoAjustesTreino
+            ajustes={treino.ajustes}
+            aoMudar={treino.mudarAjustes}
+            comDora={modo === 'yaku' || modo === 'pontos'}
+          />
+        }
       />
       <p className="treino-placar" role="status">
-        <span>
-          {t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
-        </span>
+        {modo === 'pontos' ? (
+          <>
+            <span>{t('training.stats.hand', { n: numero })}</span>
+            <span className="treino-placar-pontos">{t('training.stats.points', { n: treino.pontos })}</span>
+          </>
+        ) : (
+          <span>
+            {t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
+          </span>
+        )}
         {treino.sequencia > 0 && (
           <span className="treino-sequencia">
             <i className="fas fa-fire" aria-hidden="true" />{' '}
@@ -97,7 +110,13 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           {t(`training.modes.${modo}.question`)}
         </h2>
         <p className="treino-dica">{t(`training.modes.${modo}.hint`)}</p>
-        {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && <BatidaTreino batida={pergunta.batida} />}
+        {(pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos') && (
+          <BatidaTreino
+            batida={pergunta.batida}
+            mostrarDora={treino.ajustes.mostrarDora}
+            yaku={pergunta.tipo === 'pontos' ? pergunta.yakuComHan.map(([nome]) => nome) : undefined}
+          />
+        )}
         {(pergunta.tipo === 'shanten' || pergunta.tipo === 'esperas' || pergunta.tipo === 'ukeire') && (
           <MaoTreino mao={pergunta.mao} />
         )}
@@ -135,8 +154,9 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         )}
         {pergunta.tipo === 'pontos' && (
           <RespostaPontos
+            key={numero}
             pergunta={pergunta}
-            resposta={respondida ? (respondida.resposta as number) : null}
+            resposta={respondida ? (respondida.resposta as RespostaDosPontos) : null}
             aoResponder={treino.responder}
           />
         )}
