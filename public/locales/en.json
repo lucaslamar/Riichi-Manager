@@ -401,11 +401,19 @@
       "toastScore": "+{{n}} Score right!",
       "toastScoreWrong": "Score wrong",
       "title": "{{n}} of {{max}} points",
-      "breakdown": "Han and fu: +{{hanFu}} · Score: +{{score}}",
+      "toastYakuRight": "+{{n}} Yaku and dora right!",
+      "toastYakuWrong": "Yaku or dora wrong",
+      "nextHanFu": "Next: han and fu",
+      "breakdown": "Yaku: +{{yaku}} · Han and fu: +{{hanFu}} · Score: +{{score}}",
       "fuTotal": "Total: {{fu}} fu",
       "fuRounded": "{{sum}} fu, rounded up to {{fu}} fu"
     },
     "yaku": {
+      "right": "You got the Yaku and dora right.",
+      "wrong": "Wrong.",
+      "missed": "Missed: {{list}}.",
+      "extra": "The hand doesn't have: {{list}}.",
+      "dorasWere": "There were {{n}} dora.",
       "modalTitle": "Yaku in the hand",
       "marked": "Marked",
       "unmark": "Remove {{name}}",
@@ -454,18 +462,11 @@
         "hint": "Several discards keep the hand 1-shanten. Tap the one that leaves the most useful tiles.",
         "why": "At 1-shanten almost every discard looks the same, but one of them usually accepts many more tiles. This is where experienced players pull ahead."
       },
-      "yaku": {
-        "question": "Which Yaku does the hand have?",
-        "hint": "Mark the Yaku and count the dora in the hand. It only counts if everything is right.",
-        "name": "Spot the Yaku",
-        "help": "Mark every Yaku in the finished hand.",
-        "why": "Without a Yaku you cannot win. Recognizing the Yaku in your hand keeps you from getting stuck and shows paths to more valuable hands."
-      },
       "pontos": {
         "question": "How much is the hand worth?",
-        "hint": "Work out han, fu and points.",
+        "hint": "Mark the Yaku and count the dora. Then work out han, fu and points.",
         "name": "Count points",
-        "help": "Pick how much the hand is worth and see its han and fu.",
+        "help": "Find the Yaku and dora and work out what the hand is worth.",
         "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
       }
     },
@@ -485,7 +486,6 @@
       "yakuRight": "right",
       "yakuMissed": "missed",
       "yakuWrong": "not in the hand",
-      "wasCount": "it was {{n}}",
       "han": "{{han}} han",
       "hanFu": "{{han}} han {{fu}} fu",
       "payAll": "{{n}} all",

@@ -401,11 +401,19 @@
       "toastScore": "+{{n}} ¡Puntuación bien!",
       "toastScoreWrong": "Puntuación mal",
       "title": "{{n}} de {{max}} puntos",
-      "breakdown": "Han y fu: +{{hanFu}} · Puntuación: +{{score}}",
+      "toastYakuRight": "+{{n}} ¡Yaku y doras correctos!",
+      "toastYakuWrong": "Yaku o doras incorrectos",
+      "nextHanFu": "Siguiente: han y fu",
+      "breakdown": "Yaku: +{{yaku}} · Han y fu: +{{hanFu}} · Puntuación: +{{score}}",
       "fuTotal": "Total: {{fu}} fu",
       "fuRounded": "Suma {{sum}} fu, se redondea a {{fu}} fu"
     },
     "yaku": {
+      "right": "Acertaste los Yaku y las doras.",
+      "wrong": "Fallaste.",
+      "missed": "Faltó marcar: {{list}}.",
+      "extra": "La mano no tiene: {{list}}.",
+      "dorasWere": "Las doras eran {{n}}.",
       "modalTitle": "Yaku de la mano",
       "marked": "Marcados",
       "unmark": "Quitar {{name}}",
@@ -454,18 +462,11 @@
         "hint": "Varios descartes dejan la mano en 1-shanten. Toca el que deja más fichas útiles.",
         "why": "En 1-shanten casi todos los descartes parecen iguales, pero uno suele aceptar muchas más fichas. Aquí es donde los jugadores con experiencia sacan ventaja."
       },
-      "yaku": {
-        "question": "¿Qué Yaku tiene la mano?",
-        "hint": "Marca los Yaku y cuenta las doras de la mano. Solo vale si todo está bien.",
-        "name": "Reconocer Yaku",
-        "help": "Marca todos los Yaku de la mano terminada.",
-        "why": "Sin Yaku no se puede ganar. Reconocer los Yaku de la mano evita quedarse sin salida y muestra caminos hacia manos más caras."
-      },
       "pontos": {
         "question": "¿Cuánto vale la mano?",
-        "hint": "Calcula han, fu y puntos.",
+        "hint": "Marca los Yaku y cuenta las doras. Luego calcula han, fu y puntos.",
         "name": "Calcular puntos",
-        "help": "Elige cuánto vale la mano y mira el han y el fu.",
+        "help": "Encuentra los Yaku y las doras y calcula cuánto vale la mano.",
         "why": "Saber el han, el fu y los puntos te deja revisar el marcador, decidir cuándo vale la pena arriesgar y entender cuánto vale de verdad cada mano."
       }
     },
@@ -485,7 +486,6 @@
       "yakuRight": "bien",
       "yakuMissed": "faltó marcar",
       "yakuWrong": "la mano no lo tiene",
-      "wasCount": "eran {{n}}",
       "han": "{{han}} han",
       "hanFu": "{{han}} han {{fu}} fu",
       "payAll": "{{n}} cada uno",

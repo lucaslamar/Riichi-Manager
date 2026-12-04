@@ -6,7 +6,6 @@ export type IdModoTreino =
   | 'ukeire'
   | 'descarte'
   | 'descarteIishanten'
-  | 'yaku'
   | 'pontos'
 
 export interface ModoTreino {
@@ -25,6 +24,5 @@ export const MODOS_TREINO: ModoTreino[] = [
   { id: 'ukeire', icone: 'fa-layer-group', secaoGuia: 'esperas', disponivel: 'ukeire' },
   { id: 'descarte', icone: 'fa-hand-pointer', secaoGuia: 'esperas', disponivel: 'descarte' },
   { id: 'descarteIishanten', icone: 'fa-scale-balanced', secaoGuia: 'esperas', disponivel: 'descarteIishanten' },
-  { id: 'yaku', icone: 'fa-star', disponivel: 'yaku' },
   { id: 'pontos', icone: 'fa-coins', disponivel: 'pontos' },
 ]

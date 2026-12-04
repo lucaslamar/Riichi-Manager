@@ -20,7 +20,7 @@ import {
   ukeireDaMao,
   type Aleatorio,
 } from './geradores'
-import { gerarPontos, gerarYaku, pontosDaResposta, PONTOS_POR_MAO } from './batida'
+import { gerarPontos, pontosDaResposta, PONTOS_POR_MAO } from './batida'
 import type {
   AjustesTreino,
   Dificuldade,
@@ -30,7 +30,6 @@ import type {
   PerguntaTreino,
   RespostaTreino,
   RespostaPontos,
-  RespostaYaku,
 } from './tipos'
 
 export type ModoComPerguntas = PerguntaTreino['tipo']
@@ -44,12 +43,11 @@ const GERADORES: Record<
   ukeire: gerarUkeire,
   descarte: gerarDescarte,
   descarteIishanten: gerarDescarteIishanten,
-  yaku: gerarYaku,
   pontos: gerarPontos,
 }
 
-/** Yaku e Pontos: a mão pronta vem com o contexto da batida, que a base não guarda. Sempre gerada na hora. */
-export const MODOS_SEM_BASE: readonly ModoComPerguntas[] = ['yaku', 'pontos']
+/** Pontos: a mão pronta vem com o contexto da batida, que a base não guarda. Sempre gerada na hora. */
+export const MODOS_SEM_BASE: readonly ModoComPerguntas[] = ['pontos']
 
 /** Mãos guardadas no aparelho por modo. Passou disso, sai a mais antiga. */
 export const LIMITE_MAOS_SALVAS = 500
@@ -122,16 +120,9 @@ export function mesmoConjunto(primeiro: readonly string[], segundo: readonly str
   return unicos.size === new Set(segundo).size && segundo.every((pedra) => unicos.has(pedra))
 }
 
-/** Yaku: todos marcados e só eles, e as doras contadas certas. */
-function mesmosYaku(certa: RespostaYaku, dada: RespostaYaku): boolean {
-  return (
-    mesmoConjunto(certa.yaku, dada.yaku) && certa.doras === dada.doras
-  )
-}
-
 /**
  * Nota da resposta: 1 acerto, 0,5 descarte aceitável e 0 erro. Nos Pontos, os
- * pontos da mão divididos por 5 (decisões do usuário em 03/12/2026).
+ * pontos da mão divididos por 7 (decisões do usuário em 03/12/2026).
  */
 export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTreino): NotaTreino {
   if (pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') {
@@ -139,7 +130,6 @@ export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTrein
     if (pergunta.resposta.includes(resposta)) return 1
     return pergunta.aceitaveis.includes(resposta) ? 0.5 : 0
   }
-  if (pergunta.tipo === 'yaku') return ehRespostaYaku(resposta) && mesmosYaku(pergunta.resposta, resposta) ? 1 : 0
   if (pergunta.tipo === 'pontos') {
     return ehRespostaPontos(resposta) ? pontosDaResposta(pergunta, resposta) / PONTOS_POR_MAO : 0
   }
@@ -150,13 +140,12 @@ export function notaDaResposta(pergunta: PerguntaTreino, resposta: RespostaTrein
 }
 
 const ehObjeto = (resposta: RespostaTreino) => typeof resposta === 'object' && !Array.isArray(resposta)
-const ehRespostaYaku = (resposta: RespostaTreino): resposta is RespostaYaku => ehObjeto(resposta) && 'yaku' in (resposta as object)
 const ehRespostaPontos = (resposta: RespostaTreino): resposta is RespostaPontos =>
   ehObjeto(resposta) && 'opcao' in (resposta as object)
 
 /**
  * A sequência: o acerto inteiro soma e o erro zera. O descarte aceitável não
- * mexe nela. Nos Pontos, só a mão perfeita (5 de 5) soma, e qualquer outra zera.
+ * mexe nela. Nos Pontos, só a mão perfeita (7 de 7) soma, e qualquer outra zera.
  */
 export function proximaSequencia(pergunta: PerguntaTreino, nota: NotaTreino, sequencia: number): number {
   if (nota === 1) return sequencia + 1

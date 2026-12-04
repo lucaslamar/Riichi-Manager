@@ -401,11 +401,19 @@
       "toastScore": "+{{n}} Pontuação certa!",
       "toastScoreWrong": "Pontuação errada",
       "title": "{{n}} de {{max}} pontos",
-      "breakdown": "Han e fu: +{{hanFu}} · Pontuação: +{{score}}",
+      "toastYakuRight": "+{{n}} Yaku e doras certos!",
+      "toastYakuWrong": "Yaku ou doras errados",
+      "nextHanFu": "Próximo: han e fu",
+      "breakdown": "Yaku: +{{yaku}} · Han e fu: +{{hanFu}} · Pontuação: +{{score}}",
       "fuTotal": "Total: {{fu}} fu",
       "fuRounded": "Soma {{sum}} fu, arredonda para {{fu}} fu"
     },
     "yaku": {
+      "right": "Acertou os Yaku e as doras.",
+      "wrong": "Errou.",
+      "missed": "Faltou marcar: {{list}}.",
+      "extra": "A mão não tem: {{list}}.",
+      "dorasWere": "As doras eram {{n}}.",
       "modalTitle": "Yaku da mão",
       "marked": "Marcados",
       "unmark": "Tirar {{name}}",
@@ -454,18 +462,11 @@
         "hint": "A mão fica em 1-shanten com vários descartes. Toque no que deixa mais pedras úteis.",
         "why": "No 1-shanten quase todo descarte parece igual, mas um deles costuma aceitar bem mais pedras. É aqui que os jogadores experientes abrem vantagem."
       },
-      "yaku": {
-        "question": "Quais Yaku a mão tem?",
-        "hint": "Marque os Yaku e conte as doras na mão. Só vale com tudo certo.",
-        "name": "Reconhecer Yaku",
-        "help": "Marque todos os Yaku da mão pronta.",
-        "why": "Sem Yaku não dá para bater. Reconhecer os Yaku da mão evita ficar sem saída e mostra caminhos para mãos mais caras."
-      },
       "pontos": {
         "question": "Quanto a mão vale?",
-        "hint": "Calcule han, fu e pontos.",
+        "hint": "Marque os Yaku e conte as doras. Depois, calcule han, fu e pontos.",
         "name": "Calcular pontos",
-        "help": "Escolha quanto a mão vale e veja o han e o fu.",
+        "help": "Ache os Yaku e as doras e calcule quanto a mão vale.",
         "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
       }
     },
@@ -485,7 +486,6 @@
       "yakuRight": "certo",
       "yakuMissed": "faltou marcar",
       "yakuWrong": "a mão não tem",
-      "wasCount": "eram {{n}}",
       "han": "{{han}} han",
       "hanFu": "{{han}} han {{fu}} fu",
       "payAll": "{{n}} de cada",

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ControleFu, ControleHan } from '@/dominios/calculadora-han-fu/interface/componentes/ControlesHanFu'
 import '@/dominios/calculadora-han-fu/interface/estilos/han-fu.css'
@@ -11,14 +11,17 @@ import {
   NOME_DA_DORA,
   patamarDoHan,
   PONTOS_DA_PONTUACAO,
+  PONTOS_DOS_YAKU,
+  yakuCertos,
 } from '../logica/batida'
-import type { PerguntaPontos, RespostaPontos as Resposta } from '../logica/tipos'
+import type { PerguntaPontos, RespostaPontos as Resposta, RespostaYaku as RespostaDosYaku } from '../logica/tipos'
 import { AvisoPontos } from './AvisoPontos'
 import { ComposicaoFu } from './ComposicaoFu'
 import { ListaYakuTreino } from './ListaYakuTreino'
+import { RespostaYaku } from './RespostaYaku'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 
-type Etapa = 'hanFu' | 'correcao' | 'pontuacao'
+type Etapa = 'yaku' | 'yakuCorrigido' | 'hanFu' | 'correcao' | 'pontuacao'
 
 /** Yaku da mão com o han de cada um, e as doras que a mão tem (Dora, Ura-dora e Aka dora). */
 function linhasDaCorrecao(pergunta: PerguntaPontos): [string, number][] {
@@ -39,10 +42,11 @@ function chaveDoPagamento(pergunta: PerguntaPontos): string {
 }
 
 /**
- * Calcular pontos em duas etapas (pedido do usuário em 03/12/2026). Primeiro o han
- * e o fu nos steppers da Calculadora de Han e Fu, e a correção com os Yaku e a
- * composição do fu. Depois o pagamento entre 4 valores, que saem do han e do fu
- * certos. Cada etapa mostra um aviso rápido com os pontos ganhos.
+ * Calcular pontos em três etapas (pedidos do usuário em 03/12/2026). Primeiro os
+ * Yaku e as doras, com o resumo do que errou. Depois o han e o fu nos steppers
+ * da Calculadora de Han e Fu, e a correção com os Yaku com o han e a composição
+ * do fu. Por fim o pagamento entre 4 valores, que saem do han e do fu certos.
+ * Cada etapa mostra um aviso rápido com os pontos ganhos.
  */
 export function RespostaPontos({
   pergunta,
@@ -54,13 +58,34 @@ export function RespostaPontos({
   aoResponder: (resposta: Resposta) => void
 }) {
   const { t, idioma } = useI18n()
-  const [etapa, setEtapa] = useState<Etapa>('hanFu')
+  const [etapa, setEtapa] = useState<Etapa>('yaku')
+  const [respostaYaku, setRespostaYaku] = useState<RespostaDosYaku | null>(null)
+  const controlesRef = useRef<HTMLDivElement>(null)
+  const pagamentoRef = useRef<HTMLParagraphElement>(null)
   const [han, setHan] = useState(1)
   const [fu, setFu] = useState(30)
   const [aviso, setAviso] = useState<{ texto: string; chave: number } | null>(null)
   const fuDaResposta = han >= HAN_DO_MANGAN ? null : fu
-  const correcao = etapa === 'hanFu' ? null : corrigirHanFu(pergunta, han, fuDaResposta)
+  const depoisDosYaku = etapa !== 'yaku' && etapa !== 'yakuCorrigido'
+  const correcao = etapa === 'correcao' || etapa === 'pontuacao' ? corrigirHanFu(pergunta, han, fuDaResposta) : null
   const avisar = (texto: string) => setAviso((anterior) => ({ texto, chave: (anterior?.chave ?? 0) + 1 }))
+
+  // A etapa nova entra embaixo: a tela desce até ela.
+  useEffect(() => {
+    const alvo = etapa === 'hanFu' ? controlesRef.current : etapa === 'pontuacao' ? pagamentoRef.current : null
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    alvo?.scrollIntoView({ block: 'start', behavior: reduzido ? 'auto' : 'smooth' })
+  }, [etapa])
+
+  const confirmarYaku = (dada: RespostaDosYaku) => {
+    avisar(
+      yakuCertos(pergunta.yaku.resposta, dada)
+        ? t('training.points.toastYakuRight', { n: PONTOS_DOS_YAKU })
+        : t('training.points.toastYakuWrong'),
+    )
+    setRespostaYaku(dada)
+    setEtapa('yakuCorrigido')
+  }
 
   const confirmarHanFu = () => {
     const { pontos } = corrigirHanFu(pergunta, han, fuDaResposta)
@@ -80,7 +105,7 @@ export function RespostaPontos({
         ? t('training.points.toastScore', { n: PONTOS_DA_PONTUACAO })
         : t('training.points.toastScoreWrong'),
     )
-    aoResponder({ han, fu: fuDaResposta, opcao })
+    if (respostaYaku) aoResponder({ yaku: respostaYaku, han, fu: fuDaResposta, opcao })
   }
 
   const estadoDaOpcao = (opcao: number) => {
@@ -92,38 +117,48 @@ export function RespostaPontos({
   return (
     <div className="treino-resposta-pontos">
       <AvisoPontos texto={aviso?.texto ?? null} chave={aviso?.chave ?? 0} />
-      <div className="controles-principais-han-fu">
-        <ControleHan
-          han={han}
-          aoMudarHan={setHan}
-          maximo={HAN_DO_TREINO}
-          descricao={patamarDoHan(han)}
-          correcao={
-            correcao
-              ? {
-                  certo: correcao.hanCerto,
-                  valorCerto: correcao.hanCerto ? undefined : t('training.points.was', { n: pergunta.han }),
-                }
-              : undefined
-          }
-        />
-        <ControleFu
-          han={han}
-          fu={fu}
-          fuDisponiveis={FU_DO_TREINO}
-          aoMudarFu={setFu}
-          travarNoLimite
-          descricaoNoLimite={t('training.points.fuFromMangan')}
-          correcao={
-            correcao && correcao.fuCerto !== null && fuDaResposta !== null
-              ? {
-                  certo: correcao.fuCerto,
-                  valorCerto: correcao.fuCerto ? undefined : t('training.points.was', { n: pergunta.fu }),
-                }
-              : undefined
-          }
-        />
-      </div>
+      <RespostaYaku pergunta={pergunta.yaku} resposta={respostaYaku} aoResponder={confirmarYaku} />
+
+      {etapa === 'yakuCorrigido' && (
+        <button type="button" className="treino-botao-principal treino-confirmar" onClick={() => setEtapa('hanFu')}>
+          {t('training.points.nextHanFu')}
+        </button>
+      )}
+
+      {depoisDosYaku && (
+        <div ref={controlesRef} className="controles-principais-han-fu treino-controles-pontos">
+          <ControleHan
+            han={han}
+            aoMudarHan={setHan}
+            maximo={HAN_DO_TREINO}
+            descricao={patamarDoHan(han)}
+            correcao={
+              correcao
+                ? {
+                    certo: correcao.hanCerto,
+                    valorCerto: correcao.hanCerto ? undefined : t('training.points.was', { n: pergunta.han }),
+                  }
+                : undefined
+            }
+          />
+          <ControleFu
+            han={han}
+            fu={fu}
+            fuDisponiveis={FU_DO_TREINO}
+            aoMudarFu={setFu}
+            travarNoLimite
+            descricaoNoLimite={t('training.points.fuFromMangan')}
+            correcao={
+              correcao && correcao.fuCerto !== null && fuDaResposta !== null
+                ? {
+                    certo: correcao.fuCerto,
+                    valorCerto: correcao.fuCerto ? undefined : t('training.points.was', { n: pergunta.fu }),
+                  }
+                : undefined
+            }
+          />
+        </div>
+      )}
       {correcao && correcao.fuCerto === null && (
         <p className="treino-feedback-legenda">{t('training.points.fuDoesNotCount')}</p>
       )}
@@ -134,7 +169,7 @@ export function RespostaPontos({
         </button>
       )}
 
-      {etapa !== 'hanFu' && (
+      {correcao && (
         <div className="modal-resultado treino-detalhe-pontos">
           <ListaYakuTreino linhas={linhasDaCorrecao(pergunta)} />
           <ComposicaoFu detalhes={pergunta.fuDetalhes} fu={pergunta.fu} />
@@ -149,7 +184,9 @@ export function RespostaPontos({
 
       {etapa === 'pontuacao' && (
         <>
-          <p className="treino-rotulo-pagamento">{t(chaveDoPagamento(pergunta))}</p>
+          <p ref={pagamentoRef} className="treino-rotulo-pagamento">
+            {t(chaveDoPagamento(pergunta))}
+          </p>
           <div className="treino-opcoes" role="group" aria-label={t('training.session.options')}>
             {pergunta.opcoes.map((opcao, indice) => (
               <button

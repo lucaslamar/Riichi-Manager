@@ -3,10 +3,9 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
-import { corrigirHanFu, dorasDaBatida, NOME_DA_DORA, PONTOS_DA_PONTUACAO, PONTOS_POR_MAO } from '../logica/batida'
+import { corrigirHanFu, PONTOS_DA_PONTUACAO, PONTOS_DOS_YAKU, PONTOS_POR_MAO, yakuCertos } from '../logica/batida'
 import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao'
-import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, PerguntaYaku, RespostaPontos } from '../logica/tipos'
-import { ListaYakuTreino } from './ListaYakuTreino'
+import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, RespostaPontos } from '../logica/tipos'
 import { ModalAnalisarMao } from './ModalAnalisarMao'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 import type { RespostaDada } from './useTreino'
@@ -39,43 +38,19 @@ function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte;
   )
 }
 
-/** Yaku e Pontos: cada Yaku com o han, as doras contadas, o han e o fu da mão (e o que paga, nos Pontos). */
-function CorrecaoBatida({ pergunta }: { pergunta: PerguntaYaku | PerguntaPontos }) {
-  const { t, idioma } = useI18n()
-  const doras = dorasDaBatida(pergunta.batida)
-  const linhas: [string, number][] = [
-    ...pergunta.yakuComHan,
-    ...(Object.keys(NOME_DA_DORA) as (keyof typeof NOME_DA_DORA)[])
-      .filter((dora) => doras[dora] > 0)
-      .map((dora): [string, number] => [NOME_DA_DORA[dora], doras[dora]]),
-  ]
-  const valor =
-    pergunta.tipo === 'pontos'
-      ? pergunta.opcoes[pergunta.resposta]
-      : { han: pergunta.han, fu: pergunta.fu, limite: null, pagamento: null }
-  return (
-    <div className="modal-resultado treino-correcao-batida">
-      <ListaYakuTreino linhas={linhas} />
-      <p className="treino-feedback-rotulo">
-        {textoDoHanFu(t, valor)}
-        {valor.pagamento && ` · ${textoDoPagamento(t, idioma, valor.pagamento)}`}
-      </p>
-    </div>
-  )
-}
-
 /** Pontos: o han e o fu certos com o pagamento, e os pontos de cada etapa. */
 function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resposta: RespostaPontos }) {
   const { t, idioma } = useI18n()
   const certa = pergunta.opcoes[pergunta.resposta]
   const hanFu = corrigirHanFu(pergunta, resposta.han, resposta.fu).pontos
   const pontuacao = resposta.opcao === pergunta.resposta ? PONTOS_DA_PONTUACAO : 0
+  const yaku = yakuCertos(pergunta.yaku.resposta, resposta.yaku) ? PONTOS_DOS_YAKU : 0
   return (
     <>
       <p className="treino-resumo-pontos">
         {textoDoHanFu(t, certa)} = {textoDoPagamento(t, idioma, certa.pagamento)}
       </p>
-      <p className="treino-feedback-legenda">{t('training.points.breakdown', { hanFu, score: pontuacao })}</p>
+      <p className="treino-feedback-legenda">{t('training.points.breakdown', { yaku, hanFu, score: pontuacao })}</p>
     </>
   )
 }
@@ -98,7 +73,7 @@ export function CartaoFeedback({
   const tituloRef = useRef<HTMLHeadingElement>(null)
   const [analisando, setAnalisando] = useState(false)
   const descarte = pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten'
-  const batida = pergunta.tipo === 'yaku' || pergunta.tipo === 'pontos'
+  const batida = pergunta.tipo === 'pontos'
   // Na mão de 14 do descarte, as pedras úteis são de cada descarte (na lista de descartes). A mão pronta não tem.
   const uteis = useMemo(() => (descarte || batida ? [] : pedrasUteis(pergunta.mao)), [descarte, batida, pergunta.mao])
   const totalUteis = uteis.reduce((soma, { restantes }) => soma + restantes, 0)
@@ -162,12 +137,8 @@ export function CartaoFeedback({
         </>
       )}
 
-      {pergunta.tipo === 'yaku' && <CorrecaoBatida pergunta={pergunta} />}
       {pergunta.tipo === 'pontos' && typeof resposta.resposta === 'object' && 'opcao' in resposta.resposta && (
         <CorrecaoPontos pergunta={pergunta} resposta={resposta.resposta} />
-      )}
-      {pergunta.tipo === 'yaku' && !resposta.certa && (
-        <p className="treino-feedback-legenda">{t('training.feedback.yakuLegend')}</p>
       )}
 
       {!descarte && !batida && (

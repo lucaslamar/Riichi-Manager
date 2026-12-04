@@ -6,7 +6,6 @@ import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/Ped
 import '@/dominios/calculadora-mao/interface/modais/resultado/modal-resultado.css'
 import { ehOya } from '../logica/batida'
 import type { Batida } from '../logica/tipos'
-import { ListaYakuTreino } from './ListaYakuTreino'
 
 const VENTOS = ['east', 'south', 'west', 'north']
 
@@ -48,14 +47,12 @@ function Indicadores({ dora, ura }: { dora: string; ura?: string }) {
  * Mão pronta do Yaku e dos Pontos: as condições em etiquetas (cor só nas de
  * situação: Riichi e Tsumo), as pedras grandes como nos outros modos (7 por
  * linha em pé), a pedra da batida no fim com borda rosa e "Tsumo" ou "Ron", os
- * indicadores no jeito da Calculadora e, nos Pontos, os Yaku da mão sem o han.
+ * indicadores no jeito da Calculadora.
  */
 export function BatidaTreino({
   batida,
-  yaku,
 }: {
   batida: Batida
-  yaku?: string[]
 }) {
   const { t } = useI18n()
   const pedras = parseMao(batida.mao)
@@ -100,7 +97,6 @@ export function BatidaTreino({
         </span>
       </div>
       <Indicadores dora={batida.indicadorDora} ura={batida.indicadorUra ?? undefined} />
-      {yaku && <ListaYakuTreino linhas={yaku.map((nome) => [nome, null])} />}
     </div>
   )
 }

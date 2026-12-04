@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ContadorOpcao } from '@/dominios/calculadora-mao/interface/finalizacao-mao/componentes/ContadorOpcao'
 import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
-import type { PerguntaYaku, RespostaYaku as Resposta } from '../logica/tipos'
+import { yakuCertos } from '../logica/batida'
+import type { PerguntaDosYaku, RespostaYaku as Resposta } from '../logica/tipos'
 import { ModalMarcarYaku } from './ModalMarcarYaku'
 
 type EstadoItem = 'marcado' | 'certo' | 'faltou' | 'errado'
@@ -30,14 +31,15 @@ const MAXIMO_DE_DORAS = 13
  * lista (como a de escolher jogador). As doras são um contador só, o "Doras na
  * mão" rosa da finalização da Calculadora (Dora, Ura-dora e Aka dora somados).
  * Depois de responder, cada Yaku mostra se estava certo, faltou marcar ou não
- * tem, e o contador mostra quantas eram.
+ * tem, e um resumo diz o que errou (pedido do usuário em 03/12/2026). É a
+ * primeira etapa do Calcular pontos.
  */
 export function RespostaYaku({
   pergunta,
   resposta,
   aoResponder,
 }: {
-  pergunta: PerguntaYaku
+  pergunta: PerguntaDosYaku
   resposta: Resposta | null
   aoResponder: (resposta: Resposta) => void
 }) {
@@ -65,6 +67,9 @@ export function RespostaYaku({
       ),
     )
   const dorasErradas = resposta !== null && resposta.doras !== certa.doras
+  const lista = (nomes: string[]) => nomes.map((nome) => nomeYakuExibido(nome, idioma)).join(', ')
+  const faltaram = itens.filter(([, estado]) => estado === 'faltou').map(([nome]) => nome)
+  const sobraram = itens.filter(([, estado]) => estado === 'errado').map(([nome]) => nome)
 
   return (
     <div className="treino-resposta-yaku">
@@ -103,8 +108,28 @@ export function RespostaYaku({
           aoDiminuir={() => setDoras((valor) => valor - 1)}
           aoAumentar={() => setDoras((valor) => valor + 1)}
         />
-        {dorasErradas && <span className="treino-contador-certo">{t('training.feedback.wasCount', { n: certa.doras })}</span>}
       </div>
+      {resposta && (
+        <div className={`treino-resultado-etapa ${yakuCertos(certa, resposta) ? 'certo' : 'errado'}`} role="status">
+          {yakuCertos(certa, resposta) ? (
+            <p>
+              <i className="fas fa-circle-check" aria-hidden="true" /> {t('training.yaku.right')}
+            </p>
+          ) : (
+            <>
+              <p>
+                <i className="fas fa-circle-xmark" aria-hidden="true" /> <strong>{t('training.yaku.wrong')}</strong>
+                {faltaram.length > 0 && ` ${t('training.yaku.missed', { list: lista(faltaram) })}`}
+                {sobraram.length > 0 && ` ${t('training.yaku.extra', { list: lista(sobraram) })}`}
+                {dorasErradas && ` ${t('training.yaku.dorasWere', { n: certa.doras })}`}
+              </p>
+              {(faltaram.length > 0 || sobraram.length > 0) && (
+                <p className="treino-feedback-legenda">{t('training.feedback.yakuLegend')}</p>
+              )}
+            </>
+          )}
+        </div>
+      )}
       {!resposta && (
         <button
           type="button"

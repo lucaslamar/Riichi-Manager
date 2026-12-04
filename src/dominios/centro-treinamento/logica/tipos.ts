@@ -86,19 +86,11 @@ export interface RespostaYaku {
   doras: number
 }
 
-/** Reconhecer Yaku: a lista tem os Yaku da mão misturados com parecidos (decisão do usuário em 03/12/2026). */
-export interface PerguntaYaku {
-  tipo: 'yaku'
-  dificuldade: Dificuldade
-  mao: string
-  batida: Batida
-  resposta: RespostaYaku
+/** A etapa dos Yaku: a lista tem os Yaku da mão misturados com parecidos (decisão do usuário em 03/12/2026). */
+export interface PerguntaDosYaku {
   /** Yaku da lista, na ordem de estudo. */
   opcoes: string[]
-  /** Yaku do motor com o han de cada um, para a correção. */
-  yakuComHan: [string, number][]
-  han: number
-  fu: number
+  resposta: RespostaYaku
 }
 
 /** Um valor possível da mão: o han, o fu, o patamar (Mangan e acima) e o que cada um paga. */
@@ -119,7 +111,8 @@ export interface DetalheFuTreino {
 }
 
 /**
- * Calcular pontos em duas etapas: primeiro o han e o fu, depois o pagamento
+ * Calcular pontos em três etapas (o Reconhecer Yaku entrou nele, pedido do
+ * usuário em 03/12/2026): os Yaku e as doras, o han e o fu, e o pagamento
  * entre 4 valores, que saem sempre do han e do fu certos. `resposta` é a
  * posição do valor certo.
  */
@@ -130,6 +123,7 @@ export interface PerguntaPontos {
   batida: Batida
   resposta: number
   opcoes: OpcaoPontos[]
+  yaku: PerguntaDosYaku
   yakuComHan: [string, number][]
   han: number
   fu: number
@@ -137,8 +131,9 @@ export interface PerguntaPontos {
   fuDetalhes: DetalheFuTreino[]
 }
 
-/** As duas etapas do Calcular pontos. Do Mangan para cima o fu não conta e fica null. */
+/** As três etapas do Calcular pontos. Do Mangan para cima o fu não conta e fica null. */
 export interface RespostaPontos {
+  yaku: RespostaYaku
   han: number
   fu: number | null
   opcao: number
@@ -149,15 +144,14 @@ export type PerguntaTreino =
   | PerguntaEsperas
   | PerguntaUkeire
   | PerguntaDescarte
-  | PerguntaYaku
   | PerguntaPontos
 
-/** O que a pessoa respondeu: o shanten ou o valor escolhido, as pedras marcadas, a pedra descartada ou os Yaku. */
-export type RespostaTreino = number | string[] | string | RespostaYaku | RespostaPontos
+/** O que a pessoa respondeu: o shanten, as pedras marcadas, a pedra descartada ou as etapas dos Pontos. */
+export type RespostaTreino = number | string[] | string | RespostaPontos
 
 /**
  * De 0 a 1: 1 acerto inteiro, 0,5 descarte aceitável, e nos Pontos os pontos da
- * mão divididos por 5 (decisão do usuário em 03/12/2026: XP pelos pontos).
+ * mão divididos por 7 (decisão do usuário em 03/12/2026: XP pelos pontos).
  */
 export type NotaTreino = number
 

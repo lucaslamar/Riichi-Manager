@@ -401,11 +401,19 @@
       "toastScore": "+{{n}} Taškai teisingai!",
       "toastScoreWrong": "Taškai neteisingai",
       "title": "{{n}} iš {{max}} taškų",
-      "breakdown": "Han ir fu: +{{hanFu}} · Taškai: +{{score}}",
+      "toastYakuRight": "+{{n}} Yaku ir dora teisingi!",
+      "toastYakuWrong": "Neteisingi Yaku arba dora",
+      "nextHanFu": "Toliau: han ir fu",
+      "breakdown": "Yaku: +{{yaku}} · Han ir fu: +{{hanFu}} · Taškai: +{{score}}",
       "fuTotal": "Iš viso: {{fu}} fu",
       "fuRounded": "Suma {{sum}} fu, apvalinama iki {{fu}} fu"
     },
     "yaku": {
+      "right": "Yaku ir dora teisingi.",
+      "wrong": "Neteisingai.",
+      "missed": "Nepažymėjote: {{list}}.",
+      "extra": "Rankoje nėra: {{list}}.",
+      "dorasWere": "Dora buvo {{n}}.",
       "modalTitle": "Rankos Yaku",
       "marked": "Pažymėti",
       "unmark": "Pašalinti {{name}}",
@@ -454,18 +462,11 @@
         "hint": "Keli išmetimai palieka ranką 1-shanten. Palieskite tą, po kurio lieka daugiausia naudingų akmenų.",
         "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
       },
-      "yaku": {
-        "question": "Kokie Yaku yra rankoje?",
-        "hint": "Pažymėkite Yaku ir suskaičiuokite rankos dora. Įskaitoma tik kai viskas teisinga.",
-        "name": "Atpažinkite Yaku",
-        "help": "Pažymėkite visus baigtos rankos Yaku.",
-        "why": "Be Yaku laimėti negalima. Atpažindami rankos Yaku išvengsite aklavietės ir pamatysite kelius į brangesnes rankas."
-      },
       "pontos": {
         "question": "Kiek verta ranka?",
-        "hint": "Apskaičiuokite han, fu ir taškus.",
+        "hint": "Pažymėkite Yaku ir suskaičiuokite dora. Tada apskaičiuokite han, fu ir taškus.",
         "name": "Skaičiuokite taškus",
-        "help": "Pasirinkite, kiek verta ranka, ir pažiūrėkite han ir fu.",
+        "help": "Raskite Yaku ir dora ir apskaičiuokite, kiek verta ranka.",
         "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
       }
     },
@@ -485,7 +486,6 @@
       "yakuRight": "teisingai",
       "yakuMissed": "praleista",
       "yakuWrong": "rankoje nėra",
-      "wasCount": "buvo {{n}}",
       "han": "{{han}} han",
       "hanFu": "{{han}} han {{fu}} fu",
       "payAll": "{{n}} kiekvienas",

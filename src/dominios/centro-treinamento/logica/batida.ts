@@ -21,9 +21,10 @@ import type {
   OpcaoPontos,
   Pagamento,
   PedrasTreino,
+  PerguntaDosYaku,
   PerguntaPontos,
-  PerguntaYaku,
   RespostaPontos,
+  RespostaYaku,
 } from './tipos'
 
 /**
@@ -210,34 +211,21 @@ export function opcoesDeYaku(aleatorio: Aleatorio, certos: string[]): string[] {
   return [...naOrdem, ...[...escolhidos].filter((nome) => !YAKU_DA_LISTA.includes(nome))]
 }
 
-/** Fácil com até 2 Yaku, médio com 3, difícil com 4 ou mais (doras contam quando tem). */
-export function dificuldadeDoYaku(yaku: number, doras: { dora: number; ura: number; aka: number }): Dificuldade {
-  const itens = yaku + [doras.dora, doras.ura, doras.aka].filter((quantas) => quantas > 0).length
-  return itens <= 2 ? 1 : itens === 3 ? 2 : 3
-}
-
 /** Yaku do motor com o han de cada um, sem as doras (a correção mostra as doras contadas à parte). */
 const yakuComHan = (resultado: ResultadoMao): [string, number][] =>
   resultado.yaku.filter(([nome]) => !NOMES_DAS_DORAS.has(nome)).map(([nome, han]) => [nome, han])
 
-export function perguntaDeYaku({ batida, resultado }: BatidaCalculada, aleatorio: Aleatorio): PerguntaYaku {
+/** A etapa dos Yaku: a lista para marcar e a resposta (os Yaku sem as doras, e as doras somadas). */
+export function perguntaDosYaku({ batida, resultado }: BatidaCalculada, aleatorio: Aleatorio): PerguntaDosYaku {
   const certos = yakuSemDoras(resultado)
   const doras = dorasDaBatida(batida)
-  return {
-    tipo: 'yaku',
-    dificuldade: dificuldadeDoYaku(certos.length, doras),
-    mao: batida.mao,
-    batida,
-    resposta: { yaku: certos, doras: doras.dora + doras.ura + doras.aka },
-    opcoes: opcoesDeYaku(aleatorio, certos),
-    yakuComHan: yakuComHan(resultado),
-    han: resultado.han,
-    fu: resultado.fu,
-  }
+  return { opcoes: opcoesDeYaku(aleatorio, certos), resposta: { yaku: certos, doras: doras.dora + doras.ura + doras.aka } }
 }
 
-export function gerarYaku(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaYaku {
-  return perguntaDeYaku(gerarBatida(aleatorio, pedras), aleatorio)
+/** Todos os Yaku marcados e só eles, e as doras contadas certas. */
+export function yakuCertos(certa: RespostaYaku, dada: RespostaYaku): boolean {
+  const marcados = new Set(dada.yaku)
+  return marcados.size === new Set(certa.yaku).size && certa.yaku.every((nome) => marcados.has(nome)) && certa.doras === dada.doras
 }
 
 /** Cada honba vale 300 no ron e 100 de cada um no tsumo. */
@@ -310,7 +298,9 @@ export function dificuldadeDosPontos(limite: string | null, vitoria: Batida['vit
   return vitoria === 'ron' ? 2 : 3
 }
 
-export function perguntaDePontos({ batida, resultado }: BatidaCalculada, aleatorio: Aleatorio): PerguntaPontos {
+export function perguntaDePontos(calculada: BatidaCalculada, aleatorio: Aleatorio): PerguntaPontos {
+  const { batida, resultado } = calculada
+  const yaku = perguntaDosYaku(calculada, aleatorio)
   const oya = ehOya(batida)
   const certa: OpcaoPontos = {
     han: resultado.han,
@@ -326,6 +316,7 @@ export function perguntaDePontos({ batida, resultado }: BatidaCalculada, aleator
     batida,
     resposta: opcoes.indexOf(certa),
     opcoes,
+    yaku,
     yakuComHan: yakuComHan(resultado),
     han: certa.han,
     fu: certa.fu,
@@ -377,15 +368,19 @@ export function corrigirHanFu(pergunta: PerguntaPontos, han: number, fu: number 
   return { pontos: hanCerto && fuCerto ? 3 : hanCerto || fuCerto ? 1 : 0, hanCerto, fuCerto }
 }
 
+/** Os Yaku e as doras certos valem 2 (decisão do usuário em 03/12/2026). */
+export const PONTOS_DOS_YAKU = 2
+
 /** A pontuação certa vale 2. */
 export const PONTOS_DA_PONTUACAO = 2
 
-/** No máximo 5 por mão: 3 do han e fu e 2 da pontuação. */
-export const PONTOS_POR_MAO = 5
+/** No máximo 7 por mão: 2 dos Yaku, 3 do han e fu e 2 da pontuação. */
+export const PONTOS_POR_MAO = 7
 
 export function pontosDaResposta(pergunta: PerguntaPontos, resposta: RespostaPontos): number {
+  const yaku = yakuCertos(pergunta.yaku.resposta, resposta.yaku) ? PONTOS_DOS_YAKU : 0
   const pontuacao = resposta.opcao === pergunta.resposta ? PONTOS_DA_PONTUACAO : 0
-  return corrigirHanFu(pergunta, resposta.han, resposta.fu).pontos + pontuacao
+  return yaku + corrigirHanFu(pergunta, resposta.han, resposta.fu).pontos + pontuacao
 }
 
 export function gerarPontos(aleatorio: Aleatorio = Math.random, pedras: PedrasTreino = 'todas'): PerguntaPontos {

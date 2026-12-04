@@ -646,6 +646,42 @@
   margin-top: 12px;
 }
 
+/* O que errou (ou acertou) na etapa dos Yaku, logo abaixo dela. */
+.treino-resultado-etapa {
+  padding: 12px 14px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 12px;
+}
+
+.treino-resultado-etapa p {
+  margin: 0;
+}
+
+.treino-resultado-etapa p + p {
+  margin-top: 6px;
+}
+
+.treino-resultado-etapa.certo {
+  border-color: var(--texto-positivo);
+  color: var(--texto-positivo);
+  font-weight: 700;
+}
+
+.treino-resultado-etapa.errado {
+  border-color: var(--texto-erro);
+}
+
+.treino-resultado-etapa.errado strong,
+.treino-resultado-etapa.errado i {
+  color: var(--texto-erro);
+}
+
+/* A etapa nova desce sem ficar atrás do cabeçalho. */
+.treino-controles-pontos,
+.treino-rotulo-pagamento {
+  scroll-margin-top: 72px;
+}
+
 /* Separado dos Yaku por uma linha: são duas respostas diferentes. */
 .treino-contador-doras {
   display: flex;
@@ -662,12 +698,6 @@
 
 .treino-contador-doras.errado .contador-dora-manual {
   border-color: var(--texto-erro);
-}
-
-.treino-contador-certo {
-  color: var(--texto-erro);
-  font-size: 0.8125rem;
-  font-weight: 700;
 }
 
 .treino-resposta-yaku .treino-confirmar:disabled {
