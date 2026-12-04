@@ -98,8 +98,9 @@
       "celestial": "Celestial"
     },
     "myHand": {
-      "label": "Essa mão é minha",
-      "help": "Ligue quando foi você quem bateu essa mão. Ela passa a contar nas conquistas do seu Perfil: mãos batidas, Yaku, patamar, Yaku locais e fan. Vem desligado para não contar mãos de estudo nem as dos outros."
+      "label": "De quem é a mão?",
+      "none": "Ninguém",
+      "help": "Escolha quem bateu essa mão. Se foi você, ela conta nas conquistas do seu Perfil: mãos batidas, Yaku, patamar, Yaku locais e fan. Se foi outra pessoa, a mão fica guardada no cadastro dela (as últimas 100). Vem em Ninguém para não contar mãos de estudo."
     },
     "badges": {
       "title": "Conquistas",
@@ -153,8 +154,8 @@
       "unlocked": "Conquista desbloqueada: {{name}}",
       "unlockedMany": "{{count}} conquistas desbloqueadas",
       "yakuHelp": "Ganhe uma mão com {{yaku}}.",
-      "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as marcadas com \"Essa mão é minha\".",
-      "handsNote": "Contam as mãos marcadas com \"Essa mão é minha\" na finalização das calculadoras do Riichi e do Chinês.",
+      "yakuNote": "Contam as mãos montadas na calculadora durante a partida e as suas em \"De quem é a mão?\".",
+      "handsNote": "Contam as mãos em que você é escolhido em \"De quem é a mão?\", na finalização das calculadoras do Riichi e do Chinês.",
       "localYakuNote": "Regras da casa: só saem com o Yaku local ligado nas regras de cálculo. A Platina pede só um deles.",
       "hands": {
         "name": "{{count}} mãos batidas",
@@ -365,6 +366,172 @@
     "training": "Treino",
     "soon": "Em breve"
   },
+  "tileKeyboard": {
+    "label": "Teclado de pedras",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honras",
+    "states": {
+      "certa": "certa",
+      "faltou": "faltou marcar",
+      "errada": "não completa"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "Rodada {{round}} · Você {{seat}}",
+      "dealer": "Dealer",
+      "nonDealer": "Não-dealer",
+      "honba": "{{n}} honba",
+      "sticks": "Varetas de Riichi na mesa: {{n}}",
+      "label": "Mão: {{tiles}}. {{win}} com {{tile}}"
+    },
+    "points": {
+      "was": "Era {{n}}",
+      "fuFromMangan": "Fu não conta a partir de Mangan",
+      "fuDoesNotCount": "A mão é Mangan ou mais: o fu não conta.",
+      "next": "Próximo: pontuação",
+      "payRon": "Quem descartou paga",
+      "payAllLabel": "Cada um paga (all)",
+      "paySplitLabel": "Não-dealer paga / Dealer paga",
+      "toastBoth": "+{{n}} Han e fu certos!",
+      "toastOne": "+{{n}} Acertou metade",
+      "toastNone": "Han e fu errados",
+      "title": "{{n}} de {{max}} pontos",
+      "toastYakuRight": "+{{n}} Yaku e doras certos!",
+      "toastYakuWrong": "Yaku ou doras errados",
+      "nextHand": "Próxima mão",
+      "nextHanFu": "Próximo: han e fu",
+      "breakdown": "Yaku: +{{yaku}} · Han e fu: +{{hanFu}} · Pontuação: +{{score}}",
+      "fuTotal": "Total: {{fu}} fu",
+      "fuRounded": "Soma {{sum}} fu, arredonda para {{fu}} fu"
+    },
+    "yaku": {
+      "right": "Acertou os Yaku e as doras.",
+      "wrong": "Errou.",
+      "missed": "Faltou marcar: {{list}}.",
+      "extra": "A mão não tem: {{list}}.",
+      "dorasWere": "As doras eram {{n}}.",
+      "modalTitle": "Yaku da mão",
+      "marked": "Marcados",
+      "unmark": "Tirar {{name}}",
+      "search": "Buscar Yaku",
+      "noResults": "Nenhum Yaku com esse nome",
+      "done": "Pronto",
+      "mark": "Marcar Yaku",
+      "edit": "Mudar Yaku"
+    },
+    "seeGuide": "Ver no Guia",
+    "seeGuideLabel": "Ver {{name}} no Guia de bolso",
+    "friend": "Desafiar um amigo",
+    "modes": {
+      "shanten": {
+        "name": "Contar shanten",
+        "help": "Quanto falta para a mão chegar ao tenpai?",
+        "question": "Quantos shanten tem esta mão?",
+        "hint": "Tenpai é 0: falta uma pedra para bater.",
+        "why": "Saber quantas pedras faltam para o tenpai é a base de toda decisão na mesa. Quem conta o shanten rápido sabe quando acelerar, quando mudar de plano e quando é hora de defender."
+      },
+      "esperas": {
+        "name": "Esperas",
+        "help": "Ache todas as pedras que completam a mão.",
+        "question": "Quais pedras completam esta mão?",
+        "hint": "Marque todas as esperas e confirme.",
+        "why": "Quem não enxerga todas as esperas declara riichi numa mão pior do que pensa, cai em furiten sem perceber e deixa passar a pedra que bateria. Ler as esperas na hora transforma tenpai em vitória."
+      },
+      "ukeire": {
+        "name": "Pedras úteis",
+        "help": "Quais pedras deixam a mão mais perto do tenpai?",
+        "question": "Quais pedras deixam a mão mais perto do tenpai?",
+        "hint": "A mão está em 1-shanten. Marque todas as pedras úteis e confirme.",
+        "why": "Duas mãos com o mesmo shanten podem andar em ritmos bem diferentes. Contar as pedras úteis mostra qual forma recebe mais compras e chega antes ao tenpai."
+      },
+      "descarte": {
+        "name": "Melhor descarte",
+        "help": "Escolha a pedra que mais acelera a mão.",
+        "question": "Qual pedra você descarta?",
+        "hint": "Toque na pedra que mais acelera a mão.",
+        "why": "Cada turno termina num descarte. Treinar a melhor pedra para soltar junta shanten e pedras úteis na decisão que mais se repete numa partida."
+      },
+      "descarteIishanten": {
+        "name": "Descarte iishanten",
+        "help": "Todos mantêm 1-shanten. Qual aceita mais pedras?",
+        "question": "Qual descarte aceita mais pedras?",
+        "hint": "A mão fica em 1-shanten com vários descartes. Toque no que deixa mais pedras úteis.",
+        "why": "No 1-shanten quase todo descarte parece igual, mas um deles costuma aceitar bem mais pedras. É aqui que os jogadores experientes abrem vantagem."
+      },
+      "pontos": {
+        "question": "Quanto a mão vale?",
+        "hint": "Marque os Yaku e conte as doras. Depois, calcule han, fu e pontos.",
+        "name": "Calcular pontos",
+        "help": "Ache os Yaku e as doras e calcule quanto a mão vale.",
+        "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
+      }
+    },
+    "forms": {
+      "normal": "4 grupos e um par",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "options": "Respostas",
+      "confirm": "Confirmar",
+      "discardLabel": "Mão: toque na pedra para descartar",
+      "discardTile": "Descartar {{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "✓ verde são os Yaku que você marcou certo, + são os que faltaram e ✗ vermelho os que a mão não tem.",
+      "yakuRight": "certo",
+      "yakuMissed": "faltou marcar",
+      "yakuWrong": "a mão não tem",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} de cada",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "Certo!",
+      "wrong": "Não foi dessa vez",
+      "acceptableTitle": "Aceitável",
+      "best": "Melhor",
+      "acceptable": "Aceitável",
+      "acceptableHelp": "Mesmo shanten, com até 2 pedras úteis a menos que a melhor. Vale meio acerto.",
+      "usefulCount": "{{n}} pedras úteis",
+      "yourChoice": "(sua escolha)",
+      "analyze": "Analisar mão",
+      "xp": "+{{n}} XP",
+      "xpCap": "Limite de XP do Treino de hoje atingido",
+      "answer": "Resposta: {{answer}}",
+      "closest": "Forma mais perto: {{form}}",
+      "useful": "Pedras úteis, {{tiles}} no total",
+      "waits": "Esperas, {{tiles}} no total",
+      "remaining": "{{tile}}, restam {{n}}",
+      "next": "Próxima",
+      "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão.",
+      "keyboardLegendUseful": "No teclado, ✓ verde são as pedras úteis que você marcou, + são as que faltaram e ✗ vermelho as que não ajudam a mão.",
+      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
+    },
+    "settings": {
+      "button": "Ajustes do treino",
+      "title": "Ajustes",
+      "help": "Valem só para este modo e ficam salvos. As mãos vêm misturadas, das simples às difíceis, e as difíceis valem mais XP.",
+      "tiles": "Pedras da mão"
+    },
+    "tiles": {
+      "todas": "Todas",
+      "semHonras": "Sem honras",
+      "doisNaipes": "Só man e pin",
+      "umNaipe": "Um naipe só"
+    },
+    "stats": {
+      "hand": "Mão {{n}}",
+      "points": "{{n}} pontos",
+      "correct": "{{correct}} de {{answered}} certas",
+      "streak": "{{n}} seguidas"
+    },
+    "help": {
+      "button": "O que treina {{name}}?"
+    }
+  },
   "menu": {
     "profile": "Perfil",
     "learn": "Aprender",
@@ -381,6 +548,7 @@
     "handCalculatorShort": "Calculadora",
     "windDrawShort": "Sorteador",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "Partida",
     "matchesShort": "Partida",
     "ranking": "Ranking",
@@ -1317,6 +1485,7 @@
     "favoriteShort": "Favoritar",
     "favorited": "Favorito",
     "recent": "Últimos jogados",
+    "recentChosen": "Últimos escolhidos",
     "favorites": "Favoritos",
     "all": "Todos",
     "me": "Você",

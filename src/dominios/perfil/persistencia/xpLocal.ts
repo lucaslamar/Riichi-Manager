@@ -43,15 +43,17 @@ function gravarEAvisar(antes: PerfilJogador, depois: PerfilJogador, silencioso: 
  * Conta os eventos no perfil (os já contados não somam de novo) e guarda as
  * conquistas alcançadas. Sem perfil (o app sempre cria um na abertura), nada
  * acontece. Avisa a subida de rank e as conquistas novas, menos quando `silencioso`.
+ * Devolve o XP que entrou (menos que o pedido quando bate no limite do dia).
  */
-export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}) {
+export function ganharXp(eventos: EventoXp[], { silencioso = false } = {}): number {
   const atual = lerPerfil()
-  if (!atual) return
+  if (!atual) return 0
   const agora = new Date()
   const hoje = dataLocal(agora)
   const comXp = eventos.reduce((parcial, evento) => aplicarEventoXp(parcial, evento, hoje).perfil, atual)
   const { concluidos } = lerProgressoGuia('riichi')
   gravarEAvisar(atual, desbloquearConquistas(comXp, { concluidos, xp: comXp.xp }, agora), silencioso)
+  return comXp.xp - atual.xp
 }
 
 /**

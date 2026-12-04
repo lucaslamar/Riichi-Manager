@@ -3,3 +3,24 @@
   cursor: default;
   opacity: 0.55;
 }
+
+/* Cada cartão mora num invólucro, para o "?" dos modos do Treino ficar no canto sem ir dentro do botão. */
+.aprender-cartao {
+  position: relative;
+  display: flex;
+}
+
+.aprender-cartao > .ptd-card-inicio {
+  flex: 1;
+}
+
+.aprender-cartao.com-ajuda > .ptd-card-inicio {
+  padding-right: 44px;
+}
+
+/* Tablet e celular deitado: o texto é centralizado no bloco, então o respiro do "?" vai dos dois lados. */
+@media (min-width: 768px) and (min-height: 561px), (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  .aprender-cartao.com-ajuda > .ptd-card-inicio {
+    padding-inline: 40px;
+  }
+}

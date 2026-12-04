@@ -1,0 +1,821 @@
+/*
+ * Treino (modos no Aprender): o "?" dos cartões, os ajustes e a tela do modo. Usa a largura
+ * e o respiro do hub da Partida (.ptd-inicio, partida.css) e só os tokens de cor.
+ */
+
+.treino {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* Espaço no fim da sessão para rolar a pergunta e o teclado para cima do painel da correção. */
+.treino:has(.treino-feedback) {
+  padding-bottom: 340px;
+}
+
+/* ─── "?" dos modos no Aprender e ajustes do modo ─────────────────────────── */
+
+/* Discreto, no canto do cartão do modo, com área de toque de 44px. */
+.treino-ajuda {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--texto-apoio);
+  cursor: pointer;
+}
+
+.treino-ajuda > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--linha-divisoria);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.treino-ajuda-texto {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.treino-ver-guia {
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--primario);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* O Guia aberto pelo "Ver no Guia" para o bloco abaixo das abas presas no topo. */
+.yaku-modal .glossario-bloco[data-secao] {
+  scroll-margin-top: 72px;
+}
+
+.treino-ajuste-ajuda {
+  margin: 0 0 12px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.treino-ajuste {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.treino-ajuste legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 800;
+}
+
+.treino-ajuste-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treino-ajuste-opcao {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.treino-ajuste-opcao.ativo {
+  border: 2px solid var(--primario);
+  color: var(--primario);
+}
+
+/* ─── Sessão ──────────────────────────────────────────────────────────────── */
+
+/* Acertos e sequência, discretos, logo abaixo do cabeçalho. */
+.treino-placar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 4px 0 -8px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.treino-sequencia,
+.treino-bonus {
+  color: var(--primario);
+}
+
+.treino-bonus {
+  font-weight: 800;
+}
+
+/* A mão é o centro da pergunta: num cartão, com as pedras grandes. */
+.treino-mao {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: calc(7 * 60px + 6 * 4px + 24px);
+  margin: 14px auto 0;
+  padding: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+  box-sizing: border-box;
+}
+
+.treino-mao .yaku-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+  border-radius: 6px;
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
+  .treino-mao {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    max-width: calc(13 * 52px + 12 * 4px + 24px);
+  }
+}
+
+.treino-enunciado {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+}
+
+.treino-enunciado:focus {
+  outline: none;
+}
+
+.treino-dica {
+  margin: 4px 0 0;
+  /* Mais contraste que o texto de apoio: é a instrução da pergunta. */
+  color: color-mix(in srgb, var(--texto-principal) 82%, transparent);
+  font-size: 0.875rem;
+}
+
+.treino-opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.treino-opcao {
+  min-height: 48px;
+  padding: 0 8px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.treino-opcao:disabled {
+  cursor: default;
+}
+
+/* Celular em pé: uma opção por linha, na largura toda. */
+@media (orientation: portrait) and (max-width: 767px) {
+  .treino-opcoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.treino-opcao.certa {
+  border: 2px solid var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-opcao.errada {
+  border: 2px solid var(--texto-erro);
+  color: var(--texto-erro);
+}
+
+/* ─── Correção ────────────────────────────────────────────────────────────── */
+
+/*
+ * Painel preso embaixo, acima da barra do app (ou ao lado do trilho no celular
+ * deitado), na cor do resultado. Fixo, e não sticky: o .conteudo-principal corta
+ * o eixo x e vira o pai de rolagem, onde o sticky não prende.
+ */
+.treino-feedback {
+  position: fixed;
+  right: 12px;
+  bottom: calc(var(--altura-barra-inferior, 0px) + 8px);
+  left: calc(var(--largura-trilho, 0px) + 12px);
+  z-index: 20;
+  max-width: 616px;
+  max-height: 60dvh;
+  margin: 0 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 2px solid var(--texto-positivo);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--texto-positivo) 12%, var(--superficie));
+  box-shadow: 0 -4px 16px rgba(16, 42, 67, 0.12);
+}
+
+.treino-feedback.errada {
+  border-color: var(--texto-erro);
+  background: color-mix(in srgb, var(--texto-erro) 12%, var(--superficie));
+}
+
+.treino-feedback .treino-botao-principal {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+}
+
+.treino-feedback.errada .treino-botao-principal {
+  background: var(--texto-erro);
+}
+
+.treino-feedback.certa .treino-botao-principal {
+  background: var(--texto-positivo);
+}
+
+/* Celular deitado: a altura é curta demais para um painel por cima, ele volta para o fim da página. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .treino-feedback {
+    position: static;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+
+  .treino:has(.treino-feedback) {
+    padding-bottom: 24px;
+  }
+}
+
+.treino-feedback p {
+  margin: 0;
+}
+
+.treino-feedback-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.treino-feedback-topo h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.treino-feedback-topo h3:focus {
+  outline: none;
+}
+
+.treino-feedback.certa .treino-feedback-topo h3 {
+  color: var(--texto-positivo);
+}
+
+.treino-feedback.errada .treino-feedback-topo h3 {
+  color: var(--texto-erro);
+}
+
+.treino-xp {
+  color: var(--primario);
+  font-weight: 800;
+}
+
+.treino-feedback-rotulo {
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.treino-uteis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-uteis li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.treino-uteis .yaku-tile {
+  --yaku-pedra: 24px;
+}
+
+.treino-botao-principal {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+/* ─── Esperas: teclado de marcar e Confirmar ──────────────────────────────── */
+
+.treino-resposta-pedras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* O teclado num bloco em destaque, com o fundo do painel do teclado da Calculadora. */
+.treino-bloco-teclado {
+  display: grid;
+  gap: 8px;
+  padding: 10px 6px 8px;
+  border-top: 1px solid var(--cor-borda, var(--linha-divisoria));
+  border-radius: 12px;
+  background: var(--cor-superficie-alt, var(--superficie));
+}
+
+/* Chi, Pon e Kan só de enfeite: cinza e sem toque. */
+.treino-melds-travados {
+  overflow: hidden;
+  pointer-events: none;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* Preso embaixo, acima da barra, no lugar do painel da correção: longe do teclado e à mão do polegar. */
+.treino-confirmar {
+  position: fixed;
+  right: 12px;
+  bottom: calc(var(--altura-barra-inferior, 0px) + 8px);
+  left: calc(var(--largura-trilho, 0px) + 12px);
+  z-index: 20;
+  max-width: 616px;
+  min-height: 52px;
+  margin: 0 auto;
+  font-size: 1.0625rem;
+  box-shadow: 0 -4px 16px rgba(16, 42, 67, 0.12);
+}
+
+.treino:has(.treino-confirmar) {
+  padding-bottom: 88px;
+}
+
+/* Apagado sem pedra marcada, mas opaco, para o teclado não aparecer por trás. */
+.treino-resposta-pedras .treino-confirmar:disabled {
+  cursor: default;
+  background: color-mix(in srgb, var(--primario) 45%, var(--superficie));
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .treino-confirmar {
+    position: static;
+    max-width: none;
+    margin: 0;
+  }
+
+  .treino:has(.treino-confirmar) {
+    padding-bottom: 24px;
+  }
+}
+
+.treino-feedback-legenda {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+/* ─── Descarte: tocar na pedra da mão ─────────────────────────────────────── */
+
+.treino-pedra-descarte {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.treino-pedra-descarte:disabled {
+  cursor: default;
+}
+
+.treino-pedra-descarte:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.treino-pedra-descarte.melhor {
+  border-color: var(--texto-positivo);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--texto-positivo) 60%, transparent);
+}
+
+.treino-pedra-descarte.aceitavel {
+  border-color: var(--texto-aviso);
+}
+
+.treino-pedra-descarte.errada {
+  border-color: var(--texto-erro);
+}
+
+.treino-pedra-descarte.apagada {
+  opacity: 0.5;
+}
+
+.treino-feedback.aceitavel {
+  border-color: var(--texto-aviso);
+  background: color-mix(in srgb, var(--texto-aviso) 12%, var(--superficie));
+}
+
+.treino-feedback.aceitavel .treino-feedback-topo h3 {
+  color: var(--texto-aviso);
+}
+
+.treino-feedback.aceitavel .treino-botao-principal {
+  background: var(--texto-aviso);
+}
+
+/* Os melhores descartes: a pedra, o shanten que fica, as pedras úteis e o selo. */
+.treino-descartes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-descartes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.treino-descartes li.escolhida {
+  background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+}
+
+.treino-descartes .yaku-tile {
+  --yaku-pedra: 24px;
+}
+
+.treino-descartes strong {
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.treino-botao-analisar {
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+/* ─── Yaku e Pontos: mão pronta com o contexto da batida ─────────────────── */
+
+/* Condições em etiquetas que não parecem botões. Cor só nas de situação (Riichi, Tsumo). */
+.treino-contexto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-contexto li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+  color: var(--texto-principal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.treino-contexto li.situacao {
+  background: color-mix(in srgb, var(--primario) 22%, transparent);
+  color: var(--primario);
+  font-weight: 800;
+}
+
+/* As 14 pedras numa linha só a partir de 360px: elas encolhem juntas. */
+/* A mão em destaque, do tamanho dos outros modos: 7 por linha em pé, as 14 numa linha deitado. */
+.treino-mao-linha {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: calc(7 * 60px + 6 * 4px + 24px);
+  margin: 0 auto;
+  padding: 12px 12px 26px;
+  box-sizing: border-box;
+}
+
+/* Mão, indicadores, Yaku e doras num bloco só, separados por linhas finas. */
+.treino-bloco-mao {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.treino-bloco-mao .indicadores-resultado {
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--linha-divisoria);
+  border-radius: 0;
+  background: transparent;
+}
+
+.treino-pedra-linha {
+  position: relative;
+  min-width: 0;
+}
+
+.treino-pedra-linha .yaku-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+  border-radius: 6px;
+}
+
+/* Pedra da batida: separada da mão, com a borda rosa do app e "Tsumo" ou "Ron" embaixo. */
+.treino-pedra-batida .yaku-tile {
+  outline: 2px solid var(--rosa-choque);
+  outline-offset: 1px;
+}
+
+.treino-pedra-batida-rotulo {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--rosa-choque);
+  font-size: 0.625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
+  .treino-mao-linha {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    max-width: calc(14 * 52px + 13 * 4px + 24px);
+  }
+}
+
+.treino-batida .indicadores-resultado {
+  --modal-borda: var(--linha-divisoria);
+}
+
+.treino-lista-yaku {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treino-lista-yaku .chip-yaku {
+  cursor: default;
+}
+
+/* ─── Reconhecer Yaku: cartões, folha de marcar e contador de doras ───────── */
+
+.treino-resposta-yaku {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treino-cartao-yaku {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.treino-cartao-yaku .lista-yaku {
+  margin: 0;
+}
+
+.treino-resposta-yaku .modal-resultado .rotulo-lista-resultado {
+  margin: 0;
+}
+
+.treino-chip-yaku i {
+  font-size: 0.9rem;
+}
+
+.treino-chip-yaku.certo {
+  border-color: var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-chip-yaku.faltou {
+  border: 1px dashed var(--texto-positivo);
+  color: var(--texto-positivo);
+}
+
+.treino-chip-yaku.errado {
+  border-color: var(--texto-erro);
+  color: var(--texto-erro);
+}
+
+.treino-botao-marcar-yaku {
+  min-height: 48px;
+}
+
+.treino-modal-yaku .opcao-seletor-jogador[aria-pressed='true'] {
+  color: var(--primario);
+  font-weight: 800;
+}
+
+.treino-yaku-marcado {
+  color: var(--primario);
+}
+
+.treino-modal-yaku-pronto {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* A etapa nova desce sem ficar atrás do cabeçalho. */
+.treino-controles-pontos,
+.treino-rotulo-pagamento {
+  scroll-margin-top: 72px;
+}
+
+/* Separado dos Yaku por uma linha: são duas respostas diferentes. */
+.treino-contador-doras {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.treino-contador-doras .contador-dora-manual {
+  justify-content: space-between;
+}
+
+.treino-contador-doras.errado .contador-dora-manual {
+  border-color: var(--texto-erro);
+}
+
+.treino-resposta-yaku .treino-confirmar:disabled {
+  cursor: default;
+  background: color-mix(in srgb, var(--primario) 45%, var(--superficie));
+}
+
+/* ─── Calcular pontos: duas etapas ────────────────────────────────────────── */
+
+.treino-resposta-pontos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treino-resposta-pontos .controle-han-fu {
+  min-height: 0;
+  padding: 12px 8px;
+}
+
+.treino-resposta-pontos .aviso-fu-han-fu {
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.treino-arredondamento {
+  margin: 8px 0 0;
+  color: var(--texto-principal);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.treino-detalhe-pontos {
+  --modal-borda: var(--linha-divisoria);
+}
+
+.treino-rotulo-pagamento {
+  margin: 4px 0 0;
+  color: var(--texto-principal);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.treino-opcao-pontos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 8px;
+  font-size: 1.0625rem;
+}
+
+.treino-opcao-pontos small {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.treino-placar-pontos {
+  margin-left: auto;
+  color: var(--primario);
+  font-weight: 800;
+}
+
+.treino-resumo-pontos {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.treino-correcao-batida {
+  --modal-borda: var(--linha-divisoria);
+  --resultado-cartao: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+}
+
+.treino-correcao-batida .divisor-resultado:first-child {
+  display: none;
+}
+
+/* Folha do resultado de cada etapa do Calcular pontos. */
+.treino-modal-etapa__titulo i {
+  margin-right: 4px;
+}
+
+.treino-modal-etapa__titulo.certa i {
+  color: var(--texto-positivo);
+}
+
+.treino-modal-etapa__titulo.aceitavel i {
+  color: var(--primario);
+}
+
+.treino-modal-etapa__titulo.errada i {
+  color: var(--texto-erro);
+}
+
+.treino-modal-etapa .treino-xp {
+  margin: 0 0 8px;
+}
+
+.treino-erros-etapa {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding-left: 18px;
+}
+
+.treino-erros-etapa li::marker {
+  color: var(--texto-erro);
+}
+
+.treino-modal-etapa .modal-resultado .rotulo-lista-resultado {
+  margin-top: 12px;
+}
+
+.treino-modal-etapa .treino-botao-principal {
+  width: 100%;
+}
+
+/* Folha fechada: o botão de seguir fica no fim da tela, sem cobrir nada. */
+.treino-seguir .treino-botao-principal {
+  width: 100%;
+}

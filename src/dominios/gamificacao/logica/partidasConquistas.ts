@@ -18,7 +18,7 @@ import {
  * conquistas (decisão do usuário em 03/12/2026). Ron, tsumo, patamar, Nagashi,
  * colocação e virada saem de qualquer partida finalizada. O Yaku e a Sombra só
  * saem de mão montada na calculadora, que guarda a lista de Yaku. As mãos que a
- * pessoa marca como "Essa mão é minha" na calculadora também contam para tudo
+ * pessoa marca como sua em "De quem é a mão?" na calculadora também contam para tudo
  * (pedido do usuário em 03/12/2026), menos as vitórias e as colocações.
  */
 export const YAKUS_CONQUISTA = [
@@ -131,7 +131,7 @@ export interface SituacaoPartidas {
   eclipse: { partidas: number; primeiros: number; sombras: number }
   /** Placares do MCR finalizados. */
   mcr: number
-  /** Mãos marcadas como "Essa mão é minha" na calculadora (Riichi e MCR). */
+  /** Mãos em que você é a dona em "De quem é a mão?" na calculadora (Riichi e MCR). */
   maos: number
   yakusLocais: readonly string[]
   /** O maior honba numa mão vencida. */
@@ -247,7 +247,7 @@ function somarPartida(atual: SituacaoPartidas, partida: Partida, eu: Cadeira): S
 const ehPatamar = (valor: string | undefined): Patamar | null =>
   ORDEM_PATAMAR.includes(valor as Patamar) ? (valor as Patamar) : null
 
-/** Uma mão marcada como "Essa mão é minha" na calculadora. */
+/** Uma mão sua em "De quem é a mão?" na calculadora. */
 function somarMaoMinha(atual: SituacaoPartidas, mao: MaoMinha): SituacaoPartidas {
   const yakus = new Set<string>([...atual.yakus, ...(mao.yakus ?? [])])
   const locais = new Set([...atual.yakusLocais, ...(mao.locais ?? [])])

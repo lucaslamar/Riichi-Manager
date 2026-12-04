@@ -1,5 +1,29 @@
 # Changelog - Riichi Manager
 
+## 8.8.0 - 2026-12-03
+
+### Adicionado
+
+- **Treino de Pedras úteis**: um modo novo no Aprender. A mão está a uma pedra do tenpai (1-shanten), e você marca no teclado todas as pedras que deixam a mão mais perto dele. Só vale se marcar todas e nenhuma a mais. A correção mostra cada pedra útil com quantas restam e o total.
+- **Treino de Descarte**: dois modos novos, Melhor descarte e Descarte iishanten. Toque na pedra da mão que você descartaria. A melhor fica verde e as aceitáveis (mesmo shanten, até 2 pedras úteis a menos) ficam amarelas e valem meio acerto, com metade do XP. A correção lista os melhores descartes com o shanten e as pedras úteis de cada um, e o botão "Analisar mão" abre a análise de descarte completa daquela mão.
+- **Treino de Calcular pontos**: o último modo do Treino, que junta reconhecer os Yaku e calcular os pontos. Cada mão vem pronta, com as pedras grandes e a pedra da batida em rosa no fim, as tags de ron ou tsumo, Riichi, rodada, vento, dealer, honba e varetas, e os indicadores de dora como na Calculadora, numa fileira com o de Ura-dora. Primeiro toque em "Marcar Yaku" para abrir a lista, com busca, marque todos os Yaku da mão e conte as doras no "Doras na mão". A mão e os indicadores ficam num bloco só, e os Yaku e as doras ficam cada um no seu cartão, embaixo. Ao confirmar, uma folha diz o que você errou: o Yaku que faltou, o que a mão não tem e quantas doras eram. Depois você acerta o han e o fu nos mesmos controles do Han e Fu, e a correção mostra os Yaku com o han e de onde vem cada fu. Por fim escolhe o pagamento entre 4. Yaku e doras certos valem 2 pontos, han ou fu certo 1, os dois 3, e o pagamento 2, até 7 por mão. O resultado de cada etapa abre numa folha com os pontos e o botão para seguir, e a última traz o "Próxima mão", sem botão por cima da mão. O XP segue os pontos. Os resultados vêm da própria Calculadora de Mão.
+
+### Alterado
+
+- **Troféus no Perfil**: nas Conquistas, cada nível virou um troféu na sua cor, Bronze, Prata, Ouro e Platina, com um anel em volta que enche conforme você ganha, como na PlayStation.
+- **Teclado das Esperas e das Pedras úteis**: agora fica num bloco em destaque, como o teclado da Calculadora, com Chi, Pon e Kan em cinza, sem toque.
+- **Barra inferior no Mais**: numa tela do Mais, como o Ranking, a barra mostra as telas vizinhas na ordem do deslize, com a atual no meio e marcada. No Ranking aparecem Han Fu, Partida, Ranking, Centerpiece e Sorteador.
+
+## 8.7.0 - 2026-12-03
+
+### Adicionado
+
+- **Treino**: o Aprender agora tem um cartão para cada modo de treino, do mesmo tamanho do Tutorial, com um "?" que explica por que treinar aquilo. Tem dois modos prontos, e eles não acabam: depois de cada resposta vem outra mão. Em Contar shanten, aparece uma mão de 13 pedras em tamanho grande e você diz quantos shanten ela tem, de Tenpai a 4. Em Esperas, a mão está em tenpai e você marca no teclado de pedras todas as que completam a mão. Só vale se marcar todas e nenhuma a mais. As mãos vêm misturadas, sem escolher dificuldade: umas de um naipe só, outras com os três naipes e honras, de Tenpai a 4-shanten e de uma a nove esperas. O botão de ajustes no topo escolhe as pedras da mão (Todas, Sem honras, Só man e pin ou Um naipe só), e cada modo lembra a sua escolha. As mãos saem de uma base pronta e de mãos novas criadas na hora, que ficam guardadas no aparelho para variar sem repetir. Nas Esperas, o Confirmar fica embaixo, acima da barra, longe do teclado. Depois de cada resposta, a tela sobe as opções para você ver a certa e um painel verde ou vermelho aparece embaixo com a resposta certa, as pedras úteis com quantas restam e o botão Próxima. Nas Esperas, o teclado mostra as que você acertou, as que faltaram e as erradas, e o app diz a forma da espera. Cada acerto vale 2, 4 ou 6 XP, conforme a dificuldade daquela mão, até 150 XP por dia, e cada 10 acertos seguidos dão mais 10 XP. Os outros modos aparecem como "Em breve".
+
+### Alterado
+
+- **De quem é a mão?**: na finalização da calculadora do Riichi e do Chinês, o "Essa mão é minha" virou "De quem é a mão?". Toque no botão e escolha o jogador, com você no topo, os últimos escolhidos ali, os favoritos e todos. A sua mão conta nas conquistas do Perfil, como antes. A mão de outro jogador fica guardada para ele, até 100 mãos por pessoa, para entrar depois nas estatísticas do Ranking. Vem em Ninguém, e tocar de novo em quem está escolhido volta para Ninguém.
+
 ## 8.6.0 - 2026-12-03
 
 ### Adicionado

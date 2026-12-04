@@ -98,8 +98,9 @@
       "celestial": "Dangiškasis"
     },
     "myHand": {
-      "label": "Ši ranka mano",
-      "help": "Įjunkite, kai šią ranką laimėjote jūs. Tada ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Iš pradžių išjungta, kad nesiskaičiuotų mokomosios ir kitų žmonių rankos."
+      "label": "Kieno ranka?",
+      "none": "Niekas",
+      "help": "Pasirinkite, kas laimėjo šią ranką. Jei jūs, ji skaičiuojama jūsų Profilio pasiekimuose: laimėtos rankos, Yaku, ribos, vietiniai yaku ir fan. Jei kitas žmogus, ranka išsaugoma jo įraše (paskutinės 100). Iš pradžių pasirinkta „Niekas“, kad nesiskaičiuotų mokomosios rankos."
     },
     "badges": {
       "title": "Pasiekimai",
@@ -153,8 +154,8 @@
       "unlocked": "Pasiekimas atrakintas: {{name}}",
       "unlockedMany": "Atrakinta pasiekimų: {{count}}",
       "yakuHelp": "Laimėkite ranką su {{yaku}}.",
-      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir pažymėtos „Ši ranka mano“.",
-      "handsNote": "Skaičiuojamos rankos, pažymėtos „Ši ranka mano“ baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
+      "yakuNote": "Skaičiuojamos partijos metu skaičiuoklėje sudėtos rankos ir jūsų rankos skiltyje „Kieno ranka?“.",
+      "handsNote": "Skaičiuojamos rankos, kuriose skiltyje „Kieno ranka?“ pasirinkti jūs, baigiant ranką Riichi ir kiniškoje skaičiuoklėje.",
       "localYakuNote": "Namų taisyklės: gaunami tik įjungus vietinį yaku skaičiavimo taisyklėse. Platinai užtenka vieno.",
       "hands": {
         "name": "{{count}} laimėtų rankų",
@@ -365,6 +366,172 @@
     "training": "Treniruotė",
     "soon": "Netrukus"
   },
+  "tileKeyboard": {
+    "label": "Akmenėlių klaviatūra",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Garbės akmenėliai",
+    "states": {
+      "certa": "teisingas",
+      "faltou": "praleistas",
+      "errada": "neužbaigia"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "Ratas {{round}} · Jūs {{seat}}",
+      "dealer": "Dalintojas",
+      "nonDealer": "Ne dalintojas",
+      "honba": "{{n}} honba",
+      "sticks": "Riichi lazdelės ant stalo: {{n}}",
+      "label": "Ranka: {{tiles}}. {{win}} su {{tile}}"
+    },
+    "points": {
+      "was": "Buvo {{n}}",
+      "fuFromMangan": "Nuo Mangan fu neskaičiuojamas",
+      "fuDoesNotCount": "Ranka yra Mangan ar daugiau: fu neskaičiuojamas.",
+      "next": "Toliau: taškai",
+      "payRon": "Moka išmetęs žaidėjas",
+      "payAllLabel": "Kiekvienas moka (all)",
+      "paySplitLabel": "Ne dalintojas moka / Dalintojas moka",
+      "toastBoth": "+{{n}} Han ir fu teisingai!",
+      "toastOne": "+{{n}} Pusė teisingai",
+      "toastNone": "Han ir fu neteisingai",
+      "title": "{{n}} iš {{max}} taškų",
+      "toastYakuRight": "+{{n}} Yaku ir dora teisingi!",
+      "toastYakuWrong": "Neteisingi Yaku arba dora",
+      "nextHand": "Kita ranka",
+      "nextHanFu": "Toliau: han ir fu",
+      "breakdown": "Yaku: +{{yaku}} · Han ir fu: +{{hanFu}} · Taškai: +{{score}}",
+      "fuTotal": "Iš viso: {{fu}} fu",
+      "fuRounded": "Suma {{sum}} fu, apvalinama iki {{fu}} fu"
+    },
+    "yaku": {
+      "right": "Yaku ir dora teisingi.",
+      "wrong": "Neteisingai.",
+      "missed": "Nepažymėjote: {{list}}.",
+      "extra": "Rankoje nėra: {{list}}.",
+      "dorasWere": "Dora buvo {{n}}.",
+      "modalTitle": "Rankos Yaku",
+      "marked": "Pažymėti",
+      "unmark": "Pašalinti {{name}}",
+      "search": "Ieškoti Yaku",
+      "noResults": "Tokio Yaku nėra",
+      "done": "Baigta",
+      "mark": "Žymėti Yaku",
+      "edit": "Keisti Yaku"
+    },
+    "seeGuide": "Žiūrėti gide",
+    "seeGuideLabel": "Žiūrėti „{{name}}“ kišeniniame gide",
+    "friend": "Mesti iššūkį draugui",
+    "modes": {
+      "shanten": {
+        "name": "Skaičiuokite shanten",
+        "help": "Kiek rankai trūksta iki tenpai?",
+        "question": "Kiek shanten turi ši ranka?",
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio.",
+        "why": "Žinoti, kiek akmenų trūksta iki tenpai, yra kiekvieno sprendimo prie stalo pagrindas. Greitai skaičiuodami shanten žinosite, kada spausti, kada keisti planą ir kada gintis."
+      },
+      "esperas": {
+        "name": "Laukimai",
+        "help": "Raskite visus akmenėlius, kurie užbaigia ranką.",
+        "question": "Kurie akmenėliai užbaigia šią ranką?",
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite.",
+        "why": "Nepastebėję visų laukimų, skelbiate riichi su blogesne ranka, nei manote, nejučia patenkate į furiten ir praleidžiate laimintį akmenį. Iškart perskaityti laukimai paverčia tenpai pergalėmis."
+      },
+      "ukeire": {
+        "name": "Naudingi akmenėliai",
+        "help": "Kurie akmenėliai priartina ranką prie tenpai?",
+        "question": "Kurie akmenys priartina šią ranką prie tenpai?",
+        "hint": "Ranka yra 1-shanten. Pažymėkite visus naudingus akmenis ir patvirtinkite.",
+        "why": "Dvi rankos su tuo pačiu shanten gali judėti labai skirtingu greičiu. Naudingų akmenų skaičiavimas parodo, kuri forma gauna daugiau traukimų ir anksčiau pasiekia tenpai."
+      },
+      "descarte": {
+        "name": "Geriausias išmetimas",
+        "help": "Pasirinkite akmenėlį, kuris labiausiai pagreitina ranką.",
+        "question": "Kurį akmenį išmetate?",
+        "hint": "Palieskite akmenį, kuris labiausiai pagreitina ranką.",
+        "why": "Kiekvienas ėjimas baigiasi išmetimu. Treniruodami geriausią išmetamą akmenį sujungiate shanten ir naudingus akmenis į dažniausią partijos sprendimą."
+      },
+      "descarteIishanten": {
+        "name": "Išmetimas iishanten",
+        "help": "Visi išlaiko 1-shanten. Kuris priima daugiausia akmenėlių?",
+        "question": "Kuris išmetimas priima daugiausia akmenų?",
+        "hint": "Keli išmetimai palieka ranką 1-shanten. Palieskite tą, po kurio lieka daugiausia naudingų akmenų.",
+        "why": "Esant 1-shanten beveik visi išmetimai atrodo vienodai, bet vienas paprastai priima daug daugiau akmenų. Būtent čia patyrę žaidėjai įgyja pranašumą."
+      },
+      "pontos": {
+        "question": "Kiek verta ranka?",
+        "hint": "Pažymėkite Yaku ir suskaičiuokite dora. Tada apskaičiuokite han, fu ir taškus.",
+        "name": "Skaičiuokite taškus",
+        "help": "Raskite Yaku ir dora ir apskaičiuokite, kiek verta ranka.",
+        "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
+      }
+    },
+    "forms": {
+      "normal": "4 grupės ir pora",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "options": "Atsakymai",
+      "confirm": "Patvirtinti",
+      "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
+      "discardTile": "Išmesti {{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "Žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
+      "yakuRight": "teisingai",
+      "yakuMissed": "praleista",
+      "yakuWrong": "rankoje nėra",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} kiekvienas",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "Teisingai!",
+      "wrong": "Šį kartą ne",
+      "acceptableTitle": "Priimtina",
+      "best": "Geriausias",
+      "acceptable": "Priimtinas",
+      "acceptableHelp": "Tas pats shanten, iki 2 naudingų akmenų mažiau nei geriausias. Vertas pusės teisingo atsakymo.",
+      "usefulCount": "{{n}} naudingi akmenys",
+      "yourChoice": "(jūsų pasirinkimas)",
+      "analyze": "Analizuoti ranką",
+      "xp": "+{{n}} XP",
+      "xpCap": "Šiandienos treniruotės XP riba pasiekta",
+      "answer": "Atsakymas: {{answer}}",
+      "closest": "Artimiausia forma: {{form}}",
+      "useful": "Naudingi akmenėliai, iš viso {{tiles}}",
+      "waits": "Laukimai, iš viso {{tiles}}",
+      "remaining": "{{tile}}, liko {{n}}",
+      "next": "Kitas",
+      "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
+      "keyboardLegendUseful": "Klaviatūroje žalia ✓ – naudingi akmenys, kuriuos pažymėjote, + – praleisti, o raudona ✗ – nepadedantys rankai.",
+      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
+    },
+    "settings": {
+      "button": "Treniruotės nustatymai",
+      "title": "Nustatymai",
+      "help": "Galioja tik šiam režimui ir išsaugomi. Rankos maišomos nuo paprastų iki sunkių, o už sunkias gaunate daugiau XP.",
+      "tiles": "Rankos akmenys"
+    },
+    "tiles": {
+      "todas": "Visi",
+      "semHonras": "Be garbės akmenų",
+      "doisNaipes": "Tik man ir pin",
+      "umNaipe": "Tik viena spalva"
+    },
+    "stats": {
+      "hand": "Ranka {{n}}",
+      "points": "{{n}} taškai",
+      "correct": "{{correct}} iš {{answered}} teisingai",
+      "streak": "{{n}} iš eilės"
+    },
+    "help": {
+      "button": "Ką treniruoja „{{name}}“?"
+    }
+  },
   "menu": {
     "profile": "Profilis",
     "learn": "Mokytis",
@@ -381,6 +548,7 @@
     "handCalculatorShort": "Skaičiuoklė",
     "windDrawShort": "Burtai",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "Partijos stalas",
     "matchesShort": "Partijos",
     "ranking": "Reitingas",
@@ -1331,6 +1499,7 @@
     "favoriteShort": "Pažymėti",
     "favorited": "Mėgstamas",
     "recent": "Neseniai žaidė",
+    "recentChosen": "Neseniai pasirinkti",
     "favorites": "Mėgstami",
     "all": "Visi",
     "me": "Jūs",

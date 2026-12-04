@@ -72,7 +72,8 @@ const NOTAS: Partial<Record<GrupoConquista, string>> = {
 const NIVEIS: readonly NivelConquista[] = ['bronze', 'prata', 'ouro', 'platina']
 
 /**
- * Conquistas do Perfil: a contagem por nível, a Platina e os grupos (Partidas,
+ * Conquistas do Perfil: um troféu por nível com um anel que enche conforme as
+ * ganhas, como na PSN (pedido do usuário em 03/12/2026), a Platina e os grupos (Partidas,
  * Mãos batidas, Yaku, Yaku locais, Eclipse, Mahjong Chinês, No app e Tutorial) que abrem e fecham, para a lista não
  * esticar o Perfil. As ganhas mostram a data, as outras o que falta.
  */
@@ -113,11 +114,30 @@ export default function ListaConquistas({ ganhas }: { ganhas: readonly Conquista
       <ul className="perfil-conquistas__niveis">
         {NIVEIS.map((nivel) => {
           const doNivel = CONQUISTAS.filter((regra) => regra.nivel === nivel)
+          const ganhasDoNivel = contar(doNivel)
+          const progresso = Math.round((ganhasDoNivel / doNivel.length) * 100)
           return (
-            <li key={nivel} className={`perfil-nivel perfil-nivel--${nivel}`}>
-              {t(`profile.badges.tiers.${nivel}`)}{' '}
+            <li
+              key={nivel}
+              className={`perfil-trofeu perfil-trofeu--${nivel}${ganhasDoNivel > 0 ? ' perfil-trofeu--com-ganha' : ''}`}
+            >
+              <span className="perfil-trofeu__anel" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <circle className="perfil-trofeu__trilho" cx="24" cy="24" r="21" />
+                  <circle
+                    className="perfil-trofeu__progresso"
+                    cx="24"
+                    cy="24"
+                    r="21"
+                    pathLength={100}
+                    strokeDasharray={`${progresso} 100`}
+                  />
+                </svg>
+                <i className="fas fa-trophy" />
+              </span>
+              <span className="perfil-trofeu__nome">{t(`profile.badges.tiers.${nivel}`)}</span>
               <strong>
-                {numero(contar(doNivel))}/{numero(doNivel.length)}
+                {numero(ganhasDoNivel)}/{numero(doNivel.length)}
               </strong>
             </li>
           )

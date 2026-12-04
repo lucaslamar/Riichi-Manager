@@ -66,7 +66,7 @@ interface ConteudoAjuda {
 
 export const TOPICOS_AJUDA: Record<TopicoAjuda, ConteudoAjuda> = {
   maoMinha: {
-    titulo: 'profile.badges.title',
+    titulo: 'profile.myHand.label',
     blocos: [{ paragrafos: ['profile.myHand.help'] }],
   },
   furiten: {

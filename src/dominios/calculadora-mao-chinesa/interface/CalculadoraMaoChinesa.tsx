@@ -351,8 +351,8 @@ export default function CalculadoraMaoChinesa({
                       mao.flores.includes(flor) ? calc.removerFlor(flor) : calc.adicionarFlor(flor)
                     }
                     aoMudarFlores={calc.mudarFlores}
-                    maoMinha={calc.maoMinha}
-                    aoAlternarMaoMinha={aoUsarFan ? undefined : calc.alternarMaoMinha}
+                    donoMao={calc.donoMao}
+                    aoEscolherDonoMao={aoUsarFan ? undefined : calc.definirDonoMao}
                   />
                   <div
                     id="secao-calcular"
@@ -384,7 +384,7 @@ export default function CalculadoraMaoChinesa({
           resultado={calc.resultado}
           aoFechar={calc.fecharResultado}
           aoNovaMao={calc.limpar}
-          maoMinha={calc.maoMinha}
+          donoMao={calc.donoMao}
           aoUsarResultado={
             aoUsarFan && calc.resultado.fan.valido
               ? () => aoUsarFan(calc.resultado!.fan.fanTotal)

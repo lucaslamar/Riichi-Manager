@@ -98,8 +98,9 @@
       "celestial": "天人"
     },
     "myHand": {
-      "label": "这手是我的",
-      "help": "这手牌是你和的时候打开。它会计入你个人资料的成就：和牌数、役、满贯以上、地方役和番。默认关闭，以免计入练习的手牌或别人的手牌。"
+      "label": "这手是谁的？",
+      "none": "无",
+      "help": "选择是谁和了这手牌。如果是你，它会计入你个人资料的成就：和牌数、役、满贯以上、地方役和番。如果是别人，这手牌会保存在那位玩家的资料里（最近 100 手）。默认是“无”，以免计入练习的手牌。"
     },
     "badges": {
       "title": "成就",
@@ -153,8 +154,8 @@
       "unlocked": "成就解锁：{{name}}",
       "unlockedMany": "解锁了 {{count}} 个成就",
       "yakuHelp": "以{{yaku}}和牌。",
-      "yakuNote": "计入对局中在计算器组好的手牌，以及标记为“这手是我的”的手牌。",
-      "handsNote": "计入在立直麻将和国标麻将计算器完成手牌时标记为“这手是我的”的手牌。",
+      "yakuNote": "计入对局中在计算器组好的手牌，以及在“这手是谁的？”里选了你的手牌。",
+      "handsNote": "计入在立直麻将和国标麻将计算器完成手牌时，在“这手是谁的？”里选了你的手牌。",
       "localYakuNote": "家规：只有在计算规则中开启该地方役时才能达成。白金只需其中一个。",
       "hands": {
         "name": "和牌{{count}}次",
@@ -365,6 +366,172 @@
     "training": "训练",
     "soon": "即将推出"
   },
+  "tileKeyboard": {
+    "label": "牌键盘",
+    "man": "万子",
+    "pin": "筒子",
+    "sou": "索子",
+    "honors": "字牌",
+    "states": {
+      "certa": "正确",
+      "faltou": "漏选",
+      "errada": "不能和牌"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "场风 {{round}} · 自风 {{seat}}",
+      "dealer": "庄家",
+      "nonDealer": "闲家",
+      "honba": "{{n}}本场",
+      "sticks": "桌上的立直棒: {{n}}",
+      "label": "手牌: {{tiles}}。{{tile}}{{win}}"
+    },
+    "points": {
+      "was": "应为 {{n}}",
+      "fuFromMangan": "满贯起不计符",
+      "fuDoesNotCount": "这手牌满贯以上，不计符。",
+      "next": "下一步: 点数",
+      "payRon": "放铳者支付",
+      "payAllLabel": "每家支付 (all)",
+      "paySplitLabel": "闲家支付 / 庄家支付",
+      "toastBoth": "+{{n}} 番和符都对！",
+      "toastOne": "+{{n}} 对了一半",
+      "toastNone": "番和符都错了",
+      "title": "{{max}} 分中得 {{n}} 分",
+      "toastYakuRight": "+{{n}} 役种和宝牌正确！",
+      "toastYakuWrong": "役种或宝牌有误",
+      "nextHand": "下一手",
+      "nextHanFu": "下一步：番和符",
+      "breakdown": "役种: +{{yaku}} · 番和符: +{{hanFu}} · 点数: +{{score}}",
+      "fuTotal": "合计: {{fu}}符",
+      "fuRounded": "合计 {{sum}}符，进位为 {{fu}}符"
+    },
+    "yaku": {
+      "right": "役种和宝牌都对了。",
+      "wrong": "答错了。",
+      "missed": "漏选：{{list}}。",
+      "extra": "这手牌没有：{{list}}。",
+      "dorasWere": "宝牌是{{n}}张。",
+      "modalTitle": "这手牌的役",
+      "marked": "已选",
+      "unmark": "移除{{name}}",
+      "search": "搜索役",
+      "noResults": "没有这个名字的役",
+      "done": "完成",
+      "mark": "选择役",
+      "edit": "更改役"
+    },
+    "seeGuide": "在指南中查看",
+    "seeGuideLabel": "在口袋指南中查看{{name}}",
+    "friend": "挑战好友",
+    "modes": {
+      "shanten": {
+        "name": "数向听",
+        "help": "这手牌离听牌还有多远？",
+        "question": "这手牌是几向听？",
+        "hint": "听牌是0：再来一张就和牌。",
+        "why": "知道离听牌还差几张，是牌桌上一切判断的基础。能快速数出向听数，就知道什么时候进攻、什么时候改变计划、什么时候防守。"
+      },
+      "esperas": {
+        "name": "听牌",
+        "help": "找出所有能让这手牌和牌的牌。",
+        "question": "哪些牌能让这手牌和牌？",
+        "hint": "选出所有听牌再确认。",
+        "why": "看漏听牌，就会用比想象中更差的牌立直，不知不觉振听，还会放过和牌。一眼读出听牌，才能把听牌变成和牌。"
+      },
+      "ukeire": {
+        "name": "有效牌",
+        "help": "哪些牌能让这手牌更接近听牌？",
+        "question": "哪些牌能让这手牌更接近听牌？",
+        "hint": "这手牌是一向听。选出所有有效牌并确认。",
+        "why": "向听数相同的两手牌，进展速度可能差很多。数有效牌能看出哪种牌型进张更多、更早听牌。"
+      },
+      "descarte": {
+        "name": "最佳打牌",
+        "help": "选出最能加快这手牌的那张。",
+        "question": "你打哪张牌？",
+        "hint": "点击最能推进手牌的那张牌。",
+        "why": "每一巡都以打牌结束。练习最佳打牌，就是把向听数和有效牌合在对局中最常做的判断里。"
+      },
+      "descarteIishanten": {
+        "name": "一向听打牌",
+        "help": "打哪张都还是一向听。哪张进张最多？",
+        "question": "哪个打牌进张最多？",
+        "hint": "有几种打法都能保持一向听。点击剩下有效牌最多的那张。",
+        "why": "一向听时几乎每张打牌看起来都一样，但通常有一张能接受多得多的牌。老手就是在这里拉开差距的。"
+      },
+      "pontos": {
+        "question": "这手牌值多少点？",
+        "hint": "勾选役种、数宝牌，再算番、符和点数。",
+        "name": "计算点数",
+        "help": "找出役种和宝牌，算出这手牌值多少。",
+        "why": "会算番、符和点数，就能核对分数、判断什么时候值得冒险，并明白每手牌真正值多少。"
+      }
+    },
+    "forms": {
+      "normal": "4组面子加1对雀头",
+      "chiitoitsu": "七对子",
+      "kokushi": "国士无双"
+    },
+    "session": {
+      "options": "答案",
+      "confirm": "确认",
+      "discardLabel": "手牌：点击一张牌打出",
+      "discardTile": "打出{{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "绿色 ✓ 是选对的役，+ 是漏选的，红色 ✗ 是这手牌没有的。",
+      "yakuRight": "正确",
+      "yakuMissed": "漏选",
+      "yakuWrong": "没有这个役",
+      "han": "{{han}}番",
+      "hanFu": "{{han}}番{{fu}}符",
+      "payAll": "每家 {{n}}",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "答对了！",
+      "wrong": "这次没答对",
+      "acceptableTitle": "可接受",
+      "best": "最佳",
+      "acceptable": "可接受",
+      "acceptableHelp": "向听数相同，有效牌比最佳少 2 张以内。算半个正确。",
+      "usefulCount": "有效牌 {{n}} 张",
+      "yourChoice": "（你的选择）",
+      "analyze": "分析手牌",
+      "xp": "+{{n}} XP",
+      "xpCap": "今天的训练 XP 已达上限",
+      "answer": "答案：{{answer}}",
+      "closest": "最接近的牌型：{{form}}",
+      "useful": "有效牌，共{{tiles}}张",
+      "waits": "听牌，共{{tiles}}张",
+      "remaining": "{{tile}}，剩{{n}}张",
+      "next": "下一题",
+      "keyboardLegend": "键盘上绿色 ✓ 是你选对的听牌，+ 是漏选的，红色 ✗ 是不能和牌的牌。",
+      "keyboardLegendUseful": "键盘上绿色 ✓ 是你选中的有效牌，+ 是漏选的牌，红色 ✗ 是对手牌没有帮助的牌。",
+      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！"
+    },
+    "settings": {
+      "button": "训练设置",
+      "title": "设置",
+      "help": "只对这个模式生效并会保存。手牌会从简单到困难混合出现，越难的手牌 XP 越多。",
+      "tiles": "手牌的牌"
+    },
+    "tiles": {
+      "todas": "全部",
+      "semHonras": "没有字牌",
+      "doisNaipes": "只有万子和筒子",
+      "umNaipe": "只有一种花色"
+    },
+    "stats": {
+      "hand": "第 {{n}} 手",
+      "points": "{{n}} 分",
+      "correct": "{{answered}} 题答对 {{correct}} 题",
+      "streak": "连对 {{n}} 题"
+    },
+    "help": {
+      "button": "{{name}}训练什么？"
+    }
+  },
   "menu": {
     "profile": "个人",
     "learn": "学习",
@@ -381,6 +548,7 @@
     "handCalculatorShort": "计算器",
     "windDrawShort": "抽风位",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "对局桌",
     "matchesShort": "对局",
     "ranking": "排名",
@@ -1310,6 +1478,7 @@
     "favoriteShort": "收藏",
     "favorited": "已收藏",
     "recent": "最近一起打",
+    "recentChosen": "最近选择",
     "favorites": "收藏",
     "all": "全部",
     "me": "你",

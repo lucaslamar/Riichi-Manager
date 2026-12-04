@@ -25,7 +25,7 @@ import { consumirDestaque, destaqueDoYaku } from './destaqueYaku'
 import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos-integracao'
 import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import { resumirMaoRiichi } from '@/dominios/gamificacao/logica/partidasConquistas'
-import { useRegistrarMaoMinha } from '@/dominios/perfil/interface/useRegistrarMaoMinha'
+import { useRegistrarDonoDaMao } from '@/dominios/perfil/interface/useRegistrarDonoDaMao'
 import './modal-resultado.css'
 
 interface PropsModalResultado {
@@ -45,10 +45,10 @@ interface PropsModalResultado {
   /** Aberta pelo Centerpiece: botão que leva a pontuação para a mesa. */
   aoUsarMao?: () => void
   contextoCenterpiece?: ContextoCenterpieceMao
-  /** Regras da mesa na hora do cálculo: "Essa mão é minha" guarda se a Dora flamejante contou. */
+  /** Regras da mesa na hora do cálculo: a mão guardada para a dona diz se a Dora flamejante contou. */
   regras?: ConfiguracaoCalculo
-  /** "Essa mão é minha" ligado na finalização: a mão entra nas conquistas do Perfil. */
-  maoMinha?: boolean
+  /** "De quem é a mão?" da finalização (id do jogador): a mão vai para o Perfil ou para o perfil fantasma dele. */
+  donoMao?: string | null
 }
 
 /**
@@ -70,7 +70,7 @@ export default function ModalResultado({
   aoUsarMao,
   contextoCenterpiece,
   regras,
-  maoMinha = false,
+  donoMao = null,
 }: PropsModalResultado) {
   const { t, numero, idioma } = useI18n()
   const [yakuSelecionado, setYakuSelecionado] = useState<string | null>(null)
@@ -78,7 +78,7 @@ export default function ModalResultado({
   const destaque = yakuSelecionado ? destaqueDoYaku(yakuSelecionado, mao) : null
   const destacar = (pedra: CodigoPedra) => (destaque ? consumirDestaque(destaque, pedra) : false)
   const alerta = chomboFuriten || maoInvalida
-  useRegistrarMaoMinha(JSON.stringify({ mao, regras }), maoMinha && !contextoCenterpiece && !alerta, () => ({
+  useRegistrarDonoDaMao(JSON.stringify({ mao, regras }), contextoCenterpiece || alerta ? null : donoMao, () => ({
     modo: 'riichi',
     ...resumirMaoRiichi(mao, resultado, regras),
   }))

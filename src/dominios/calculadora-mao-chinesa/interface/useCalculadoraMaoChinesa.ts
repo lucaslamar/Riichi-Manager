@@ -53,8 +53,8 @@ export function useCalculadoraMaoChinesa(condicoesIniciais?: Partial<CondicoesMc
     ...condicoesIniciais,
   })
   const [resultado, setResultado] = useState<ResultadoCalculoMcr | null>(null)
-  /** "Essa mão é minha", da finalização: volta a desligado ao voltar para a montagem ou limpar. */
-  const [maoMinha, setMaoMinha] = useState(false)
+  /** "De quem é a mão?", da finalização (id do jogador): volta a Ninguém ao voltar para a montagem ou limpar. */
+  const [donoMao, setDonoMao] = useState<string | null>(null)
 
   useEffect(() => marcarMaoEmAndamento(!maoVazia(mao)), [mao])
   useEffect(() => () => marcarMaoEmAndamento(false), [])
@@ -116,8 +116,8 @@ export function useCalculadoraMaoChinesa(condicoesIniciais?: Partial<CondicoesMc
     condicoes,
     resultado,
     erro,
-    maoMinha,
-    alternarMaoMinha: () => setMaoMinha((atual) => !atual),
+    donoMao,
+    definirDonoMao: setDonoMao,
     alterarCondicao,
     calcular,
     fecharResultado: () => setResultado(null),
@@ -160,14 +160,14 @@ export function useCalculadoraMaoChinesa(condicoesIniciais?: Partial<CondicoesMc
     voltarParaMontagem: () => {
       setFinalizando(false)
       setResultado(null)
-      setMaoMinha(false)
+      setDonoMao(null)
     },
     limpar: () => {
       mudarMao(() => MAO_CHINESA_VAZIA)
       setAcao(null)
       setChiPendente(null)
       setFinalizando(false)
-      setMaoMinha(false)
+      setDonoMao(null)
     },
   }
 }

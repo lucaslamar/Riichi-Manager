@@ -32,7 +32,7 @@ export type GrupoConquista =
 /** Grupos de que a Platina pede só uma conquista, qualquer uma (decisão do usuário em 03/12/2026). */
 export const GRUPOS_UMA_PARA_PLATINA: readonly GrupoConquista[] = ['yakuLocal']
 
-/** Mãos marcadas como "Essa mão é minha" (pedido do usuário em 03/12/2026). */
+/** Mãos em que você é a dona em "De quem é a mão?" (pedido do usuário em 03/12/2026). */
 export const MARCOS_MAOS = [50, 100, 200, 300, 500, 1000] as const
 
 /** Fan de uma mão do MCR: 8 é a mínima e as do meio fazem o papel de Mangan, Haneman… */

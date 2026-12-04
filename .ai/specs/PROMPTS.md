@@ -123,35 +123,35 @@ Spec: gamificacao.md → Goal 6 and export/import in "Storage". Badges list in P
 Commit: "feat: adiciona conquistas e exportacao de progresso".
 ```
 
-## 15 · Treino: hub + Contar shanten
+## ✅ 15 · Treino: hub + Contar shanten
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-shanten.
 Spec: centro-treinamento.md → Goal 1 and "Contar shanten" row of Goal 2. Treino hub with mode cards (others "em breve"), 10-question sessions, 3 difficulties, feedback card. XP per Goal 5.
 Commit: "feat: adiciona treino de contar shanten".
 ```
 
-## 16 · Treino: Esperas
+## ✅ 16 · Treino: Esperas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-esperas.
 Spec: centro-treinamento.md → "Esperas" row of Goal 2 and "Layout — daily puzzle". Multi-select tile keyboard (reusable), exact-set check.
 Commit: "feat: adiciona treino de esperas".
 ```
 
-## 17 · Treino: Pedras úteis
+## ✅ 17 · Treino: Pedras úteis
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-ukeire.
 Spec: centro-treinamento.md → "Pedras úteis (ukeire)" row of Goal 2. Reuse the keyboard from step 16, show total count.
 Commit: "feat: adiciona treino de pedras uteis".
 ```
 
-## 18 · Treino: Descarte
+## ✅ 18 · Treino: Descarte
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-descarte.
 Spec: centro-treinamento.md → "Melhor descarte" and "Descarte iishanten" rows of Goal 2. Best / acceptable / wrong, "Analisar mão" button.
 Commit: "feat: adiciona treino de descarte".
 ```
 
-## 19 · Respostas das batidas
+## ✅ 19 · Respostas das batidas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/respostas-batidas.
 Spec: centro-treinamento.md → "Puzzle format" (batida items). Create scripts/preencher-batidas.ts using the calculator engine READ-ONLY, fill "resposta" in all public/desafios/*.json, add a test that fails on null.
@@ -159,7 +159,7 @@ If the engine can't be imported without editing it, STOP and report.
 Commit: "feat: preenche respostas das maos de batida".
 ```
 
-## 20 · Treino: Yaku e Pontos
+## ✅ 20 · Treino: Yaku e Pontos
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/treino-yaku-pontos.
 Spec: centro-treinamento.md → "Reconhecer yaku" and "Calcular pontos" rows of Goal 2. Runtime hands, calculator engine read-only.

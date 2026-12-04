@@ -9,7 +9,7 @@ import { ContadorOpcao } from '@/dominios/calculadora-mao/interface/finalizacao-
 import type { VentoMao } from '@/dominios/calculadora-mao/logica/mao'
 import type { CondicoesMcr, Flor, Vento } from '../logica/montagem'
 import { PedraFlor } from './PedraChinesa'
-import SecaoMaoMinha from '@/dominios/perfil/interface/SecaoMaoMinha'
+import SecaoDonoMao from '@/dominios/perfil/interface/SecaoDonoMao'
 
 const TODAS_AS_FLORES: Flor[] = [1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -28,8 +28,8 @@ export default function ControlesCondicoes({
   flores,
   aoMudarFlores,
   aoAlternarFlor,
-  maoMinha = false,
-  aoAlternarMaoMinha,
+  donoMao = null,
+  aoEscolherDonoMao,
 }: {
   condicoes: CondicoesMcr
   aoMudar: <Chave extends keyof CondicoesMcr>(chave: Chave, valor: CondicoesMcr[Chave]) => void
@@ -37,9 +37,9 @@ export default function ControlesCondicoes({
   aoMudarFlores: (variacao: number) => void
   /** Escolher (ou tirar) uma flor específica, pelo painel da flor. */
   aoAlternarFlor: (flor: Flor) => void
-  maoMinha?: boolean
-  /** Sem ele (aberta pelo Placar), a seção "Essa mão é minha" não aparece. */
-  aoAlternarMaoMinha?: () => void
+  donoMao?: string | null
+  /** Sem ele (aberta pelo Placar), a seção "De quem é a mão?" não aparece. */
+  aoEscolherDonoMao?: (jogadorId: string | null) => void
 }) {
   const { t } = useI18n()
   // Como o dragão das Doras no Riichi: a flor abre as 8 pedras para escolher.
@@ -196,11 +196,11 @@ export default function ControlesCondicoes({
             </div>
             <p className="aviso-opcao-indisponivel">{t('mcr.condicoes.ultimaDoTipoAjuda')}</p>
           </section>
-          {aoAlternarMaoMinha && (
-            <SecaoMaoMinha
+          {aoEscolherDonoMao && (
+            <SecaoDonoMao
               className="grupo-opcoes-mao etapa-opcoes-mao etapa-opcoes-ativa"
-              minha={maoMinha}
-              aoAlternar={aoAlternarMaoMinha}
+              dono={donoMao}
+              aoEscolher={aoEscolherDonoMao}
             />
           )}
         </div>

@@ -98,8 +98,9 @@
       "celestial": "Celestial"
     },
     "myHand": {
-      "label": "Esta mano es mía",
-      "help": "Actívalo cuando hayas sido tú quien ganó esta mano. Pasa a contar en los logros de tu Perfil: manos ganadas, Yaku, límite, Yaku locales y fan. Viene desactivado para no contar manos de estudio ni las de otros."
+      "label": "¿De quién es la mano?",
+      "none": "Nadie",
+      "help": "Elige quién ganó esta mano. Si fuiste tú, cuenta en los logros de tu Perfil: manos ganadas, Yaku, límite, Yaku locales y fan. Si fue otra persona, la mano se guarda en su ficha (las últimas 100). Empieza en Nadie para no contar manos de estudio."
     },
     "badges": {
       "title": "Logros",
@@ -153,8 +154,8 @@
       "unlocked": "Logro desbloqueado: {{name}}",
       "unlockedMany": "{{count}} logros desbloqueados",
       "yakuHelp": "Gana una mano con {{yaku}}.",
-      "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las marcadas con \"Esta mano es mía\".",
-      "handsNote": "Cuentan las manos marcadas con \"Esta mano es mía\" al finalizar la mano en las calculadoras de Riichi y Chino.",
+      "yakuNote": "Cuentan las manos armadas en la calculadora durante la partida y las tuyas en \"¿De quién es la mano?\".",
+      "handsNote": "Cuentan las manos en las que te eliges en \"¿De quién es la mano?\" al finalizar la mano en las calculadoras de Riichi y Chino.",
       "localYakuNote": "Reglas de la casa: solo salen con el Yaku local activado en las reglas de cálculo. El Platino pide solo uno.",
       "hands": {
         "name": "{{count}} manos ganadas",
@@ -365,6 +366,172 @@
     "training": "Entrenamiento",
     "soon": "Próximamente"
   },
+  "tileKeyboard": {
+    "label": "Teclado de fichas",
+    "man": "Man",
+    "pin": "Pin",
+    "sou": "Sou",
+    "honors": "Honores",
+    "states": {
+      "certa": "correcta",
+      "faltou": "faltó marcar",
+      "errada": "no completa"
+    }
+  },
+  "training": {
+    "hand": {
+      "winds": "Ronda {{round}} · Tú {{seat}}",
+      "dealer": "Dealer",
+      "nonDealer": "No dealer",
+      "honba": "{{n}} honba",
+      "sticks": "Palitos de Riichi en la mesa: {{n}}",
+      "label": "Mano: {{tiles}}. {{win}} con {{tile}}"
+    },
+    "points": {
+      "was": "Era {{n}}",
+      "fuFromMangan": "El fu no cuenta desde Mangan",
+      "fuDoesNotCount": "La mano es Mangan o más: el fu no cuenta.",
+      "next": "Siguiente: puntuación",
+      "payRon": "Paga quien descartó",
+      "payAllLabel": "Cada uno paga (all)",
+      "paySplitLabel": "No dealer paga / Dealer paga",
+      "toastBoth": "+{{n}} ¡Han y fu bien!",
+      "toastOne": "+{{n}} Acertaste la mitad",
+      "toastNone": "Han y fu mal",
+      "title": "{{n}} de {{max}} puntos",
+      "toastYakuRight": "+{{n}} ¡Yaku y doras correctos!",
+      "toastYakuWrong": "Yaku o doras incorrectos",
+      "nextHand": "Siguiente mano",
+      "nextHanFu": "Siguiente: han y fu",
+      "breakdown": "Yaku: +{{yaku}} · Han y fu: +{{hanFu}} · Puntuación: +{{score}}",
+      "fuTotal": "Total: {{fu}} fu",
+      "fuRounded": "Suma {{sum}} fu, se redondea a {{fu}} fu"
+    },
+    "yaku": {
+      "right": "Acertaste los Yaku y las doras.",
+      "wrong": "Fallaste.",
+      "missed": "Faltó marcar: {{list}}.",
+      "extra": "La mano no tiene: {{list}}.",
+      "dorasWere": "Las doras eran {{n}}.",
+      "modalTitle": "Yaku de la mano",
+      "marked": "Marcados",
+      "unmark": "Quitar {{name}}",
+      "search": "Buscar Yaku",
+      "noResults": "Ningún Yaku con ese nombre",
+      "done": "Listo",
+      "mark": "Marcar Yaku",
+      "edit": "Cambiar Yaku"
+    },
+    "seeGuide": "Ver en la Guía",
+    "seeGuideLabel": "Ver {{name}} en la Guía de bolsillo",
+    "friend": "Desafiar a un amigo",
+    "modes": {
+      "shanten": {
+        "name": "Contar shanten",
+        "help": "¿Cuánto le falta a la mano para tenpai?",
+        "question": "¿Cuántos shanten tiene esta mano?",
+        "hint": "Tenpai es 0: falta una ficha para ganar.",
+        "why": "Saber cuántas fichas faltan para el tenpai es la base de toda decisión en la mesa. Quien cuenta el shanten rápido sabe cuándo acelerar, cuándo cambiar de plan y cuándo defender."
+      },
+      "esperas": {
+        "name": "Esperas",
+        "help": "Encuentra todas las fichas que completan la mano.",
+        "question": "¿Qué fichas completan esta mano?",
+        "hint": "Marca todas las esperas y confirma.",
+        "why": "Quien no ve todas sus esperas declara riichi con una mano peor de lo que cree, cae en furiten sin darse cuenta y deja pasar la ficha ganadora. Leer las esperas al instante convierte el tenpai en victorias."
+      },
+      "ukeire": {
+        "name": "Fichas útiles",
+        "help": "¿Qué fichas acercan la mano al tenpai?",
+        "question": "¿Qué fichas acercan esta mano al tenpai?",
+        "hint": "La mano está en 1-shanten. Marca todas las fichas útiles y confirma.",
+        "why": "Dos manos con el mismo shanten pueden avanzar a ritmos muy distintos. Contar las fichas útiles muestra qué forma recibe más robos y llega antes al tenpai."
+      },
+      "descarte": {
+        "name": "Mejor descarte",
+        "help": "Elige la ficha que más acelera la mano.",
+        "question": "¿Qué ficha descartas?",
+        "hint": "Toca la ficha que más acelera la mano.",
+        "why": "Cada turno termina con un descarte. Practicar la mejor ficha para soltar junta shanten y fichas útiles en la decisión que más se repite en una partida."
+      },
+      "descarteIishanten": {
+        "name": "Descarte iishanten",
+        "help": "Todos mantienen 1-shanten. ¿Cuál acepta más fichas?",
+        "question": "¿Qué descarte acepta más fichas?",
+        "hint": "Varios descartes dejan la mano en 1-shanten. Toca el que deja más fichas útiles.",
+        "why": "En 1-shanten casi todos los descartes parecen iguales, pero uno suele aceptar muchas más fichas. Aquí es donde los jugadores con experiencia sacan ventaja."
+      },
+      "pontos": {
+        "question": "¿Cuánto vale la mano?",
+        "hint": "Marca los Yaku y cuenta las doras. Luego calcula han, fu y puntos.",
+        "name": "Calcular puntos",
+        "help": "Encuentra los Yaku y las doras y calcula cuánto vale la mano.",
+        "why": "Saber el han, el fu y los puntos te deja revisar el marcador, decidir cuándo vale la pena arriesgar y entender cuánto vale de verdad cada mano."
+      }
+    },
+    "forms": {
+      "normal": "4 grupos y un par",
+      "chiitoitsu": "Chiitoitsu",
+      "kokushi": "Kokushi"
+    },
+    "session": {
+      "options": "Respuestas",
+      "confirm": "Confirmar",
+      "discardLabel": "Mano: toca una ficha para descartarla",
+      "discardTile": "Descartar {{tile}}"
+    },
+    "feedback": {
+      "yakuLegend": "✓ verde son los Yaku que marcaste bien, + los que faltaron y ✗ rojo los que la mano no tiene.",
+      "yakuRight": "bien",
+      "yakuMissed": "faltó marcar",
+      "yakuWrong": "la mano no lo tiene",
+      "han": "{{han}} han",
+      "hanFu": "{{han}} han {{fu}} fu",
+      "payAll": "{{n}} cada uno",
+      "paySplit": "{{ko}} / {{oya}}",
+      "right": "¡Correcto!",
+      "wrong": "Esta vez no",
+      "acceptableTitle": "Aceptable",
+      "best": "Mejor",
+      "acceptable": "Aceptable",
+      "acceptableHelp": "Mismo shanten, con hasta 2 fichas útiles menos que la mejor. Vale medio acierto.",
+      "usefulCount": "{{n}} fichas útiles",
+      "yourChoice": "(tu elección)",
+      "analyze": "Analizar mano",
+      "xp": "+{{n}} XP",
+      "xpCap": "Límite de XP de Entrenamiento de hoy alcanzado",
+      "answer": "Respuesta: {{answer}}",
+      "closest": "Forma más cercana: {{form}}",
+      "useful": "Fichas útiles, {{tiles}} en total",
+      "waits": "Esperas, {{tiles}} en total",
+      "remaining": "{{tile}}, quedan {{n}}",
+      "next": "Siguiente",
+      "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano.",
+      "keyboardLegendUseful": "En el teclado, ✓ verde son las fichas útiles que marcaste, + son las que faltaron y ✗ rojo las que no ayudan a la mano.",
+      "streakBonus": "¡+{{xp}} XP por {{n}} aciertos seguidos!"
+    },
+    "settings": {
+      "button": "Ajustes del entrenamiento",
+      "title": "Ajustes",
+      "help": "Valen solo para este modo y se guardan. Las manos vienen mezcladas, de simples a difíciles, y las difíciles valen más XP.",
+      "tiles": "Fichas de la mano"
+    },
+    "tiles": {
+      "todas": "Todas",
+      "semHonras": "Sin honores",
+      "doisNaipes": "Solo man y pin",
+      "umNaipe": "Un solo palo"
+    },
+    "stats": {
+      "hand": "Mano {{n}}",
+      "points": "{{n}} puntos",
+      "correct": "{{correct}} de {{answered}} correctas",
+      "streak": "{{n}} seguidas"
+    },
+    "help": {
+      "button": "¿Qué entrena {{name}}?"
+    }
+  },
   "menu": {
     "profile": "Perfil",
     "learn": "Aprender",
@@ -381,6 +548,7 @@
     "handCalculatorShort": "Calculadora",
     "windDrawShort": "Sorteo",
     "centerpiece": "Centerpiece",
+    "centerpieceShort": "Center",
     "matches": "Mesa de partida",
     "matchesShort": "Partidas",
     "ranking": "Ranking",
@@ -1324,6 +1492,7 @@
     "favoriteShort": "Favorito",
     "favorited": "En favoritos",
     "recent": "Jugados recientemente",
+    "recentChosen": "Últimos elegidos",
     "favorites": "Favoritos",
     "all": "Todos",
     "me": "Tú",

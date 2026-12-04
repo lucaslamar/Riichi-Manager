@@ -5,6 +5,7 @@ import AtalhosNarracao from '@/compartilhado/interface/narracao/AtalhosNarracao'
 import Cabecalho from '@/compartilhado/interface/layout/Cabecalho'
 import { focarTituloTela, ID_BARRA_TELA, SELETOR_TITULO_TELA } from '@/compartilhado/interface/layout/TituloTela'
 import { useDeslizeHorizontal } from '@/compartilhado/interface/hooks/useDeslizeHorizontal'
+import { useVoltarInterno } from '@/compartilhado/interface/hooks/voltarInterno'
 import { useAlturaTeclado } from '@/compartilhado/interface/hooks/useAlturaTeclado'
 import {
   navegacaoDoModo,
@@ -168,14 +169,16 @@ export default function App() {
 
   // Teclado do sistema: barras e folhas sobem com ele, a barra inferior some.
   useAlturaTeclado()
+  // Tela interna aberta (como o Treino dentro do Aprender): deslizar volta por ela.
+  const voltarInterno = useVoltarInterno()
   useDeslizeHorizontal({
     ativo: (indiceTela >= 0 || sorteadorDoSimples) && tela !== 'calculadora' && tela !== 'centerpiece' && tela !== 'partidas' && tela !== 'ranking',
     aoDeslizarDireita: sorteadorDoSimples
       ? voltarAoSimples
-      : telaAnterior && (() => irPara(telaAnterior)),
+      : (voltarInterno ?? (telaAnterior && (() => irPara(telaAnterior)))),
     aoDeslizarEsquerda: sorteadorDoSimples
       ? voltarAoSimples
-      : proximaTela && (() => irPara(proximaTela)),
+      : (voltarInterno ?? (proximaTela && (() => irPara(proximaTela)))),
   })
 
   return (
