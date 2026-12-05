@@ -43,6 +43,63 @@ function Indicadores({ dora, ura }: { dora: string; ura?: string }) {
   )
 }
 
+/** As condições da mão em etiquetas, com cor só nas de situação (Riichi e Tsumo). */
+function ContextoBatida({ batida }: { batida: Batida }) {
+  const { t } = useI18n()
+  const vento = (pedra: string) => t(`winds.${VENTOS[Number(pedra[0]) - 1]}`)
+  return (
+    <ul className="treino-contexto">
+      {batida.riichi && <li className="situacao">{t('calculator.riichi')}</li>}
+      <li className={batida.vitoria === 'tsumo' ? 'situacao' : undefined}>{t(`calculator.${batida.vitoria}`)}</li>
+      <li>{t('training.hand.winds', { round: vento(batida.ventoRodada), seat: vento(batida.ventoAssento) })}</li>
+      <li>{t(ehOya(batida) ? 'training.hand.dealer' : 'training.hand.nonDealer')}</li>
+      {batida.honba > 0 && <li>{t('training.hand.honba', { n: batida.honba })}</li>}
+      {(batida.varetas ?? 0) > 0 && <li>{t('training.hand.sticks', { n: batida.varetas ?? 0 })}</li>}
+    </ul>
+  )
+}
+
+/** A mão sem a pedra da batida, que vai no fim, e o nome dela para o leitor de tela. */
+function separarBatida(batida: Batida) {
+  const pedras = parseMao(batida.mao)
+  const vencedora = pedras.lastIndexOf(batida.pedraVencedora)
+  return pedras.filter((_, indice) => indice !== vencedora)
+}
+
+function rotuloDaMao(t: ReturnType<typeof useI18n>['t'], batida: Batida, mao: string[]) {
+  return t('training.hand.label', {
+    tiles: mao.map(nomePedraAcessivel).join(', '),
+    win: t(`calculator.${batida.vitoria}`),
+    tile: nomePedraAcessivel(batida.pedraVencedora),
+  })
+}
+
+/**
+ * A mão na folha de marcar Yaku, para continuar à vista (pedido do usuário em
+ * 05/12/2026): as condições e as 14 pedras menores, 7 por linha, com a da
+ * batida no fim, em rosa.
+ */
+export function MaoCompactaBatida({ batida }: { batida: Batida }) {
+  const { t } = useI18n()
+  const mao = separarBatida(batida)
+  return (
+    <div className="treino-mao-compacta">
+      <ContextoBatida batida={batida} />
+      <div className="treino-mao-compacta-pedras" role="img" aria-label={rotuloDaMao(t, batida, mao)}>
+        {[...mao, batida.pedraVencedora].map((pedra, indice) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta
+            key={indice}
+            className={`treino-pedra-linha${indice === mao.length ? ' treino-pedra-batida' : ''}`}
+          >
+            <PedraYaku pedra={pedra} />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /**
  * Mão pronta do Yaku e dos Pontos: as condições em etiquetas (cor só nas de
  * situação: Riichi e Tsumo), as pedras grandes como nos outros modos (7 por
@@ -56,32 +113,14 @@ export function BatidaTreino({
   batida: Batida
 }) {
   const { t } = useI18n()
-  const pedras = parseMao(batida.mao)
-  const vencedora = pedras.lastIndexOf(batida.pedraVencedora)
-  const mao = pedras.filter((_, indice) => indice !== vencedora)
-  const vento = (pedra: string) => t(`winds.${VENTOS[Number(pedra[0]) - 1]}`)
+  const mao = separarBatida(batida)
   const vitoria = t(`calculator.${batida.vitoria}`)
 
   return (
     <div className="treino-batida modal-resultado">
-      <ul className="treino-contexto">
-        {batida.riichi && <li className="situacao">{t('calculator.riichi')}</li>}
-        <li className={batida.vitoria === 'tsumo' ? 'situacao' : undefined}>{vitoria}</li>
-        <li>{t('training.hand.winds', { round: vento(batida.ventoRodada), seat: vento(batida.ventoAssento) })}</li>
-        <li>{t(ehOya(batida) ? 'training.hand.dealer' : 'training.hand.nonDealer')}</li>
-        {batida.honba > 0 && <li>{t('training.hand.honba', { n: batida.honba })}</li>}
-        {(batida.varetas ?? 0) > 0 && <li>{t('training.hand.sticks', { n: batida.varetas ?? 0 })}</li>}
-      </ul>
+      <ContextoBatida batida={batida} />
       <div className="treino-bloco-mao">
-        <div
-          className="treino-mao-linha"
-          role="img"
-          aria-label={t('training.hand.label', {
-            tiles: mao.map(nomePedraAcessivel).join(', '),
-            win: vitoria,
-            tile: nomePedraAcessivel(batida.pedraVencedora),
-          })}
-        >
+        <div className="treino-mao-linha" role="img" aria-label={rotuloDaMao(t, batida, mao)}>
           {mao.map((pedra, indice) => (
             <span
               // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta

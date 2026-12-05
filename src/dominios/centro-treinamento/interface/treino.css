@@ -670,6 +670,38 @@
   color: var(--primario);
 }
 
+/* A mão no topo da folha de marcar Yaku, para seguir à vista (pedido do usuário em 05/12/2026): 7 por linha, menores que na tela. */
+.treino-mao-compacta .treino-contexto {
+  margin: 0 0 8px;
+}
+
+.treino-mao-compacta .treino-contexto li {
+  font-size: 0.75rem;
+}
+
+.treino-mao-compacta-pedras {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  max-width: calc(7 * 36px + 6 * 3px);
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
+  .treino-mao-compacta-pedras {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    max-width: calc(14 * 36px + 13 * 3px);
+  }
+}
+
+.treino-mao-compacta-pedras .yaku-tile {
+  border-radius: 3px;
+}
+
+.treino-mao-compacta-pedras .treino-pedra-batida .yaku-tile {
+  outline-width: 1.5px;
+  outline-offset: 0;
+}
+
 .treino-modal-yaku-pronto {
   width: 100%;
   margin-top: 12px;

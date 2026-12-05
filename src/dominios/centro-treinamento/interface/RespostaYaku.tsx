@@ -3,7 +3,7 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ContadorOpcao } from '@/dominios/calculadora-mao/interface/finalizacao-mao/componentes/ContadorOpcao'
 import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
 import { PONTOS_DOS_YAKU, yakuCertos } from '../logica/batida'
-import type { PerguntaDosYaku, RespostaYaku as Resposta } from '../logica/tipos'
+import type { Batida, PerguntaDosYaku, RespostaYaku as Resposta } from '../logica/tipos'
 import { ListaYakuTreino } from './ListaYakuTreino'
 import { ModalEtapa } from './ModalEtapa'
 import { ModalMarcarYaku } from './ModalMarcarYaku'
@@ -37,12 +37,15 @@ const MAXIMO_DE_DORAS = 13
  * primeira etapa do Calcular pontos.
  */
 export function RespostaYaku({
+  batida,
   pergunta,
   resposta,
   aoResponder,
   rotuloSeguir,
   aoSeguir,
 }: {
+  /** A mão, repetida no topo da folha de marcar Yaku. */
+  batida?: Batida
   pergunta: PerguntaDosYaku
   resposta: Resposta | null
   aoResponder: (resposta: Resposta) => void
@@ -153,6 +156,7 @@ export function RespostaYaku({
       )}
       {aberta && (
         <ModalMarcarYaku
+          batida={batida}
           opcoes={pergunta.opcoes}
           marcados={marcados}
           aoAlternar={alternar}

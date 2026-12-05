@@ -3,6 +3,8 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
 import '@/dominios/jogadores/interface/jogadores.css'
+import type { Batida } from '../logica/tipos'
+import { MaoCompactaBatida } from './BatidaTreino'
 
 const semAcento = (texto: string) =>
   texto
@@ -13,14 +15,17 @@ const semAcento = (texto: string) =>
 /**
  * Marcar os Yaku numa folha como a de escolher jogador (pedido do usuário em
  * 03/12/2026): os marcados no topo, com o X para tirar, a busca e a lista. Tocar
- * marca ou desmarca, e a folha fica aberta para marcar o próximo.
+ * marca ou desmarca, e a folha fica aberta para marcar o próximo. A mão fica
+ * presa no topo, junto da busca, porque a folha cobre a da tela.
  */
 export function ModalMarcarYaku({
+  batida,
   opcoes,
   marcados,
   aoAlternar,
   aoFechar,
 }: {
+  batida?: Batida
   opcoes: string[]
   marcados: string[]
   aoAlternar: (nome: string) => void
@@ -40,6 +45,7 @@ export function ModalMarcarYaku({
       className="seletor-jogador treino-modal-yaku"
     >
       <div className="topo-seletor-jogador">
+        {batida && <MaoCompactaBatida batida={batida} />}
         {marcados.length > 0 && (
           <ul className="selos-escolhidos" aria-label={t('training.yaku.marked')}>
             {marcados.map((id) => (

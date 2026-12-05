@@ -95,6 +95,7 @@ export function RespostaPontos({
     <div className="treino-resposta-pontos">
       <BatidaTreino batida={pergunta.batida} />
       <RespostaYaku
+        batida={pergunta.batida}
         pergunta={pergunta.yaku}
         resposta={respostaYaku}
         aoResponder={setRespostaYaku}
