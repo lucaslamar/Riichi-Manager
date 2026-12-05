@@ -66,10 +66,10 @@ function separarBatida(batida: Batida) {
   return pedras.filter((_, indice) => indice !== vencedora)
 }
 
-function rotuloDaMao(t: ReturnType<typeof useI18n>['t'], batida: Batida, mao: string[]) {
-  return t('training.hand.label', {
+function rotuloDaMao(traduzir: ReturnType<typeof useI18n>['t'], batida: Batida, mao: string[]) {
+  return traduzir('training.hand.label', {
     tiles: mao.map(nomePedraAcessivel).join(', '),
-    win: t(`calculator.${batida.vitoria}`),
+    win: traduzir(`calculator.${batida.vitoria}`),
     tile: nomePedraAcessivel(batida.pedraVencedora),
   })
 }
