@@ -3,8 +3,8 @@
  * também a ordem dos gestos de deslizar. 'aprender' é o hub do Aprender, de onde o guia abre
  * por cima. As outras telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
  * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu, fora do
- * carrossel e da barra (pedido do usuário em 05/12/2026). O Sorteador de Ventos e os dados são
- * subitens do Centerpiece.
+ * carrossel e da barra (pedido do usuário em 05/12/2026). O Sorteador de Ventos, os dados e a
+ * calculadora por MPSZ são subitens do Centerpiece. O Mais lista todas as telas, também as da barra.
  */
 import type { TelaPrincipal } from '@/app/App'
 import type { ModoJogo } from '@/compartilhado/modo-jogo/tipos'
@@ -56,15 +56,13 @@ const ITENS_SO_NO_MENU: readonly ItemNavegacao[] = [
 const FORA_DO_CARROSSEL: ReadonlySet<DestinoNavegacao> = new Set(['regras'])
 
 /** Atalhos do Centerpiece no menu: o que também abre de dentro dele. */
-export type AtalhoCenterpiece = 'sorteador' | 'dados'
+export type AtalhoCenterpiece = 'sorteador' | 'dados' | 'mpsz'
 
 export const SUBITENS_CENTERPIECE: readonly { atalho: AtalhoCenterpiece; chave: string; icone: string }[] = [
   { atalho: 'sorteador', chave: 'menu.windDraw', icone: 'chapeu-helice' },
   { atalho: 'dados', chave: 'match.dice.roll', icone: 'fa-dice' },
+  { atalho: 'mpsz', chave: 'match.win.byNotation', icone: 'fa-keyboard' },
 ]
-
-/** Fora do Mais, porque já está na barra ao lado dele. O Perfil aparece também no Mais. A sidebar mostra todos. */
-export const FORA_DO_MAIS: ReadonlySet<DestinoNavegacao> = new Set(['aprender'])
 
 /** Telas de dentro da Mesa partida e do Ranking que o menu lateral abre direto. */
 export type SubtelaPartida =

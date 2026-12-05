@@ -5,6 +5,7 @@
 ### Adicionado
 
 - **Dados no menu Mais**: dentro do Centerpiece, o item Dados abre a mesa com os 2 dados já rolando, mostrando de qual parede começa.
+- **Notação MPSZ e Aprender no menu Mais**: a Notação MPSZ, dentro do Centerpiece, abre a Calculadora de Mão já no teclado MPSZ. O Aprender também passou a aparecer na lista.
 
 ### Alterado
 

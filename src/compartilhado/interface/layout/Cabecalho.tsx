@@ -6,7 +6,6 @@ import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { empilharCamada } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
 import { IconeMenu } from './IconeMenu'
 import {
-  FORA_DO_MAIS,
   SUBITENS_CENTERPIECE,
   SUBITENS_NAVEGACAO,
   barraDaTela,
@@ -133,12 +132,11 @@ export default function Cabecalho({
     </button>
   )
 
-  /** No Mais, sem os itens que já estão na barra ao lado dele. */
-  const listaItens = (noMais: boolean) => (
+  const listaItens = () => (
     <section className="drawer-secao">
       <h2>{t('menu.app')}</h2>
       <div className="drawer-itens">
-        {itens.filter((item) => !noMais || !FORA_DO_MAIS.has(item.destino)).map((item) => {
+        {itens.map((item) => {
           const ativo = item.destino === telaAtual
           return (
             <Fragment key={item.destino}>
@@ -260,7 +258,7 @@ export default function Cabecalho({
               <i className="fas fa-xmark" aria-hidden="true" />
             </button>
           </div>
-          {listaItens(true)}
+          {listaItens()}
         </nav>
       </div>,
       document.body,
@@ -278,7 +276,7 @@ export default function Cabecalho({
             <div id={ID_TITULO_TELA} className="cabecalho-tela" />
 
             <nav className="sidebar-navegacao-desktop" aria-label={t('global.navigation')}>
-              {listaItens(false)}
+              {listaItens()}
             </nav>
           </div>
         </div>

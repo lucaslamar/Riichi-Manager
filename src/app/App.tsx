@@ -103,6 +103,10 @@ export default function App() {
       abrirSorteadorDoSimples()
       return
     }
+    if (atalho === 'mpsz') {
+      abrirCalculoDoSimples('mpsz')
+      return
+    }
     navegar('centerpiece')
     toquesSubtela.current += 1
     setDadosDoMenu(toquesSubtela.current)
