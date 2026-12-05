@@ -358,6 +358,11 @@
         "corrompido": "Failas nepilnas arba sugadintas. Eksportuokite jį dar kartą kitame įrenginyje.",
         "falhouImportar": "Nepavyko importuoti. Bandykite dar kartą."
       }
+    },
+    "actions": {
+      "edit": "Keisti",
+      "export": "Eksportuoti",
+      "import": "Importuoti"
     }
   },
   "learnHub": {

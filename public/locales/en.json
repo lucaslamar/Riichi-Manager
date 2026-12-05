@@ -358,6 +358,11 @@
         "corrompido": "The file is incomplete or corrupted. Export it again on the other device.",
         "falhouImportar": "Could not import. Try again."
       }
+    },
+    "actions": {
+      "edit": "Edit",
+      "export": "Export",
+      "import": "Import"
     }
   },
   "learnHub": {

@@ -16,14 +16,14 @@
 }
 
 /* ─── Cabeçalho: avatar, nome e XP ──────────────────────────────────────── */
-/* Os botões ficam na linha do nome, e o rank usa a largura embaixo deles. */
+/* O nome usa a largura toda ao lado do avatar. Os botões ficam numa linha própria, embaixo do XP. */
 .perfil-cabecalho {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
-    'avatar nome acoes'
-    'avatar detalhe detalhe'
-    'avatar rank rank';
+    'avatar nome'
+    'avatar detalhe'
+    'avatar rank';
   align-items: center;
   gap: 4px 14px;
 }
@@ -261,9 +261,13 @@
   font-size: 0.85rem;
 }
 
+/* Editar, Exportar e Importar: o ícone em cima do nome, divididos por igual. */
 .perfil-acoes {
-  grid-area: acoes;
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .perfil-aviso {
@@ -280,24 +284,45 @@
   color: var(--texto-erro);
 }
 
-.perfil-editar {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
+.perfil-acao {
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  padding: 6px 4px;
   background: transparent;
-  color: var(--texto-apoio);
-  font-size: 1rem;
+  color: var(--texto-principal);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.perfil-editar:hover {
+.perfil-acao > i {
+  color: var(--primario);
+  font-size: 1.05rem;
+}
+
+.perfil-acao > span {
+  max-width: 100%;
+}
+
+.perfil-acao > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-acao:hover {
   background: var(--linha-divisoria);
 }
 
-.perfil-editar:focus-visible {
+.perfil-acao:focus-visible {
   outline: 2px solid var(--primario);
   outline-offset: 2px;
 }
@@ -637,20 +662,5 @@
   .pagina-perfil > .perfil-conquistas {
     grid-column: 2;
     grid-row: 1 / -1;
-  }
-
-  /* Na coluna estreita, os botões dividiam a linha com o nome e o cortavam: vão para
-     uma linha própria, embaixo do avatar. */
-  .perfil-cabecalho {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      'avatar nome'
-      'avatar detalhe'
-      'avatar rank'
-      'acoes acoes';
-  }
-
-  .perfil-acoes {
-    margin-left: -10px;
   }
 }

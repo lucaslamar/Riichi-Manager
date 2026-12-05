@@ -358,6 +358,11 @@
         "corrompido": "O arquivo está incompleto ou corrompido. Exporte de novo no outro aparelho.",
         "falhouImportar": "Não foi possível importar. Tente de novo."
       }
+    },
+    "actions": {
+      "edit": "Editar",
+      "export": "Exportar",
+      "import": "Importar"
     }
   },
   "learnHub": {

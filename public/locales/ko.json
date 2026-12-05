@@ -358,6 +358,11 @@
         "corrompido": "파일이 불완전하거나 손상됐어요. 다른 기기에서 다시 내보내 주세요.",
         "falhouImportar": "가져오지 못했어요. 다시 시도해 주세요."
       }
+    },
+    "actions": {
+      "edit": "편집",
+      "export": "내보내기",
+      "import": "가져오기"
     }
   },
   "learnHub": {

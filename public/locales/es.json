@@ -358,6 +358,11 @@
         "corrompido": "El archivo está incompleto o dañado. Expórtalo de nuevo en el otro dispositivo.",
         "falhouImportar": "No se pudo importar. Inténtalo de nuevo."
       }
+    },
+    "actions": {
+      "edit": "Editar",
+      "export": "Exportar",
+      "import": "Importar"
     }
   },
   "learnHub": {

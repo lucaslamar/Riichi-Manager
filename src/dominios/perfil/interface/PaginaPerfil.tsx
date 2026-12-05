@@ -74,18 +74,6 @@ export default function PaginaPerfil() {
             {nomeDoRank(rank, t)}
           </p>
         </div>
-        <div className="perfil-acoes">
-          <BotoesProgresso aoAvisar={setAviso} />
-          <button
-            type="button"
-            className="perfil-editar"
-            aria-label={t('profile.editName')}
-            title={t('profile.editName')}
-            onClick={() => setNomeAberto('editar')}
-          >
-            <i className="fas fa-pen" aria-hidden="true" />
-          </button>
-        </div>
         <div className="perfil-progresso">
           <div
             className="perfil-barra"
@@ -105,6 +93,20 @@ export default function PaginaPerfil() {
             </span>
             <span>{proximo ? t('profile.nextRank', { rank: nomeDoRank(proximo, t) }) : t('profile.maxRank')}</span>
           </p>
+        </div>
+        {/* Ícone e nome em cada botão: só o ícone não dizia o que cada um fazia (pedido do usuário em 05/12/2026). */}
+        <div className="perfil-acoes">
+          <button
+            type="button"
+            className="perfil-acao"
+            aria-label={t('profile.editName')}
+            title={t('profile.editName')}
+            onClick={() => setNomeAberto('editar')}
+          >
+            <i className="fas fa-user-pen" aria-hidden="true" />
+            <span>{t('profile.actions.edit')}</span>
+          </button>
+          <BotoesProgresso aoAvisar={setAviso} />
         </div>
         {aviso && (
           <p className={`perfil-aviso perfil-aviso--${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>

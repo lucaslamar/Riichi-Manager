@@ -56,21 +56,23 @@ export default function BotoesProgresso({ aoAvisar }: { aoAvisar: (aviso: AvisoP
     <>
       <button
         type="button"
-        className="perfil-editar"
+        className="perfil-acao"
         aria-label={t('profile.progress.export')}
         title={t('profile.progress.export')}
         onClick={exportar}
       >
-        <i className="fas fa-file-export" aria-hidden="true" />
+        <i className="fas fa-download" aria-hidden="true" />
+        <span>{t('profile.actions.export')}</span>
       </button>
       <button
         type="button"
-        className="perfil-editar"
+        className="perfil-acao"
         aria-label={t('profile.progress.import')}
         title={t('profile.progress.import')}
         onClick={() => seletor.current?.click()}
       >
-        <i className="fas fa-file-import" aria-hidden="true" />
+        <i className="fas fa-upload" aria-hidden="true" />
+        <span>{t('profile.actions.import')}</span>
       </button>
       <input
         ref={seletor}
