@@ -1,23 +1,23 @@
 # Changelog - Riichi Manager
 
-## Não lançado
-
-### Corrigido
-
-- **Confirmar do Calcular pontos**: o botão agora fica no fim da tela, depois das doras, e não cobre mais a mão nem os controles.
-
-### Alterado
-
-- **Placar do Treino**: as certas e as seguidas agora aparecem em blocos com o número grande, no topo da tela. No Calcular pontos, a mão e os pontos.
-- **Marcar Yaku no Calcular pontos**: a folha da lista de Yaku agora mostra a mão e as condições no topo, presas ao rolar, para você não perder a mão de vista enquanto marca.
-- **Resultado do Contar shanten**: agora abre numa folha embaixo, com o botão Próxima, como no Calcular pontos. Antes o cartão cobria as opções de resposta.
-- **Botões do Perfil**: Editar, Exportar e Importar agora têm o nome embaixo do ícone, numa linha própria abaixo do XP, com ícones mais claros.
-- **Ranking**: a barra de ícones do topo e a linha "Você" agora acompanham a rolagem e ficam sempre à vista, logo abaixo do título.
-- **Barra inferior e menu Mais**: as Configurações e o Sorteador de Ventos saíram da barra e do deslize entre telas. As Configurações continuam na engrenagem de cada tela e no Mais. No Mais, o Sorteador de Ventos agora fica dentro do Centerpiece, e a seta dele volta para o Centerpiece.
+## 8.9.0 - 2026-12-05
 
 ### Adicionado
 
 - **Dados no menu Mais**: dentro do Centerpiece, o item Dados abre a mesa com os 2 dados já rolando, mostrando de qual parede começa.
+
+### Alterado
+
+- **Barra inferior e menu Mais**: as Configurações e o Sorteador de Ventos saíram da barra e do deslize entre telas. As Configurações continuam na engrenagem de cada tela e no Mais. No Mais, o Sorteador de Ventos agora fica dentro do Centerpiece, e a seta dele volta para o Centerpiece.
+- **Ranking**: a barra de ícones do topo e a linha "Você" agora acompanham a rolagem e ficam sempre à vista, logo abaixo do título.
+- **Botões do Perfil**: Editar, Exportar e Importar agora têm o nome embaixo do ícone, numa linha própria abaixo do XP, com ícones mais claros.
+- **Resultado do Contar shanten**: agora abre numa folha embaixo, com o botão Próxima, como no Calcular pontos. Antes o cartão cobria as opções de resposta.
+- **Marcar Yaku no Calcular pontos**: a folha da lista de Yaku agora mostra a mão e as condições no topo, presas ao rolar, para você não perder a mão de vista enquanto marca.
+- **Placar do Treino**: as certas e as seguidas agora aparecem em blocos com o número grande, no topo da tela. No Calcular pontos, a mão e os pontos.
+
+### Corrigido
+
+- **Confirmar do Calcular pontos**: o botão agora fica no fim da tela, depois das doras, e não cobre mais a mão nem os controles.
 
 ## 8.8.0 - 2026-12-03
 
