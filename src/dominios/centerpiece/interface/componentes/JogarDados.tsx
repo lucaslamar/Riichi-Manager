@@ -22,6 +22,8 @@ interface PropsJogarDados {
   aoSortear?: (cadeira: Cadeira) => void
   /** Sanma: os ventos giram entre 3. A parede do lado vazio continua lá. */
   jogadores?: 3 | 4
+  /** Do subitem Dados do menu: já abre rolando, sem o botão. Fechar avisa por `aoMudarAberto`. */
+  abertoAoMontar?: boolean
 }
 
 /** Botão "Jogar 2 dados" e a folha com o resultado, a mesma em todas as mesas. */
@@ -31,6 +33,7 @@ export default function JogarDados({
   aoMudarAberto,
   aoSortear,
   jogadores = 4,
+  abertoAoMontar = false,
 }: PropsJogarDados) {
   const { t } = useI18n()
   const [resultado, setResultado] = useState<ResultadoDados | null>(null)
@@ -56,6 +59,11 @@ export default function JogarDados({
     aoMudarAberto?.(true)
     jogar()
   }
+  // Só ao montar: o subitem do menu remonta o componente a cada toque.
+  useEffect(() => {
+    if (abertoAoMontar) jogar()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const fechar = () => {
     window.clearTimeout(temporizador.current)
     setRolando(false)
@@ -70,9 +78,11 @@ export default function JogarDados({
 
   return (
     <>
-      <button type="button" className={className} onClick={abrir}>
-        <i className="fas fa-dice" aria-hidden="true" /> {t('match.dice.roll')}
-      </button>
+      {!abertoAoMontar && (
+        <button type="button" className={className} onClick={abrir}>
+          <i className="fas fa-dice" aria-hidden="true" /> {t('match.dice.roll')}
+        </button>
+      )}
 
       {aberto && (
         <Modal

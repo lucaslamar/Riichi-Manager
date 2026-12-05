@@ -10,6 +10,7 @@ import { useAlturaTeclado } from '@/compartilhado/interface/hooks/useAlturaTecla
 import {
   navegacaoDoModo,
   telaExisteNoModo,
+  type AtalhoCenterpiece,
   type DestinoComSubitens,
   type SubtelaPartida,
 } from '@/compartilhado/interface/layout/navegacao'
@@ -53,12 +54,14 @@ export default function App() {
   const [tela, setTela] = useState<TelaPrincipal>('calculadora')
   // Sorteador aberto pelo Centerpiece simples: deslizar para qualquer lado volta para lá.
   const [simplesAberto, setSimplesAberto] = useState(false)
-  // Sorteador aberto pela mesa: só os ventos de quem joga nela (3 no Sanma).
-  const [jogadoresSorteio, setJogadoresSorteio] = useState<3 | 4>(4)
+  // Sorteador aberto pela mesa: só os ventos de quem joga nela (3 no Sanma). Pelo menu, a escolha fica na tela.
+  const [jogadoresSorteio, setJogadoresSorteio] = useState<3 | 4 | undefined>(undefined)
   const [entradaDoSimples, setEntradaDoSimples] = useState<'pedras' | 'notacao' | null>(null)
   const [idiomaAberto, setIdiomaAberto] = useState(false)
   /** Subitem do menu lateral: a Mesa partida abre direto nesta tela. `chave` remonta a cada toque. */
   const [subtela, setSubtela] = useState<{ tela: SubtelaPartida; chave: number } | null>(null)
+  /** Subitem Dados do menu: o Centerpiece abre com os dados rolando. Remonta a cada toque, como a subtela. */
+  const [dadosDoMenu, setDadosDoMenu] = useState<number | null>(null)
   // Contador próprio: `navegar` zera a subtela no mesmo ciclo, então a chave não pode vir dela.
   const toquesSubtela = useRef(0)
   const [toquesAba, setToquesAba] = useState(0)
@@ -76,6 +79,7 @@ export default function App() {
     setSimplesAberto(false)
     setEntradaDoSimples(null)
     setSubtela(null)
+    setDadosDoMenu(null)
     setToquesAba((toques) => toques + 1)
     setTela(proxima)
   }, [])
@@ -88,10 +92,20 @@ export default function App() {
     [navegar],
   )
 
-  const abrirSorteadorDoSimples = (jogadores: 3 | 4) => {
+  /** Do Centerpiece (com os jogadores da mesa) ou do subitem dele no menu: deslizar volta para lá. */
+  const abrirSorteadorDoSimples = (jogadores?: 3 | 4) => {
     setJogadoresSorteio(jogadores)
     navegar('sorteadorVentos')
     setSimplesAberto(true)
+  }
+  const abrirAtalhoCenterpiece = (atalho: AtalhoCenterpiece) => {
+    if (atalho === 'sorteador') {
+      abrirSorteadorDoSimples()
+      return
+    }
+    navegar('centerpiece')
+    toquesSubtela.current += 1
+    setDadosDoMenu(toquesSubtela.current)
   }
   // Atalhos de cálculo do Centerpiece simples: a Calculadora de Mão abre com a
   // entrada escolhida, sem a troca para MPSZ, e deslizar para qualquer lado volta
@@ -112,8 +126,8 @@ export default function App() {
   // (Pointer Events, com a tela acompanhando). Dedo para a esquerda vai para a
   // tela seguinte e para a direita volta para a anterior. Os gestos da
   // Calculadora de Mão ficam na própria página (a finalização tem um caso a mais).
-  // Carrossel infinito: depois da última tela (Configurações) volta ao Perfil e,
-  // do Perfil para trás, vai às Configurações.
+  // Carrossel infinito: depois da última tela (Centerpiece) volta ao Perfil e,
+  // do Perfil para trás, vai ao Centerpiece. Configurações e Sorteador ficam fora.
   const { modo, isChines } = useModoJogo()
   const { itens: itensNavegacao, ordem: ordemTelas } = navegacaoDoModo(modo)
   // Trocar de modo numa tela que não existe no outro: a Calculadora de Mão troca
@@ -188,6 +202,7 @@ export default function App() {
         telaAtual={tela}
         aoNavegar={navegar}
         aoNavegarSubtela={navegarSubtela}
+        aoAbrirAtalhoCenterpiece={abrirAtalhoCenterpiece}
         aoAbrirIdioma={() => setIdiomaAberto(true)}
       />
 
@@ -214,17 +229,22 @@ export default function App() {
         />
         {tela === 'calculadoraRapida' && <PaginaCalculadoraHanFu />}
         {tela === 'sorteadorVentos' && (
-          <PaginaSorteadorVentos key={simplesAberto ? 'mesa' : 'menu'} jogadores={simplesAberto ? jogadoresSorteio : undefined} />
+          <PaginaSorteadorVentos
+            key={jogadoresSorteio ?? 'menu'}
+            jogadores={jogadoresSorteio}
+            aoVoltar={simplesAberto ? voltarAoSimples : undefined}
+          />
         )}
         <Suspense fallback={null}>
           {/* O botão Centerpiece abre direto o simples; Mesa partida é o menu das partidas com pontos e Ranking, o dos resultados. */}
           {(tela === 'centerpiece' || tela === 'partidas' || tela === 'ranking') && (
             <PaginaCenterpiece
-              key={`${modo}-${subtela ? `${tela}-${subtela.chave}` : tela}`}
+              key={`${modo}-${subtela ? `${tela}-${subtela.chave}` : dadosDoMenu ? `dados-${dadosDoMenu}` : tela}`}
               modo={tela === 'centerpiece' ? 'simples' : tela}
               toquesAba={toquesAba}
               telaInicial={tela === 'partidas' || tela === 'ranking' ? subtela?.tela : undefined}
               aoAbrirSorteador={abrirSorteadorDoSimples}
+              abrirDados={tela === 'centerpiece' && dadosDoMenu !== null}
               aoAbrirCalculo={abrirCalculoDoSimples}
               aoAbrirPerfil={() => navegar('perfil')}
               aoTelaAnterior={telaAnterior && (() => irPara(telaAnterior))}

@@ -45,9 +45,12 @@ import RecursosDaMesa from '../componentes/RecursosDaMesa'
 export default function CenterpieceSimples({
   aoAbrirSorteador,
   aoAbrirCalculo,
+  abrirDados = false,
 }: {
   aoAbrirSorteador: (jogadores: 3 | 4) => void
   aoAbrirCalculo: (calculo: 'mao' | 'hanFu' | 'mpsz') => void
+  /** Subitem Dados do menu: os dados rolam por cima da mesa, sem abrir as ações. */
+  abrirDados?: boolean
 }) {
   const { t } = useI18n()
   const { modo, isChines } = useModoJogo()
@@ -55,6 +58,7 @@ export default function CenterpieceSimples({
   const [estado, setEstado] = useState<EstadoSimples>(() => carregarSimples(armazenamentoLocal, modo))
   const [confirmando, setConfirmando] = useState(false)
   const [acoesAbertas, setAcoesAbertas] = useState(false)
+  const [dadosDoMenu, setDadosDoMenu] = useState(abrirDados)
 
   // Lado que caiu nos dados; a mão seguinte começa sem destaque.
   const [ladoSorteado, setLadoSorteado] = useState<Cadeira | null>(null)
@@ -77,7 +81,7 @@ export default function CenterpieceSimples({
   // A vez não é salva: ao voltar para a mesa, o timer espera o primeiro toque.
   const [vez, setVez] = useState<EstadoVez>(() => vezInicial(estado.cadeiraDealer, estado.timerVez))
   const atualizarVez = useCallback((transformar: (atual: EstadoVez) => EstadoVez) => setVez(transformar), [])
-  const timer = useRelogioVez(vez, estado.timerVez, atualizarVez, confirmando)
+  const timer = useRelogioVez(vez, estado.timerVez, atualizarVez, confirmando || dadosDoMenu)
   // As ações pausam por conta própria: o Pausar de dentro delas não pode ser desfeito ao fechar.
   const [retomarAoFechar, setRetomarAoFechar] = useState(false)
 
@@ -373,6 +377,15 @@ export default function CenterpieceSimples({
         </Modal>
       )}
 
+      {dadosDoMenu && (
+        <JogarDados
+          cadeiraDealer={estado.cadeiraDealer}
+          aoSortear={setLadoSorteado}
+          jogadores={jogadores}
+          abertoAoMontar
+          aoMudarAberto={(aberto) => setDadosDoMenu(aberto)}
+        />
+      )}
 
       {confirmando && (
         <ModalConfirmacao

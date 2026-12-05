@@ -2,7 +2,9 @@
  * Ordem da navegação: os itens da barra inferior e, depois, os do menu. Essa é
  * também a ordem dos gestos de deslizar. 'aprender' é o hub do Aprender, de onde o guia abre
  * por cima. As outras telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
- * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu.
+ * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu, fora do
+ * carrossel e da barra (pedido do usuário em 05/12/2026). O Sorteador de Ventos e os dados são
+ * subitens do Centerpiece.
  */
 import type { TelaPrincipal } from '@/app/App'
 import type { ModoJogo } from '@/compartilhado/modo-jogo/tipos'
@@ -47,8 +49,18 @@ const ITENS_SO_NO_MENU: readonly ItemNavegacao[] = [
   // Ranking logo depois de Partida: abre direto na lista, com Jogadores no cabeçalho.
   { destino: 'ranking', chave: 'menu.ranking', icone: 'fa-ranking-star' },
   { destino: 'centerpiece', chave: 'menu.centerpiece', icone: 'centerpiece', chaveCurta: 'menu.centerpieceShort' },
-  { destino: 'sorteadorVentos', chave: 'menu.windDraw', icone: 'chapeu-helice', chaveCurta: 'menu.windDrawShort' },
   { destino: 'regras', chave: 'menu.rules', icone: 'fa-gear', chaveCurta: 'menu.rulesShort' },
+]
+
+/** Só no menu: não entram no carrossel nem na barra. As Configurações já estão na engrenagem de cada tela. */
+const FORA_DO_CARROSSEL: ReadonlySet<DestinoNavegacao> = new Set(['regras'])
+
+/** Atalhos do Centerpiece no menu: o que também abre de dentro dele. */
+export type AtalhoCenterpiece = 'sorteador' | 'dados'
+
+export const SUBITENS_CENTERPIECE: readonly { atalho: AtalhoCenterpiece; chave: string; icone: string }[] = [
+  { atalho: 'sorteador', chave: 'menu.windDraw', icone: 'chapeu-helice' },
+  { atalho: 'dados', chave: 'match.dice.roll', icone: 'fa-dice' },
 ]
 
 /** Fora do Mais, porque já está na barra ao lado dele. O Perfil aparece também no Mais. A sidebar mostra todos. */
@@ -95,8 +107,11 @@ export const ITENS_NAVEGACAO: readonly ItemNavegacao[] = [...ITENS_BARRA, ...ITE
 const ordemDos = (itens: readonly ItemNavegacao[]): DestinoTela[] =>
   itens.flatMap(({ destino }) => (destino === 'idioma' ? [] : [destino]))
 
-/** Ordem do carrossel ao deslizar: a do menu (Partida, Ranking, Centerpiece…). Depois da última, volta ao Perfil. */
-export const ORDEM_TELAS: readonly DestinoTela[] = ordemDos(ITENS_NAVEGACAO)
+const doCarrossel = (itens: readonly ItemNavegacao[]) =>
+  itens.filter((item) => !FORA_DO_CARROSSEL.has(item.destino))
+
+/** Carrossel ao deslizar: a ordem do menu (Partida, Ranking, Centerpiece), sem as Configurações. Depois da última, volta ao Perfil. */
+const CARROSSEL = doCarrossel(ITENS_NAVEGACAO)
 
 /**
  * Telas que não existem no modo Chinês (MCR): Han e Fu (o MCR não tem fu) e
@@ -113,10 +128,16 @@ const SO_NO_MCR: ReadonlySet<DestinoNavegacao> = new Set(['placarMcr'])
 interface NavegacaoDoModo {
   barra: readonly ItemNavegacao[]
   itens: readonly ItemNavegacao[]
+  carrossel: readonly ItemNavegacao[]
   ordem: readonly DestinoTela[]
 }
 
-const NAVEGACAO_RIICHI: NavegacaoDoModo = { barra: ITENS_BARRA, itens: ITENS_NAVEGACAO, ordem: ORDEM_TELAS }
+const NAVEGACAO_RIICHI: NavegacaoDoModo = {
+  barra: ITENS_BARRA,
+  itens: ITENS_NAVEGACAO,
+  carrossel: CARROSSEL,
+  ordem: ordemDos(CARROSSEL),
+}
 
 /** No MCR, a Calculadora de Mão é a chinesa, no mesmo lugar da japonesa. */
 const paraMcr = (item: ItemNavegacao): ItemNavegacao =>
@@ -138,11 +159,13 @@ const doMcr = (itens: readonly ItemNavegacao[]) => {
 }
 
 const ITENS_NAVEGACAO_MCR = doMcr(ITENS_NAVEGACAO)
+const CARROSSEL_MCR = doCarrossel(ITENS_NAVEGACAO_MCR)
 
 const NAVEGACAO_MCR: NavegacaoDoModo = {
   barra: doMcr(ITENS_BARRA),
   itens: ITENS_NAVEGACAO_MCR,
-  ordem: ordemDos(ITENS_NAVEGACAO_MCR),
+  carrossel: CARROSSEL_MCR,
+  ordem: ordemDos(CARROSSEL_MCR),
 }
 
 export function navegacaoDoModo(modo: ModoJogo): NavegacaoDoModo {
@@ -153,16 +176,16 @@ export function navegacaoDoModo(modo: ModoJogo): NavegacaoDoModo {
  * Numa tela do Mais (Ranking, Centerpiece...), a barra mostra os vizinhos dela
  * no carrossel, seguindo a ordem do menu e com ela no meio, para o deslize
  * bater com o que se vê (pedido do usuário em 04/12/2026). Nas telas da barra,
- * e nas que não estão no carrossel, a barra fica a de sempre.
+ * e nas que não estão no carrossel (Configurações, Sorteador), a barra fica a de sempre.
  */
 export function barraDaTela(
-  { barra, itens }: NavegacaoDoModo,
+  { barra, carrossel }: NavegacaoDoModo,
   tela: DestinoNavegacao,
 ): readonly ItemNavegacao[] {
-  const indice = itens.findIndex((item) => item.destino === tela)
+  const indice = carrossel.findIndex((item) => item.destino === tela)
   if (indice < 0 || barra.some((item) => item.destino === tela)) return barra
   const antes = Math.floor(barra.length / 2)
-  return barra.map((_, posicao) => itens[(indice - antes + posicao + itens.length) % itens.length])
+  return barra.map((_, posicao) => carrossel[(indice - antes + posicao + carrossel.length) % carrossel.length])
 }
 
 export function telaExisteNoModo(destino: DestinoNavegacao, modo: ModoJogo): boolean {

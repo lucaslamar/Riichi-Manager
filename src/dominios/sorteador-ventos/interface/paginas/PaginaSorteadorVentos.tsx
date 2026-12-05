@@ -18,11 +18,14 @@ const RESPIRO_ANTES_DE_REINICIAR_MS = 1200
 export default function PaginaSorteadorVentos({
   aoContinuarTutorial,
   jogadores,
+  aoVoltar,
 }: {
   /** Aberto pela mesa: sorteia só os ventos dos jogadores dela, sem trocar aqui. */
   jogadores?: 3 | 4
   /** Aberto pelo guia: no fim, o toque segue o tutorial em vez de sortear de novo. */
   aoContinuarTutorial?: () => void
+  /** Aberto pelo Centerpiece (a mesa ou o subitem do menu): a seta volta para lá. */
+  aoVoltar?: () => void
 } = {}) {
   const { t } = useI18n()
   // 4 jogadores por padrão. Sanma: só Leste, Sul e Oeste.
@@ -99,7 +102,7 @@ export default function PaginaSorteadorVentos({
       }}
     >
       {/* Engrenagem no cabeçalho do app (portal: o toque nela não sorteia). */}
-      <TituloTela titulo={t('menu.windDraw')} acoes={<BotaoConfiguracoes />} />
+      <TituloTela titulo={t('menu.windDraw')} aoVoltar={aoVoltar} acoes={<BotaoConfiguracoes />} />
 
       {/* O toque aqui escolhe 4 ou 3 jogadores, sem sortear. */}
       {!jogadores && (

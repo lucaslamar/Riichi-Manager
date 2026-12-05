@@ -7,9 +7,11 @@ import { empilharCamada } from '@/compartilhado/interface/componentes/modal/pilh
 import { IconeMenu } from './IconeMenu'
 import {
   FORA_DO_MAIS,
+  SUBITENS_CENTERPIECE,
   SUBITENS_NAVEGACAO,
   barraDaTela,
   navegacaoDoModo,
+  type AtalhoCenterpiece,
   type DestinoComSubitens,
   type SubtelaPartida,
   type DestinoNavegacao,
@@ -24,6 +26,8 @@ interface PropsCabecalho {
   aoNavegar: (tela: TelaPrincipal) => void
   /** Abre uma tela de dentro da Mesa partida ou do Ranking (subitens do menu lateral). */
   aoNavegarSubtela: (destino: DestinoComSubitens, subtela: SubtelaPartida) => void
+  /** Subitens do Centerpiece: o Sorteador de Ventos ou os dados por cima da mesa. */
+  aoAbrirAtalhoCenterpiece: (atalho: AtalhoCenterpiece) => void
   /** Abre a folha de idiomas (o App a controla, porque ela também é parada do carrossel). */
   aoAbrirIdioma: () => void
 }
@@ -32,14 +36,15 @@ interface PropsCabecalho {
  * Cabeçalho, barra inferior (celular em pé e tablet; no celular deitado o CSS a põe
  * de pé, como trilho à esquerda) e sidebar fixa (telas grandes).
  * A barra mostra Perfil, Aprender, as calculadoras e a Partida, com o "Mais" no
- * fim, que abre o menu lateral com as outras telas (Centerpiece, Ranking, Sorteador,
- * Ajustes) e de novo as da barra. Numa tela do Mais, a barra mostra os vizinhos
+ * fim, que abre o menu lateral com as outras telas (Ranking, Centerpiece, com o Sorteador
+ * e os dados dentro, e Ajustes) e de novo as da barra. Numa tela do Mais, a barra mostra os vizinhos
  * dela no carrossel (`barraDaTela`).
  */
 export default function Cabecalho({
   telaAtual,
   aoNavegar,
   aoNavegarSubtela,
+  aoAbrirAtalhoCenterpiece,
   aoAbrirIdioma,
 }: PropsCabecalho) {
   const { t } = useI18n()
@@ -146,6 +151,24 @@ export default function Cabecalho({
                 <IconeMenu icone={item.icone} />
                 <span>{t(item.chave)}</span>
               </button>
+              {item.destino === 'centerpiece' &&
+                SUBITENS_CENTERPIECE.map((sub) => (
+                  <button
+                    key={sub.atalho}
+                    className={`item-menu-global item-menu-sub${
+                      sub.atalho === 'sorteador' && telaAtual === 'sorteadorVentos' ? ' ativo' : ''
+                    }`}
+                    type="button"
+                    aria-current={sub.atalho === 'sorteador' && telaAtual === 'sorteadorVentos' ? 'page' : undefined}
+                    onClick={() => {
+                      setMaisAberto(false)
+                      aoAbrirAtalhoCenterpiece(sub.atalho)
+                    }}
+                  >
+                    <IconeMenu icone={sub.icone} />
+                    <span>{t(sub.chave)}</span>
+                  </button>
+                ))}
               {/* Atalhos para as telas de dentro da Mesa partida e do Ranking. */}
               {(item.destino === 'partidas' || item.destino === 'ranking') &&
                 SUBITENS_NAVEGACAO[item.destino]

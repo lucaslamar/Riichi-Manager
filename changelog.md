@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## Não lançado
+
+### Alterado
+
+- **Barra inferior e menu Mais**: as Configurações e o Sorteador de Ventos saíram da barra e do deslize entre telas. As Configurações continuam na engrenagem de cada tela e no Mais. No Mais, o Sorteador de Ventos agora fica dentro do Centerpiece, e a seta dele volta para o Centerpiece.
+
+### Adicionado
+
+- **Dados no menu Mais**: dentro do Centerpiece, o item Dados abre a mesa com os 2 dados já rolando, mostrando de qual parede começa.
+
 ## 8.8.0 - 2026-12-03
 
 ### Adicionado

@@ -75,6 +75,8 @@ export default function PaginaCenterpiece(props: PropsCenterpiece) {
 
 interface PropsCenterpiece {
   aoAbrirSorteador: (jogadores: 3 | 4) => void
+  /** Subitem Dados do menu: a mesa simples abre com os dados rolando. */
+  abrirDados?: boolean
   /** Atalhos de cálculo do simples: Calculadora de Mão, Han e Fu ou a Mão já na notação. */
   aoAbrirCalculo: (calculo: 'mao' | 'hanFu' | 'mpsz') => void
   /** Do "Você × outro" no jogador do Ranking, para escolher quem é você. */
@@ -97,6 +99,7 @@ interface PropsCenterpiece {
 /** Tela inicial do módulo (cards) e a navegação entre as telas dele. */
 function TelasCenterpiece({
   aoAbrirSorteador,
+  abrirDados,
   aoAbrirCalculo,
   aoAbrirPerfil,
   modo,
@@ -263,7 +266,11 @@ function TelasCenterpiece({
   }
   if (tela.nome === 'simples') {
     return (
-      <CenterpieceSimples aoAbrirSorteador={aoAbrirSorteador} aoAbrirCalculo={aoAbrirCalculo} />
+      <CenterpieceSimples
+        aoAbrirSorteador={aoAbrirSorteador}
+        aoAbrirCalculo={aoAbrirCalculo}
+        abrirDados={abrirDados}
+      />
     )
   }
   if (tela.nome === 'mesa') {
