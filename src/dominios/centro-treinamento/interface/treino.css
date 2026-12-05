@@ -741,6 +741,19 @@
   gap: 12px;
 }
 
+/* O Confirmar vem no fim, depois do último controle, sem ficar preso por cima de nada (pedido do usuário em 05/12/2026). */
+.treino-resposta-pontos .treino-confirmar {
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin: 4px 0 0;
+  box-shadow: none;
+}
+
+.treino:has(.treino-resposta-pontos) {
+  padding-bottom: 24px;
+}
+
 .treino-resposta-pontos .controle-han-fu {
   min-height: 0;
   padding: 12px 8px;

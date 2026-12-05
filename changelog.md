@@ -2,6 +2,10 @@
 
 ## Não lançado
 
+### Corrigido
+
+- **Confirmar do Calcular pontos**: o botão agora fica no fim da tela, depois das doras, e não cobre mais a mão nem os controles.
+
 ### Alterado
 
 - **Marcar Yaku no Calcular pontos**: a folha da lista de Yaku agora mostra a mão e as condições no topo, presas ao rolar, para você não perder a mão de vista enquanto marca.
