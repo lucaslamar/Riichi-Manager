@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "플레이어",
     "nameQuestion": "어떻게 불러 드릴까요?",
-    "nameHelp": "이름은 이 기기에만 저장됩니다. 나중에 연필 버튼으로 바꿀 수 있어요.",
+    "nameHelp": "이 기기에만 저장됩니다. 앱에서 대국을 기록하고 있다면 내 플레이어를 골라 그 정보를 쓰세요. 나중에 편집에서 바꿀 수 있어요.",
     "nameLabel": "이름",
     "editName": "프로필 편집",
     "start": "시작",
@@ -358,6 +358,11 @@
         "corrompido": "파일이 불완전하거나 손상됐어요. 다른 기기에서 다시 내보내 주세요.",
         "falhouImportar": "가져오지 못했어요. 다시 시도해 주세요."
       }
+    },
+    "actions": {
+      "edit": "편집",
+      "export": "내보내기",
+      "import": "가져오기"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "{{n}}번째 손패",
       "points": "{{n}}점",
       "correct": "{{answered}}문제 중 {{correct}}문제 정답",
-      "streak": "{{n}}연속"
+      "streak": "{{n}}연속",
+      "correctLabel": "정답",
+      "streakLabel": "연속",
+      "handLabel": "번째 손패",
+      "pointsLabel": "점"
     },
     "help": {
       "button": "{{name}}은(는) 무엇을 훈련하나요?"

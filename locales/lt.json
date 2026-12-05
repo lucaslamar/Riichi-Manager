@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "Žaidėjas",
     "nameQuestion": "Kaip jus vadinti?",
-    "nameHelp": "Vardas saugomas tik šiame įrenginyje. Vėliau jį galite pakeisti pieštuku.",
+    "nameHelp": "Saugoma tik šiame įrenginyje. Jei jau žaidžiate partijas programėlėje, pasirinkite savo žaidėją ir naudokite jo duomenis. Vėliau galite pakeisti mygtuku „Keisti“.",
     "nameLabel": "Jūsų vardas",
     "editName": "Keisti profilį",
     "start": "Pradėti",
@@ -358,6 +358,11 @@
         "corrompido": "Failas nepilnas arba sugadintas. Eksportuokite jį dar kartą kitame įrenginyje.",
         "falhouImportar": "Nepavyko importuoti. Bandykite dar kartą."
       }
+    },
+    "actions": {
+      "edit": "Keisti",
+      "export": "Eksportuoti",
+      "import": "Importuoti"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "Ranka {{n}}",
       "points": "{{n}} taškai",
       "correct": "{{correct}} iš {{answered}} teisingai",
-      "streak": "{{n}} iš eilės"
+      "streak": "{{n}} iš eilės",
+      "correctLabel": "teisingai",
+      "streakLabel": "iš eilės",
+      "handLabel": "ranka",
+      "pointsLabel": "taškai"
     },
     "help": {
       "button": "Ką treniruoja „{{name}}“?"

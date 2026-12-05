@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "Player",
     "nameQuestion": "What should we call you?",
-    "nameHelp": "Your name stays on this device only. You can change it later with the pencil.",
+    "nameHelp": "It stays on this device only. If you already play matches in the app, pick your player to use their details. You can change it later in Edit.",
     "nameLabel": "Your name",
     "editName": "Edit profile",
     "start": "Start",
@@ -358,6 +358,11 @@
         "corrompido": "The file is incomplete or corrupted. Export it again on the other device.",
         "falhouImportar": "Could not import. Try again."
       }
+    },
+    "actions": {
+      "edit": "Edit",
+      "export": "Export",
+      "import": "Import"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "Hand {{n}}",
       "points": "{{n}} points",
       "correct": "{{correct}} of {{answered}} correct",
-      "streak": "{{n}} in a row"
+      "streak": "{{n}} in a row",
+      "correctLabel": "correct",
+      "streakLabel": "in a row",
+      "handLabel": "hand",
+      "pointsLabel": "points"
     },
     "help": {
       "button": "What does {{name}} train?"

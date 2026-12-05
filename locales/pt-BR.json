@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "Jogador",
     "nameQuestion": "Como você quer ser chamado?",
-    "nameHelp": "O nome fica só neste aparelho. Dá para mudar depois pelo lápis.",
+    "nameHelp": "Fica só neste aparelho. Se você já joga partidas no app, escolha o seu jogador para usar os dados dele. Dá para mudar depois em Editar.",
     "nameLabel": "Seu nome",
     "editName": "Editar perfil",
     "start": "Começar",
@@ -358,6 +358,11 @@
         "corrompido": "O arquivo está incompleto ou corrompido. Exporte de novo no outro aparelho.",
         "falhouImportar": "Não foi possível importar. Tente de novo."
       }
+    },
+    "actions": {
+      "edit": "Editar",
+      "export": "Exportar",
+      "import": "Importar"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "Mão {{n}}",
       "points": "{{n}} pontos",
       "correct": "{{correct}} de {{answered}} certas",
-      "streak": "{{n}} seguidas"
+      "streak": "{{n}} seguidas",
+      "correctLabel": "certas",
+      "streakLabel": "seguidas",
+      "handLabel": "mão",
+      "pointsLabel": "pontos"
     },
     "help": {
       "button": "O que treina {{name}}?"

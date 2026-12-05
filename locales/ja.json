@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "プレイヤー",
     "nameQuestion": "何と呼べばいいですか？",
-    "nameHelp": "名前はこの端末にだけ保存されます。あとで鉛筆アイコンから変更できます。",
+    "nameHelp": "この端末にだけ保存されます。アプリで対局を記録しているなら、自分のプレイヤーを選ぶとその情報を使います。あとで「編集」から変更できます。",
     "nameLabel": "名前",
     "editName": "プロフィールを編集",
     "start": "はじめる",
@@ -358,6 +358,11 @@
         "corrompido": "ファイルが不完全か壊れています。もう一方の端末で書き出し直してください。",
         "falhouImportar": "読み込めませんでした。もう一度お試しください。"
       }
+    },
+    "actions": {
+      "edit": "編集",
+      "export": "書き出し",
+      "import": "読み込み"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "{{n}}局目",
       "points": "{{n}}点",
       "correct": "{{answered}}問中{{correct}}問正解",
-      "streak": "{{n}}連続"
+      "streak": "{{n}}連続",
+      "correctLabel": "正解",
+      "streakLabel": "連続",
+      "handLabel": "局目",
+      "pointsLabel": "点"
     },
     "help": {
       "button": "{{name}}で何を鍛える？"

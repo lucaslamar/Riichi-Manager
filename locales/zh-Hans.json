@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "玩家",
     "nameQuestion": "我们该怎么称呼你？",
-    "nameHelp": "名字只保存在这台设备上，之后可以点铅笔修改。",
+    "nameHelp": "只保存在这台设备上。如果你已经在应用里记录对局，选出你的玩家即可使用他的资料。之后可以在“编辑”里修改。",
     "nameLabel": "你的名字",
     "editName": "编辑资料",
     "start": "开始",
@@ -358,6 +358,11 @@
         "corrompido": "文件不完整或已损坏。请在另一台设备上重新导出。",
         "falhouImportar": "无法导入，请重试。"
       }
+    },
+    "actions": {
+      "edit": "编辑",
+      "export": "导出",
+      "import": "导入"
     }
   },
   "learnHub": {
@@ -526,7 +531,11 @@
       "hand": "第 {{n}} 手",
       "points": "{{n}} 分",
       "correct": "{{answered}} 题答对 {{correct}} 题",
-      "streak": "连对 {{n}} 题"
+      "streak": "连对 {{n}} 题",
+      "correctLabel": "答对",
+      "streakLabel": "连对",
+      "handLabel": "手",
+      "pointsLabel": "分"
     },
     "help": {
       "button": "{{name}}训练什么？"
