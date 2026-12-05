@@ -4,6 +4,7 @@
 
 ### Alterado
 
+- **Resultado do Contar shanten**: agora abre numa folha embaixo, com o botão Próxima, como no Calcular pontos. Antes o cartão cobria as opções de resposta.
 - **Botões do Perfil**: Editar, Exportar e Importar agora têm o nome embaixo do ícone, numa linha própria abaixo do XP, com ícones mais claros.
 - **Ranking**: a barra de ícones do topo e a linha "Você" agora acompanham a rolagem e ficam sempre à vista, logo abaixo do título.
 - **Barra inferior e menu Mais**: as Configurações e o Sorteador de Ventos saíram da barra e do deslize entre telas. As Configurações continuam na engrenagem de cada tela e no Mais. No Mais, o Sorteador de Ventos agora fica dentro do Centerpiece, e a seta dele volta para o Centerpiece.
