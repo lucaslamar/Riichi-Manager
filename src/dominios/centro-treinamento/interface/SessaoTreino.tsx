@@ -40,16 +40,6 @@ function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; ro
   )
 }
 
-/** O pai que rola a tela (o .conteudo-principal), para levar a resposta para cima do painel. */
-function paiDeRolagem(elemento: HTMLElement): HTMLElement {
-  for (let pai = elemento.parentElement; pai; pai = pai.parentElement) {
-    const { overflowY } = getComputedStyle(pai)
-    if ((overflowY === 'auto' || overflowY === 'scroll') && pai.scrollHeight > pai.clientHeight)
-      return pai
-  }
-  return document.scrollingElement as HTMLElement
-}
-
 /**
  * Tela de um modo do Treino, sem fim: a mão, o jeito de responder e a correção,
  * e depois outra mão. Os ajustes do cabeçalho escolhem as pedras da mão.
@@ -66,22 +56,6 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
     enunciadoRef.current?.focus()
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
   }, [numero])
-
-  // O painel da correção fica preso embaixo: a resposta (as opções ou o teclado) sobe
-  // para logo acima dele, para ele não cobrir a certa e a marcada.
-  const respostaRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!respondida) return
-    const quadro = requestAnimationFrame(() => {
-      const resposta = respostaRef.current
-      const painel = document.querySelector<HTMLElement>('.treino-feedback')
-      if (!resposta || !painel || getComputedStyle(painel).position !== 'fixed') return
-      const sobra =
-        resposta.getBoundingClientRect().bottom - (painel.getBoundingClientRect().top - 12)
-      if (sobra > 0) paiDeRolagem(resposta).scrollBy({ top: sobra, behavior: 'smooth' })
-    })
-    return () => cancelAnimationFrame(quadro)
-  }, [respondida])
 
   return (
     <section className="ptd-inicio treino">
@@ -131,7 +105,7 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           <MaoTreino mao={pergunta.mao} />
         )}
       </div>
-      <div ref={respostaRef}>
+      <div>
         {(pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten') && (
           <RespostaDescarte
             pergunta={pergunta}

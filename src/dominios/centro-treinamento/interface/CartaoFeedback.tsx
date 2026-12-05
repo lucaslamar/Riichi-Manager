@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
@@ -57,10 +57,11 @@ function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resp
 }
 
 /**
- * Correção depois de cada resposta: certo ou errado, o XP, a resposta certa e as
+ * Correção depois de cada resposta, numa folha (`ModalEtapa`) em todos os modos
+ * (pedido do usuário em 05/12/2026): certo ou errado, o XP, a resposta certa e as
  * pedras úteis da mão com quantas restam (as esperas, quando está em tenpai). Nas
- * Esperas, a forma da espera, e a correção pedra a pedra fica no próprio teclado.
- * No Calcular pontos e no Contar shanten, a correção abre numa folha (`ModalEtapa`).
+ * Esperas e nas Pedras úteis, a correção pedra a pedra fica no próprio teclado:
+ * fechar a folha deixa o teclado à vista, com o Próxima no fim da tela.
  */
 export function CartaoFeedback({
   pergunta,
@@ -72,7 +73,6 @@ export function CartaoFeedback({
   aoAvancar: () => void
 }) {
   const { t } = useI18n()
-  const tituloRef = useRef<HTMLHeadingElement>(null)
   const [analisando, setAnalisando] = useState(false)
   const descarte = pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten'
   const batida = pergunta.tipo === 'pontos'
@@ -82,106 +82,81 @@ export function CartaoFeedback({
   const tenpai = pergunta.tipo === 'esperas' || (pergunta.tipo === 'shanten' && pergunta.resposta === 0)
   const parcial = resposta.nota > 0 && resposta.nota < 1
   const classe = resposta.nota === 1 ? 'certa' : parcial ? 'aceitavel' : 'errada'
-  const icone = resposta.nota === 1 ? 'fa-circle-check' : parcial ? 'fa-circle-half-stroke' : 'fa-circle-xmark'
   const titulo =
     pergunta.tipo === 'pontos'
       ? t('training.points.title', { n: Math.round(resposta.nota * PONTOS_POR_MAO), max: PONTOS_POR_MAO })
       : t(`training.feedback.${resposta.nota === 1 ? 'right' : parcial ? 'acceptableTitle' : 'wrong'}`)
   const forma = useMemo(() => (pergunta.tipo === 'esperas' ? formaDaEspera(pergunta.mao) : null), [pergunta])
 
-  useEffect(() => {
-    tituloRef.current?.focus()
-  }, [])
-
-  const textoXp = resposta.xp > 0 ? t('training.feedback.xp', { n: resposta.xp }) : t('training.feedback.xpCap')
-  const bonus = resposta.bonus > 0 && (
-    <p className="treino-bonus">
-      <i className="fas fa-fire" aria-hidden="true" />{' '}
-      {t('training.feedback.streakBonus', { xp: resposta.bonus, n: SEQUENCIA_DO_BONUS })}
-    </p>
-  )
-  const listaUteis = !descarte && !batida && (
-    <>
-      <p className="treino-feedback-rotulo">
-        {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {
-          kinds: uteis.length,
-          tiles: totalUteis,
-        })}
-      </p>
-      <ul className="treino-uteis">
-        {uteis.map(({ pedra, restantes }) => (
-          <li key={pedra} aria-label={t('training.feedback.remaining', { tile: nomePedraAcessivel(pedra), n: restantes })}>
-            <PedraYaku pedra={pedra} />
-            <span aria-hidden="true">×{restantes}</span>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-
-  // Calcular pontos: o resultado abre numa folha, com o Próxima mão no rodapé.
-  if (pergunta.tipo === 'pontos' && typeof resposta.resposta === 'object' && 'opcao' in resposta.resposta) {
-    return (
-      <ModalEtapa titulo={titulo} tom={classe} rotuloSeguir={t('training.points.nextHand')} aoSeguir={aoAvancar}>
-        {resposta.nota > 0 && <p className="treino-xp">{textoXp}</p>}
-        {bonus}
-        <CorrecaoPontos pergunta={pergunta} resposta={resposta.resposta} />
-      </ModalEtapa>
-    )
-  }
-
-  // Contar shanten: também numa folha, porque o painel preso cobria as opções (pedido do usuário em 05/12/2026).
-  if (pergunta.tipo === 'shanten') {
-    return (
-      <ModalEtapa titulo={titulo} tom={classe} rotuloSeguir={t('training.feedback.next')} aoSeguir={aoAvancar}>
-        {resposta.nota > 0 && <p className="treino-xp">{textoXp}</p>}
-        {bonus}
-        <p>
-          {t('training.feedback.answer', { answer: rotuloShanten(t, pergunta.resposta) })}
-          {' · '}
-          {t('training.feedback.closest', { form: t(`training.forms.${pergunta.forma}`) })}
-        </p>
-        {listaUteis}
-      </ModalEtapa>
-    )
-  }
-
   return (
-    <section className={`treino-feedback ${classe}`} aria-labelledby="treino-feedback-titulo">
-      <header className="treino-feedback-topo">
-        <h3 id="treino-feedback-titulo" ref={tituloRef} tabIndex={-1}>
-          <i className={`fas ${icone}`} aria-hidden="true" /> {titulo}
-        </h3>
-        {resposta.nota > 0 && <span className="treino-xp">{textoXp}</span>}
-      </header>
+    <>
+      <ModalEtapa
+        titulo={titulo}
+        tom={classe}
+        rotuloSeguir={t(batida ? 'training.points.nextHand' : 'training.feedback.next')}
+        aoSeguir={aoAvancar}
+      >
+        {resposta.nota > 0 && (
+          <p className="treino-xp">
+            {resposta.xp > 0 ? t('training.feedback.xp', { n: resposta.xp }) : t('training.feedback.xpCap')}
+          </p>
+        )}
+        {resposta.bonus > 0 && (
+          <p className="treino-bonus">
+            <i className="fas fa-fire" aria-hidden="true" />{' '}
+            {t('training.feedback.streakBonus', { xp: resposta.bonus, n: SEQUENCIA_DO_BONUS })}
+          </p>
+        )}
 
-      {bonus}
-      {pergunta.tipo === 'esperas' && (
-        <>
-          {forma && <p>{t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${forma}`) })}</p>}
-          {!resposta.certa && <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegend')}</p>}
-        </>
-      )}
-      {pergunta.tipo === 'ukeire' && !resposta.certa && (
-        <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegendUseful')}</p>
-      )}
+        {pergunta.tipo === 'pontos' && typeof resposta.resposta === 'object' && 'opcao' in resposta.resposta && (
+          <CorrecaoPontos pergunta={pergunta} resposta={resposta.resposta} />
+        )}
+        {pergunta.tipo === 'shanten' && (
+          <p>
+            {t('training.feedback.answer', { answer: rotuloShanten(t, pergunta.resposta) })}
+            {' · '}
+            {t('training.feedback.closest', { form: t(`training.forms.${pergunta.forma}`) })}
+          </p>
+        )}
+        {pergunta.tipo === 'esperas' && (
+          <>
+            {forma && <p>{t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${forma}`) })}</p>}
+            {!resposta.certa && <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegend')}</p>}
+          </>
+        )}
+        {pergunta.tipo === 'ukeire' && !resposta.certa && (
+          <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegendUseful')}</p>
+        )}
+        {descarte && typeof resposta.resposta === 'string' && (
+          <>
+            {resposta.nota === 0.5 && <p className="treino-feedback-legenda">{t('training.feedback.acceptableHelp')}</p>}
+            <CorrecaoDescarte pergunta={pergunta} escolhida={resposta.resposta} />
+            <button type="button" className="btn-contorno treino-botao-analisar" onClick={() => setAnalisando(true)}>
+              <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.feedback.analyze')}
+            </button>
+          </>
+        )}
 
-      {descarte && typeof resposta.resposta === 'string' && (
-        <>
-          {resposta.nota === 0.5 && <p className="treino-feedback-legenda">{t('training.feedback.acceptableHelp')}</p>}
-          <CorrecaoDescarte pergunta={pergunta} escolhida={resposta.resposta} />
-          <button type="button" className="btn-contorno treino-botao-analisar" onClick={() => setAnalisando(true)}>
-            <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.feedback.analyze')}
-          </button>
-        </>
-      )}
-
-      {listaUteis}
-
-      <button type="button" className="treino-botao-principal" onClick={aoAvancar}>
-        {t('training.feedback.next')}
-      </button>
+        {!descarte && !batida && (
+          <>
+            <p className="treino-feedback-rotulo">
+              {t(tenpai ? 'training.feedback.waits' : 'training.feedback.useful', {
+                kinds: uteis.length,
+                tiles: totalUteis,
+              })}
+            </p>
+            <ul className="treino-uteis">
+              {uteis.map(({ pedra, restantes }) => (
+                <li key={pedra} aria-label={t('training.feedback.remaining', { tile: nomePedraAcessivel(pedra), n: restantes })}>
+                  <PedraYaku pedra={pedra} />
+                  <span aria-hidden="true">×{restantes}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </ModalEtapa>
       {analisando && <ModalAnalisarMao mao={pergunta.mao} aoFechar={() => setAnalisando(false)} />}
-    </section>
+    </>
   )
 }
