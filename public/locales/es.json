@@ -531,7 +531,11 @@
       "hand": "Mano {{n}}",
       "points": "{{n}} puntos",
       "correct": "{{correct}} de {{answered}} correctas",
-      "streak": "{{n}} seguidas"
+      "streak": "{{n}} seguidas",
+      "correctLabel": "correctas",
+      "streakLabel": "seguidas",
+      "handLabel": "mano",
+      "pointsLabel": "puntos"
     },
     "help": {
       "button": "¿Qué entrena {{name}}?"

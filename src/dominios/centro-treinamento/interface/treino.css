@@ -109,16 +109,47 @@
 /* ─── Sessão ──────────────────────────────────────────────────────────────── */
 
 /* Acertos e sequência, discretos, logo abaixo do cabeçalho. */
+/* Placar em blocos lado a lado: o ícone, o número grande e o rótulo embaixo. */
 .treino-placar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  margin: 4px 0 -8px;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.treino-placar-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: var(--superficie);
+}
+
+.treino-placar-item > i {
+  grid-row: 1 / 3;
+  color: var(--primario);
+  font-size: 1.25rem;
+}
+
+.treino-placar-item > strong {
+  color: var(--texto-principal);
+  font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.treino-placar-item > span {
+  overflow: hidden;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
   font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .treino-sequencia,
@@ -798,12 +829,6 @@
   color: var(--texto-apoio);
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.treino-placar-pontos {
-  margin-left: auto;
-  color: var(--primario);
-  font-weight: 800;
 }
 
 .treino-resumo-pontos {

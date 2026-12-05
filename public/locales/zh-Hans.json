@@ -531,7 +531,11 @@
       "hand": "第 {{n}} 手",
       "points": "{{n}} 分",
       "correct": "{{answered}} 题答对 {{correct}} 题",
-      "streak": "连对 {{n}} 题"
+      "streak": "连对 {{n}} 题",
+      "correctLabel": "答对",
+      "streakLabel": "连对",
+      "handLabel": "手",
+      "pointsLabel": "分"
     },
     "help": {
       "button": "{{name}}训练什么？"

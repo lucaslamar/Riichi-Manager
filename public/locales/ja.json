@@ -531,7 +531,11 @@
       "hand": "{{n}}局目",
       "points": "{{n}}点",
       "correct": "{{answered}}問中{{correct}}問正解",
-      "streak": "{{n}}連続"
+      "streak": "{{n}}連続",
+      "correctLabel": "正解",
+      "streakLabel": "連続",
+      "handLabel": "局目",
+      "pointsLabel": "点"
     },
     "help": {
       "button": "{{name}}で何を鍛える？"

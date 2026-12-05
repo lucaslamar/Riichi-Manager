@@ -531,7 +531,11 @@
       "hand": "{{n}}번째 손패",
       "points": "{{n}}점",
       "correct": "{{answered}}문제 중 {{correct}}문제 정답",
-      "streak": "{{n}}연속"
+      "streak": "{{n}}연속",
+      "correctLabel": "정답",
+      "streakLabel": "연속",
+      "handLabel": "번째 손패",
+      "pointsLabel": "점"
     },
     "help": {
       "button": "{{name}}은(는) 무엇을 훈련하나요?"

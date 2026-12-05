@@ -531,7 +531,11 @@
       "hand": "Ranka {{n}}",
       "points": "{{n}} taškai",
       "correct": "{{correct}} iš {{answered}} teisingai",
-      "streak": "{{n}} iš eilės"
+      "streak": "{{n}} iš eilės",
+      "correctLabel": "teisingai",
+      "streakLabel": "iš eilės",
+      "handLabel": "ranka",
+      "pointsLabel": "taškai"
     },
     "help": {
       "button": "Ką treniruoja „{{name}}“?"

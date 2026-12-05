@@ -531,7 +531,11 @@
       "hand": "Hand {{n}}",
       "points": "{{n}} points",
       "correct": "{{correct}} of {{answered}} correct",
-      "streak": "{{n}} in a row"
+      "streak": "{{n}} in a row",
+      "correctLabel": "correct",
+      "streakLabel": "in a row",
+      "handLabel": "hand",
+      "pointsLabel": "points"
     },
     "help": {
       "button": "What does {{name}} train?"

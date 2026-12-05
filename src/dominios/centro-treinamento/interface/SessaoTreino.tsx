@@ -29,6 +29,17 @@ function MaoTreino({ mao }: { mao: string }) {
   )
 }
 
+/** Um número do placar: ícone, valor grande e o rótulo embaixo. O leitor de tela lê a frase do placar. */
+function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; rotulo: string }) {
+  return (
+    <span className="treino-placar-item" aria-hidden="true">
+      <i className={`fas ${icone}`} />
+      <strong>{valor}</strong>
+      <span>{rotulo}</span>
+    </span>
+  )
+}
+
 /** O pai que rola a tela (o .conteudo-principal), para levar a resposta para cima do painel. */
 function paiDeRolagem(elemento: HTMLElement): HTMLElement {
   for (let pai = elemento.parentElement; pai; pai = pai.parentElement) {
@@ -84,24 +95,33 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           />
         }
       />
-      <p className="treino-placar" role="status">
+      {/* Placar em blocos, com o número grande (pedido do usuário em 05/12/2026). O leitor de tela ouve a frase inteira. */}
+      <div className="treino-placar" role="status">
+        <span className="sr-only">
+          {modo === 'pontos'
+            ? `${t('training.stats.hand', { n: numero })}, ${t('training.stats.points', { n: treino.pontos })}`
+            : t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
+          {treino.sequencia > 0 && `, ${t('training.stats.streak', { n: treino.sequencia })}`}
+        </span>
         {modo === 'pontos' ? (
           <>
-            <span>{t('training.stats.hand', { n: numero })}</span>
-            <span className="treino-placar-pontos">{t('training.stats.points', { n: treino.pontos })}</span>
+            <ItemPlacar icone="fa-hand" valor={numero.toLocaleString(idioma)} rotulo={t('training.stats.handLabel')} />
+            <ItemPlacar icone="fa-star" valor={treino.pontos.toLocaleString(idioma)} rotulo={t('training.stats.pointsLabel')} />
+            {treino.sequencia > 0 && (
+              <ItemPlacar icone="fa-fire" valor={treino.sequencia.toLocaleString(idioma)} rotulo={t('training.stats.streakLabel')} />
+            )}
           </>
         ) : (
-          <span>
-            {t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
-          </span>
+          <>
+            <ItemPlacar
+              icone="fa-circle-check"
+              valor={`${treino.acertos.toLocaleString(idioma)}/${treino.respondidas.toLocaleString(idioma)}`}
+              rotulo={t('training.stats.correctLabel')}
+            />
+            <ItemPlacar icone="fa-fire" valor={treino.sequencia.toLocaleString(idioma)} rotulo={t('training.stats.streakLabel')} />
+          </>
         )}
-        {treino.sequencia > 0 && (
-          <span className="treino-sequencia">
-            <i className="fas fa-fire" aria-hidden="true" />{' '}
-            {t('training.stats.streak', { n: treino.sequencia })}
-          </span>
-        )}
-      </p>
+      </div>
       <div className="treino-pergunta">
         <h2 ref={enunciadoRef} tabIndex={-1} className="treino-enunciado">
           {t(`training.modes.${modo}.question`)}
