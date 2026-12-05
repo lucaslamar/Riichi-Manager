@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ContadorOpcao } from '@/dominios/calculadora-mao/interface/finalizacao-mao/componentes/ContadorOpcao'
 import { nomeYakuExibido } from '@/dominios/calculadora-mao/logica/nomesYaku'
 import { PONTOS_DOS_YAKU, yakuCertos } from '../logica/batida'
 import type { Batida, PerguntaDosYaku, RespostaYaku as Resposta } from '../logica/tipos'
 import { ListaYakuTreino } from './ListaYakuTreino'
-import { ModalEtapa } from './ModalEtapa'
+import { ModalEtapa, type TomEtapa } from './ModalEtapa'
 import { ModalMarcarYaku } from './ModalMarcarYaku'
 
 type EstadoItem = 'marcado' | 'certo' | 'faltou' | 'errado'
@@ -34,7 +34,8 @@ const MAXIMO_DE_DORAS = 13
  * mão" rosa da finalização da Calculadora (Dora, Ura-dora e Aka dora somados).
  * Depois de responder, cada Yaku mostra se estava certo, faltou marcar ou não
  * tem, e um resumo diz o que errou (pedido do usuário em 03/12/2026). É a
- * primeira etapa do Calcular pontos.
+ * primeira etapa do Calcular pontos, e o desafio de Yaku do Desafio do dia,
+ * que troca o título da folha e põe o próprio XP no topo dela (`folha`).
  */
 export function RespostaYaku({
   batida,
@@ -43,6 +44,7 @@ export function RespostaYaku({
   aoResponder,
   rotuloSeguir,
   aoSeguir,
+  folha,
 }: {
   /** A mão, repetida no topo da folha de marcar Yaku. */
   batida?: Batida
@@ -52,6 +54,7 @@ export function RespostaYaku({
   /** O botão da folha do resultado, que leva à próxima etapa. */
   rotuloSeguir: string
   aoSeguir: () => void
+  folha?: { titulo: string; tom: TomEtapa; topo: ReactNode }
 }) {
   const { t, idioma } = useI18n()
   const [marcados, setMarcados] = useState<string[]>([])
@@ -122,14 +125,16 @@ export function RespostaYaku({
       {resposta && (
         <ModalEtapa
           titulo={
-            yakuCertos(certa, resposta)
+            folha?.titulo ??
+            (yakuCertos(certa, resposta)
               ? t('training.points.toastYakuRight', { n: PONTOS_DOS_YAKU })
-              : t('training.points.toastYakuWrong')
+              : t('training.points.toastYakuWrong'))
           }
-          tom={yakuCertos(certa, resposta) ? 'certa' : 'errada'}
+          tom={folha?.tom ?? (yakuCertos(certa, resposta) ? 'certa' : 'errada')}
           rotuloSeguir={rotuloSeguir}
           aoSeguir={aoSeguir}
         >
+          {folha?.topo}
           {yakuCertos(certa, resposta) ? (
             <p>{t('training.yaku.right')}</p>
           ) : (

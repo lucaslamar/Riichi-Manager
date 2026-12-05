@@ -4,7 +4,10 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import { CartaoDesafioDia } from '@/dominios/desafio-diario/interface/CartaoDesafioDia'
+import { TelaDesafio } from '@/dominios/desafio-diario/interface/TelaDesafio'
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
+import { dataLocal } from '@/dominios/gamificacao/logica/xp'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import ListaContas from '@/dominios/jogadores/interface/componentes/ListaContas'
@@ -22,7 +25,7 @@ import { usePerfil } from './usePerfil'
 import './pagina-perfil.css'
 
 /**
- * Perfil do jogador: foto, apelido, nome, clube, rank e XP, os nicks nos sites, o lugar do Desafio do dia (ainda em breve),
+ * Perfil do jogador: foto, apelido, nome, clube, rank e XP, os nicks nos sites, o Desafio do dia (abre no lugar do Perfil),
  * o resumo do que já existe no app (módulos do Tutorial do modo atual) e as
  * conquistas. Ao lado do lápis, exportar e importar o progresso.
  */
@@ -49,6 +52,9 @@ export default function PaginaPerfil() {
     if (eu && atual && !mesmaIdentidade(atual, eu)) unirAoJogador(eu)
   }, [eu])
 
+  // Dia do desafio aberto: a data local de quando abriu (virar a meia-noite jogando não troca o dia).
+  const [desafioAberto, setDesafioAberto] = useState<string | null>(null)
+
   const nome = perfil?.nome || t('profile.defaultName')
   // Com apelido, ele é o título e o nome vai para a linha de baixo, com o clube.
   const titulo = perfil?.apelido || nome
@@ -58,6 +64,8 @@ export default function PaginaPerfil() {
   const modulos = modulosDoModo(modo)
   const { concluidos } = lerProgressoGuia(modo)
   const modulosFeitos = modulos.filter((id) => concluidos.includes(id)).length
+
+  if (desafioAberto) return <TelaDesafio data={desafioAberto} aoSair={() => setDesafioAberto(null)} />
 
   return (
     <section className="pagina-perfil" aria-label={t('menu.profile')}>
@@ -131,13 +139,7 @@ export default function PaginaPerfil() {
         </section>
       )}
 
-      <div className="perfil-cartao perfil-desafio">
-        <i className="fas fa-calendar-day" aria-hidden="true" />
-        <div>
-          <strong>{t('profile.dailyChallenge')}</strong>
-          <span>{t('learnHub.soon')}</span>
-        </div>
-      </div>
+      <CartaoDesafioDia data={dataLocal(new Date())} aoAbrir={() => setDesafioAberto(dataLocal(new Date()))} />
 
       <section className="perfil-cartao perfil-resumo" aria-labelledby={idResumo}>
         <h2 id={idResumo}>{t('profile.summary')}</h2>

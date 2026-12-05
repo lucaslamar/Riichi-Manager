@@ -4535,7 +4535,7 @@
     "priority": "Prioridade",
     "speed": "Velocidade",
     "value": "Valor",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Descartes",
     "you": "Você",
     "shimocha": "Shimocha",
@@ -4558,5 +4558,74 @@
     "note": "A sugestão considera eficiência, valor e, com descartes e riichi marcados, a defesa. Não sabe o turno nem o placar.",
     "apply": "Aplicar",
     "recommended": "Descarte recomendado"
+  },
+  "daily": {
+    "titleDate": "Desafio {{date}}",
+    "card": {
+      "start": "10 desafios hoje: Resolução e Batida.",
+      "continue": "Continuar: {{done}} de {{total}} feitos",
+      "done": "Feito hoje: {{score}}/{{total}} em {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Tempo: {{time}}",
+    "blocks": {
+      "resolucao": "Resolução",
+      "batida": "Batida"
+    },
+    "practice": "Treino com o desafio de hoje: sem XP e sem recorde.",
+    "soon": "Novos desafios em breve. Os de hoje foram montados no aparelho.",
+    "loading": "Carregando os desafios de hoje…",
+    "error": "Não deu para carregar os desafios de hoje. Confira a internet.",
+    "retry": "Tentar de novo",
+    "questions": {
+      "esperas": {
+        "question": "Quais pedras completam esta mão?",
+        "hint": "Marque todas as esperas e confirme."
+      },
+      "shanten": {
+        "question": "Quantos shanten tem esta mão?",
+        "hint": "Tenpai é 0: falta uma pedra para bater."
+      },
+      "ukeire": {
+        "question": "Quais pedras diminuem o shanten?",
+        "hint": "Marque todas as pedras úteis e confirme."
+      },
+      "descarte": {
+        "question": "Qual o melhor descarte?",
+        "hint": "Toque na pedra que você descartaria. Vale a que deixa mais pedras úteis."
+      },
+      "yaku": {
+        "question": "Quais Yaku esta mão tem?",
+        "hint": "Marque todos e conte as doras da mão: Dora, Ura-dora e Aka dora juntos."
+      },
+      "pontuacao": {
+        "question": "Quanto vale esta mão?",
+        "hint": "Acerte o han e o fu, depois o pagamento."
+      }
+    },
+    "feedback": {
+      "half": "Quase: meio ponto",
+      "bonus": "+{{n}} XP de bônus do dia",
+      "finish": "Ver resultado",
+      "halfPoints": "Acertou só o han e o fu ou só o pagamento: vale meio ponto."
+    },
+    "result": {
+      "title": "Resultado de hoje",
+      "practiceTitle": "Resultado do treino",
+      "score": "{{score}} / {{total}}",
+      "certa": "certo",
+      "aceitavel": "meio ponto",
+      "errada": "errado",
+      "back": "Voltar ao Perfil",
+      "again": "Jogar de novo sem XP"
+    },
+    "types": {
+      "esperas": "Esperas",
+      "shanten": "Shanten",
+      "ukeire": "Pedras úteis",
+      "descarte": "Descarte",
+      "yaku": "Yaku",
+      "pontuacao": "Pontuação"
+    }
   }
 }

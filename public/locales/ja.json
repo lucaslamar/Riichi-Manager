@@ -2321,7 +2321,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3106,7 @@
     "dora": "ドラ表示牌: {{tiles}}",
     "uradora": "裏ドラ表示牌: {{tiles}}",
     "red": "赤",
-    "noHand": "この画面に手牌はありません。",
+    "noHand": "この画面に手牌はありません。",
     "calls": {
       "chii": "チー",
       "pon": "ポン",
@@ -4491,7 +4491,7 @@
     "priority": "優先",
     "speed": "速度",
     "value": "打点",
-    "dora": "ドラ",
+    "dora": "ドラ",
     "discards": "捨て牌",
     "you": "自分",
     "shimocha": "下家",
@@ -4500,7 +4500,7 @@
     "add": "追加",
     "addFor": "{{jogador}}の捨て牌を追加",
     "addTile": "{{tile}}を追加",
-    "removeTile": "{{tile}}を外す",
+    "removeTile": "{{tile}}を外す",
     "ownDiscardsHint": "自分の捨て牌は計算機から来ており、卓(全体)には含まれません。牌をタップするとその捨て牌を取り消し、ゴミ箱で全部消せます。",
     "tiles": "{{count}}枚",
     "options": "おすすめの打牌",
@@ -4514,5 +4514,74 @@
     "note": "提案は効率と打点、捨て牌とリーチを入れれば守備も考慮。巡目と点数状況は分からない。",
     "apply": "適用",
     "recommended": "おすすめの打牌"
+  },
+  "daily": {
+    "titleDate": "チャレンジ {{date}}",
+    "card": {
+      "start": "今日の10問：何切る系と和了形。",
+      "continue": "続きから：{{total}}問中{{done}}問",
+      "done": "今日のチャレンジ完了：{{score}}/{{total}}（{{time}}）"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "時間：{{time}}",
+    "blocks": {
+      "resolucao": "牌効率",
+      "batida": "和了形"
+    },
+    "practice": "今日のチャレンジで練習中：XPも記録もなし。",
+    "soon": "新しいチャレンジは近日公開。今日の問題はこの端末で作りました。",
+    "loading": "今日のチャレンジを読み込み中…",
+    "error": "今日のチャレンジを読み込めませんでした。接続を確認してください。",
+    "retry": "もう一度",
+    "questions": {
+      "esperas": {
+        "question": "この手を完成させる牌は？",
+        "hint": "待ちをすべて選んで確定しよう。"
+      },
+      "shanten": {
+        "question": "この手は何向聴？",
+        "hint": "聴牌は0：あと1枚で和了。"
+      },
+      "ukeire": {
+        "question": "向聴数を進める牌は？",
+        "hint": "有効牌をすべて選んで確定しよう。"
+      },
+      "descarte": {
+        "question": "最善の打牌は？",
+        "hint": "捨てる牌をタップしましょう。有効牌が最も多く残る牌が正解です。"
+      },
+      "yaku": {
+        "question": "この手の役は？",
+        "hint": "すべて選び、手のドラを数えましょう(ドラ、裏ドラ、赤ドラの合計)。"
+      },
+      "pontuacao": {
+        "question": "この手はいくら？",
+        "hint": "翻と符を当ててから、支払いを選びましょう。"
+      }
+    },
+    "feedback": {
+      "half": "惜しい：0.5点",
+      "bonus": "今日のボーナス +{{n}} XP",
+      "finish": "結果を見る",
+      "halfPoints": "翻と符か支払いのどちらかだけ正解:0.5点です。"
+    },
+    "result": {
+      "title": "今日の結果",
+      "practiceTitle": "練習の結果",
+      "score": "{{score}} / {{total}}",
+      "certa": "正解",
+      "aceitavel": "0.5点",
+      "errada": "不正解",
+      "back": "プロフィールに戻る",
+      "again": "XPなしでもう一度"
+    },
+    "types": {
+      "esperas": "待ち",
+      "shanten": "向聴数",
+      "ukeire": "有効牌",
+      "descarte": "打牌",
+      "yaku": "役",
+      "pontuacao": "点数"
+    }
   }
 }

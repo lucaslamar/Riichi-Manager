@@ -331,6 +331,17 @@ export function perguntaDePontos(calculada: BatidaCalculada, aleatorio: Aleatori
   }
 }
 
+/** Yaku da mão com o han de cada um, e as doras que a mão tem (Dora, Ura-dora e Aka dora). */
+export function linhasDaCorrecao(pergunta: PerguntaPontos): [string, number][] {
+  const doras = dorasDaBatida(pergunta.batida)
+  return [
+    ...pergunta.yakuComHan,
+    ...(Object.keys(NOME_DA_DORA) as (keyof typeof NOME_DA_DORA)[])
+      .filter((dora) => doras[dora] > 0)
+      .map((dora): [string, number] => [NOME_DA_DORA[dora], doras[dora]]),
+  ]
+}
+
 /** Han do stepper do Calcular pontos: 1 a 13. */
 export const HAN_DO_TREINO = 13
 

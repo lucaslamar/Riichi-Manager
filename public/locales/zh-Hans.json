@@ -2321,7 +2321,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3106,7 @@
     "dora": "宝牌指示牌：{{tiles}}",
     "uradora": "里宝牌指示牌：{{tiles}}",
     "red": "赤",
-    "noHand": "此画面没有手牌。",
+    "noHand": "此画面没有手牌。",
     "calls": {
       "chii": "吃",
       "pon": "碰",
@@ -4491,7 +4491,7 @@
     "priority": "优先",
     "speed": "速度",
     "value": "打点",
-    "dora": "宝牌",
+    "dora": "宝牌",
     "discards": "舍牌",
     "you": "自己",
     "shimocha": "下家",
@@ -4500,7 +4500,7 @@
     "add": "添加",
     "addFor": "添加{{jogador}}的舍牌",
     "addTile": "添加{{tile}}",
-    "removeTile": "移除{{tile}}",
+    "removeTile": "移除{{tile}}",
     "ownDiscardsHint": "你的弃牌来自计算器,不计入牌桌(全部)。点一张牌可撤销该弃牌,点垃圾桶可全部清除。",
     "tiles": "{{count}}张",
     "options": "建议打牌",
@@ -4514,5 +4514,74 @@
     "note": "建议考虑效率、打点,标记弃牌和立直后也考虑防守。不知道巡目和比分。",
     "apply": "应用",
     "recommended": "建议打牌"
+  },
+  "daily": {
+    "titleDate": "挑战 {{date}}",
+    "card": {
+      "start": "今天10题：牌效与和牌。",
+      "continue": "继续：已完成{{done}}/{{total}}",
+      "done": "今天已完成：{{score}}/{{total}}，用时{{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "用时：{{time}}",
+    "blocks": {
+      "resolucao": "牌效",
+      "batida": "和牌"
+    },
+    "practice": "用今天的挑战练习：不加XP，不计记录。",
+    "soon": "新挑战即将推出。今天的题目在本机生成。",
+    "loading": "正在加载今天的挑战…",
+    "error": "无法加载今天的挑战。请检查网络。",
+    "retry": "重试",
+    "questions": {
+      "esperas": {
+        "question": "哪些牌能让这手牌和牌？",
+        "hint": "选出所有听牌并确认。"
+      },
+      "shanten": {
+        "question": "这手牌是几向听？",
+        "hint": "听牌是0：再来一张就和牌。"
+      },
+      "ukeire": {
+        "question": "哪些牌能减少向听数？",
+        "hint": "选出所有有效牌并确认。"
+      },
+      "descarte": {
+        "question": "最好的打法是哪张？",
+        "hint": "点击你要打出的牌。留下有效牌最多的那张最好。"
+      },
+      "yaku": {
+        "question": "这手牌有哪些役？",
+        "hint": "全部选出,并数出手牌的宝牌:宝牌、里宝牌和赤宝牌合计。"
+      },
+      "pontuacao": {
+        "question": "这手牌值多少点？",
+        "hint": "先答对番和符,再选支付。"
+      }
+    },
+    "feedback": {
+      "half": "差一点：半分",
+      "bonus": "今日奖励 +{{n}} XP",
+      "finish": "查看结果",
+      "halfPoints": "只答对番和符或只答对支付:得半分。"
+    },
+    "result": {
+      "title": "今天的结果",
+      "practiceTitle": "练习结果",
+      "score": "{{score}} / {{total}}",
+      "certa": "正确",
+      "aceitavel": "半分",
+      "errada": "错误",
+      "back": "返回个人资料",
+      "again": "不加XP再玩一次"
+    },
+    "types": {
+      "esperas": "听牌",
+      "shanten": "向听数",
+      "ukeire": "有效牌",
+      "descarte": "打牌",
+      "yaku": "役",
+      "pontuacao": "点数"
+    }
   }
 }

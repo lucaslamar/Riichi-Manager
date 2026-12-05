@@ -1,0 +1,135 @@
+/*
+ * Desafio do dia (aberto pelo Perfil). Usa as telas do Treino (treino.css): a mão,
+ * as respostas, a batida e a folha da correção. Aqui só o que é dele.
+ */
+
+/* ─── Cartão no Perfil ──────────────────────────────────────────────────── */
+.perfil-desafio--ativo {
+  width: 100%;
+  min-height: 64px;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.perfil-desafio--ativo > i:first-child {
+  color: var(--primario);
+}
+
+.perfil-desafio--ativo > div {
+  flex: 1;
+}
+
+.perfil-desafio-seta {
+  font-size: 0.875rem;
+}
+
+/* ─── Tela ──────────────────────────────────────────────────────────────── */
+.desafio-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.desafio-bloco {
+  color: var(--texto-apoio);
+  font-weight: 600;
+}
+
+.desafio-relogio {
+  font-variant-numeric: tabular-nums;
+}
+
+.desafio-aviso {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--info-fundo);
+  color: var(--info-texto);
+  font-size: 0.875rem;
+}
+
+.desafio-erro {
+  display: grid;
+  gap: 12px;
+}
+
+/* ─── Resultado ─────────────────────────────────────────────────────────── */
+.desafio-resultado {
+  display: grid;
+  gap: 16px;
+}
+
+.desafio-resultado h2 {
+  margin: 0;
+}
+
+.desafio-resultado h2:focus {
+  outline: none;
+}
+
+.desafio-placar-final {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.desafio-placar-final strong {
+  font-size: 2rem;
+}
+
+.desafio-linhas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desafio-linhas li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--linha-divisoria);
+}
+
+.desafio-linhas .certa i {
+  color: var(--texto-positivo);
+}
+
+.desafio-linhas .aceitavel i {
+  color: var(--cor-aviso);
+}
+
+.desafio-linhas .errada i {
+  color: var(--texto-erro);
+}
+
+.desafio-linhas li > span:last-child {
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.desafio-resultado-botoes {
+  display: grid;
+  gap: 8px;
+}
+
+.desafio-botao-secundario {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  cursor: pointer;
+}

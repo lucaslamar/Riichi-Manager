@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
@@ -61,16 +61,22 @@ function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resp
  * (pedido do usuário em 05/12/2026): certo ou errado, o XP, a resposta certa e as
  * pedras úteis da mão com quantas restam (as esperas, quando está em tenpai). Nas
  * Esperas e nas Pedras úteis, a correção pedra a pedra fica no próprio teclado:
- * fechar a folha deixa o teclado à vista, com o Próxima no fim da tela.
+ * fechar a folha deixa o teclado à vista, com o Próxima no fim da tela. O
+ * Desafio do dia usa a mesma folha, com o próprio XP em `topo` e o seu botão.
  */
 export function CartaoFeedback({
   pergunta,
   resposta,
   aoAvancar,
+  rotuloSeguir,
+  topo,
 }: {
   pergunta: PerguntaTreino
   resposta: RespostaDada
   aoAvancar: () => void
+  rotuloSeguir?: string
+  /** No lugar do XP e do bônus do Treino. */
+  topo?: ReactNode
 }) {
   const { t } = useI18n()
   const [analisando, setAnalisando] = useState(false)
@@ -93,15 +99,16 @@ export function CartaoFeedback({
       <ModalEtapa
         titulo={titulo}
         tom={classe}
-        rotuloSeguir={t(batida ? 'training.points.nextHand' : 'training.feedback.next')}
+        rotuloSeguir={rotuloSeguir ?? t(batida ? 'training.points.nextHand' : 'training.feedback.next')}
         aoSeguir={aoAvancar}
       >
-        {resposta.nota > 0 && (
+        {topo}
+        {!topo && resposta.nota > 0 && (
           <p className="treino-xp">
             {resposta.xp > 0 ? t('training.feedback.xp', { n: resposta.xp }) : t('training.feedback.xpCap')}
           </p>
         )}
-        {resposta.bonus > 0 && (
+        {!topo && resposta.bonus > 0 && (
           <p className="treino-bonus">
             <i className="fas fa-fire" aria-hidden="true" />{' '}
             {t('training.feedback.streakBonus', { xp: resposta.bonus, n: SEQUENCIA_DO_BONUS })}

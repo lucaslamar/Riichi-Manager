@@ -2350,7 +2350,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3163,7 +3163,7 @@
     "dora": "Indicador de dora: {{tiles}}",
     "uradora": "Indicador de Ura-dora: {{tiles}}",
     "red": "rojo",
-    "noHand": "No hay mano en esta pantalla.",
+    "noHand": "No hay mano en esta pantalla.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4558,7 +4558,7 @@
     "priority": "Prioridad",
     "speed": "Velocidad",
     "value": "Valor",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Descartes",
     "you": "Tú",
     "shimocha": "Shimocha",
@@ -4567,7 +4567,7 @@
     "add": "Añadir",
     "addFor": "Añadir descarte de {{jogador}}",
     "addTile": "Añadir {{tile}}",
-    "removeTile": "Quitar {{tile}}",
+    "removeTile": "Quitar {{tile}}",
     "ownDiscardsHint": "Tus descartes vienen de la calculadora y no entran en la Mesa (general). Toca una ficha para anular ese descarte, o la papelera para borrarlos todos.",
     "tiles": "{{count}} fichas",
     "options": "Descartes sugeridos",
@@ -4581,5 +4581,74 @@
     "note": "La sugerencia considera eficiencia, valor y, con descartes y riichi marcados, la defensa. No conoce el turno ni el marcador.",
     "apply": "Aplicar",
     "recommended": "Descarte recomendado"
+  },
+  "daily": {
+    "titleDate": "Desafío {{date}}",
+    "card": {
+      "start": "10 desafíos hoy: Resolución y Mano ganadora.",
+      "continue": "Continuar: {{done}} de {{total}} hechos",
+      "done": "Hecho hoy: {{score}}/{{total}} en {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Tiempo: {{time}}",
+    "blocks": {
+      "resolucao": "Resolución",
+      "batida": "Mano ganadora"
+    },
+    "practice": "Práctica con el desafío de hoy: sin XP y sin récord.",
+    "soon": "Nuevos desafíos pronto. Los de hoy se armaron en el dispositivo.",
+    "loading": "Cargando los desafíos de hoy…",
+    "error": "No se pudieron cargar los desafíos de hoy. Revisa la conexión.",
+    "retry": "Intentar de nuevo",
+    "questions": {
+      "esperas": {
+        "question": "¿Qué fichas completan esta mano?",
+        "hint": "Marca todas las esperas y confirma."
+      },
+      "shanten": {
+        "question": "¿Cuántos shanten tiene esta mano?",
+        "hint": "Tenpai es 0: falta una ficha para ganar."
+      },
+      "ukeire": {
+        "question": "¿Qué fichas bajan el shanten?",
+        "hint": "Marca todas las fichas útiles y confirma."
+      },
+      "descarte": {
+        "question": "¿Cuál es el mejor descarte?",
+        "hint": "Toca la ficha que descartarías. Vale la que deja más fichas útiles."
+      },
+      "yaku": {
+        "question": "¿Qué yaku tiene esta mano?",
+        "hint": "Márcalos todos y cuenta las doras de la mano: Dora, Ura-dora y Aka dora juntas."
+      },
+      "pontuacao": {
+        "question": "¿Cuánto vale esta mano?",
+        "hint": "Acierta el han y el fu, y después el pago."
+      }
+    },
+    "feedback": {
+      "half": "Casi: medio punto",
+      "bonus": "+{{n}} XP de bonificación del día",
+      "finish": "Ver resultado",
+      "halfPoints": "Acertaste solo el han y el fu o solo el pago: vale medio punto."
+    },
+    "result": {
+      "title": "Resultado de hoy",
+      "practiceTitle": "Resultado de la práctica",
+      "score": "{{score}} / {{total}}",
+      "certa": "correcto",
+      "aceitavel": "medio punto",
+      "errada": "incorrecto",
+      "back": "Volver al Perfil",
+      "again": "Jugar de nuevo sin XP"
+    },
+    "types": {
+      "esperas": "Esperas",
+      "shanten": "Shanten",
+      "ukeire": "Fichas útiles",
+      "descarte": "Descarte",
+      "yaku": "Yaku",
+      "pontuacao": "Puntuación"
+    }
   }
 }

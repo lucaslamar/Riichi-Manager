@@ -25,6 +25,16 @@ export const FONTES_XP = {
   treinoAcerto: { id: 'treino-acerto', xp: 2, limiteDiario: 150 },
   /** Treino: a cada 10 acertos seguidos. */
   treinoSequencia: { id: 'treino-sequencia', xp: 10 },
+  /** Desafio do dia (tentativa oficial): `xp: 5 × dificuldade` por desafio certo. */
+  desafioAcerto: { id: 'desafio-acerto', xp: 5 },
+  /** Desafio do dia: descarte aceitável, `xp: 2 × dificuldade`. */
+  desafioAceitavel: { id: 'desafio-aceitavel', xp: 2 },
+  /** Desafio do dia com todos certos. */
+  desafioPerfeito: { id: 'desafio-perfeito', xp: 50 },
+  /** Desafio do dia em menos de 5 minutos com 8 pontos ou mais. */
+  desafioRapido: { id: 'desafio-rapido', xp: 20 },
+  /** Dias seguidos de Desafio do dia: `xp: 10 × dias`, até 70. */
+  desafioSequencia: { id: 'desafio-sequencia', xp: 10 },
 } satisfies Record<string, FonteXp>
 
 export interface EventoXp {

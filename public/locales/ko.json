@@ -2321,7 +2321,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3106,7 @@
     "dora": "도라 표시패: {{tiles}}",
     "uradora": "뒷도라 표시패: {{tiles}}",
     "red": "적",
-    "noHand": "이 화면에 손패가 없습니다.",
+    "noHand": "이 화면에 손패가 없습니다.",
     "calls": {
       "chii": "치",
       "pon": "퐁",
@@ -4491,7 +4491,7 @@
     "priority": "우선순위",
     "speed": "속도",
     "value": "점수",
-    "dora": "도라",
+    "dora": "도라",
     "discards": "버림패",
     "you": "나",
     "shimocha": "하가",
@@ -4500,7 +4500,7 @@
     "add": "추가",
     "addFor": "{{jogador}}의 버림패 추가",
     "addTile": "{{tile}} 추가",
-    "removeTile": "{{tile}} 빼기",
+    "removeTile": "{{tile}} 빼기",
     "ownDiscardsHint": "내 버림패는 계산기에서 오며 테이블(전체)에는 들어가지 않는다. 패를 누르면 그 버림을 취소하고, 휴지통을 누르면 모두 지운다.",
     "tiles": "{{count}}장",
     "options": "추천 버림패",
@@ -4514,5 +4514,74 @@
     "note": "추천은 효율과 점수, 버림패와 리치를 입력하면 수비까지 고려한다. 순목과 점수 상황은 모른다.",
     "apply": "적용",
     "recommended": "추천 버림패"
+  },
+  "daily": {
+    "titleDate": "챌린지 {{date}}",
+    "card": {
+      "start": "오늘의 10문제: 패 효율과 화료형.",
+      "continue": "이어 하기: {{total}}문제 중 {{done}}문제",
+      "done": "오늘 완료: {{score}}/{{total}}, {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "시간: {{time}}",
+    "blocks": {
+      "resolucao": "패 효율",
+      "batida": "화료형"
+    },
+    "practice": "오늘의 챌린지로 연습 중: XP와 기록 없음.",
+    "soon": "새 챌린지는 곧 나옵니다. 오늘 문제는 이 기기에서 만들었어요.",
+    "loading": "오늘의 챌린지를 불러오는 중…",
+    "error": "오늘의 챌린지를 불러오지 못했습니다. 연결을 확인하세요.",
+    "retry": "다시 시도",
+    "questions": {
+      "esperas": {
+        "question": "이 손을 완성하는 패는?",
+        "hint": "대기패를 모두 고르고 확인하세요."
+      },
+      "shanten": {
+        "question": "이 손은 몇 샹텐?",
+        "hint": "텐파이는 0: 한 장만 더 오면 화료."
+      },
+      "ukeire": {
+        "question": "샹텐을 줄이는 패는?",
+        "hint": "유효패를 모두 고르고 확인하세요."
+      },
+      "descarte": {
+        "question": "가장 좋은 타패는?",
+        "hint": "버릴 패를 누르세요. 유효패가 가장 많이 남는 패가 정답이에요."
+      },
+      "yaku": {
+        "question": "이 손의 역은?",
+        "hint": "모두 고르고 손패의 도라를 세세요. 도라, 뒷도라, 적도라를 합쳐서요."
+      },
+      "pontuacao": {
+        "question": "이 손은 몇 점?",
+        "hint": "판과 부를 맞힌 다음 지불액을 고르세요."
+      }
+    },
+    "feedback": {
+      "half": "아깝다: 0.5점",
+      "bonus": "오늘의 보너스 +{{n}} XP",
+      "finish": "결과 보기",
+      "halfPoints": "판과 부 또는 지불액 중 하나만 맞혔어요: 0.5점이에요."
+    },
+    "result": {
+      "title": "오늘의 결과",
+      "practiceTitle": "연습 결과",
+      "score": "{{score}} / {{total}}",
+      "certa": "정답",
+      "aceitavel": "0.5점",
+      "errada": "오답",
+      "back": "프로필로 돌아가기",
+      "again": "XP 없이 다시 하기"
+    },
+    "types": {
+      "esperas": "대기",
+      "shanten": "샹텐",
+      "ukeire": "유효패",
+      "descarte": "타패",
+      "yaku": "역",
+      "pontuacao": "점수"
+    }
   }
 }

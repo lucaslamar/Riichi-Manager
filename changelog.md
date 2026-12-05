@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.10.0 - 2026-12-05
+
+### Adicionado
+
+- **Desafio do dia**: no Perfil, o cartão do Desafio do dia abre 10 desafios novos por dia, os mesmos para todo mundo na mesma data. São 6 de Resolução (esperas, shanten, pedras úteis e melhor descarte) e 4 de Batida (marcar os Yaku e as doras da mão, ou acertar o han e o fu e depois o pagamento). As telas são as mesmas do Treino, com a correção na folha de baixo. O cronômetro corre o tempo todo, e o topo mostra em qual desafio você está. No descarte, uma pedra quase tão boa quanto a melhor vale meio ponto, e na pontuação acertar só o han e o fu ou só o pagamento também vale meio ponto. Vale uma tentativa por dia: fechar no meio guarda o que já respondeu, e depois de terminar dá para jogar de novo sem XP. Cada acerto vale 5 XP por nível de dificuldade, e o fim do dia dá bônus por 10 de 10, por terminar em menos de 5 minutos com 8 pontos ou mais e por dias seguidos. Os dias jogados vão junto no arquivo de progresso.
+
 ## 8.9.0 - 2026-12-05
 
 ### Adicionado

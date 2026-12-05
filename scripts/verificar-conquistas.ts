@@ -188,7 +188,12 @@ teste('progresso: importar troca tudo e guarda uma cópia do anterior', () => {
   importarProgresso(vindo, DEPOIS)
 
   const copia = JSON.parse(dados.get(CHAVE_ANTES_DE_IMPORTAR) ?? 'null')
-  assert.deepEqual(copia, { copiadoEm: DEPOIS.toISOString(), perfil: perfilAntes, tutorial: tutorialAntes })
+  assert.deepEqual(copia, {
+    copiadoEm: DEPOIS.toISOString(),
+    perfil: perfilAntes,
+    tutorial: tutorialAntes,
+    desafio: null,
+  })
   assert.equal(dados.get(CHAVE_TUTORIAL), JSON.stringify({ concluidos: ['pedras'] }))
   const perfil = lerPerfil()
   assert.equal(perfil?.nome, 'Outro')

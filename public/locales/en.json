@@ -2343,7 +2343,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3145,7 +3145,7 @@
     "dora": "Dora indicator: {{tiles}}",
     "uradora": "Ura-dora indicator: {{tiles}}",
     "red": "red",
-    "noHand": "No hand on this screen.",
+    "noHand": "No hand on this screen.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4535,7 +4535,7 @@
     "priority": "Priority",
     "speed": "Speed",
     "value": "Value",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Discards",
     "you": "You",
     "shimocha": "Shimocha",
@@ -4544,7 +4544,7 @@
     "add": "Add",
     "addFor": "Add a discard for {{jogador}}",
     "addTile": "Add {{tile}}",
-    "removeTile": "Remove {{tile}}",
+    "removeTile": "Remove {{tile}}",
     "ownDiscardsHint": "Your discards come from the calculator and are not part of the Table (general). Tap a tile to cancel that discard, or the trash to clear them all.",
     "tiles": "{{count}} tiles",
     "options": "Suggested discards",
@@ -4558,5 +4558,74 @@
     "note": "The suggestion weighs efficiency, value and, with discards and riichi marked, defense. It does not know the turn or the score.",
     "apply": "Apply",
     "recommended": "Recommended discard"
+  },
+  "daily": {
+    "titleDate": "Challenge {{date}}",
+    "card": {
+      "start": "10 puzzles today: Solving and Winning hands.",
+      "continue": "Continue: {{done}} of {{total}} done",
+      "done": "Done today: {{score}}/{{total}} in {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Time: {{time}}",
+    "blocks": {
+      "resolucao": "Solving",
+      "batida": "Winning hand"
+    },
+    "practice": "Practice with today's challenge: no XP and no record.",
+    "soon": "New challenges coming soon. Today's were built on this device.",
+    "loading": "Loading today's challenges…",
+    "error": "Could not load today's challenges. Check your connection.",
+    "retry": "Try again",
+    "questions": {
+      "esperas": {
+        "question": "Which tiles complete this hand?",
+        "hint": "Mark every wait and confirm."
+      },
+      "shanten": {
+        "question": "What is this hand's shanten?",
+        "hint": "Tenpai is 0: one tile away from winning."
+      },
+      "ukeire": {
+        "question": "Which tiles lower the shanten?",
+        "hint": "Mark every useful tile and confirm."
+      },
+      "descarte": {
+        "question": "What is the best discard?",
+        "hint": "Tap the tile you would discard. The best one leaves the most useful tiles."
+      },
+      "yaku": {
+        "question": "Which yaku does this hand have?",
+        "hint": "Mark them all and count the hand’s dora: Dora, Ura-dora and Aka dora together."
+      },
+      "pontuacao": {
+        "question": "How much is this hand worth?",
+        "hint": "Get the han and fu right, then the payment."
+      }
+    },
+    "feedback": {
+      "half": "Close: half a point",
+      "bonus": "+{{n}} daily bonus XP",
+      "finish": "See result",
+      "halfPoints": "You got only the han and fu or only the payment: half a point."
+    },
+    "result": {
+      "title": "Today's result",
+      "practiceTitle": "Practice result",
+      "score": "{{score}} / {{total}}",
+      "certa": "right",
+      "aceitavel": "half point",
+      "errada": "wrong",
+      "back": "Back to Profile",
+      "again": "Play again without XP"
+    },
+    "types": {
+      "esperas": "Waits",
+      "shanten": "Shanten",
+      "ukeire": "Useful tiles",
+      "descarte": "Discard",
+      "yaku": "Yaku",
+      "pontuacao": "Scoring"
+    }
   }
 }

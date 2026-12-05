@@ -2387,7 +2387,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3235,7 +3235,7 @@
     "dora": "Doros rodiklis: {{tiles}}",
     "uradora": "Ura-doros rodiklis: {{tiles}}",
     "red": "raudona",
-    "noHand": "Šiame ekrane nėra rankos.",
+    "noHand": "Šiame ekrane nėra rankos.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4635,7 +4635,7 @@
     "priority": "Prioritetas",
     "speed": "Greitis",
     "value": "Vertė",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Išmesti akmenys",
     "you": "Jūs",
     "shimocha": "Shimocha",
@@ -4644,7 +4644,7 @@
     "add": "Pridėti",
     "addFor": "Pridėti {{jogador}} metimą",
     "addTile": "Pridėti {{tile}}",
-    "removeTile": "Pašalinti {{tile}}",
+    "removeTile": "Pašalinti {{tile}}",
     "ownDiscardsHint": "Jūsų išmetimai ateina iš skaičiuoklės ir neįeina į Stalą (bendrą). Palieskite akmenį, kad atšauktumėte išmetimą, arba šiukšlinę, kad išvalytumėte visus.",
     "tiles": "akmenų: {{count}}",
     "options": "Siūlomi metimai",
@@ -4658,5 +4658,74 @@
     "note": "Pasiūlymas vertina efektyvumą, vertę ir, pažymėjus išmetimus bei riichi, gynybą. Ėjimo ir rezultato nežino.",
     "apply": "Taikyti",
     "recommended": "Siūlomas metimas"
+  },
+  "daily": {
+    "titleDate": "Iššūkis {{date}}",
+    "card": {
+      "start": "Šiandien 10 užduočių: sprendimai ir laimėjimai.",
+      "continue": "Tęsti: atlikta {{done}} iš {{total}}",
+      "done": "Šiandien atlikta: {{score}}/{{total}} per {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Laikas: {{time}}",
+    "blocks": {
+      "resolucao": "Sprendimai",
+      "batida": "Laimėjimas"
+    },
+    "practice": "Treniruotė su šiandienos iššūkiu: be XP ir be rekordo.",
+    "soon": "Nauji iššūkiai jau greitai. Šiandienos užduotys sukurtos įrenginyje.",
+    "loading": "Įkeliami šiandienos iššūkiai…",
+    "error": "Nepavyko įkelti šiandienos iššūkių. Patikrinkite ryšį.",
+    "retry": "Bandyti dar kartą",
+    "questions": {
+      "esperas": {
+        "question": "Kurie akmenėliai užbaigia šią ranką?",
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite."
+      },
+      "shanten": {
+        "question": "Kiek shanten turi ši ranka?",
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio."
+      },
+      "ukeire": {
+        "question": "Kurie akmenėliai sumažina shanten?",
+        "hint": "Pažymėkite visus naudingus akmenėlius ir patvirtinkite."
+      },
+      "descarte": {
+        "question": "Kuris išmetimas geriausias?",
+        "hint": "Palieskite plytelę, kurią išmestumėte. Geriausia ta, kuri palieka daugiausia naudingų plytelių."
+      },
+      "yaku": {
+        "question": "Kokius yaku turi ši ranka?",
+        "hint": "Pažymėkite visus ir suskaičiuokite rankos dora: Dora, Ura-dora ir Aka dora kartu."
+      },
+      "pontuacao": {
+        "question": "Kiek verta ši ranka?",
+        "hint": "Atspėkite han ir fu, tada mokėjimą."
+      }
+    },
+    "feedback": {
+      "half": "Beveik: pusė taško",
+      "bonus": "+{{n}} XP dienos premija",
+      "finish": "Žiūrėti rezultatą",
+      "halfPoints": "Atspėjote tik han ir fu arba tik mokėjimą: pusė taško."
+    },
+    "result": {
+      "title": "Šiandienos rezultatas",
+      "practiceTitle": "Treniruotės rezultatas",
+      "score": "{{score}} / {{total}}",
+      "certa": "teisingai",
+      "aceitavel": "pusė taško",
+      "errada": "neteisingai",
+      "back": "Grįžti į profilį",
+      "again": "Žaisti dar kartą be XP"
+    },
+    "types": {
+      "esperas": "Laukimai",
+      "shanten": "Shanten",
+      "ukeire": "Naudingi akmenėliai",
+      "descarte": "Išmetimas",
+      "yaku": "Yaku",
+      "pontuacao": "Taškai"
+    }
   }
 }

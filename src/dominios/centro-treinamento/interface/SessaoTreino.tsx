@@ -17,7 +17,7 @@ import { useTreino } from './useTreino'
 import './treino.css'
 
 /** A mão da pergunta em destaque: pedras grandes, 7 por linha no celular em pé e 13 no largo. */
-function MaoTreino({ mao }: { mao: string }) {
+export function MaoTreino({ mao }: { mao: string }) {
   const pedras = parseMao(mao)
   return (
     <div className="treino-mao" role="img" aria-label={pedras.map(nomePedraAcessivel).join(', ')}>

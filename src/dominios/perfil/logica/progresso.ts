@@ -1,8 +1,10 @@
+import { interpretarHistorico } from '@/dominios/desafio-diario/logica/historico'
+import type { HistoricoDesafio } from '@/dominios/desafio-diario/logica/tipos'
 import { interpretarPerfil, type PerfilJogador } from './perfil'
 
 /**
  * Arquivo de progresso, para levar o Perfil a outro aparelho: o perfil (nome,
- * XP, conquistas) e o progresso do Tutorial. É separado do backup de partidas
+ * XP, conquistas), o progresso do Tutorial e os dias do Desafio do dia. É separado do backup de partidas
  * (`services/backup`). Puro: quem lê e grava é `persistencia/progressoLocal.ts`.
  *
  * Mudou a forma de um jeito que versões antigas não entendem? Sobe `VERSAO_ARQUIVO`.
@@ -18,6 +20,8 @@ export interface ArquivoProgresso {
   perfil: PerfilJogador
   /** O que o Tutorial salva (página e módulos concluídos), como está no aparelho. */
   tutorial: Record<string, unknown> | null
+  /** Dias jogados do Desafio do dia (`riichi-desafio-v1`). Arquivos antigos não têm. */
+  desafio?: HistoricoDesafio
 }
 
 export type ErroProgresso = 'naoEhJson' | 'naoEhProgresso' | 'versaoNova' | 'corrompido'
@@ -28,8 +32,17 @@ export function montarProgresso(
   tutorial: Record<string, unknown> | null,
   appVersion: string,
   agora: Date,
+  desafio?: HistoricoDesafio,
 ): ArquivoProgresso {
-  return { app: MARCA, versao: VERSAO_ARQUIVO, appVersion, exportadoEm: agora.toISOString(), perfil, tutorial }
+  return {
+    app: MARCA,
+    versao: VERSAO_ARQUIVO,
+    appVersion,
+    exportadoEm: agora.toISOString(),
+    perfil,
+    tutorial,
+    ...(desafio && { desafio }),
+  }
 }
 
 /** `riichi-manager-progresso-AAAA-MM-DD.json`, com a data local. */
@@ -65,6 +78,7 @@ export function validarProgresso(texto: string): ValidacaoProgresso {
       exportadoEm: lido.exportadoEm,
       perfil,
       tutorial,
+      ...(ehObjeto(lido.desafio) && { desafio: interpretarHistorico(lido.desafio) }),
     },
   }
 }
