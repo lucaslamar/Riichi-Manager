@@ -11,7 +11,14 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import CartaTaro from '../src/dominios/perfil/interface/CartaTaro'
 import DesenhoAvatar from '../src/dominios/perfil/interface/DesenhoAvatar'
-import { criarPerfil, inicialDoNome, interpretarPerfil, limparNome, type MaoMinha } from '../src/dominios/perfil/logica/perfil'
+import {
+  criarPerfil,
+  inicialDoNome,
+  interpretarPerfil,
+  limparNome,
+  mesmaIdentidade,
+  type MaoMinha,
+} from '../src/dominios/perfil/logica/perfil'
 import {
   comDonoRecente,
   guardarMaoFantasma,
@@ -22,12 +29,15 @@ import {
 import {
   CHAVE_COPIA_PERFIL,
   CHAVE_PERFIL,
+  CHAVE_PERFIL_ANTES_DE_UNIR,
   definirNome,
   garantirPerfil,
   lerPerfil,
+  marcarNomePerguntado,
   reiniciarMemoriaPerfil,
   salvarAvatar,
   salvarIdentidade,
+  unirAoJogador,
 } from '../src/dominios/perfil/persistencia/perfilLocal'
 
 let testes = 0
@@ -171,6 +181,48 @@ teste('apelido, clube e contas: salvos limpos, e o vazio sai do perfil', () => {
   assert.equal('apelido' in depois, false)
   assert.equal('clube' in depois, false)
   assert.equal('contas' in depois, false)
+})
+
+teste('pular o primeiro acesso não muda o nome e a pergunta não volta', () => {
+  const dados = armazenamento()
+  garantirPerfil()
+  unirAoJogador({ nome: 'Juliana Yamamoto', apelido: 'Ju' })
+  marcarNomePerguntado()
+  const salvo = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(salvo.nome, 'Juliana Yamamoto')
+  assert.equal(salvo.nomePerguntado, true)
+})
+
+teste('unir ao jogador: o Perfil fica com os dados dele e o antigo ganha uma cópia', () => {
+  const antes = { ...criarPerfil('Lamar', AGORA), xp: 450, avatar: 'dados', conquistas: [{ id: 'primeiro-passo', data: AGORA.toISOString() }] }
+  const texto = JSON.stringify(antes)
+  const dados = armazenamento({ [CHAVE_PERFIL]: texto })
+  const jogador = { nome: 'Juliana Yamamoto', apelido: 'Ju', clube: 'Clube do Leste', contas: { tenhou: { nick: 'ju' } } }
+  unirAoJogador(jogador)
+  const depois = JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null')
+  assert.equal(depois.nome, 'Juliana Yamamoto')
+  assert.equal(depois.apelido, 'Ju')
+  assert.equal(depois.clube, 'Clube do Leste')
+  assert.deepEqual(depois.contas, { tenhou: { nick: 'ju' } })
+  assert.equal(depois.xp, 450, 'o XP fica')
+  assert.equal(depois.avatar, 'dados', 'a foto fica')
+  assert.deepEqual(depois.conquistas, antes.conquistas, 'as conquistas ficam')
+  assert.equal(dados.get(CHAVE_PERFIL_ANTES_DE_UNIR), texto, 'cópia do Perfil como estava')
+  assert.equal(mesmaIdentidade(depois, jogador), true)
+
+  // Trocar de jogador depois não apaga a primeira cópia.
+  unirAoJogador({ nome: 'Outra' })
+  assert.equal(dados.get(CHAVE_PERFIL_ANTES_DE_UNIR), texto)
+  assert.equal(JSON.parse(dados.get(CHAVE_PERFIL) ?? 'null').nome, 'Outra')
+})
+
+teste('unir ao jogador com os mesmos dados não grava nem faz cópia', () => {
+  const antes = { ...criarPerfil('Ana', AGORA), apelido: 'Aninha' }
+  const texto = JSON.stringify(antes)
+  const dados = armazenamento({ [CHAVE_PERFIL]: texto })
+  unirAoJogador({ nome: ' Ana ', apelido: 'Aninha', clube: '' })
+  assert.equal(dados.get(CHAVE_PERFIL), texto)
+  assert.equal(dados.has(CHAVE_PERFIL_ANTES_DE_UNIR), false)
 })
 
 teste('perfil antigo, sem os campos novos, continua igual', () => {

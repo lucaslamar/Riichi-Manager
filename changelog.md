@@ -13,6 +13,7 @@
 - **Botões do Perfil**: Editar, Exportar e Importar agora têm o nome embaixo do ícone, numa linha própria abaixo do XP, com ícones mais claros.
 - **Resultado do Contar shanten**: agora abre numa folha embaixo, com o botão Próxima, como no Calcular pontos. Antes o cartão cobria as opções de resposta.
 - **Marcar Yaku no Calcular pontos**: a folha da lista de Yaku agora mostra a mão e as condições no topo, presas ao rolar, para você não perder a mão de vista enquanto marca.
+- **Primeiro acesso ao Perfil e Quem é você**: o primeiro acesso agora abre o formulário inteiro (Quem é você nas partidas?, nome, apelido, clube e nicks), e "Quem é você nas partidas?" fica no topo. Escolher o seu jogador traz os dados dele para o Perfil, e salvar grava nos dois. Os dados antigos do Perfil ficam guardados numa cópia, e o XP e as conquistas continuam.
 - **Placar do Treino**: as certas e as seguidas agora aparecem em blocos com o número grande, no topo da tela. No Calcular pontos, a mão e os pontos.
 
 ### Corrigido

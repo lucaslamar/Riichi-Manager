@@ -3,15 +3,16 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import SeletorJogador from '@/dominios/jogadores/interface/componentes/SeletorJogador'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
-import { partesDoNome } from '@/dominios/jogadores/logica/jogadores'
+import { partesDoNome, type Jogador } from '@/dominios/jogadores/logica/jogadores'
 
 /**
- * "Quem é você nas partidas?", no Editar do Perfil, depois do Clube: o único
+ * "Quem é você nas partidas?", no topo do Editar do Perfil (e do primeiro acesso): o único
  * lugar onde se escolhe o jogador deste aparelho. Abre a folha de escolher
  * jogador das partidas, só para escolher (sem favoritar nem cadastrar). As conquistas de partida e o
- * "Você ×" do Ranking usam esse jogador. Vale na hora, sem esperar o Salvar.
+ * "Você ×" do Ranking usam esse jogador. Vale na hora, sem esperar o Salvar, e
+ * `aoEscolher` recebe o jogador escolhido (ou `null`, ao voltar para Ninguém).
  */
-export default function EscolherEu() {
+export default function EscolherEu({ aoEscolher }: { aoEscolher?: (jogador: Jogador | null) => void }) {
   const { t } = useI18n()
   const { jogadores } = useJogadores()
   const { euId, definirEu } = useEu()
@@ -35,8 +36,10 @@ export default function EscolherEu() {
           textoVazio={t('profile.badges.me.empty')}
           // Você já vem primeiro, com o selo "Você": tocar de novo volta para "Ninguém".
           aoEscolher={(jogador) => {
-            definirEu(jogador.id === euId ? null : jogador.id)
+            const novo = jogador.id === euId ? null : jogador
+            definirEu(novo?.id ?? null)
             setAberto(false)
+            aoEscolher?.(novo)
           }}
           aoFechar={() => setAberto(false)}
         />

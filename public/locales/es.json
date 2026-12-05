@@ -13,7 +13,7 @@
   "profile": {
     "defaultName": "Jugador",
     "nameQuestion": "¿Cómo quieres que te llamemos?",
-    "nameHelp": "El nombre queda solo en este dispositivo. Puedes cambiarlo después con el lápiz.",
+    "nameHelp": "Queda solo en este dispositivo. Si ya juegas partidas en la app, elige tu jugador para usar sus datos. Puedes cambiarlo después en Editar.",
     "nameLabel": "Tu nombre",
     "editName": "Editar perfil",
     "start": "Empezar",

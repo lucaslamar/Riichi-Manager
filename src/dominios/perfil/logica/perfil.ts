@@ -89,6 +89,14 @@ export function definirIdentidade(perfil: PerfilJogador, dados: IdentidadePerfil
   return { ...novo, ...(apelido && { apelido }), ...(clube && { clube }), ...(contas && { contas }) }
 }
 
+/**
+ * O Perfil já tem o nome, o apelido, o clube e os nicks do jogador, do jeito que
+ * ficam salvos (limpos). Serve para não gravar nem copiar à toa.
+ */
+export function mesmaIdentidade(perfil: PerfilJogador, jogador: IdentidadePerfil): boolean {
+  return JSON.stringify(definirIdentidade(perfil, perfil)) === JSON.stringify(definirIdentidade(perfil, jogador))
+}
+
 /** A foto do Perfil (`null` volta para a inicial do nome). */
 export function definirAvatar(perfil: PerfilJogador, avatar: string | null): PerfilJogador {
   const novo = { ...perfil }

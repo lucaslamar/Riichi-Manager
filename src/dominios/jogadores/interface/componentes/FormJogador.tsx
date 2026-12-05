@@ -20,15 +20,26 @@ interface PropsFormJogador {
   aoCancelar: () => void
   /** O Perfil aceita nome vazio (fica o nome padrão) e mais curto. */
   nomeOpcional?: { tamanhoMaximo: number; padrao: string }
-  /** Campo extra logo depois do Clube (no Perfil, o "Quem é você nas partidas?"). */
-  depoisDoClube?: ReactNode
+  /** Campo extra antes do Nome (no Perfil, o "Quem é você nas partidas?", que preenche o resto). */
+  antesDoNome?: ReactNode
+  /** No primeiro acesso ao Perfil: "Depois" e "Começar". */
+  rotuloCancelar?: string
+  rotuloSalvar?: string
 }
 
 /**
  * Nome, apelido, clube e os nicks nos sites, usado ao criar e ao editar um
  * jogador e no Perfil. Quem chama decide o que fazer ao salvar.
  */
-export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpcional, depoisDoClube }: PropsFormJogador) {
+export default function FormJogador({
+  inicial,
+  aoSalvar,
+  aoCancelar,
+  nomeOpcional,
+  antesDoNome,
+  rotuloCancelar,
+  rotuloSalvar,
+}: PropsFormJogador) {
   const { t } = useI18n()
   const { jogadores } = useJogadores()
   const id = useId()
@@ -64,6 +75,7 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
 
   return (
     <form className="form-jogador" onSubmit={enviar} noValidate>
+      {antesDoNome}
       <label className="campo-jogador" htmlFor={`${id}-nome`}>
         {t('players.name')}
       </label>
@@ -129,7 +141,6 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
           ))}
         </ul>
       )}
-      {depoisDoClube}
 
       {/* Sempre aberto, separado por uma divisória (pedido do usuário em 03/12/2026: sem seta de abrir). */}
       <section className="contas-jogador" aria-labelledby={`${id}-contas`}>
@@ -160,10 +171,10 @@ export default function FormJogador({ inicial, aoSalvar, aoCancelar, nomeOpciona
 
       <div className="acoes-form-jogador">
         <button type="button" className="btn-contorno" onClick={aoCancelar}>
-          {t('actions.cancel')}
+          {rotuloCancelar ?? t('actions.cancel')}
         </button>
         <button type="submit" className="btn-primario">
-          {t('players.save')}
+          {rotuloSalvar ?? t('players.save')}
         </button>
       </div>
     </form>

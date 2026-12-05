@@ -1,23 +1,22 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
-import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
-import FormJogador from '@/dominios/jogadores/interface/componentes/FormJogador'
+import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
+import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import ListaContas from '@/dominios/jogadores/interface/componentes/ListaContas'
 import { contasPreenchidas } from '@/dominios/jogadores/logica/contasOnline'
 import { avatarDoId } from '../logica/avatares'
-import { inicialDoNome, TAMANHO_MAXIMO_NOME } from '../logica/perfil'
-import { lerPerfil, salvarIdentidade } from '../persistencia/perfilLocal'
+import { inicialDoNome, mesmaIdentidade } from '../logica/perfil'
+import { lerPerfil, unirAoJogador } from '../persistencia/perfilLocal'
 import AvatarPerfil from './AvatarPerfil'
 import BotoesProgresso, { type AvisoProgresso } from './BotoesProgresso'
-import EscolherEu from './EscolherEu'
 import ListaConquistas from './ListaConquistas'
 import ModalAvatar from './ModalAvatar'
-import ModalNomePerfil from './ModalNomePerfil'
+import ModalEditarPerfil from './ModalEditarPerfil'
 import { nomeDoRank } from './nomeRank'
 import { usePerfil } from './usePerfil'
 import './pagina-perfil.css'
@@ -31,7 +30,7 @@ export default function PaginaPerfil() {
   const { t, numero } = useI18n()
   const { modo } = useModoJogo()
   const perfil = usePerfil()
-  // Primeiro acesso ao Perfil: pergunta o nome. Depois, só pelo lápis.
+  // Primeiro acesso ao Perfil: abre o Editar inteiro. Depois, só pelo botão Editar.
   const [nomeAberto, setNomeAberto] = useState<'primeiraVez' | 'editar' | null>(() =>
     lerPerfil()?.nomePerguntado === false ? 'primeiraVez' : null,
   )
@@ -39,6 +38,16 @@ export default function PaginaPerfil() {
   const [aviso, setAviso] = useState<AvisoProgresso | null>(null)
   const idResumo = useId()
   const idContas = useId()
+  const { jogadores } = useJogadores()
+  const { euId } = useEu()
+  const eu = jogadores.find((jogador) => jogador.id === euId)
+
+  // Com "Quem é você nas partidas?" escolhido, o Perfil usa os dados do jogador, mesmo os
+  // mudados em Jogadores. Quem já tinha os dois diferentes ganha antes uma cópia do Perfil.
+  useEffect(() => {
+    const atual = lerPerfil()
+    if (eu && atual && !mesmaIdentidade(atual, eu)) unirAoJogador(eu)
+  }, [eu])
 
   const nome = perfil?.nome || t('profile.defaultName')
   // Com apelido, ele é o título e o nome vai para a linha de baixo, com o clube.
@@ -144,26 +153,8 @@ export default function PaginaPerfil() {
 
       <ListaConquistas ganhas={perfil?.conquistas ?? []} />
 
-      {nomeAberto === 'primeiraVez' && <ModalNomePerfil aoFechar={() => setNomeAberto(null)} />}
-      {nomeAberto === 'editar' && (
-        <Modal
-          titulo={t('profile.editName')}
-          aoFechar={() => setNomeAberto(null)}
-          rotuloFechar={t('actions.close')}
-          tamanho="pequena"
-        >
-          <FormJogador
-            inicial={perfil ?? undefined}
-            nomeOpcional={{ tamanhoMaximo: TAMANHO_MAXIMO_NOME, padrao: t('profile.defaultName') }}
-            depoisDoClube={<EscolherEu />}
-            aoSalvar={(dados) => {
-              salvarIdentidade(dados)
-              setNomeAberto(null)
-              return { ok: true }
-            }}
-            aoCancelar={() => setNomeAberto(null)}
-          />
-        </Modal>
+      {nomeAberto && (
+        <ModalEditarPerfil primeiraVez={nomeAberto === 'primeiraVez'} aoFechar={() => setNomeAberto(null)} />
       )}
       {avatarAberto && (
         <ModalAvatar
