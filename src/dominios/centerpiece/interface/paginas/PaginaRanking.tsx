@@ -118,100 +118,120 @@ export default function PaginaRanking({
         }
       />
 
-      {/* Filtros discretos: o botão e os chips do que está ativo, numa linha só. */}
-      <div className="rkf-barra">
-        {/* À esquerda, as ações de cadastro: registrar partida e jogadores. */}
-        {aoRegistrarPartida && (
-          <button
-            type="button"
-            className="rkf-icone"
-            aria-label={t('match.manual.title')}
-            title={t('match.manual.title')}
-            onClick={aoRegistrarPartida}
-          >
-            <i className="fas fa-clipboard-check" aria-hidden="true" />
-          </button>
-        )}
-        {aoAbrirJogadores && (
-          <button
-            type="button"
-            className="rkf-icone"
-            aria-label={t('players.title')}
-            title={t('players.title')}
-            onClick={aoAbrirJogadores}
-          >
-            <i className="fas fa-user-plus" aria-hidden="true" />
-          </button>
-        )}
-        <span className="rkf-espaco" aria-hidden="true" />
-        {/* À direita, os filtros e o importar/exportar. */}
-        <button
-          type="button"
-          className={`rkf-icone${ativos.length > 0 ? ' rkf-icone--ativo' : ''}`}
-          aria-label={t('match.ranking.filters.title')}
-          title={t('match.ranking.filters.title')}
-          aria-haspopup="dialog"
-          onClick={() => setFiltrosAbertos(true)}
-        >
-          <i className="fas fa-filter" aria-hidden="true" />
-          {ativos.length > 0 && <span className="rkf-contagem">{numero(ativos.length)}</span>}
-        </button>
-        {/* Atalhos: cada toque passa para a próxima opção; o chip ao lado mostra qual ficou. */}
-        <button
-          type="button"
-          className={`rkf-icone${filtros.periodo !== 'tudo' ? ' rkf-icone--ativo' : ''}`}
-          aria-label={`${t('match.ranking.period')}: ${t(`match.ranking.periods.${filtros.periodo}`)}`}
-          title={`${t('match.ranking.period')}: ${t(`match.ranking.periods.${filtros.periodo}`)}`}
-          onClick={() => setFiltros({ ...filtros, periodo: proximo(PERIODOS_RAPIDOS, filtros.periodo) })}
-        >
-          <i className="fas fa-calendar-days" aria-hidden="true" />
-        </button>
-        {/* O MCR não tem hanchan nem leste: a duração só existe no Riichi. */}
-        {!isChines && (
-          <button
-            type="button"
-            className={`rkf-icone${filtros.duracao !== 'todas' ? ' rkf-icone--ativo' : ''}`}
-            aria-label={`${t('match.ranking.filters.duration')}: ${t(`match.ranking.filters.durations.${filtros.duracao}`)}`}
-            title={`${t('match.ranking.filters.duration')}: ${t(`match.ranking.filters.durations.${filtros.duracao}`)}`}
-            onClick={() => setFiltros({ ...filtros, duracao: proximo(DURACOES_RAPIDAS, filtros.duracao) })}
-          >
-            <i className="fas fa-stopwatch" aria-hidden="true" />
-          </button>
-        )}
-        <span className="rkf-separador" aria-hidden="true" />
-        <button
-          type="button"
-          className="rkf-icone"
-          aria-label={t('backup.title')}
-          title={t('backup.title')}
-          aria-haspopup="dialog"
-          onClick={() => setBackupAberto(true)}
-        >
-          <i className="fas fa-file-export" aria-hidden="true" />
-        </button>
-      </div>
-      {/* Filtros ativos numa linha própria, abaixo dos ícones, para não disputar com eles. */}
-      {ativos.length > 0 && (
-        <div className="rkf-chips">
-          {ativos.map((ativo) => (
+      {/* Ações, filtros e a sua posição acompanham a rolagem, logo abaixo do cabeçalho. */}
+      <div className="rkf-topo">
+        {/* Filtros discretos: o botão e os chips do que está ativo, numa linha só. */}
+        <div className="rkf-barra">
+          {/* À esquerda, as ações de cadastro: registrar partida e jogadores. */}
+          {aoRegistrarPartida && (
             <button
-              key={ativo}
               type="button"
-              className="rkf-chip"
-              aria-label={t('match.ranking.filters.remove', { filter: textoDoChip(ativo) })}
-              onClick={() => setFiltros(semFiltro(ativo))}
+              className="rkf-icone"
+              aria-label={t('match.manual.title')}
+              title={t('match.manual.title')}
+              onClick={aoRegistrarPartida}
             >
-              {textoDoChip(ativo)}
-              <i className="fas fa-xmark" aria-hidden="true" />
-            </button>
-          ))}
-          {ativos.length > 1 && (
-            <button type="button" className="rkf-limpar" onClick={() => setFiltros(FILTROS_PADRAO)}>
-              {t('match.ranking.filters.clear')}
+              <i className="fas fa-clipboard-check" aria-hidden="true" />
             </button>
           )}
+          {aoAbrirJogadores && (
+            <button
+              type="button"
+              className="rkf-icone"
+              aria-label={t('players.title')}
+              title={t('players.title')}
+              onClick={aoAbrirJogadores}
+            >
+              <i className="fas fa-user-plus" aria-hidden="true" />
+            </button>
+          )}
+          <span className="rkf-espaco" aria-hidden="true" />
+          {/* À direita, os filtros e o importar/exportar. */}
+          <button
+            type="button"
+            className={`rkf-icone${ativos.length > 0 ? ' rkf-icone--ativo' : ''}`}
+            aria-label={t('match.ranking.filters.title')}
+            title={t('match.ranking.filters.title')}
+            aria-haspopup="dialog"
+            onClick={() => setFiltrosAbertos(true)}
+          >
+            <i className="fas fa-filter" aria-hidden="true" />
+            {ativos.length > 0 && <span className="rkf-contagem">{numero(ativos.length)}</span>}
+          </button>
+          {/* Atalhos: cada toque passa para a próxima opção; o chip ao lado mostra qual ficou. */}
+          <button
+            type="button"
+            className={`rkf-icone${filtros.periodo !== 'tudo' ? ' rkf-icone--ativo' : ''}`}
+            aria-label={`${t('match.ranking.period')}: ${t(`match.ranking.periods.${filtros.periodo}`)}`}
+            title={`${t('match.ranking.period')}: ${t(`match.ranking.periods.${filtros.periodo}`)}`}
+            onClick={() => setFiltros({ ...filtros, periodo: proximo(PERIODOS_RAPIDOS, filtros.periodo) })}
+          >
+            <i className="fas fa-calendar-days" aria-hidden="true" />
+          </button>
+          {/* O MCR não tem hanchan nem leste: a duração só existe no Riichi. */}
+          {!isChines && (
+            <button
+              type="button"
+              className={`rkf-icone${filtros.duracao !== 'todas' ? ' rkf-icone--ativo' : ''}`}
+              aria-label={`${t('match.ranking.filters.duration')}: ${t(`match.ranking.filters.durations.${filtros.duracao}`)}`}
+              title={`${t('match.ranking.filters.duration')}: ${t(`match.ranking.filters.durations.${filtros.duracao}`)}`}
+              onClick={() => setFiltros({ ...filtros, duracao: proximo(DURACOES_RAPIDAS, filtros.duracao) })}
+            >
+              <i className="fas fa-stopwatch" aria-hidden="true" />
+            </button>
+          )}
+          <span className="rkf-separador" aria-hidden="true" />
+          <button
+            type="button"
+            className="rkf-icone"
+            aria-label={t('backup.title')}
+            title={t('backup.title')}
+            aria-haspopup="dialog"
+            onClick={() => setBackupAberto(true)}
+          >
+            <i className="fas fa-file-export" aria-hidden="true" />
+          </button>
         </div>
-      )}
+        {/* Filtros ativos numa linha própria, abaixo dos ícones, para não disputar com eles. */}
+        {ativos.length > 0 && (
+          <div className="rkf-chips">
+            {ativos.map((ativo) => (
+              <button
+                key={ativo}
+                type="button"
+                className="rkf-chip"
+                aria-label={t('match.ranking.filters.remove', { filter: textoDoChip(ativo) })}
+                onClick={() => setFiltros(semFiltro(ativo))}
+              >
+                {textoDoChip(ativo)}
+                <i className="fas fa-xmark" aria-hidden="true" />
+              </button>
+            ))}
+            {ativos.length > 1 && (
+              <button type="button" className="rkf-limpar" onClick={() => setFiltros(FILTROS_PADRAO)}>
+                {t('match.ranking.filters.clear')}
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* "Este sou eu": sua posição sempre à vista, mesmo longe do topo. */}
+        {indiceEu >= 0 && (
+          <button
+            type="button"
+            className="rkf-voce"
+            onClick={() => aoAbrirJogador?.(linhas[indiceEu].jogadorId)}
+            disabled={!aoAbrirJogador}
+          >
+            <i className="fas fa-user-check" aria-hidden="true" />
+            <span>{t('players.me')}</span>
+            <strong>{t('match.result.place', { place: posicoes[indiceEu] })}</strong>
+            <strong className={linhas[indiceEu].pontuacaoTotal < 0 ? 'ptd-negativo' : 'ptd-positivo'}>
+              {comSinal(linhas[indiceEu].pontuacaoTotal)}
+            </strong>
+          </button>
+        )}
+      </div>
 
       {filtros.jogadorId && confrontos && (
         <BlocoConfrontos
@@ -220,23 +240,6 @@ export default function PaginaRanking({
           aoEscolher={(jogadorId) => setFiltros({ ...filtros, jogadorId })}
           aoAnalisar={aoAbrirJogador}
         />
-      )}
-
-      {/* "Este sou eu": sua posição sempre à vista, mesmo longe do topo. */}
-      {indiceEu >= 0 && (
-        <button
-          type="button"
-          className="rkf-voce"
-          onClick={() => aoAbrirJogador?.(linhas[indiceEu].jogadorId)}
-          disabled={!aoAbrirJogador}
-        >
-          <i className="fas fa-user-check" aria-hidden="true" />
-          <span>{t('players.me')}</span>
-          <strong>{t('match.result.place', { place: posicoes[indiceEu] })}</strong>
-          <strong className={linhas[indiceEu].pontuacaoTotal < 0 ? 'ptd-negativo' : 'ptd-positivo'}>
-            {comSinal(linhas[indiceEu].pontuacaoTotal)}
-          </strong>
-        </button>
       )}
 
       {linhas.length === 0 ? (

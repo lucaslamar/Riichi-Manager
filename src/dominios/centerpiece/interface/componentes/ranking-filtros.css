@@ -109,6 +109,39 @@
   cursor: pointer;
 }
 
+/* Ações, filtros e "Você" presos logo abaixo do cabeçalho enquanto a lista rola (pedido do usuário em 05/12/2026), como a barra de Jogadores. */
+.rkf-topo {
+  position: sticky;
+  top: 47px;
+  z-index: 5;
+  margin-inline: -4px;
+  padding: 6px 4px 0;
+  background: var(--fundo);
+}
+
+/* O main rola de lado por padrão, e isso prenderia o sticky nele. */
+.conteudo-principal:has(.rkf-topo) {
+  overflow: clip visible;
+}
+
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) {
+  .rkf-topo {
+    top: 67px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  .rkf-topo {
+    top: 37px;
+  }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .rkf-topo {
+    top: 0;
+  }
+}
+
 /* Linha discreta acima da lista: botão Filtros e chips dos ativos. */
 .rkf-barra {
   display: flex;

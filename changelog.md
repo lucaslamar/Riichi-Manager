@@ -4,6 +4,7 @@
 
 ### Alterado
 
+- **Ranking**: a barra de ícones do topo e a linha "Você" agora acompanham a rolagem e ficam sempre à vista, logo abaixo do título.
 - **Barra inferior e menu Mais**: as Configurações e o Sorteador de Ventos saíram da barra e do deslize entre telas. As Configurações continuam na engrenagem de cada tela e no Mais. No Mais, o Sorteador de Ventos agora fica dentro do Centerpiece, e a seta dele volta para o Centerpiece.
 
 ### Adicionado
