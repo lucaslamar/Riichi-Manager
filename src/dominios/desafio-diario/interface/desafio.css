@@ -133,3 +133,120 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ─── Compartilhar e histórico ──────────────────────────────────────────── */
+.desafio-compartilhar {
+  display: grid;
+  gap: 4px;
+}
+
+.desafio-compartilhar-aviso {
+  min-height: 1.25em;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.desafio-secao-historico {
+  display: grid;
+  gap: 12px;
+}
+
+.desafio-secao-historico h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.desafio-historico {
+  display: grid;
+  gap: 16px;
+}
+
+.desafio-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.desafio-numeros > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.desafio-numeros dt {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+.desafio-numeros dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calendário: uma coluna por semana, de segunda a domingo. */
+.desafio-calendario {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.desafio-calendario-semana {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.desafio-calendario-dia {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--superficie);
+  border: 1px solid var(--linha-divisoria);
+}
+
+.desafio-calendario-dia.nivel-1 {
+  border: 2px dashed var(--primario);
+}
+
+.desafio-calendario-dia.nivel-2 {
+  background: color-mix(in srgb, var(--primario) 30%, transparent);
+}
+
+.desafio-calendario-dia.nivel-3 {
+  background: color-mix(in srgb, var(--primario) 55%, transparent);
+}
+
+.desafio-calendario-dia.nivel-4 {
+  background: color-mix(in srgb, var(--primario) 80%, transparent);
+}
+
+.desafio-calendario-dia.nivel-5 {
+  background: var(--primario);
+}
+
+.desafio-calendario-dia.hoje {
+  outline: 2px solid var(--texto-principal);
+  outline-offset: 1px;
+}
+
+.desafio-calendario-legenda {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+}
+
+.desafio-calendario-legenda .desafio-calendario-dia {
+  width: 12px;
+  height: 12px;
+}

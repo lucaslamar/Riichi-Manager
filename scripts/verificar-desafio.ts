@@ -35,6 +35,12 @@ import {
 import { interpretarHistorico } from '../src/dominios/desafio-diario/logica/historico'
 import { perguntaDoDesafio } from '../src/dominios/desafio-diario/logica/pergunta'
 import {
+  calendarioDoHistorico,
+  nivelDoDia,
+  resumoDoHistorico,
+  textoDeCompartilhar,
+} from '../src/dominios/desafio-diario/logica/resumo'
+import {
   COMPOSICAO,
   desafiosDaReserva,
   dificuldadeDoDia,
@@ -353,6 +359,64 @@ caso('histórico salvo: lê o que é válido e ignora o resto', () => {
   assert.deepEqual(Object.keys(lido), ['2026-12-03'])
   assert.equal(lido['2026-12-03'].respostas.length, 1)
   assert.deepEqual(interpretarHistorico(null), {})
+})
+
+caso('histórico: dias, médias, melhores e sequências (a atual vale até ontem)', () => {
+  const historico: HistoricoDesafio = {
+    '2026-12-01': feito(6, 300_000),
+    '2026-12-02': feito(8, 200_000),
+    '2026-12-03': feito(10, 400_000),
+    '2026-12-05': feito(7, 100_000),
+    '2026-12-06': feito(9, 500_000),
+    '2026-12-07': { ...feito(3), concluido: false },
+  }
+  const resumo = resumoDoHistorico(historico, '2026-12-07')
+  assert.equal(resumo.dias, 5)
+  assert.equal(resumo.mediaPontos, 8)
+  assert.equal(resumo.melhorNota, 10)
+  assert.equal(resumo.melhorTempoMs, 100_000)
+  assert.equal(resumo.tempoMedioMs, 300_000)
+  assert.equal(resumo.melhorSequencia, 3)
+  assert.equal(resumo.sequenciaAtual, 2, 'hoje começado conta até ontem')
+  assert.equal(resumoDoHistorico(historico, '2026-12-09').sequenciaAtual, 0)
+  assert.deepEqual(resumoDoHistorico({}, '2026-12-07'), {
+    dias: 0,
+    mediaPontos: null,
+    melhorNota: null,
+    melhorTempoMs: null,
+    tempoMedioMs: null,
+    sequenciaAtual: 0,
+    melhorSequencia: 0,
+  })
+})
+
+caso('calendário: 12 semanas de segunda a domingo, a última termina hoje, nível pela nota', () => {
+  const historico: HistoricoDesafio = { '2026-12-02': feito(9), '2026-12-03': { ...feito(1), concluido: false } }
+  const colunas = calendarioDoHistorico(historico, '2026-12-03')
+  assert.equal(colunas.length, 12)
+  assert.equal(colunas[0][0].data, '2026-09-14', 'começa numa segunda')
+  assert.ok(colunas.slice(0, -1).every((semana) => semana.length === 7))
+  const ultima = colunas[colunas.length - 1]
+  assert.deepEqual(ultima.map(({ data }) => data), ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'])
+  assert.deepEqual(ultima.map(({ nivel }) => nivel), [0, 0, 5, 1])
+  assert.equal(nivelDoDia(feito(2)), 2)
+  assert.equal(nivelDoDia(feito(5)), 3)
+  assert.equal(nivelDoDia(feito(7.5)), 4)
+})
+
+caso('texto de compartilhar: título, nota e tempo, e um quadrado por desafio', () => {
+  const registro = {
+    ...feito(1.5, 222_000),
+    respostas: [
+      { id: 'a', resposta: 1, resultado: 'certa' as const },
+      { id: 'b', resposta: 1, resultado: 'aceitavel' as const },
+      { id: 'c', resposta: 1, resultado: 'errada' as const },
+    ],
+  }
+  assert.equal(
+    textoDeCompartilhar('Riichi Manager · Desafio 01/12/2026', '1,5 / 3', '3:42', registro),
+    ['Riichi Manager · Desafio 01/12/2026', '1,5 / 3 · 3:42', '🟩🟨🟥'].join('\n'),
+  )
 })
 
 let falhas = 0

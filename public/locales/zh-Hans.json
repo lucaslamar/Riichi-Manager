@@ -4582,6 +4582,27 @@
       "descarte": "打牌",
       "yaku": "役",
       "pontuacao": "点数"
+    },
+    "share": {
+      "button": "分享结果",
+      "title": "Riichi Manager · 每日挑战 {{date}}",
+      "copied": "结果已复制,粘贴到任意位置即可。",
+      "failed": "无法分享或复制结果。"
+    },
+    "history": {
+      "title": "你的记录",
+      "statsTitle": "每日挑战",
+      "days": "已玩天数",
+      "streak": "当前连续天数",
+      "bestStreak": "最长连续天数",
+      "averageScore": "平均得分",
+      "bestScore": "最高得分",
+      "bestTime": "最快用时",
+      "averageTime": "平均用时",
+      "calendar": "最近 {{n}} 周的日历,已完成 {{days}} 个挑战",
+      "cell": "{{date}}:{{total}} 中 {{score}}",
+      "less": "少",
+      "more": "多"
     }
   }
 }

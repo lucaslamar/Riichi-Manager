@@ -4626,6 +4626,27 @@
       "descarte": "Descarte",
       "yaku": "Yaku",
       "pontuacao": "Pontuação"
+    },
+    "share": {
+      "button": "Compartilhar resultado",
+      "title": "Riichi Manager · Desafio {{date}}",
+      "copied": "Resultado copiado. É só colar onde quiser.",
+      "failed": "Não deu para compartilhar nem copiar o resultado."
+    },
+    "history": {
+      "title": "Seu histórico",
+      "statsTitle": "Desafio do dia",
+      "days": "Dias jogados",
+      "streak": "Dias seguidos agora",
+      "bestStreak": "Recorde de dias seguidos",
+      "averageScore": "Nota média",
+      "bestScore": "Melhor nota",
+      "bestTime": "Melhor tempo",
+      "averageTime": "Tempo médio",
+      "calendar": "Calendário das últimas {{n}} semanas, com {{days}} desafios terminados",
+      "cell": "{{date}}: {{score}} de {{total}}",
+      "less": "Menos",
+      "more": "Mais"
     }
   }
 }

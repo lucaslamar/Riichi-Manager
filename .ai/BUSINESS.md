@@ -309,6 +309,9 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - A lista de Yaku e as 4 opções de pagamento são sorteadas com a id do desafio, iguais para todo mundo.
 - XP (Goal 5): 5 × dificuldade por acerto, 2 × dificuldade pelo meio ponto (descarte aceitável ou pontuação pela metade), +50 com 10/10, +20 terminando em menos de 5 minutos com 8 ou mais pontos, e +10 por dia seguido de desafio, até +70 (o bônus da sequência entra ao terminar o dia). Cada acerto é um evento com a data e a id do desafio, e conta uma vez só. Sem limite diário. A dificuldade é a do banco (a rampa da semana).
 - A sequência conta os dias terminados seguidos até hoje.
+- Compartilhar (passo 22): no resultado da tentativa oficial, "Compartilhar resultado" abre a folha do sistema (Web Share) com o texto da spec: "Riichi Manager · Desafio 05/12/2026", a nota com o tempo e um quadrado por desafio (🟩 certo, 🟨 meio ponto, 🟥 errado). Sem a folha, copia o texto e avisa. O treino do dia não compartilha.
+- Histórico pessoal (passo 22): no fim do resultado, "Seu histórico" mostra dias jogados (terminados), dias seguidos agora, recorde de dias seguidos, nota média, melhor nota, melhor tempo e tempo médio, e o calendário das últimas 12 semanas, de segunda a domingo, com a cor pela nota (até 25%, 50%, 75% e acima) e borda tracejada no dia começado e não terminado. Os dias seguidos de agora contam até hoje, ou até ontem enquanto hoje não terminou.
+- Estatísticas (Goal 6, passo 22): o mesmo histórico aparece como cartão "Desafio do dia" na tela do jogador do Ranking, só no jogador marcado como Você (o desafio é deste aparelho) e só com algum dia jogado. A taxa de acerto por modo do Treino fica para quando houver os contadores do Treino.
 
 ## Conquistas e arquivo de progresso (spec gamificacao.md Goal 6 e "Storage", 8.6.0)
 

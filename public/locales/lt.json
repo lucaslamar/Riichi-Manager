@@ -4726,6 +4726,27 @@
       "descarte": "Išmetimas",
       "yaku": "Yaku",
       "pontuacao": "Taškai"
+    },
+    "share": {
+      "button": "Dalytis rezultatu",
+      "title": "Riichi Manager · Dienos iššūkis {{date}}",
+      "copied": "Rezultatas nukopijuotas. Įklijuokite kur norite.",
+      "failed": "Nepavyko pasidalyti ar nukopijuoti rezultato."
+    },
+    "history": {
+      "title": "Jūsų istorija",
+      "statsTitle": "Dienos iššūkis",
+      "days": "Žaistos dienos",
+      "streak": "Dabartinė serija (dienos)",
+      "bestStreak": "Ilgiausia serija (dienos)",
+      "averageScore": "Vidutinis rezultatas",
+      "bestScore": "Geriausias rezultatas",
+      "bestTime": "Geriausias laikas",
+      "averageTime": "Vidutinis laikas",
+      "calendar": "Paskutinių {{n}} savaičių kalendorius, baigta iššūkių: {{days}}",
+      "cell": "{{date}}: {{score}} iš {{total}}",
+      "less": "Mažiau",
+      "more": "Daugiau"
     }
   }
 }

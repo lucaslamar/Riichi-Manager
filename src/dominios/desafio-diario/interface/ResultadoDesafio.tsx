@@ -1,7 +1,9 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { tempoCurto } from '../logica/desafio'
 import type { Desafio, RegistroDia } from '../logica/tipos'
+import { BotaoCompartilharDia } from './BotaoCompartilharDia'
+import { PainelHistorico } from './PainelHistorico'
 
 const ICONE = {
   certa: 'fa-circle-check',
@@ -10,21 +12,22 @@ const ICONE = {
 }
 
 /**
- * Fim do dia: pontos, tempo e uma linha por desafio (com ícone além da cor).
- * Embaixo, jogar de novo como treino (sem XP) e voltar ao Perfil.
+ * Fim do dia: pontos, tempo e uma linha por desafio (com ícone além da cor), o
+ * compartilhar (só na tentativa oficial), jogar de novo como treino (sem XP),
+ * voltar ao Perfil e o histórico pessoal.
  */
 export function ResultadoDesafio({
+  data,
   desafios,
   registro,
   emTreino,
-  acoes,
   aoJogarDeNovo,
   aoSair,
 }: {
+  data: string
   desafios: Desafio[]
   registro: RegistroDia
   emTreino: boolean
-  acoes?: ReactNode
   aoJogarDeNovo: () => void
   aoSair: () => void
 }) {
@@ -64,7 +67,7 @@ export function ResultadoDesafio({
           )
         })}
       </ol>
-      {acoes}
+      {!emTreino && <BotaoCompartilharDia data={data} registro={registro} total={desafios.length} />}
       <div className="desafio-resultado-botoes">
         <button type="button" className="treino-botao-principal" onClick={aoSair}>
           {t('daily.result.back')}
@@ -73,6 +76,10 @@ export function ResultadoDesafio({
           <i className="fas fa-rotate-right" aria-hidden="true" /> {t('daily.result.again')}
         </button>
       </div>
+      <section className="desafio-secao-historico" aria-labelledby="desafio-historico-titulo">
+        <h3 id="desafio-historico-titulo">{t('daily.history.title')}</h3>
+        <PainelHistorico hoje={data} />
+      </section>
     </section>
   )
 }

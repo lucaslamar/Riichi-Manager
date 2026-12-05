@@ -26,6 +26,8 @@ import MapaConfrontos from '../componentes/analise/MapaConfrontos'
 import { corDoSaldo } from '../componentes/analise/formatacao'
 import FolhaConfronto from '../componentes/analise/FolhaConfronto'
 import EstatisticasJogador from '@/dominios/estatisticas/interface/EstatisticasJogador'
+import { SecaoDesafioEstatisticas } from '@/dominios/desafio-diario/interface/SecaoDesafioEstatisticas'
+import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import {
   CardGrafico,
   GraficoBarras,
@@ -59,6 +61,7 @@ export default function PaginaJogador({
 }) {
   const { t, numero, idioma } = useI18n()
   const { jogadores, editar, favoritar } = useJogadores()
+  const { euId } = useEu()
   const [editando, setEditando] = useState(false)
   const jogador = jogadores.find((item) => item.id === jogadorId)
   // As partidas do modo: no Chinês, os placares MCR, como no Ranking.
@@ -191,6 +194,9 @@ export default function PaginaJogador({
           aoMarcarEu={aoAbrirPerfil}
         />
       </section>
+
+      {/* O Desafio do dia é deste aparelho: aparece só no jogador marcado como Você. */}
+      {jogadorId === euId && <SecaoDesafioEstatisticas />}
 
       <section className="anl-card">
         <header className="anl-card-topo">

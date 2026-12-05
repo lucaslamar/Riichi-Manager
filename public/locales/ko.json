@@ -4582,6 +4582,27 @@
       "descarte": "타패",
       "yaku": "역",
       "pontuacao": "점수"
+    },
+    "share": {
+      "button": "결과 공유",
+      "title": "Riichi Manager · 오늘의 도전 {{date}}",
+      "copied": "결과를 복사했어요. 원하는 곳에 붙여 넣으세요.",
+      "failed": "결과를 공유하거나 복사하지 못했어요."
+    },
+    "history": {
+      "title": "나의 기록",
+      "statsTitle": "오늘의 도전",
+      "days": "플레이한 날",
+      "streak": "현재 연속 일수",
+      "bestStreak": "최장 연속 일수",
+      "averageScore": "평균 점수",
+      "bestScore": "최고 점수",
+      "bestTime": "최고 기록",
+      "averageTime": "평균 시간",
+      "calendar": "최근 {{n}}주 달력, 완료한 도전 {{days}}개",
+      "cell": "{{date}}: {{total}} 중 {{score}}",
+      "less": "적음",
+      "more": "많음"
     }
   }
 }

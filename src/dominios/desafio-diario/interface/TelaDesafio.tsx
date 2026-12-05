@@ -178,6 +178,7 @@ export function TelaDesafio({ data, aoSair }: { data: string; aoSair: () => void
       <section className="ptd-inicio treino desafio">
         {titulo}
         <ResultadoDesafio
+          data={data}
           desafios={desafios}
           registro={registro}
           emTreino={dia.emTreino}
