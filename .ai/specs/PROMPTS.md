@@ -166,7 +166,7 @@ Spec: centro-treinamento.md → "Reconhecer yaku" and "Calcular pontos" rows of 
 Commit: "feat: adiciona treino de yaku e pontuacao".
 ```
 
-## 21 · Desafio do dia
+## ✅ 21 · Desafio do dia
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/desafio-do-dia.
 Spec: centro-treinamento.md → Goal 3 (except share/history), "Puzzle format", "Storage". Load only current month file, local date, 10 puzzles (Resolução + Batida) inside Perfil, timer, one official attempt, XP per Goal 5.
@@ -174,7 +174,7 @@ Test: TS engine matches every esperas/shanten/ukeire/descarte answer in all 60 f
 Commit: "feat: adiciona desafio do dia".
 ```
 
-## 22 · Histórico e compartilhar
+## ✅ 22 · Histórico e compartilhar
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/desafio-historico.
 Spec: centro-treinamento.md → Goal 3 (share text, history, heatmap, streaks) and Goal 6.
@@ -188,28 +188,28 @@ Spec: centro-treinamento.md → Goal 4. Link in URL hash, validation, friendly e
 Commit: "feat: adiciona desafio amigo por link".
 ```
 
-## 24 · Simulador: jogo
+## ✅ 24 · Simulador: jogo
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/simulador-base.
 Spec: simulador.md → Goals 1, 3, 4, 5, 6, 10. Random/MPSZ hand, play loop, 🟩🟨🟥 feedback with useful tiles, toolbar.
 Commit: "feat: adiciona simulador de eficiencia".
 ```
 
-## 25 · Simulador: shanten, resumo e seed
+## ✅ 25 · Simulador: shanten, resumo e seed
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/simulador-resumo.
 Spec: simulador.md → Goals 2, 7, 8, 9. Shanten question before starting (+ optional per turn), end summary, seed replay and link, XP.
 Commit: "feat: adiciona pergunta de shanten e resumo no simulador".
 ```
 
-## 26 · Mãos salvas
+## ✅ 26 · Mãos salvas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/maos-salvas.
 Spec: gamificacao.md → Goal 7 (saving + data model only). Only calculator change allowed: "Salvar mão" button in the result modal. Max 50, real/estudo, list and delete in Perfil.
 Commit: "feat: adiciona maos salvas".
 ```
 
-## 27 · Seu jogo
+## ✅ 27 · Seu jogo
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/seu-jogo.
 Spec: gamificacao.md → Goal 7 (statistics, XP, badges). "Seu jogo" in Perfil and Estatísticas, "Suas esperas", XP only for real games with 100/day cap, saved hands in export/import.
