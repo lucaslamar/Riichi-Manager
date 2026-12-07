@@ -363,6 +363,29 @@
       "edit": "编辑",
       "export": "导出",
       "import": "导入"
+    },
+    "savedHands": {
+      "save": "保存这手牌",
+      "saved": "已保存到个人资料",
+      "sheetTitle": "保存这手牌",
+      "type": "这手牌来自哪里？",
+      "real": "实战",
+      "study": "练习",
+      "typeHelp": "实战是你在真实牌桌上和的牌。练习是为了学习而组的牌。",
+      "note": "备注（可选）",
+      "notePlaceholder": "对手、牌桌、比赛…",
+      "almostFull": "你已保存 {{count}}/{{max}} 手牌。超过 {{max}} 后，每保存一手新牌就会删除最早的一手。",
+      "confirm": "保存",
+      "title": "已保存的牌",
+      "count": "{{count}}/{{max}}",
+      "empty": "在手牌计算器的结果页，点顶部的书签即可保存。",
+      "seeAll": "查看全部（{{count}}）",
+      "seeLess": "收起",
+      "points": "{{points}} 点",
+      "delete": "删除这手牌",
+      "deleteTitle": "删除这手牌？",
+      "deleteText": "这手牌会从已保存列表中删除，无法撤销。",
+      "deleteConfirm": "删除"
     }
   },
   "learnHub": {

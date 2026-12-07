@@ -7,6 +7,20 @@
  */
 import assert from 'node:assert/strict'
 import { AVATARES, avatarDoId, GRUPOS_AVATAR } from '../src/dominios/perfil/logica/avatares'
+import { maoDaCalculadora, resultadoDaBatida } from '../src/dominios/centro-treinamento/logica/batida'
+import type { Batida } from '../src/dominios/centro-treinamento/logica/tipos'
+import {
+  apagarMaoSalva,
+  guardarMaoSalva,
+  LIMITE_MAOS_SALVAS,
+  lerMaoSalva,
+  maoSalvaDoResultado,
+  maosDaMaisNova,
+  pedrasDaNotacao,
+  type MaoSalva,
+} from '../src/dominios/perfil/logica/maosSalvas'
+import { montarProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
+import { apagarMaoDoPerfil, salvarMaoNoPerfil } from '../src/dominios/perfil/persistencia/maosSalvasLocal'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import CartaTaro from '../src/dominios/perfil/interface/CartaTaro'
@@ -319,6 +333,93 @@ teste('donos recentes: o último escolhido primeiro, sem repetir, até 4', () =>
   let recentes: string[] = []
   for (const id of ['a', 'b', 'c', 'd', 'e', 'b']) recentes = comDonoRecente(recentes, id)
   assert.deepEqual(recentes, ['b', 'e', 'd', 'c'])
+})
+
+// ─── Mãos salvas (passo 26) ──────────────────────────────────────────────────
+
+function batidaDeTeste(mao: string, pedraVencedora: string, extra: Partial<Batida> = {}): Batida {
+  return {
+    mao,
+    pedraVencedora,
+    vitoria: 'ron',
+    ventoRodada: '1z',
+    ventoAssento: '2z',
+    riichi: true,
+    indicadorDora: '1z',
+    indicadorUra: null,
+    honba: 0,
+    ...extra,
+  }
+}
+
+function salvaDe(batida: Batida, tipo: 'real' | 'estudo' = 'real', id = 'm1') {
+  const mao = maoDaCalculadora(batida)
+  return maoSalvaDoResultado(mao, resultadoDaBatida(batida), { tipo, nota: '  mesa   do clube ' }, AGORA, id)
+}
+
+teste('mão salva: guarda o resultado da calculadora, com as doras fora dos Yaku', () => {
+  const salva = salvaDe(batidaDeTeste('234m456789p345s55p', '4m', { vitoria: 'tsumo', indicadorDora: '4p' }))
+  assert.equal(salva.pedras, '23m45678955p345s')
+  assert.equal(salva.pedraVencedora, '4m')
+  assert.equal(salva.vitoria, 'tsumo')
+  assert.equal(salva.ventoRodada, '1z')
+  assert.equal(salva.ventoAssento, '2z')
+  assert.equal(salva.riichi, true)
+  assert.equal(salva.dora, 3)
+  assert.equal(salva.espera, 'ryanmen')
+  assert.equal(salva.nota, 'mesa do clube')
+  assert.equal(salva.data, AGORA.toISOString())
+  assert.ok(salva.yaku.length > 0)
+  assert.ok(salva.yaku.every(({ nome }) => !['Dora', 'Uradora', 'Akadora'].includes(nome)))
+  assert.ok(salva.pontos > 0)
+})
+
+teste('mão salva: a espera vem da conta de fu (kanchan) ou da pedra (tanki no Chiitoitsu)', () => {
+  assert.equal(salvaDe(batidaDeTeste('123m456789p345s55p', '2m')).espera, 'kanchan')
+  assert.equal(salvaDe(batidaDeTeste('1133m5577p2299s11z', '1z')).espera, 'tanki')
+})
+
+teste('mão salva: patamar pelo han e fu', () => {
+  const salva = salvaDe(batidaDeTeste('234m456789p345s55p', '4m', { indicadorDora: '4p', indicadorUra: '4p' }))
+  assert.ok(salva.han >= 8 && salva.han < 11)
+  assert.equal(salva.limite, 'baiman')
+})
+
+teste('mãos salvas: no máximo 50, saindo a mais antiga, e apagar tira só a escolhida', () => {
+  const base = salvaDe(batidaDeTeste('234m456789p345s55p', '4m'))
+  let maos: MaoSalva[] = []
+  for (let i = 1; i <= LIMITE_MAOS_SALVAS + 2; i++) maos = guardarMaoSalva(maos, { ...base, id: `m${i}` })
+  assert.equal(maos.length, LIMITE_MAOS_SALVAS)
+  assert.equal(maos[0].id, 'm3')
+  assert.equal(maosDaMaisNova(maos)[0].id, `m${LIMITE_MAOS_SALVAS + 2}`)
+  assert.equal(apagarMaoSalva(maos, 'm10').length, LIMITE_MAOS_SALVAS - 1)
+})
+
+teste('mãos salvas: o perfil lê as válidas, descarta o resto e mantém tudo no arquivo de progresso', () => {
+  const salva = salvaDe(batidaDeTeste('234m456789p345s55p', '4m'), 'estudo')
+  const perfil = { ...criarPerfil('Ana', AGORA), maosSalvas: [salva] }
+  const lido = interpretarPerfil({ ...perfil, maosSalvas: [salva, { id: 'x' }, 3, { ...salva, tipo: 'outro' }] })
+  assert.deepEqual(lido?.maosSalvas, [salva])
+  const arquivo = montarProgresso(perfil, null, '8.10.0', AGORA)
+  const validado = validarProgresso(JSON.stringify(arquivo))
+  assert.ok(validado.ok)
+  if (validado.ok) assert.deepEqual(validado.progresso.perfil.maosSalvas, [salva])
+  assert.deepEqual(lerMaoSalva({ ...salva, melds: [{ tipo: 'pon', pedras: '555z' }, { tipo: 'x' }] })[0].melds, [
+    { tipo: 'pon', pedras: '555z' },
+  ])
+})
+
+teste('mãos salvas: notação em pedras', () => {
+  assert.deepEqual(pedrasDaNotacao('230m55z'), ['2m', '3m', '0m', '5z', '5z'])
+})
+
+teste('mãos salvas: salvar e apagar no aparelho', () => {
+  armazenamento()
+  const salva = salvaDe(batidaDeTeste('234m456789p345s55p', '4m'))
+  salvarMaoNoPerfil(salva)
+  assert.deepEqual(lerPerfil()?.maosSalvas, [salva])
+  apagarMaoDoPerfil(salva.id)
+  assert.deepEqual(lerPerfil()?.maosSalvas, [])
 })
 
 console.log(`Perfil: ${testes} testes ok.`)

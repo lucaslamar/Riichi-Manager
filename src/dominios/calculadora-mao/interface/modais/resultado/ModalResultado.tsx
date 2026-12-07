@@ -26,6 +26,7 @@ import type { ContextoCenterpieceMao } from '@/dominios/centerpiece/logica/tipos
 import type { ConfiguracaoCalculo } from '@/compartilhado/mahjong/pontuacao'
 import { resumirMaoRiichi } from '@/dominios/gamificacao/logica/partidasConquistas'
 import { useRegistrarDonoDaMao } from '@/dominios/perfil/interface/useRegistrarDonoDaMao'
+import BotaoSalvarMao from '@/dominios/perfil/interface/maos-salvas/BotaoSalvarMao'
 import './modal-resultado.css'
 
 interface PropsModalResultado {
@@ -158,6 +159,7 @@ export default function ModalResultado({
       acoes={
         <>
           {!alerta && <BotaoCompartilharMao dados={dadosDaHistoria} />}
+          {!alerta && <BotaoSalvarMao mao={mao} resultado={resultado} partidaReal={!!contextoCenterpiece} />}
           {/* Lápis: fecha o resultado e volta para a finalização (como o X ou o deslize). */}
           <button
             type="button"

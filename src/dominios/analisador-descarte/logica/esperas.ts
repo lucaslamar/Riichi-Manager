@@ -52,7 +52,7 @@ function formaDoGrupo(grupo: Grupo, pedra: number): FormaEspera | null {
 }
 
 /** Melhor forma com que a pedra completa a mão (já com ela, 14 pedras). */
-function formaDaPedra(completa: number[], pedra: number, melds: number): FormaEspera {
+export function formaDaPedra(completa: number[], pedra: number, melds: number): FormaEspera {
   const formas = new Set<FormaEspera>()
   for (const divisao of divisoesCompletas(completa)) {
     for (const grupo of divisao) {

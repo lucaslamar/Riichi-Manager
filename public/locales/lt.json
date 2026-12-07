@@ -363,6 +363,29 @@
       "edit": "Keisti",
       "export": "Eksportuoti",
       "import": "Importuoti"
+    },
+    "savedHands": {
+      "save": "Išsaugoti ranką",
+      "saved": "Ranka išsaugota profilyje",
+      "sheetTitle": "Išsaugoti ranką",
+      "type": "Iš kur ši ranka?",
+      "real": "Tikras žaidimas",
+      "study": "Mokymasis",
+      "typeHelp": "Tikro žaidimo ranka – ta, kurią laimėjote prie tikro stalo. Mokymosi ranka – sudaryta mokytis.",
+      "note": "Pastaba (nebūtina)",
+      "notePlaceholder": "Varžovai, stalas, turnyras…",
+      "almostFull": "Turite {{count}} iš {{max}} išsaugotų rankų. Viršijus {{max}}, kiekviena nauja ranka pašalina seniausią.",
+      "confirm": "Išsaugoti",
+      "title": "Išsaugotos rankos",
+      "count": "{{count}}/{{max}}",
+      "empty": "Išsaugokite ranką rankos skaičiuoklės rezultate, paspaudę žymą viršuje.",
+      "seeAll": "Rodyti visas ({{count}})",
+      "seeLess": "Rodyti mažiau",
+      "points": "{{points}} taškų",
+      "delete": "Ištrinti ranką",
+      "deleteTitle": "Ištrinti šią ranką?",
+      "deleteText": "Ranka dings iš išsaugotų rankų. Atšaukti negalima.",
+      "deleteConfirm": "Ištrinti"
     }
   },
   "learnHub": {

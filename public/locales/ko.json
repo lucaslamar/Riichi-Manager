@@ -363,6 +363,29 @@
       "edit": "편집",
       "export": "내보내기",
       "import": "가져오기"
+    },
+    "savedHands": {
+      "save": "패 저장",
+      "saved": "프로필에 저장했습니다",
+      "sheetTitle": "패 저장",
+      "type": "어디서 나온 패인가요?",
+      "real": "실전",
+      "study": "연습",
+      "typeHelp": "실전은 실제 탁에서 화료한 패입니다. 연습은 공부하려고 만든 패입니다.",
+      "note": "메모 (선택)",
+      "notePlaceholder": "상대, 탁, 대회…",
+      "almostFull": "저장한 패가 {{count}}/{{max}}개입니다. {{max}}개를 넘으면 새 패를 저장할 때마다 가장 오래된 패가 지워집니다.",
+      "confirm": "저장",
+      "title": "저장한 패",
+      "count": "{{count}}/{{max}}",
+      "empty": "패 계산기 결과 화면 위쪽의 북마크로 패를 저장할 수 있습니다.",
+      "seeAll": "모두 보기 ({{count}})",
+      "seeLess": "접기",
+      "points": "{{points}}점",
+      "delete": "패 삭제",
+      "deleteTitle": "이 패를 삭제할까요?",
+      "deleteText": "저장한 패 목록에서 사라집니다. 되돌릴 수 없습니다.",
+      "deleteConfirm": "삭제"
     }
   },
   "learnHub": {

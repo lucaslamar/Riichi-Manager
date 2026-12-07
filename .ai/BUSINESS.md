@@ -342,6 +342,18 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Mão "oficial": só ela dá XP e conta no Perfil. Deixa de ser oficial com "Mostrar dicas antes" ligado (desde o começo), ao jogar de novo a mesma mão e ao rever uma jogada. Fora da mão oficial, o resumo diz "Sem XP nesta mão: dicas ligadas, mão repetida ou jogada revista".
 - Perfil: o cartão Simulador (antes das Conquistas) mostra mãos jogadas, precisão média, melhor precisão, taxa de tenpai (mãos que terminaram em tenpai ou tsumo) e precisão de shanten. Some enquanto não há mão nem resposta. Os números ficam em `riichi-treino-v1` e vão junto no arquivo de progresso (exportar e importar). Arquivo sem esses números deixa os daqui como estão.
 
+## Mãos salvas (spec gamificacao.md Goal 7, salvar e modelo, passo 26)
+
+- O resultado da Calculadora de Mão do Riichi ganhou um marcador no cabeçalho, ao lado de Compartilhar: "Salvar mão". É a única mudança na calculadora. Só o Riichi (decisão do usuário em 07/12/2026): o modelo da spec é de han e fu, e o MCR ficou no ROADMAP.
+- Aparece em todo resultado válido, também na calculadora aberta por uma partida (decisão do usuário em 07/12/2026). Some no chombo e na mão sem Yaku.
+- Tocar abre a folha "Salvar mão" com "De onde é a mão?" (Partida real ou Estudo) e uma nota opcional (adversários, mesa, até 80 letras). Aberta por uma partida, a folha já vem em Partida real. Na calculadora solta, vem em Estudo. Depois de salvar, o marcador fica cheio, diz "Mão salva no Perfil" e não salva de novo até o próximo cálculo.
+- Guarda o resultado como foi mostrado, só para ler: a mão fechada sem a pedra da batida e as chamadas em MPSZ, a pedra da batida, ron ou tsumo, os ventos, Riichi, as doras (Dora, Ura-dora e Aka dora, fora da lista de Yaku), os Yaku com o han, han, fu, pontos (com o honba), o patamar (Mangan a Yakuman), a espera e a data.
+- Espera: a da conta de fu quando ela vale fu (kanchan, penchan, tanki). Senão, a melhor forma da pedra da batida, como no analisador (ryanmen antes de shanpon). Chiitoitsu é tanki. Batida numa chamada: pon e kan são shanpon, e o chi diz kanchan, penchan ou ryanmen pela posição.
+- Até 50 mãos por Perfil. Com 45 ou mais, a folha avisa quantas já são. Passando de 50, a mais antiga sai.
+- Perfil: o cartão "Mãos salvas" (depois do Simulador) mostra quantas são de 50 e as 5 mais novas, com "Ver todas". Cada mão tem as pedras (a da batida contornada, as chamadas à parte), o patamar com han e fu e os pontos, ron ou tsumo, Riichi, Partida real ou Estudo, a data, os Yaku e a nota. A lixeira pede confirmação e apaga só aquela mão. Sem mão salva, o cartão explica onde salvar.
+- As mãos salvas ficam no Perfil (`maosSalvas` de `riichi-perfil-v1`) e vão no arquivo de progresso com ele. Mão que não dá para ler, no aparelho ou num arquivo, fica de fora sem apagar as outras.
+- Neste passo, salvar não dá XP nem mexe nas conquistas. O XP, as estatísticas e as conquistas das mãos salvas ficam no passo 27.
+
 ## Conquistas e arquivo de progresso (spec gamificacao.md Goal 6 e "Storage", 8.6.0)
 
 - 126 conquistas no estilo dos troféus de Xbox e PlayStation (pedidos do usuário em 03/12/2026: começou com o número de um jogo de console e depois ficou mais ambicioso), com níveis Bronze (42), Prata (41), Ouro (42) e uma Platina. A Platina sai quando todas as outras estão ganhas, mas dos 57 Yaku locais (regras da casa que nem toda mesa liga) ela pede só um, qualquer um (decisão do usuário em 03/12/2026). Sem os Yaku locais, são 69: Bronze (26), Prata (22), Ouro (20) e a Platina.

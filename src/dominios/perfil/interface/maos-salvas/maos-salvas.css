@@ -1,0 +1,159 @@
+/* ─── Folha de salvar a mão (resultado da Calculadora) ─────────────────── */
+.maos-salvas-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.maos-salvas-acoes button {
+  min-height: 44px;
+}
+
+.mao-salva-campo {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 16px;
+  border: 0;
+  padding: 0;
+}
+
+.mao-salva-campo legend,
+.mao-salva-campo label:not(.seletor-variante__opcao) {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.mao-salva-campo input[type='text'] {
+  min-height: 44px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font: inherit;
+}
+
+.mao-salva-ajuda,
+.mao-salva-aviso {
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.mao-salva-aviso {
+  color: var(--texto-aviso);
+  font-weight: 700;
+}
+
+/* ─── Lista no Perfil ───────────────────────────────────────────────────── */
+.maos-salvas h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.maos-salvas h2 span {
+  margin-left: auto;
+  color: var(--texto-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.maos-salvas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mao-salva {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 12px 0;
+}
+
+.mao-salva:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.mao-salva-pedras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.mao-salva-pedras .tile-img {
+  width: 20px;
+  height: 27px;
+}
+
+.mao-salva-batida,
+.mao-salva-meld {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 6px;
+}
+
+.mao-salva-batida .tile-img {
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.mao-salva-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mao-salva-linha strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.mao-salva-apagar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texto-apoio);
+  cursor: pointer;
+}
+
+.mao-salva-apagar:hover,
+.mao-salva-apagar:focus-visible {
+  color: var(--texto-erro);
+}
+
+.mao-salva-detalhes,
+.mao-salva-nota {
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.mao-salva-nota {
+  font-style: italic;
+}
+
+.maos-salvas-mais {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.maos-salvas-perigo {
+  background: var(--texto-erro);
+  border-color: var(--texto-erro);
+}

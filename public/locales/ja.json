@@ -363,6 +363,29 @@
       "edit": "編集",
       "export": "書き出し",
       "import": "読み込み"
+    },
+    "savedHands": {
+      "save": "手を保存",
+      "saved": "プロフィールに保存しました",
+      "sheetTitle": "手を保存",
+      "type": "どこの手ですか？",
+      "real": "実戦",
+      "study": "研究",
+      "typeHelp": "実戦は実際の卓で和了した手です。研究は学ぶために組んだ手です。",
+      "note": "メモ（任意）",
+      "notePlaceholder": "対戦相手、卓、大会…",
+      "almostFull": "保存した手は{{count}}/{{max}}です。{{max}}を超えると、新しい手を保存するたびに一番古い手が消えます。",
+      "confirm": "保存",
+      "title": "保存した手",
+      "count": "{{count}}/{{max}}",
+      "empty": "手牌計算機の結果画面で、上のブックマークから手を保存できます。",
+      "seeAll": "すべて見る（{{count}}）",
+      "seeLess": "閉じる",
+      "points": "{{points}}点",
+      "delete": "手を削除",
+      "deleteTitle": "この手を削除しますか？",
+      "deleteText": "保存した手から消えます。元に戻せません。",
+      "deleteConfirm": "削除"
     }
   },
   "learnHub": {

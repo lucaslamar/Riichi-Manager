@@ -363,6 +363,29 @@
       "edit": "Edit",
       "export": "Export",
       "import": "Import"
+    },
+    "savedHands": {
+      "save": "Save hand",
+      "saved": "Hand saved to your Profile",
+      "sheetTitle": "Save hand",
+      "type": "Where is this hand from?",
+      "real": "Real game",
+      "study": "Study",
+      "typeHelp": "A real game hand is one you won at a real table. A study hand is one you built to learn.",
+      "note": "Note (optional)",
+      "notePlaceholder": "Opponents, table, tournament…",
+      "almostFull": "You have {{count}} of {{max}} saved hands. After {{max}}, each new hand removes the oldest one.",
+      "confirm": "Save",
+      "title": "Saved hands",
+      "count": "{{count}}/{{max}}",
+      "empty": "Save a hand from the Hand Calculator result, with the bookmark at the top.",
+      "seeAll": "See all ({{count}})",
+      "seeLess": "See less",
+      "points": "{{points}} points",
+      "delete": "Delete hand",
+      "deleteTitle": "Delete this hand?",
+      "deleteText": "The hand leaves your saved hands. This cannot be undone.",
+      "deleteConfirm": "Delete"
     }
   },
   "learnHub": {

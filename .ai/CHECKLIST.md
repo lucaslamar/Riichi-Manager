@@ -61,6 +61,11 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - "Jogar esta mão" no Melhor descarte e nas Pedras úteis do Treino abre a mão no Simulador, e voltar devolve à mesma pergunta.
 - Pergunta de shanten antes de começar e, com a opção ligada, a cada turno (a mão trava até responder). No fim, o resumo com os números, Rever esta jogada (volta ao turno, sem XP), Jogar de novo (as mesmas compras, sem XP), Copiar código e o mesmo código aberto no começo. O cartão Simulador do Perfil só conta a mão oficial.
 
+## Mãos salvas
+
+- `npm run test:perfil`. Mexeu no resultado da calculadora (`ResultadoMao`, `fuDetalhes`, nomes das doras)? Confira o que `maoSalvaDoResultado` guarda.
+- No navegador: o marcador aparece no resultado válido e some no chombo e na mão sem Yaku. A folha abre em Estudo na calculadora solta e em Partida real pela partida. Salvar enche o marcador. No Perfil, a mão aparece no topo, "Ver todas" depois de 5, e apagar pede confirmação.
+
 ## Desafio do dia
 
 - `npm run test:desafio` e `npm run test:batidas-desafio`. Mudou o banco, o motor do analisador ou os geradores do Treino? O teste confere todas as respostas de novo.

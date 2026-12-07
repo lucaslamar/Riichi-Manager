@@ -363,6 +363,29 @@
       "edit": "Editar",
       "export": "Exportar",
       "import": "Importar"
+    },
+    "savedHands": {
+      "save": "Guardar mano",
+      "saved": "Mano guardada en el Perfil",
+      "sheetTitle": "Guardar mano",
+      "type": "¿De dónde es la mano?",
+      "real": "Partida real",
+      "study": "Estudio",
+      "typeHelp": "Partida real es una mano que ganaste en una mesa de verdad. Estudio es una mano armada para aprender.",
+      "note": "Nota (opcional)",
+      "notePlaceholder": "Rivales, mesa, torneo…",
+      "almostFull": "Tienes {{count}} de {{max}} manos guardadas. Después de {{max}}, cada mano nueva quita la más antigua.",
+      "confirm": "Guardar",
+      "title": "Manos guardadas",
+      "count": "{{count}}/{{max}}",
+      "empty": "Guarda una mano en el resultado de la Calculadora de Mano, con el marcador de arriba.",
+      "seeAll": "Ver todas ({{count}})",
+      "seeLess": "Ver menos",
+      "points": "{{points}} puntos",
+      "delete": "Borrar mano",
+      "deleteTitle": "¿Borrar esta mano?",
+      "deleteText": "La mano sale de tus manos guardadas. No se puede deshacer.",
+      "deleteConfirm": "Borrar"
     }
   },
   "learnHub": {

@@ -1,4 +1,5 @@
 import { limparContas, type ContasOnline } from '@/dominios/jogadores/logica/contasOnline'
+import { LIMITE_MAOS_SALVAS, lerMaoSalva, type MaoSalva } from './maosSalvas'
 
 /**
  * Perfil do jogador: um por aparelho, só local (sem login nem servidor).
@@ -61,8 +62,8 @@ export interface PerfilJogador {
   /** XP ganho hoje por fonte, só das fontes com limite diário. */
   xpDoDia?: XpDoDia
   conquistas: Conquista[]
-  /** Mãos salvas (passo 26 das specs). Por enquanto sempre vazio. */
-  maosSalvas: unknown[]
+  /** Mãos salvas pelo resultado da Calculadora de Mão (até 50, `maosSalvas.ts`). */
+  maosSalvas: MaoSalva[]
   maosMinhas?: MaoMinha[]
 }
 
@@ -203,7 +204,9 @@ export function interpretarPerfil(salvo: unknown): PerfilJogador | null {
     eventosXp: Array.isArray(perfil.eventosXp) ? perfil.eventosXp.filter(ehTexto) : [],
     ...(xpDoDia && { xpDoDia }),
     conquistas: Array.isArray(perfil.conquistas) ? perfil.conquistas.filter(ehConquista) : [],
-    maosSalvas: Array.isArray(perfil.maosSalvas) ? perfil.maosSalvas : [],
+    maosSalvas: Array.isArray(perfil.maosSalvas)
+      ? perfil.maosSalvas.flatMap(lerMaoSalva).slice(-LIMITE_MAOS_SALVAS)
+      : [],
     ...(Array.isArray(perfil.maosMinhas) &&
       perfil.maosMinhas.length > 0 && { maosMinhas: perfil.maosMinhas.flatMap(lerMaoMinha) }),
   }

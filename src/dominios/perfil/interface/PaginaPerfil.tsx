@@ -19,6 +19,7 @@ import { lerPerfil, unirAoJogador } from '../persistencia/perfilLocal'
 import AvatarPerfil from './AvatarPerfil'
 import BotoesProgresso, { type AvisoProgresso } from './BotoesProgresso'
 import ListaConquistas from './ListaConquistas'
+import CartaoMaosSalvas from './maos-salvas/CartaoMaosSalvas'
 import ModalAvatar from './ModalAvatar'
 import ModalEditarPerfil from './ModalEditarPerfil'
 import { nomeDoRank } from './nomeRank'
@@ -155,6 +156,7 @@ export default function PaginaPerfil() {
       </section>
 
       <CartaoSimuladorPerfil />
+      <CartaoMaosSalvas />
 
       <ListaConquistas ganhas={perfil?.conquistas ?? []} />
 
