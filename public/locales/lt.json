@@ -568,7 +568,8 @@
         "format": "Nepavyko perskaityti rankos. Įrašykite skaičius ir rūšį, pvz., 123m456p789s1122z.",
         "count": "Rankoje yra {{n}} plytelių. Reikia 13 arba 14.",
         "copies": "Rankoje daugiau nei 4 [{{tile}}].",
-        "indicator": "Neliko nė vienos [{{tile}}] dora indikatoriui. Pasirinkite kitą arba palikite atsitiktinį."
+        "indicator": "Neliko nė vienos [{{tile}}] dora indikatoriui. Pasirinkite kitą arba palikite atsitiktinį.",
+        "code": "Šis kodas nėra Simuliatoriaus rankos."
       },
       "turn": "Ėjimas {{n}}/{{total}}",
       "turnFree": "Ėjimas {{n}}",
@@ -614,6 +615,50 @@
         "notenText": "Ranka baigėsi be tenpai.",
         "seeScore": "Žiūrėti taškus",
         "scoreTitle": "Tsumo taškai"
+      },
+      "shanten": {
+        "question": "Prieš pradedant: kiek shanten turi ši ranka?",
+        "hint13": "Skaičiuokite 13 plytelių, prieš pirmą ėmimą.",
+        "hint14": "Su 14 plytelių skaičiuokite po geriausio išmetimo.",
+        "fivePlus": "5 ar daugiau",
+        "right": "Teisingai! {{shanten}}",
+        "was": "Buvo {{shanten}}",
+        "start": "Pradėti žaisti",
+        "blocks13": "Ranka blokais:",
+        "blocks14": "Ranka blokais po geriausio išmetimo:",
+        "turnQuestion": "Kiek shanten ranka turi dabar, prieš išmetimą?"
+      },
+      "noXp": "Šiai rankai XP nėra: įjungtos užuominos, kartojama ranka arba peržiūrėtas ėjimas.",
+      "code": "Rankos kodas",
+      "codeHelp": "Įklijuokite rankos pabaigoje nukopijuotą kodą ir žaiskite tą pačią ranką su tais pačiais ėmimais.",
+      "openCode": "Atidaryti",
+      "askEveryTurn": "Klausti shanten kiekvieną ėjimą",
+      "askEveryTurnHelp": "Po kiekvieno ėmimo, prieš išmetimą. Kiekvienas teisingas atsakymas verta 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo {{n}} ėjime",
+        "tenpaiOnTurn": "Tenpai {{n}} ėjime",
+        "precision": "Tikslumas",
+        "lost": "Prarasta per ėjimą",
+        "initialShanten": "Pradinis shanten",
+        "gotIt": "Teisingai",
+        "missed": "Neteisingai",
+        "xp": "+{{n}} XP šioje rankoje",
+        "worst": "Blogiausias sprendimas",
+        "review": "Peržiūrėti šį ėjimą",
+        "playAgain": "Žaisti tą pačią ranką dar kartą",
+        "share": "Dalintis",
+        "shared": "Rezultatas nukopijuotas. Įklijuokite kur norite.",
+        "shareFailed": "Nepavyko pasidalinti.",
+        "copyCode": "Kopijuoti kodą",
+        "codeCopied": "Kodas nukopijuotas: {{code}}",
+        "codeFailed": "Nepavyko nukopijuoti. Kodas: {{code}}."
+      },
+      "stats": {
+        "hands": "Sužaistos rankos",
+        "averagePrecision": "Vidutinis tikslumas",
+        "bestPrecision": "Geriausias tikslumas",
+        "tenpaiRate": "Tenpai dažnis",
+        "shantenPrecision": "Shanten tikslumas"
       }
     }
   },

@@ -59,6 +59,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - `npm run test:simulador`. Mexeu no motor do analisador (`shantenContagem`, `ukeireDe`, `classificarEspera`)? Confira as cores e as pedras úteis do Simulador.
 - No navegador (celular de 320 e 375px, tablet): Mão aleatória e uma mão digitada com 13 e com 14 pedras, e os erros (poucas pedras, 5 iguais, texto sem naipe). Tocar escolhe, tocar de novo descarta, e cada descarte ganha a cor com o ícone no topo do histórico. Com as dicas, as melhores brilham e o Desfazer volta um descarte. Uma mão completa digitada mostra Tsumo e Ver pontuação. No tablet, histórico e descartes lado a lado.
 - "Jogar esta mão" no Melhor descarte e nas Pedras úteis do Treino abre a mão no Simulador, e voltar devolve à mesma pergunta.
+- Pergunta de shanten antes de começar e, com a opção ligada, a cada turno (a mão trava até responder). No fim, o resumo com os números, Rever esta jogada (volta ao turno, sem XP), Jogar de novo (as mesmas compras, sem XP), Copiar código e o mesmo código aberto no começo. O cartão Simulador do Perfil só conta a mão oficial.
 
 ## Desafio do dia
 

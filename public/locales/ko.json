@@ -568,7 +568,8 @@
         "format": "손패를 읽을 수 없습니다. 123m456p789s1122z처럼 숫자와 종류를 입력하세요.",
         "count": "손패가 {{n}}장입니다. 13장 또는 14장이어야 합니다.",
         "copies": "[{{tile}}]가 4장을 넘습니다.",
-        "indicator": "도라 표시패로 쓸 [{{tile}}]가 남아 있지 않습니다. 다른 패를 고르거나 무작위로 두세요."
+        "indicator": "도라 표시패로 쓸 [{{tile}}]가 남아 있지 않습니다. 다른 패를 고르거나 무작위로 두세요.",
+        "code": "시뮬레이터 손패의 코드가 아닙니다."
       },
       "turn": "{{n}}/{{total}}순",
       "turnFree": "{{n}}순",
@@ -614,6 +615,50 @@
         "notenText": "노텐으로 끝났습니다.",
         "seeScore": "점수 보기",
         "scoreTitle": "쯔모 점수"
+      },
+      "shanten": {
+        "question": "시작하기 전에: 이 손패는 몇 샹텐인가요?",
+        "hint13": "첫 쯔모 전의 13장으로 세세요.",
+        "hint14": "14장이므로 가장 좋은 버림 뒤로 세세요.",
+        "fivePlus": "5 이상",
+        "right": "정답! {{shanten}}",
+        "was": "정답은 {{shanten}}",
+        "start": "치기 시작",
+        "blocks13": "블록으로 나눈 손패:",
+        "blocks14": "가장 좋은 버림 뒤 블록으로 나눈 손패:",
+        "turnQuestion": "버리기 전에, 지금 몇 샹텐인가요?"
+      },
+      "noXp": "이 손패는 XP 없음: 힌트 켬, 같은 손패 반복 또는 다시 본 순.",
+      "code": "손패 코드",
+      "codeHelp": "손패 끝에서 복사한 코드를 붙여 넣으면 같은 쯔모로 같은 손패를 칠 수 있습니다.",
+      "openCode": "열기",
+      "askEveryTurn": "매 순 샹텐 묻기",
+      "askEveryTurnHelp": "쯔모 뒤, 버리기 전에 묻습니다. 정답마다 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "{{n}}순에 쯔모",
+        "tenpaiOnTurn": "{{n}}순에 텐파이",
+        "precision": "정확도",
+        "lost": "순당 손실",
+        "initialShanten": "처음 샹텐",
+        "gotIt": "정답",
+        "missed": "오답",
+        "xp": "이 손패에서 +{{n}} XP",
+        "worst": "가장 나쁜 선택",
+        "review": "이 순 다시 보기",
+        "playAgain": "같은 손패 다시 치기",
+        "share": "공유",
+        "shared": "결과를 복사했습니다. 원하는 곳에 붙여 넣으세요.",
+        "shareFailed": "공유하지 못했습니다.",
+        "copyCode": "코드 복사",
+        "codeCopied": "코드를 복사했습니다: {{code}}",
+        "codeFailed": "복사하지 못했습니다. 코드는 {{code}}입니다."
+      },
+      "stats": {
+        "hands": "친 손패",
+        "averagePrecision": "평균 정확도",
+        "bestPrecision": "최고 정확도",
+        "tenpaiRate": "텐파이율",
+        "shantenPrecision": "샹텐 정답률"
       }
     }
   },

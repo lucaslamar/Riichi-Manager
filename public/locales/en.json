@@ -568,7 +568,8 @@
         "format": "Could not read the hand. Type the numbers and the suit, like 123m456p789s1122z.",
         "count": "The hand has {{n}} tiles. It needs 13 or 14.",
         "copies": "There are more than 4 [{{tile}}] in the hand.",
-        "indicator": "No [{{tile}}] is left to be the dora indicator. Pick another one or leave it random."
+        "indicator": "No [{{tile}}] is left to be the dora indicator. Pick another one or leave it random.",
+        "code": "This code is not from a Simulator hand."
       },
       "turn": "Turn {{n}}/{{total}}",
       "turnFree": "Turn {{n}}",
@@ -614,6 +615,50 @@
         "notenText": "The hand ended without tenpai.",
         "seeScore": "See score",
         "scoreTitle": "Tsumo score"
+      },
+      "shanten": {
+        "question": "Before you start: how many shanten does this hand have?",
+        "hint13": "Count the 13 tiles, before the first draw.",
+        "hint14": "With 14 tiles, count after the best discard.",
+        "fivePlus": "5 or more",
+        "right": "Right! {{shanten}}",
+        "was": "It was {{shanten}}",
+        "start": "Start playing",
+        "blocks13": "The hand in blocks:",
+        "blocks14": "The hand in blocks, after the best discard:",
+        "turnQuestion": "How many shanten does the hand have now, before the discard?"
+      },
+      "noXp": "No XP for this hand: hints on, repeated hand or reviewed turn.",
+      "code": "Hand code",
+      "codeHelp": "Paste the code copied at the end of a hand to play the same hand, with the same draws.",
+      "openCode": "Open",
+      "askEveryTurn": "Ask shanten every turn",
+      "askEveryTurnHelp": "After each draw, before the discard. Each right answer is worth 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo on turn {{n}}",
+        "tenpaiOnTurn": "Tenpai on turn {{n}}",
+        "precision": "Precision",
+        "lost": "Lost per turn",
+        "initialShanten": "Starting shanten",
+        "gotIt": "Right",
+        "missed": "Wrong",
+        "xp": "+{{n}} XP this hand",
+        "worst": "Worst decision",
+        "review": "Review this turn",
+        "playAgain": "Play the same hand again",
+        "share": "Share",
+        "shared": "Result copied. Paste it anywhere.",
+        "shareFailed": "Could not share.",
+        "copyCode": "Copy code",
+        "codeCopied": "Code copied: {{code}}",
+        "codeFailed": "Could not copy. The code is {{code}}."
+      },
+      "stats": {
+        "hands": "Hands played",
+        "averagePrecision": "Average precision",
+        "bestPrecision": "Best precision",
+        "tenpaiRate": "Tenpai rate",
+        "shantenPrecision": "Shanten precision"
       }
     }
   },

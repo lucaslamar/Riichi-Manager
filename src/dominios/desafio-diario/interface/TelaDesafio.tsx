@@ -9,7 +9,7 @@ import { RespostaEsperas } from '@/dominios/centro-treinamento/interface/Respost
 import { RespostaPontos } from '@/dominios/centro-treinamento/interface/RespostaPontos'
 import { RespostaShanten } from '@/dominios/centro-treinamento/interface/RespostaShanten'
 import { RespostaYaku } from '@/dominios/centro-treinamento/interface/RespostaYaku'
-import { MaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
+import { MaoTreino } from '@/dominios/centro-treinamento/interface/MaoTreino'
 import type {
   RespostaPontos as RespostaDosPontos,
   RespostaYaku as RespostaDosYaku,

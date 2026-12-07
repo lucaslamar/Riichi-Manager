@@ -568,7 +568,8 @@
         "format": "无法读取手牌。请输入数字和花色，例如 123m456p789s1122z。",
         "count": "手牌有 {{n}} 张。需要 13 或 14 张。",
         "copies": "手牌中 [{{tile}}] 超过 4 张。",
-        "indicator": "没有剩余的 [{{tile}}] 可作为宝牌指示牌。请选择其他牌或保持随机。"
+        "indicator": "没有剩余的 [{{tile}}] 可作为宝牌指示牌。请选择其他牌或保持随机。",
+        "code": "这不是模拟器手牌的代码。"
       },
       "turn": "第 {{n}}/{{total}} 巡",
       "turnFree": "第 {{n}} 巡",
@@ -614,6 +615,50 @@
         "notenText": "这手牌未听牌结束。",
         "seeScore": "查看点数",
         "scoreTitle": "自摸点数"
+      },
+      "shanten": {
+        "question": "开始之前：这手牌是几向听？",
+        "hint13": "数第一次摸牌之前的 13 张。",
+        "hint14": "14 张时，按最佳打牌之后来数。",
+        "fivePlus": "5 或以上",
+        "right": "正确！{{shanten}}",
+        "was": "正确答案是{{shanten}}",
+        "start": "开始打牌",
+        "blocks13": "分成搭子的手牌：",
+        "blocks14": "最佳打牌后分成搭子的手牌：",
+        "turnQuestion": "打牌之前，现在是几向听？"
+      },
+      "noXp": "这手牌没有 XP：开启了提示、重复同一手牌或回看了某一巡。",
+      "code": "手牌代码",
+      "codeHelp": "粘贴在一手牌结束时复制的代码，用同样的摸牌打同一手牌。",
+      "openCode": "打开",
+      "askEveryTurn": "每巡询问向听数",
+      "askEveryTurnHelp": "每次摸牌后、打牌前询问。每答对一次得 1 XP。",
+      "summary": {
+        "tsumoOnTurn": "第 {{n}} 巡自摸",
+        "tenpaiOnTurn": "第 {{n}} 巡听牌",
+        "precision": "准确率",
+        "lost": "每巡损失",
+        "initialShanten": "初始向听",
+        "gotIt": "答对",
+        "missed": "答错",
+        "xp": "这手牌 +{{n}} XP",
+        "worst": "最差的决定",
+        "review": "回看这一巡",
+        "playAgain": "再打一次同一手牌",
+        "share": "分享",
+        "shared": "结果已复制。可以粘贴到任何地方。",
+        "shareFailed": "无法分享。",
+        "copyCode": "复制代码",
+        "codeCopied": "已复制代码：{{code}}",
+        "codeFailed": "无法复制。代码是 {{code}}。"
+      },
+      "stats": {
+        "hands": "打过的手牌",
+        "averagePrecision": "平均准确率",
+        "bestPrecision": "最佳准确率",
+        "tenpaiRate": "听牌率",
+        "shantenPrecision": "向听准确率"
       }
     }
   },

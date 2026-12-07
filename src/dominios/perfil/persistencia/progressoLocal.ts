@@ -4,6 +4,11 @@ import {
   lerHistoricoDesafio,
   substituirHistoricoDesafio,
 } from '@/dominios/desafio-diario/persistencia/desafioLocal'
+import {
+  CHAVE_TREINO,
+  lerTreinoParaExportar,
+  substituirTreino,
+} from '@/dominios/centro-treinamento/simulador/persistencia/simuladorLocal'
 import { montarProgresso, type ArquivoProgresso } from '../logica/progresso'
 import { CHAVE_PERFIL, garantirPerfil, lerPerfil, salvarPerfil } from './perfilLocal'
 import { aplicarXpRetroativo } from './xpLocal'
@@ -26,7 +31,7 @@ export function exportarProgresso(appVersion: string, agora: Date): ArquivoProgr
   garantirPerfil()
   const perfil = lerPerfil()
   if (!perfil) throw new Error('Perfil indisponível para exportar.')
-  return montarProgresso(perfil, lerTutorial(), appVersion, agora, lerHistoricoDesafio())
+  return montarProgresso(perfil, lerTutorial(), appVersion, agora, lerHistoricoDesafio(), lerTreinoParaExportar())
 }
 
 /**
@@ -43,12 +48,15 @@ export function importarProgresso(progresso: ArquivoProgresso, agora: Date) {
       perfil: armazenamento.getItem(CHAVE_PERFIL),
       tutorial: armazenamento.getItem(CHAVE_PROGRESSO_GUIA),
       desafio: armazenamento.getItem(CHAVE_DESAFIO),
+      treino: armazenamento.getItem(CHAVE_TREINO),
     }),
   )
   if (progresso.tutorial) armazenamento.setItem(CHAVE_PROGRESSO_GUIA, JSON.stringify(progresso.tutorial))
   else armazenamento.removeItem(CHAVE_PROGRESSO_GUIA)
   // Arquivo de antes do Desafio do dia: os dias deste aparelho ficam.
   if (progresso.desafio) substituirHistoricoDesafio(progresso.desafio)
+  // Arquivo de antes do Simulador: os números deste aparelho ficam.
+  if (progresso.treino) substituirTreino(progresso.treino)
   salvarPerfil(progresso.perfil)
   aplicarXpRetroativo()
 }

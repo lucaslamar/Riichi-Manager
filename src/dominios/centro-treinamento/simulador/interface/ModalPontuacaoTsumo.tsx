@@ -9,9 +9,18 @@ import { linhasDaCorrecao, perguntaDePontos, resultadoDaBatida } from '../../log
 import type { Batida } from '../../logica/tipos'
 
 /** "Ver pontuação" do tsumo: o resultado do motor da Calculadora, só para ler. */
-export function ModalPontuacaoTsumo({ batida, aoFechar }: { batida: Batida; aoFechar: () => void }) {
+export function ModalPontuacaoTsumo({
+  batida,
+  aoFechar,
+}: {
+  batida: Batida
+  aoFechar: () => void
+}) {
   const { t, idioma } = useI18n()
-  const pontos = useMemo(() => perguntaDePontos({ batida, resultado: resultadoDaBatida(batida) }, Math.random), [batida])
+  const pontos = useMemo(
+    () => perguntaDePontos({ batida, resultado: resultadoDaBatida(batida) }, Math.random),
+    [batida],
+  )
   const certa = pontos.opcoes[pontos.resposta]
   return (
     <Modal

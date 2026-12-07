@@ -6,6 +6,7 @@ import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
 import { CartaoDesafioDia } from '@/dominios/desafio-diario/interface/CartaoDesafioDia'
 import { TelaDesafio } from '@/dominios/desafio-diario/interface/TelaDesafio'
+import { CartaoSimuladorPerfil } from '@/dominios/centro-treinamento/simulador/interface/CartaoSimuladorPerfil'
 import { fracaoAteProximo, rankDoXp } from '@/dominios/gamificacao/logica/ranks'
 import { dataLocal } from '@/dominios/gamificacao/logica/xp'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
@@ -152,6 +153,8 @@ export default function PaginaPerfil() {
           </div>
         </dl>
       </section>
+
+      <CartaoSimuladorPerfil />
 
       <ListaConquistas ganhas={perfil?.conquistas ?? []} />
 

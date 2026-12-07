@@ -70,16 +70,32 @@ export const maoEmMpsz = (pedras: readonly number[]) => contagemEmMpsz(contar(pe
  * pedras úteis. Cada pedra útil vale as cópias que restam, 4 menos as da mão, as
  * dos próprios descartes (com o deste turno) e o indicador de dora.
  */
-export function opcoesDoTurno(mao14: readonly number[], descartes: readonly number[], indicador: number): OpcaoSimulador[] {
+export function opcoesDoTurno(
+  mao14: readonly number[],
+  descartes: readonly number[],
+  indicador: number,
+): OpcaoSimulador[] {
   const contagem = contar(mao14)
   const opcoes: OpcaoSimulador[] = []
   for (let pedra = 0; pedra < TOTAL_TIPOS; pedra++) {
     if (contagem[pedra] === 0) continue
     contagem[pedra]--
-    const visiveis = contar([...descartes, pedra, indicador]).map((quantas, tipo) => quantas + contagem[tipo])
+    const visiveis = contar([...descartes, pedra, indicador]).map(
+      (quantas, tipo) => quantas + contagem[tipo],
+    )
     const shanten = shantenContagem(contagem, 0)
-    const uteis = ukeireDe(contagem, { alvo: 'eficiencia', melds: [], pedrasValor: [] }, shanten, visiveis)
-    opcoes.push({ pedra: codigoPedra(pedra), shanten, uteis, total: uteis.reduce((soma, { restantes }) => soma + restantes, 0) })
+    const uteis = ukeireDe(
+      contagem,
+      { alvo: 'eficiencia', melds: [], pedrasValor: [] },
+      shanten,
+      visiveis,
+    )
+    opcoes.push({
+      pedra: codigoPedra(pedra),
+      shanten,
+      uteis,
+      total: uteis.reduce((soma, { restantes }) => soma + restantes, 0),
+    })
     contagem[pedra]++
   }
   return opcoes.sort((uma, outra) => uma.shanten - outra.shanten || outra.total - uma.total)
@@ -94,7 +110,9 @@ export function corDoDescarte(opcoes: readonly OpcaoSimulador[], escolhida: Opca
 
 /** As melhores (empatadas no topo), para o brilho das dicas. */
 export function melhoresDescartes(opcoes: readonly OpcaoSimulador[]): string[] {
-  return opcoes.filter((opcao) => corDoDescarte(opcoes, opcao) === 'verde').map(({ pedra }) => pedra)
+  return opcoes
+    .filter((opcao) => corDoDescarte(opcoes, opcao) === 'verde')
+    .map(({ pedra }) => pedra)
 }
 
 export const limiteDeCompras = (duracao: Duracao, mesa: Mesa) =>
@@ -109,7 +127,14 @@ function comprar(estado: EstadoSimulador, mesa: Mesa): EstadoSimulador {
 
 /** Começo da mão: com 13 pedras, compra a 14ª. Com 14, já está na vez de descartar. */
 export function comecarJogo(mesa: Mesa): EstadoSimulador {
-  const inicio: EstadoSimulador = { mao: ordenar(mesa.mao), compra: null, descartes: [], jogadas: [], proxima: 0, fim: null }
+  const inicio: EstadoSimulador = {
+    mao: ordenar(mesa.mao),
+    compra: null,
+    descartes: [],
+    jogadas: [],
+    proxima: 0,
+    fim: null,
+  }
   if (mesa.mao.length === 13) return comprar(inicio, mesa)
   return { ...inicio, fim: shantenContagem(contar(mesa.mao), 0) === -1 ? 'tsumo' : null }
 }
@@ -118,7 +143,12 @@ export function comecarJogo(mesa: Mesa): EstadoSimulador {
  * Descarta a pedra, guarda a correção e compra a próxima. A mão acaba no tsumo,
  * no tenpai do "Até tenpai", na 18ª jogada da partida real ou no fim do muro.
  */
-export function descartar(estado: EstadoSimulador, mesa: Mesa, duracao: Duracao, pedra: number): EstadoSimulador {
+export function descartar(
+  estado: EstadoSimulador,
+  mesa: Mesa,
+  duracao: Duracao,
+  pedra: number,
+): EstadoSimulador {
   const mao14 = maoCompleta(estado)
   const opcoes = opcoesDoTurno(mao14, estado.descartes, mesa.indicador)
   const escolhida = opcoes.find((opcao) => opcao.pedra === codigoPedra(pedra))
@@ -136,12 +166,22 @@ export function descartar(estado: EstadoSimulador, mesa: Mesa, duracao: Duracao,
     escolhida,
     melhor,
     espera: escolhida.shanten === 0 ? classificarEspera(contar(mao), 0) : null,
-    furiten: melhor.shanten === 0 ? melhor.uteis.map((util) => util.pedra).filter((util) => nosDescartes.has(util)) : [],
+    furiten:
+      melhor.shanten === 0
+        ? melhor.uteis.map((util) => util.pedra).filter((util) => nosDescartes.has(util))
+        : [],
   }
-  const depois: EstadoSimulador = { ...estado, mao, compra: null, descartes, jogadas: [...estado.jogadas, jogada] }
+  const depois: EstadoSimulador = {
+    ...estado,
+    mao,
+    compra: null,
+    descartes,
+    jogadas: [...estado.jogadas, jogada],
+  }
   const fimSemCompra: Fim = escolhida.shanten === 0 ? 'tenpai' : 'noten'
   if (duracao === 'tenpai' && escolhida.shanten === 0) return { ...depois, fim: 'tenpai' }
-  if (duracao === 'real' && depois.jogadas.length >= COMPRAS_PARTIDA_REAL) return { ...depois, fim: fimSemCompra }
+  if (duracao === 'real' && depois.jogadas.length >= COMPRAS_PARTIDA_REAL)
+    return { ...depois, fim: fimSemCompra }
   if (depois.proxima >= mesa.muralha.length) return { ...depois, fim: fimSemCompra }
   return comprar(depois, mesa)
 }

@@ -2,33 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
-import { parseMao } from '@/compartilhado/mahjong/notacao'
-import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
-import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import type { ModoComPerguntas } from '../logica/sessao'
 import { TelaSimulador } from '../simulador/interface/TelaSimulador'
 import type { RespostaPontos as RespostaDosPontos } from '../logica/tipos'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
+import { MaoTreino } from './MaoTreino'
 import { RespostaDescarte } from './RespostaDescarte'
 import { RespostaEsperas } from './RespostaEsperas'
 import { RespostaPontos } from './RespostaPontos'
 import { RespostaShanten } from './RespostaShanten'
 import { useTreino } from './useTreino'
 import './treino.css'
-
-/** A mão da pergunta em destaque: pedras grandes, 7 por linha no celular em pé e 13 no largo. */
-export function MaoTreino({ mao }: { mao: string }) {
-  const pedras = parseMao(mao)
-  return (
-    <div className="treino-mao" role="img" aria-label={pedras.map(nomePedraAcessivel).join(', ')}>
-      {pedras.map((pedra, indice) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: a mão não muda durante a pergunta
-        <PedraYaku key={indice} pedra={pedra} />
-      ))}
-    </div>
-  )
-}
 
 /** Um número do placar: ícone, valor grande e o rótulo embaixo. O leitor de tela lê a frase do placar. */
 function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; rotulo: string }) {

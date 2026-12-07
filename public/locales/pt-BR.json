@@ -568,7 +568,8 @@
         "format": "Não deu para ler a mão. Escreva os números e o naipe, como 123m456p789s1122z.",
         "count": "A mão tem {{n}} pedras. Precisa de 13 ou 14.",
         "copies": "Tem mais de 4 [{{tile}}] na mão.",
-        "indicator": "Não sobrou nenhum [{{tile}}] para ser o indicador de dora. Escolha outro ou deixe sorteado."
+        "indicator": "Não sobrou nenhum [{{tile}}] para ser o indicador de dora. Escolha outro ou deixe sorteado.",
+        "code": "Esse código não é de uma mão do Simulador."
       },
       "turn": "Turno {{n}}/{{total}}",
       "turnFree": "Turno {{n}}",
@@ -614,6 +615,50 @@
         "notenText": "A mão terminou sem tenpai.",
         "seeScore": "Ver pontuação",
         "scoreTitle": "Pontuação do tsumo"
+      },
+      "shanten": {
+        "question": "Antes de começar: quantos shanten esta mão tem?",
+        "hint13": "Conte as 13 pedras, antes da primeira compra.",
+        "hint14": "Com 14 pedras, conte depois do melhor descarte.",
+        "fivePlus": "5 ou mais",
+        "right": "Certo! {{shanten}}",
+        "was": "Era {{shanten}}",
+        "start": "Começar a jogar",
+        "blocks13": "A mão em blocos:",
+        "blocks14": "A mão em blocos, depois do melhor descarte:",
+        "turnQuestion": "Quantos shanten a mão tem agora, antes do descarte?"
+      },
+      "noXp": "Sem XP nesta mão: dicas ligadas, mão repetida ou jogada revista.",
+      "code": "Código da mão",
+      "codeHelp": "Cole o código copiado no fim de uma mão para jogar a mesma mão, com as mesmas compras.",
+      "openCode": "Abrir",
+      "askEveryTurn": "Perguntar shanten a cada turno",
+      "askEveryTurnHelp": "Depois de cada compra, antes do descarte. Cada acerto vale 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo no turno {{n}}",
+        "tenpaiOnTurn": "Tenpai no turno {{n}}",
+        "precision": "Precisão",
+        "lost": "Perdidas por turno",
+        "initialShanten": "Shanten inicial",
+        "gotIt": "Acertou",
+        "missed": "Errou",
+        "xp": "+{{n}} XP nesta mão",
+        "worst": "Pior decisão",
+        "review": "Rever esta jogada",
+        "playAgain": "Jogar de novo a mesma mão",
+        "share": "Compartilhar",
+        "shared": "Resultado copiado. É só colar onde quiser.",
+        "shareFailed": "Não deu para compartilhar.",
+        "copyCode": "Copiar código",
+        "codeCopied": "Código copiado: {{code}}",
+        "codeFailed": "Não deu para copiar. O código é {{code}}."
+      },
+      "stats": {
+        "hands": "Mãos jogadas",
+        "averagePrecision": "Precisão média",
+        "bestPrecision": "Melhor precisão",
+        "tenpaiRate": "Taxa de tenpai",
+        "shantenPrecision": "Precisão de shanten"
       }
     }
   },

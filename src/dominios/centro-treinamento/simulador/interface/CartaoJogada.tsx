@@ -11,8 +11,16 @@ const ICONE_DA_COR: Record<Cor, string> = { verde: '✓', amarelo: '~', vermelho
 const tokens = (pedras: readonly string[]) => pedras.map((pedra) => `[${pedra}]`).join('')
 
 /** O texto da correção: o que o descarte deixou e, se não foi a melhor, qual era. */
-function mensagem(traduzir: ReturnType<typeof useI18n>['t'], { cor, escolhida, melhor }: Jogada): string {
-  const valores = { tile: escolhida.pedra, n: escolhida.total, best: melhor.pedra, bestN: melhor.total }
+function mensagem(
+  traduzir: ReturnType<typeof useI18n>['t'],
+  { cor, escolhida, melhor }: Jogada,
+): string {
+  const valores = {
+    tile: escolhida.pedra,
+    n: escolhida.total,
+    best: melhor.pedra,
+    bestN: melhor.total,
+  }
   return traduzir(`training.simulator.feedback.${cor}`, valores)
 }
 
@@ -37,11 +45,14 @@ export function CartaoJogada({ jogada, numero }: { jogada: Jogada; numero: numbe
           <TextoComPedras texto={mensagem(t, jogada)} />
         </p>
         <p className="sim-jogada-meta">
-          {rotuloShanten(t, escolhida.shanten)} · {t('training.feedback.usefulCount', { n: escolhida.total })}
+          {rotuloShanten(t, escolhida.shanten)} ·{' '}
+          {t('training.feedback.usefulCount', { n: escolhida.total })}
         </p>
         {espera && (
           <p className="sim-jogada-tenpai">
-            <TextoComPedras texto={t('training.simulator.feedback.tenpai', { tiles: tokens(espera.pedras) })} />
+            <TextoComPedras
+              texto={t('training.simulator.feedback.tenpai', { tiles: tokens(espera.pedras) })}
+            />
             {' · '}
             {t('discardAnalyzer.wait', { forma: t(`discardAnalyzer.forms.${espera.forma}`) })}
           </p>
@@ -49,7 +60,9 @@ export function CartaoJogada({ jogada, numero }: { jogada: Jogada; numero: numbe
         {furiten.length > 0 && (
           <p className="sim-jogada-furiten">
             <i className="fas fa-triangle-exclamation" aria-hidden="true" />{' '}
-            <TextoComPedras texto={t('training.simulator.feedback.furiten', { tiles: tokens(furiten) })} />
+            <TextoComPedras
+              texto={t('training.simulator.feedback.furiten', { tiles: tokens(furiten) })}
+            />
           </p>
         )}
         {escolhida.uteis.length > 0 && (
@@ -57,7 +70,13 @@ export function CartaoJogada({ jogada, numero }: { jogada: Jogada; numero: numbe
             <summary>{t('training.simulator.feedback.useful', { n: escolhida.total })}</summary>
             <ul className="treino-uteis">
               {escolhida.uteis.map(({ pedra, restantes }) => (
-                <li key={pedra} aria-label={t('training.feedback.remaining', { tile: nomePedraAcessivel(pedra), n: restantes })}>
+                <li
+                  key={pedra}
+                  aria-label={t('training.feedback.remaining', {
+                    tile: nomePedraAcessivel(pedra),
+                    n: restantes,
+                  })}
+                >
                   <PedraYaku pedra={pedra} />
                   <span aria-hidden="true">×{restantes}</span>
                 </li>

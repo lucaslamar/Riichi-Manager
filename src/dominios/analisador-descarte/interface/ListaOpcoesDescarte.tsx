@@ -18,10 +18,20 @@ interface PropsListaOpcoesDescarte {
   melds: number
 }
 
-/** A mão sem a pedra descartada, em blocos (método dos cinco blocos). */
-function BlocosDaMao({ mao, melds, descarte }: { mao: Pedra[]; melds: number; descarte: Pedra }) {
+/** A mão sem a pedra descartada, em blocos (método dos cinco blocos). O Simulador usa sem descarte e com o próprio título. */
+export function BlocosDaMao({
+  mao,
+  melds,
+  descarte,
+  semRotulo = false,
+}: {
+  mao: Pedra[]
+  melds: number
+  descarte?: Pedra
+  semRotulo?: boolean
+}) {
   const { t } = useI18n()
-  const indice = mao.indexOf(descarte)
+  const indice = descarte ? mao.indexOf(descarte) : -1
   const blocos = dividirEmBlocos(
     mao.filter((_, posicao) => posicao !== indice),
     melds,
@@ -29,9 +39,11 @@ function BlocosDaMao({ mao, melds, descarte }: { mao: Pedra[]; melds: number; de
   const fora = blocos.filter((bloco) => bloco.tipo === 'solta').length
   return (
     <div className="opcao-descarte-blocos">
-      <span className="opcao-descarte-rotulo">
-        {t('discardAnalyzer.blocks', { count: blocos.length - fora + melds })}
-      </span>
+      {!semRotulo && (
+        <span className="opcao-descarte-rotulo">
+          {t('discardAnalyzer.blocks', { count: blocos.length - fora + melds })}
+        </span>
+      )}
       <span className="blocos-mao">
         {blocos.map((bloco, posicao) => (
           <span

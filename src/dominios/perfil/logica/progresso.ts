@@ -4,7 +4,7 @@ import { interpretarPerfil, type PerfilJogador } from './perfil'
 
 /**
  * Arquivo de progresso, para levar o Perfil a outro aparelho: o perfil (nome,
- * XP, conquistas), o progresso do Tutorial e os dias do Desafio do dia. É separado do backup de partidas
+ * XP, conquistas), o progresso do Tutorial, os dias do Desafio do dia e os números do Treino. É separado do backup de partidas
  * (`services/backup`). Puro: quem lê e grava é `persistencia/progressoLocal.ts`.
  *
  * Mudou a forma de um jeito que versões antigas não entendem? Sobe `VERSAO_ARQUIVO`.
@@ -22,6 +22,8 @@ export interface ArquivoProgresso {
   tutorial: Record<string, unknown> | null
   /** Dias jogados do Desafio do dia (`riichi-desafio-v1`). Arquivos antigos não têm. */
   desafio?: HistoricoDesafio
+  /** Números do Treino (`riichi-treino-v1`, hoje os do Simulador). Arquivos antigos não têm. */
+  treino?: Record<string, unknown>
 }
 
 export type ErroProgresso = 'naoEhJson' | 'naoEhProgresso' | 'versaoNova' | 'corrompido'
@@ -33,6 +35,7 @@ export function montarProgresso(
   appVersion: string,
   agora: Date,
   desafio?: HistoricoDesafio,
+  treino?: Record<string, unknown> | null,
 ): ArquivoProgresso {
   return {
     app: MARCA,
@@ -42,6 +45,7 @@ export function montarProgresso(
     perfil,
     tutorial,
     ...(desafio && { desafio }),
+    ...(treino && { treino }),
   }
 }
 
@@ -79,6 +83,7 @@ export function validarProgresso(texto: string): ValidacaoProgresso {
       perfil,
       tutorial,
       ...(ehObjeto(lido.desafio) && { desafio: interpretarHistorico(lido.desafio) }),
+      ...(ehObjeto(lido.treino) && { treino: lido.treino }),
     },
   }
 }

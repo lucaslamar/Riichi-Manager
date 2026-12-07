@@ -26,7 +26,11 @@ export interface ContextoEscolhido {
   indicador: string | null
 }
 
-export const CONTEXTO_SORTEADO: ContextoEscolhido = { ventoRodada: null, ventoAssento: null, indicador: null }
+export const CONTEXTO_SORTEADO: ContextoEscolhido = {
+  ventoRodada: null,
+  ventoAssento: null,
+  indicador: null,
+}
 
 function embaralhar<T>(lista: readonly T[], aleatorio: Aleatorio): T[] {
   const copia = [...lista]
@@ -52,7 +56,11 @@ function tirarUma(pilha: number[], pedra: number): boolean {
  * semente e a mesma mão. Sem mão dada, as 13 primeiras pedras do muro são a mão.
  * Devolve null quando o indicador escolhido não tem mais cópias.
  */
-export function montarMesa(semente: string, maoDada: readonly number[] | null, contexto: ContextoEscolhido): Mesa | null {
+export function montarMesa(
+  semente: string,
+  maoDada: readonly number[] | null,
+  contexto: ContextoEscolhido,
+): Mesa | null {
   const aleatorio = aleatorioComSemente(semente)
   const restantes = [...TODAS]
   for (const pedra of maoDada ?? []) if (!tirarUma(restantes, pedra)) return null
@@ -76,7 +84,10 @@ export function montarMesa(semente: string, maoDada: readonly number[] | null, c
   }
 }
 
-export type ErroMao = { erro: 'formato' } | { erro: 'quantidade'; n: number } | { erro: 'copias'; pedra: string }
+export type ErroMao =
+  | { erro: 'formato' }
+  | { erro: 'quantidade'; n: number }
+  | { erro: 'copias'; pedra: string }
 
 /** Lê a mão digitada em MPSZ: 13 ou 14 pedras, no máximo 4 de cada. O 5 vermelho vira 5. */
 export function lerMaoDigitada(texto: string): { pedras: number[] } | ErroMao {
@@ -87,7 +98,8 @@ export function lerMaoDigitada(texto: string): { pedras: number[] } | ErroMao {
   const contagem = new Array<number>(TOTAL_TIPOS).fill(0)
   for (const pedra of pedras) {
     contagem[pedra]++
-    if (contagem[pedra] > 4) return { erro: 'copias', pedra: `${(pedra % 9) + 1}${'mpsz'[Math.floor(pedra / 9)]}` }
+    if (contagem[pedra] > 4)
+      return { erro: 'copias', pedra: `${(pedra % 9) + 1}${'mpsz'[Math.floor(pedra / 9)]}` }
   }
   return { pedras }
 }

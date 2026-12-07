@@ -1,7 +1,8 @@
 /**
  * Testes do Simulador de eficiência: a cor de cada descarte (🟩🟨🟥), o muro
  * pela semente, as pedras úteis contando as visíveis (mão, descartes e
- * indicador), a leitura da mão em MPSZ e o fim da mão (tenpai, tsumo, 18 jogadas).
+ * indicador), a leitura da mão em MPSZ, o fim da mão (tenpai, tsumo, 18 jogadas),
+ * o resumo, o XP, o código da mão e os números do Perfil.
  *
  * Uso: npm run test:simulador
  */
@@ -25,6 +26,19 @@ import {
   type Mesa,
 } from '../src/dominios/centro-treinamento/simulador/logica/muralha'
 import { resultadoDaBatida } from '../src/dominios/centro-treinamento/logica/batida'
+import { codigoDaPartida, lerCodigo } from '../src/dominios/centro-treinamento/simulador/logica/codigo'
+import {
+  perdidasNaJogada,
+  quadradosDoResumo,
+  respostaCertaDoShanten,
+  resumoDaMao,
+  xpDoDescarte,
+} from '../src/dominios/centro-treinamento/simulador/logica/resumo'
+import {
+  ESTATISTICAS_VAZIAS,
+  somarMao,
+  somarShanten,
+} from '../src/dominios/centro-treinamento/simulador/persistencia/simuladorLocal'
 
 const indices = (mpsz: string) => parseMao(mpsz).map(indicePedra)
 let passou = 0
@@ -140,6 +154,64 @@ teste('cada turno responde em menos de 50 ms', () => {
   const inicio = performance.now()
   for (let vez = 0; vez < 20; vez++) opcoesDoTurno(mao, [], 0)
   assert.ok((performance.now() - inicio) / 20 < 50)
+})
+
+teste('resumo: cores, precisão, perdidas (o vermelho perde todas as da melhor), pior jogada e turno do tenpai', () => {
+  const mesa = mesaFixa('123m456p789s1112z', '9p1z5z')
+  const estado = descartar(comecarJogo(mesa), mesa, 'real', indicePedra('1z'))
+  assert.equal(estado.jogadas[0].cor, 'vermelho')
+  assert.equal(perdidasNaJogada(estado.jogadas[0]), estado.jogadas[0].melhor.total)
+  const resumo = resumoDaMao(estado)
+  assert.deepEqual([resumo.verdes, resumo.amarelos, resumo.vermelhos], [0, 0, 1])
+  assert.equal(resumo.precisao, 0)
+  assert.equal(resumo.pior, 0)
+  assert.equal(quadradosDoResumo(resumo), '🟩0 🟨0 🟥1')
+  const tenpai = descartar(comecarJogo(mesa), mesa, 'tenpai', indicePedra('9p'))
+  assert.equal(resumoDaMao(tenpai).turnoFinal, 1)
+  assert.equal(resumoDaMao(tenpai).precisao, 1)
+  assert.equal(resumoDaMao(tenpai).pior, null)
+})
+
+teste('XP: verde 2, primeiro tenpai +10, tsumo +20 e precisão de 80% +15, e o 5 vale 5 ou mais', () => {
+  const mesa = mesaFixa('123m456p789s1112z', '9p2z')
+  const inicio = comecarJogo(mesa)
+  const depois = descartar(inicio, mesa, 'real', indicePedra('9p'))
+  assert.deepEqual(xpDoDescarte(inicio, depois), [
+    { chave: 't1', xp: 2 },
+    { chave: 'tenpai', xp: 10 },
+    { chave: 'tsumo', xp: 20 },
+    { chave: 'precisao', xp: 15 },
+  ])
+  const vermelho = descartar(inicio, mesa, 'real', indicePedra('1z'))
+  assert.deepEqual(xpDoDescarte(inicio, vermelho), [])
+  assert.equal(respostaCertaDoShanten(7), 5)
+  assert.equal(respostaCertaDoShanten(2), 2)
+})
+
+teste('código da mão: ida e volta, com mão e contexto, e código inválido', () => {
+  const partida = {
+    semente: 'ab12cd34',
+    mao: indices('124458m268p488s44z'),
+    contexto: { ventoRodada: '2z', ventoAssento: null, indicador: '3m' },
+  }
+  const codigo = codigoDaPartida(partida)
+  assert.equal(codigo, 'ab12cd34-124458m268p488s44z-2z--3m')
+  assert.deepEqual(lerCodigo(codigo), partida)
+  assert.equal(codigoDaPartida({ semente: 'ab12cd34', mao: null, contexto: CONTEXTO_SORTEADO }), 'ab12cd34')
+  assert.deepEqual(lerCodigo('ab12cd34'), { semente: 'ab12cd34', mao: null, contexto: CONTEXTO_SORTEADO })
+  assert.equal(lerCodigo('ab12cd34-123m'), null)
+  assert.equal(lerCodigo('AB!'), null)
+  assert.equal(lerCodigo('ab12cd34--9z'), null)
+  const lido = lerCodigo(codigo)!
+  assert.deepEqual(montarMesa(lido.semente, lido.mao, lido.contexto), montarMesa(partida.semente, partida.mao, partida.contexto))
+})
+
+teste('números do Perfil: mãos, precisão média e melhor, tenpais e precisão de shanten', () => {
+  let numeros = somarMao(ESTATISTICAS_VAZIAS, 0.5, true)
+  numeros = somarMao(numeros, 1, false)
+  assert.deepEqual([numeros.jogadas, numeros.precisaoMedia, numeros.melhorPrecisao, numeros.tenpais], [2, 0.75, 1, 1])
+  numeros = somarShanten(somarShanten(numeros, true), false)
+  assert.deepEqual([numeros.shantenRespondidas, numeros.shantenCertas], [2, 1])
 })
 
 console.log(`\n${passou} testes do Simulador passaram.`)

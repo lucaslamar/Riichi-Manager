@@ -7,6 +7,7 @@ import { novaSemente } from '@/compartilhado/sorteio/semente'
 import { codigoPedra, TOTAL_TIPOS } from '@/dominios/analisador-descarte/logica/pedras'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { OpcoesAjuste } from '../../interface/BotaoAjustesTreino'
+import { codigoDaPartida, lerCodigo } from '../logica/codigo'
 import type { Duracao } from '../logica/jogo'
 import {
   CONTEXTO_SORTEADO,
@@ -26,18 +27,27 @@ export interface OpcoesSimulador {
   duracao: Duracao
   contexto: ContextoEscolhido
   dicas: boolean
+  perguntarTurno: boolean
 }
 
-const OPCOES_PADRAO: OpcoesSimulador = { duracao: 'real', contexto: CONTEXTO_SORTEADO, dicas: false }
+const OPCOES_PADRAO: OpcoesSimulador = {
+  duracao: 'real',
+  contexto: CONTEXTO_SORTEADO,
+  dicas: false,
+  perguntarTurno: false,
+}
 const DURACOES: Duracao[] = ['real', 'tenpai']
 const TODAS_AS_PEDRAS = Array.from({ length: TOTAL_TIPOS }, (_, pedra) => codigoPedra(pedra))
 
-type ErroInicio = ErroMao | { erro: 'indicador'; pedra: string }
+type ErroInicio = ErroMao | { erro: 'indicador'; pedra: string } | { erro: 'codigo' }
 
 function textoDoErro(traduzir: ReturnType<typeof useI18n>['t'], erro: ErroInicio): string {
   if (erro.erro === 'quantidade') return traduzir('training.simulator.errors.count', { n: erro.n })
-  if (erro.erro === 'copias') return traduzir('training.simulator.errors.copies', { tile: erro.pedra })
-  if (erro.erro === 'indicador') return traduzir('training.simulator.errors.indicator', { tile: erro.pedra })
+  if (erro.erro === 'copias')
+    return traduzir('training.simulator.errors.copies', { tile: erro.pedra })
+  if (erro.erro === 'indicador')
+    return traduzir('training.simulator.errors.indicator', { tile: erro.pedra })
+  if (erro.erro === 'codigo') return traduzir('training.simulator.errors.code')
   return traduzir('training.simulator.errors.format')
 }
 
@@ -77,6 +87,7 @@ function InicioSimulador({
   aoMudarTexto,
   focarMao,
   aoComecar,
+  aoAbrirCodigo,
 }: {
   opcoes: OpcoesSimulador
   aoMudarOpcoes: (opcoes: OpcoesSimulador) => void
@@ -84,9 +95,12 @@ function InicioSimulador({
   aoMudarTexto: (texto: string) => void
   focarMao: boolean
   aoComecar: (pedras: number[] | null) => ErroInicio | null
+  aoAbrirCodigo: (codigo: string) => ErroInicio | null
 }) {
   const { t } = useI18n()
   const [erro, setErro] = useState<ErroInicio | null>(null)
+  const [codigo, setCodigo] = useState('')
+  const [erroCodigo, setErroCodigo] = useState<ErroInicio | null>(null)
   const campoRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     if (focarMao) campoRef.current?.focus()
@@ -101,7 +115,11 @@ function InicioSimulador({
 
   return (
     <div className="sim-inicio">
-      <button type="button" className="treino-botao-principal sim-aleatoria" onClick={() => setErro(aoComecar(null))}>
+      <button
+        type="button"
+        className="treino-botao-principal sim-aleatoria"
+        onClick={() => setErro(aoComecar(null))}
+      >
         <i className="fas fa-shuffle" aria-hidden="true" /> {t('training.simulator.random')}
       </button>
 
@@ -136,6 +154,38 @@ function InicioSimulador({
         {erro && (
           <p id="sim-mao-erro" className="sim-erro" role="alert">
             <TextoComPedras texto={textoDoErro(t, erro)} />
+          </p>
+        )}
+      </form>
+
+      <form
+        className="sim-especifica"
+        onSubmit={(evento) => {
+          evento.preventDefault()
+          setErroCodigo(aoAbrirCodigo(codigo))
+        }}
+      >
+        <label htmlFor="sim-codigo">{t('training.simulator.code')}</label>
+        <p className="treino-dica">{t('training.simulator.codeHelp')}</p>
+        <div className="sim-especifica-linha">
+          <input
+            id="sim-codigo"
+            type="text"
+            autoCapitalize="none"
+            autoComplete="off"
+            spellCheck={false}
+            value={codigo}
+            aria-invalid={erroCodigo !== null}
+            aria-describedby={erroCodigo ? 'sim-codigo-erro' : undefined}
+            onChange={(evento) => setCodigo(evento.target.value)}
+          />
+          <button type="submit" className="btn-contorno">
+            {t('training.simulator.openCode')}
+          </button>
+        </div>
+        {erroCodigo && (
+          <p id="sim-codigo-erro" className="sim-erro" role="alert">
+            <TextoComPedras texto={textoDoErro(t, erroCodigo)} />
           </p>
         )}
       </form>
@@ -183,9 +233,34 @@ function InicioSimulador({
             <span>{t('training.simulator.hintsHelp')}</span>
           </span>
         </label>
+        <label className="sim-dicas">
+          <input
+            type="checkbox"
+            checked={opcoes.perguntarTurno}
+            onChange={(evento) =>
+              aoMudarOpcoes({ ...opcoes, perguntarTurno: evento.target.checked })
+            }
+          />
+          <span>
+            <strong>{t('training.simulator.askEveryTurn')}</strong>
+            <span>{t('training.simulator.askEveryTurnHelp')}</span>
+          </span>
+        </label>
       </section>
     </div>
   )
+}
+
+/** Uma mão em jogo: o que monta a mesa de novo (semente, mão digitada e contexto) e se dá XP. */
+interface Partida {
+  semente: string
+  mao: number[] | null
+  contexto: ContextoEscolhido
+  mesa: Mesa
+  /** Sem dicas e sem repetir: dá XP e conta no Perfil. */
+  oficial: boolean
+  /** Quantas vezes a mesma mão já recomeçou (a chave da tela do jogo). */
+  rodada: number
 }
 
 /**
@@ -200,32 +275,56 @@ export function TelaSimulador({ maoInicial, aoSair }: { maoInicial?: string; aoS
   const [texto, setTexto] = useState(maoInicial ?? '')
   const [focarMao, setFocarMao] = useState(false)
 
-  const montar = (pedras: number[] | null, comOpcoes: OpcoesSimulador) => {
-    const semente = novaSemente()
-    const mesa = montarMesa(semente, pedras, comOpcoes.contexto)
-    return mesa ? { semente, mesa } : null
+  const montar = (
+    semente: string,
+    mao: number[] | null,
+    contexto: ContextoEscolhido,
+    oficial: boolean,
+  ): Partida | null => {
+    const mesa = montarMesa(semente, mao, contexto)
+    return mesa ? { semente, mao, contexto, mesa, oficial, rodada: 0 } : null
   }
-  const [partida, setPartida] = useState<{ semente: string; mesa: Mesa } | null>(() => {
+  const [partida, setPartida] = useState<Partida | null>(() => {
     const lida = maoInicial ? lerMaoDigitada(maoInicial) : null
-    return lida && 'pedras' in lida ? montar(lida.pedras, OPCOES_PADRAO) : null
+    return lida && 'pedras' in lida
+      ? montar(novaSemente(), lida.pedras, CONTEXTO_SORTEADO, true)
+      : null
   })
 
   const comecar = (pedras: number[] | null): ErroInicio | null => {
-    const nova = montar(pedras, opcoes)
+    const nova = montar(novaSemente(), pedras, opcoes.contexto, !opcoes.dicas)
     if (!nova) return { erro: 'indicador', pedra: opcoes.contexto.indicador ?? '' }
     setPartida(nova)
     return null
   }
+  const abrirCodigo = (texto: string): ErroInicio | null => {
+    const lido = lerCodigo(texto)
+    const nova = lido && montar(lido.semente, lido.mao, lido.contexto, !opcoes.dicas)
+    if (!nova) return { erro: 'codigo' }
+    setPartida(nova)
+    return null
+  }
+  const novaMao = () =>
+    setPartida(
+      montar(novaSemente(), null, opcoes.contexto, !opcoes.dicas) ??
+        montar(novaSemente(), null, CONTEXTO_SORTEADO, !opcoes.dicas),
+    )
 
   return (
     <section className="ptd-inicio treino simulador">
       <TituloTela titulo={t('training.modes.simulador.name')} aoVoltar={aoSair} />
       {partida ? (
         <JogoSimulador
-          key={partida.semente}
+          key={`${partida.semente}-${partida.rodada}`}
           mesa={partida.mesa}
+          semente={partida.semente}
+          codigo={codigoDaPartida(partida)}
           opcoes={opcoes}
-          aoNovaMao={() => setPartida(montar(null, opcoes) ?? montar(null, { ...opcoes, contexto: CONTEXTO_SORTEADO }))}
+          oficialAoComecar={partida.oficial}
+          aoNovaMao={novaMao}
+          aoJogarDeNovo={() =>
+            setPartida({ ...partida, oficial: false, rodada: partida.rodada + 1 })
+          }
           aoCarregar={() => {
             setPartida(null)
             setFocarMao(true)
@@ -239,6 +338,7 @@ export function TelaSimulador({ maoInicial, aoSair }: { maoInicial?: string; aoS
           aoMudarTexto={setTexto}
           focarMao={focarMao}
           aoComecar={comecar}
+          aoAbrirCodigo={abrirCodigo}
         />
       )}
     </section>

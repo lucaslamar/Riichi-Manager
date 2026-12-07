@@ -3,7 +3,9 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { codigoPedra } from '@/dominios/analisador-descarte/logica/pedras'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
+import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import { ModalAnalisarMao } from '../../interface/ModalAnalisarMao'
+import { RespostaShanten } from '../../interface/RespostaShanten'
 import {
   batidaDoTsumo,
   comecarJogo,
@@ -16,8 +18,24 @@ import {
   type EstadoSimulador,
 } from '../logica/jogo'
 import type { Mesa } from '../logica/muralha'
+import {
+  eventoDoSimulador,
+  OPCOES_SHANTEN,
+  resumoDaMao,
+  XP_SIMULADOR,
+  xpDoDescarte,
+} from '../logica/resumo'
+import { registrarMaoSimulador } from '../persistencia/simuladorLocal'
 import { CartaoJogada } from './CartaoJogada'
 import { ModalPontuacaoTsumo } from './ModalPontuacaoTsumo'
+import { PerguntaShantenInicial } from './PerguntaShanten'
+import {
+  tituloDoShanten,
+  useResponderShanten,
+  useRotuloShanten,
+  type ShantenRespondido,
+} from './respostaShanten'
+import { ResumoMao } from './ResumoMao'
 import type { OpcoesSimulador } from './TelaSimulador'
 
 type Aba = 'historico' | 'descartes'
@@ -38,17 +56,27 @@ function ItemContexto({ rotulo, pedra }: { rotulo: string; pedra: number }) {
 /**
  * Uma mão do Simulador: a mão em ordem com a comprada à direita, tocar escolhe e
  * tocar de novo (ou Descartar) descarta. Cada descarte ganha a sua cor no
- * histórico, o mais novo em cima, ao lado dos descartes no tablet.
+ * histórico, o mais novo em cima, ao lado dos descartes no tablet. Antes do
+ * primeiro descarte, a pergunta do shanten. No fim, o resumo da mão.
+ * XP e números do Perfil só na mão "oficial": sem dicas, sem repetir a mão e sem rever.
  */
 export function JogoSimulador({
   mesa,
+  semente,
+  codigo,
   opcoes,
+  oficialAoComecar,
   aoNovaMao,
+  aoJogarDeNovo,
   aoCarregar,
 }: {
   mesa: Mesa
+  semente: string
+  codigo: string
   opcoes: OpcoesSimulador
+  oficialAoComecar: boolean
   aoNovaMao: () => void
+  aoJogarDeNovo: () => void
   aoCarregar: () => void
 }) {
   const { t, numero } = useI18n()
@@ -60,10 +88,22 @@ export function JogoSimulador({
   const [analisando, setAnalisando] = useState(false)
   const [vendoPontos, setVendoPontos] = useState(false)
   const [aviso, setAviso] = useState<string | null>(null)
+  const [oficial, setOficial] = useState(oficialAoComecar)
+  const [xp, setXp] = useState(0)
+  // A mão que já veio pronta (14 pedras completas) não tem pergunta.
+  const [shantenInicial, setShantenInicial] = useState<ShantenRespondido | null>(null)
+  const [jogando, setJogando] = useState(() => estados[0].fim !== null)
+  // Com "Perguntar shanten a cada turno": a resposta de cada turno, pelo número de descartes feitos.
+  const [respostasTurno, setRespostasTurno] = useState<Record<number, ShantenRespondido>>({})
+  const responderShanten = useResponderShanten(semente, oficial)
+  const rotuloShanten = useRotuloShanten()
 
   const mao14 = maoCompleta(estado)
   const melhores = useMemo(
-    () => (opcoes.dicas && !estado.fim ? melhoresDescartes(opcoesDoTurno(maoCompleta(estado), estado.descartes, mesa.indicador)) : []),
+    () =>
+      opcoes.dicas && !estado.fim
+        ? melhoresDescartes(opcoesDoTurno(maoCompleta(estado), estado.descartes, mesa.indicador))
+        : [],
     [opcoes.dicas, estado, mesa.indicador],
   )
   const batida = useMemo(() => batidaDoTsumo(estado, mesa), [estado, mesa])
@@ -74,13 +114,40 @@ export function JogoSimulador({
   const limite = limiteDeCompras(opcoes.duracao, mesa)
   const turno = Math.min(estado.jogadas.length + 1, limite)
 
+  const respostaDoTurno = respostasTurno[estado.jogadas.length]
+  const perguntarAgora = opcoes.perguntarTurno && !estado.fim && !respostaDoTurno
+
   const descartarPedra = (pedra: number) => {
-    setEstados([...estados, descartar(estado, mesa, opcoes.duracao, pedra)])
+    const depois = descartar(estado, mesa, opcoes.duracao, pedra)
+    setEstados([...estados, depois])
     setSelecionada(null)
     setAviso(null)
+    if (!oficial) return
+    const eventos = xpDoDescarte(estado, depois).map(({ chave, xp: valor }) =>
+      eventoDoSimulador(semente, chave, valor),
+    )
+    const ganho = eventos.length > 0 ? ganharXp(eventos) : 0
+    setXp(xp + ganho)
+    const { precisao } = resumoDaMao(depois)
+    if (depois.fim && precisao !== null) registrarMaoSimulador(precisao, depois.fim !== 'noten')
+  }
+  const responderTurno = (resposta: number) => {
+    const dada = responderShanten(
+      mao14,
+      resposta,
+      `t${estado.jogadas.length + 1}-shanten`,
+      XP_SIMULADOR.shantenTurno,
+    )
+    setRespostasTurno({ ...respostasTurno, [estado.jogadas.length]: dada })
+    setXp(xp + dada.xp)
+  }
+  const rever = (posicao: number) => {
+    setEstados(estados.slice(0, posicao + 1))
+    setOficial(false)
+    setSelecionada(null)
   }
   const tocar = (indice: number) => {
-    if (estado.fim) return
+    if (estado.fim || perguntarAgora) return
     if (selecionada === indice) descartarPedra(pedras[indice].pedra)
     else setSelecionada(indice)
   }
@@ -94,24 +161,82 @@ export function JogoSimulador({
     }
   }
 
+  const status = (
+    <p className="sim-status" role="status">
+      <span>
+        {opcoes.duracao === 'real'
+          ? t('training.simulator.turn', { n: numero(turno), total: numero(limite) })
+          : t('training.simulator.turnFree', { n: numero(turno) })}
+      </span>
+      <span
+        aria-label={t('training.simulator.wall', {
+          n: numero(mesa.muralha.length - estado.proxima),
+        })}
+      >
+        <i className="fas fa-layer-group" aria-hidden="true" />{' '}
+        <span aria-hidden="true">{numero(mesa.muralha.length - estado.proxima)}</span>
+      </span>
+    </p>
+  )
+  const contexto = (
+    <ul className="treino-contexto sim-contexto">
+      <ItemContexto
+        rotulo={t('training.simulator.round')}
+        pedra={Number(mesa.ventoRodada[0]) + 26}
+      />
+      <ItemContexto
+        rotulo={t('training.simulator.seat')}
+        pedra={Number(mesa.ventoAssento[0]) + 26}
+      />
+      <ItemContexto rotulo={t('training.simulator.dora')} pedra={mesa.indicador} />
+    </ul>
+  )
+
+  if (!jogando) {
+    return (
+      <>
+        {contexto}
+        <PerguntaShantenInicial
+          mao={mesa.mao}
+          indicador={mesa.indicador}
+          semente={semente}
+          oficial={oficial}
+          aoComecar={(resposta) => {
+            setShantenInicial(resposta)
+            setXp(xp + resposta.xp)
+            setJogando(true)
+          }}
+        />
+      </>
+    )
+  }
+
   return (
     <>
-      <p className="sim-status" role="status">
-        <span>
-          {opcoes.duracao === 'real'
-            ? t('training.simulator.turn', { n: numero(turno), total: numero(limite) })
-            : t('training.simulator.turnFree', { n: numero(turno) })}
-        </span>
-        <span aria-label={t('training.simulator.wall', { n: numero(mesa.muralha.length - estado.proxima) })}>
-          <i className="fas fa-layer-group" aria-hidden="true" />{' '}
-          <span aria-hidden="true">{numero(mesa.muralha.length - estado.proxima)}</span>
-        </span>
-      </p>
-      <ul className="treino-contexto sim-contexto">
-        <ItemContexto rotulo={t('training.simulator.round')} pedra={Number(mesa.ventoRodada[0]) + 26} />
-        <ItemContexto rotulo={t('training.simulator.seat')} pedra={Number(mesa.ventoAssento[0]) + 26} />
-        <ItemContexto rotulo={t('training.simulator.dora')} pedra={mesa.indicador} />
-      </ul>
+      {status}
+      {contexto}
+      {perguntarAgora && (
+        <div className="sim-pergunta-turno">
+          <p className="treino-enunciado">{t('training.simulator.shanten.turnQuestion')}</p>
+          <RespostaShanten
+            resposta={null}
+            certa={-1}
+            aoResponder={responderTurno}
+            opcoes={OPCOES_SHANTEN}
+            rotulo={rotuloShanten}
+          />
+        </div>
+      )}
+      {opcoes.perguntarTurno && respostaDoTurno && !estado.fim && (
+        <p
+          className={`sim-resposta-turno ${respostaDoTurno.acertou ? 'certa' : 'errada'}`}
+          role="status"
+        >
+          <span aria-hidden="true">{respostaDoTurno.acertou ? '✓' : '✕'}</span>{' '}
+          {tituloDoShanten(t, respostaDoTurno)}
+          {respostaDoTurno.xp > 0 && ` · ${t('training.feedback.xp', { n: respostaDoTurno.xp })}`}
+        </p>
+      )}
 
       <div className="sim-mao" role="group" aria-label={t('training.simulator.handLabel')}>
         {pedras.map(({ pedra, comprada }, indice) => {
@@ -129,7 +254,7 @@ export function JogoSimulador({
               key={indice}
               type="button"
               className={classes.join(' ')}
-              disabled={estado.fim !== null}
+              disabled={estado.fim !== null || perguntarAgora}
               aria-pressed={selecionada === indice}
               aria-label={`${nomePedraAcessivel(codigo)}${comprada ? `, ${t('training.simulator.drawn')}` : ''}`}
               onClick={() => tocar(indice)}
@@ -141,25 +266,29 @@ export function JogoSimulador({
       </div>
 
       {estado.fim ? (
-        <section className={`sim-fim ${estado.fim}`} aria-live="polite">
-          <h2>{t(`training.simulator.end.${estado.fim}`)}</h2>
-          <p>{t(`training.simulator.end.${estado.fim}Text`)}</p>
-          {batida && (
-            <button type="button" className="btn-contorno" onClick={() => setVendoPontos(true)}>
-              <i className="fas fa-calculator" aria-hidden="true" /> {t('training.simulator.end.seeScore')}
-            </button>
-          )}
-        </section>
+        <ResumoMao
+          estado={estado}
+          oficial={oficial}
+          xp={xp}
+          shantenInicial={shantenInicial ? shantenInicial.acertou : null}
+          codigo={codigo}
+          temPontuacao={batida !== null}
+          aoVerPontos={() => setVendoPontos(true)}
+          aoRever={rever}
+          aoJogarDeNovo={aoJogarDeNovo}
+        />
       ) : (
         <button
           type="button"
           className="treino-botao-principal sim-descartar"
-          disabled={selecionada === null}
+          disabled={selecionada === null || perguntarAgora}
           onClick={() => selecionada !== null && descartarPedra(pedras[selecionada].pedra)}
         >
           {selecionada === null
             ? t('training.simulator.discard')
-            : t('training.simulator.discardTile', { tile: nomePedraAcessivel(codigoPedra(pedras[selecionada].pedra)) })}
+            : t('training.simulator.discardTile', {
+                tile: nomePedraAcessivel(codigoPedra(pedras[selecionada].pedra)),
+              })}
         </button>
       )}
 
@@ -186,8 +315,14 @@ export function JogoSimulador({
             <i className="fas fa-rotate-left" aria-hidden="true" /> {t('training.simulator.undo')}
           </button>
         )}
-        <button type="button" className="btn-contorno" disabled={mao14.length !== 14} onClick={() => setAnalisando(true)}>
-          <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.simulator.analyze')}
+        <button
+          type="button"
+          className="btn-contorno"
+          disabled={mao14.length !== 14}
+          onClick={() => setAnalisando(true)}
+        >
+          <i className="fas fa-magnifying-glass-chart" aria-hidden="true" />{' '}
+          {t('training.simulator.analyze')}
         </button>
       </div>
       <p className="sim-aviso" role="status">
@@ -223,7 +358,9 @@ export function JogoSimulador({
           ) : (
             <ol className="sim-historico" reversed>
               {estado.jogadas
-                .map((jogada, indice) => <CartaoJogada key={indice} jogada={jogada} numero={indice + 1} />)
+                .map((jogada, indice) => (
+                  <CartaoJogada key={indice} jogada={jogada} numero={indice + 1} />
+                ))
                 .reverse()}
             </ol>
           )}
@@ -241,7 +378,11 @@ export function JogoSimulador({
             <ol className="sim-rio">
               {estado.jogadas.map((jogada, indice) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: os descartes só crescem
-                <li key={indice} className={jogada.cor} aria-label={nomePedraAcessivel(jogada.descarte)}>
+                <li
+                  key={indice}
+                  className={jogada.cor}
+                  aria-label={nomePedraAcessivel(jogada.descarte)}
+                >
                   <PedraYaku pedra={jogada.descarte} />
                 </li>
               ))}
@@ -250,8 +391,12 @@ export function JogoSimulador({
         </section>
       </div>
 
-      {analisando && <ModalAnalisarMao mao={maoEmMpsz(mao14)} aoFechar={() => setAnalisando(false)} />}
-      {vendoPontos && batida && <ModalPontuacaoTsumo batida={batida} aoFechar={() => setVendoPontos(false)} />}
+      {analisando && (
+        <ModalAnalisarMao mao={maoEmMpsz(mao14)} aoFechar={() => setAnalisando(false)} />
+      )}
+      {vendoPontos && batida && (
+        <ModalPontuacaoTsumo batida={batida} aoFechar={() => setVendoPontos(false)} />
+      )}
     </>
   )
 }

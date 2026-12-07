@@ -467,3 +467,102 @@
   height: auto;
   aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
 }
+
+/* ─── Shanten a cada turno e resumo da mão ───────────────────────────────── */
+
+.sim-pergunta-turno {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-pergunta-turno .treino-enunciado {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sim-resposta-turno {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sim-resposta-turno.certa {
+  color: var(--texto-positivo);
+}
+
+.sim-resposta-turno.errada {
+  color: var(--texto-erro);
+}
+
+.sim-resumo-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sim-resumo-numeros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--texto-principal) 6%, transparent);
+}
+
+.sim-resumo-numeros dt {
+  color: var(--texto-apoio);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sim-resumo-numeros dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-resumo-numeros .verde dd {
+  color: var(--texto-positivo);
+}
+
+.sim-resumo-numeros .amarelo dd {
+  color: var(--texto-aviso);
+}
+
+.sim-resumo-numeros .vermelho dd {
+  color: var(--texto-erro);
+}
+
+.sim-pior {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sim-pior h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sim-pior .btn-contorno,
+.sim-resumo-acoes .btn-contorno {
+  min-height: 44px;
+}
+
+.sim-resumo-acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sim-resumo-acoes .treino-botao-principal {
+  grid-column: 1 / -1;
+}
+
+.sim-fim .sim-aviso {
+  margin: 8px 0 0;
+}

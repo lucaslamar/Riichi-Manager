@@ -4,15 +4,19 @@ import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 /** Opções da spec: 0 (tenpai) a 4. */
 const OPCOES = [0, 1, 2, 3, 4]
 
-/** Botões de 0 a 4. Depois de responder, a certa fica verde e a errada vermelha. */
+/** Botões de 0 a 4 (o Simulador passa até 5+). Depois de responder, a certa fica verde e a errada vermelha. */
 export function RespostaShanten({
   resposta,
   certa,
   aoResponder,
+  opcoes = OPCOES,
+  rotulo,
 }: {
   resposta: number | null
   certa: number
   aoResponder: (shanten: number) => void
+  opcoes?: readonly number[]
+  rotulo?: (shanten: number) => string
 }) {
   const { t } = useI18n()
   const respondida = resposta !== null
@@ -25,7 +29,7 @@ export function RespostaShanten({
 
   return (
     <div className="treino-opcoes" role="group" aria-label={t('training.session.options')}>
-      {OPCOES.map((opcao) => (
+      {opcoes.map((opcao) => (
         <button
           key={opcao}
           type="button"
@@ -34,7 +38,7 @@ export function RespostaShanten({
           aria-pressed={respondida ? opcao === resposta : undefined}
           onClick={() => aoResponder(opcao)}
         >
-          {rotuloShanten(t, opcao)}
+          {rotulo ? rotulo(opcao) : rotuloShanten(t, opcao)}
         </button>
       ))}
     </div>

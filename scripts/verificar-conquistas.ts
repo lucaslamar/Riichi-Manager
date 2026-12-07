@@ -193,6 +193,7 @@ teste('progresso: importar troca tudo e guarda uma cópia do anterior', () => {
     perfil: perfilAntes,
     tutorial: tutorialAntes,
     desafio: null,
+    treino: null,
   })
   assert.equal(dados.get(CHAVE_TUTORIAL), JSON.stringify({ concluidos: ['pedras'] }))
   const perfil = lerPerfil()
