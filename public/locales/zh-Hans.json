@@ -472,6 +472,11 @@
         "name": "计算点数",
         "help": "找出役种和宝牌，算出这手牌值多少。",
         "why": "会算番、符和点数，就能核对分数、判断什么时候值得冒险，并明白每手牌真正值多少。"
+      },
+      "simulador": {
+        "name": "模拟器",
+        "help": "完整打一手牌，查看每次打牌的颜色。",
+        "why": "实战中，每次摸牌手牌都会变化，已经出现的牌也很重要。从头到尾打完一手牌，并在每次打牌后得到点评，就能像在牌桌上一样练习牌效。"
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "下一题",
       "keyboardLegend": "键盘上绿色 ✓ 是你选对的听牌，+ 是漏选的，红色 ✗ 是不能和牌的牌。",
       "keyboardLegendUseful": "键盘上绿色 ✓ 是你选中的有效牌，+ 是漏选的牌，红色 ✗ 是对手牌没有帮助的牌。",
-      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！"
+      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！",
+      "playHand": "打这手牌"
     },
     "settings": {
       "button": "训练设置",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "{{name}}训练什么？"
+    },
+    "simulator": {
+      "random": "随机手牌",
+      "specific": "指定手牌",
+      "specificHelp": "用 MPSZ 输入，13 张（第 14 张由应用摸）或 14 张。",
+      "load": "载入",
+      "options": "选项",
+      "duration": "长度",
+      "durations": {
+        "real": "实战（18 次摸牌）",
+        "tenpai": "直到听牌"
+      },
+      "context": "场况",
+      "roundWind": "场风",
+      "seatWind": "自风",
+      "doraIndicator": "宝牌指示牌",
+      "randomValue": "随机",
+      "hints": "先显示提示",
+      "hintsHelp": "选择前最佳的牌会发光，并且可以撤销打牌。适合学习。",
+      "errors": {
+        "format": "无法读取手牌。请输入数字和花色，例如 123m456p789s1122z。",
+        "count": "手牌有 {{n}} 张。需要 13 或 14 张。",
+        "copies": "手牌中 [{{tile}}] 超过 4 张。",
+        "indicator": "没有剩余的 [{{tile}}] 可作为宝牌指示牌。请选择其他牌或保持随机。"
+      },
+      "turn": "第 {{n}}/{{total}} 巡",
+      "turnFree": "第 {{n}} 巡",
+      "turnShort": "第 {{n}} 巡",
+      "wall": "牌山剩 {{n}} 张",
+      "round": "场风",
+      "seat": "自风",
+      "dora": "指示牌",
+      "handLabel": "你的手牌。点一张牌选中，再点一次打出。",
+      "drawn": "摸到的牌",
+      "discard": "打出",
+      "discardTile": "打出{{tile}}",
+      "toolbar": "手牌工具",
+      "newHand": "新手牌",
+      "copy": "复制手牌",
+      "copied": "已复制手牌：{{hand}}",
+      "copyFailed": "无法复制。手牌是 {{hand}}。",
+      "loadHand": "载入手牌",
+      "undo": "撤销",
+      "analyze": "分析",
+      "tabs": "记录和舍牌",
+      "history": "记录",
+      "discards": "舍牌",
+      "emptyHistory": "每次打牌都会带着颜色显示在这里，最新的在上面。",
+      "emptyDiscards": "还没有舍牌。",
+      "feedback": {
+        "verde": "很好！[{{tile}}] 保留 {{n}} 张有效牌。",
+        "amarelo": "[{{tile}}] 留下 {{n}} 张有效牌。最佳是 [{{best}}]，有 {{bestN}} 张。",
+        "vermelho": "[{{tile}}] 让向听数增加了。最佳是 [{{best}}]，有 {{bestN}} 张有效牌。",
+        "verdeLabel": "最佳选择",
+        "amareloLabel": "不错，但不是最佳",
+        "vermelhoLabel": "后退",
+        "tenpai": "听牌！等待 {{tiles}}",
+        "furiten": "注意振听：{{tiles}} 已经在你的舍牌中。",
+        "useful": "有效牌（{{n}}）"
+      },
+      "end": {
+        "tsumo": "自摸！",
+        "tenpai": "听牌",
+        "noten": "未听牌",
+        "tsumoText": "摸到的牌完成了手牌。",
+        "tenpaiText": "这手牌以听牌结束。",
+        "notenText": "这手牌未听牌结束。",
+        "seeScore": "查看点数",
+        "scoreTitle": "自摸点数"
+      }
     }
   },
   "menu": {

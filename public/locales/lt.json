@@ -472,6 +472,11 @@
         "name": "Skaičiuokite taškus",
         "help": "Raskite Yaku ir dora ir apskaičiuokite, kiek verta ranka.",
         "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
+      },
+      "simulador": {
+        "name": "Simuliatorius",
+        "help": "Sužaiskite visą ranką ir pamatykite kiekvieno išmetimo spalvą.",
+        "why": "Žaidime ranka keičiasi po kiekvieno ėmimo, o jau pasirodžiusios plytelės svarbios. Žaidžiant ranką nuo pradžios iki galo ir gaunant įvertinimą po kiekvieno išmetimo, efektyvumas lavinamas taip, kaip jis vyksta prie stalo."
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "Kitas",
       "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
       "keyboardLegendUseful": "Klaviatūroje žalia ✓ – naudingi akmenys, kuriuos pažymėjote, + – praleisti, o raudona ✗ – nepadedantys rankai.",
-      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
+      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!",
+      "playHand": "Žaisti šią ranką"
     },
     "settings": {
       "button": "Treniruotės nustatymai",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "Ką treniruoja „{{name}}“?"
+    },
+    "simulator": {
+      "random": "Atsitiktinė ranka",
+      "specific": "Konkreti ranka",
+      "specificHelp": "Įrašykite MPSZ formatu: 13 plytelių (14-ąją paims programa) arba 14.",
+      "load": "Įkelti",
+      "options": "Parinktys",
+      "duration": "Trukmė",
+      "durations": {
+        "real": "Tikras žaidimas (18 ėmimų)",
+        "tenpai": "Iki tenpai"
+      },
+      "context": "Kontekstas",
+      "roundWind": "Raundo vėjas",
+      "seatWind": "Vietos vėjas",
+      "doraIndicator": "Dora indikatorius",
+      "randomValue": "Atsitiktinis",
+      "hints": "Rodyti užuominas iš anksto",
+      "hintsHelp": "Geriausia plytelė švyti prieš jums renkantis, o išmetimą galima atšaukti. Tinka mokytis.",
+      "errors": {
+        "format": "Nepavyko perskaityti rankos. Įrašykite skaičius ir rūšį, pvz., 123m456p789s1122z.",
+        "count": "Rankoje yra {{n}} plytelių. Reikia 13 arba 14.",
+        "copies": "Rankoje daugiau nei 4 [{{tile}}].",
+        "indicator": "Neliko nė vienos [{{tile}}] dora indikatoriui. Pasirinkite kitą arba palikite atsitiktinį."
+      },
+      "turn": "Ėjimas {{n}}/{{total}}",
+      "turnFree": "Ėjimas {{n}}",
+      "turnShort": "Ėjimas {{n}}",
+      "wall": "Sienoje liko {{n}} plytelių",
+      "round": "Raundas",
+      "seat": "Vieta",
+      "dora": "Indikatorius",
+      "handLabel": "Jūsų ranka. Bakstelėkite plytelę, kad ją pasirinktumėte, ir dar kartą, kad išmestumėte.",
+      "drawn": "paimta",
+      "discard": "Išmesti",
+      "discardTile": "Išmesti {{tile}}",
+      "toolbar": "Rankos įrankiai",
+      "newHand": "Nauja ranka",
+      "copy": "Kopijuoti ranką",
+      "copied": "Ranka nukopijuota: {{hand}}",
+      "copyFailed": "Nepavyko nukopijuoti. Ranka: {{hand}}.",
+      "loadHand": "Įkelti ranką",
+      "undo": "Atšaukti",
+      "analyze": "Analizuoti",
+      "tabs": "Istorija ir išmetimai",
+      "history": "Istorija",
+      "discards": "Išmetimai",
+      "emptyHistory": "Kiekvienas išmetimas atsiranda čia su savo spalva, naujausias viršuje.",
+      "emptyDiscards": "Išmetimų dar nėra.",
+      "feedback": {
+        "verde": "Puiku! [{{tile}}] išlaiko {{n}} naudingų plytelių.",
+        "amarelo": "[{{tile}}] palieka {{n}} naudingų plytelių. Geriausia buvo [{{best}}] su {{bestN}}.",
+        "vermelho": "[{{tile}}] padidino jūsų shanten. Geriausia buvo [{{best}}] su {{bestN}} naudingų plytelių.",
+        "verdeLabel": "Geriausias pasirinkimas",
+        "amareloLabel": "Gerai, bet ne geriausia",
+        "vermelhoLabel": "Atsitraukė",
+        "tenpai": "Tenpai! Laukiama {{tiles}}",
+        "furiten": "Saugokitės furiten: {{tiles}} jau yra jūsų išmetimuose.",
+        "useful": "Naudingos plytelės ({{n}})"
+      },
+      "end": {
+        "tsumo": "Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "Paimta plytelė užbaigė ranką.",
+        "tenpaiText": "Ranka baigėsi tenpai.",
+        "notenText": "Ranka baigėsi be tenpai.",
+        "seeScore": "Žiūrėti taškus",
+        "scoreTitle": "Tsumo taškai"
+      }
     }
   },
   "menu": {

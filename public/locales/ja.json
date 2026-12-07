@@ -472,6 +472,11 @@
         "name": "点数を計算",
         "help": "役とドラを見つけて、手の点数を出します。",
         "why": "翻・符・点数が分かれば、点数表を確認でき、いつ勝負すべきかを決め、それぞれの手の本当の価値を理解できます。"
+      },
+      "simulador": {
+        "name": "シミュレーター",
+        "help": "1局まるごと打って、打牌ごとの色を確認します。",
+        "why": "実戦では、ツモのたびに手牌が変わり、すでに見えている牌も関係します。1局を最初から最後まで打ち、打牌ごとに添削を受けることで、卓上と同じ形で牌効率を鍛えられます。"
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "次へ",
       "keyboardLegend": "キーボードの緑の✓は選んだ待ち、+は選び忘れた待ち、赤の✗は和了にならない牌です。",
       "keyboardLegendUseful": "キーボードの緑の ✓ は選んだ有効牌、+ は選び漏れ、赤い ✗ は手を進めない牌です。",
-      "streakBonus": "{{n}}問連続正解で+{{xp}} XP！"
+      "streakBonus": "{{n}}問連続正解で+{{xp}} XP！",
+      "playHand": "この手牌を打つ"
     },
     "settings": {
       "button": "トレーニングの設定",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "{{name}}で何を鍛える？"
+    },
+    "simulator": {
+      "random": "ランダムな手牌",
+      "specific": "手牌を指定",
+      "specificHelp": "MPSZで入力します。13枚（14枚目はアプリがツモ）か14枚。",
+      "load": "読み込む",
+      "options": "オプション",
+      "duration": "長さ",
+      "durations": {
+        "real": "実戦（18ツモ）",
+        "tenpai": "聴牌まで"
+      },
+      "context": "状況",
+      "roundWind": "場風",
+      "seatWind": "自風",
+      "doraIndicator": "ドラ表示牌",
+      "randomValue": "ランダム",
+      "hints": "先にヒントを表示",
+      "hintsHelp": "選ぶ前に最善の牌が光り、打牌を取り消せます。学習向けです。",
+      "errors": {
+        "format": "手牌を読み取れませんでした。123m456p789s1122z のように数字と種類を入力してください。",
+        "count": "手牌が{{n}}枚です。13枚か14枚が必要です。",
+        "copies": "[{{tile}}]が4枚を超えています。",
+        "indicator": "ドラ表示牌にする[{{tile}}]が残っていません。別の牌を選ぶか、ランダムにしてください。"
+      },
+      "turn": "{{n}}/{{total}}巡目",
+      "turnFree": "{{n}}巡目",
+      "turnShort": "{{n}}巡目",
+      "wall": "山に残り{{n}}枚",
+      "round": "場風",
+      "seat": "自風",
+      "dora": "表示牌",
+      "handLabel": "あなたの手牌。牌をタップして選び、もう一度タップで打牌します。",
+      "drawn": "ツモ牌",
+      "discard": "打牌",
+      "discardTile": "{{tile}}を打牌",
+      "toolbar": "手牌のツール",
+      "newHand": "新しい手牌",
+      "copy": "手牌をコピー",
+      "copied": "手牌をコピーしました: {{hand}}",
+      "copyFailed": "コピーできませんでした。手牌は {{hand}} です。",
+      "loadHand": "手牌を読み込む",
+      "undo": "取り消し",
+      "analyze": "分析",
+      "tabs": "履歴と捨て牌",
+      "history": "履歴",
+      "discards": "捨て牌",
+      "emptyHistory": "打牌ごとに色付きでここに表示されます。新しいものが上です。",
+      "emptyDiscards": "まだ捨て牌はありません。",
+      "feedback": {
+        "verde": "お見事！[{{tile}}]で有効牌{{n}}枚を保てます。",
+        "amarelo": "[{{tile}}]だと有効牌{{n}}枚です。最善は[{{best}}]で{{bestN}}枚でした。",
+        "vermelho": "[{{tile}}]で向聴数が増えました。最善は[{{best}}]で有効牌{{bestN}}枚でした。",
+        "verdeLabel": "最善",
+        "amareloLabel": "悪くないが最善ではない",
+        "vermelhoLabel": "後退",
+        "tenpai": "聴牌！待ちは{{tiles}}",
+        "furiten": "フリテンに注意: {{tiles}}はすでに捨て牌にあります。",
+        "useful": "有効牌（{{n}}枚）"
+      },
+      "end": {
+        "tsumo": "ツモ！",
+        "tenpai": "聴牌",
+        "noten": "ノーテン",
+        "tsumoText": "ツモ牌で手牌が完成しました。",
+        "tenpaiText": "聴牌で終わりました。",
+        "notenText": "ノーテンで終わりました。",
+        "seeScore": "点数を見る",
+        "scoreTitle": "ツモの点数"
+      }
     }
   },
   "menu": {

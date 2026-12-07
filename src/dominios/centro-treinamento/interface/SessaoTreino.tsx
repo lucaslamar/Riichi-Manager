@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
@@ -6,6 +6,7 @@ import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
 import type { ModoComPerguntas } from '../logica/sessao'
+import { TelaSimulador } from '../simulador/interface/TelaSimulador'
 import type { RespostaPontos as RespostaDosPontos } from '../logica/tipos'
 import { BotaoAjustesTreino } from './BotaoAjustesTreino'
 import { CartaoFeedback } from './CartaoFeedback'
@@ -40,6 +41,12 @@ function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; ro
   )
 }
 
+/** O deslize volta pela tela do modo. Fica num componente para registrar de novo depois do Simulador. */
+function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
+  useVoltarPorDeslize(aoVoltar)
+  return null
+}
+
 /**
  * Tela de um modo do Treino, sem fim: a mão, o jeito de responder e a correção,
  * e depois outra mão. Os ajustes do cabeçalho escolhem as pedras da mão.
@@ -48,7 +55,8 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
   const { t, idioma } = useI18n()
   const treino = useTreino(modo)
   const { pergunta, respondida, numero } = treino
-  useVoltarPorDeslize(aoSair)
+  // "Jogar esta mão" abre o Simulador por cima e, ao voltar, a pergunta continua onde estava.
+  const [jogando, setJogando] = useState<string | null>(null)
 
   // A pergunta nova traz o enunciado para a tela, com o foco nele para o leitor de tela.
   const enunciadoRef = useRef<HTMLHeadingElement>(null)
@@ -57,8 +65,11 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
   }, [numero])
 
+  if (jogando) return <TelaSimulador maoInicial={jogando} aoSair={() => setJogando(null)} />
+
   return (
     <section className="ptd-inicio treino">
+      <VoltarPorDeslize aoVoltar={aoSair} />
       <TituloTela
         titulo={t(`training.modes.${modo}.name`)}
         aoVoltar={aoSair}
@@ -138,7 +149,7 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         )}
       </div>
       {respondida && (
-        <CartaoFeedback pergunta={pergunta} resposta={respondida} aoAvancar={treino.avancar} />
+        <CartaoFeedback pergunta={pergunta} resposta={respondida} aoAvancar={treino.avancar} aoJogarMao={setJogando} />
       )}
     </section>
   )

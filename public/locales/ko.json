@@ -472,6 +472,11 @@
         "name": "점수 계산",
         "help": "역과 도라를 찾고 패의 점수를 계산합니다.",
         "why": "판, 부, 점수를 알면 점수를 확인하고, 언제 승부할지 정하고, 각 손의 진짜 가치를 이해할 수 있습니다."
+      },
+      "simulador": {
+        "name": "시뮬레이터",
+        "help": "한 판을 통째로 치고 버림패마다 색을 확인하세요.",
+        "why": "실전에서는 쯔모할 때마다 손패가 바뀌고 이미 나온 패도 중요합니다. 처음부터 끝까지 한 판을 치며 버림패마다 피드백을 받으면 테이블에서와 같은 방식으로 효율을 연습할 수 있습니다."
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "다음",
       "keyboardLegend": "키보드에서 초록 ✓는 고른 대기, +는 빠뜨린 대기, 빨간 ✗는 손패를 완성하지 않는 패예요.",
       "keyboardLegendUseful": "키보드에서 초록 ✓는 고른 유효패, +는 빠뜨린 패, 빨간 ✗는 손패에 도움이 안 되는 패입니다.",
-      "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!"
+      "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!",
+      "playHand": "이 손패로 치기"
     },
     "settings": {
       "button": "훈련 설정",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "{{name}}은(는) 무엇을 훈련하나요?"
+    },
+    "simulator": {
+      "random": "무작위 손패",
+      "specific": "손패 지정",
+      "specificHelp": "MPSZ로 입력하세요. 13장(14번째는 앱이 쯔모) 또는 14장.",
+      "load": "불러오기",
+      "options": "옵션",
+      "duration": "길이",
+      "durations": {
+        "real": "실전 (18번 쯔모)",
+        "tenpai": "텐파이까지"
+      },
+      "context": "상황",
+      "roundWind": "장풍",
+      "seatWind": "자풍",
+      "doraIndicator": "도라 표시패",
+      "randomValue": "무작위",
+      "hints": "먼저 힌트 보기",
+      "hintsHelp": "고르기 전에 가장 좋은 패가 빛나고, 버림을 되돌릴 수 있습니다. 배우기에 좋습니다.",
+      "errors": {
+        "format": "손패를 읽을 수 없습니다. 123m456p789s1122z처럼 숫자와 종류를 입력하세요.",
+        "count": "손패가 {{n}}장입니다. 13장 또는 14장이어야 합니다.",
+        "copies": "[{{tile}}]가 4장을 넘습니다.",
+        "indicator": "도라 표시패로 쓸 [{{tile}}]가 남아 있지 않습니다. 다른 패를 고르거나 무작위로 두세요."
+      },
+      "turn": "{{n}}/{{total}}순",
+      "turnFree": "{{n}}순",
+      "turnShort": "{{n}}순",
+      "wall": "패산에 {{n}}장",
+      "round": "장풍",
+      "seat": "자풍",
+      "dora": "표시패",
+      "handLabel": "내 손패. 패를 눌러 고르고 한 번 더 눌러 버리세요.",
+      "drawn": "쯔모한 패",
+      "discard": "버리기",
+      "discardTile": "{{tile}} 버리기",
+      "toolbar": "손패 도구",
+      "newHand": "새 손패",
+      "copy": "손패 복사",
+      "copied": "손패를 복사했습니다: {{hand}}",
+      "copyFailed": "복사하지 못했습니다. 손패는 {{hand}}입니다.",
+      "loadHand": "손패 불러오기",
+      "undo": "되돌리기",
+      "analyze": "분석",
+      "tabs": "기록과 버림패",
+      "history": "기록",
+      "discards": "버림패",
+      "emptyHistory": "버림패마다 색과 함께 여기에 나옵니다. 최신이 위에 있습니다.",
+      "emptyDiscards": "아직 버림패가 없습니다.",
+      "feedback": {
+        "verde": "좋아요! [{{tile}}]로 유효패 {{n}}장을 유지합니다.",
+        "amarelo": "[{{tile}}]는 유효패 {{n}}장을 남깁니다. 최선은 [{{best}}]로 {{bestN}}장이었습니다.",
+        "vermelho": "[{{tile}}]로 샹텐이 늘었습니다. 최선은 [{{best}}]로 유효패 {{bestN}}장이었습니다.",
+        "verdeLabel": "최선의 선택",
+        "amareloLabel": "좋지만 최선은 아님",
+        "vermelhoLabel": "후퇴",
+        "tenpai": "텐파이! 대기패 {{tiles}}",
+        "furiten": "후리텐 주의: {{tiles}}는 이미 내 버림패에 있습니다.",
+        "useful": "유효패 ({{n}}장)"
+      },
+      "end": {
+        "tsumo": "쯔모!",
+        "tenpai": "텐파이",
+        "noten": "노텐",
+        "tsumoText": "쯔모한 패로 손패가 완성되었습니다.",
+        "tenpaiText": "텐파이로 끝났습니다.",
+        "notenText": "노텐으로 끝났습니다.",
+        "seeScore": "점수 보기",
+        "scoreTitle": "쯔모 점수"
+      }
     }
   },
   "menu": {

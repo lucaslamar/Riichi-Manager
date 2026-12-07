@@ -154,6 +154,14 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 
 - Testes: `npm run test:analisador` (`scripts/verificar-analisador-descarte.ts`), seguindo o padrão `scripts/verificar-*.ts` do projeto em vez de `__tests__`.
 
+## Simulador de eficiência (passo 24)
+
+- `src/dominios/centro-treinamento/simulador`. `logica/muralha.ts` (puro): `montarMesa(semente, mão ou null, contexto)` embaralha as 136 pedras menos a mão com `aleatorioComSemente`, tira o indicador e o resto do muro morto e sorteia os ventos que não foram escolhidos. `lerMaoDigitada` valida o MPSZ (13 ou 14, no máximo 4 de cada). As pedras são números de 0 a 33, como no analisador.
+- `logica/jogo.ts` (puro): `opcoesDoTurno` (cada descarte com o shanten de `shantenContagem` e as pedras úteis de `ukeireDe`, com as visíveis: mão, descartes e indicador), `corDoDescarte`, `melhoresDescartes`, `comecarJogo` e `descartar` (devolvem um `EstadoSimulador` novo com a `Jogada` corrigida, a compra seguinte e o fim), `batidaDoTsumo` (a `Batida` do Treino para o motor da Calculadora).
+- `interface`: `TelaSimulador` (começo e opções, `useVoltarPorDeslize`), `JogoSimulador` (a pilha de estados para o Desfazer, mão, barra, abas Histórico e Descartes), `CartaoJogada` (a cor, o texto com `TextoComPedras`, as pedras úteis em `details`), `ModalPontuacaoTsumo` (`perguntaDePontos` com `BatidaTreino`, `ListaYakuTreino` e `ComposicaoFu`) e `simulador.css`. Reaproveita `OpcoesAjuste` (exportado do `BotaoAjustesTreino`), `ModalAnalisarMao` e as classes `treino-pedra-descarte`, `treino-contexto` e `treino-uteis`.
+- Entradas: `PaginaAprender` abre a `TelaSimulador` pelo cartão `MODO_SIMULADOR` (em `logica/modos.ts`). A `SessaoTreino` mostra a `TelaSimulador` no lugar dela pelo estado `jogando` (o `CartaoFeedback` recebe `aoJogarMao`), e o deslize da sessão fica num componente que registra de novo ao voltar.
+- Testes: `npm run test:simulador` (`scripts/verificar-simulador.ts`): cores com `699m444577p45666s` (melhor 6m) e empate, pedras úteis com descartes e indicador, muro pela semente, leitura do MPSZ, tenpai, tsumo com o motor da Calculadora, furiten, as 18 jogadas da partida real e menos de 50 ms por turno.
+
 ## Desafio do dia (passo 21)
 
 - `src/dominios/desafio-diario`. `logica` (puro): `tipos.ts` (o que o app lê do banco: id, tipo, dificuldade, mão e, nas batidas, a `Batida` do Treino, mais `PerguntaDesafio`, `Resultado`, `RegistroDia` e `HistoricoDesafio`), `pergunta.ts` (`perguntaDoDesafio`: a pergunta do Treino de cada desafio, com `perguntaDaMao`, `perguntaDosYaku` e `perguntaDePontos` e a semente da id, guardada em memória), `desafio.ts` (datas, `corrigir`, pontos, `eventoDaResposta`, `eventosDoFim`, `sequenciaAte`, `QUADRADO`), `reserva.ts` (dia fora do banco pelos geradores do Treino) e `historico.ts` (`interpretarHistorico`).

@@ -1,0 +1,469 @@
+/*
+ * Simulador de eficiência (Treino): começo, mão, histórico e descartes. Usa a
+ * largura do hub da Partida (.ptd-inicio), os estilos do Treino e só os tokens de cor.
+ */
+
+/* ─── Começo ──────────────────────────────────────────────────────────────── */
+
+.sim-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sim-aleatoria {
+  width: 100%;
+}
+
+.sim-especifica {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-especifica > label,
+.sim-opcoes > h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.sim-especifica .treino-dica {
+  margin: 0;
+}
+
+.sim-especifica-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.sim-especifica-linha input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font: inherit;
+  font-family: ui-monospace, monospace;
+}
+
+.sim-especifica-linha input[aria-invalid='true'] {
+  border-color: var(--texto-erro);
+}
+
+.sim-especifica-linha .btn-contorno {
+  min-height: 44px;
+}
+
+.sim-erro {
+  margin: 0;
+  color: var(--texto-erro);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sim-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-seletores {
+  display: grid;
+  gap: 8px;
+}
+
+.sim-seletor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.sim-seletor select {
+  min-height: 44px;
+  width: 55%;
+  padding: 0 8px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font: inherit;
+}
+
+.sim-dicas {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.sim-dicas input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--primario);
+}
+
+.sim-dicas > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-dicas > span > span {
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+/* ─── Mão ─────────────────────────────────────────────────────────────────── */
+
+.sim-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.sim-status > span:last-child {
+  color: var(--texto-apoio);
+}
+
+.sim-contexto {
+  margin: 0;
+}
+
+.sim-contexto li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-contexto-pedra .yaku-tile {
+  --yaku-pedra: 18px;
+}
+
+/* 7 por linha em pé (a comprada é a 14ª, à parte), as 14 numa linha deitado. */
+.sim-mao {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: calc(7 * 60px + 6 * 4px + 24px);
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+  box-sizing: border-box;
+}
+
+.sim-mao .yaku-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+  border-radius: 6px;
+}
+
+.sim-pedra {
+  min-height: 44px;
+  transition: transform 0.12s ease;
+}
+
+.sim-pedra.selecionada {
+  border-color: var(--primario);
+  transform: translateY(-6px);
+}
+
+.sim-comprada {
+  position: relative;
+  margin-left: 6px;
+}
+
+.sim-comprada::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: -7px;
+  border-left: 2px dashed var(--texto-apoio);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-pedra {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
+  .sim-mao {
+    grid-template-columns: repeat(13, minmax(0, 1fr)) minmax(0, 1fr);
+    column-gap: 4px;
+    max-width: calc(14 * 52px + 13 * 4px + 36px);
+  }
+
+  .sim-comprada {
+    margin-left: 10px;
+  }
+
+  .sim-comprada::before {
+    left: -9px;
+  }
+}
+
+.sim-descartar {
+  width: 100%;
+}
+
+.sim-fim {
+  padding: 14px 16px;
+  border: 1px solid var(--linha-divisoria);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.sim-fim.tsumo,
+.sim-fim.tenpai {
+  border-left-color: var(--texto-positivo);
+}
+
+.sim-fim.noten {
+  border-left-color: var(--texto-erro);
+}
+
+.sim-fim h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.sim-fim p {
+  margin: 0 0 8px;
+}
+
+.sim-fim .btn-contorno {
+  min-height: 44px;
+}
+
+.sim-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-ferramentas .btn-contorno {
+  min-height: 44px;
+  flex: 1 1 auto;
+}
+
+.sim-aviso {
+  margin: -8px 0 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.sim-aviso:empty {
+  display: none;
+}
+
+/* ─── Histórico e descartes ───────────────────────────────────────────────── */
+
+.sim-abas {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--texto-principal) 8%, transparent);
+}
+
+.sim-abas button {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texto-apoio);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-abas button.ativa {
+  background: var(--superficie);
+  color: var(--texto-principal);
+}
+
+.sim-painel {
+  display: none;
+}
+
+.sim-painel.ativo {
+  display: block;
+}
+
+.sim-painel-titulo {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+/* Tablet e computador: histórico e descartes lado a lado, sem abas. */
+@media (min-width: 768px) {
+  .sim-abas {
+    display: none;
+  }
+
+  .sim-paineis {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .sim-painel,
+  .sim-painel-titulo {
+    display: block;
+  }
+}
+
+.sim-historico {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-jogada {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.sim-jogada.verde {
+  border-left-color: var(--texto-positivo);
+}
+
+.sim-jogada.amarelo {
+  border-left-color: var(--texto-aviso);
+}
+
+.sim-jogada.vermelho {
+  border-left-color: var(--texto-erro);
+}
+
+.sim-jogada-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--superficie);
+  font-weight: 900;
+}
+
+.sim-jogada.verde .sim-jogada-icone {
+  background: var(--texto-positivo);
+}
+
+.sim-jogada.amarelo .sim-jogada-icone {
+  background: var(--texto-aviso);
+}
+
+.sim-jogada.vermelho .sim-jogada-icone {
+  background: var(--texto-erro);
+}
+
+.sim-jogada-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sim-jogada-corpo p {
+  margin: 0;
+}
+
+.sim-jogada-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sim-jogada-topo span,
+.sim-jogada-meta {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sim-jogada-tenpai {
+  color: var(--texto-positivo);
+  font-weight: 700;
+}
+
+.sim-jogada-furiten {
+  color: var(--texto-aviso);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sim-jogada-uteis summary {
+  min-height: 32px;
+  color: var(--primario);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-jogada-uteis .treino-uteis {
+  margin-top: 6px;
+}
+
+/* O rio: 6 por linha, como na mesa, com a cor do descarte embaixo de cada pedra. */
+.sim-rio {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 40px));
+  gap: 6px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-rio li {
+  padding-bottom: 3px;
+  border-bottom: 3px solid transparent;
+}
+
+.sim-rio li.verde {
+  border-bottom-color: var(--texto-positivo);
+}
+
+.sim-rio li.amarelo {
+  border-bottom-color: var(--texto-aviso);
+}
+
+.sim-rio li.vermelho {
+  border-bottom-color: var(--texto-erro);
+}
+
+.sim-rio .yaku-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / var(--pedra-mao-proporcao, 1.35);
+}

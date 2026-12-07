@@ -39,6 +39,15 @@ function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte;
   )
 }
 
+function BotaoJogarMao({ aoJogar }: { aoJogar: () => void }) {
+  const { t } = useI18n()
+  return (
+    <button type="button" className="btn-contorno treino-botao-analisar" onClick={aoJogar}>
+      <i className="fas fa-chess-board" aria-hidden="true" /> {t('training.feedback.playHand')}
+    </button>
+  )
+}
+
 /** Pontos: o han e o fu certos com o pagamento, e os pontos de cada etapa. */
 function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resposta: RespostaPontos }) {
   const { t, idioma } = useI18n()
@@ -70,6 +79,7 @@ export function CartaoFeedback({
   aoAvancar,
   rotuloSeguir,
   topo,
+  aoJogarMao,
 }: {
   pergunta: PerguntaTreino
   resposta: RespostaDada
@@ -77,6 +87,8 @@ export function CartaoFeedback({
   rotuloSeguir?: string
   /** No lugar do XP e do bônus do Treino. */
   topo?: ReactNode
+  /** "Jogar esta mão" no Simulador, nas mãos de descarte e de pedras úteis. */
+  aoJogarMao?: (mao: string) => void
 }) {
   const { t } = useI18n()
   const [analisando, setAnalisando] = useState(false)
@@ -131,6 +143,7 @@ export function CartaoFeedback({
             {!resposta.certa && <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegend')}</p>}
           </>
         )}
+        {pergunta.tipo === 'ukeire' && aoJogarMao && <BotaoJogarMao aoJogar={() => aoJogarMao(pergunta.mao)} />}
         {pergunta.tipo === 'ukeire' && !resposta.certa && (
           <p className="treino-feedback-legenda">{t('training.feedback.keyboardLegendUseful')}</p>
         )}
@@ -141,6 +154,7 @@ export function CartaoFeedback({
             <button type="button" className="btn-contorno treino-botao-analisar" onClick={() => setAnalisando(true)}>
               <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.feedback.analyze')}
             </button>
+            {aoJogarMao && <BotaoJogarMao aoJogar={() => aoJogarMao(pergunta.mao)} />}
           </>
         )}
 

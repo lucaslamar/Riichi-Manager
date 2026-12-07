@@ -54,6 +54,12 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Banco de desafios: `npm run test:batidas-desafio` confere as 7.304 batidas (nenhuma null, todas iguais ao motor da Calculadora, todas com Yaku). Mudou o motor da Calculadora ou as regras padrão? Rode `npm run preencher:batidas` e confira o diff de `public/desafios`.
 - Não regressão do progresso: o Treino só escreve XP pelo `ganharXp`. As chaves próprias (ajustes e mãos salvas) não são progresso, e apagar qualquer uma não mexe no Perfil.
 
+## Simulador
+
+- `npm run test:simulador`. Mexeu no motor do analisador (`shantenContagem`, `ukeireDe`, `classificarEspera`)? Confira as cores e as pedras úteis do Simulador.
+- No navegador (celular de 320 e 375px, tablet): Mão aleatória e uma mão digitada com 13 e com 14 pedras, e os erros (poucas pedras, 5 iguais, texto sem naipe). Tocar escolhe, tocar de novo descarta, e cada descarte ganha a cor com o ícone no topo do histórico. Com as dicas, as melhores brilham e o Desfazer volta um descarte. Uma mão completa digitada mostra Tsumo e Ver pontuação. No tablet, histórico e descartes lado a lado.
+- "Jogar esta mão" no Melhor descarte e nas Pedras úteis do Treino abre a mão no Simulador, e voltar devolve à mesma pergunta.
+
 ## Desafio do dia
 
 - `npm run test:desafio` e `npm run test:batidas-desafio`. Mudou o banco, o motor do analisador ou os geradores do Treino? O teste confere todas as respostas de novo.

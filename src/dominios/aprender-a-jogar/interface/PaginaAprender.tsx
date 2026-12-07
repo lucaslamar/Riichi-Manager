@@ -5,7 +5,8 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
 import { BotaoAjudaModo } from '@/dominios/centro-treinamento/interface/BotaoAjudaModo'
 import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
-import { MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
+import { MODO_SIMULADOR, MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
+import { TelaSimulador } from '@/dominios/centro-treinamento/simulador/interface/TelaSimulador'
 import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
@@ -31,8 +32,10 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
   const { t } = useI18n()
   const { isChines } = useModoJogo()
   const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
+  const [simulador, setSimulador] = useState(false)
 
   if (modoAberto && !isChines) return <SessaoTreino modo={modoAberto} aoSair={() => setModoAberto(null)} />
+  if (simulador && !isChines) return <TelaSimulador aoSair={() => setSimulador(false)} />
 
   const modosTreino: EntradaHub[] = MODOS_TREINO.map((modo) => {
     const { disponivel } = modo
@@ -59,6 +62,14 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
       ? [{ chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') }]
       : [
           ...modosTreino,
+          {
+            chave: MODO_SIMULADOR.id,
+            icone: MODO_SIMULADOR.icone,
+            titulo: t('training.modes.simulador.name'),
+            texto: t('training.modes.simulador.help'),
+            aoTocar: () => setSimulador(true),
+            ajuda: <BotaoAjudaModo modo={MODO_SIMULADOR} />,
+          },
           { chave: 'amigo', icone: 'fa-handshake', titulo: t('training.friend'), texto: t('learnHub.soon') },
         ]),
   ]

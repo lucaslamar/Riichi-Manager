@@ -3,7 +3,8 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { PEDRAS_TREINO, type AjustesTreino } from '../logica/tipos'
 
-function Opcoes<T extends string | number>({
+/** Escolha de uma opção em botões grandes (também nas opções do Simulador). */
+export function OpcoesAjuste<T extends string | number>({
   rotulo,
   opcoes,
   atual,
@@ -72,7 +73,7 @@ export function BotaoAjustesTreino({
           tamanho="pequena"
         >
           <p className="treino-ajuste-ajuda">{t('training.settings.help')}</p>
-          <Opcoes
+          <OpcoesAjuste
             rotulo={t('training.settings.tiles')}
             opcoes={PEDRAS_TREINO}
             atual={ajustes.pedras}

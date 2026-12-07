@@ -7,6 +7,7 @@ export type IdModoTreino =
   | 'descarte'
   | 'descarteIishanten'
   | 'pontos'
+  | 'simulador'
 
 export interface ModoTreino {
   id: IdModoTreino
@@ -26,3 +27,6 @@ export const MODOS_TREINO: ModoTreino[] = [
   { id: 'descarteIishanten', icone: 'fa-scale-balanced', secaoGuia: 'esperas', disponivel: 'descarteIishanten' },
   { id: 'pontos', icone: 'fa-coins', disponivel: 'pontos' },
 ]
+
+/** Simulador de eficiência (spec simulador.md): joga a mão inteira, sem perguntas. */
+export const MODO_SIMULADOR: ModoTreino = { id: 'simulador', icone: 'fa-chess-board', secaoGuia: 'esperas' }

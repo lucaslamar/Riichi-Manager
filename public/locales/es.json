@@ -472,6 +472,11 @@
         "name": "Calcular puntos",
         "help": "Encuentra los Yaku y las doras y calcula cuánto vale la mano.",
         "why": "Saber el han, el fu y los puntos te deja revisar el marcador, decidir cuándo vale la pena arriesgar y entender cuánto vale de verdad cada mano."
+      },
+      "simulador": {
+        "name": "Simulador",
+        "help": "Juega una mano entera y mira el color de cada descarte.",
+        "why": "En una partida, la mano cambia con cada robo y las fichas que ya salieron cuentan. Jugar la mano de principio a fin, con la corrección de cada descarte, entrena la eficiencia tal como ocurre en la mesa."
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "Siguiente",
       "keyboardLegend": "En el teclado, ✓ verde son las esperas que marcaste, + las que faltaron y ✗ rojo las que no completan la mano.",
       "keyboardLegendUseful": "En el teclado, ✓ verde son las fichas útiles que marcaste, + son las que faltaron y ✗ rojo las que no ayudan a la mano.",
-      "streakBonus": "¡+{{xp}} XP por {{n}} aciertos seguidos!"
+      "streakBonus": "¡+{{xp}} XP por {{n}} aciertos seguidos!",
+      "playHand": "Jugar esta mano"
     },
     "settings": {
       "button": "Ajustes del entrenamiento",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "¿Qué entrena {{name}}?"
+    },
+    "simulator": {
+      "random": "Mano aleatoria",
+      "specific": "Mano específica",
+      "specificHelp": "Escríbela en MPSZ, con 13 fichas (la app roba la 14.ª) o 14.",
+      "load": "Cargar",
+      "options": "Opciones",
+      "duration": "Duración",
+      "durations": {
+        "real": "Partida real (18 robos)",
+        "tenpai": "Hasta tenpai"
+      },
+      "context": "Contexto",
+      "roundWind": "Viento de la ronda",
+      "seatWind": "Viento del asiento",
+      "doraIndicator": "Indicador de dora",
+      "randomValue": "Al azar",
+      "hints": "Mostrar pistas antes",
+      "hintsHelp": "La mejor ficha brilla antes de que elijas, y puedes deshacer el descarte. Bueno para aprender.",
+      "errors": {
+        "format": "No se pudo leer la mano. Escribe los números y el palo, como 123m456p789s1122z.",
+        "count": "La mano tiene {{n}} fichas. Necesita 13 o 14.",
+        "copies": "Hay más de 4 [{{tile}}] en la mano.",
+        "indicator": "No queda ningún [{{tile}}] para ser el indicador de dora. Elige otro o déjalo al azar."
+      },
+      "turn": "Turno {{n}}/{{total}}",
+      "turnFree": "Turno {{n}}",
+      "turnShort": "Turno {{n}}",
+      "wall": "{{n}} fichas en el muro",
+      "round": "Ronda",
+      "seat": "Asiento",
+      "dora": "Indicador",
+      "handLabel": "Tu mano. Toca una ficha para elegirla y tócala otra vez para descartarla.",
+      "drawn": "robada",
+      "discard": "Descartar",
+      "discardTile": "Descartar {{tile}}",
+      "toolbar": "Herramientas de la mano",
+      "newHand": "Nueva mano",
+      "copy": "Copiar mano",
+      "copied": "Mano copiada: {{hand}}",
+      "copyFailed": "No se pudo copiar. La mano es {{hand}}.",
+      "loadHand": "Cargar mano",
+      "undo": "Deshacer",
+      "analyze": "Analizar",
+      "tabs": "Historial y descartes",
+      "history": "Historial",
+      "discards": "Descartes",
+      "emptyHistory": "Cada descarte aparece aquí con su color, el más nuevo arriba.",
+      "emptyDiscards": "Aún no hay descartes.",
+      "feedback": {
+        "verde": "¡Muy bien! [{{tile}}] mantiene {{n}} fichas útiles.",
+        "amarelo": "[{{tile}}] deja {{n}} fichas útiles. La mejor era [{{best}}] con {{bestN}}.",
+        "vermelho": "[{{tile}}] aumentó tu shanten. La mejor era [{{best}}] con {{bestN}} fichas útiles.",
+        "verdeLabel": "Mejor elección",
+        "amareloLabel": "Buena, pero no la mejor",
+        "vermelhoLabel": "Retrocedió",
+        "tenpai": "¡Tenpai! Esperando {{tiles}}",
+        "furiten": "Cuidado con el furiten: {{tiles}} ya está en tus descartes.",
+        "useful": "Fichas útiles ({{n}})"
+      },
+      "end": {
+        "tsumo": "¡Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "La ficha robada completó la mano.",
+        "tenpaiText": "La mano terminó en tenpai.",
+        "notenText": "La mano terminó sin tenpai.",
+        "seeScore": "Ver puntuación",
+        "scoreTitle": "Puntuación del tsumo"
+      }
     }
   },
   "menu": {

@@ -472,6 +472,11 @@
         "name": "Calcular pontos",
         "help": "Ache os Yaku e as doras e calcule quanto a mão vale.",
         "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
+      },
+      "simulador": {
+        "name": "Simulador",
+        "help": "Jogue uma mão inteira e veja a cor de cada descarte.",
+        "why": "Numa partida, a mão muda a cada compra e as pedras que já saíram contam. Jogar a mão do começo ao fim, com a correção de cada descarte, treina a eficiência do jeito que ela acontece na mesa."
       }
     },
     "forms": {
@@ -513,7 +518,8 @@
       "next": "Próxima",
       "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão.",
       "keyboardLegendUseful": "No teclado, ✓ verde são as pedras úteis que você marcou, + são as que faltaram e ✗ vermelho as que não ajudam a mão.",
-      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
+      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!",
+      "playHand": "Jogar esta mão"
     },
     "settings": {
       "button": "Ajustes do treino",
@@ -539,6 +545,76 @@
     },
     "help": {
       "button": "O que treina {{name}}?"
+    },
+    "simulator": {
+      "random": "Mão aleatória",
+      "specific": "Mão específica",
+      "specificHelp": "Escreva em MPSZ, com 13 pedras (o app compra a 14ª) ou 14.",
+      "load": "Carregar",
+      "options": "Opções",
+      "duration": "Duração",
+      "durations": {
+        "real": "Partida real (18 compras)",
+        "tenpai": "Até tenpai"
+      },
+      "context": "Contexto",
+      "roundWind": "Vento da rodada",
+      "seatWind": "Vento do assento",
+      "doraIndicator": "Indicador de dora",
+      "randomValue": "Sorteado",
+      "hints": "Mostrar dicas antes",
+      "hintsHelp": "A melhor pedra brilha antes de você escolher, e dá para desfazer o descarte. Bom para aprender.",
+      "errors": {
+        "format": "Não deu para ler a mão. Escreva os números e o naipe, como 123m456p789s1122z.",
+        "count": "A mão tem {{n}} pedras. Precisa de 13 ou 14.",
+        "copies": "Tem mais de 4 [{{tile}}] na mão.",
+        "indicator": "Não sobrou nenhum [{{tile}}] para ser o indicador de dora. Escolha outro ou deixe sorteado."
+      },
+      "turn": "Turno {{n}}/{{total}}",
+      "turnFree": "Turno {{n}}",
+      "turnShort": "Turno {{n}}",
+      "wall": "{{n}} pedras no muro",
+      "round": "Rodada",
+      "seat": "Assento",
+      "dora": "Indicador",
+      "handLabel": "Sua mão. Toque numa pedra para escolher e toque de novo para descartar.",
+      "drawn": "comprada",
+      "discard": "Descartar",
+      "discardTile": "Descartar {{tile}}",
+      "toolbar": "Ferramentas da mão",
+      "newHand": "Nova mão",
+      "copy": "Copiar mão",
+      "copied": "Mão copiada: {{hand}}",
+      "copyFailed": "Não deu para copiar. A mão é {{hand}}.",
+      "loadHand": "Carregar mão",
+      "undo": "Desfazer",
+      "analyze": "Analisar",
+      "tabs": "Histórico e descartes",
+      "history": "Histórico",
+      "discards": "Descartes",
+      "emptyHistory": "Cada descarte aparece aqui, com a cor dele, o mais novo em cima.",
+      "emptyDiscards": "Nenhum descarte ainda.",
+      "feedback": {
+        "verde": "Ótimo! [{{tile}}] mantém {{n}} pedras úteis.",
+        "amarelo": "[{{tile}}] deixa {{n}} pedras úteis. A melhor era [{{best}}] com {{bestN}}.",
+        "vermelho": "[{{tile}}] aumentou seu shanten. A melhor era [{{best}}] com {{bestN}} pedras úteis.",
+        "verdeLabel": "Melhor escolha",
+        "amareloLabel": "Boa, mas não a melhor",
+        "vermelhoLabel": "Recuou",
+        "tenpai": "Tenpai! Esperando {{tiles}}",
+        "furiten": "Cuidado com furiten: {{tiles}} já está nos seus descartes.",
+        "useful": "Pedras úteis ({{n}})"
+      },
+      "end": {
+        "tsumo": "Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "A pedra comprada completou a mão.",
+        "tenpaiText": "A mão terminou em tenpai.",
+        "notenText": "A mão terminou sem tenpai.",
+        "seeScore": "Ver pontuação",
+        "scoreTitle": "Pontuação do tsumo"
+      }
     }
   },
   "menu": {
