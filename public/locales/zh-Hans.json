@@ -4446,6 +4446,12 @@
       "mark": "标记你是谁,即可与{{name}}比较。",
       "markHow": "在个人资料的成就中选择你是谁。",
       "markButton": "前往个人资料"
+    },
+    "yaku": {
+      "title": "常见的和牌方式",
+      "hands": {
+        "other": "来自计算器中组出的 {{count}} 手和牌。"
+      }
     }
   },
   "historiaMao": {

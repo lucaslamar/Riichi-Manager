@@ -67,6 +67,8 @@ Para detalhes de módulos e fluxos, consulte [arquitetura](../docs/arquitetura.m
 
 ## Estatísticas e partida em andamento
 
+- Como costuma vencer (07/12/2026): `estatisticas/logica/yakuDoJogador.ts` (puro: `yakuDoJogador(partidas, jogadorId, avulsas)`, as mãos montadas das partidas e as `MaoMinha` do Riichi resumidas por `resumirMaoRiichi`) e `estatisticas/interface/SecaoYakuDoJogador` (o `anl-card` da `PaginaJogador`, com as partidas já filtradas, o perfil fantasma por `lerPerfisFantasma` e o Perfil quando é você; reaproveita as classes de "Seu jogo" de `maos-salvas.css`). Teste em `npm run test:conquistas`.
+
 - `src/dominios/estatisticas`: `logica/viradas` (direto, líder, uma), `logica/projecao` (média), `logica/forma` (como costuma terminar e chance, só por resultado, `test:forma`), `logica/estatisticas` (números), `logica/comparacao` (Você × outro: lado a lado e rons de um no outro) e `logica/escopo` (o que cada escopo enxerga), tudo puro. Testes em `test:viradas` e `test:estatisticas`.
 - `EstatisticasJogador` é o componente único, por `EscopoEstatisticas` (`torneio`, `temporada` ou `geral`): card do ranking do torneio (compacto), `PaginaEstatisticasTorneio`, Brasileirão e `PaginaJogador`. Não crie outra tela de números por escopo. Com `aoMarcarEu` (só `PaginaJogador`), ele mostra `ComparacaoComEu` e a distância em abas. `DistanciaAte` (sem a média e com a média) é o mesmo bloco na distância para o próximo e no Você × outro.
 - `useCompartilharResultado`: a classificação para compartilhar, no Ranking e no menu do torneio.

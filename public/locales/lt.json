@@ -4593,6 +4593,15 @@
       "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
       "markHow": "Pasirinkite, kas jūs esate, profilio pasiekimuose.",
       "markButton": "Į profilį"
+    },
+    "yaku": {
+      "title": "Kaip dažniausiai laimi",
+      "hands": {
+        "one": "Iš {{count}} laimėtos rankos, sudarytos skaičiuoklėje.",
+        "few": "Iš {{count}} laimėtų rankų, sudarytų skaičiuoklėje.",
+        "many": "Iš {{count}} laimėtos rankos, sudarytos skaičiuoklėje.",
+        "other": "Iš {{count}} laimėtų rankų, sudarytų skaičiuoklėje."
+      }
     }
   },
   "historiaMao": {

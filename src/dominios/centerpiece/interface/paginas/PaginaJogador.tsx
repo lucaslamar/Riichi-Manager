@@ -26,6 +26,7 @@ import MapaConfrontos from '../componentes/analise/MapaConfrontos'
 import { corDoSaldo } from '../componentes/analise/formatacao'
 import FolhaConfronto from '../componentes/analise/FolhaConfronto'
 import EstatisticasJogador from '@/dominios/estatisticas/interface/EstatisticasJogador'
+import { SecaoYakuDoJogador } from '@/dominios/estatisticas/interface/SecaoYakuDoJogador'
 import { SecaoDesafioEstatisticas } from '@/dominios/desafio-diario/interface/SecaoDesafioEstatisticas'
 import { SecaoSeuJogoEstatisticas } from '@/dominios/perfil/interface/maos-salvas/CartaoSeuJogo'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
@@ -195,6 +196,10 @@ export default function PaginaJogador({
           aoMarcarEu={aoAbrirPerfil}
         />
       </section>
+
+      {!isChines && (
+        <SecaoYakuDoJogador partidas={filtradas} jogadorId={jogadorId} ehVoce={jogadorId === euId} />
+      )}
 
       {/* O Desafio do dia é deste aparelho: aparece só no jogador marcado como Você. */}
       {jogadorId === euId && <SecaoDesafioEstatisticas />}

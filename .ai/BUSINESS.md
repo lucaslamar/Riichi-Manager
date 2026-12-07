@@ -111,6 +111,13 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Maior mão: valor até o Mangan, depois patamar e múltiplos de Yakuman. Empate fica com a primeira. No Chinês, os fan.
 - Média de pontos: pontos do ranking por jogo. O WO de quem não apareceu fica fora das estatísticas. Partida com W.O. entra, com opção de tirar.
 
+### Como costuma vencer (pedido do usuário em 07/12/2026)
+
+- Na tela de cada jogador do Ranking, depois de Estatísticas, o cartão "Como costuma vencer" mostra os 5 Yaku que mais apareceram nas mãos que ele venceu, com quantas vezes e a % das mãos, e quantas chegaram a Mangan ou mais, Haneman ou mais e Yakuman. Só no Riichi.
+- Contam as duas fontes (decisão do usuário em 07/12/2026): as mãos vencidas e montadas na Calculadora nas partidas finalizadas (sem W.O., seguindo os filtros do Ranking) e as mãos de "De quem é a mão?" da Calculadora solta (o perfil fantasma do jogador, ou as mãos do Perfil quando o jogador é você). As de "De quem é a mão?" não têm filtro de data. Mão vencida sem a mão montada (só han e fu) não entra, porque não guarda os Yaku.
+- Os Yaku são os das conquistas: Haku, Hatsu, Chun e os ventos contam juntos como Yakuhai, as doras não entram, e Yakuman aparece só no patamar. Cada Yaku conta uma vez por mão.
+- Some quando o jogador não tem nenhuma mão montada vencida. As mãos salvas não entram: elas são só suas e ficam no "Seu jogo".
+
 ### Você × outro jogador (pedido do usuário em 28/11/2026)
 
 - No detalhe do jogador do Ranking, quem escolheu quem é no Perfil se compara com o jogador aberto. No próprio detalhe não aparece. Sem "eu" escolhido, um aviso leva ao Perfil.

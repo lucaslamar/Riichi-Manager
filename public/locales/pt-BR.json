@@ -4491,6 +4491,13 @@
       "mark": "Marque quem é você para se comparar com {{name}}.",
       "markHow": "Escolha quem é você no Perfil, nas Conquistas.",
       "markButton": "Ir para o Perfil"
+    },
+    "yaku": {
+      "title": "Como costuma vencer",
+      "hands": {
+        "one": "De {{count}} mão vencida montada na Calculadora.",
+        "other": "De {{count}} mãos vencidas montadas na Calculadora."
+      }
     }
   },
   "historiaMao": {

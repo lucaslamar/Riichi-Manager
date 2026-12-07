@@ -67,6 +67,10 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - No navegador: o marcador aparece no resultado válido e some no chombo e na mão sem Yaku. A folha abre em Estudo na calculadora solta e em Partida real pela partida. Salvar enche o marcador. No Perfil, a mão aparece no topo, "Ver todas" depois de 5, e apagar pede confirmação.
 - Seu jogo: salvar como Partida real dá o XP (10, patamar, Yaku novo, ryanmen, até 100 por dia) e salvar a mesma mão de novo não dá. Estudo não dá XP nem entra em Seu jogo. O cartão aparece no Perfil e nas Estatísticas do jogador marcado como Você.
 
+## Como costuma vencer
+
+- `npm run test:conquistas`. Na tela de um jogador do Ranking com mãos montadas na Calculadora (numa partida ou em "De quem é a mão?"), o cartão mostra os Yaku e os patamares. Sem mão montada, ele some. No modo Chinês não aparece.
+
 ## Desafio do dia
 
 - `npm run test:desafio` e `npm run test:batidas-desafio`. Mudou o banco, o motor do analisador ou os geradores do Treino? O teste confere todas as respostas de novo.

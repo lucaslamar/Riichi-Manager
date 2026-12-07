@@ -4514,6 +4514,13 @@
       "mark": "Marca quién eres para compararte con {{name}}.",
       "markHow": "Elige quién eres en el Perfil, en Logros.",
       "markButton": "Ir al Perfil"
+    },
+    "yaku": {
+      "title": "Cómo suele ganar",
+      "hands": {
+        "one": "De {{count}} mano ganada armada en la Calculadora.",
+        "other": "De {{count}} manos ganadas armadas en la Calculadora."
+      }
     }
   },
   "historiaMao": {

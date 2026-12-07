@@ -47,6 +47,7 @@ import {
   registrarAcao,
   verificarConquistasDasPartidas,
 } from '../src/dominios/perfil/persistencia/xpLocal'
+import { yakuDoJogador } from '../src/dominios/estatisticas/logica/yakuDoJogador'
 
 let testes = 0
 function teste(nome: string, corpo: () => void) {
@@ -564,6 +565,33 @@ teste('mãos minhas: o perfil salvo limpa as mãos estranhas', () => {
   }
   assert.deepEqual(interpretarPerfil(salvo)?.maosMinhas, [maoMinha('a', '2026-11-01T10:00:00Z', { honba: 2 })])
   assert.equal('maosMinhas' in interpretarPerfil(perfilNovo())!, false)
+})
+
+teste('como costuma vencer: Yaku e patamares das mãos montadas nas partidas e em De quem é a mão', () => {
+  const partidas = [
+    partidaTeste({
+      id: 'p1',
+      data: '2026-11-01T10:00:00Z',
+      eventos: [
+        evento({ tipo: 'ron', vencedor: 0, han: 2, yaku: ['Tanyao', 'Riichi'] }),
+        evento({ tipo: 'tsumo', vencedor: 0, han: 6, yaku: ['Tanyao', 'Honitsu'] }),
+        evento({ tipo: 'ron', vencedor: 1, han: 1, yaku: ['Pinfu'] }),
+        evento({ tipo: 'ron', vencedor: 0, han: 1 }),
+      ],
+    }),
+    partidaTeste({ id: 'p2', data: '2026-11-02T10:00:00Z', status: 'em_andamento', eventos: [evento({ tipo: 'ron', vencedor: 0, yaku: ['Chinitsu'] })] }),
+  ]
+  const numeros = yakuDoJogador(partidas, 'eu', [
+    maoMinha('a', '2026-11-03T10:00:00Z', { yakus: ['tanyao'], patamar: 'mangan' }),
+    maoMinha('b', '2026-11-03T10:00:00Z', { modo: 'mcr', fan: 8 }),
+  ])
+  assert.ok(numeros)
+  assert.equal(numeros.maos, 3)
+  assert.deepEqual(numeros.frequentes[0], { yaku: 'tanyao', vezes: 3 })
+  assert.equal(numeros.manganOuMais, 2)
+  assert.equal(numeros.hanemanOuMais, 1)
+  assert.equal(numeros.yakuman, 0)
+  assert.equal(yakuDoJogador(partidas, 'ninguem', []), null)
 })
 
 console.log(`Conquistas e progresso: ${testes} testes ok.`)

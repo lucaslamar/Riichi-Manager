@@ -4491,6 +4491,13 @@
       "mark": "Mark who you are to compare yourself with {{name}}.",
       "markHow": "Choose who you are in the Profile, under Achievements.",
       "markButton": "Go to the Profile"
+    },
+    "yaku": {
+      "title": "How they usually win",
+      "hands": {
+        "one": "From {{count}} winning hand built in the Calculator.",
+        "other": "From {{count}} winning hands built in the Calculator."
+      }
     }
   },
   "historiaMao": {
