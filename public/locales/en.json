@@ -371,7 +371,7 @@
       "type": "Where is this hand from?",
       "real": "Real game",
       "study": "Study",
-      "typeHelp": "A real game hand is one you won at a real table. A study hand is one you built to learn.",
+      "typeHelp": "A real game hand is one you won at a real table: it gives XP and counts in Your game. A study hand is one you built to learn and only stays in the list.",
       "note": "Note (optional)",
       "notePlaceholder": "Opponents, table, tournament…",
       "almostFull": "You have {{count}} of {{max}} saved hands. After {{max}}, each new hand removes the oldest one.",
@@ -385,7 +385,30 @@
       "delete": "Delete hand",
       "deleteTitle": "Delete this hand?",
       "deleteText": "The hand leaves your saved hands. This cannot be undone.",
-      "deleteConfirm": "Delete"
+      "deleteConfirm": "Delete",
+      "savedXp": "Hand saved to your Profile · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Your game",
+      "hands": "Hands won",
+      "tsumo": "By tsumo",
+      "riichi": "With Riichi",
+      "closed": "Closed",
+      "averageHan": "Average han",
+      "averagePoints": "Average points",
+      "doraPerHand": "Dora per hand",
+      "manganPlus": "Mangan or more",
+      "hanemanPlus": "Haneman or more",
+      "yakuman": "Yakuman",
+      "biggest": "Biggest hand",
+      "rarest": "Rarest Yaku",
+      "topYaku": "Most frequent Yaku",
+      "times": {
+        "one": "{{count}} time",
+        "other": "{{count}} times"
+      },
+      "waits": "Your waits",
+      "otherWait": "Other"
     }
   },
   "learnHub": {

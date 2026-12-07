@@ -371,7 +371,7 @@
       "type": "어디서 나온 패인가요?",
       "real": "실전",
       "study": "연습",
-      "typeHelp": "실전은 실제 탁에서 화료한 패입니다. 연습은 공부하려고 만든 패입니다.",
+      "typeHelp": "실전은 실제 탁에서 화료한 패로, XP를 주고 내 마작에 들어갑니다. 연습은 공부하려고 만든 패로, 목록에만 남습니다.",
       "note": "메모 (선택)",
       "notePlaceholder": "상대, 탁, 대회…",
       "almostFull": "저장한 패가 {{count}}/{{max}}개입니다. {{max}}개를 넘으면 새 패를 저장할 때마다 가장 오래된 패가 지워집니다.",
@@ -385,7 +385,29 @@
       "delete": "패 삭제",
       "deleteTitle": "이 패를 삭제할까요?",
       "deleteText": "저장한 패 목록에서 사라집니다. 되돌릴 수 없습니다.",
-      "deleteConfirm": "삭제"
+      "deleteConfirm": "삭제",
+      "savedXp": "프로필에 저장했습니다 · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "내 마작",
+      "hands": "화료한 패",
+      "tsumo": "쯔모",
+      "riichi": "리치",
+      "closed": "멘젠",
+      "averageHan": "평균 판",
+      "averagePoints": "평균 점수",
+      "doraPerHand": "패당 도라",
+      "manganPlus": "만관 이상",
+      "hanemanPlus": "하네만 이상",
+      "yakuman": "역만",
+      "biggest": "가장 큰 패",
+      "rarest": "가장 드문 역",
+      "topYaku": "자주 나온 역",
+      "times": {
+        "other": "{{count}}번"
+      },
+      "waits": "내 대기",
+      "otherWait": "기타"
     }
   },
   "learnHub": {

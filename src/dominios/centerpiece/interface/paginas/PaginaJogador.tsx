@@ -27,6 +27,7 @@ import { corDoSaldo } from '../componentes/analise/formatacao'
 import FolhaConfronto from '../componentes/analise/FolhaConfronto'
 import EstatisticasJogador from '@/dominios/estatisticas/interface/EstatisticasJogador'
 import { SecaoDesafioEstatisticas } from '@/dominios/desafio-diario/interface/SecaoDesafioEstatisticas'
+import { SecaoSeuJogoEstatisticas } from '@/dominios/perfil/interface/maos-salvas/CartaoSeuJogo'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import {
   CardGrafico,
@@ -197,6 +198,7 @@ export default function PaginaJogador({
 
       {/* O Desafio do dia é deste aparelho: aparece só no jogador marcado como Você. */}
       {jogadorId === euId && <SecaoDesafioEstatisticas />}
+      {jogadorId === euId && <SecaoSeuJogoEstatisticas />}
 
       <section className="anl-card">
         <header className="anl-card-topo">

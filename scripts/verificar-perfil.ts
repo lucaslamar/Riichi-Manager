@@ -20,6 +20,8 @@ import {
   type MaoSalva,
 } from '../src/dominios/perfil/logica/maosSalvas'
 import { montarProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
+import { eventosDaMaoSalva, seuJogo, XP_MAO_SALVA } from '../src/dominios/perfil/logica/seuJogo'
+import { aplicarEventoXp, dataLocal, FONTES_XP } from '../src/dominios/gamificacao/logica/xp'
 import { apagarMaoDoPerfil, salvarMaoNoPerfil } from '../src/dominios/perfil/persistencia/maosSalvasLocal'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -420,6 +422,77 @@ teste('mãos salvas: salvar e apagar no aparelho', () => {
   assert.deepEqual(lerPerfil()?.maosSalvas, [salva])
   apagarMaoDoPerfil(salva.id)
   assert.deepEqual(lerPerfil()?.maosSalvas, [])
+})
+
+// ─── Seu jogo e XP das mãos salvas (passo 27) ────────────────────────────────
+
+function maoDeTeste(id: string, extra: Partial<MaoSalva> = {}): MaoSalva {
+  return {
+    ...salvaDe(batidaDeTeste('234m456789p345s55p', '4m')),
+    id,
+    yaku: [{ nome: 'Riichi', han: 1 }],
+    ...extra,
+  }
+}
+
+teste('seu jogo: só as mãos de partida real contam', () => {
+  assert.equal(seuJogo([maoDeTeste('e', { tipo: 'estudo' })]), null)
+  const jogo = seuJogo([
+    maoDeTeste('a', { vitoria: 'tsumo', riichi: true, han: 2, pontos: 2000, dora: 1, espera: 'ryanmen' }),
+    maoDeTeste('b', {
+      vitoria: 'ron',
+      riichi: false,
+      han: 6,
+      pontos: 12000,
+      limite: 'haneman',
+      melds: [{ tipo: 'pon', pedras: '555z' }],
+      yaku: [
+        { nome: 'Yakuhai: Haku', han: 1 },
+        { nome: 'Honitsu', han: 2 },
+      ],
+      espera: 'kanchan',
+    }),
+    maoDeTeste('c', { pontos: 32000, han: 0, limite: 'yakuman', yaku: [{ nome: 'Kokushi Musou', han: 1, yakuman: true }], espera: 'tanki' }),
+    maoDeTeste('d', { tipo: 'estudo', pontos: 99000 }),
+  ])
+  assert.ok(jogo)
+  assert.equal(jogo.maos, 3)
+  assert.equal(jogo.hanMedio, 4)
+  assert.equal(jogo.manganOuMais, 2)
+  assert.equal(jogo.hanemanOuMais, 2)
+  assert.equal(jogo.yakuman, 1)
+  assert.equal(jogo.maior.id, 'c')
+  assert.equal(jogo.maisRaro, 'Kokushi Musou')
+  assert.equal(jogo.frequentes[0].nome, 'Riichi')
+  assert.equal(jogo.esperas.ryanmen, 1)
+  assert.equal(jogo.esperas.kanchan, 1)
+  assert.equal(jogo.esperas.tanki, 1)
+  assert.equal(jogo.fechadas, 2 / 3)
+  assert.equal(Math.round(jogo.pontosMedios), Math.round((2000 + 12000 + 32000) / 3))
+})
+
+teste('xp das mãos salvas: salvar, patamar, Yaku novo e ryanmen, só na partida real', () => {
+  assert.deepEqual(eventosDaMaoSalva(maoDeTeste('e', { tipo: 'estudo' })), [])
+  const eventos = eventosDaMaoSalva(maoDeTeste('a', { limite: 'mangan', espera: 'ryanmen' }))
+  assert.deepEqual(
+    eventos.map(({ xp }) => xp),
+    [XP_MAO_SALVA.salva, XP_MAO_SALVA.mangan, XP_MAO_SALVA.yakuNovo, XP_MAO_SALVA.ryanmen],
+  )
+  assert.ok(eventos.every(({ fonte }) => fonte === FONTES_XP.maoSalva))
+})
+
+teste('xp das mãos salvas: a mesma mão no mesmo dia não paga de novo, e o dia tem até 100', () => {
+  const hoje = dataLocal(AGORA)
+  let perfil = criarPerfil('Ana', AGORA)
+  const aplicar = (mao: MaoSalva) => {
+    for (const evento of eventosDaMaoSalva(mao)) perfil = aplicarEventoXp(perfil, evento, hoje).perfil
+  }
+  aplicar(maoDeTeste('a'))
+  assert.equal(perfil.xp, XP_MAO_SALVA.salva + XP_MAO_SALVA.yakuNovo + XP_MAO_SALVA.ryanmen)
+  aplicar(maoDeTeste('outro-id'))
+  assert.equal(perfil.xp, XP_MAO_SALVA.salva + XP_MAO_SALVA.yakuNovo + XP_MAO_SALVA.ryanmen)
+  aplicar(maoDeTeste('b', { pedras: '11m', limite: 'yakuman', yaku: [{ nome: 'Daisangen', han: 1, yakuman: true }] }))
+  assert.equal(perfil.xp, 100)
 })
 
 console.log(`Perfil: ${testes} testes ok.`)

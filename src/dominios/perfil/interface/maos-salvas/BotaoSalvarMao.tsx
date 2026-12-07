@@ -11,7 +11,9 @@ import {
   TIPOS_MAO_SALVA,
   type TipoMaoSalva,
 } from '../../logica/maosSalvas'
+import { eventosDaMaoSalva } from '../../logica/seuJogo'
 import { novoIdDeMao, salvarMaoNoPerfil } from '../../persistencia/maosSalvasLocal'
+import { ganharXp } from '../../persistencia/xpLocal'
 import { usePerfil } from '../usePerfil'
 import '@/compartilhado/interface/seletor-variante.css'
 import './maos-salvas.css'
@@ -38,6 +40,7 @@ export default function BotaoSalvarMao({
   const { t } = useI18n()
   const [aberta, setAberta] = useState(false)
   const [salva, setSalva] = useState(false)
+  const [xp, setXp] = useState(0)
   const rotulo = t(salva ? 'profile.savedHands.saved' : 'profile.savedHands.save')
   return (
     <>
@@ -52,16 +55,22 @@ export default function BotaoSalvarMao({
         <i className={`${salva ? 'fas' : 'far'} fa-bookmark`} aria-hidden="true" />
       </button>
       <span className="sr-only" role="status">
-        {salva ? rotulo : ''}
+        {salva && (xp > 0 ? t('profile.savedHands.savedXp', { xp }) : rotulo)}
       </span>
       {aberta && (
         <FolhaSalvarMao
           tipoInicial={partidaReal ? 'real' : 'estudo'}
           aoFechar={() => setAberta(false)}
           aoSalvar={(escolha) => {
-            salvarMaoNoPerfil(
-              maoSalvaDoResultado(mao, resultado, escolha, new Date(), novoIdDeMao()),
+            const salvaAgora = maoSalvaDoResultado(
+              mao,
+              resultado,
+              escolha,
+              new Date(),
+              novoIdDeMao(),
             )
+            salvarMaoNoPerfil(salvaAgora)
+            setXp(ganharXp(eventosDaMaoSalva(salvaAgora)))
             setSalva(true)
             setAberta(false)
           }}

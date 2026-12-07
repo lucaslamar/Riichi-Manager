@@ -371,7 +371,7 @@
       "type": "どこの手ですか？",
       "real": "実戦",
       "study": "研究",
-      "typeHelp": "実戦は実際の卓で和了した手です。研究は学ぶために組んだ手です。",
+      "typeHelp": "実戦は実際の卓で和了した手で、XPが入り「あなたの麻雀」に反映されます。研究は学ぶために組んだ手で、一覧にだけ残ります。",
       "note": "メモ（任意）",
       "notePlaceholder": "対戦相手、卓、大会…",
       "almostFull": "保存した手は{{count}}/{{max}}です。{{max}}を超えると、新しい手を保存するたびに一番古い手が消えます。",
@@ -385,7 +385,29 @@
       "delete": "手を削除",
       "deleteTitle": "この手を削除しますか？",
       "deleteText": "保存した手から消えます。元に戻せません。",
-      "deleteConfirm": "削除"
+      "deleteConfirm": "削除",
+      "savedXp": "プロフィールに保存しました · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "あなたの麻雀",
+      "hands": "和了した手",
+      "tsumo": "ツモ",
+      "riichi": "リーチあり",
+      "closed": "門前",
+      "averageHan": "平均翻数",
+      "averagePoints": "平均点数",
+      "doraPerHand": "1手あたりのドラ",
+      "manganPlus": "満貫以上",
+      "hanemanPlus": "跳満以上",
+      "yakuman": "役満",
+      "biggest": "最高の手",
+      "rarest": "一番珍しい役",
+      "topYaku": "よく出る役",
+      "times": {
+        "other": "{{count}}回"
+      },
+      "waits": "あなたの待ち",
+      "otherWait": "その他"
     }
   },
   "learnHub": {

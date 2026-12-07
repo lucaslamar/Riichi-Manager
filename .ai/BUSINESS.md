@@ -352,7 +352,19 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Até 50 mãos por Perfil. Com 45 ou mais, a folha avisa quantas já são. Passando de 50, a mais antiga sai.
 - Perfil: o cartão "Mãos salvas" (depois do Simulador) mostra quantas são de 50 e as 5 mais novas, com "Ver todas". Cada mão tem as pedras (a da batida contornada, as chamadas à parte), o patamar com han e fu e os pontos, ron ou tsumo, Riichi, Partida real ou Estudo, a data, os Yaku e a nota. A lixeira pede confirmação e apaga só aquela mão. Sem mão salva, o cartão explica onde salvar.
 - As mãos salvas ficam no Perfil (`maosSalvas` de `riichi-perfil-v1`) e vão no arquivo de progresso com ele. Mão que não dá para ler, no aparelho ou num arquivo, fica de fora sem apagar as outras.
-- Neste passo, salvar não dá XP nem mexe nas conquistas. O XP, as estatísticas e as conquistas das mãos salvas ficam no passo 27.
+- O XP e "Seu jogo" vieram no passo 27 (seção abaixo). Salvar não mexe nas conquistas.
+
+## Seu jogo e XP das mãos salvas (spec gamificacao.md Goal 7, passo 27)
+
+- Só as mãos salvas como Partida real contam em Seu jogo e no XP (decisão do usuário em 07/12/2026). As de Estudo ficam só na lista. A folha de salvar explica isso embaixo da escolha.
+- "Seu jogo" aparece no Perfil (depois do Simulador, antes das Mãos salvas) e nas Estatísticas, na tela do jogador do Ranking marcado como Você (as mãos salvas são deste aparelho, como o Desafio do dia). Some enquanto não há mão de Partida real.
+- Números: mãos vencidas, % por tsumo (o resto é ron), % com Riichi, % fechadas (Kan fechado não abre a mão), han médio (sem as mãos de Yakuman, que não têm han), pontos médios, doras por mão (Dora, Ura-dora e Aka dora somadas), Mangan ou mais, Haneman ou mais e Yakuman.
+- Maior mão: a de mais pontos (a primeira, no empate), com o patamar. Yaku mais raro: o de mais han que a pessoa já fez (Yakuman primeiro) e, no empate, o que apareceu menos. Yaku mais frequentes: os 5 que mais apareceram, com quantas vezes. As doras não entram nos Yaku.
+- "Suas esperas": ryanmen, kanchan, penchan, shanpon e tanki, com uma barra e quantas mãos bateram com cada uma ("Outra" só quando existe).
+- XP (só Partida real): salvar 10, Mangan +20, Haneman +30, Baiman +40, Sanbaiman +60, Yakuman +150 (Kazoe conta como Yakuman), cada Yaku feito pela primeira vez +25 (uma vez por Yaku, para sempre) e batida com espera ryanmen +5. Tudo soma no limite de 100 XP por dia das mãos salvas, separado do Treino.
+- A mesma mão (mesmas pedras, mesma batida e mesmas chamadas) salva de novo no mesmo dia não dá XP de novo, nem depois de apagar. Apagar não tira o XP já ganho. Depois de salvar, o leitor de tela anuncia o XP ganho junto com "Mão salva no Perfil".
+- As conquistas da spec para as mãos salvas (Primeiro Mangan, Yakuman!, Colecionador e Mão de ouro) não entraram: conquista nova só com aprovação do usuário. Estão no ROADMAP.
+- As mãos salvas vão no arquivo de progresso dentro do perfil (exportar e importar), desde o passo 26.
 
 ## Conquistas e arquivo de progresso (spec gamificacao.md Goal 6 e "Storage", 8.6.0)
 

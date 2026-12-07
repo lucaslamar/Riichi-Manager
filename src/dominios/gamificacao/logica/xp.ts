@@ -35,6 +35,8 @@ export const FONTES_XP = {
   desafioRapido: { id: 'desafio-rapido', xp: 20 },
   /** Dias seguidos de Desafio do dia: `xp: 10 × dias`, até 70. */
   desafioSequencia: { id: 'desafio-sequencia', xp: 10 },
+  /** Mão salva como Partida real: salvar, patamar, Yaku novo e ryanmen, até 100 por dia somados. */
+  maoSalva: { id: 'mao-salva', xp: 10, limiteDiario: 100 },
 } satisfies Record<string, FonteXp>
 
 export interface EventoXp {

@@ -65,6 +65,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 
 - `npm run test:perfil`. Mexeu no resultado da calculadora (`ResultadoMao`, `fuDetalhes`, nomes das doras)? Confira o que `maoSalvaDoResultado` guarda.
 - No navegador: o marcador aparece no resultado válido e some no chombo e na mão sem Yaku. A folha abre em Estudo na calculadora solta e em Partida real pela partida. Salvar enche o marcador. No Perfil, a mão aparece no topo, "Ver todas" depois de 5, e apagar pede confirmação.
+- Seu jogo: salvar como Partida real dá o XP (10, patamar, Yaku novo, ryanmen, até 100 por dia) e salvar a mesma mão de novo não dá. Estudo não dá XP nem entra em Seu jogo. O cartão aparece no Perfil e nas Estatísticas do jogador marcado como Você.
 
 ## Desafio do dia
 

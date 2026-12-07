@@ -371,7 +371,7 @@
       "type": "¿De dónde es la mano?",
       "real": "Partida real",
       "study": "Estudio",
-      "typeHelp": "Partida real es una mano que ganaste en una mesa de verdad. Estudio es una mano armada para aprender.",
+      "typeHelp": "Partida real es una mano que ganaste en una mesa de verdad: da XP y entra en Tu juego. Estudio es una mano armada para aprender y queda solo en la lista.",
       "note": "Nota (opcional)",
       "notePlaceholder": "Rivales, mesa, torneo…",
       "almostFull": "Tienes {{count}} de {{max}} manos guardadas. Después de {{max}}, cada mano nueva quita la más antigua.",
@@ -385,7 +385,30 @@
       "delete": "Borrar mano",
       "deleteTitle": "¿Borrar esta mano?",
       "deleteText": "La mano sale de tus manos guardadas. No se puede deshacer.",
-      "deleteConfirm": "Borrar"
+      "deleteConfirm": "Borrar",
+      "savedXp": "Mano guardada en el Perfil · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Tu juego",
+      "hands": "Manos ganadas",
+      "tsumo": "Por tsumo",
+      "riichi": "Con Riichi",
+      "closed": "Cerradas",
+      "averageHan": "Han medio",
+      "averagePoints": "Puntos medios",
+      "doraPerHand": "Doras por mano",
+      "manganPlus": "Mangan o más",
+      "hanemanPlus": "Haneman o más",
+      "yakuman": "Yakuman",
+      "biggest": "Mano más grande",
+      "rarest": "Yaku más raro",
+      "topYaku": "Yaku más frecuentes",
+      "times": {
+        "one": "{{count}} vez",
+        "other": "{{count}} veces"
+      },
+      "waits": "Tus esperas",
+      "otherWait": "Otra"
     }
   },
   "learnHub": {

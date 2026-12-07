@@ -371,7 +371,7 @@
       "type": "这手牌来自哪里？",
       "real": "实战",
       "study": "练习",
-      "typeHelp": "实战是你在真实牌桌上和的牌。练习是为了学习而组的牌。",
+      "typeHelp": "实战是你在真实牌桌上和的牌，会获得 XP 并计入“你的麻将”。练习是为了学习而组的牌，只留在列表里。",
       "note": "备注（可选）",
       "notePlaceholder": "对手、牌桌、比赛…",
       "almostFull": "你已保存 {{count}}/{{max}} 手牌。超过 {{max}} 后，每保存一手新牌就会删除最早的一手。",
@@ -385,7 +385,29 @@
       "delete": "删除这手牌",
       "deleteTitle": "删除这手牌？",
       "deleteText": "这手牌会从已保存列表中删除，无法撤销。",
-      "deleteConfirm": "删除"
+      "deleteConfirm": "删除",
+      "savedXp": "已保存到个人资料 · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "你的麻将",
+      "hands": "和牌次数",
+      "tsumo": "自摸",
+      "riichi": "立直",
+      "closed": "门前清",
+      "averageHan": "平均番数",
+      "averagePoints": "平均点数",
+      "doraPerHand": "每手宝牌",
+      "manganPlus": "满贯以上",
+      "hanemanPlus": "跳满以上",
+      "yakuman": "役满",
+      "biggest": "最大的一手",
+      "rarest": "最稀有的役",
+      "topYaku": "最常见的役",
+      "times": {
+        "other": "{{count}} 次"
+      },
+      "waits": "你的听牌形",
+      "otherWait": "其他"
     }
   },
   "learnHub": {

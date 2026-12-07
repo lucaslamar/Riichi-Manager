@@ -371,7 +371,7 @@
       "type": "Iš kur ši ranka?",
       "real": "Tikras žaidimas",
       "study": "Mokymasis",
-      "typeHelp": "Tikro žaidimo ranka – ta, kurią laimėjote prie tikro stalo. Mokymosi ranka – sudaryta mokytis.",
+      "typeHelp": "Tikro žaidimo ranka – ta, kurią laimėjote prie tikro stalo: ji duoda XP ir patenka į „Jūsų žaidimą“. Mokymosi ranka sudaryta mokytis ir lieka tik sąraše.",
       "note": "Pastaba (nebūtina)",
       "notePlaceholder": "Varžovai, stalas, turnyras…",
       "almostFull": "Turite {{count}} iš {{max}} išsaugotų rankų. Viršijus {{max}}, kiekviena nauja ranka pašalina seniausią.",
@@ -385,7 +385,32 @@
       "delete": "Ištrinti ranką",
       "deleteTitle": "Ištrinti šią ranką?",
       "deleteText": "Ranka dings iš išsaugotų rankų. Atšaukti negalima.",
-      "deleteConfirm": "Ištrinti"
+      "deleteConfirm": "Ištrinti",
+      "savedXp": "Ranka išsaugota profilyje · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Jūsų žaidimas",
+      "hands": "Laimėtos rankos",
+      "tsumo": "Tsumo",
+      "riichi": "Su Riichi",
+      "closed": "Uždaros",
+      "averageHan": "Vidutinis han",
+      "averagePoints": "Vidutiniai taškai",
+      "doraPerHand": "Dora vienai rankai",
+      "manganPlus": "Mangan ar daugiau",
+      "hanemanPlus": "Haneman ar daugiau",
+      "yakuman": "Yakuman",
+      "biggest": "Didžiausia ranka",
+      "rarest": "Rečiausias Yaku",
+      "topYaku": "Dažniausi Yaku",
+      "times": {
+        "one": "{{count}} kartą",
+        "few": "{{count}} kartus",
+        "many": "{{count}} karto",
+        "other": "{{count}} kartų"
+      },
+      "waits": "Jūsų laukimai",
+      "otherWait": "Kita"
     }
   },
   "learnHub": {

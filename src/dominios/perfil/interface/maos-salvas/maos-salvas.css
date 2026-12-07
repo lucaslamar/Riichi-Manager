@@ -157,3 +157,115 @@
   background: var(--texto-erro);
   border-color: var(--texto-erro);
 }
+
+/* ─── Seu jogo (Perfil e Estatísticas) ──────────────────────────────────── */
+.seu-jogo-cartao h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.seu-jogo {
+  display: grid;
+  gap: 16px;
+}
+
+.seu-jogo h3 {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+}
+
+.seu-jogo-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.seu-jogo-numeros > div {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.seu-jogo-numeros dt,
+.seu-jogo-destaques dt {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+.seu-jogo-numeros dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.seu-jogo-destaques {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.seu-jogo-destaques dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.seu-jogo-yaku,
+.seu-jogo-esperas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seu-jogo-yaku li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--linha-divisoria);
+  padding-top: 6px;
+}
+
+.seu-jogo-yaku li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.seu-jogo-yaku li span:last-child,
+.seu-jogo-esperas li span:last-child {
+  color: var(--texto-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.seu-jogo-esperas li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 8px;
+}
+
+.seu-jogo-esperas li span:last-child {
+  text-align: right;
+}
+
+.seu-jogo-barra {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--linha-divisoria);
+  overflow: hidden;
+}
+
+.seu-jogo-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--primario);
+}
