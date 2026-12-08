@@ -1,6 +1,6 @@
 # Changelog - Riichi Manager
 
-## Não lançado
+## 8.11.0 - 2026-12-08
 
 ### Adicionado
 
