@@ -4776,5 +4776,27 @@
       "less": "少",
       "more": "多"
     }
+  },
+  "quiz": {
+    "help": "章ごとの問題。牌から役満まで。",
+    "loading": "問題を読み込み中…",
+    "error": "問題を読み込めませんでした。接続を確認してください。",
+    "chapter": "第{{n}}章",
+    "questions": "{{n}}問",
+    "progress": "{{total}}問中{{n}}問目",
+    "progressLabel": "問目",
+    "true": "正しい",
+    "false": "誤り",
+    "yes": "はい",
+    "no": "いいえ",
+    "rightAnswer": "正解：",
+    "seeResult": "結果を見る",
+    "result": {
+      "title": "結果",
+      "score": "{{total}}問中{{correct}}問",
+      "percent": "正答率{{n}}%",
+      "back": "レベル一覧に戻る",
+      "again": "もう一度"
+    }
   }
 }

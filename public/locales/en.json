@@ -4822,5 +4822,27 @@
       "less": "Less",
       "more": "More"
     }
+  },
+  "quiz": {
+    "help": "Questions by chapter, from the tiles to Yakuman.",
+    "loading": "Loading the questions…",
+    "error": "Couldn't load the questions. Check your connection.",
+    "chapter": "Chapter {{n}}",
+    "questions": "{{n}} questions",
+    "progress": "Question {{n}} of {{total}}",
+    "progressLabel": "question",
+    "true": "True",
+    "false": "False",
+    "yes": "Yes",
+    "no": "No",
+    "rightAnswer": "Right answer:",
+    "seeResult": "See result",
+    "result": {
+      "title": "Result",
+      "score": "{{correct}} of {{total}}",
+      "percent": "{{n}}% correct",
+      "back": "Back to levels",
+      "again": "Try again"
+    }
   }
 }

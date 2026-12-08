@@ -4776,5 +4776,27 @@
       "less": "적음",
       "more": "많음"
     }
+  },
+  "quiz": {
+    "help": "장별 문제. 패부터 역만까지.",
+    "loading": "문제를 불러오는 중…",
+    "error": "문제를 불러오지 못했습니다. 연결을 확인하세요.",
+    "chapter": "{{n}}장",
+    "questions": "{{n}}문제",
+    "progress": "{{total}}문제 중 {{n}}번",
+    "progressLabel": "문제",
+    "true": "참",
+    "false": "거짓",
+    "yes": "예",
+    "no": "아니요",
+    "rightAnswer": "정답:",
+    "seeResult": "결과 보기",
+    "result": {
+      "title": "결과",
+      "score": "{{total}}문제 중 {{correct}}개",
+      "percent": "정답률 {{n}}%",
+      "back": "레벨 목록으로",
+      "again": "다시 하기"
+    }
   }
 }

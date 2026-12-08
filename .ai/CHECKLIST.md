@@ -82,3 +82,8 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - No navegador (celular de 320 e 375px): o cartão do Perfil diz Começar, Continuar com `n / 10` ou Feito hoje com a nota e o tempo. A tela mostra `n / 10 · bloco` e o cronômetro. Responda um de cada tipo: a folha da correção sobe com certo, meio ponto ou errado, o XP e a explicação, e o botão é Próxima (Ver resultado no último). Na pontuação, erre o han e acerte o pagamento: meio ponto. Feche no meio e abra de novo: continua no desafio seguinte e com o tempo guardado. No fim, a tela de resultado, o "Jogar de novo sem XP" (sem XP e sem mudar o cartão) e o Voltar ao Perfil. Mude a data do aparelho para fora do banco (antes de 12/2026): o aviso "Novos desafios em breve" e 10 desafios da reserva.
 - Exportar e importar o progresso levam o Desafio do dia junto. Um arquivo antigo, sem ele, não apaga os dias do aparelho.
 - Histórico e compartilhar: no resultado, "Compartilhar resultado" abre a folha do sistema no celular (no PC copia e avisa) com o título, a nota, o tempo e os quadrados. "Seu histórico" bate com os dias jogados, e o calendário cabe em 320px. No Ranking, o cartão "Desafio do dia" aparece só no jogador marcado como Você.
+
+## Quiz
+
+- `npm run test:quiz` e `npm run test:notacao`. Mexeu no `quiz-riichi.json`? O teste confere `correta`, mãos, tokens, ids e perguntas repetidas.
+- No navegador (celular de 320 e 375px): o cartão Quiz do Aprender abre a lista de capítulos. Num nível, a pergunta mostra as pedras na linha e a mão em fileira, as opções mudam de ordem ao fazer de novo, a folha mostra certo ou errado, o XP no primeiro acerto, a resposta certa e a explicação, e o resultado lista cada pergunta. No modo Chinês, o cartão fica Em breve.

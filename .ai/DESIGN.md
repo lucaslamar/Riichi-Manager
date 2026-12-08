@@ -261,3 +261,9 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - Cada jogador tem, ao lado do botão dos descartes, o botão Riichi (72px de largura mínima, 44px de altura), vermelho quando ligado. A Mesa (geral) não tem.
 - Linha de status: depois da espera e das pedras, "Riichi" ou "Dama" no tenpai, e "Defesa" ou "Desistir" quando alguém está em riichi.
 - Formas de espera no Guia de bolso: seção própria depois de Espera e vitória, com uma pedra de exemplo por forma e as avançadas recuadas. No Aprender: página na Estratégia, com as cinco esperas em mãos com seta para as pedras esperadas.
+
+## Quiz (passos 08 a 10)
+
+- Mesmo visual do Treino: placar em blocos (a pergunta em `n/total` e as certas), enunciado com as pedras na linha, a mão na fileira do Guia, opções uma por linha no celular em pé (texto à esquerda, ✓ ou ✗ no canto além da cor) e a correção na folha de baixo, com o Próxima no rodapé.
+- Pedra dentro de uma opção fica um pouco maior que no texto (1,5em), para dar para distinguir as pedras parecidas.
+- Lista do Quiz: cada capítulo com o número em caixa alta na cor de destaque, o título e a descrição, e os níveis em cartões de 56px de altura com o id do nível, o título e quantas perguntas tem.

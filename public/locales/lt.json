@@ -4926,5 +4926,27 @@
       "less": "Mažiau",
       "more": "Daugiau"
     }
+  },
+  "quiz": {
+    "help": "Klausimai pagal skyrius, nuo kauliukų iki Yakuman.",
+    "loading": "Įkeliami klausimai…",
+    "error": "Nepavyko įkelti klausimų. Patikrinkite ryšį.",
+    "chapter": "{{n}} skyrius",
+    "questions": "Klausimų: {{n}}",
+    "progress": "Klausimas {{n}} iš {{total}}",
+    "progressLabel": "klausimas",
+    "true": "Tiesa",
+    "false": "Netiesa",
+    "yes": "Taip",
+    "no": "Ne",
+    "rightAnswer": "Teisingas atsakymas:",
+    "seeResult": "Rodyti rezultatą",
+    "result": {
+      "title": "Rezultatas",
+      "score": "{{correct}} iš {{total}}",
+      "percent": "Teisingai {{n}}%",
+      "back": "Grįžti į lygius",
+      "again": "Bandyti dar kartą"
+    }
   }
 }

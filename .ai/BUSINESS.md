@@ -426,3 +426,13 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Yakuhai: dragões, vento da rodada e vento do assento.
 - Avisos: furiten (a espera do tenpai está nos próprios descartes), tenpai sem yaku (mão aberta, pela calculadora: só vence com Haitei, Houtei, Rinshan ou Chankan) e descarta dora.
 - Limite dito na tela: a sugestão considera eficiência e valor, não defesa. Sanma: 2m a 8m nunca entram no ukeire, e não há Toimen.
+
+## Quiz (spec quiz.md, passos 08 a 10)
+
+- O Quiz é uma tela própria, aberta pelo cartão Quiz do Aprender (decisão do usuário em 02/12/2026), fora do Tutorial, que não tem mais perguntas. No modo Chinês o cartão fica "Em breve", como o Treino, porque o banco é das regras do Riichi (decisão do usuário em 08/12/2026).
+- Banco: 9 capítulos, 24 níveis e 145 perguntas. São as 120 do arquivo das specs e 25 das que estavam no fim dos módulos do Tutorial (decisão do usuário em 03/12/2026: guardar para o Quiz, sem repetir). Ficaram de fora 8 do Tutorial que perguntavam o mesmo que uma das novas: Norte não vale Yakuhai para o Sul na rodada do Leste, Pinfu com par de dragão, ron em furiten, tsumo em furiten, Mangan por tsumo, dora do indicador Chun, dora do indicador 9 de Pin e a reposição do kan. As do Tutorial entraram nos níveis do assunto, e duas viraram nível novo: 1-4 Começo e fim da mão (dados, muro morto, oya) e 8-3 Defesa (defender, meio suji, armadilha e pedra sem chance).
+- Regras usadas nas respostas: kuitan permitido, kuikae proibido, 3 Aka dora (um 5 vermelho de cada naipe) e Chiitoitsu com 7 pares diferentes.
+- Perguntas de múltipla escolha têm as opções embaralhadas a cada rodada. As de V ou F respondem com Sim e Não quando a frase é uma pergunta, e com Verdadeiro e Falso quando é uma afirmação.
+- Depois de cada resposta, a folha mostra certo ou errado, o XP, a resposta certa (no erro) e a explicação. No fim do nível, o resultado mostra os acertos, a porcentagem e cada pergunta com ✓ ou ✗.
+- XP (spec gamificacao.md Goal 3): o primeiro acerto de cada pergunta vale 10 × a dificuldade (10, 20 ou 30), uma vez só.
+- Os textos do banco seguem a convenção do app: nomes de Yaku e patamares com maiúscula (Tan'yao, Mangan), e ron, tsumo, dora, pon, chi, kan e yaku em minúscula no meio da frase. Token sem pedra (como `[10s]` ou `[1]` sem naipe) virou texto.

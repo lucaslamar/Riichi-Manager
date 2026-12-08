@@ -73,7 +73,7 @@ Spec: quiz.md → "Data format" and Goal 2. Create TextoComPedras ([3s] tokens �
 Commit: "feat: renderiza pedras inline nos textos".
 ```
 
-## 08 · Banco de 120 perguntas
+## ✅ 08 · Banco de 120 perguntas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-banco-120.
 Spec: quiz.md → Goals 1 and 3. Load public/quiz/pt-BR/quiz-riichi.json via BASE_URL, merge with existing levels (no duplicates, keep current lessons and progress), shuffle options.

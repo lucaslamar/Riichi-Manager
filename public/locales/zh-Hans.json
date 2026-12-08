@@ -4776,5 +4776,27 @@
       "less": "少",
       "more": "多"
     }
+  },
+  "quiz": {
+    "help": "按章节答题，从牌到役满。",
+    "loading": "正在加载题目…",
+    "error": "无法加载题目。请检查网络。",
+    "chapter": "第{{n}}章",
+    "questions": "{{n}}题",
+    "progress": "第{{n}}题，共{{total}}题",
+    "progressLabel": "题",
+    "true": "对",
+    "false": "错",
+    "yes": "是",
+    "no": "否",
+    "rightAnswer": "正确答案：",
+    "seeResult": "查看结果",
+    "result": {
+      "title": "结果",
+      "score": "{{total}}题答对{{correct}}题",
+      "percent": "正确率{{n}}%",
+      "back": "返回关卡",
+      "again": "再做一次"
+    }
   }
 }

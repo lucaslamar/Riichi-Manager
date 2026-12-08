@@ -123,6 +123,22 @@
               "tags": [
                 "pedras"
               ]
+            },
+            {
+              "id": "q121",
+              "tipo": "multipla",
+              "pergunta": "O 9 de Pin é terminal ou simples?",
+              "mao": "9p",
+              "opcoes": [
+                "Terminal",
+                "Simples"
+              ],
+              "correta": 0,
+              "explicacao": "Terminal. Os 1 e 9 dos naipes são terminais, e os de 2 a 8 são simples.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
             }
           ]
         },
@@ -163,7 +179,7 @@
               "tipo": "multipla",
               "pergunta": "Qual destas mãos NÃO segue o formato 4 grupos + 1 par?",
               "opcoes": [
-                "Tanyao",
+                "Tan'yao",
                 "Chiitoitsu",
                 "Pinfu",
                 "Toitoi"
@@ -198,6 +214,39 @@
                 "mao"
               ],
               "mao": "124m456p789s11122z"
+            },
+            {
+              "id": "q122",
+              "tipo": "vf",
+              "pergunta": "Esta mão está em tenpai?",
+              "mao": "234m 567p 11s 345s 78p",
+              "correta": true,
+              "explicacao": "Sim. Ela espera o 6 ou o 9 de Pin para completar o 7-8.",
+              "dificuldade": 1,
+              "tags": [
+                "mao",
+                "esperas",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q123",
+              "tipo": "multipla",
+              "pergunta": "Qual pedra completa esta mão?",
+              "mao": "345m 678p 222s 55z 89s",
+              "opcoes": [
+                "[6s] ou [9s]",
+                "[7s]",
+                "[5z]"
+              ],
+              "correta": 1,
+              "explicacao": "Só o 7 de Sou. O 8-9 espera na ponta: depois do 9 não há 10.",
+              "dificuldade": 1,
+              "tags": [
+                "mao",
+                "esperas",
+                "penchan"
+              ]
             }
           ]
         },
@@ -216,7 +265,7 @@
                 "Quem falar primeiro"
               ],
               "correta": 2,
-              "explicacao": "Ron vem antes de tudo. Depois Pon/Kan, e por último Chi.",
+              "explicacao": "Ron vem antes de tudo. Depois pon/kan, e por último chi.",
               "dificuldade": 1,
               "tags": [
                 "chamadas"
@@ -225,15 +274,15 @@
             {
               "id": "q014",
               "tipo": "multipla",
-              "pergunta": "O que é Kakan (Shouminkan)?",
+              "pergunta": "O que é kakan (shouminkan)?",
               "opcoes": [
-                "Adicionar a 4ª pedra a um Pon já feito",
+                "Adicionar a 4ª pedra a um pon já feito",
                 "Kan com 4 pedras da mão",
                 "Kan com descarte de outro jogador",
-                "Trocar o indicador de Dora"
+                "Trocar o indicador de dora"
               ],
               "correta": 0,
-              "explicacao": "Kakan é transformar um Pon em Kan com a 4ª pedra que você comprou.",
+              "explicacao": "Kakan é transformar um pon em kan com a 4ª pedra que você comprou.",
               "dificuldade": 2,
               "tags": [
                 "chamadas",
@@ -243,7 +292,7 @@
             {
               "id": "q015",
               "tipo": "multipla",
-              "pergunta": "O que acontece logo após declarar um Kan?",
+              "pergunta": "O que acontece logo após declarar um kan?",
               "opcoes": [
                 "Você descarta sem comprar",
                 "Compra uma pedra de reposição do muro morto",
@@ -251,7 +300,7 @@
                 "Perde o Riichi"
               ],
               "correta": 1,
-              "explicacao": "Você compra do muro morto (rinshan) e um novo indicador de Dora é revelado.",
+              "explicacao": "Você compra do muro morto (rinshan) e um novo indicador de dora é revelado.",
               "dificuldade": 1,
               "tags": [
                 "chamadas",
@@ -261,7 +310,7 @@
             {
               "id": "q016",
               "tipo": "vf",
-              "pergunta": "Na maioria das regras modernas, depois de chamar Chi de [1m] com [2m][3m], você pode descartar [4m] imediatamente.",
+              "pergunta": "Na maioria das regras modernas, depois de chamar chi de [1m] com [2m][3m], você pode descartar [4m] imediatamente.",
               "correta": false,
               "explicacao": "Isso é kuikae (troca de comida) e é proibido. Vale também para descartar a própria pedra chamada.",
               "dificuldade": 3,
@@ -281,7 +330,7 @@
                 "16"
               ],
               "correta": 2,
-              "explicacao": "O muro morto tem 14 pedras, com os indicadores de Dora e as reposições de Kan.",
+              "explicacao": "O muro morto tem 14 pedras, com os indicadores de dora e as reposições de kan.",
               "dificuldade": 2,
               "tags": [
                 "mesa"
@@ -311,7 +360,7 @@
               "opcoes": [
                 "Sempre",
                 "Quando vence ou está tenpai no empate",
-                "Só quando vence por Tsumo",
+                "Só quando vence por tsumo",
                 "Nunca"
               ],
               "correta": 1,
@@ -320,6 +369,177 @@
               "tags": [
                 "mesa",
                 "honba"
+              ]
+            },
+            {
+              "id": "q124",
+              "tipo": "vf",
+              "pergunta": "O jogador à sua frente descartou o 6 de Pin e você tem o 5 e o 7 de Pin. Pode chamar chi?",
+              "mao": "57p",
+              "correta": false,
+              "explicacao": "Não. Chi só vale com o descarte de quem está à sua esquerda.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q125",
+              "tipo": "vf",
+              "pergunta": "O jogador à sua frente descartou o 3 de Man e você tem dois 3 de Man. Pode chamar pon?",
+              "mao": "33m",
+              "correta": true,
+              "explicacao": "Sim. Pon vale com o descarte de qualquer jogador.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q126",
+              "tipo": "multipla",
+              "pergunta": "No mesmo descarte, um jogador chama pon e outro chama chi. Quem leva a pedra?",
+              "opcoes": [
+                "Quem chamou chi",
+                "Quem chamou primeiro",
+                "Quem chamou pon"
+              ],
+              "correta": 2,
+              "explicacao": "Quem chamou pon. A ordem é ron > pon > chi, não importa quem falou primeiro.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q127",
+              "tipo": "multipla",
+              "pergunta": "Você tem 5-6 de Pin e faz chi do 4 de Pin. O que não pode descartar nessa mesma vez?",
+              "mao": "56p",
+              "opcoes": [
+                "[4p] e [7p]",
+                "Só o [4p]",
+                "[4p] e [6p]"
+              ],
+              "correta": 0,
+              "explicacao": "4 e 7 de Pin. O 4 é a pedra que você pegou. Com o 7, os mesmos 5-6 formariam 5-6-7, a outra ponta.",
+              "dificuldade": 3,
+              "tags": [
+                "chamadas",
+                "regras"
+              ]
+            },
+            {
+              "id": "q128",
+              "tipo": "vf",
+              "pergunta": "Fiz kan fechado. Minha mão continua fechada?",
+              "correta": true,
+              "explicacao": "Sim. O kan fechado é feito só com pedras da sua mão, sem nenhum descarte de outro jogador.",
+              "dificuldade": 1,
+              "tags": [
+                "kan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-4",
+          "titulo": "Começo e fim da mão",
+          "perguntas": [
+            {
+              "id": "q129",
+              "tipo": "multipla",
+              "pergunta": "Quem joga os dados e faz o primeiro descarte?",
+              "opcoes": [
+                "Quem está à direita do Leste",
+                "O oya, quem tirou Leste",
+                "Quem tirou Norte"
+              ],
+              "correta": 1,
+              "explicacao": "O oya, quem tirou Leste. Ele joga os dados e abre o jogo com o primeiro descarte.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q130",
+              "tipo": "multipla",
+              "pergunta": "Para que serve o muro morto?",
+              "opcoes": [
+                "Guardar as pedras descartadas",
+                "Separar as pedras de quem perdeu a mão",
+                "Deixar pedras fora de jogo para ninguém saber ao certo quais vão aparecer"
+              ],
+              "correta": 2,
+              "explicacao": "Deixar pedras fora de jogo. Sem elas nas compras, ninguém consegue contar exatamente o que ainda falta sair.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q131",
+              "tipo": "multipla",
+              "pergunta": "Com quantas pedras o oya começa?",
+              "opcoes": [
+                "13",
+                "14",
+                "12"
+              ],
+              "correta": 1,
+              "explicacao": "14. Os outros ficam com 13, e o oya abre o jogo descartando a 14ª.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q132",
+              "tipo": "multipla",
+              "pergunta": "Os dados deram 4 (1 + 3). Em qual muro está a abertura, e onde fica o muro morto?",
+              "opcoes": [
+                "No Norte, e o muro morto cabe inteiro nele",
+                "No Norte: 4 colunas nele + 3 no muro do Leste",
+                "No Oeste: 4 colunas nele + 3 no Sul"
+              ],
+              "correta": 1,
+              "explicacao": "Contando a partir do oya em sentido anti-horário, o 4 cai em quem está à esquerda dele: o Norte. Ele conta 4 colunas, da sua ponta direita para a esquerda, e abre. Só cabem 4 colunas do muro morto ali, e as outras 3 vêm do muro vizinho à direita do Norte, que é o do Leste.",
+              "dificuldade": 2,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q133",
+              "tipo": "multipla",
+              "pergunta": "O oya venceu a mão. Quem é o oya da próxima?",
+              "opcoes": [
+                "Ele mesmo",
+                "Quem está à direita dele",
+                "Quem venceu a mão anterior a essa"
+              ],
+              "correta": 0,
+              "explicacao": "Ele mesmo. Quando o oya vence, ele continua oya e a mão se repete.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q134",
+              "tipo": "multipla",
+              "pergunta": "O muro acabou e ninguém venceu. O oya não estava em tenpai. Quem é o oya da próxima?",
+              "opcoes": [
+                "Ele mesmo",
+                "Quem está à direita dele",
+                "Quem estava em tenpai"
+              ],
+              "correta": 1,
+              "explicacao": "Quem está à direita dele. No empate, o oya só continua se estava em tenpai. Se não estava, o Leste passa adiante.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
               ]
             }
           ]
@@ -363,13 +583,13 @@
               "tipo": "multipla",
               "pergunta": "O que é Menzen Tsumo?",
               "opcoes": [
-                "Vencer por Tsumo com mão fechada",
-                "Vencer por Ron com mão aberta",
+                "Vencer por tsumo com mão fechada",
+                "Vencer por ron com mão aberta",
                 "Declarar Riichi na 1ª volta",
                 "Vencer com a última pedra"
               ],
               "correta": 0,
-              "explicacao": "Mão fechada + vitória por Tsumo = 1 han.",
+              "explicacao": "Mão fechada + vitória por tsumo = 1 han.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -401,7 +621,7 @@
               "opcoes": [
                 "Vencer dentro de uma volta após o Riichi, sem chamadas no meio",
                 "Vencer na primeira compra",
-                "Vencer com a pedra do Kan",
+                "Vencer com a pedra do kan",
                 "Fazer Riichi duas vezes"
               ],
               "correta": 0,
@@ -411,17 +631,45 @@
                 "yaku",
                 "riichi"
               ]
+            },
+            {
+              "id": "q135",
+              "tipo": "vf",
+              "pergunta": "Mão aberta com um chi, sem trinca de honra. Ela tem yaku?",
+              "mao": "123m 456p 789s 678p 11m",
+              "correta": false,
+              "explicacao": "Não. Tem terminais (sem Tan'yao), está aberta (sem Riichi, Menzen Tsumo e Pinfu) e não tem trinca de valor (sem Yakuhai).",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q136",
+              "tipo": "multipla",
+              "pergunta": "Você declarou ron, mas a mão não tem nenhum yaku. O que acontece?",
+              "opcoes": [
+                "Vence mesmo assim, valendo só a dora",
+                "É chombo: a mão é anulada",
+                "Nada, o jogo segue"
+              ],
+              "correta": 1,
+              "explicacao": "É chombo. Sem yaku a mão não pode vencer, e declarar vitória assim anula a mão.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku"
+              ]
             }
           ]
         },
         {
           "id": "2-2",
-          "titulo": "Tanyao e Yakuhai",
+          "titulo": "Tan'yao e Yakuhai",
           "perguntas": [
             {
               "id": "q025",
               "tipo": "multipla",
-              "pergunta": "O que é Tanyao?",
+              "pergunta": "O que é Tan'yao?",
               "opcoes": [
                 "Só pedras de 2 a 8",
                 "Só honras",
@@ -429,7 +677,7 @@
                 "Só trincas"
               ],
               "correta": 0,
-              "explicacao": "Tanyao (all simples): nenhum 1, 9 ou honra. 1 han.",
+              "explicacao": "Tan'yao (all simples): nenhum 1, 9 ou honra. 1 han.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -439,7 +687,7 @@
             {
               "id": "q026",
               "tipo": "vf",
-              "pergunta": "Esta mão tem Tanyao?",
+              "pergunta": "Esta mão tem Tan'yao?",
               "correta": true,
               "explicacao": "Todas as pedras estão entre 2 e 8.",
               "dificuldade": 1,
@@ -452,9 +700,9 @@
             {
               "id": "q027",
               "tipo": "vf",
-              "pergunta": "Esta mão tem Tanyao?",
+              "pergunta": "Esta mão tem Tan'yao?",
               "correta": false,
-              "explicacao": "O [9s] é terminal. Uma única terminal já quebra o Tanyao.",
+              "explicacao": "O [9s] é terminal. Uma única terminal já quebra o Tan'yao.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -465,7 +713,7 @@
             {
               "id": "q028",
               "tipo": "vf",
-              "pergunta": "Na maioria das regras, Tanyao vale com mão aberta (kuitan).",
+              "pergunta": "Na maioria das regras, Tan'yao vale com mão aberta (kuitan).",
               "correta": true,
               "explicacao": "Regras como as de Tenhou e M-League permitem kuitan. Algumas regras locais proíbem.",
               "dificuldade": 2,
@@ -521,6 +769,24 @@
               "tags": [
                 "yaku",
                 "yakuhai"
+              ]
+            },
+            {
+              "id": "q137",
+              "tipo": "multipla",
+              "pergunta": "Mão aberta, com um chi. Qual yaku ela tem?",
+              "mao": "234m 567m 345p 678s 55s",
+              "opcoes": [
+                "Pinfu",
+                "Tan'yao",
+                "Nenhum"
+              ],
+              "correta": 1,
+              "explicacao": "Tan'yao: só pedras de 2 a 8, e ele vale com a mão aberta. Pinfu só vale fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tanyao"
               ]
             }
           ]
@@ -603,7 +869,7 @@
               "opcoes": [
                 "Tsumo com a última pedra do muro",
                 "Ron no último descarte",
-                "Vencer com Kan",
+                "Vencer com kan",
                 "Vencer na primeira volta"
               ],
               "correta": 0,
@@ -618,10 +884,10 @@
               "tipo": "multipla",
               "pergunta": "O que é Rinshan Kaihou?",
               "opcoes": [
-                "Vencer com a pedra de reposição do Kan",
-                "Roubar o Kan de outro",
-                "Declarar Riichi após Kan",
-                "Vencer com quatro Kans"
+                "Vencer com a pedra de reposição do kan",
+                "Roubar o kan de outro",
+                "Declarar Riichi após kan",
+                "Vencer com quatro kans"
               ],
               "correta": 0,
               "explicacao": "1 han. Você vence com a pedra comprada do muro morto.",
@@ -636,13 +902,13 @@
               "tipo": "multipla",
               "pergunta": "O que é Chankan?",
               "opcoes": [
-                "Ron na pedra que outro jogador usa para Kakan",
+                "Ron na pedra que outro jogador usa para kakan",
                 "Kan fechado",
-                "Tsumo após Kan",
-                "Riichi após Pon"
+                "Tsumo após kan",
+                "Riichi após pon"
               ],
               "correta": 0,
-              "explicacao": "1 han. Você 'rouba' a pedra que ele adicionaria ao Pon.",
+              "explicacao": "1 han. Você 'rouba' a pedra que ele adicionaria ao pon.",
               "dificuldade": 3,
               "tags": [
                 "yaku",
@@ -742,7 +1008,7 @@
                 "[7s]",
                 "[1s]",
                 "[6s] e [7s]",
-                "[10s]"
+                "[6s]"
               ],
               "correta": 0,
               "explicacao": "Penchan: o único lado possível é [7s].",
@@ -972,7 +1238,7 @@
     {
       "id": 4,
       "titulo": "Furiten",
-      "descricao": "Quando o Ron é proibido",
+      "descricao": "Quando o ron é proibido",
       "niveis": [
         {
           "id": "4-1",
@@ -986,7 +1252,7 @@
                 "Sua espera inclui uma pedra que você mesmo descartou",
                 "Ficar sem pedras no muro",
                 "Declarar Riichi sem tenpai",
-                "Chamar Pon duas vezes"
+                "Chamar pon duas vezes"
               ],
               "correta": 0,
               "explicacao": "Se qualquer pedra da sua espera está nos seus descartes, você está furiten.",
@@ -998,9 +1264,9 @@
             {
               "id": "q056",
               "tipo": "vf",
-              "pergunta": "Em furiten você ainda pode vencer por Tsumo.",
+              "pergunta": "Em furiten você ainda pode vencer por tsumo.",
               "correta": true,
-              "explicacao": "Furiten só proíbe o Ron.",
+              "explicacao": "Furiten só proíbe o ron.",
               "dificuldade": 1,
               "tags": [
                 "furiten"
@@ -1009,7 +1275,7 @@
             {
               "id": "q057",
               "tipo": "vf",
-              "pergunta": "Você espera [3s]-[6s] e já descartou [6s]. Pode fazer Ron no [3s]?",
+              "pergunta": "Você espera [3s]-[6s] e já descartou [6s]. Pode fazer ron no [3s]?",
               "correta": false,
               "explicacao": "Furiten vale para toda a espera, não só para a pedra descartada.",
               "dificuldade": 2,
@@ -1020,7 +1286,7 @@
             {
               "id": "q058",
               "tipo": "multipla",
-              "pergunta": "Você deixou passar um Ron sem Riichi. Até quando fica proibido de fazer Ron?",
+              "pergunta": "Você deixou passar um ron sem Riichi. Até quando fica proibido de fazer ron?",
               "opcoes": [
                 "Até o fim da mão",
                 "Até a sua próxima vez de jogar",
@@ -1045,7 +1311,7 @@
                 "Paga chombo"
               ],
               "correta": 1,
-              "explicacao": "Furiten de Riichi: como a mão não muda, não pode mais fazer Ron nessa mão.",
+              "explicacao": "Furiten de Riichi: como a mão não muda, não pode mais fazer ron nessa mão.",
               "dificuldade": 2,
               "tags": [
                 "furiten",
@@ -1079,7 +1345,7 @@
             {
               "id": "q061",
               "tipo": "multipla",
-              "pergunta": "O indicador é [3m]. Qual é a Dora?",
+              "pergunta": "O indicador é [3m]. Qual é a dora?",
               "opcoes": [
                 "[3m]",
                 "[4m]",
@@ -1087,7 +1353,7 @@
                 "[5m]"
               ],
               "correta": 1,
-              "explicacao": "A Dora é a pedra seguinte ao indicador.",
+              "explicacao": "A dora é a pedra seguinte ao indicador.",
               "dificuldade": 1,
               "tags": [
                 "dora"
@@ -1096,12 +1362,12 @@
             {
               "id": "q062",
               "tipo": "multipla",
-              "pergunta": "O indicador é [9p]. Qual é a Dora?",
+              "pergunta": "O indicador é [9p]. Qual é a dora?",
               "opcoes": [
                 "[1p]",
                 "[8p]",
                 "[9p]",
-                "Não tem Dora"
+                "Não tem dora"
               ],
               "correta": 0,
               "explicacao": "Depois do 9 volta para o 1.",
@@ -1113,7 +1379,7 @@
             {
               "id": "q063",
               "tipo": "multipla",
-              "pergunta": "O indicador é Norte. Qual é a Dora?",
+              "pergunta": "O indicador é Norte. Qual é a dora?",
               "opcoes": [
                 "Leste",
                 "Oeste",
@@ -1130,7 +1396,7 @@
             {
               "id": "q064",
               "tipo": "multipla",
-              "pergunta": "O indicador é Chun. Qual é a Dora?",
+              "pergunta": "O indicador é Chun. Qual é a dora?",
               "opcoes": [
                 "Haku",
                 "Hatsu",
@@ -1147,7 +1413,7 @@
             {
               "id": "q065",
               "tipo": "multipla",
-              "pergunta": "O indicador é Hatsu. Qual é a Dora?",
+              "pergunta": "O indicador é Hatsu. Qual é a dora?",
               "opcoes": [
                 "Haku",
                 "Chun",
@@ -1165,20 +1431,20 @@
         },
         {
           "id": "5-2",
-          "titulo": "Tipos de Dora",
+          "titulo": "Tipos de dora",
           "perguntas": [
             {
               "id": "q066",
               "tipo": "multipla",
-              "pergunta": "Quem pode contar Ura Dora?",
+              "pergunta": "Quem pode contar ura-dora?",
               "opcoes": [
                 "Todos",
                 "Só quem venceu com Riichi",
                 "Só o oya",
-                "Só quem fez Tsumo"
+                "Só quem fez tsumo"
               ],
               "correta": 1,
-              "explicacao": "A Ura Dora é o indicador escondido sob a Dora e só vale para vitórias com Riichi.",
+              "explicacao": "A ura-dora é o indicador escondido sob a dora e só vale para vitórias com Riichi.",
               "dificuldade": 1,
               "tags": [
                 "dora",
@@ -1188,9 +1454,9 @@
             {
               "id": "q067",
               "tipo": "vf",
-              "pergunta": "Cada Kan declarado revela um novo indicador de Dora.",
+              "pergunta": "Cada kan declarado revela um novo indicador de dora.",
               "correta": true,
-              "explicacao": "É a Kan Dora. Se a mão tiver Riichi, cada Kan Dora também tem sua Ura.",
+              "explicacao": "É a kan-dora. Se a mão tiver Riichi, cada kan-dora também tem sua ura-dora.",
               "dificuldade": 1,
               "tags": [
                 "dora",
@@ -1218,7 +1484,7 @@
             {
               "id": "q069",
               "tipo": "multipla",
-              "pergunta": "Você tem três cópias da Dora na mão. Quantos han de Dora?",
+              "pergunta": "Você tem três cópias da dora na mão. Quantos han de dora?",
               "opcoes": [
                 "1",
                 "2",
@@ -1288,7 +1554,7 @@
               "opcoes": [
                 "Chinitsu",
                 "Honitsu",
-                "Tanyao",
+                "Tan'yao",
                 "Nenhum"
               ],
               "correta": 1,
@@ -1352,7 +1618,7 @@
                 "Três kans"
               ],
               "correta": 0,
-              "explicacao": "2 han. Trinca fechada formada por Ron conta como aberta.",
+              "explicacao": "2 han. Trinca fechada formada por ron conta como aberta.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -1362,7 +1628,7 @@
             {
               "id": "q076",
               "tipo": "multipla",
-              "pergunta": "Sankantsu (três Kans) vale:",
+              "pergunta": "Sankantsu (três kans) vale:",
               "opcoes": [
                 "1 han",
                 "2 han",
@@ -1430,7 +1696,7 @@
                 "Toitoi"
               ],
               "correta": 1,
-              "explicacao": "[1][2][3] em Manzu, Pinzu e Souzu.",
+              "explicacao": "1-2-3 em Manzu, Pinzu e Souzu.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -1443,7 +1709,7 @@
               "tipo": "multipla",
               "pergunta": "O que é Ittsu?",
               "opcoes": [
-                "[1][2][3] [4][5][6] [7][8][9] no mesmo naipe",
+                "1-2-3, 4-5-6 e 7-8-9 no mesmo naipe",
                 "Mesma sequência em 3 naipes",
                 "Só terminais",
                 "Sete pares"
@@ -1595,7 +1861,7 @@
             {
               "id": "q088",
               "tipo": "multipla",
-              "pergunta": "Pinfu por Tsumo tem quantos fu?",
+              "pergunta": "Pinfu por tsumo tem quantos fu?",
               "opcoes": [
                 "20",
                 "22",
@@ -1603,7 +1869,7 @@
                 "40"
               ],
               "correta": 0,
-              "explicacao": "É a exceção: o Tsumo não soma os 2 fu.",
+              "explicacao": "É a exceção: o tsumo não soma os 2 fu.",
               "dificuldade": 2,
               "tags": [
                 "fu",
@@ -1705,7 +1971,7 @@
             {
               "id": "q094",
               "tipo": "multipla",
-              "pergunta": "Mangan por Ron de não-oya paga:",
+              "pergunta": "Mangan por ron de não-oya paga:",
               "opcoes": [
                 "8000",
                 "12000",
@@ -1722,7 +1988,7 @@
             {
               "id": "q095",
               "tipo": "multipla",
-              "pergunta": "Mangan por Tsumo de não-oya:",
+              "pergunta": "Mangan por tsumo de não-oya:",
               "opcoes": [
                 "2000 / 4000",
                 "1000 / 2000",
@@ -1789,7 +2055,7 @@
                 "4000"
               ],
               "correta": 1,
-              "explicacao": "Muito comum: Riichi + Dora + Dora.",
+              "explicacao": "Muito comum: Riichi + dora + dora.",
               "dificuldade": 2,
               "tags": [
                 "tabela"
@@ -1815,7 +2081,7 @@
             {
               "id": "q100",
               "tipo": "multipla",
-              "pergunta": "Cada honba soma quanto num Ron?",
+              "pergunta": "Cada honba soma quanto num ron?",
               "opcoes": [
                 "100",
                 "300",
@@ -1823,7 +2089,7 @@
                 "1000"
               ],
               "correta": 1,
-              "explicacao": "300 por honba no Ron. No Tsumo, 100 de cada jogador.",
+              "explicacao": "300 por honba no ron. No tsumo, 100 de cada jogador.",
               "dificuldade": 1,
               "tags": [
                 "honba"
@@ -1864,7 +2130,7 @@
     {
       "id": 8,
       "titulo": "Eficiência",
-      "descricao": "Shanten, ukeire e o melhor descarte",
+      "descricao": "Shanten, ukeire, o melhor descarte e a defesa",
       "niveis": [
         {
           "id": "8-1",
@@ -2050,6 +2316,144 @@
                 "yakuhai"
               ],
               "mao": "234m567p2378s99s14z"
+            },
+            {
+              "id": "q138",
+              "tipo": "multipla",
+              "pergunta": "Sua mão tem 6 blocos. Qual deles você desmancha primeiro?",
+              "mao": "345m 24m 55p 46p 778s 12s",
+              "opcoes": [
+                "[1s][2s]",
+                "[2m][4m]",
+                "[7s][7s][8s]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1-2 de Sou. Ele espera na ponta e só o 3 de Sou completa. O 2-4 de Man ainda pode virar dois lados, e o 7-7-8 aceita três pedras diferentes.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q139",
+              "tipo": "multipla",
+              "pergunta": "Você comprou e precisa descartar. Qual pedra sai primeiro?",
+              "mao": "234m 9m 55p 678p 45s 79s 4z",
+              "opcoes": [
+                "[4z]",
+                "[9m]",
+                "[7s]"
+              ],
+              "correta": 0,
+              "explicacao": "O Norte (se ele não for o seu vento nem o da rodada). Sozinho ele só vira par e não vale yaku. O 9 de Man ainda pode virar 7-8-9 e o 7-9 de Sou espera o 8.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q140",
+              "tipo": "multipla",
+              "pergunta": "O 1 e o 4 de Pin estão sozinhos no naipe. Qual sai?",
+              "mao": "14p",
+              "opcoes": [
+                "[1p]",
+                "[4p]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1 de Pin. O 2 e o 3 que ajudariam o 1 encaixam melhor no 4, que ainda aceita o 5 e o 6.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q141",
+              "tipo": "multipla",
+              "pergunta": "Você é o oya, na rodada do Leste. Tem um Leste e um Dragão verde soltos. Qual guarda por mais tempo?",
+              "mao": "1z 6z",
+              "opcoes": [
+                "[1z]",
+                "[6z]"
+              ],
+              "correta": 0,
+              "explicacao": "O Leste. Para o oya na rodada do Leste, ele é o vento do assento e o da rodada: uma trinca dele vale 2 han.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "yakuhai"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8-3",
+          "titulo": "Defesa",
+          "perguntas": [
+            {
+              "id": "q142",
+              "tipo": "multipla",
+              "pergunta": "Alguém declarou Riichi. Sua mão está em 2-shanten e não vale muito. O que fazer?",
+              "opcoes": [
+                "Defender",
+                "Atacar"
+              ],
+              "correta": 0,
+              "explicacao": "Defender. Faltam duas pedras para o tenpai: a chance de chegar lá antes de pagar a mão dele é pequena.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q143",
+              "tipo": "multipla",
+              "pergunta": "Ele descartou só o 8 de Man. O 5 de Man é suji?",
+              "mao": "8m",
+              "opcoes": [
+                "Sim, é suji",
+                "Não, é só meio suji"
+              ],
+              "correta": 1,
+              "explicacao": "Só meio suji. Ele ainda pode ter 3-4 de Man esperando o 2 ou o 5. Para o 5 valer como suji de verdade, o 2 também precisa ter saído.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q144",
+              "tipo": "multipla",
+              "pergunta": "Você quer montar uma armadilha esperando o 7 de Man com 6-8. Qual pedra é a melhor isca para descartar?",
+              "mao": "68m",
+              "opcoes": [
+                "[4m]",
+                "[5m]",
+                "[9m]"
+              ],
+              "correta": 0,
+              "explicacao": "O 4 de Man. O 7 é suji do 4: quem defende com suji acha o 7 seguro e descarta ele para você.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q145",
+              "tipo": "multipla",
+              "pergunta": "Alguém declarou Riichi e as 4 cópias do 3 de Pin estão à vista. Qual destas é a mais segura?",
+              "mao": "3333p",
+              "opcoes": [
+                "[1p]",
+                "[4p]",
+                "[6p]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1 de Pin. Ele só seria esperado por um 2-3, e com os quatro 3 à vista ninguém tem 2-3. O 4 e o 6 ainda podem ser esperados de vários jeitos.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
             }
           ]
         }
@@ -2087,12 +2491,12 @@
               "pergunta": "O que é Suuankou?",
               "opcoes": [
                 "Quatro trincas fechadas",
-                "Quatro Kans",
+                "Quatro kans",
                 "Quatro ventos",
                 "Quatro pares"
               ],
               "correta": 0,
-              "explicacao": "Se a última trinca vier por Ron, ela conta como aberta e a mão vira Sanankou + Toitoi.",
+              "explicacao": "Se a última trinca vier por ron, ela conta como aberta e a mão vira Sanankou + Toitoi.",
               "dificuldade": 2,
               "tags": [
                 "yakuman"
@@ -2109,7 +2513,7 @@
                 "Só verdes"
               ],
               "correta": 0,
-              "explicacao": "Haku, Hatsu e Chun em trinca ou Kan.",
+              "explicacao": "Haku, Hatsu e Chun em trinca ou kan.",
               "dificuldade": 1,
               "tags": [
                 "yakuman",

@@ -4845,5 +4845,27 @@
       "less": "Menos",
       "more": "Más"
     }
+  },
+  "quiz": {
+    "help": "Preguntas por capítulo, de las fichas al Yakuman.",
+    "loading": "Cargando las preguntas…",
+    "error": "No se pudieron cargar las preguntas. Revisa la conexión.",
+    "chapter": "Capítulo {{n}}",
+    "questions": "{{n}} preguntas",
+    "progress": "Pregunta {{n}} de {{total}}",
+    "progressLabel": "pregunta",
+    "true": "Verdadero",
+    "false": "Falso",
+    "yes": "Sí",
+    "no": "No",
+    "rightAnswer": "Respuesta correcta:",
+    "seeResult": "Ver resultado",
+    "result": {
+      "title": "Resultado",
+      "score": "{{correct}} de {{total}}",
+      "percent": "{{n}}% de aciertos",
+      "back": "Volver a los niveles",
+      "again": "Hacer de nuevo"
+    }
   }
 }

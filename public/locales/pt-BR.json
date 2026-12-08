@@ -4822,5 +4822,27 @@
       "less": "Menos",
       "more": "Mais"
     }
+  },
+  "quiz": {
+    "help": "Perguntas por capítulo, das pedras ao Yakuman.",
+    "loading": "Carregando as perguntas…",
+    "error": "Não deu para carregar as perguntas. Confira a internet.",
+    "chapter": "Capítulo {{n}}",
+    "questions": "{{n}} perguntas",
+    "progress": "Pergunta {{n}} de {{total}}",
+    "progressLabel": "pergunta",
+    "true": "Verdadeiro",
+    "false": "Falso",
+    "yes": "Sim",
+    "no": "Não",
+    "rightAnswer": "Resposta certa:",
+    "seeResult": "Ver resultado",
+    "result": {
+      "title": "Resultado",
+      "score": "{{correct}} de {{total}}",
+      "percent": "{{n}}% de acerto",
+      "back": "Voltar aos níveis",
+      "again": "Fazer de novo"
+    }
   }
 }

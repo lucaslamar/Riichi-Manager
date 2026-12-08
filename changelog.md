@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## Não lançado
+
+### Adicionado
+
+- **Quiz**: no Aprender, o cartão Quiz abre 145 perguntas em 9 capítulos, das pedras ao Yakuman: as 120 novas e as que estavam no fim dos módulos do Tutorial, sem repetir. Cada nível mistura perguntas de múltipla escolha, com as opções em ordem diferente a cada vez, e de verdadeiro ou falso, com as pedras desenhadas no texto e a mão em fileira. Depois de cada resposta, a folha de baixo mostra se acertou, a resposta certa e a explicação, e o fim do nível mostra os acertos e a porcentagem. O primeiro acerto de cada pergunta vale 10 XP por nível de dificuldade. No modo Chinês, o Quiz fica Em breve.
+
 ## 8.10.0 - 2026-12-05
 
 ### Adicionado
