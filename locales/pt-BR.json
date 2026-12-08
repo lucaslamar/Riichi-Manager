@@ -363,6 +363,52 @@
       "edit": "Editar",
       "export": "Exportar",
       "import": "Importar"
+    },
+    "savedHands": {
+      "save": "Salvar mão",
+      "saved": "Mão salva no Perfil",
+      "sheetTitle": "Salvar mão",
+      "type": "De onde é a mão?",
+      "real": "Partida real",
+      "study": "Estudo",
+      "typeHelp": "Partida real é uma mão que você bateu numa mesa de verdade: ela dá XP e entra em Seu jogo. Estudo é uma mão montada para aprender e fica só na lista.",
+      "note": "Nota (opcional)",
+      "notePlaceholder": "Adversários, mesa, torneio…",
+      "almostFull": "Você tem {{count}} de {{max}} mãos salvas. Depois de {{max}}, cada mão nova tira a mais antiga.",
+      "confirm": "Salvar",
+      "title": "Mãos salvas",
+      "count": "{{count}}/{{max}}",
+      "empty": "Salve uma mão no resultado da Calculadora de Mão, pelo marcador no topo.",
+      "seeAll": "Ver todas ({{count}})",
+      "seeLess": "Ver menos",
+      "points": "{{points}} pontos",
+      "delete": "Apagar mão",
+      "deleteTitle": "Apagar esta mão?",
+      "deleteText": "A mão sai da lista de mãos salvas. Não dá para desfazer.",
+      "deleteConfirm": "Apagar",
+      "savedXp": "Mão salva no Perfil · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Seu jogo",
+      "hands": "Mãos vencidas",
+      "tsumo": "Por tsumo",
+      "riichi": "Com Riichi",
+      "closed": "Fechadas",
+      "averageHan": "Han médio",
+      "averagePoints": "Pontos médios",
+      "doraPerHand": "Doras por mão",
+      "manganPlus": "Mangan ou mais",
+      "hanemanPlus": "Haneman ou mais",
+      "yakuman": "Yakuman",
+      "biggest": "Maior mão",
+      "rarest": "Yaku mais raro",
+      "topYaku": "Yaku mais frequentes",
+      "times": {
+        "one": "{{count}} vez",
+        "other": "{{count}} vezes"
+      },
+      "waits": "Suas esperas",
+      "otherWait": "Outra"
     }
   },
   "learnHub": {
@@ -472,6 +518,11 @@
         "name": "Calcular pontos",
         "help": "Ache os Yaku e as doras e calcule quanto a mão vale.",
         "why": "Saber o han, o fu e os pontos deixa você conferir o placar, decidir quando vale arriscar e entender quanto cada mão vale de verdade."
+      },
+      "simulador": {
+        "name": "Simulador",
+        "help": "Jogue uma mão inteira e veja a cor de cada descarte.",
+        "why": "Numa partida, a mão muda a cada compra e as pedras que já saíram contam. Jogar a mão do começo ao fim, com a correção de cada descarte, treina a eficiência do jeito que ela acontece na mesa."
       }
     },
     "forms": {
@@ -513,7 +564,8 @@
       "next": "Próxima",
       "keyboardLegend": "No teclado, ✓ verde são as esperas que você marcou, + são as que faltaram e ✗ vermelho as que não completam a mão.",
       "keyboardLegendUseful": "No teclado, ✓ verde são as pedras úteis que você marcou, + são as que faltaram e ✗ vermelho as que não ajudam a mão.",
-      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!"
+      "streakBonus": "+{{xp}} XP por {{n}} acertos seguidos!",
+      "playHand": "Jogar esta mão"
     },
     "settings": {
       "button": "Ajustes do treino",
@@ -539,6 +591,121 @@
     },
     "help": {
       "button": "O que treina {{name}}?"
+    },
+    "simulator": {
+      "random": "Mão aleatória",
+      "specific": "Mão específica",
+      "specificHelp": "Escreva em MPSZ, com 13 pedras (o app compra a 14ª) ou 14.",
+      "load": "Carregar",
+      "options": "Opções",
+      "duration": "Duração",
+      "durations": {
+        "real": "Partida real (18 compras)",
+        "tenpai": "Até tenpai"
+      },
+      "context": "Contexto",
+      "roundWind": "Vento da rodada",
+      "seatWind": "Vento do assento",
+      "doraIndicator": "Indicador de dora",
+      "randomValue": "Sorteado",
+      "hints": "Mostrar dicas antes",
+      "hintsHelp": "A melhor pedra brilha antes de você escolher, e dá para desfazer o descarte. Bom para aprender.",
+      "errors": {
+        "format": "Não deu para ler a mão. Escreva os números e o naipe, como 123m456p789s1122z.",
+        "count": "A mão tem {{n}} pedras. Precisa de 13 ou 14.",
+        "copies": "Tem mais de 4 [{{tile}}] na mão.",
+        "indicator": "Não sobrou nenhum [{{tile}}] para ser o indicador de dora. Escolha outro ou deixe sorteado.",
+        "code": "Esse código não é de uma mão do Simulador."
+      },
+      "turn": "Turno {{n}}/{{total}}",
+      "turnFree": "Turno {{n}}",
+      "turnShort": "Turno {{n}}",
+      "wall": "{{n}} pedras no muro",
+      "round": "Rodada",
+      "seat": "Assento",
+      "dora": "Indicador",
+      "handLabel": "Sua mão. Toque numa pedra para escolher e toque de novo para descartar.",
+      "drawn": "comprada",
+      "discard": "Descartar",
+      "discardTile": "Descartar {{tile}}",
+      "toolbar": "Ferramentas da mão",
+      "newHand": "Nova mão",
+      "copy": "Copiar mão",
+      "copied": "Mão copiada: {{hand}}",
+      "copyFailed": "Não deu para copiar. A mão é {{hand}}.",
+      "loadHand": "Carregar mão",
+      "undo": "Desfazer",
+      "analyze": "Analisar",
+      "tabs": "Histórico e descartes",
+      "history": "Histórico",
+      "discards": "Descartes",
+      "emptyHistory": "Cada descarte aparece aqui, com a cor dele, o mais novo em cima.",
+      "emptyDiscards": "Nenhum descarte ainda.",
+      "feedback": {
+        "verde": "Ótimo! [{{tile}}] mantém {{n}} pedras úteis.",
+        "amarelo": "[{{tile}}] deixa {{n}} pedras úteis. A melhor era [{{best}}] com {{bestN}}.",
+        "vermelho": "[{{tile}}] aumentou seu shanten. A melhor era [{{best}}] com {{bestN}} pedras úteis.",
+        "verdeLabel": "Melhor escolha",
+        "amareloLabel": "Boa, mas não a melhor",
+        "vermelhoLabel": "Recuou",
+        "tenpai": "Tenpai! Esperando {{tiles}}",
+        "furiten": "Cuidado com furiten: {{tiles}} já está nos seus descartes.",
+        "useful": "Pedras úteis ({{n}})"
+      },
+      "end": {
+        "tsumo": "Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "A pedra comprada completou a mão.",
+        "tenpaiText": "A mão terminou em tenpai.",
+        "notenText": "A mão terminou sem tenpai.",
+        "seeScore": "Ver pontuação",
+        "scoreTitle": "Pontuação do tsumo"
+      },
+      "shanten": {
+        "question": "Antes de começar: quantos shanten esta mão tem?",
+        "hint13": "Conte as 13 pedras, antes da primeira compra.",
+        "hint14": "Com 14 pedras, conte depois do melhor descarte.",
+        "fivePlus": "5 ou mais",
+        "right": "Certo! {{shanten}}",
+        "was": "Era {{shanten}}",
+        "start": "Começar a jogar",
+        "blocks13": "A mão em blocos:",
+        "blocks14": "A mão em blocos, depois do melhor descarte:",
+        "turnQuestion": "Quantos shanten a mão tem agora, antes do descarte?"
+      },
+      "noXp": "Sem XP nesta mão: dicas ligadas, mão repetida ou jogada revista.",
+      "code": "Código da mão",
+      "codeHelp": "Cole o código copiado no fim de uma mão para jogar a mesma mão, com as mesmas compras.",
+      "openCode": "Abrir",
+      "askEveryTurn": "Perguntar shanten a cada turno",
+      "askEveryTurnHelp": "Depois de cada compra, antes do descarte. Cada acerto vale 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo no turno {{n}}",
+        "tenpaiOnTurn": "Tenpai no turno {{n}}",
+        "precision": "Precisão",
+        "lost": "Perdidas por turno",
+        "initialShanten": "Shanten inicial",
+        "gotIt": "Acertou",
+        "missed": "Errou",
+        "xp": "+{{n}} XP nesta mão",
+        "worst": "Pior decisão",
+        "review": "Rever esta jogada",
+        "playAgain": "Jogar de novo a mesma mão",
+        "share": "Compartilhar",
+        "shared": "Resultado copiado. É só colar onde quiser.",
+        "shareFailed": "Não deu para compartilhar.",
+        "copyCode": "Copiar código",
+        "codeCopied": "Código copiado: {{code}}",
+        "codeFailed": "Não deu para copiar. O código é {{code}}."
+      },
+      "stats": {
+        "hands": "Mãos jogadas",
+        "averagePrecision": "Precisão média",
+        "bestPrecision": "Melhor precisão",
+        "tenpaiRate": "Taxa de tenpai",
+        "shantenPrecision": "Precisão de shanten"
+      }
     }
   },
   "menu": {
@@ -4324,6 +4491,13 @@
       "mark": "Marque quem é você para se comparar com {{name}}.",
       "markHow": "Escolha quem é você no Perfil, nas Conquistas.",
       "markButton": "Ir para o Perfil"
+    },
+    "yaku": {
+      "title": "Como costuma vencer",
+      "hands": {
+        "one": "De {{count}} mão vencida montada na Calculadora.",
+        "other": "De {{count}} mãos vencidas montadas na Calculadora."
+      }
     }
   },
   "historiaMao": {
@@ -4535,7 +4709,7 @@
     "priority": "Prioridade",
     "speed": "Velocidade",
     "value": "Valor",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Descartes",
     "you": "Você",
     "shimocha": "Shimocha",
@@ -4558,5 +4732,95 @@
     "note": "A sugestão considera eficiência, valor e, com descartes e riichi marcados, a defesa. Não sabe o turno nem o placar.",
     "apply": "Aplicar",
     "recommended": "Descarte recomendado"
+  },
+  "daily": {
+    "titleDate": "Desafio {{date}}",
+    "card": {
+      "start": "10 desafios hoje: Resolução e Batida.",
+      "continue": "Continuar: {{done}} de {{total}} feitos",
+      "done": "Feito hoje: {{score}}/{{total}} em {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Tempo: {{time}}",
+    "blocks": {
+      "resolucao": "Resolução",
+      "batida": "Batida"
+    },
+    "practice": "Treino com o desafio de hoje: sem XP e sem recorde.",
+    "soon": "Novos desafios em breve. Os de hoje foram montados no aparelho.",
+    "loading": "Carregando os desafios de hoje…",
+    "error": "Não deu para carregar os desafios de hoje. Confira a internet.",
+    "retry": "Tentar de novo",
+    "questions": {
+      "esperas": {
+        "question": "Quais pedras completam esta mão?",
+        "hint": "Marque todas as esperas e confirme."
+      },
+      "shanten": {
+        "question": "Quantos shanten tem esta mão?",
+        "hint": "Tenpai é 0: falta uma pedra para bater."
+      },
+      "ukeire": {
+        "question": "Quais pedras diminuem o shanten?",
+        "hint": "Marque todas as pedras úteis e confirme."
+      },
+      "descarte": {
+        "question": "Qual o melhor descarte?",
+        "hint": "Toque na pedra que você descartaria. Vale a que deixa mais pedras úteis."
+      },
+      "yaku": {
+        "question": "Quais Yaku esta mão tem?",
+        "hint": "Marque todos e conte as doras da mão: Dora, Ura-dora e Aka dora juntos."
+      },
+      "pontuacao": {
+        "question": "Quanto vale esta mão?",
+        "hint": "Acerte o han e o fu, depois o pagamento."
+      }
+    },
+    "feedback": {
+      "half": "Quase: meio ponto",
+      "bonus": "+{{n}} XP de bônus do dia",
+      "finish": "Ver resultado",
+      "halfPoints": "Acertou só o han e o fu ou só o pagamento: vale meio ponto."
+    },
+    "result": {
+      "title": "Resultado de hoje",
+      "practiceTitle": "Resultado do treino",
+      "score": "{{score}} / {{total}}",
+      "certa": "certo",
+      "aceitavel": "meio ponto",
+      "errada": "errado",
+      "back": "Voltar ao Perfil",
+      "again": "Jogar de novo sem XP"
+    },
+    "types": {
+      "esperas": "Esperas",
+      "shanten": "Shanten",
+      "ukeire": "Pedras úteis",
+      "descarte": "Descarte",
+      "yaku": "Yaku",
+      "pontuacao": "Pontuação"
+    },
+    "share": {
+      "button": "Compartilhar resultado",
+      "title": "Riichi Manager · Desafio {{date}}",
+      "copied": "Resultado copiado. É só colar onde quiser.",
+      "failed": "Não deu para compartilhar nem copiar o resultado."
+    },
+    "history": {
+      "title": "Seu histórico",
+      "statsTitle": "Desafio do dia",
+      "days": "Dias jogados",
+      "streak": "Dias seguidos agora",
+      "bestStreak": "Recorde de dias seguidos",
+      "averageScore": "Nota média",
+      "bestScore": "Melhor nota",
+      "bestTime": "Melhor tempo",
+      "averageTime": "Tempo médio",
+      "calendar": "Calendário das últimas {{n}} semanas, com {{days}} desafios terminados",
+      "cell": "{{date}}: {{score}} de {{total}}",
+      "less": "Menos",
+      "more": "Mais"
+    }
   }
 }

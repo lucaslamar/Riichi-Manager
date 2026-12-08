@@ -363,6 +363,54 @@
       "edit": "Keisti",
       "export": "Eksportuoti",
       "import": "Importuoti"
+    },
+    "savedHands": {
+      "save": "Išsaugoti ranką",
+      "saved": "Ranka išsaugota profilyje",
+      "sheetTitle": "Išsaugoti ranką",
+      "type": "Iš kur ši ranka?",
+      "real": "Tikras žaidimas",
+      "study": "Mokymasis",
+      "typeHelp": "Tikro žaidimo ranka – ta, kurią laimėjote prie tikro stalo: ji duoda XP ir patenka į „Jūsų žaidimą“. Mokymosi ranka sudaryta mokytis ir lieka tik sąraše.",
+      "note": "Pastaba (nebūtina)",
+      "notePlaceholder": "Varžovai, stalas, turnyras…",
+      "almostFull": "Turite {{count}} iš {{max}} išsaugotų rankų. Viršijus {{max}}, kiekviena nauja ranka pašalina seniausią.",
+      "confirm": "Išsaugoti",
+      "title": "Išsaugotos rankos",
+      "count": "{{count}}/{{max}}",
+      "empty": "Išsaugokite ranką rankos skaičiuoklės rezultate, paspaudę žymą viršuje.",
+      "seeAll": "Rodyti visas ({{count}})",
+      "seeLess": "Rodyti mažiau",
+      "points": "{{points}} taškų",
+      "delete": "Ištrinti ranką",
+      "deleteTitle": "Ištrinti šią ranką?",
+      "deleteText": "Ranka dings iš išsaugotų rankų. Atšaukti negalima.",
+      "deleteConfirm": "Ištrinti",
+      "savedXp": "Ranka išsaugota profilyje · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Jūsų žaidimas",
+      "hands": "Laimėtos rankos",
+      "tsumo": "Tsumo",
+      "riichi": "Su Riichi",
+      "closed": "Uždaros",
+      "averageHan": "Vidutinis han",
+      "averagePoints": "Vidutiniai taškai",
+      "doraPerHand": "Dora vienai rankai",
+      "manganPlus": "Mangan ar daugiau",
+      "hanemanPlus": "Haneman ar daugiau",
+      "yakuman": "Yakuman",
+      "biggest": "Didžiausia ranka",
+      "rarest": "Rečiausias Yaku",
+      "topYaku": "Dažniausi Yaku",
+      "times": {
+        "one": "{{count}} kartą",
+        "few": "{{count}} kartus",
+        "many": "{{count}} karto",
+        "other": "{{count}} kartų"
+      },
+      "waits": "Jūsų laukimai",
+      "otherWait": "Kita"
     }
   },
   "learnHub": {
@@ -472,6 +520,11 @@
         "name": "Skaičiuokite taškus",
         "help": "Raskite Yaku ir dora ir apskaičiuokite, kiek verta ranka.",
         "why": "Žinodami han, fu ir taškus galite patikrinti rezultatą, nuspręsti, kada verta rizikuoti, ir suprasti, kiek iš tikrųjų verta kiekviena ranka."
+      },
+      "simulador": {
+        "name": "Simuliatorius",
+        "help": "Sužaiskite visą ranką ir pamatykite kiekvieno išmetimo spalvą.",
+        "why": "Žaidime ranka keičiasi po kiekvieno ėmimo, o jau pasirodžiusios plytelės svarbios. Žaidžiant ranką nuo pradžios iki galo ir gaunant įvertinimą po kiekvieno išmetimo, efektyvumas lavinamas taip, kaip jis vyksta prie stalo."
       }
     },
     "forms": {
@@ -513,7 +566,8 @@
       "next": "Kitas",
       "keyboardLegend": "Klaviatūroje žalia ✓ – jūsų pažymėti laukimai, + – praleisti, raudona ✗ – akmenėliai, kurie rankos neužbaigia.",
       "keyboardLegendUseful": "Klaviatūroje žalia ✓ – naudingi akmenys, kuriuos pažymėjote, + – praleisti, o raudona ✗ – nepadedantys rankai.",
-      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!"
+      "streakBonus": "+{{xp}} XP už {{n}} teisingus iš eilės!",
+      "playHand": "Žaisti šią ranką"
     },
     "settings": {
       "button": "Treniruotės nustatymai",
@@ -539,6 +593,121 @@
     },
     "help": {
       "button": "Ką treniruoja „{{name}}“?"
+    },
+    "simulator": {
+      "random": "Atsitiktinė ranka",
+      "specific": "Konkreti ranka",
+      "specificHelp": "Įrašykite MPSZ formatu: 13 plytelių (14-ąją paims programa) arba 14.",
+      "load": "Įkelti",
+      "options": "Parinktys",
+      "duration": "Trukmė",
+      "durations": {
+        "real": "Tikras žaidimas (18 ėmimų)",
+        "tenpai": "Iki tenpai"
+      },
+      "context": "Kontekstas",
+      "roundWind": "Raundo vėjas",
+      "seatWind": "Vietos vėjas",
+      "doraIndicator": "Dora indikatorius",
+      "randomValue": "Atsitiktinis",
+      "hints": "Rodyti užuominas iš anksto",
+      "hintsHelp": "Geriausia plytelė švyti prieš jums renkantis, o išmetimą galima atšaukti. Tinka mokytis.",
+      "errors": {
+        "format": "Nepavyko perskaityti rankos. Įrašykite skaičius ir rūšį, pvz., 123m456p789s1122z.",
+        "count": "Rankoje yra {{n}} plytelių. Reikia 13 arba 14.",
+        "copies": "Rankoje daugiau nei 4 [{{tile}}].",
+        "indicator": "Neliko nė vienos [{{tile}}] dora indikatoriui. Pasirinkite kitą arba palikite atsitiktinį.",
+        "code": "Šis kodas nėra Simuliatoriaus rankos."
+      },
+      "turn": "Ėjimas {{n}}/{{total}}",
+      "turnFree": "Ėjimas {{n}}",
+      "turnShort": "Ėjimas {{n}}",
+      "wall": "Sienoje liko {{n}} plytelių",
+      "round": "Raundas",
+      "seat": "Vieta",
+      "dora": "Indikatorius",
+      "handLabel": "Jūsų ranka. Bakstelėkite plytelę, kad ją pasirinktumėte, ir dar kartą, kad išmestumėte.",
+      "drawn": "paimta",
+      "discard": "Išmesti",
+      "discardTile": "Išmesti {{tile}}",
+      "toolbar": "Rankos įrankiai",
+      "newHand": "Nauja ranka",
+      "copy": "Kopijuoti ranką",
+      "copied": "Ranka nukopijuota: {{hand}}",
+      "copyFailed": "Nepavyko nukopijuoti. Ranka: {{hand}}.",
+      "loadHand": "Įkelti ranką",
+      "undo": "Atšaukti",
+      "analyze": "Analizuoti",
+      "tabs": "Istorija ir išmetimai",
+      "history": "Istorija",
+      "discards": "Išmetimai",
+      "emptyHistory": "Kiekvienas išmetimas atsiranda čia su savo spalva, naujausias viršuje.",
+      "emptyDiscards": "Išmetimų dar nėra.",
+      "feedback": {
+        "verde": "Puiku! [{{tile}}] išlaiko {{n}} naudingų plytelių.",
+        "amarelo": "[{{tile}}] palieka {{n}} naudingų plytelių. Geriausia buvo [{{best}}] su {{bestN}}.",
+        "vermelho": "[{{tile}}] padidino jūsų shanten. Geriausia buvo [{{best}}] su {{bestN}} naudingų plytelių.",
+        "verdeLabel": "Geriausias pasirinkimas",
+        "amareloLabel": "Gerai, bet ne geriausia",
+        "vermelhoLabel": "Atsitraukė",
+        "tenpai": "Tenpai! Laukiama {{tiles}}",
+        "furiten": "Saugokitės furiten: {{tiles}} jau yra jūsų išmetimuose.",
+        "useful": "Naudingos plytelės ({{n}})"
+      },
+      "end": {
+        "tsumo": "Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "Paimta plytelė užbaigė ranką.",
+        "tenpaiText": "Ranka baigėsi tenpai.",
+        "notenText": "Ranka baigėsi be tenpai.",
+        "seeScore": "Žiūrėti taškus",
+        "scoreTitle": "Tsumo taškai"
+      },
+      "shanten": {
+        "question": "Prieš pradedant: kiek shanten turi ši ranka?",
+        "hint13": "Skaičiuokite 13 plytelių, prieš pirmą ėmimą.",
+        "hint14": "Su 14 plytelių skaičiuokite po geriausio išmetimo.",
+        "fivePlus": "5 ar daugiau",
+        "right": "Teisingai! {{shanten}}",
+        "was": "Buvo {{shanten}}",
+        "start": "Pradėti žaisti",
+        "blocks13": "Ranka blokais:",
+        "blocks14": "Ranka blokais po geriausio išmetimo:",
+        "turnQuestion": "Kiek shanten ranka turi dabar, prieš išmetimą?"
+      },
+      "noXp": "Šiai rankai XP nėra: įjungtos užuominos, kartojama ranka arba peržiūrėtas ėjimas.",
+      "code": "Rankos kodas",
+      "codeHelp": "Įklijuokite rankos pabaigoje nukopijuotą kodą ir žaiskite tą pačią ranką su tais pačiais ėmimais.",
+      "openCode": "Atidaryti",
+      "askEveryTurn": "Klausti shanten kiekvieną ėjimą",
+      "askEveryTurnHelp": "Po kiekvieno ėmimo, prieš išmetimą. Kiekvienas teisingas atsakymas verta 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo {{n}} ėjime",
+        "tenpaiOnTurn": "Tenpai {{n}} ėjime",
+        "precision": "Tikslumas",
+        "lost": "Prarasta per ėjimą",
+        "initialShanten": "Pradinis shanten",
+        "gotIt": "Teisingai",
+        "missed": "Neteisingai",
+        "xp": "+{{n}} XP šioje rankoje",
+        "worst": "Blogiausias sprendimas",
+        "review": "Peržiūrėti šį ėjimą",
+        "playAgain": "Žaisti tą pačią ranką dar kartą",
+        "share": "Dalintis",
+        "shared": "Rezultatas nukopijuotas. Įklijuokite kur norite.",
+        "shareFailed": "Nepavyko pasidalinti.",
+        "copyCode": "Kopijuoti kodą",
+        "codeCopied": "Kodas nukopijuotas: {{code}}",
+        "codeFailed": "Nepavyko nukopijuoti. Kodas: {{code}}."
+      },
+      "stats": {
+        "hands": "Sužaistos rankos",
+        "averagePrecision": "Vidutinis tikslumas",
+        "bestPrecision": "Geriausias tikslumas",
+        "tenpaiRate": "Tenpai dažnis",
+        "shantenPrecision": "Shanten tikslumas"
+      }
     }
   },
   "menu": {
@@ -2387,7 +2556,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3235,7 +3404,7 @@
     "dora": "Doros rodiklis: {{tiles}}",
     "uradora": "Ura-doros rodiklis: {{tiles}}",
     "red": "raudona",
-    "noHand": "Šiame ekrane nėra rankos.",
+    "noHand": "Šiame ekrane nėra rankos.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4424,6 +4593,15 @@
       "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
       "markHow": "Pasirinkite, kas jūs esate, profilio pasiekimuose.",
       "markButton": "Į profilį"
+    },
+    "yaku": {
+      "title": "Kaip dažniausiai laimi",
+      "hands": {
+        "one": "Iš {{count}} laimėtos rankos, sudarytos skaičiuoklėje.",
+        "few": "Iš {{count}} laimėtų rankų, sudarytų skaičiuoklėje.",
+        "many": "Iš {{count}} laimėtos rankos, sudarytos skaičiuoklėje.",
+        "other": "Iš {{count}} laimėtų rankų, sudarytų skaičiuoklėje."
+      }
     }
   },
   "historiaMao": {
@@ -4635,7 +4813,7 @@
     "priority": "Prioritetas",
     "speed": "Greitis",
     "value": "Vertė",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Išmesti akmenys",
     "you": "Jūs",
     "shimocha": "Shimocha",
@@ -4644,7 +4822,7 @@
     "add": "Pridėti",
     "addFor": "Pridėti {{jogador}} metimą",
     "addTile": "Pridėti {{tile}}",
-    "removeTile": "Pašalinti {{tile}}",
+    "removeTile": "Pašalinti {{tile}}",
     "ownDiscardsHint": "Jūsų išmetimai ateina iš skaičiuoklės ir neįeina į Stalą (bendrą). Palieskite akmenį, kad atšauktumėte išmetimą, arba šiukšlinę, kad išvalytumėte visus.",
     "tiles": "akmenų: {{count}}",
     "options": "Siūlomi metimai",
@@ -4658,5 +4836,95 @@
     "note": "Pasiūlymas vertina efektyvumą, vertę ir, pažymėjus išmetimus bei riichi, gynybą. Ėjimo ir rezultato nežino.",
     "apply": "Taikyti",
     "recommended": "Siūlomas metimas"
+  },
+  "daily": {
+    "titleDate": "Iššūkis {{date}}",
+    "card": {
+      "start": "Šiandien 10 užduočių: sprendimai ir laimėjimai.",
+      "continue": "Tęsti: atlikta {{done}} iš {{total}}",
+      "done": "Šiandien atlikta: {{score}}/{{total}} per {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Laikas: {{time}}",
+    "blocks": {
+      "resolucao": "Sprendimai",
+      "batida": "Laimėjimas"
+    },
+    "practice": "Treniruotė su šiandienos iššūkiu: be XP ir be rekordo.",
+    "soon": "Nauji iššūkiai jau greitai. Šiandienos užduotys sukurtos įrenginyje.",
+    "loading": "Įkeliami šiandienos iššūkiai…",
+    "error": "Nepavyko įkelti šiandienos iššūkių. Patikrinkite ryšį.",
+    "retry": "Bandyti dar kartą",
+    "questions": {
+      "esperas": {
+        "question": "Kurie akmenėliai užbaigia šią ranką?",
+        "hint": "Pažymėkite visus laukimus ir patvirtinkite."
+      },
+      "shanten": {
+        "question": "Kiek shanten turi ši ranka?",
+        "hint": "Tenpai yra 0: laimėti trūksta vieno akmenėlio."
+      },
+      "ukeire": {
+        "question": "Kurie akmenėliai sumažina shanten?",
+        "hint": "Pažymėkite visus naudingus akmenėlius ir patvirtinkite."
+      },
+      "descarte": {
+        "question": "Kuris išmetimas geriausias?",
+        "hint": "Palieskite plytelę, kurią išmestumėte. Geriausia ta, kuri palieka daugiausia naudingų plytelių."
+      },
+      "yaku": {
+        "question": "Kokius yaku turi ši ranka?",
+        "hint": "Pažymėkite visus ir suskaičiuokite rankos dora: Dora, Ura-dora ir Aka dora kartu."
+      },
+      "pontuacao": {
+        "question": "Kiek verta ši ranka?",
+        "hint": "Atspėkite han ir fu, tada mokėjimą."
+      }
+    },
+    "feedback": {
+      "half": "Beveik: pusė taško",
+      "bonus": "+{{n}} XP dienos premija",
+      "finish": "Žiūrėti rezultatą",
+      "halfPoints": "Atspėjote tik han ir fu arba tik mokėjimą: pusė taško."
+    },
+    "result": {
+      "title": "Šiandienos rezultatas",
+      "practiceTitle": "Treniruotės rezultatas",
+      "score": "{{score}} / {{total}}",
+      "certa": "teisingai",
+      "aceitavel": "pusė taško",
+      "errada": "neteisingai",
+      "back": "Grįžti į profilį",
+      "again": "Žaisti dar kartą be XP"
+    },
+    "types": {
+      "esperas": "Laukimai",
+      "shanten": "Shanten",
+      "ukeire": "Naudingi akmenėliai",
+      "descarte": "Išmetimas",
+      "yaku": "Yaku",
+      "pontuacao": "Taškai"
+    },
+    "share": {
+      "button": "Dalytis rezultatu",
+      "title": "Riichi Manager · Dienos iššūkis {{date}}",
+      "copied": "Rezultatas nukopijuotas. Įklijuokite kur norite.",
+      "failed": "Nepavyko pasidalyti ar nukopijuoti rezultato."
+    },
+    "history": {
+      "title": "Jūsų istorija",
+      "statsTitle": "Dienos iššūkis",
+      "days": "Žaistos dienos",
+      "streak": "Dabartinė serija (dienos)",
+      "bestStreak": "Ilgiausia serija (dienos)",
+      "averageScore": "Vidutinis rezultatas",
+      "bestScore": "Geriausias rezultatas",
+      "bestTime": "Geriausias laikas",
+      "averageTime": "Vidutinis laikas",
+      "calendar": "Paskutinių {{n}} savaičių kalendorius, baigta iššūkių: {{days}}",
+      "cell": "{{date}}: {{score}} iš {{total}}",
+      "less": "Mažiau",
+      "more": "Daugiau"
+    }
   }
 }

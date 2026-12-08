@@ -363,6 +363,51 @@
       "edit": "編集",
       "export": "書き出し",
       "import": "読み込み"
+    },
+    "savedHands": {
+      "save": "手を保存",
+      "saved": "プロフィールに保存しました",
+      "sheetTitle": "手を保存",
+      "type": "どこの手ですか？",
+      "real": "実戦",
+      "study": "研究",
+      "typeHelp": "実戦は実際の卓で和了した手で、XPが入り「あなたの麻雀」に反映されます。研究は学ぶために組んだ手で、一覧にだけ残ります。",
+      "note": "メモ（任意）",
+      "notePlaceholder": "対戦相手、卓、大会…",
+      "almostFull": "保存した手は{{count}}/{{max}}です。{{max}}を超えると、新しい手を保存するたびに一番古い手が消えます。",
+      "confirm": "保存",
+      "title": "保存した手",
+      "count": "{{count}}/{{max}}",
+      "empty": "手牌計算機の結果画面で、上のブックマークから手を保存できます。",
+      "seeAll": "すべて見る（{{count}}）",
+      "seeLess": "閉じる",
+      "points": "{{points}}点",
+      "delete": "手を削除",
+      "deleteTitle": "この手を削除しますか？",
+      "deleteText": "保存した手から消えます。元に戻せません。",
+      "deleteConfirm": "削除",
+      "savedXp": "プロフィールに保存しました · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "あなたの麻雀",
+      "hands": "和了した手",
+      "tsumo": "ツモ",
+      "riichi": "リーチあり",
+      "closed": "門前",
+      "averageHan": "平均翻数",
+      "averagePoints": "平均点数",
+      "doraPerHand": "1手あたりのドラ",
+      "manganPlus": "満貫以上",
+      "hanemanPlus": "跳満以上",
+      "yakuman": "役満",
+      "biggest": "最高の手",
+      "rarest": "一番珍しい役",
+      "topYaku": "よく出る役",
+      "times": {
+        "other": "{{count}}回"
+      },
+      "waits": "あなたの待ち",
+      "otherWait": "その他"
     }
   },
   "learnHub": {
@@ -472,6 +517,11 @@
         "name": "点数を計算",
         "help": "役とドラを見つけて、手の点数を出します。",
         "why": "翻・符・点数が分かれば、点数表を確認でき、いつ勝負すべきかを決め、それぞれの手の本当の価値を理解できます。"
+      },
+      "simulador": {
+        "name": "シミュレーター",
+        "help": "1局まるごと打って、打牌ごとの色を確認します。",
+        "why": "実戦では、ツモのたびに手牌が変わり、すでに見えている牌も関係します。1局を最初から最後まで打ち、打牌ごとに添削を受けることで、卓上と同じ形で牌効率を鍛えられます。"
       }
     },
     "forms": {
@@ -513,7 +563,8 @@
       "next": "次へ",
       "keyboardLegend": "キーボードの緑の✓は選んだ待ち、+は選び忘れた待ち、赤の✗は和了にならない牌です。",
       "keyboardLegendUseful": "キーボードの緑の ✓ は選んだ有効牌、+ は選び漏れ、赤い ✗ は手を進めない牌です。",
-      "streakBonus": "{{n}}問連続正解で+{{xp}} XP！"
+      "streakBonus": "{{n}}問連続正解で+{{xp}} XP！",
+      "playHand": "この手牌を打つ"
     },
     "settings": {
       "button": "トレーニングの設定",
@@ -539,6 +590,121 @@
     },
     "help": {
       "button": "{{name}}で何を鍛える？"
+    },
+    "simulator": {
+      "random": "ランダムな手牌",
+      "specific": "手牌を指定",
+      "specificHelp": "MPSZで入力します。13枚（14枚目はアプリがツモ）か14枚。",
+      "load": "読み込む",
+      "options": "オプション",
+      "duration": "長さ",
+      "durations": {
+        "real": "実戦（18ツモ）",
+        "tenpai": "聴牌まで"
+      },
+      "context": "状況",
+      "roundWind": "場風",
+      "seatWind": "自風",
+      "doraIndicator": "ドラ表示牌",
+      "randomValue": "ランダム",
+      "hints": "先にヒントを表示",
+      "hintsHelp": "選ぶ前に最善の牌が光り、打牌を取り消せます。学習向けです。",
+      "errors": {
+        "format": "手牌を読み取れませんでした。123m456p789s1122z のように数字と種類を入力してください。",
+        "count": "手牌が{{n}}枚です。13枚か14枚が必要です。",
+        "copies": "[{{tile}}]が4枚を超えています。",
+        "indicator": "ドラ表示牌にする[{{tile}}]が残っていません。別の牌を選ぶか、ランダムにしてください。",
+        "code": "シミュレーターの手牌のコードではありません。"
+      },
+      "turn": "{{n}}/{{total}}巡目",
+      "turnFree": "{{n}}巡目",
+      "turnShort": "{{n}}巡目",
+      "wall": "山に残り{{n}}枚",
+      "round": "場風",
+      "seat": "自風",
+      "dora": "表示牌",
+      "handLabel": "あなたの手牌。牌をタップして選び、もう一度タップで打牌します。",
+      "drawn": "ツモ牌",
+      "discard": "打牌",
+      "discardTile": "{{tile}}を打牌",
+      "toolbar": "手牌のツール",
+      "newHand": "新しい手牌",
+      "copy": "手牌をコピー",
+      "copied": "手牌をコピーしました: {{hand}}",
+      "copyFailed": "コピーできませんでした。手牌は {{hand}} です。",
+      "loadHand": "手牌を読み込む",
+      "undo": "取り消し",
+      "analyze": "分析",
+      "tabs": "履歴と捨て牌",
+      "history": "履歴",
+      "discards": "捨て牌",
+      "emptyHistory": "打牌ごとに色付きでここに表示されます。新しいものが上です。",
+      "emptyDiscards": "まだ捨て牌はありません。",
+      "feedback": {
+        "verde": "お見事！[{{tile}}]で有効牌{{n}}枚を保てます。",
+        "amarelo": "[{{tile}}]だと有効牌{{n}}枚です。最善は[{{best}}]で{{bestN}}枚でした。",
+        "vermelho": "[{{tile}}]で向聴数が増えました。最善は[{{best}}]で有効牌{{bestN}}枚でした。",
+        "verdeLabel": "最善",
+        "amareloLabel": "悪くないが最善ではない",
+        "vermelhoLabel": "後退",
+        "tenpai": "聴牌！待ちは{{tiles}}",
+        "furiten": "フリテンに注意: {{tiles}}はすでに捨て牌にあります。",
+        "useful": "有効牌（{{n}}枚）"
+      },
+      "end": {
+        "tsumo": "ツモ！",
+        "tenpai": "聴牌",
+        "noten": "ノーテン",
+        "tsumoText": "ツモ牌で手牌が完成しました。",
+        "tenpaiText": "聴牌で終わりました。",
+        "notenText": "ノーテンで終わりました。",
+        "seeScore": "点数を見る",
+        "scoreTitle": "ツモの点数"
+      },
+      "shanten": {
+        "question": "始める前に：この手牌は何向聴？",
+        "hint13": "最初のツモの前の13枚で数えます。",
+        "hint14": "14枚なので、最善の打牌の後で数えます。",
+        "fivePlus": "5以上",
+        "right": "正解！{{shanten}}",
+        "was": "正解は{{shanten}}",
+        "start": "打ち始める",
+        "blocks13": "ブロックに分けた手牌：",
+        "blocks14": "最善の打牌の後、ブロックに分けた手牌：",
+        "turnQuestion": "打牌の前に、いま何向聴？"
+      },
+      "noXp": "この手牌はXPなし：ヒントあり、同じ手牌の再挑戦、または見直した局面。",
+      "code": "手牌コード",
+      "codeHelp": "手牌の終わりにコピーしたコードを貼ると、同じツモで同じ手牌を打てます。",
+      "openCode": "開く",
+      "askEveryTurn": "毎巡、向聴数を聞く",
+      "askEveryTurnHelp": "ツモの後、打牌の前に聞きます。正解ごとに1 XP。",
+      "summary": {
+        "tsumoOnTurn": "{{n}}巡目でツモ",
+        "tenpaiOnTurn": "{{n}}巡目で聴牌",
+        "precision": "精度",
+        "lost": "1巡あたりの損失",
+        "initialShanten": "最初の向聴数",
+        "gotIt": "正解",
+        "missed": "不正解",
+        "xp": "この手牌で+{{n}} XP",
+        "worst": "一番の悪手",
+        "review": "この局面を見直す",
+        "playAgain": "同じ手牌をもう一度",
+        "share": "共有",
+        "shared": "結果をコピーしました。好きな所に貼れます。",
+        "shareFailed": "共有できませんでした。",
+        "copyCode": "コードをコピー",
+        "codeCopied": "コードをコピーしました: {{code}}",
+        "codeFailed": "コピーできませんでした。コードは {{code}} です。"
+      },
+      "stats": {
+        "hands": "打った手牌",
+        "averagePrecision": "平均精度",
+        "bestPrecision": "最高精度",
+        "tenpaiRate": "聴牌率",
+        "shantenPrecision": "向聴数の正解率"
+      }
     }
   },
   "menu": {
@@ -2321,7 +2487,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3272,7 @@
     "dora": "ドラ表示牌: {{tiles}}",
     "uradora": "裏ドラ表示牌: {{tiles}}",
     "red": "赤",
-    "noHand": "この画面に手牌はありません。",
+    "noHand": "この画面に手牌はありません。",
     "calls": {
       "chii": "チー",
       "pon": "ポン",
@@ -4280,6 +4446,12 @@
       "mark": "自分を設定すると{{name}}と比較できます。",
       "markHow": "プロフィールの実績で、自分が誰かを選んでください。",
       "markButton": "プロフィールへ"
+    },
+    "yaku": {
+      "title": "よく和了する形",
+      "hands": {
+        "other": "計算機で作った和了{{count}}回から。"
+      }
     }
   },
   "historiaMao": {
@@ -4491,7 +4663,7 @@
     "priority": "優先",
     "speed": "速度",
     "value": "打点",
-    "dora": "ドラ",
+    "dora": "ドラ",
     "discards": "捨て牌",
     "you": "自分",
     "shimocha": "下家",
@@ -4500,7 +4672,7 @@
     "add": "追加",
     "addFor": "{{jogador}}の捨て牌を追加",
     "addTile": "{{tile}}を追加",
-    "removeTile": "{{tile}}を外す",
+    "removeTile": "{{tile}}を外す",
     "ownDiscardsHint": "自分の捨て牌は計算機から来ており、卓(全体)には含まれません。牌をタップするとその捨て牌を取り消し、ゴミ箱で全部消せます。",
     "tiles": "{{count}}枚",
     "options": "おすすめの打牌",
@@ -4514,5 +4686,95 @@
     "note": "提案は効率と打点、捨て牌とリーチを入れれば守備も考慮。巡目と点数状況は分からない。",
     "apply": "適用",
     "recommended": "おすすめの打牌"
+  },
+  "daily": {
+    "titleDate": "チャレンジ {{date}}",
+    "card": {
+      "start": "今日の10問：何切る系と和了形。",
+      "continue": "続きから：{{total}}問中{{done}}問",
+      "done": "今日のチャレンジ完了：{{score}}/{{total}}（{{time}}）"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "時間：{{time}}",
+    "blocks": {
+      "resolucao": "牌効率",
+      "batida": "和了形"
+    },
+    "practice": "今日のチャレンジで練習中：XPも記録もなし。",
+    "soon": "新しいチャレンジは近日公開。今日の問題はこの端末で作りました。",
+    "loading": "今日のチャレンジを読み込み中…",
+    "error": "今日のチャレンジを読み込めませんでした。接続を確認してください。",
+    "retry": "もう一度",
+    "questions": {
+      "esperas": {
+        "question": "この手を完成させる牌は？",
+        "hint": "待ちをすべて選んで確定しよう。"
+      },
+      "shanten": {
+        "question": "この手は何向聴？",
+        "hint": "聴牌は0：あと1枚で和了。"
+      },
+      "ukeire": {
+        "question": "向聴数を進める牌は？",
+        "hint": "有効牌をすべて選んで確定しよう。"
+      },
+      "descarte": {
+        "question": "最善の打牌は？",
+        "hint": "捨てる牌をタップしましょう。有効牌が最も多く残る牌が正解です。"
+      },
+      "yaku": {
+        "question": "この手の役は？",
+        "hint": "すべて選び、手のドラを数えましょう(ドラ、裏ドラ、赤ドラの合計)。"
+      },
+      "pontuacao": {
+        "question": "この手はいくら？",
+        "hint": "翻と符を当ててから、支払いを選びましょう。"
+      }
+    },
+    "feedback": {
+      "half": "惜しい：0.5点",
+      "bonus": "今日のボーナス +{{n}} XP",
+      "finish": "結果を見る",
+      "halfPoints": "翻と符か支払いのどちらかだけ正解:0.5点です。"
+    },
+    "result": {
+      "title": "今日の結果",
+      "practiceTitle": "練習の結果",
+      "score": "{{score}} / {{total}}",
+      "certa": "正解",
+      "aceitavel": "0.5点",
+      "errada": "不正解",
+      "back": "プロフィールに戻る",
+      "again": "XPなしでもう一度"
+    },
+    "types": {
+      "esperas": "待ち",
+      "shanten": "向聴数",
+      "ukeire": "有効牌",
+      "descarte": "打牌",
+      "yaku": "役",
+      "pontuacao": "点数"
+    },
+    "share": {
+      "button": "結果をシェア",
+      "title": "Riichi Manager · デイリー {{date}}",
+      "copied": "結果をコピーしました。好きな場所に貼り付けてください。",
+      "failed": "結果をシェアもコピーもできませんでした。"
+    },
+    "history": {
+      "title": "あなたの記録",
+      "statsTitle": "デイリーチャレンジ",
+      "days": "プレイした日数",
+      "streak": "現在の連続日数",
+      "bestStreak": "最長連続日数",
+      "averageScore": "平均スコア",
+      "bestScore": "最高スコア",
+      "bestTime": "最速タイム",
+      "averageTime": "平均タイム",
+      "calendar": "直近{{n}}週間のカレンダー(完了 {{days}} 日)",
+      "cell": "{{date}}: {{total}}中{{score}}",
+      "less": "少",
+      "more": "多"
+    }
   }
 }

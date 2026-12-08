@@ -363,6 +363,51 @@
       "edit": "편집",
       "export": "내보내기",
       "import": "가져오기"
+    },
+    "savedHands": {
+      "save": "패 저장",
+      "saved": "프로필에 저장했습니다",
+      "sheetTitle": "패 저장",
+      "type": "어디서 나온 패인가요?",
+      "real": "실전",
+      "study": "연습",
+      "typeHelp": "실전은 실제 탁에서 화료한 패로, XP를 주고 내 마작에 들어갑니다. 연습은 공부하려고 만든 패로, 목록에만 남습니다.",
+      "note": "메모 (선택)",
+      "notePlaceholder": "상대, 탁, 대회…",
+      "almostFull": "저장한 패가 {{count}}/{{max}}개입니다. {{max}}개를 넘으면 새 패를 저장할 때마다 가장 오래된 패가 지워집니다.",
+      "confirm": "저장",
+      "title": "저장한 패",
+      "count": "{{count}}/{{max}}",
+      "empty": "패 계산기 결과 화면 위쪽의 북마크로 패를 저장할 수 있습니다.",
+      "seeAll": "모두 보기 ({{count}})",
+      "seeLess": "접기",
+      "points": "{{points}}점",
+      "delete": "패 삭제",
+      "deleteTitle": "이 패를 삭제할까요?",
+      "deleteText": "저장한 패 목록에서 사라집니다. 되돌릴 수 없습니다.",
+      "deleteConfirm": "삭제",
+      "savedXp": "프로필에 저장했습니다 · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "내 마작",
+      "hands": "화료한 패",
+      "tsumo": "쯔모",
+      "riichi": "리치",
+      "closed": "멘젠",
+      "averageHan": "평균 판",
+      "averagePoints": "평균 점수",
+      "doraPerHand": "패당 도라",
+      "manganPlus": "만관 이상",
+      "hanemanPlus": "하네만 이상",
+      "yakuman": "역만",
+      "biggest": "가장 큰 패",
+      "rarest": "가장 드문 역",
+      "topYaku": "자주 나온 역",
+      "times": {
+        "other": "{{count}}번"
+      },
+      "waits": "내 대기",
+      "otherWait": "기타"
     }
   },
   "learnHub": {
@@ -472,6 +517,11 @@
         "name": "점수 계산",
         "help": "역과 도라를 찾고 패의 점수를 계산합니다.",
         "why": "판, 부, 점수를 알면 점수를 확인하고, 언제 승부할지 정하고, 각 손의 진짜 가치를 이해할 수 있습니다."
+      },
+      "simulador": {
+        "name": "시뮬레이터",
+        "help": "한 판을 통째로 치고 버림패마다 색을 확인하세요.",
+        "why": "실전에서는 쯔모할 때마다 손패가 바뀌고 이미 나온 패도 중요합니다. 처음부터 끝까지 한 판을 치며 버림패마다 피드백을 받으면 테이블에서와 같은 방식으로 효율을 연습할 수 있습니다."
       }
     },
     "forms": {
@@ -513,7 +563,8 @@
       "next": "다음",
       "keyboardLegend": "키보드에서 초록 ✓는 고른 대기, +는 빠뜨린 대기, 빨간 ✗는 손패를 완성하지 않는 패예요.",
       "keyboardLegendUseful": "키보드에서 초록 ✓는 고른 유효패, +는 빠뜨린 패, 빨간 ✗는 손패에 도움이 안 되는 패입니다.",
-      "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!"
+      "streakBonus": "{{n}}연속 정답으로 +{{xp}} XP!",
+      "playHand": "이 손패로 치기"
     },
     "settings": {
       "button": "훈련 설정",
@@ -539,6 +590,121 @@
     },
     "help": {
       "button": "{{name}}은(는) 무엇을 훈련하나요?"
+    },
+    "simulator": {
+      "random": "무작위 손패",
+      "specific": "손패 지정",
+      "specificHelp": "MPSZ로 입력하세요. 13장(14번째는 앱이 쯔모) 또는 14장.",
+      "load": "불러오기",
+      "options": "옵션",
+      "duration": "길이",
+      "durations": {
+        "real": "실전 (18번 쯔모)",
+        "tenpai": "텐파이까지"
+      },
+      "context": "상황",
+      "roundWind": "장풍",
+      "seatWind": "자풍",
+      "doraIndicator": "도라 표시패",
+      "randomValue": "무작위",
+      "hints": "먼저 힌트 보기",
+      "hintsHelp": "고르기 전에 가장 좋은 패가 빛나고, 버림을 되돌릴 수 있습니다. 배우기에 좋습니다.",
+      "errors": {
+        "format": "손패를 읽을 수 없습니다. 123m456p789s1122z처럼 숫자와 종류를 입력하세요.",
+        "count": "손패가 {{n}}장입니다. 13장 또는 14장이어야 합니다.",
+        "copies": "[{{tile}}]가 4장을 넘습니다.",
+        "indicator": "도라 표시패로 쓸 [{{tile}}]가 남아 있지 않습니다. 다른 패를 고르거나 무작위로 두세요.",
+        "code": "시뮬레이터 손패의 코드가 아닙니다."
+      },
+      "turn": "{{n}}/{{total}}순",
+      "turnFree": "{{n}}순",
+      "turnShort": "{{n}}순",
+      "wall": "패산에 {{n}}장",
+      "round": "장풍",
+      "seat": "자풍",
+      "dora": "표시패",
+      "handLabel": "내 손패. 패를 눌러 고르고 한 번 더 눌러 버리세요.",
+      "drawn": "쯔모한 패",
+      "discard": "버리기",
+      "discardTile": "{{tile}} 버리기",
+      "toolbar": "손패 도구",
+      "newHand": "새 손패",
+      "copy": "손패 복사",
+      "copied": "손패를 복사했습니다: {{hand}}",
+      "copyFailed": "복사하지 못했습니다. 손패는 {{hand}}입니다.",
+      "loadHand": "손패 불러오기",
+      "undo": "되돌리기",
+      "analyze": "분석",
+      "tabs": "기록과 버림패",
+      "history": "기록",
+      "discards": "버림패",
+      "emptyHistory": "버림패마다 색과 함께 여기에 나옵니다. 최신이 위에 있습니다.",
+      "emptyDiscards": "아직 버림패가 없습니다.",
+      "feedback": {
+        "verde": "좋아요! [{{tile}}]로 유효패 {{n}}장을 유지합니다.",
+        "amarelo": "[{{tile}}]는 유효패 {{n}}장을 남깁니다. 최선은 [{{best}}]로 {{bestN}}장이었습니다.",
+        "vermelho": "[{{tile}}]로 샹텐이 늘었습니다. 최선은 [{{best}}]로 유효패 {{bestN}}장이었습니다.",
+        "verdeLabel": "최선의 선택",
+        "amareloLabel": "좋지만 최선은 아님",
+        "vermelhoLabel": "후퇴",
+        "tenpai": "텐파이! 대기패 {{tiles}}",
+        "furiten": "후리텐 주의: {{tiles}}는 이미 내 버림패에 있습니다.",
+        "useful": "유효패 ({{n}}장)"
+      },
+      "end": {
+        "tsumo": "쯔모!",
+        "tenpai": "텐파이",
+        "noten": "노텐",
+        "tsumoText": "쯔모한 패로 손패가 완성되었습니다.",
+        "tenpaiText": "텐파이로 끝났습니다.",
+        "notenText": "노텐으로 끝났습니다.",
+        "seeScore": "점수 보기",
+        "scoreTitle": "쯔모 점수"
+      },
+      "shanten": {
+        "question": "시작하기 전에: 이 손패는 몇 샹텐인가요?",
+        "hint13": "첫 쯔모 전의 13장으로 세세요.",
+        "hint14": "14장이므로 가장 좋은 버림 뒤로 세세요.",
+        "fivePlus": "5 이상",
+        "right": "정답! {{shanten}}",
+        "was": "정답은 {{shanten}}",
+        "start": "치기 시작",
+        "blocks13": "블록으로 나눈 손패:",
+        "blocks14": "가장 좋은 버림 뒤 블록으로 나눈 손패:",
+        "turnQuestion": "버리기 전에, 지금 몇 샹텐인가요?"
+      },
+      "noXp": "이 손패는 XP 없음: 힌트 켬, 같은 손패 반복 또는 다시 본 순.",
+      "code": "손패 코드",
+      "codeHelp": "손패 끝에서 복사한 코드를 붙여 넣으면 같은 쯔모로 같은 손패를 칠 수 있습니다.",
+      "openCode": "열기",
+      "askEveryTurn": "매 순 샹텐 묻기",
+      "askEveryTurnHelp": "쯔모 뒤, 버리기 전에 묻습니다. 정답마다 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "{{n}}순에 쯔모",
+        "tenpaiOnTurn": "{{n}}순에 텐파이",
+        "precision": "정확도",
+        "lost": "순당 손실",
+        "initialShanten": "처음 샹텐",
+        "gotIt": "정답",
+        "missed": "오답",
+        "xp": "이 손패에서 +{{n}} XP",
+        "worst": "가장 나쁜 선택",
+        "review": "이 순 다시 보기",
+        "playAgain": "같은 손패 다시 치기",
+        "share": "공유",
+        "shared": "결과를 복사했습니다. 원하는 곳에 붙여 넣으세요.",
+        "shareFailed": "공유하지 못했습니다.",
+        "copyCode": "코드 복사",
+        "codeCopied": "코드를 복사했습니다: {{code}}",
+        "codeFailed": "복사하지 못했습니다. 코드는 {{code}}입니다."
+      },
+      "stats": {
+        "hands": "친 손패",
+        "averagePrecision": "평균 정확도",
+        "bestPrecision": "최고 정확도",
+        "tenpaiRate": "텐파이율",
+        "shantenPrecision": "샹텐 정답률"
+      }
     }
   },
   "menu": {
@@ -2321,7 +2487,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3272,7 @@
     "dora": "도라 표시패: {{tiles}}",
     "uradora": "뒷도라 표시패: {{tiles}}",
     "red": "적",
-    "noHand": "이 화면에 손패가 없습니다.",
+    "noHand": "이 화면에 손패가 없습니다.",
     "calls": {
       "chii": "치",
       "pon": "퐁",
@@ -4280,6 +4446,12 @@
       "mark": "나를 지정하면 {{name}}와(과) 비교할 수 있습니다.",
       "markHow": "프로필의 업적에서 내가 누구인지 고르세요.",
       "markButton": "프로필로"
+    },
+    "yaku": {
+      "title": "자주 화료하는 방식",
+      "hands": {
+        "other": "계산기로 만든 화료 {{count}}번 기준."
+      }
     }
   },
   "historiaMao": {
@@ -4491,7 +4663,7 @@
     "priority": "우선순위",
     "speed": "속도",
     "value": "점수",
-    "dora": "도라",
+    "dora": "도라",
     "discards": "버림패",
     "you": "나",
     "shimocha": "하가",
@@ -4500,7 +4672,7 @@
     "add": "추가",
     "addFor": "{{jogador}}의 버림패 추가",
     "addTile": "{{tile}} 추가",
-    "removeTile": "{{tile}} 빼기",
+    "removeTile": "{{tile}} 빼기",
     "ownDiscardsHint": "내 버림패는 계산기에서 오며 테이블(전체)에는 들어가지 않는다. 패를 누르면 그 버림을 취소하고, 휴지통을 누르면 모두 지운다.",
     "tiles": "{{count}}장",
     "options": "추천 버림패",
@@ -4514,5 +4686,95 @@
     "note": "추천은 효율과 점수, 버림패와 리치를 입력하면 수비까지 고려한다. 순목과 점수 상황은 모른다.",
     "apply": "적용",
     "recommended": "추천 버림패"
+  },
+  "daily": {
+    "titleDate": "챌린지 {{date}}",
+    "card": {
+      "start": "오늘의 10문제: 패 효율과 화료형.",
+      "continue": "이어 하기: {{total}}문제 중 {{done}}문제",
+      "done": "오늘 완료: {{score}}/{{total}}, {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "시간: {{time}}",
+    "blocks": {
+      "resolucao": "패 효율",
+      "batida": "화료형"
+    },
+    "practice": "오늘의 챌린지로 연습 중: XP와 기록 없음.",
+    "soon": "새 챌린지는 곧 나옵니다. 오늘 문제는 이 기기에서 만들었어요.",
+    "loading": "오늘의 챌린지를 불러오는 중…",
+    "error": "오늘의 챌린지를 불러오지 못했습니다. 연결을 확인하세요.",
+    "retry": "다시 시도",
+    "questions": {
+      "esperas": {
+        "question": "이 손을 완성하는 패는?",
+        "hint": "대기패를 모두 고르고 확인하세요."
+      },
+      "shanten": {
+        "question": "이 손은 몇 샹텐?",
+        "hint": "텐파이는 0: 한 장만 더 오면 화료."
+      },
+      "ukeire": {
+        "question": "샹텐을 줄이는 패는?",
+        "hint": "유효패를 모두 고르고 확인하세요."
+      },
+      "descarte": {
+        "question": "가장 좋은 타패는?",
+        "hint": "버릴 패를 누르세요. 유효패가 가장 많이 남는 패가 정답이에요."
+      },
+      "yaku": {
+        "question": "이 손의 역은?",
+        "hint": "모두 고르고 손패의 도라를 세세요. 도라, 뒷도라, 적도라를 합쳐서요."
+      },
+      "pontuacao": {
+        "question": "이 손은 몇 점?",
+        "hint": "판과 부를 맞힌 다음 지불액을 고르세요."
+      }
+    },
+    "feedback": {
+      "half": "아깝다: 0.5점",
+      "bonus": "오늘의 보너스 +{{n}} XP",
+      "finish": "결과 보기",
+      "halfPoints": "판과 부 또는 지불액 중 하나만 맞혔어요: 0.5점이에요."
+    },
+    "result": {
+      "title": "오늘의 결과",
+      "practiceTitle": "연습 결과",
+      "score": "{{score}} / {{total}}",
+      "certa": "정답",
+      "aceitavel": "0.5점",
+      "errada": "오답",
+      "back": "프로필로 돌아가기",
+      "again": "XP 없이 다시 하기"
+    },
+    "types": {
+      "esperas": "대기",
+      "shanten": "샹텐",
+      "ukeire": "유효패",
+      "descarte": "타패",
+      "yaku": "역",
+      "pontuacao": "점수"
+    },
+    "share": {
+      "button": "결과 공유",
+      "title": "Riichi Manager · 오늘의 도전 {{date}}",
+      "copied": "결과를 복사했어요. 원하는 곳에 붙여 넣으세요.",
+      "failed": "결과를 공유하거나 복사하지 못했어요."
+    },
+    "history": {
+      "title": "나의 기록",
+      "statsTitle": "오늘의 도전",
+      "days": "플레이한 날",
+      "streak": "현재 연속 일수",
+      "bestStreak": "최장 연속 일수",
+      "averageScore": "평균 점수",
+      "bestScore": "최고 점수",
+      "bestTime": "최고 기록",
+      "averageTime": "평균 시간",
+      "calendar": "최근 {{n}}주 달력, 완료한 도전 {{days}}개",
+      "cell": "{{date}}: {{total}} 중 {{score}}",
+      "less": "적음",
+      "more": "많음"
+    }
   }
 }

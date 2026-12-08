@@ -363,6 +363,52 @@
       "edit": "Edit",
       "export": "Export",
       "import": "Import"
+    },
+    "savedHands": {
+      "save": "Save hand",
+      "saved": "Hand saved to your Profile",
+      "sheetTitle": "Save hand",
+      "type": "Where is this hand from?",
+      "real": "Real game",
+      "study": "Study",
+      "typeHelp": "A real game hand is one you won at a real table: it gives XP and counts in Your game. A study hand is one you built to learn and only stays in the list.",
+      "note": "Note (optional)",
+      "notePlaceholder": "Opponents, table, tournament…",
+      "almostFull": "You have {{count}} of {{max}} saved hands. After {{max}}, each new hand removes the oldest one.",
+      "confirm": "Save",
+      "title": "Saved hands",
+      "count": "{{count}}/{{max}}",
+      "empty": "Save a hand from the Hand Calculator result, with the bookmark at the top.",
+      "seeAll": "See all ({{count}})",
+      "seeLess": "See less",
+      "points": "{{points}} points",
+      "delete": "Delete hand",
+      "deleteTitle": "Delete this hand?",
+      "deleteText": "The hand leaves your saved hands. This cannot be undone.",
+      "deleteConfirm": "Delete",
+      "savedXp": "Hand saved to your Profile · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "Your game",
+      "hands": "Hands won",
+      "tsumo": "By tsumo",
+      "riichi": "With Riichi",
+      "closed": "Closed",
+      "averageHan": "Average han",
+      "averagePoints": "Average points",
+      "doraPerHand": "Dora per hand",
+      "manganPlus": "Mangan or more",
+      "hanemanPlus": "Haneman or more",
+      "yakuman": "Yakuman",
+      "biggest": "Biggest hand",
+      "rarest": "Rarest Yaku",
+      "topYaku": "Most frequent Yaku",
+      "times": {
+        "one": "{{count}} time",
+        "other": "{{count}} times"
+      },
+      "waits": "Your waits",
+      "otherWait": "Other"
     }
   },
   "learnHub": {
@@ -472,6 +518,11 @@
         "name": "Count points",
         "help": "Find the Yaku and dora and work out what the hand is worth.",
         "why": "Knowing the han, the fu and the points lets you check the score, decide when a risk is worth it and understand what each hand is really worth."
+      },
+      "simulador": {
+        "name": "Simulator",
+        "help": "Play a whole hand and see the color of each discard.",
+        "why": "In a game, the hand changes with every draw and the tiles already out matter. Playing a hand from start to finish, with feedback on every discard, trains efficiency the way it happens at the table."
       }
     },
     "forms": {
@@ -513,7 +564,8 @@
       "next": "Next",
       "keyboardLegend": "On the keyboard, green ✓ are the waits you marked, + are the ones you missed and red ✗ the ones that do not complete the hand.",
       "keyboardLegendUseful": "On the keyboard, green ✓ are the useful tiles you selected, + are the ones you missed and red ✗ are the ones that do not help the hand.",
-      "streakBonus": "+{{xp}} XP for {{n}} correct in a row!"
+      "streakBonus": "+{{xp}} XP for {{n}} correct in a row!",
+      "playHand": "Play this hand"
     },
     "settings": {
       "button": "Training settings",
@@ -539,6 +591,121 @@
     },
     "help": {
       "button": "What does {{name}} train?"
+    },
+    "simulator": {
+      "random": "Random hand",
+      "specific": "Specific hand",
+      "specificHelp": "Type it in MPSZ, with 13 tiles (the app draws the 14th) or 14.",
+      "load": "Load",
+      "options": "Options",
+      "duration": "Length",
+      "durations": {
+        "real": "Real game (18 draws)",
+        "tenpai": "Until tenpai"
+      },
+      "context": "Context",
+      "roundWind": "Round wind",
+      "seatWind": "Seat wind",
+      "doraIndicator": "Dora indicator",
+      "randomValue": "Random",
+      "hints": "Show hints first",
+      "hintsHelp": "The best tile glows before you choose, and you can undo a discard. Good for learning.",
+      "errors": {
+        "format": "Could not read the hand. Type the numbers and the suit, like 123m456p789s1122z.",
+        "count": "The hand has {{n}} tiles. It needs 13 or 14.",
+        "copies": "There are more than 4 [{{tile}}] in the hand.",
+        "indicator": "No [{{tile}}] is left to be the dora indicator. Pick another one or leave it random.",
+        "code": "This code is not from a Simulator hand."
+      },
+      "turn": "Turn {{n}}/{{total}}",
+      "turnFree": "Turn {{n}}",
+      "turnShort": "Turn {{n}}",
+      "wall": "{{n}} tiles in the wall",
+      "round": "Round",
+      "seat": "Seat",
+      "dora": "Indicator",
+      "handLabel": "Your hand. Tap a tile to select it and tap it again to discard.",
+      "drawn": "drawn",
+      "discard": "Discard",
+      "discardTile": "Discard {{tile}}",
+      "toolbar": "Hand tools",
+      "newHand": "New hand",
+      "copy": "Copy hand",
+      "copied": "Hand copied: {{hand}}",
+      "copyFailed": "Could not copy. The hand is {{hand}}.",
+      "loadHand": "Load hand",
+      "undo": "Undo",
+      "analyze": "Analyze",
+      "tabs": "History and discards",
+      "history": "History",
+      "discards": "Discards",
+      "emptyHistory": "Each discard shows up here with its color, newest on top.",
+      "emptyDiscards": "No discards yet.",
+      "feedback": {
+        "verde": "Great! [{{tile}}] keeps {{n}} useful tiles.",
+        "amarelo": "[{{tile}}] leaves {{n}} useful tiles. The best was [{{best}}] with {{bestN}}.",
+        "vermelho": "[{{tile}}] raised your shanten. The best was [{{best}}] with {{bestN}} useful tiles.",
+        "verdeLabel": "Best choice",
+        "amareloLabel": "Good, but not the best",
+        "vermelhoLabel": "Went back",
+        "tenpai": "Tenpai! Waiting on {{tiles}}",
+        "furiten": "Watch out for furiten: {{tiles}} is already in your discards.",
+        "useful": "Useful tiles ({{n}})"
+      },
+      "end": {
+        "tsumo": "Tsumo!",
+        "tenpai": "Tenpai",
+        "noten": "Noten",
+        "tsumoText": "The drawn tile completed the hand.",
+        "tenpaiText": "The hand ended in tenpai.",
+        "notenText": "The hand ended without tenpai.",
+        "seeScore": "See score",
+        "scoreTitle": "Tsumo score"
+      },
+      "shanten": {
+        "question": "Before you start: how many shanten does this hand have?",
+        "hint13": "Count the 13 tiles, before the first draw.",
+        "hint14": "With 14 tiles, count after the best discard.",
+        "fivePlus": "5 or more",
+        "right": "Right! {{shanten}}",
+        "was": "It was {{shanten}}",
+        "start": "Start playing",
+        "blocks13": "The hand in blocks:",
+        "blocks14": "The hand in blocks, after the best discard:",
+        "turnQuestion": "How many shanten does the hand have now, before the discard?"
+      },
+      "noXp": "No XP for this hand: hints on, repeated hand or reviewed turn.",
+      "code": "Hand code",
+      "codeHelp": "Paste the code copied at the end of a hand to play the same hand, with the same draws.",
+      "openCode": "Open",
+      "askEveryTurn": "Ask shanten every turn",
+      "askEveryTurnHelp": "After each draw, before the discard. Each right answer is worth 1 XP.",
+      "summary": {
+        "tsumoOnTurn": "Tsumo on turn {{n}}",
+        "tenpaiOnTurn": "Tenpai on turn {{n}}",
+        "precision": "Precision",
+        "lost": "Lost per turn",
+        "initialShanten": "Starting shanten",
+        "gotIt": "Right",
+        "missed": "Wrong",
+        "xp": "+{{n}} XP this hand",
+        "worst": "Worst decision",
+        "review": "Review this turn",
+        "playAgain": "Play the same hand again",
+        "share": "Share",
+        "shared": "Result copied. Paste it anywhere.",
+        "shareFailed": "Could not share.",
+        "copyCode": "Copy code",
+        "codeCopied": "Code copied: {{code}}",
+        "codeFailed": "Could not copy. The code is {{code}}."
+      },
+      "stats": {
+        "hands": "Hands played",
+        "averagePrecision": "Average precision",
+        "bestPrecision": "Best precision",
+        "tenpaiRate": "Tenpai rate",
+        "shantenPrecision": "Shanten precision"
+      }
     }
   },
   "menu": {
@@ -2343,7 +2510,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3145,7 +3312,7 @@
     "dora": "Dora indicator: {{tiles}}",
     "uradora": "Ura-dora indicator: {{tiles}}",
     "red": "red",
-    "noHand": "No hand on this screen.",
+    "noHand": "No hand on this screen.",
     "calls": {
       "chii": "Chi",
       "pon": "Pon",
@@ -4324,6 +4491,13 @@
       "mark": "Mark who you are to compare yourself with {{name}}.",
       "markHow": "Choose who you are in the Profile, under Achievements.",
       "markButton": "Go to the Profile"
+    },
+    "yaku": {
+      "title": "How they usually win",
+      "hands": {
+        "one": "From {{count}} winning hand built in the Calculator.",
+        "other": "From {{count}} winning hands built in the Calculator."
+      }
     }
   },
   "historiaMao": {
@@ -4535,7 +4709,7 @@
     "priority": "Priority",
     "speed": "Speed",
     "value": "Value",
-    "dora": "Dora",
+    "dora": "Dora",
     "discards": "Discards",
     "you": "You",
     "shimocha": "Shimocha",
@@ -4544,7 +4718,7 @@
     "add": "Add",
     "addFor": "Add a discard for {{jogador}}",
     "addTile": "Add {{tile}}",
-    "removeTile": "Remove {{tile}}",
+    "removeTile": "Remove {{tile}}",
     "ownDiscardsHint": "Your discards come from the calculator and are not part of the Table (general). Tap a tile to cancel that discard, or the trash to clear them all.",
     "tiles": "{{count}} tiles",
     "options": "Suggested discards",
@@ -4558,5 +4732,95 @@
     "note": "The suggestion weighs efficiency, value and, with discards and riichi marked, defense. It does not know the turn or the score.",
     "apply": "Apply",
     "recommended": "Recommended discard"
+  },
+  "daily": {
+    "titleDate": "Challenge {{date}}",
+    "card": {
+      "start": "10 puzzles today: Solving and Winning hands.",
+      "continue": "Continue: {{done}} of {{total}} done",
+      "done": "Done today: {{score}}/{{total}} in {{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "Time: {{time}}",
+    "blocks": {
+      "resolucao": "Solving",
+      "batida": "Winning hand"
+    },
+    "practice": "Practice with today's challenge: no XP and no record.",
+    "soon": "New challenges coming soon. Today's were built on this device.",
+    "loading": "Loading today's challenges…",
+    "error": "Could not load today's challenges. Check your connection.",
+    "retry": "Try again",
+    "questions": {
+      "esperas": {
+        "question": "Which tiles complete this hand?",
+        "hint": "Mark every wait and confirm."
+      },
+      "shanten": {
+        "question": "What is this hand's shanten?",
+        "hint": "Tenpai is 0: one tile away from winning."
+      },
+      "ukeire": {
+        "question": "Which tiles lower the shanten?",
+        "hint": "Mark every useful tile and confirm."
+      },
+      "descarte": {
+        "question": "What is the best discard?",
+        "hint": "Tap the tile you would discard. The best one leaves the most useful tiles."
+      },
+      "yaku": {
+        "question": "Which yaku does this hand have?",
+        "hint": "Mark them all and count the hand’s dora: Dora, Ura-dora and Aka dora together."
+      },
+      "pontuacao": {
+        "question": "How much is this hand worth?",
+        "hint": "Get the han and fu right, then the payment."
+      }
+    },
+    "feedback": {
+      "half": "Close: half a point",
+      "bonus": "+{{n}} daily bonus XP",
+      "finish": "See result",
+      "halfPoints": "You got only the han and fu or only the payment: half a point."
+    },
+    "result": {
+      "title": "Today's result",
+      "practiceTitle": "Practice result",
+      "score": "{{score}} / {{total}}",
+      "certa": "right",
+      "aceitavel": "half point",
+      "errada": "wrong",
+      "back": "Back to Profile",
+      "again": "Play again without XP"
+    },
+    "types": {
+      "esperas": "Waits",
+      "shanten": "Shanten",
+      "ukeire": "Useful tiles",
+      "descarte": "Discard",
+      "yaku": "Yaku",
+      "pontuacao": "Scoring"
+    },
+    "share": {
+      "button": "Share result",
+      "title": "Riichi Manager · Challenge {{date}}",
+      "copied": "Result copied. Paste it anywhere.",
+      "failed": "Could not share or copy the result."
+    },
+    "history": {
+      "title": "Your history",
+      "statsTitle": "Daily challenge",
+      "days": "Days played",
+      "streak": "Current streak (days)",
+      "bestStreak": "Best streak (days)",
+      "averageScore": "Average score",
+      "bestScore": "Best score",
+      "bestTime": "Best time",
+      "averageTime": "Average time",
+      "calendar": "Calendar of the last {{n}} weeks, with {{days}} challenges finished",
+      "cell": "{{date}}: {{score}} of {{total}}",
+      "less": "Less",
+      "more": "More"
+    }
   }
 }

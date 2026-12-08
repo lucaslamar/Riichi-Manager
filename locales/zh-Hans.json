@@ -363,6 +363,51 @@
       "edit": "编辑",
       "export": "导出",
       "import": "导入"
+    },
+    "savedHands": {
+      "save": "保存这手牌",
+      "saved": "已保存到个人资料",
+      "sheetTitle": "保存这手牌",
+      "type": "这手牌来自哪里？",
+      "real": "实战",
+      "study": "练习",
+      "typeHelp": "实战是你在真实牌桌上和的牌，会获得 XP 并计入“你的麻将”。练习是为了学习而组的牌，只留在列表里。",
+      "note": "备注（可选）",
+      "notePlaceholder": "对手、牌桌、比赛…",
+      "almostFull": "你已保存 {{count}}/{{max}} 手牌。超过 {{max}} 后，每保存一手新牌就会删除最早的一手。",
+      "confirm": "保存",
+      "title": "已保存的牌",
+      "count": "{{count}}/{{max}}",
+      "empty": "在手牌计算器的结果页，点顶部的书签即可保存。",
+      "seeAll": "查看全部（{{count}}）",
+      "seeLess": "收起",
+      "points": "{{points}} 点",
+      "delete": "删除这手牌",
+      "deleteTitle": "删除这手牌？",
+      "deleteText": "这手牌会从已保存列表中删除，无法撤销。",
+      "deleteConfirm": "删除",
+      "savedXp": "已保存到个人资料 · +{{xp}} XP"
+    },
+    "yourGame": {
+      "title": "你的麻将",
+      "hands": "和牌次数",
+      "tsumo": "自摸",
+      "riichi": "立直",
+      "closed": "门前清",
+      "averageHan": "平均番数",
+      "averagePoints": "平均点数",
+      "doraPerHand": "每手宝牌",
+      "manganPlus": "满贯以上",
+      "hanemanPlus": "跳满以上",
+      "yakuman": "役满",
+      "biggest": "最大的一手",
+      "rarest": "最稀有的役",
+      "topYaku": "最常见的役",
+      "times": {
+        "other": "{{count}} 次"
+      },
+      "waits": "你的听牌形",
+      "otherWait": "其他"
     }
   },
   "learnHub": {
@@ -472,6 +517,11 @@
         "name": "计算点数",
         "help": "找出役种和宝牌，算出这手牌值多少。",
         "why": "会算番、符和点数，就能核对分数、判断什么时候值得冒险，并明白每手牌真正值多少。"
+      },
+      "simulador": {
+        "name": "模拟器",
+        "help": "完整打一手牌，查看每次打牌的颜色。",
+        "why": "实战中，每次摸牌手牌都会变化，已经出现的牌也很重要。从头到尾打完一手牌，并在每次打牌后得到点评，就能像在牌桌上一样练习牌效。"
       }
     },
     "forms": {
@@ -513,7 +563,8 @@
       "next": "下一题",
       "keyboardLegend": "键盘上绿色 ✓ 是你选对的听牌，+ 是漏选的，红色 ✗ 是不能和牌的牌。",
       "keyboardLegendUseful": "键盘上绿色 ✓ 是你选中的有效牌，+ 是漏选的牌，红色 ✗ 是对手牌没有帮助的牌。",
-      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！"
+      "streakBonus": "连对 {{n}} 题，+{{xp}} XP！",
+      "playHand": "打这手牌"
     },
     "settings": {
       "button": "训练设置",
@@ -539,6 +590,121 @@
     },
     "help": {
       "button": "{{name}}训练什么？"
+    },
+    "simulator": {
+      "random": "随机手牌",
+      "specific": "指定手牌",
+      "specificHelp": "用 MPSZ 输入，13 张（第 14 张由应用摸）或 14 张。",
+      "load": "载入",
+      "options": "选项",
+      "duration": "长度",
+      "durations": {
+        "real": "实战（18 次摸牌）",
+        "tenpai": "直到听牌"
+      },
+      "context": "场况",
+      "roundWind": "场风",
+      "seatWind": "自风",
+      "doraIndicator": "宝牌指示牌",
+      "randomValue": "随机",
+      "hints": "先显示提示",
+      "hintsHelp": "选择前最佳的牌会发光，并且可以撤销打牌。适合学习。",
+      "errors": {
+        "format": "无法读取手牌。请输入数字和花色，例如 123m456p789s1122z。",
+        "count": "手牌有 {{n}} 张。需要 13 或 14 张。",
+        "copies": "手牌中 [{{tile}}] 超过 4 张。",
+        "indicator": "没有剩余的 [{{tile}}] 可作为宝牌指示牌。请选择其他牌或保持随机。",
+        "code": "这不是模拟器手牌的代码。"
+      },
+      "turn": "第 {{n}}/{{total}} 巡",
+      "turnFree": "第 {{n}} 巡",
+      "turnShort": "第 {{n}} 巡",
+      "wall": "牌山剩 {{n}} 张",
+      "round": "场风",
+      "seat": "自风",
+      "dora": "指示牌",
+      "handLabel": "你的手牌。点一张牌选中，再点一次打出。",
+      "drawn": "摸到的牌",
+      "discard": "打出",
+      "discardTile": "打出{{tile}}",
+      "toolbar": "手牌工具",
+      "newHand": "新手牌",
+      "copy": "复制手牌",
+      "copied": "已复制手牌：{{hand}}",
+      "copyFailed": "无法复制。手牌是 {{hand}}。",
+      "loadHand": "载入手牌",
+      "undo": "撤销",
+      "analyze": "分析",
+      "tabs": "记录和舍牌",
+      "history": "记录",
+      "discards": "舍牌",
+      "emptyHistory": "每次打牌都会带着颜色显示在这里，最新的在上面。",
+      "emptyDiscards": "还没有舍牌。",
+      "feedback": {
+        "verde": "很好！[{{tile}}] 保留 {{n}} 张有效牌。",
+        "amarelo": "[{{tile}}] 留下 {{n}} 张有效牌。最佳是 [{{best}}]，有 {{bestN}} 张。",
+        "vermelho": "[{{tile}}] 让向听数增加了。最佳是 [{{best}}]，有 {{bestN}} 张有效牌。",
+        "verdeLabel": "最佳选择",
+        "amareloLabel": "不错，但不是最佳",
+        "vermelhoLabel": "后退",
+        "tenpai": "听牌！等待 {{tiles}}",
+        "furiten": "注意振听：{{tiles}} 已经在你的舍牌中。",
+        "useful": "有效牌（{{n}}）"
+      },
+      "end": {
+        "tsumo": "自摸！",
+        "tenpai": "听牌",
+        "noten": "未听牌",
+        "tsumoText": "摸到的牌完成了手牌。",
+        "tenpaiText": "这手牌以听牌结束。",
+        "notenText": "这手牌未听牌结束。",
+        "seeScore": "查看点数",
+        "scoreTitle": "自摸点数"
+      },
+      "shanten": {
+        "question": "开始之前：这手牌是几向听？",
+        "hint13": "数第一次摸牌之前的 13 张。",
+        "hint14": "14 张时，按最佳打牌之后来数。",
+        "fivePlus": "5 或以上",
+        "right": "正确！{{shanten}}",
+        "was": "正确答案是{{shanten}}",
+        "start": "开始打牌",
+        "blocks13": "分成搭子的手牌：",
+        "blocks14": "最佳打牌后分成搭子的手牌：",
+        "turnQuestion": "打牌之前，现在是几向听？"
+      },
+      "noXp": "这手牌没有 XP：开启了提示、重复同一手牌或回看了某一巡。",
+      "code": "手牌代码",
+      "codeHelp": "粘贴在一手牌结束时复制的代码，用同样的摸牌打同一手牌。",
+      "openCode": "打开",
+      "askEveryTurn": "每巡询问向听数",
+      "askEveryTurnHelp": "每次摸牌后、打牌前询问。每答对一次得 1 XP。",
+      "summary": {
+        "tsumoOnTurn": "第 {{n}} 巡自摸",
+        "tenpaiOnTurn": "第 {{n}} 巡听牌",
+        "precision": "准确率",
+        "lost": "每巡损失",
+        "initialShanten": "初始向听",
+        "gotIt": "答对",
+        "missed": "答错",
+        "xp": "这手牌 +{{n}} XP",
+        "worst": "最差的决定",
+        "review": "回看这一巡",
+        "playAgain": "再打一次同一手牌",
+        "share": "分享",
+        "shared": "结果已复制。可以粘贴到任何地方。",
+        "shareFailed": "无法分享。",
+        "copyCode": "复制代码",
+        "codeCopied": "已复制代码：{{code}}",
+        "codeFailed": "无法复制。代码是 {{code}}。"
+      },
+      "stats": {
+        "hands": "打过的手牌",
+        "averagePrecision": "平均准确率",
+        "bestPrecision": "最佳准确率",
+        "tenpaiRate": "听牌率",
+        "shantenPrecision": "向听准确率"
+      }
     }
   },
   "menu": {
@@ -2321,7 +2487,7 @@
     "and": "and",
     "riichiMark": "Riichi",
     "calledMark": "{{call}} by {{name}}",
-    "river": "{{name}} discarded: {{tiles}}.",
+    "river": "{{name}} discarded: {{tiles}}.",
     "redDragon": "red dragon"
   },
   "tournament": {
@@ -3106,7 +3272,7 @@
     "dora": "宝牌指示牌：{{tiles}}",
     "uradora": "里宝牌指示牌：{{tiles}}",
     "red": "赤",
-    "noHand": "此画面没有手牌。",
+    "noHand": "此画面没有手牌。",
     "calls": {
       "chii": "吃",
       "pon": "碰",
@@ -4280,6 +4446,12 @@
       "mark": "标记你是谁,即可与{{name}}比较。",
       "markHow": "在个人资料的成就中选择你是谁。",
       "markButton": "前往个人资料"
+    },
+    "yaku": {
+      "title": "常见的和牌方式",
+      "hands": {
+        "other": "来自计算器中组出的 {{count}} 手和牌。"
+      }
     }
   },
   "historiaMao": {
@@ -4491,7 +4663,7 @@
     "priority": "优先",
     "speed": "速度",
     "value": "打点",
-    "dora": "宝牌",
+    "dora": "宝牌",
     "discards": "舍牌",
     "you": "自己",
     "shimocha": "下家",
@@ -4500,7 +4672,7 @@
     "add": "添加",
     "addFor": "添加{{jogador}}的舍牌",
     "addTile": "添加{{tile}}",
-    "removeTile": "移除{{tile}}",
+    "removeTile": "移除{{tile}}",
     "ownDiscardsHint": "你的弃牌来自计算器,不计入牌桌(全部)。点一张牌可撤销该弃牌,点垃圾桶可全部清除。",
     "tiles": "{{count}}张",
     "options": "建议打牌",
@@ -4514,5 +4686,95 @@
     "note": "建议考虑效率、打点,标记弃牌和立直后也考虑防守。不知道巡目和比分。",
     "apply": "应用",
     "recommended": "建议打牌"
+  },
+  "daily": {
+    "titleDate": "挑战 {{date}}",
+    "card": {
+      "start": "今天10题：牌效与和牌。",
+      "continue": "继续：已完成{{done}}/{{total}}",
+      "done": "今天已完成：{{score}}/{{total}}，用时{{time}}"
+    },
+    "progress": "{{n}} / {{total}}",
+    "timer": "用时：{{time}}",
+    "blocks": {
+      "resolucao": "牌效",
+      "batida": "和牌"
+    },
+    "practice": "用今天的挑战练习：不加XP，不计记录。",
+    "soon": "新挑战即将推出。今天的题目在本机生成。",
+    "loading": "正在加载今天的挑战…",
+    "error": "无法加载今天的挑战。请检查网络。",
+    "retry": "重试",
+    "questions": {
+      "esperas": {
+        "question": "哪些牌能让这手牌和牌？",
+        "hint": "选出所有听牌并确认。"
+      },
+      "shanten": {
+        "question": "这手牌是几向听？",
+        "hint": "听牌是0：再来一张就和牌。"
+      },
+      "ukeire": {
+        "question": "哪些牌能减少向听数？",
+        "hint": "选出所有有效牌并确认。"
+      },
+      "descarte": {
+        "question": "最好的打法是哪张？",
+        "hint": "点击你要打出的牌。留下有效牌最多的那张最好。"
+      },
+      "yaku": {
+        "question": "这手牌有哪些役？",
+        "hint": "全部选出,并数出手牌的宝牌:宝牌、里宝牌和赤宝牌合计。"
+      },
+      "pontuacao": {
+        "question": "这手牌值多少点？",
+        "hint": "先答对番和符,再选支付。"
+      }
+    },
+    "feedback": {
+      "half": "差一点：半分",
+      "bonus": "今日奖励 +{{n}} XP",
+      "finish": "查看结果",
+      "halfPoints": "只答对番和符或只答对支付:得半分。"
+    },
+    "result": {
+      "title": "今天的结果",
+      "practiceTitle": "练习结果",
+      "score": "{{score}} / {{total}}",
+      "certa": "正确",
+      "aceitavel": "半分",
+      "errada": "错误",
+      "back": "返回个人资料",
+      "again": "不加XP再玩一次"
+    },
+    "types": {
+      "esperas": "听牌",
+      "shanten": "向听数",
+      "ukeire": "有效牌",
+      "descarte": "打牌",
+      "yaku": "役",
+      "pontuacao": "点数"
+    },
+    "share": {
+      "button": "分享结果",
+      "title": "Riichi Manager · 每日挑战 {{date}}",
+      "copied": "结果已复制,粘贴到任意位置即可。",
+      "failed": "无法分享或复制结果。"
+    },
+    "history": {
+      "title": "你的记录",
+      "statsTitle": "每日挑战",
+      "days": "已玩天数",
+      "streak": "当前连续天数",
+      "bestStreak": "最长连续天数",
+      "averageScore": "平均得分",
+      "bestScore": "最高得分",
+      "bestTime": "最快用时",
+      "averageTime": "平均用时",
+      "calendar": "最近 {{n}} 周的日历,已完成 {{days}} 个挑战",
+      "cell": "{{date}}:{{total}} 中 {{score}}",
+      "less": "少",
+      "more": "多"
+    }
   }
 }
