@@ -37,10 +37,12 @@ export default function PaginaHistorico({
   aoVoltar,
   aoAbrirTorneio,
   aoAbrirTemporada,
+  aoRegistrarPartida,
 }: {
   aoVoltar: () => void
   aoAbrirTorneio: (torneio: Torneio) => void
   aoAbrirTemporada: (temporadaId: string) => void
+  aoRegistrarPartida: () => void
 }) {
   const { t, idioma, numero } = useI18n()
   const { partidas, descartar } = usePartidas()
@@ -160,12 +162,14 @@ export default function PaginaHistorico({
   return (
     <section className="ptd-inicio cm-pagina">
       <TituloTela titulo={t('match.home.history')} aoVoltar={aoVoltar} />
-      <div className="ptd-filtro-historico">
+      {/* Busca, filtros e o registrar acompanham a rolagem, como no Ranking. */}
+      <div className="ptd-filtro-historico rkf-topo">
         <BuscaFiltrosLista
           busca={busca}
           aoBuscar={setBusca}
           filtros={filtrosLista}
           aoFiltrar={setFiltrosLista}
+          aoRegistrarPartida={aoRegistrarPartida}
           placeholder={t(tipo === 'torneio' ? 'tournament.history.search' : 'match.history.search')}
           // Formato só faz sentido na lista de torneios.
           formatos={

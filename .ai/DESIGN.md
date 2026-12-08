@@ -74,6 +74,7 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 - Texto no iPad: 17px para o que se lê (títulos de seção, dicas, ajudas, contagem) e 15px para selos e metadados. Só rótulo dentro de círculo pequeno fica em 13px. Fica em `estilos/textos-tablet.css`: texto de apoio novo entra lá.
 - MPSZ em tela alta: teclas de 72 a 100px conforme a altura, todas iguais. O ? do Sorteador tem 34px, na linha da escolha de jogadores.
 - Ranking geral: a barra de ícones (registrar, jogadores, filtros, período, duração, importar e exportar), os chips dos filtros e a linha "Você" ficam presos logo abaixo do cabeçalho enquanto a lista rola (`.rkf-topo`, pedido do usuário em 05/12/2026), como a busca de Jogadores. O bloco de confrontos do filtro de jogador fica fora, rolando com a lista.
+- Histórico: a busca, o funil, o atalho Registrar partida finalizada (ícone de prancheta, depois do funil) e os tipos (Todas, Partidas, Clube, Torneios) ficam presos logo abaixo do cabeçalho enquanto a lista rola, com o mesmo `.rkf-topo` do Ranking (pedido do usuário em 07/12/2026).
 - Ranking a partir de 768px, em pé ou deitado: uma linha por jogador, com as métricas em colunas alinhadas. A tabela do torneio vai até 960px.
 - Controle escondido numa largura precisa existir em outro lugar dela (o Guia de bolso sumia no PC).
 

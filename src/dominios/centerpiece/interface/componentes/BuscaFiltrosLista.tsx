@@ -22,6 +22,7 @@ export default function BuscaFiltrosLista({
   aoFiltrar,
   placeholder,
   formatos,
+  aoRegistrarPartida,
 }: {
   busca: string
   aoBuscar: (busca: string) => void
@@ -31,6 +32,8 @@ export default function BuscaFiltrosLista({
   placeholder?: string
   /** Histórico de torneios: os formatos, com 'todos' primeiro. */
   formatos?: readonly { valor: string; rotulo: string }[]
+  /** Histórico: atalho para registrar uma partida jogada fora do app. */
+  aoRegistrarPartida?: () => void
 }) {
   const { t, numero } = useI18n()
   const [aberta, setAberta] = useState(false)
@@ -57,6 +60,17 @@ export default function BuscaFiltrosLista({
         <i className="fas fa-filter" aria-hidden="true" />
         {ativos > 0 && <span className="rkf-contagem">{numero(ativos)}</span>}
       </button>
+      {aoRegistrarPartida && (
+        <button
+          type="button"
+          className="rkf-icone"
+          aria-label={t('match.manual.title')}
+          title={t('match.manual.title')}
+          onClick={aoRegistrarPartida}
+        >
+          <i className="fas fa-clipboard-check" aria-hidden="true" />
+        </button>
+      )}
       {aberta && (
         <FolhaFiltros
           filtros={filtros}

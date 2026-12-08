@@ -313,6 +313,7 @@ function TelasCenterpiece({
         aoVoltar={voltar}
         aoAbrirTorneio={(torneio) => abrir({ nome: 'torneio', id: torneio.id })}
         aoAbrirTemporada={(id) => abrir({ nome: 'temporada', id })}
+        aoRegistrarPartida={() => abrir({ nome: 'registrarFinalizada' })}
       />
     )
   }

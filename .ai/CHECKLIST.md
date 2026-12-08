@@ -71,6 +71,10 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 
 - `npm run test:conquistas`. Na tela de um jogador do Ranking com mãos montadas na Calculadora (numa partida ou em "De quem é a mão?"), o cartão mostra os Yaku e os patamares. Sem mão montada, ele some. No modo Chinês não aparece.
 
+## Histórico
+
+- Rolando a lista, a busca, o funil, o registrar e os tipos ficam presos abaixo do cabeçalho, com fundo, sem deixar os cards aparecerem por trás. O ícone de prancheta abre o Registrar partida finalizada.
+
 ## Desafio do dia
 
 - `npm run test:desafio` e `npm run test:batidas-desafio`. Mudou o banco, o motor do analisador ou os geradores do Treino? O teste confere todas as respostas de novo.
