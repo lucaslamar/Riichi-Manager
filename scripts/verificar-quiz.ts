@@ -23,7 +23,9 @@ import {
   estrelasDa,
   interpretarProgressoQuiz,
   nivelAberto,
+  perguntasDoNivel,
   perguntasDoTeste,
+  PERGUNTAS_POR_RODADA,
   perguntasParaRevisar,
   PERGUNTAS_TESTE_GERAL,
   PROGRESSO_VAZIO,
@@ -244,6 +246,16 @@ caso('Teste Geral: abre com todos os níveis do capítulo passados, 8 perguntas 
   assert.equal(sorteadas.length, PERGUNTAS_TESTE_GERAL)
   assert.equal(new Set(sorteadas.map((pergunta) => pergunta.id)).size, PERGUNTAS_TESTE_GERAL)
   assert.ok(sorteadas.every((pergunta) => doCapitulo.has(pergunta.id)))
+})
+
+caso('rodada do nível: 8 perguntas sorteadas do nível, todas quando ele tem menos', () => {
+  const grande: NivelQuiz = { ...niveis[0], perguntas: todasAsPerguntas(banco).slice(0, 16) }
+  const sorteadas = perguntasDoNivel(grande)
+  assert.equal(sorteadas.length, PERGUNTAS_POR_RODADA)
+  assert.equal(new Set(sorteadas.map((pergunta) => pergunta.id)).size, PERGUNTAS_POR_RODADA)
+  assert.ok(sorteadas.every((pergunta) => grande.perguntas.includes(pergunta)))
+  const pequeno = niveis.find((nivel) => nivel.perguntas.length < PERGUNTAS_POR_RODADA)!
+  assert.equal(perguntasDoNivel(pequeno).length, pequeno.perguntas.length)
 })
 
 caso('Teste Geral: passou uma vez, fica passado', () => {

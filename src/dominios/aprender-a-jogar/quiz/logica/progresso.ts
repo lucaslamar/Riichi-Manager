@@ -10,6 +10,8 @@ import { porcentagem, type RespostaQuiz } from './rodada'
 export const PARA_PASSAR = 70
 /** 1, 2 e 3 estrelas: 70%, 90% e 100% (decisão do usuário em 08/12/2026). */
 export const FAIXAS_ESTRELAS = [70, 90, 100] as const
+/** Perguntas sorteadas do nível em cada rodada (pedido do usuário em 08/12/2026: 16 no banco, 8 por vez). */
+export const PERGUNTAS_POR_RODADA = 8
 /** Perguntas sorteadas do capítulo no Teste Geral. */
 export const PERGUNTAS_TESTE_GERAL = 8
 
@@ -64,6 +66,11 @@ export const testeAberto = (progresso: ProgressoQuiz, capitulo: CapituloQuiz) =>
 /** Capítulo aberto: o primeiro nível dele está aberto. */
 export const capituloAberto = (banco: BancoQuiz, progresso: ProgressoQuiz, capitulo: CapituloQuiz) =>
   capitulo.niveis.length > 0 && nivelAberto(banco, progresso, capitulo.niveis[0].id)
+
+/** Rodada do nível: 8 perguntas sorteadas dele (ou todas, se tiver menos), em ordem sorteada. */
+export function perguntasDoNivel(nivel: NivelQuiz, aleatorio: () => number = Math.random): PerguntaQuiz[] {
+  return embaralhar(nivel.perguntas, aleatorio).slice(0, PERGUNTAS_POR_RODADA)
+}
 
 /** 8 perguntas sorteadas de todos os níveis do capítulo (ou todas, se tiver menos), em ordem sorteada. */
 export function perguntasDoTeste(capitulo: CapituloQuiz, aleatorio: () => number = Math.random): PerguntaQuiz[] {

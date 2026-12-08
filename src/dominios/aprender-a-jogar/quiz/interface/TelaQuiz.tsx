@@ -9,6 +9,8 @@ import {
   estrelasDa,
   nivelAberto,
   passou,
+  PERGUNTAS_POR_RODADA,
+  perguntasDoNivel,
   perguntasDoTeste,
   perguntasParaRevisar,
   registrarNivel,
@@ -34,11 +36,11 @@ function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
   return null
 }
 
-/** Rodada de um nível: as perguntas dele em ordem sorteada, e no fim a melhor porcentagem, as estrelas e o XP de cada estrela nova. */
+/** Rodada de um nível: até 8 perguntas sorteadas dele, e no fim a melhor porcentagem, as estrelas e o XP de cada estrela nova. */
 function rodadaDoNivel(nivel: NivelQuiz): Rodada {
   return {
     titulo: `${nivel.id} · ${nivel.titulo}`,
-    sortear: () => embaralhar(nivel.perguntas),
+    sortear: () => perguntasDoNivel(nivel),
     terminar: (respostas) => {
       const porcento = porcentagem(respostas)
       const estrelas = estrelasDa(porcento)
@@ -119,7 +121,7 @@ function Capitulo({
                       ? t('quiz.locked')
                       : feito
                         ? t('quiz.best', { n: numero(feito.melhor) })
-                        : t('quiz.questions', { n: numero(nivel.perguntas.length) })}
+                        : t('quiz.questions', { n: numero(Math.min(nivel.perguntas.length, PERGUNTAS_POR_RODADA)) })}
                   </span>
                 </span>
                 {aberto ? (
