@@ -6,6 +6,7 @@ import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { empilharCamada } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
 import { IconeMenu } from './IconeMenu'
 import {
+  SUBITEM_MPSZ,
   SUBITENS_CENTERPIECE,
   SUBITENS_NAVEGACAO,
   barraDaTela,
@@ -132,6 +133,14 @@ export default function Cabecalho({
     </button>
   )
 
+  const paiDoMpsz: DestinoNavegacao = itens.some((item) => item.destino === 'calculadoraRapida')
+    ? 'calculadoraRapida'
+    : 'centerpiece'
+  const atalhosDe = (destino: DestinoNavegacao) => [
+    ...(destino === 'centerpiece' ? SUBITENS_CENTERPIECE : []),
+    ...(destino === paiDoMpsz ? [SUBITEM_MPSZ] : []),
+  ]
+
   const listaItens = () => (
     <section className="drawer-secao">
       <h2>{t('menu.app')}</h2>
@@ -149,8 +158,7 @@ export default function Cabecalho({
                 <IconeMenu icone={item.icone} />
                 <span>{t(item.chave)}</span>
               </button>
-              {item.destino === 'centerpiece' &&
-                SUBITENS_CENTERPIECE.map((sub) => (
+              {atalhosDe(item.destino).map((sub) => (
                   <button
                     key={sub.atalho}
                     className={`item-menu-global item-menu-sub${

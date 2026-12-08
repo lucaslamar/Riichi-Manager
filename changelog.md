@@ -12,6 +12,7 @@
 - **Seu jogo**: as mãos salvas como partida real viram estatísticas no Perfil e nas Estatísticas do jogador marcado como Você: mãos vencidas, tsumo, Riichi, mãos fechadas, han e pontos médios, doras por mão, quantas chegaram a Mangan, Haneman e Yakuman, a maior mão, o Yaku mais raro, os 5 Yaku mais frequentes e Suas esperas, com uma barra para cada espera. Salvar uma mão de partida real também dá XP: 10 por mão, mais pelo patamar (de 20 no Mangan a 150 no Yakuman), 25 por Yaku feito pela primeira vez e 5 pela espera ryanmen, até 100 por dia. A mesma mão salva de novo no mesmo dia não dá XP outra vez.
 - **Como costuma vencer**: na tela de cada jogador do Ranking, um cartão novo mostra os 5 Yaku que ele mais faz, com quantas vezes e a porcentagem, e quantas mãos chegaram a Mangan, Haneman e Yakuman. Contam as mãos vencidas montadas na Calculadora durante as partidas e as escolhidas para ele em "De quem é a mão?".
 - **Histórico**: a busca, os filtros e os tipos acompanham a rolagem, presos no topo como no Ranking, e ganharam um atalho para registrar uma partida finalizada ao lado do funil.
+- **Menu**: a Notação MPSZ saiu de baixo do Centerpiece e agora fica embaixo da Calculadora de Han e Fu. No modo Chinês, que não tem Han e Fu, ela continua no Centerpiece.
 
 ## 8.9.0 - 2026-12-05
 
