@@ -411,7 +411,10 @@
       },
       "waits": "Jūsų laukimai",
       "otherWait": "Kita"
-    }
+    },
+    "quizAccuracy": "Quiz tikslumas",
+    "quizLevels": "Quiz lygiai",
+    "quizStars": "Quiz žvaigždės"
   },
   "learnHub": {
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
@@ -4925,6 +4928,56 @@
       "cell": "{{date}}: {{score}} iš {{total}}",
       "less": "Mažiau",
       "more": "Daugiau"
+    }
+  },
+  "quiz": {
+    "help": "Klausimai pagal skyrius, nuo kauliukų iki Yakuman.",
+    "loading": "Įkeliami klausimai…",
+    "error": "Nepavyko įkelti klausimų. Patikrinkite ryšį.",
+    "chapter": "{{n}} skyrius",
+    "questions": "Klausimų: {{n}}",
+    "progress": "Klausimas {{n}} iš {{total}}",
+    "progressLabel": "klausimas",
+    "true": "Tiesa",
+    "false": "Netiesa",
+    "yes": "Taip",
+    "no": "Ne",
+    "rightAnswer": "Teisingas atsakymas:",
+    "seeResult": "Rodyti rezultatą",
+    "result": {
+      "title": "Rezultatas",
+      "score": "{{correct}} iš {{total}}",
+      "percent": "Teisingai {{n}}%",
+      "back": "Grįžti į lygius",
+      "again": "Bandyti dar kartą",
+      "levelPassed": "Lygis įveiktas!",
+      "levelFailed": "Atsakyk teisingai į 70 % ir įveiksi lygį.",
+      "testPassed": "Bendrasis testas įveiktas!",
+      "testFailed": "Atsakyk teisingai į 70 % ir įveiksi bendrąjį testą.",
+      "reviewPassed": "Ištaisei visas klaidas!",
+      "reviewFailed": "Teisingai atsakyti klausimai iškrito iš sąrašo."
+    },
+    "xpCap": "Šiandienos 50 XP už pakartotinius klausimus jau gavai.",
+    "stars": "{{n}} iš 3 žvaigždžių",
+    "locked": "Įveik ankstesnį lygį 70 % ir jis atsivers",
+    "best": "Geriausias: {{n}} %",
+    "test": {
+      "title": "{{n}} skyriaus bendrasis testas",
+      "help": "8 atsitiktiniai skyriaus klausimai",
+      "locked": "Įveik visus skyriaus lygius ir jis atsivers",
+      "passed": "Įveikta · geriausias: {{n}} %"
+    },
+    "reset": {
+      "button": "Atstatyti Quiz pažangą",
+      "title": "Atstatyti Quiz pažangą?",
+      "help": "Lygiai vėl užrakinami, žvaigždės ištrinamos. Gauta XP lieka.",
+      "confirm": "Atstatyti"
+    },
+    "seeInGuide": "Žiūrėti vadove",
+    "review": {
+      "title": "Kartoti klaidas",
+      "count": "Klausimų kartoti: {{n}}",
+      "empty": "Čia atsiras klausimai, į kuriuos atsakysi neteisingai"
     }
   }
 }

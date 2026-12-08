@@ -123,6 +123,146 @@
               "tags": [
                 "pedras"
               ]
+            },
+            {
+              "id": "q121",
+              "tipo": "multipla",
+              "pergunta": "O 9 de Pin é terminal ou simples?",
+              "mao": "9p",
+              "opcoes": [
+                "Terminal",
+                "Simples"
+              ],
+              "correta": 0,
+              "explicacao": "Terminal. Os 1 e 9 dos naipes são terminais, e os de 2 a 8 são simples.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q146",
+              "tipo": "vf",
+              "pergunta": "Os quatro ventos são Leste, Sul, Oeste e Norte.",
+              "correta": true,
+              "explicacao": "As honras são os 4 ventos (Leste, Sul, Oeste e Norte) e os 3 dragões.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q147",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras de honra há no jogo, contando as cópias?",
+              "opcoes": [
+                "12",
+                "16",
+                "28",
+                "36"
+              ],
+              "correta": 2,
+              "explicacao": "São 7 honras (4 ventos e 3 dragões), com 4 cópias de cada: 28 pedras.",
+              "dificuldade": 2,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q148",
+              "tipo": "multipla",
+              "pergunta": "Que pedra é a [7z]?",
+              "opcoes": [
+                "Chun (dragão vermelho)",
+                "Haku (dragão branco)",
+                "Hatsu (dragão verde)",
+                "Oeste"
+              ],
+              "correta": 0,
+              "explicacao": "O [7z] é o Chun, o dragão vermelho. Haku é o [5z] e Hatsu é o [6z].",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q149",
+              "tipo": "multipla",
+              "pergunta": "Que pedra é a [3z]?",
+              "opcoes": [
+                "Leste",
+                "Sul",
+                "Oeste",
+                "Norte"
+              ],
+              "correta": 2,
+              "explicacao": "Na notação, 1z é Leste, 2z é Sul, 3z é Oeste e 4z é Norte.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q150",
+              "tipo": "vf",
+              "pergunta": "O [5m] é uma pedra terminal.",
+              "correta": false,
+              "explicacao": "Terminais são só os 1 e os 9 de cada naipe. O 5 é uma pedra simples.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q151",
+              "tipo": "multipla",
+              "pergunta": "Quantos tipos de pedras simples (de 2 a 8) existem?",
+              "opcoes": [
+                "18",
+                "21",
+                "24",
+                "27"
+              ],
+              "correta": 1,
+              "explicacao": "São 7 simples (de 2 a 8) em cada um dos 3 naipes: 21 tipos.",
+              "dificuldade": 2,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q152",
+              "tipo": "multipla",
+              "pergunta": "Como se chamam as pedras de 2 a 8 dos naipes?",
+              "opcoes": [
+                "Simples (chunchanpai)",
+                "Terminais",
+                "Honras",
+                "Yaochuuhai"
+              ],
+              "correta": 0,
+              "explicacao": "As pedras de 2 a 8 são as simples, ou chunchanpai. Terminais e honras juntas são as yaochuuhai.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
+            },
+            {
+              "id": "q153",
+              "tipo": "multipla",
+              "pergunta": "Qual é o naipe dos círculos?",
+              "opcoes": [
+                "Manzu",
+                "Pinzu",
+                "Souzu",
+                "Nenhum, círculos são honras"
+              ],
+              "correta": 1,
+              "explicacao": "Pinzu são os círculos, Souzu são os bambus e Manzu são os caracteres.",
+              "dificuldade": 1,
+              "tags": [
+                "pedras"
+              ]
             }
           ]
         },
@@ -163,7 +303,7 @@
               "tipo": "multipla",
               "pergunta": "Qual destas mãos NÃO segue o formato 4 grupos + 1 par?",
               "opcoes": [
-                "Tanyao",
+                "Tan'yao",
                 "Chiitoitsu",
                 "Pinfu",
                 "Toitoi"
@@ -198,6 +338,161 @@
                 "mao"
               ],
               "mao": "124m456p789s11122z"
+            },
+            {
+              "id": "q122",
+              "tipo": "vf",
+              "pergunta": "Esta mão está em tenpai?",
+              "mao": "234m 567p 11s 345s 78p",
+              "correta": true,
+              "explicacao": "Sim. Ela espera o 6 ou o 9 de Pin para completar o 7-8.",
+              "dificuldade": 1,
+              "tags": [
+                "mao",
+                "esperas",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q123",
+              "tipo": "multipla",
+              "pergunta": "Qual pedra completa esta mão?",
+              "mao": "345m 678p 222s 55z 89s",
+              "opcoes": [
+                "[6s] ou [9s]",
+                "[7s]",
+                "[5z]"
+              ],
+              "correta": 1,
+              "explicacao": "Só o 7 de Sou. O 8-9 espera na ponta: depois do 9 não há 10.",
+              "dificuldade": 1,
+              "tags": [
+                "mao",
+                "esperas",
+                "penchan"
+              ]
+            },
+            {
+              "id": "q154",
+              "tipo": "vf",
+              "pergunta": "[3p][3p][3p] é uma trinca.",
+              "correta": true,
+              "explicacao": "Três pedras iguais formam uma trinca (koutsu).",
+              "dificuldade": 1,
+              "tags": [
+                "grupos"
+              ]
+            },
+            {
+              "id": "q155",
+              "tipo": "vf",
+              "pergunta": "[7s][8s][9s] é uma sequência.",
+              "correta": true,
+              "explicacao": "Três números seguidos do mesmo naipe formam uma sequência (shuntsu).",
+              "dificuldade": 1,
+              "tags": [
+                "grupos"
+              ]
+            },
+            {
+              "id": "q156",
+              "tipo": "vf",
+              "pergunta": "[4m][5p][6s] é uma sequência.",
+              "correta": false,
+              "explicacao": "A sequência precisa ser de um naipe só. Números seguidos em naipes diferentes não formam grupo.",
+              "dificuldade": 1,
+              "tags": [
+                "grupos"
+              ]
+            },
+            {
+              "id": "q157",
+              "tipo": "vf",
+              "pergunta": "[1z][2z][3z] é uma sequência.",
+              "correta": false,
+              "explicacao": "Honras não formam sequência. Elas só entram na mão como trinca, kan ou par.",
+              "dificuldade": 1,
+              "tags": [
+                "grupos"
+              ]
+            },
+            {
+              "id": "q158",
+              "tipo": "multipla",
+              "pergunta": "Qual é o formato de uma mão vencedora comum?",
+              "opcoes": [
+                "4 grupos e 1 par",
+                "3 grupos e 2 pares",
+                "5 grupos",
+                "4 grupos e 2 pares"
+              ],
+              "correta": 0,
+              "explicacao": "A mão comum tem 4 grupos (trincas ou sequências) e 1 par. As exceções são Chiitoitsu e Kokushi.",
+              "dificuldade": 1,
+              "tags": [
+                "mao"
+              ]
+            },
+            {
+              "id": "q159",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras tem uma mão completa, sem kan?",
+              "opcoes": [
+                "13",
+                "14",
+                "15",
+                "12"
+              ],
+              "correta": 1,
+              "explicacao": "São 4 grupos de 3 e um par: 14 pedras. Cada kan soma uma pedra a mais.",
+              "dificuldade": 1,
+              "tags": [
+                "mao"
+              ]
+            },
+            {
+              "id": "q160",
+              "tipo": "vf",
+              "pergunta": "Esta mão está completa?",
+              "correta": true,
+              "explicacao": "Trinca de [1m], sequências [2p][3p][4p], [5s][6s][7s] e [7s][8s][9s], e o par de [5z].",
+              "dificuldade": 1,
+              "tags": [
+                "mao"
+              ],
+              "mao": "111m234p567s789s55z"
+            },
+            {
+              "id": "q161",
+              "tipo": "vf",
+              "pergunta": "Esta mão está completa?",
+              "correta": false,
+              "explicacao": "São 4 grupos, mas [4z] e [5z] não formam par. Falta o par.",
+              "dificuldade": 1,
+              "tags": [
+                "mao"
+              ],
+              "mao": "123m345p666s789s45z"
+            },
+            {
+              "id": "q162",
+              "tipo": "multipla",
+              "pergunta": "Qual pedra completa esta mão?",
+              "opcoes": [
+                "[5z]",
+                "[4z] ou [6z]",
+                "[4s]",
+                "[1m]"
+              ],
+              "correta": 0,
+              "explicacao": "Os 4 grupos já estão prontos. Falta o par: só outro [5z] completa a mão (espera tanki).",
+              "dificuldade": 1,
+              "tags": [
+                "mao",
+                "esperas",
+                "tanki"
+              ],
+              "mao": "111m456m789p234s5z"
             }
           ]
         },
@@ -216,7 +511,7 @@
                 "Quem falar primeiro"
               ],
               "correta": 2,
-              "explicacao": "Ron vem antes de tudo. Depois Pon/Kan, e por último Chi.",
+              "explicacao": "Ron vem antes de tudo. Depois pon/kan, e por último chi.",
               "dificuldade": 1,
               "tags": [
                 "chamadas"
@@ -225,15 +520,15 @@
             {
               "id": "q014",
               "tipo": "multipla",
-              "pergunta": "O que é Kakan (Shouminkan)?",
+              "pergunta": "O que é kakan (shouminkan)?",
               "opcoes": [
-                "Adicionar a 4ª pedra a um Pon já feito",
+                "Adicionar a 4ª pedra a um pon já feito",
                 "Kan com 4 pedras da mão",
                 "Kan com descarte de outro jogador",
-                "Trocar o indicador de Dora"
+                "Trocar o indicador de dora"
               ],
               "correta": 0,
-              "explicacao": "Kakan é transformar um Pon em Kan com a 4ª pedra que você comprou.",
+              "explicacao": "Kakan é transformar um pon em kan com a 4ª pedra que você comprou.",
               "dificuldade": 2,
               "tags": [
                 "chamadas",
@@ -243,7 +538,7 @@
             {
               "id": "q015",
               "tipo": "multipla",
-              "pergunta": "O que acontece logo após declarar um Kan?",
+              "pergunta": "O que acontece logo após declarar um kan?",
               "opcoes": [
                 "Você descarta sem comprar",
                 "Compra uma pedra de reposição do muro morto",
@@ -251,7 +546,7 @@
                 "Perde o Riichi"
               ],
               "correta": 1,
-              "explicacao": "Você compra do muro morto (rinshan) e um novo indicador de Dora é revelado.",
+              "explicacao": "Você compra do muro morto (rinshan) e um novo indicador de dora é revelado.",
               "dificuldade": 1,
               "tags": [
                 "chamadas",
@@ -261,7 +556,7 @@
             {
               "id": "q016",
               "tipo": "vf",
-              "pergunta": "Na maioria das regras modernas, depois de chamar Chi de [1m] com [2m][3m], você pode descartar [4m] imediatamente.",
+              "pergunta": "Na maioria das regras modernas, depois de chamar chi de [1m] com [2m][3m], você pode descartar [4m] imediatamente.",
               "correta": false,
               "explicacao": "Isso é kuikae (troca de comida) e é proibido. Vale também para descartar a própria pedra chamada.",
               "dificuldade": 3,
@@ -281,7 +576,7 @@
                 "16"
               ],
               "correta": 2,
-              "explicacao": "O muro morto tem 14 pedras, com os indicadores de Dora e as reposições de Kan.",
+              "explicacao": "O muro morto tem 14 pedras, com os indicadores de dora e as reposições de kan.",
               "dificuldade": 2,
               "tags": [
                 "mesa"
@@ -311,11 +606,411 @@
               "opcoes": [
                 "Sempre",
                 "Quando vence ou está tenpai no empate",
-                "Só quando vence por Tsumo",
+                "Só quando vence por tsumo",
                 "Nunca"
               ],
               "correta": 1,
               "explicacao": "Se o oya vence, ou fica tenpai num empate por fim de muro, ele repete e soma um honba.",
+              "dificuldade": 2,
+              "tags": [
+                "mesa",
+                "honba"
+              ]
+            },
+            {
+              "id": "q124",
+              "tipo": "vf",
+              "pergunta": "O jogador à sua frente descartou o 6 de Pin e você tem o 5 e o 7 de Pin. Pode chamar chi?",
+              "mao": "57p",
+              "correta": false,
+              "explicacao": "Não. Chi só vale com o descarte de quem está à sua esquerda.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q125",
+              "tipo": "vf",
+              "pergunta": "O jogador à sua frente descartou o 3 de Man e você tem dois 3 de Man. Pode chamar pon?",
+              "mao": "33m",
+              "correta": true,
+              "explicacao": "Sim. Pon vale com o descarte de qualquer jogador.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q126",
+              "tipo": "multipla",
+              "pergunta": "No mesmo descarte, um jogador chama pon e outro chama chi. Quem leva a pedra?",
+              "opcoes": [
+                "Quem chamou chi",
+                "Quem chamou primeiro",
+                "Quem chamou pon"
+              ],
+              "correta": 2,
+              "explicacao": "Quem chamou pon. A ordem é ron > pon > chi, não importa quem falou primeiro.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q127",
+              "tipo": "multipla",
+              "pergunta": "Você tem 5-6 de Pin e faz chi do 4 de Pin. O que não pode descartar nessa mesma vez?",
+              "mao": "56p",
+              "opcoes": [
+                "[4p] e [7p]",
+                "Só o [4p]",
+                "[4p] e [6p]"
+              ],
+              "correta": 0,
+              "explicacao": "4 e 7 de Pin. O 4 é a pedra que você pegou. Com o 7, os mesmos 5-6 formariam 5-6-7, a outra ponta.",
+              "dificuldade": 3,
+              "tags": [
+                "chamadas",
+                "regras"
+              ]
+            },
+            {
+              "id": "q128",
+              "tipo": "vf",
+              "pergunta": "Fiz kan fechado. Minha mão continua fechada?",
+              "correta": true,
+              "explicacao": "Sim. O kan fechado é feito só com pedras da sua mão, sem nenhum descarte de outro jogador.",
+              "dificuldade": 1,
+              "tags": [
+                "kan"
+              ]
+            },
+            {
+              "id": "q163",
+              "tipo": "multipla",
+              "pergunta": "De quem você pode chamar chi?",
+              "opcoes": [
+                "Só de quem joga antes de você",
+                "De qualquer jogador",
+                "Só de quem está à sua frente",
+                "Só do oya"
+              ],
+              "correta": 0,
+              "explicacao": "Chi só vale no descarte do jogador anterior, à sua esquerda. Pon e kan valem no descarte de qualquer um.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q164",
+              "tipo": "vf",
+              "pergunta": "Pon pode ser chamado no descarte de qualquer jogador.",
+              "correta": true,
+              "explicacao": "Pon vale no descarte de qualquer jogador, e a vez pula para você.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q165",
+              "tipo": "multipla",
+              "pergunta": "Depois de chamar pon, o que você faz?",
+              "opcoes": [
+                "Mostra as três pedras e descarta uma",
+                "Compra uma pedra do muro",
+                "Passa a vez",
+                "Revela um indicador de dora"
+              ],
+              "correta": 0,
+              "explicacao": "Você abre as três pedras na mesa e descarta, sem comprar. A vez segue a partir de você.",
+              "dificuldade": 1,
+              "tags": [
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q166",
+              "tipo": "multipla",
+              "pergunta": "Qual kan deixa a mão fechada?",
+              "opcoes": [
+                "Kan fechado, com as 4 pedras da mão",
+                "Kan com o descarte de outro jogador",
+                "Kan sobre um pon (kakan)",
+                "Nenhum"
+              ],
+              "correta": 0,
+              "explicacao": "Só o kan fechado (ankan) mantém a mão fechada. Os outros usam pedra de outro jogador.",
+              "dificuldade": 2,
+              "tags": [
+                "chamadas",
+                "kan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-4",
+          "titulo": "Começo e fim da mão",
+          "perguntas": [
+            {
+              "id": "q129",
+              "tipo": "multipla",
+              "pergunta": "Quem joga os dados e faz o primeiro descarte?",
+              "opcoes": [
+                "Quem está à direita do Leste",
+                "O oya, quem tirou Leste",
+                "Quem tirou Norte"
+              ],
+              "correta": 1,
+              "explicacao": "O oya, quem tirou Leste. Ele joga os dados e abre o jogo com o primeiro descarte.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q130",
+              "tipo": "multipla",
+              "pergunta": "Para que serve o muro morto?",
+              "opcoes": [
+                "Guardar as pedras descartadas",
+                "Separar as pedras de quem perdeu a mão",
+                "Deixar pedras fora de jogo para ninguém saber ao certo quais vão aparecer"
+              ],
+              "correta": 2,
+              "explicacao": "Deixar pedras fora de jogo. Sem elas nas compras, ninguém consegue contar exatamente o que ainda falta sair.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q131",
+              "tipo": "multipla",
+              "pergunta": "Com quantas pedras o oya começa?",
+              "opcoes": [
+                "13",
+                "14",
+                "12"
+              ],
+              "correta": 1,
+              "explicacao": "14. Os outros ficam com 13, e o oya abre o jogo descartando a 14ª.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q132",
+              "tipo": "multipla",
+              "pergunta": "Os dados deram 4 (1 + 3). Em qual muro está a abertura, e onde fica o muro morto?",
+              "opcoes": [
+                "No Norte, e o muro morto cabe inteiro nele",
+                "No Norte: 4 colunas nele + 3 no muro do Leste",
+                "No Oeste: 4 colunas nele + 3 no Sul"
+              ],
+              "correta": 1,
+              "explicacao": "Contando a partir do oya em sentido anti-horário, o 4 cai em quem está à esquerda dele: o Norte. Ele conta 4 colunas, da sua ponta direita para a esquerda, e abre. Só cabem 4 colunas do muro morto ali, e as outras 3 vêm do muro vizinho à direita do Norte, que é o do Leste.",
+              "dificuldade": 2,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q133",
+              "tipo": "multipla",
+              "pergunta": "O oya venceu a mão. Quem é o oya da próxima?",
+              "opcoes": [
+                "Ele mesmo",
+                "Quem está à direita dele",
+                "Quem venceu a mão anterior a essa"
+              ],
+              "correta": 0,
+              "explicacao": "Ele mesmo. Quando o oya vence, ele continua oya e a mão se repete.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q134",
+              "tipo": "multipla",
+              "pergunta": "O muro acabou e ninguém venceu. O oya não estava em tenpai. Quem é o oya da próxima?",
+              "opcoes": [
+                "Ele mesmo",
+                "Quem está à direita dele",
+                "Quem estava em tenpai"
+              ],
+              "correta": 1,
+              "explicacao": "Quem está à direita dele. No empate, o oya só continua se estava em tenpai. Se não estava, o Leste passa adiante.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q167",
+              "tipo": "multipla",
+              "pergunta": "Com quantas pedras começa quem não é o oya?",
+              "opcoes": [
+                "12",
+                "13",
+                "14"
+              ],
+              "correta": 1,
+              "explicacao": "Cada jogador começa com 13 pedras. Só o oya começa com 14, porque faz o primeiro descarte.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q168",
+              "tipo": "multipla",
+              "pergunta": "Para que lado gira a vez de jogar?",
+              "opcoes": [
+                "Leste, Sul, Oeste e Norte (anti-horário)",
+                "Leste, Norte, Oeste e Sul (horário)",
+                "Quem tem menos pontos joga primeiro",
+                "É sorteado a cada volta"
+              ],
+              "correta": 0,
+              "explicacao": "A vez gira em sentido anti-horário: Leste, Sul, Oeste e Norte. O próximo é quem está à direita.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q169",
+              "tipo": "multipla",
+              "pergunta": "Quem está à direita do oya joga com qual vento?",
+              "opcoes": [
+                "Sul",
+                "Oeste",
+                "Norte",
+                "Leste"
+              ],
+              "correta": 0,
+              "explicacao": "O oya é Leste. À direita dele está Sul, depois Oeste (em frente) e Norte (à esquerda).",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q170",
+              "tipo": "multipla",
+              "pergunta": "Onde fica o indicador de dora?",
+              "opcoes": [
+                "No muro morto, virado para cima",
+                "No centro da mesa",
+                "Na mão do oya",
+                "No fim do muro vivo"
+              ],
+              "correta": 0,
+              "explicacao": "O indicador de dora é a pedra virada para cima no muro morto.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa",
+                "dora"
+              ]
+            },
+            {
+              "id": "q171",
+              "tipo": "multipla",
+              "pergunta": "Na regra mais comum, com quantos pontos cada jogador começa?",
+              "opcoes": [
+                "20000",
+                "25000",
+                "30000",
+                "50000"
+              ],
+              "correta": 1,
+              "explicacao": "Na regra mais comum cada jogador começa com 25000 pontos.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q172",
+              "tipo": "multipla",
+              "pergunta": "Quais rodadas tem uma partida completa (hanchan)?",
+              "opcoes": [
+                "Leste e Sul",
+                "Só Leste",
+                "Leste, Sul, Oeste e Norte",
+                "Sul e Oeste"
+              ],
+              "correta": 0,
+              "explicacao": "O hanchan tem a rodada Leste e a rodada Sul. A partida curta (tonpuusen) tem só a Leste.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q173",
+              "tipo": "multipla",
+              "pergunta": "Quantas mãos tem, no mínimo, uma partida só da rodada Leste?",
+              "opcoes": [
+                "2",
+                "4",
+                "8",
+                "16"
+              ],
+              "correta": 1,
+              "explicacao": "Cada jogador é oya uma vez: no mínimo 4 mãos. Renchan e empates podem somar mais.",
+              "dificuldade": 2,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q174",
+              "tipo": "multipla",
+              "pergunta": "O que é ryuukyoku?",
+              "opcoes": [
+                "Empate: a mão acaba sem vencedor",
+                "Vencer por tsumo",
+                "Chamar kan",
+                "Trocar de oya"
+              ],
+              "correta": 0,
+              "explicacao": "Ryuukyoku é o empate, como quando o muro acaba e ninguém venceu.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q175",
+              "tipo": "vf",
+              "pergunta": "No empate por fim de muro, o oya em tenpai continua sendo oya.",
+              "correta": true,
+              "explicacao": "Oya em tenpai no empate faz renchan: continua oya e soma um honba.",
+              "dificuldade": 1,
+              "tags": [
+                "mesa",
+                "honba"
+              ]
+            },
+            {
+              "id": "q176",
+              "tipo": "multipla",
+              "pergunta": "O que é honba?",
+              "opcoes": [
+                "Um contador de renchan e empates que soma pontos ao próximo vencedor",
+                "Uma vara de Riichi",
+                "O indicador de dora",
+                "O muro morto"
+              ],
+              "correta": 0,
+              "explicacao": "Cada honba na mesa soma 300 pontos a quem vencer a próxima mão (100 de cada no tsumo).",
               "dificuldade": 2,
               "tags": [
                 "mesa",
@@ -363,13 +1058,13 @@
               "tipo": "multipla",
               "pergunta": "O que é Menzen Tsumo?",
               "opcoes": [
-                "Vencer por Tsumo com mão fechada",
-                "Vencer por Ron com mão aberta",
+                "Vencer por tsumo com mão fechada",
+                "Vencer por ron com mão aberta",
                 "Declarar Riichi na 1ª volta",
                 "Vencer com a última pedra"
               ],
               "correta": 0,
-              "explicacao": "Mão fechada + vitória por Tsumo = 1 han.",
+              "explicacao": "Mão fechada + vitória por tsumo = 1 han.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -401,11 +1096,166 @@
               "opcoes": [
                 "Vencer dentro de uma volta após o Riichi, sem chamadas no meio",
                 "Vencer na primeira compra",
-                "Vencer com a pedra do Kan",
+                "Vencer com a pedra do kan",
                 "Fazer Riichi duas vezes"
               ],
               "correta": 0,
               "explicacao": "1 han extra. Qualquer chamada de qualquer jogador quebra o Ippatsu.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q135",
+              "tipo": "vf",
+              "pergunta": "Mão aberta com um chi, sem trinca de honra. Ela tem yaku?",
+              "mao": "123m 456p 789s 678p 11m",
+              "correta": false,
+              "explicacao": "Não. Tem terminais (sem Tan'yao), está aberta (sem Riichi, Menzen Tsumo e Pinfu) e não tem trinca de valor (sem Yakuhai).",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q136",
+              "tipo": "multipla",
+              "pergunta": "Você declarou ron, mas a mão não tem nenhum yaku. O que acontece?",
+              "opcoes": [
+                "Vence mesmo assim, valendo só a dora",
+                "É chombo: a mão é anulada",
+                "Nada, o jogo segue"
+              ],
+              "correta": 1,
+              "explicacao": "É chombo. Sem yaku a mão não pode vencer, e declarar vitória assim anula a mão.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q177",
+              "tipo": "vf",
+              "pergunta": "Riichi só pode ser declarado com a mão fechada.",
+              "correta": true,
+              "explicacao": "Riichi exige mão fechada. Kan fechado não abre a mão.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q178",
+              "tipo": "vf",
+              "pergunta": "Para declarar Riichi, a mão precisa estar em tenpai.",
+              "correta": true,
+              "explicacao": "Riichi é anunciar que a mão está a uma pedra de vencer. Declarar sem tenpai pode virar chombo.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q179",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Riichi?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "500 pontos",
+                "Mangan"
+              ],
+              "correta": 0,
+              "explicacao": "Riichi vale 1 han e custa uma vara de 1000 pontos.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q180",
+              "tipo": "vf",
+              "pergunta": "Menzen Tsumo vale com a mão aberta.",
+              "correta": false,
+              "explicacao": "Menzen Tsumo é o tsumo com a mão fechada. Com a mão aberta o tsumo não é yaku.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tsumo"
+              ]
+            },
+            {
+              "id": "q181",
+              "tipo": "vf",
+              "pergunta": "Esta mão aberta, com pon de [5z], tem yaku.",
+              "correta": true,
+              "explicacao": "A trinca de Haku é Yakuhai: 1 han, mesmo com a mão aberta.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ],
+              "mao": "234m567p345s555z88p"
+            },
+            {
+              "id": "q182",
+              "tipo": "multipla",
+              "pergunta": "Qual é o jeito mais simples de garantir um yaku com a mão fechada?",
+              "opcoes": [
+                "Declarar Riichi",
+                "Chamar pon",
+                "Juntar dora",
+                "Esperar em kanchan"
+              ],
+              "correta": 0,
+              "explicacao": "Com a mão fechada e em tenpai, o Riichi já é um yaku. Dora não conta como yaku.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q183",
+              "tipo": "vf",
+              "pergunta": "Chamar chi deixa a mão aberta.",
+              "correta": true,
+              "explicacao": "Qualquer chi, pon ou kan com descarte de outro jogador abre a mão.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q184",
+              "tipo": "vf",
+              "pergunta": "Depois do Riichi, você ainda pode trocar as pedras da mão como quiser.",
+              "correta": false,
+              "explicacao": "Depois do Riichi a mão fica travada: você descarta a pedra que comprou, a não ser que ela vença a mão.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q185",
+              "tipo": "multipla",
+              "pergunta": "Na regra mais comum, quantos pontos você precisa ter para declarar Riichi?",
+              "opcoes": [
+                "Pelo menos 1000",
+                "Pelo menos 5000",
+                "Qualquer valor",
+                "Pelo menos 25000"
+              ],
+              "correta": 0,
+              "explicacao": "É preciso ter 1000 pontos para pagar a vara do Riichi.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -416,12 +1266,12 @@
         },
         {
           "id": "2-2",
-          "titulo": "Tanyao e Yakuhai",
+          "titulo": "Tan'yao e Yakuhai",
           "perguntas": [
             {
               "id": "q025",
               "tipo": "multipla",
-              "pergunta": "O que é Tanyao?",
+              "pergunta": "O que é Tan'yao?",
               "opcoes": [
                 "Só pedras de 2 a 8",
                 "Só honras",
@@ -429,7 +1279,7 @@
                 "Só trincas"
               ],
               "correta": 0,
-              "explicacao": "Tanyao (all simples): nenhum 1, 9 ou honra. 1 han.",
+              "explicacao": "Tan'yao (all simples): nenhum 1, 9 ou honra. 1 han.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -439,7 +1289,7 @@
             {
               "id": "q026",
               "tipo": "vf",
-              "pergunta": "Esta mão tem Tanyao?",
+              "pergunta": "Esta mão tem Tan'yao?",
               "correta": true,
               "explicacao": "Todas as pedras estão entre 2 e 8.",
               "dificuldade": 1,
@@ -452,9 +1302,9 @@
             {
               "id": "q027",
               "tipo": "vf",
-              "pergunta": "Esta mão tem Tanyao?",
+              "pergunta": "Esta mão tem Tan'yao?",
               "correta": false,
-              "explicacao": "O [9s] é terminal. Uma única terminal já quebra o Tanyao.",
+              "explicacao": "O [9s] é terminal. Uma única terminal já quebra o Tan'yao.",
               "dificuldade": 1,
               "tags": [
                 "yaku",
@@ -465,7 +1315,7 @@
             {
               "id": "q028",
               "tipo": "vf",
-              "pergunta": "Na maioria das regras, Tanyao vale com mão aberta (kuitan).",
+              "pergunta": "Na maioria das regras, Tan'yao vale com mão aberta (kuitan).",
               "correta": true,
               "explicacao": "Regras como as de Tenhou e M-League permitem kuitan. Algumas regras locais proíbem.",
               "dificuldade": 2,
@@ -517,6 +1367,145 @@
               "pergunta": "Na rodada Leste, uma trinca de Norte vale yaku para o jogador de Sul.",
               "correta": false,
               "explicacao": "Norte não é o vento dele nem da rodada. É otakaze e vale 0 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q137",
+              "tipo": "multipla",
+              "pergunta": "Mão aberta, com um chi. Qual yaku ela tem?",
+              "mao": "234m 567m 345p 678s 55s",
+              "opcoes": [
+                "Pinfu",
+                "Tan'yao",
+                "Nenhum"
+              ],
+              "correta": 1,
+              "explicacao": "Tan'yao: só pedras de 2 a 8, e ele vale com a mão aberta. Pinfu só vale fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tanyao"
+              ]
+            },
+            {
+              "id": "q186",
+              "tipo": "vf",
+              "pergunta": "Uma mão com par de [9p] pode ter Tan'yao.",
+              "correta": false,
+              "explicacao": "Tan'yao aceita só pedras de 2 a 8, inclusive no par.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tanyao"
+              ]
+            },
+            {
+              "id": "q187",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Tan'yao?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 0,
+              "explicacao": "Tan'yao vale 1 han, fechado ou aberto.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tanyao"
+              ]
+            },
+            {
+              "id": "q188",
+              "tipo": "multipla",
+              "pergunta": "Quais trincas valem Yakuhai para qualquer jogador?",
+              "opcoes": [
+                "As de dragão",
+                "As de Norte",
+                "As de 1 e de 9",
+                "As de 5"
+              ],
+              "correta": 0,
+              "explicacao": "Trinca de dragão vale 1 han para todos. Os ventos dependem da rodada e do seu lugar.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q189",
+              "tipo": "multipla",
+              "pergunta": "Na rodada Sul, você é Oeste. Quais trincas de vento valem yaku para você?",
+              "opcoes": [
+                "Sul e Oeste",
+                "Só Leste",
+                "Só Oeste",
+                "Norte"
+              ],
+              "correta": 0,
+              "explicacao": "Valem o vento da rodada (Sul) e o seu vento (Oeste).",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q190",
+              "tipo": "vf",
+              "pergunta": "Yakuhai vale mesmo com a mão aberta.",
+              "correta": true,
+              "explicacao": "Yakuhai vale 1 han por trinca, aberta ou fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q191",
+              "tipo": "multipla",
+              "pergunta": "Qual pedra impede o Tan'yao nesta mão?",
+              "opcoes": [
+                "[9s]",
+                "[5p]",
+                "[2m]",
+                "Nenhuma"
+              ],
+              "correta": 0,
+              "explicacao": "O [9s] é terminal. A sequência [7s][8s][9s] tira o Tan'yao.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "tanyao"
+              ],
+              "mao": "234m567p345s789s55p"
+            },
+            {
+              "id": "q192",
+              "tipo": "vf",
+              "pergunta": "Um par de dragão vale Yakuhai.",
+              "correta": false,
+              "explicacao": "Yakuhai precisa de trinca (ou kan). O par de dragão só dá fu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q193",
+              "tipo": "vf",
+              "pergunta": "Na rodada Leste, uma trinca de Leste vale yaku para todos os jogadores.",
+              "correta": true,
+              "explicacao": "O vento da rodada vale para todos. Para o oya (Leste) ela vale 2 han, porque também é o vento dele.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -589,6 +1578,179 @@
                 "yaku",
                 "iipeikou"
               ]
+            },
+            {
+              "id": "q194",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Pinfu?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 0,
+              "explicacao": "Pinfu vale 1 han e só existe com a mão fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "pinfu"
+              ]
+            },
+            {
+              "id": "q195",
+              "tipo": "vf",
+              "pergunta": "Pinfu pode ser feito com a mão aberta.",
+              "correta": false,
+              "explicacao": "Pinfu exige mão fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "pinfu"
+              ]
+            },
+            {
+              "id": "q196",
+              "tipo": "vf",
+              "pergunta": "Uma mão com trinca de [5m] pode ter Pinfu.",
+              "correta": false,
+              "explicacao": "Pinfu pede quatro sequências. Qualquer trinca tira o Pinfu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "pinfu"
+              ]
+            },
+            {
+              "id": "q197",
+              "tipo": "vf",
+              "pergunta": "Você é Leste na rodada Leste. Um par de Norte ainda permite Pinfu.",
+              "correta": true,
+              "explicacao": "Norte não é o seu vento nem o da rodada, então o par não dá fu e o Pinfu continua possível.",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "pinfu"
+              ]
+            },
+            {
+              "id": "q198",
+              "tipo": "vf",
+              "pergunta": "Esta mão espera [3s] ou [6s]. Vencendo, ela tem Pinfu?",
+              "correta": true,
+              "explicacao": "Quatro sequências, par de [2s] sem valor e espera ryanmen em [4s][5s]: Pinfu.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "pinfu",
+                "esperas",
+                "ryanmen"
+              ],
+              "mao": "234m567m345p22s45s"
+            },
+            {
+              "id": "q199",
+              "tipo": "vf",
+              "pergunta": "Esta mão espera o [5s]. Vencendo, ela tem Pinfu?",
+              "correta": false,
+              "explicacao": "A espera é kanchan ([4s][6s]). Pinfu exige espera ryanmen.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "pinfu",
+                "esperas",
+                "kanchan"
+              ],
+              "mao": "234m567m345p22s46s"
+            },
+            {
+              "id": "q200",
+              "tipo": "vf",
+              "pergunta": "Esta mão espera o [2s]. Vencendo, ela tem Pinfu?",
+              "correta": false,
+              "explicacao": "A espera é tanki, no par. Pinfu exige espera ryanmen.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "pinfu",
+                "esperas",
+                "tanki"
+              ],
+              "mao": "234m567m345p678s2s"
+            },
+            {
+              "id": "q201",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Iipeikou?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 0,
+              "explicacao": "Iipeikou vale 1 han e só existe com a mão fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "iipeikou"
+              ]
+            },
+            {
+              "id": "q202",
+              "tipo": "vf",
+              "pergunta": "Iipeikou vale com a mão aberta.",
+              "correta": false,
+              "explicacao": "Iipeikou exige mão fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "iipeikou"
+              ]
+            },
+            {
+              "id": "q203",
+              "tipo": "multipla",
+              "pergunta": "Qual destes pedaços forma Iipeikou?",
+              "opcoes": [
+                "[2m][3m][4m][2m][3m][4m]",
+                "[2m][3m][4m][2p][3p][4p]",
+                "[2m][2m][2m][3m][3m][3m]",
+                "[1m][2m][3m][7m][8m][9m]"
+              ],
+              "correta": 0,
+              "explicacao": "Iipeikou são duas sequências iguais no mesmo naipe.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "iipeikou"
+              ]
+            },
+            {
+              "id": "q204",
+              "tipo": "vf",
+              "pergunta": "Esta mão fechada tem Iipeikou?",
+              "correta": true,
+              "explicacao": "[2m][2m][3m][3m][4m][4m] são duas sequências [2m][3m][4m] iguais.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "iipeikou"
+              ],
+              "mao": "223344m567p789s55z"
+            },
+            {
+              "id": "q205",
+              "tipo": "vf",
+              "pergunta": "Pinfu e Tan'yao podem estar na mesma mão.",
+              "correta": true,
+              "explicacao": "Uma mão fechada só de sequências de 2 a 8 com espera ryanmen tem os dois.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "pinfu",
+                "tanyao"
+              ]
             }
           ]
         },
@@ -603,7 +1765,7 @@
               "opcoes": [
                 "Tsumo com a última pedra do muro",
                 "Ron no último descarte",
-                "Vencer com Kan",
+                "Vencer com kan",
                 "Vencer na primeira volta"
               ],
               "correta": 0,
@@ -618,10 +1780,10 @@
               "tipo": "multipla",
               "pergunta": "O que é Rinshan Kaihou?",
               "opcoes": [
-                "Vencer com a pedra de reposição do Kan",
-                "Roubar o Kan de outro",
-                "Declarar Riichi após Kan",
-                "Vencer com quatro Kans"
+                "Vencer com a pedra de reposição do kan",
+                "Roubar o kan de outro",
+                "Declarar Riichi após kan",
+                "Vencer com quatro kans"
               ],
               "correta": 0,
               "explicacao": "1 han. Você vence com a pedra comprada do muro morto.",
@@ -636,13 +1798,13 @@
               "tipo": "multipla",
               "pergunta": "O que é Chankan?",
               "opcoes": [
-                "Ron na pedra que outro jogador usa para Kakan",
+                "Ron na pedra que outro jogador usa para kakan",
                 "Kan fechado",
-                "Tsumo após Kan",
-                "Riichi após Pon"
+                "Tsumo após kan",
+                "Riichi após pon"
               ],
               "correta": 0,
-              "explicacao": "1 han. Você 'rouba' a pedra que ele adicionaria ao Pon.",
+              "explicacao": "1 han. Você 'rouba' a pedra que ele adicionaria ao pon.",
               "dificuldade": 3,
               "tags": [
                 "yaku",
@@ -665,6 +1827,190 @@
               "tags": [
                 "yaku",
                 "riichi"
+              ]
+            },
+            {
+              "id": "q206",
+              "tipo": "multipla",
+              "pergunta": "O que é Houtei?",
+              "opcoes": [
+                "Ron no último descarte da mão",
+                "Tsumo com a última pedra do muro",
+                "Vencer com a pedra do kan",
+                "Riichi na primeira volta"
+              ],
+              "correta": 0,
+              "explicacao": "Houtei é o ron no último descarte. Haitei é o tsumo com a última pedra.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q207",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Haitei?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Yakuman"
+              ],
+              "correta": 0,
+              "explicacao": "Haitei e Houtei valem 1 han cada.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q208",
+              "tipo": "multipla",
+              "pergunta": "Quando dá para declarar Double Riichi?",
+              "opcoes": [
+                "No primeiro descarte, sem nenhuma chamada antes",
+                "Até a terceira volta",
+                "Depois de um kan",
+                "Só sendo oya"
+              ],
+              "correta": 0,
+              "explicacao": "Double Riichi é o Riichi no seu primeiro descarte, desde que ninguém tenha feito chamada antes.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q209",
+              "tipo": "vf",
+              "pergunta": "Ippatsu se perde se alguém fizer uma chamada antes da sua próxima compra.",
+              "correta": true,
+              "explicacao": "Qualquer chamada (inclusive kan fechado) no meio da volta tira o Ippatsu.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q210",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Ippatsu?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 0,
+              "explicacao": "Ippatsu vale 1 han, somado ao Riichi.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q211",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Rinshan Kaihou?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Yakuman"
+              ],
+              "correta": 0,
+              "explicacao": "Rinshan Kaihou vale 1 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "kan"
+              ]
+            },
+            {
+              "id": "q212",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Chankan?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Yakuman"
+              ],
+              "correta": 0,
+              "explicacao": "Chankan vale 1 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "kan"
+              ]
+            },
+            {
+              "id": "q213",
+              "tipo": "vf",
+              "pergunta": "Haitei e Houtei valem mesmo com a mão aberta.",
+              "correta": true,
+              "explicacao": "Os dois dependem só do momento da vitória, não da mão estar fechada.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q214",
+              "tipo": "vf",
+              "pergunta": "Rinshan Kaihou é sempre por tsumo.",
+              "correta": true,
+              "explicacao": "A pedra de reposição do kan é comprada por você, então a vitória é tsumo.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "kan"
+              ]
+            },
+            {
+              "id": "q215",
+              "tipo": "vf",
+              "pergunta": "Double Riichi soma 2 han além do 1 han do Riichi.",
+              "correta": false,
+              "explicacao": "Double Riichi vale 2 han no lugar do Riichi, não somado a ele.",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q216",
+              "tipo": "vf",
+              "pergunta": "Dá para fazer Chankan em qualquer kan de outro jogador.",
+              "correta": false,
+              "explicacao": "Chankan é o ron na pedra que outro jogador usa para completar um kakan (kan sobre um pon).",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "kan"
+              ]
+            },
+            {
+              "id": "q217",
+              "tipo": "multipla",
+              "pergunta": "Você declarou Riichi e venceu por tsumo na compra seguinte, sem chamadas no meio. Quais yaku a mão tem?",
+              "opcoes": [
+                "Riichi, Ippatsu e Menzen Tsumo",
+                "Só Riichi",
+                "Riichi e Ippatsu",
+                "Riichi e Menzen Tsumo"
+              ],
+              "correta": 0,
+              "explicacao": "Venceu dentro de uma volta (Ippatsu), por tsumo com a mão fechada (Menzen Tsumo), além do Riichi.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "riichi",
+                "tsumo"
               ]
             }
           ]
@@ -742,7 +2088,7 @@
                 "[7s]",
                 "[1s]",
                 "[6s] e [7s]",
-                "[10s]"
+                "[6s]"
               ],
               "correta": 0,
               "explicacao": "Penchan: o único lado possível é [7s].",
@@ -785,6 +2131,183 @@
               "dificuldade": 1,
               "tags": [
                 "esperas",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q218",
+              "tipo": "multipla",
+              "pergunta": "[6m][7m] espera quais pedras?",
+              "opcoes": [
+                "[5m] e [8m]",
+                "Só [8m]",
+                "[5m] e [9m]",
+                "Só [5m]"
+              ],
+              "correta": 0,
+              "explicacao": "Dois números seguidos esperam dos dois lados: ryanmen.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q219",
+              "tipo": "multipla",
+              "pergunta": "[2p][4p] espera qual pedra?",
+              "opcoes": [
+                "[3p]",
+                "[1p] e [5p]",
+                "[5p]",
+                "[1p]"
+              ],
+              "correta": 0,
+              "explicacao": "Com um buraco no meio, só o [3p] completa: kanchan.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "kanchan"
+              ]
+            },
+            {
+              "id": "q220",
+              "tipo": "multipla",
+              "pergunta": "[2s][3s] espera quais pedras?",
+              "opcoes": [
+                "[1s] e [4s]",
+                "Só [4s]",
+                "Só [1s]",
+                "[1s] e [5s]"
+              ],
+              "correta": 0,
+              "explicacao": "O [1s] faz [1s][2s][3s] e o [4s] faz [2s][3s][4s]: ryanmen.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q221",
+              "tipo": "multipla",
+              "pergunta": "[7s][9s] espera qual pedra?",
+              "opcoes": [
+                "[8s]",
+                "[6s]",
+                "[6s] e [8s]",
+                "[9s]"
+              ],
+              "correta": 0,
+              "explicacao": "Só o [8s] fecha o buraco: kanchan.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "kanchan"
+              ]
+            },
+            {
+              "id": "q222",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam um kanchan, sem nada visível?",
+              "opcoes": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Um tipo de pedra, com 4 cópias: 4 pedras.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "kanchan",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q223",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam um penchan, sem nada visível?",
+              "opcoes": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Só um tipo completa o penchan: 4 pedras.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "penchan",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q224",
+              "tipo": "multipla",
+              "pergunta": "Qual destas formas é kanchan?",
+              "opcoes": [
+                "[3m][5m]",
+                "[3m][4m]",
+                "[1m][2m]",
+                "[5m][5m]"
+              ],
+              "correta": 0,
+              "explicacao": "Kanchan são dois números com um buraco entre eles.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "kanchan"
+              ]
+            },
+            {
+              "id": "q225",
+              "tipo": "multipla",
+              "pergunta": "Qual destas formas é penchan?",
+              "opcoes": [
+                "[8p][9p]",
+                "[7p][8p]",
+                "[7p][9p]",
+                "[9p][9p]"
+              ],
+              "correta": 0,
+              "explicacao": "Penchan é o par de números colado na ponta do naipe: 1-2 ou 8-9. Só espera o 3 ou o 7.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "penchan"
+              ]
+            },
+            {
+              "id": "q226",
+              "tipo": "vf",
+              "pergunta": "[1s][2s] é uma espera ryanmen.",
+              "correta": false,
+              "explicacao": "Não existe pedra antes do 1. Só o [3s] completa: é penchan.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "penchan"
+              ]
+            },
+            {
+              "id": "q227",
+              "tipo": "multipla",
+              "pergunta": "Por que o ryanmen é a melhor das formas básicas?",
+              "opcoes": [
+                "Espera dois tipos de pedra, até 8",
+                "Vale mais han",
+                "Não pode dar furiten",
+                "Só ele permite Riichi"
+              ],
+              "correta": 0,
+              "explicacao": "Ryanmen espera 2 tipos (até 8 pedras), o dobro do kanchan e do penchan.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "ryanmen",
                 "ukeire"
               ]
             }
@@ -864,6 +2387,207 @@
               "tags": [
                 "esperas",
                 "sanmenchan"
+              ]
+            },
+            {
+              "id": "q228",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam um shanpon, sem nada visível?",
+              "opcoes": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Sobram 2 cópias de cada um dos dois pares: 4 pedras.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "shanpon",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q229",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam um tanki, sem nada visível?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Uma cópia já está na sua mão. Sobram 3.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "tanki",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q230",
+              "tipo": "multipla",
+              "pergunta": "[6p][7p][8p][9p] espera quais pedras?",
+              "opcoes": [
+                "[6p] e [9p]",
+                "[5p] e [9p]",
+                "Só [9p]",
+                "[7p] e [8p]"
+              ],
+              "correta": 0,
+              "explicacao": "[6p][7p][8p] + [9p] sozinho espera [9p], e [7p][8p][9p] + [6p] sozinho espera [6p]: nobetan.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "nobetan"
+              ]
+            },
+            {
+              "id": "q231",
+              "tipo": "multipla",
+              "pergunta": "[2s][2s][3s][4s] espera quais pedras?",
+              "opcoes": [
+                "[2s] e [5s]",
+                "Só [5s]",
+                "[1s] e [4s]",
+                "Só [3s]"
+              ],
+              "correta": 0,
+              "explicacao": "Com o par [2s][2s], o [3s][4s] espera [2s] e [5s]. Lendo [2s][3s][4s] + [2s] sozinho, a espera é [2s].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas"
+              ]
+            },
+            {
+              "id": "q232",
+              "tipo": "multipla",
+              "pergunta": "Com os pares [3m][3m] e [5z][5z], quais pedras vencem?",
+              "opcoes": [
+                "[3m] ou [5z]",
+                "Só [5z]",
+                "[2m] ou [4m]",
+                "Só [3m]"
+              ],
+              "correta": 0,
+              "explicacao": "Dois pares esperando virar trinca: shanpon.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "shanpon"
+              ]
+            },
+            {
+              "id": "q233",
+              "tipo": "vf",
+              "pergunta": "No shanpon, a trinca completada por ron conta como aberta.",
+              "correta": true,
+              "explicacao": "A pedra veio de outro jogador, então essa trinca conta como aberta para o fu e para o Sanankou.",
+              "dificuldade": 3,
+              "tags": [
+                "esperas",
+                "shanpon",
+                "fu"
+              ]
+            },
+            {
+              "id": "q234",
+              "tipo": "multipla",
+              "pergunta": "Quantos tipos de pedra o sanmenchan espera?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Sanmenchan são 5 números seguidos, como [3s][4s][5s][6s][7s], que esperam 3 tipos.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "sanmenchan"
+              ]
+            },
+            {
+              "id": "q235",
+              "tipo": "multipla",
+              "pergunta": "[1m][2m][3m][4m][5m] espera quais pedras?",
+              "opcoes": [
+                "[3m] e [6m]",
+                "Só [6m]",
+                "[3m], [6m] e [9m]",
+                "[1m] e [6m]"
+              ],
+              "correta": 0,
+              "explicacao": "[1m][2m][3m] + [4m][5m] espera [3m] e [6m]. [3m][4m][5m] + [1m][2m] espera [3m].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas"
+              ]
+            },
+            {
+              "id": "q236",
+              "tipo": "vf",
+              "pergunta": "Tanki pode esperar qualquer pedra, inclusive uma honra.",
+              "correta": true,
+              "explicacao": "Tanki espera o par, e o par pode ser de qualquer pedra.",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "tanki"
+              ]
+            },
+            {
+              "id": "q237",
+              "tipo": "multipla",
+              "pergunta": "[4p][4p][4p][5p] espera quais pedras?",
+              "opcoes": [
+                "[3p], [5p] e [6p]",
+                "Só [5p]",
+                "[3p] e [6p]",
+                "[4p] e [5p]"
+              ],
+              "correta": 0,
+              "explicacao": "Trinca de [4p] + [5p] sozinho espera [5p]. Par de [4p] + [4p][5p] espera [3p] e [6p].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas"
+              ]
+            },
+            {
+              "id": "q238",
+              "tipo": "multipla",
+              "pergunta": "Qual destas esperas tem mais pedras para vencer, sem nada visível?",
+              "opcoes": [
+                "Sanmenchan",
+                "Ryanmen",
+                "Shanpon",
+                "Tanki"
+              ],
+              "correta": 0,
+              "explicacao": "Sanmenchan espera 3 tipos (até 11 pedras), mais que o ryanmen (8), o shanpon (4) e o tanki (3).",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "sanmenchan",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q239",
+              "tipo": "vf",
+              "pergunta": "Shanpon e kanchan esperam a mesma quantidade de pedras, sem nada visível.",
+              "correta": true,
+              "explicacao": "Os dois esperam 4 pedras: 2 + 2 no shanpon e as 4 cópias no kanchan.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "shanpon",
+                "kanchan",
+                "ukeire"
               ]
             }
           ]
@@ -964,6 +2688,199 @@
                 "esperas"
               ],
               "mao": "11123m456p789s55z"
+            },
+            {
+              "id": "q240",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[6s] e [9s]",
+                "[7s] e [8s]",
+                "Só [9s]",
+                "Só [6s]"
+              ],
+              "correta": 0,
+              "explicacao": "O [7s][8s] é ryanmen: espera [6s] e [9s].",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "ryanmen"
+              ],
+              "mao": "234m678m345p66s78s"
+            },
+            {
+              "id": "q241",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[6m]",
+                "[5m] e [7m]",
+                "[4m] e [8m]",
+                "[2m]"
+              ],
+              "correta": 0,
+              "explicacao": "O [5m][7m] é kanchan: só o [6m].",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "kanchan"
+              ],
+              "mao": "123p456p789p22m57m"
+            },
+            {
+              "id": "q242",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[1z] ou [3z]",
+                "Só [1z]",
+                "[2z]",
+                "Só [3z]"
+              ],
+              "correta": 0,
+              "explicacao": "Dois pares de honra: shanpon de [1z] e [3z].",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "shanpon"
+              ],
+              "mao": "345m567p11z33z789s"
+            },
+            {
+              "id": "q243",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera completa?",
+              "opcoes": [
+                "[7m] e [9m]",
+                "Só [9m]",
+                "Só [7m]",
+                "[8m] e [9m]"
+              ],
+              "correta": 0,
+              "explicacao": "Lendo [8m][8m][8m] + [9m], espera [9m]. Lendo [8m][8m] + [8m][9m], espera [7m].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas"
+              ],
+              "mao": "111p234s567s888m9m"
+            },
+            {
+              "id": "q244",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[3s] e [6s]",
+                "[2s] e [7s]",
+                "[4s] e [5s]",
+                "Só [6s]"
+              ],
+              "correta": 0,
+              "explicacao": "[3s][4s][5s][6s] é nobetan: espera [3s] e [6s].",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "nobetan"
+              ],
+              "mao": "234m456p789p3456s"
+            },
+            {
+              "id": "q245",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[1s], [4s] e [7s]",
+                "[1s] e [7s]",
+                "Só [4s]",
+                "[2s] e [6s]"
+              ],
+              "correta": 0,
+              "explicacao": "[2s][3s][4s][5s][6s] é sanmenchan: espera [1s], [4s] e [7s].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas",
+                "sanmenchan"
+              ],
+              "mao": "567m234p55z23456s"
+            },
+            {
+              "id": "q246",
+              "tipo": "multipla",
+              "pergunta": "Esta mão está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[3p]",
+                "[4p]",
+                "[1p] e [4p]",
+                "[9m]"
+              ],
+              "correta": 0,
+              "explicacao": "O [1p][2p] é penchan: só o [3p].",
+              "dificuldade": 1,
+              "tags": [
+                "esperas",
+                "penchan"
+              ],
+              "mao": "456m789p234s99m12p"
+            },
+            {
+              "id": "q247",
+              "tipo": "vf",
+              "pergunta": "Esta mão está em tenpai?",
+              "correta": false,
+              "explicacao": "Tem 3 grupos, o par de [5z] e duas honras soltas ([1z] e [3z]). Falta trocar uma delas: é 1-shanten.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas"
+              ],
+              "mao": "123m456p789s1z3z55z"
+            },
+            {
+              "id": "q248",
+              "tipo": "vf",
+              "pergunta": "Esta mão está em tenpai?",
+              "correta": true,
+              "explicacao": "Os Souzu de [4s] a [9s] com um [6s] a mais esperam [3s], [6s] e [9s].",
+              "dificuldade": 2,
+              "tags": [
+                "esperas"
+              ],
+              "mao": "234m345p456s678s9s"
+            },
+            {
+              "id": "q249",
+              "tipo": "multipla",
+              "pergunta": "Quantos tipos de pedra vencem esta mão?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Os 7 Pinzu seguidos esperam [2p], [5p] e [8p].",
+              "dificuldade": 3,
+              "tags": [
+                "esperas"
+              ],
+              "mao": "2345678p111s555z"
+            },
+            {
+              "id": "q250",
+              "tipo": "multipla",
+              "pergunta": "Qual descarte deixa esta mão em tenpai?",
+              "opcoes": [
+                "[1z]",
+                "[6s]",
+                "[8s]",
+                "[2m]"
+              ],
+              "correta": 0,
+              "explicacao": "Sem o [1z], os pares [6s][6s] e [8s][8s] fazem shanpon.",
+              "dificuldade": 2,
+              "tags": [
+                "esperas",
+                "shanpon"
+              ],
+              "mao": "234m567p345s6688s1z"
             }
           ]
         }
@@ -972,7 +2889,7 @@
     {
       "id": 4,
       "titulo": "Furiten",
-      "descricao": "Quando o Ron é proibido",
+      "descricao": "Quando o ron é proibido",
       "niveis": [
         {
           "id": "4-1",
@@ -986,7 +2903,7 @@
                 "Sua espera inclui uma pedra que você mesmo descartou",
                 "Ficar sem pedras no muro",
                 "Declarar Riichi sem tenpai",
-                "Chamar Pon duas vezes"
+                "Chamar pon duas vezes"
               ],
               "correta": 0,
               "explicacao": "Se qualquer pedra da sua espera está nos seus descartes, você está furiten.",
@@ -998,9 +2915,9 @@
             {
               "id": "q056",
               "tipo": "vf",
-              "pergunta": "Em furiten você ainda pode vencer por Tsumo.",
+              "pergunta": "Em furiten você ainda pode vencer por tsumo.",
               "correta": true,
-              "explicacao": "Furiten só proíbe o Ron.",
+              "explicacao": "Furiten só proíbe o ron.",
               "dificuldade": 1,
               "tags": [
                 "furiten"
@@ -1009,7 +2926,7 @@
             {
               "id": "q057",
               "tipo": "vf",
-              "pergunta": "Você espera [3s]-[6s] e já descartou [6s]. Pode fazer Ron no [3s]?",
+              "pergunta": "Você espera [3s]-[6s] e já descartou [6s]. Pode fazer ron no [3s]?",
               "correta": false,
               "explicacao": "Furiten vale para toda a espera, não só para a pedra descartada.",
               "dificuldade": 2,
@@ -1020,7 +2937,7 @@
             {
               "id": "q058",
               "tipo": "multipla",
-              "pergunta": "Você deixou passar um Ron sem Riichi. Até quando fica proibido de fazer Ron?",
+              "pergunta": "Você deixou passar um ron sem Riichi. Até quando fica proibido de fazer ron?",
               "opcoes": [
                 "Até o fim da mão",
                 "Até a sua próxima vez de jogar",
@@ -1045,7 +2962,7 @@
                 "Paga chombo"
               ],
               "correta": 1,
-              "explicacao": "Furiten de Riichi: como a mão não muda, não pode mais fazer Ron nessa mão.",
+              "explicacao": "Furiten de Riichi: como a mão não muda, não pode mais fazer ron nessa mão.",
               "dificuldade": 2,
               "tags": [
                 "furiten",
@@ -1062,6 +2979,141 @@
               "tags": [
                 "furiten"
               ]
+            },
+            {
+              "id": "q251",
+              "tipo": "vf",
+              "pergunta": "Furiten vale mesmo se você descartou a pedra da espera há muitas voltas.",
+              "correta": true,
+              "explicacao": "Conta qualquer descarte seu na mão, de qualquer momento.",
+              "dificuldade": 1,
+              "tags": [
+                "furiten"
+              ]
+            },
+            {
+              "id": "q252",
+              "tipo": "vf",
+              "pergunta": "Em furiten, o ron fica proibido em todas as pedras da espera, não só na que você descartou.",
+              "correta": true,
+              "explicacao": "Uma pedra da espera nos seus descartes trava o ron em toda a espera.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten"
+              ]
+            },
+            {
+              "id": "q253",
+              "tipo": "multipla",
+              "pergunta": "Você espera [2m], [5m] e [8m] e já descartou o [8m]. Em quais pedras pode fazer ron?",
+              "opcoes": [
+                "Em nenhuma",
+                "Só no [2m] e no [5m]",
+                "Só no [8m]",
+                "Em todas"
+              ],
+              "correta": 0,
+              "explicacao": "Está em furiten: não pode fazer ron em nenhuma pedra da espera. Tsumo continua valendo.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten"
+              ]
+            },
+            {
+              "id": "q254",
+              "tipo": "vf",
+              "pergunta": "Você espera [1p] e [4p] e já descartou o [4p]. Pode vencer por tsumo no [1p].",
+              "correta": true,
+              "explicacao": "Furiten só proíbe o ron. Tsumo vale.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten"
+              ]
+            },
+            {
+              "id": "q255",
+              "tipo": "vf",
+              "pergunta": "Sem Riichi, deixar passar um ron também impede o ron em outra pedra da espera na mesma volta.",
+              "correta": true,
+              "explicacao": "É o furiten temporário: vale para toda a espera até a sua próxima vez de jogar.",
+              "dificuldade": 3,
+              "tags": [
+                "furiten"
+              ]
+            },
+            {
+              "id": "q256",
+              "tipo": "vf",
+              "pergunta": "Furiten impede declarar Riichi.",
+              "correta": false,
+              "explicacao": "Dá para declarar Riichi em furiten. Só não dá para vencer por ron, apenas por tsumo.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q257",
+              "tipo": "multipla",
+              "pergunta": "Você está em Riichi e em furiten. Como pode vencer?",
+              "opcoes": [
+                "Só por tsumo",
+                "Só por ron",
+                "Não pode vencer",
+                "Por ron, depois de uma volta"
+              ],
+              "correta": 0,
+              "explicacao": "Furiten proíbe o ron. Com Riichi a mão não muda, então só resta o tsumo.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q258",
+              "tipo": "vf",
+              "pergunta": "Um descarte seu que outro jogador chamou ainda conta para o seu furiten.",
+              "correta": true,
+              "explicacao": "A pedra saiu da sua mão, então conta como descartada por você mesmo depois da chamada.",
+              "dificuldade": 3,
+              "tags": [
+                "furiten",
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q259",
+              "tipo": "multipla",
+              "pergunta": "Esta mão espera [3s] e [6s], e você já descartou o [3s]. Ela está em furiten?",
+              "opcoes": [
+                "Sim",
+                "Não"
+              ],
+              "correta": 0,
+              "explicacao": "O [3s] é uma pedra da espera e está nos seus descartes: furiten.",
+              "dificuldade": 1,
+              "tags": [
+                "furiten",
+                "esperas",
+                "ryanmen"
+              ],
+              "mao": "234m567m345p22s45s"
+            },
+            {
+              "id": "q260",
+              "tipo": "vf",
+              "pergunta": "Esta mão espera o [5s], e você já descartou o [2s]. Ela está em furiten?",
+              "correta": false,
+              "explicacao": "Furiten olha só as pedras da espera. O [2s] não vence esta mão.",
+              "dificuldade": 2,
+              "tags": [
+                "furiten",
+                "esperas",
+                "kanchan"
+              ],
+              "mao": "234m567m345p22s46s"
             }
           ]
         }
@@ -1079,7 +3131,7 @@
             {
               "id": "q061",
               "tipo": "multipla",
-              "pergunta": "O indicador é [3m]. Qual é a Dora?",
+              "pergunta": "O indicador é [3m]. Qual é a dora?",
               "opcoes": [
                 "[3m]",
                 "[4m]",
@@ -1087,7 +3139,7 @@
                 "[5m]"
               ],
               "correta": 1,
-              "explicacao": "A Dora é a pedra seguinte ao indicador.",
+              "explicacao": "A dora é a pedra seguinte ao indicador.",
               "dificuldade": 1,
               "tags": [
                 "dora"
@@ -1096,12 +3148,12 @@
             {
               "id": "q062",
               "tipo": "multipla",
-              "pergunta": "O indicador é [9p]. Qual é a Dora?",
+              "pergunta": "O indicador é [9p]. Qual é a dora?",
               "opcoes": [
                 "[1p]",
                 "[8p]",
                 "[9p]",
-                "Não tem Dora"
+                "Não tem dora"
               ],
               "correta": 0,
               "explicacao": "Depois do 9 volta para o 1.",
@@ -1113,7 +3165,7 @@
             {
               "id": "q063",
               "tipo": "multipla",
-              "pergunta": "O indicador é Norte. Qual é a Dora?",
+              "pergunta": "O indicador é Norte. Qual é a dora?",
               "opcoes": [
                 "Leste",
                 "Oeste",
@@ -1130,7 +3182,7 @@
             {
               "id": "q064",
               "tipo": "multipla",
-              "pergunta": "O indicador é Chun. Qual é a Dora?",
+              "pergunta": "O indicador é Chun. Qual é a dora?",
               "opcoes": [
                 "Haku",
                 "Hatsu",
@@ -1147,7 +3199,7 @@
             {
               "id": "q065",
               "tipo": "multipla",
-              "pergunta": "O indicador é Hatsu. Qual é a Dora?",
+              "pergunta": "O indicador é Hatsu. Qual é a dora?",
               "opcoes": [
                 "Haku",
                 "Chun",
@@ -1160,25 +3212,202 @@
               "tags": [
                 "dora"
               ]
+            },
+            {
+              "id": "q261",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [6s]. Qual é a dora?",
+              "opcoes": [
+                "[7s]",
+                "[6s]",
+                "[5s]",
+                "[8s]"
+              ],
+              "correta": 0,
+              "explicacao": "A dora é a pedra seguinte ao indicador.",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q262",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [8m]. Qual é a dora?",
+              "opcoes": [
+                "[9m]",
+                "[1m]",
+                "[7m]",
+                "[8m]"
+              ],
+              "correta": 0,
+              "explicacao": "A seguinte ao [8m] é o [9m].",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q263",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [1z]. Qual é a dora?",
+              "opcoes": [
+                "[2z]",
+                "[4z]",
+                "[3z]",
+                "[1z]"
+              ],
+              "correta": 0,
+              "explicacao": "Os ventos seguem Leste, Sul, Oeste e Norte. Depois de Leste vem Sul.",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q264",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [3z]. Qual é a dora?",
+              "opcoes": [
+                "[4z]",
+                "[1z]",
+                "[2z]",
+                "[3z]"
+              ],
+              "correta": 0,
+              "explicacao": "Depois de Oeste vem Norte.",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q265",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [5z]. Qual é a dora?",
+              "opcoes": [
+                "[6z]",
+                "[7z]",
+                "[1z]",
+                "[5z]"
+              ],
+              "correta": 0,
+              "explicacao": "Os dragões seguem Haku, Hatsu e Chun. Depois de Haku vem Hatsu.",
+              "dificuldade": 2,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q266",
+              "tipo": "multipla",
+              "pergunta": "Qual indicador faz do [1s] a dora?",
+              "opcoes": [
+                "[9s]",
+                "[2s]",
+                "[1s]",
+                "[9m]"
+              ],
+              "correta": 0,
+              "explicacao": "Depois do 9 o naipe volta ao 1. O [9s] indica o [1s].",
+              "dificuldade": 2,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q267",
+              "tipo": "multipla",
+              "pergunta": "Qual indicador faz do [1z] a dora?",
+              "opcoes": [
+                "[4z]",
+                "[7z]",
+                "[2z]",
+                "[1z]"
+              ],
+              "correta": 0,
+              "explicacao": "Depois de Norte os ventos voltam a Leste. O [4z] indica o [1z].",
+              "dificuldade": 2,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q268",
+              "tipo": "multipla",
+              "pergunta": "Qual indicador faz do [5z] a dora?",
+              "opcoes": [
+                "[7z]",
+                "[4z]",
+                "[6z]",
+                "[1z]"
+              ],
+              "correta": 0,
+              "explicacao": "Depois de Chun os dragões voltam a Haku. O [7z] indica o [5z].",
+              "dificuldade": 3,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q269",
+              "tipo": "vf",
+              "pergunta": "Com o indicador [4p], um [0p] vale 2 dora.",
+              "correta": true,
+              "explicacao": "O [0p] é dora pelo indicador (o [5p]) e também é Aka dora: 2 han.",
+              "dificuldade": 3,
+              "tags": [
+                "dora",
+                "aka"
+              ]
+            },
+            {
+              "id": "q270",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [2m]. Quantas dora tem esta mão?",
+              "opcoes": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "correta": 3,
+              "explicacao": "A dora é o [3m], e a mão tem três deles: 3 dora.",
+              "dificuldade": 2,
+              "tags": [
+                "dora"
+              ],
+              "mao": "333m456p789s234s55z"
+            },
+            {
+              "id": "q271",
+              "tipo": "vf",
+              "pergunta": "A própria pedra indicadora também é dora.",
+              "correta": false,
+              "explicacao": "O indicador só aponta a dora, que é a pedra seguinte a ele.",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
             }
           ]
         },
         {
           "id": "5-2",
-          "titulo": "Tipos de Dora",
+          "titulo": "Tipos de dora",
           "perguntas": [
             {
               "id": "q066",
               "tipo": "multipla",
-              "pergunta": "Quem pode contar Ura Dora?",
+              "pergunta": "Quem pode contar ura-dora?",
               "opcoes": [
                 "Todos",
                 "Só quem venceu com Riichi",
                 "Só o oya",
-                "Só quem fez Tsumo"
+                "Só quem fez tsumo"
               ],
               "correta": 1,
-              "explicacao": "A Ura Dora é o indicador escondido sob a Dora e só vale para vitórias com Riichi.",
+              "explicacao": "A ura-dora é o indicador escondido sob a dora e só vale para vitórias com Riichi.",
               "dificuldade": 1,
               "tags": [
                 "dora",
@@ -1188,9 +3417,9 @@
             {
               "id": "q067",
               "tipo": "vf",
-              "pergunta": "Cada Kan declarado revela um novo indicador de Dora.",
+              "pergunta": "Cada kan declarado revela um novo indicador de dora.",
               "correta": true,
-              "explicacao": "É a Kan Dora. Se a mão tiver Riichi, cada Kan Dora também tem sua Ura.",
+              "explicacao": "É a kan-dora. Se a mão tiver Riichi, cada kan-dora também tem sua ura-dora.",
               "dificuldade": 1,
               "tags": [
                 "dora",
@@ -1218,7 +3447,7 @@
             {
               "id": "q069",
               "tipo": "multipla",
-              "pergunta": "Você tem três cópias da Dora na mão. Quantos han de Dora?",
+              "pergunta": "Você tem três cópias da dora na mão. Quantos han de dora?",
               "opcoes": [
                 "1",
                 "2",
@@ -1230,6 +3459,199 @@
               "dificuldade": 1,
               "tags": [
                 "dora"
+              ]
+            },
+            {
+              "id": "q272",
+              "tipo": "multipla",
+              "pergunta": "Quando o Ura-dora é revelado?",
+              "opcoes": [
+                "Quando alguém vence com Riichi",
+                "No começo da mão",
+                "A cada kan",
+                "Quando o muro acaba"
+              ],
+              "correta": 0,
+              "explicacao": "Só quem vence com Riichi vira o Ura-dora.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q273",
+              "tipo": "multipla",
+              "pergunta": "Onde fica o indicador do Ura-dora?",
+              "opcoes": [
+                "Embaixo do indicador de dora",
+                "Ao lado do indicador de dora",
+                "Na última pedra do muro",
+                "Na mão do oya"
+              ],
+              "correta": 0,
+              "explicacao": "O indicador do Ura-dora é a pedra embaixo do indicador de dora.",
+              "dificuldade": 2,
+              "tags": [
+                "dora",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q274",
+              "tipo": "multipla",
+              "pergunta": "O que é Kan-dora?",
+              "opcoes": [
+                "Um indicador extra revelado depois de um kan",
+                "A pedra do próprio kan",
+                "Dora que só vale no kan",
+                "O Ura-dora do kan"
+              ],
+              "correta": 0,
+              "explicacao": "Cada kan vira mais um indicador. A dora que ele aponta é a Kan-dora.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "kan"
+              ]
+            },
+            {
+              "id": "q275",
+              "tipo": "vf",
+              "pergunta": "Cada kan também dá um Ura-dora extra para quem vencer com Riichi.",
+              "correta": true,
+              "explicacao": "Cada indicador de dora tem um indicador de Ura-dora embaixo, inclusive os dos kans.",
+              "dificuldade": 3,
+              "tags": [
+                "dora",
+                "kan",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q276",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale cada Aka dora?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "Nada",
+                "Depende do naipe"
+              ],
+              "correta": 0,
+              "explicacao": "Cada cinco vermelho vale 1 han de dora.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "aka"
+              ]
+            },
+            {
+              "id": "q277",
+              "tipo": "vf",
+              "pergunta": "Aka dora conta mesmo com a mão aberta.",
+              "correta": true,
+              "explicacao": "Aka dora vale com a mão aberta ou fechada.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "aka"
+              ]
+            },
+            {
+              "id": "q278",
+              "tipo": "vf",
+              "pergunta": "Dora conta mesmo com a mão aberta.",
+              "correta": true,
+              "explicacao": "Dora soma han aberta ou fechada, desde que a mão tenha yaku.",
+              "dificuldade": 1,
+              "tags": [
+                "dora"
+              ]
+            },
+            {
+              "id": "q279",
+              "tipo": "multipla",
+              "pergunta": "Mão com Tan'yao, uma dora e um Aka dora. Quantos han?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Tan'yao 1 + dora 1 + Aka dora 1: 3 han.",
+              "dificuldade": 2,
+              "tags": [
+                "dora",
+                "aka",
+                "tanyao"
+              ]
+            },
+            {
+              "id": "q280",
+              "tipo": "multipla",
+              "pergunta": "O indicador é [4m]. A mão vence com Riichi e tem trinca de [5m], sem mais nada de valor. Quantos han?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 3,
+              "explicacao": "Riichi 1 + 3 dora (a trinca de [5m]): 4 han.",
+              "dificuldade": 2,
+              "tags": [
+                "dora",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q281",
+              "tipo": "vf",
+              "pergunta": "Dora não é yaku, mas soma han quando a mão já tem yaku.",
+              "correta": true,
+              "explicacao": "Sem yaku não há vitória. Com yaku, cada dora soma 1 han.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "yaku"
+              ]
+            },
+            {
+              "id": "q282",
+              "tipo": "multipla",
+              "pergunta": "Quantos indicadores de dora podem estar virados, no máximo, numa mão?",
+              "opcoes": [
+                "3",
+                "4",
+                "5",
+                "8"
+              ],
+              "correta": 2,
+              "explicacao": "O primeiro indicador mais um por kan, até 4 kans: 5 indicadores.",
+              "dificuldade": 3,
+              "tags": [
+                "dora",
+                "kan"
+              ]
+            },
+            {
+              "id": "q283",
+              "tipo": "multipla",
+              "pergunta": "Qual destas pedras é Aka dora?",
+              "opcoes": [
+                "[0s]",
+                "[5s]",
+                "[1s]",
+                "[7z]"
+              ],
+              "correta": 0,
+              "explicacao": "O [0s] é o 5 vermelho de Souzu, a Aka dora.",
+              "dificuldade": 1,
+              "tags": [
+                "dora",
+                "aka"
               ]
             }
           ]
@@ -1288,7 +3710,7 @@
               "opcoes": [
                 "Chinitsu",
                 "Honitsu",
-                "Tanyao",
+                "Tan'yao",
                 "Nenhum"
               ],
               "correta": 1,
@@ -1315,6 +3737,193 @@
               "dificuldade": 2,
               "tags": [
                 "yaku"
+              ]
+            },
+            {
+              "id": "q284",
+              "tipo": "vf",
+              "pergunta": "Honitsu aceita honras.",
+              "correta": true,
+              "explicacao": "Honitsu é um naipe só com honras. Sem honras, vira Chinitsu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu"
+              ]
+            },
+            {
+              "id": "q285",
+              "tipo": "vf",
+              "pergunta": "Chinitsu aceita honras.",
+              "correta": false,
+              "explicacao": "Chinitsu é a mão inteira de um naipe só, sem nenhuma honra.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chinitsu"
+              ]
+            },
+            {
+              "id": "q286",
+              "tipo": "multipla",
+              "pergunta": "Qual yaku de cor esta mão tem?",
+              "opcoes": [
+                "Chinitsu",
+                "Honitsu",
+                "Nenhum",
+                "Tan'yao"
+              ],
+              "correta": 0,
+              "explicacao": "Todas as pedras são Souzu, sem honra: Chinitsu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chinitsu"
+              ],
+              "mao": "123s456s789s222s55s"
+            },
+            {
+              "id": "q287",
+              "tipo": "multipla",
+              "pergunta": "Qual é a diferença entre Honitsu e Chinitsu?",
+              "opcoes": [
+                "Chinitsu não tem honras",
+                "Chinitsu só vale fechado",
+                "Honitsu aceita dois naipes",
+                "Nenhuma"
+              ],
+              "correta": 0,
+              "explicacao": "Os dois são de um naipe só. Honitsu tem honras e Chinitsu não.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu",
+                "chinitsu"
+              ]
+            },
+            {
+              "id": "q288",
+              "tipo": "vf",
+              "pergunta": "Honitsu vale com a mão aberta.",
+              "correta": true,
+              "explicacao": "Aberto ele vale 2 han, um a menos que fechado (3 han).",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu"
+              ]
+            },
+            {
+              "id": "q289",
+              "tipo": "multipla",
+              "pergunta": "Honitsu aberto com trinca de Chun. Quantos han no mínimo?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Honitsu aberto 2 + Yakuhai 1: 3 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "honitsu",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q290",
+              "tipo": "multipla",
+              "pergunta": "Chinitsu fechado com Riichi. Quantos han no mínimo?",
+              "opcoes": [
+                "5",
+                "6",
+                "7",
+                "8"
+              ],
+              "correta": 2,
+              "explicacao": "Chinitsu fechado 6 + Riichi 1: 7 han, um Haneman.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chinitsu",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q291",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Honitsu?",
+              "correta": true,
+              "explicacao": "Só Manzu e honras: Honitsu. Ela também tem Ittsu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu"
+              ],
+              "mao": "123m456m789m111z22z"
+            },
+            {
+              "id": "q292",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Honitsu?",
+              "correta": false,
+              "explicacao": "Tem Manzu e Pinzu. Honitsu aceita um naipe só.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu"
+              ],
+              "mao": "123m456m789p111z22z"
+            },
+            {
+              "id": "q293",
+              "tipo": "multipla",
+              "pergunta": "Qual destes yaku perde 1 han quando a mão está aberta?",
+              "opcoes": [
+                "Honitsu",
+                "Toitoi",
+                "Yakuhai",
+                "Tan'yao"
+              ],
+              "correta": 0,
+              "explicacao": "Honitsu cai de 3 para 2 han aberto (kuisagari). Os outros valem o mesmo aberto ou fechado.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "honitsu"
+              ]
+            },
+            {
+              "id": "q294",
+              "tipo": "vf",
+              "pergunta": "Com o resto igual, uma mão de Chinitsu sempre vale mais han que uma de Honitsu.",
+              "correta": true,
+              "explicacao": "Chinitsu vale 6 han (5 aberto) e Honitsu 3 (2 aberto).",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "honitsu",
+                "chinitsu"
+              ]
+            },
+            {
+              "id": "q295",
+              "tipo": "multipla",
+              "pergunta": "Quantos naipes numéricos cabem numa mão de Honitsu?",
+              "opcoes": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "correta": 1,
+              "explicacao": "Um naipe só, mais as honras.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "honitsu"
               ]
             }
           ]
@@ -1352,7 +3961,7 @@
                 "Três kans"
               ],
               "correta": 0,
-              "explicacao": "2 han. Trinca fechada formada por Ron conta como aberta.",
+              "explicacao": "2 han. Trinca fechada formada por ron conta como aberta.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -1362,7 +3971,7 @@
             {
               "id": "q076",
               "tipo": "multipla",
-              "pergunta": "Sankantsu (três Kans) vale:",
+              "pergunta": "Sankantsu (três kans) vale:",
               "opcoes": [
                 "1 han",
                 "2 han",
@@ -1392,6 +4001,195 @@
               "dificuldade": 3,
               "tags": [
                 "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q296",
+              "tipo": "multipla",
+              "pergunta": "O que é Toitoi?",
+              "opcoes": [
+                "Quatro trincas (ou kans) e um par",
+                "Sete pares",
+                "Quatro sequências",
+                "Três trincas fechadas"
+              ],
+              "correta": 0,
+              "explicacao": "Toitoi é a mão sem nenhuma sequência: quatro trincas ou kans e o par.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "toitoi"
+              ]
+            },
+            {
+              "id": "q297",
+              "tipo": "vf",
+              "pergunta": "Toitoi vale com a mão aberta.",
+              "correta": true,
+              "explicacao": "Toitoi vale 2 han aberto ou fechado.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "toitoi"
+              ]
+            },
+            {
+              "id": "q298",
+              "tipo": "vf",
+              "pergunta": "Sanankou vale com a mão aberta.",
+              "correta": true,
+              "explicacao": "Basta ter três trincas fechadas. O resto da mão pode estar aberto.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "sanankou"
+              ]
+            },
+            {
+              "id": "q299",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Sanankou?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 1,
+              "explicacao": "Sanankou vale 2 han, aberto ou fechado.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "sanankou"
+              ]
+            },
+            {
+              "id": "q300",
+              "tipo": "multipla",
+              "pergunta": "O que é Sanshoku Doukou?",
+              "opcoes": [
+                "Trinca do mesmo número nos três naipes",
+                "A mesma sequência nos três naipes",
+                "Três trincas de dragão",
+                "Três kans"
+              ],
+              "correta": 0,
+              "explicacao": "Por exemplo, trincas de [7m], [7p] e [7s].",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q301",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Sanshoku Doukou?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 1,
+              "explicacao": "Sanshoku Doukou vale 2 han, aberto ou fechado.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q302",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Toitoi?",
+              "correta": true,
+              "explicacao": "Quatro trincas e o par de [5z]: Toitoi.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "toitoi"
+              ],
+              "mao": "222m777p999s111z55z"
+            },
+            {
+              "id": "q303",
+              "tipo": "multipla",
+              "pergunta": "Mão com Toitoi e Sanankou, sem mais nada. Quantos han?",
+              "opcoes": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "correta": 2,
+              "explicacao": "Toitoi 2 + Sanankou 2: 4 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "toitoi",
+                "sanankou"
+              ]
+            },
+            {
+              "id": "q304",
+              "tipo": "multipla",
+              "pergunta": "O que é Shousangen?",
+              "opcoes": [
+                "Duas trincas de dragão e o par do terceiro",
+                "Três trincas de dragão",
+                "Trincas dos quatro ventos",
+                "Um par de dragão"
+              ],
+              "correta": 0,
+              "explicacao": "Com três trincas de dragão a mão vira Daisangen, um yakuman.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q305",
+              "tipo": "vf",
+              "pergunta": "Uma trinca feita com pon conta para o Sanankou.",
+              "correta": false,
+              "explicacao": "Sanankou só conta trincas fechadas, feitas com pedras que você mesmo comprou.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "sanankou",
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q306",
+              "tipo": "vf",
+              "pergunta": "Kan conta como trinca para o Toitoi.",
+              "correta": true,
+              "explicacao": "Para os yaku de trinca, kan conta como trinca.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "toitoi",
+                "kan"
+              ]
+            },
+            {
+              "id": "q307",
+              "tipo": "multipla",
+              "pergunta": "Toitoi aberto com uma trinca de Haku. Quantos han no mínimo?",
+              "opcoes": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correta": 2,
+              "explicacao": "Toitoi 2 + Yakuhai 1: 3 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "toitoi",
                 "yakuhai"
               ]
             }
@@ -1430,7 +4228,7 @@
                 "Toitoi"
               ],
               "correta": 1,
-              "explicacao": "[1][2][3] em Manzu, Pinzu e Souzu.",
+              "explicacao": "1-2-3 em Manzu, Pinzu e Souzu.",
               "dificuldade": 2,
               "tags": [
                 "yaku",
@@ -1443,7 +4241,7 @@
               "tipo": "multipla",
               "pergunta": "O que é Ittsu?",
               "opcoes": [
-                "[1][2][3] [4][5][6] [7][8][9] no mesmo naipe",
+                "1-2-3, 4-5-6 e 7-8-9 no mesmo naipe",
                 "Mesma sequência em 3 naipes",
                 "Só terminais",
                 "Sete pares"
@@ -1487,6 +4285,173 @@
               "correta": 1,
               "explicacao": "Dois Iipeikou na mesma mão. Só fechado.",
               "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "iipeikou"
+              ]
+            },
+            {
+              "id": "q308",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Ittsu fechado?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 1,
+              "explicacao": "Ittsu vale 2 han fechado e 1 aberto.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "ittsu"
+              ]
+            },
+            {
+              "id": "q309",
+              "tipo": "vf",
+              "pergunta": "Ittsu aberto vale 1 han.",
+              "correta": true,
+              "explicacao": "Ittsu perde 1 han aberto: 2 fechado, 1 aberto.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "ittsu"
+              ]
+            },
+            {
+              "id": "q310",
+              "tipo": "vf",
+              "pergunta": "Sanshoku Doujun aberto vale 1 han.",
+              "correta": true,
+              "explicacao": "Sanshoku Doujun vale 2 han fechado e 1 aberto.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "sanshoku"
+              ]
+            },
+            {
+              "id": "q311",
+              "tipo": "multipla",
+              "pergunta": "Qual yaku de sequência esta mão tem?",
+              "opcoes": [
+                "Ittsu",
+                "Sanshoku Doujun",
+                "Iipeikou",
+                "Chanta"
+              ],
+              "correta": 0,
+              "explicacao": "[1s] a [9s] em três sequências: Ittsu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "ittsu"
+              ],
+              "mao": "123s456s789s234m55p"
+            },
+            {
+              "id": "q312",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Sanshoku Doujun?",
+              "correta": true,
+              "explicacao": "4-5-6 em Manzu, Pinzu e Souzu: Sanshoku Doujun.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "sanshoku"
+              ],
+              "mao": "456m456p456s789m22z"
+            },
+            {
+              "id": "q313",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Sanshoku Doujun?",
+              "correta": false,
+              "explicacao": "As sequências são parecidas, mas não iguais: [3m][4m][5m], [4p][5p][6p] e [5s][6s][7s].",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "sanshoku"
+              ],
+              "mao": "345m456p567s789m22z"
+            },
+            {
+              "id": "q314",
+              "tipo": "multipla",
+              "pergunta": "O que é Chanta?",
+              "opcoes": [
+                "Todo grupo e o par com terminal ou honra",
+                "Só terminais e honras",
+                "Só honras",
+                "Sete pares de terminais"
+              ],
+              "correta": 0,
+              "explicacao": "Cada grupo e o par precisam ter um 1, um 9 ou uma honra, e a mão tem pelo menos uma sequência.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chanta"
+              ]
+            },
+            {
+              "id": "q315",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Junchan fechado?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "4 han"
+              ],
+              "correta": 2,
+              "explicacao": "Junchan vale 3 han fechado e 2 aberto.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chanta"
+              ]
+            },
+            {
+              "id": "q316",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Chanta?",
+              "correta": true,
+              "explicacao": "Todos os grupos têm 1 ou 9 e o par é de honra: Chanta.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chanta"
+              ],
+              "mao": "123m789p123s999s11z"
+            },
+            {
+              "id": "q317",
+              "tipo": "vf",
+              "pergunta": "Esta mão tem Junchan?",
+              "correta": true,
+              "explicacao": "Todos os grupos e o par têm terminal, sem nenhuma honra: Junchan.",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "chanta"
+              ],
+              "mao": "123m789m123p789s99p"
+            },
+            {
+              "id": "q318",
+              "tipo": "multipla",
+              "pergunta": "O que é Ryanpeikou?",
+              "opcoes": [
+                "Dois Iipeikou na mesma mão",
+                "Duas trincas iguais",
+                "Três sequências iguais",
+                "Sete pares"
+              ],
+              "correta": 0,
+              "explicacao": "Ryanpeikou são dois pares de sequências iguais, com a mão fechada.",
+              "dificuldade": 2,
               "tags": [
                 "yaku",
                 "iipeikou"
@@ -1544,6 +4509,213 @@
               "tags": [
                 "yaku"
               ]
+            },
+            {
+              "id": "q319",
+              "tipo": "vf",
+              "pergunta": "Esta mão é Chiitoitsu?",
+              "correta": true,
+              "explicacao": "Sete pares diferentes: Chiitoitsu.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chiitoitsu"
+              ],
+              "mao": "11m33m55p77p99s22z44z"
+            },
+            {
+              "id": "q320",
+              "tipo": "vf",
+              "pergunta": "Chiitoitsu vale com a mão aberta.",
+              "correta": false,
+              "explicacao": "Não dá para chamar pon de um par, então o Chiitoitsu é sempre fechado.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chiitoitsu"
+              ]
+            },
+            {
+              "id": "q321",
+              "tipo": "multipla",
+              "pergunta": "No Chiitoitsu em tenpai, qual é sempre a espera?",
+              "opcoes": [
+                "Tanki",
+                "Ryanmen",
+                "Shanpon",
+                "Kanchan"
+              ],
+              "correta": 0,
+              "explicacao": "Com seis pares prontos, a espera é a pedra que forma o sétimo par: tanki.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chiitoitsu",
+                "esperas",
+                "tanki"
+              ]
+            },
+            {
+              "id": "q322",
+              "tipo": "multipla",
+              "pergunta": "Esta mão de Chiitoitsu está tenpai. Qual é a espera?",
+              "opcoes": [
+                "[4z]",
+                "[2z]",
+                "[9s]",
+                "[1m]"
+              ],
+              "correta": 0,
+              "explicacao": "Seis pares prontos e o [4z] sozinho: espera o [4z].",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chiitoitsu",
+                "esperas",
+                "tanki"
+              ],
+              "mao": "11m33m55p77p99s22z4z"
+            },
+            {
+              "id": "q323",
+              "tipo": "vf",
+              "pergunta": "Chiitoitsu pode ter Tan'yao junto.",
+              "correta": true,
+              "explicacao": "Sete pares só de pedras de 2 a 8 têm Chiitoitsu e Tan'yao.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chiitoitsu",
+                "tanyao"
+              ]
+            },
+            {
+              "id": "q324",
+              "tipo": "multipla",
+              "pergunta": "Chiitoitsu com Riichi e Menzen Tsumo, sem dora. Quantos han?",
+              "opcoes": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "correta": 2,
+              "explicacao": "Chiitoitsu 2 + Riichi 1 + Menzen Tsumo 1: 4 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chiitoitsu"
+              ]
+            },
+            {
+              "id": "q325",
+              "tipo": "vf",
+              "pergunta": "O fu do Chiitoitsu não é arredondado para 30.",
+              "correta": true,
+              "explicacao": "Chiitoitsu tem 25 fu fixos, sem arredondar.",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "chiitoitsu",
+                "fu"
+              ]
+            },
+            {
+              "id": "q326",
+              "tipo": "multipla",
+              "pergunta": "Quanto vale o Honroutou?",
+              "opcoes": [
+                "1 han",
+                "2 han",
+                "3 han",
+                "Mangan"
+              ],
+              "correta": 1,
+              "explicacao": "Honroutou vale 2 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q327",
+              "tipo": "vf",
+              "pergunta": "Honroutou pode ter sequências.",
+              "correta": false,
+              "explicacao": "Honroutou só tem 1, 9 e honras. Sequência sempre tem uma pedra de 2 a 8.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku"
+              ]
+            },
+            {
+              "id": "q328",
+              "tipo": "multipla",
+              "pergunta": "Com quais yaku o Honroutou sempre aparece junto?",
+              "opcoes": [
+                "Toitoi ou Chiitoitsu",
+                "Pinfu",
+                "Ittsu",
+                "Tan'yao"
+              ],
+              "correta": 0,
+              "explicacao": "Sem sequências, a mão de Honroutou é de trincas (Toitoi) ou de sete pares (Chiitoitsu).",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "toitoi",
+                "chiitoitsu"
+              ]
+            },
+            {
+              "id": "q329",
+              "tipo": "vf",
+              "pergunta": "Chiitoitsu e Honitsu podem estar na mesma mão.",
+              "correta": true,
+              "explicacao": "Sete pares de um naipe só com honras têm os dois.",
+              "dificuldade": 2,
+              "tags": [
+                "yaku",
+                "chiitoitsu",
+                "honitsu"
+              ]
+            },
+            {
+              "id": "q330",
+              "tipo": "multipla",
+              "pergunta": "Quais yaku esta mão tem?",
+              "opcoes": [
+                "Chiitoitsu e Honroutou",
+                "Só Chiitoitsu",
+                "Kokushi Musou",
+                "Toitoi"
+              ],
+              "correta": 0,
+              "explicacao": "Sete pares diferentes só de terminais e honras: Chiitoitsu e Honroutou.",
+              "dificuldade": 3,
+              "tags": [
+                "yaku",
+                "chiitoitsu"
+              ],
+              "mao": "11m99m11p99p11s99s11z"
+            },
+            {
+              "id": "q331",
+              "tipo": "multipla",
+              "pergunta": "Quantos pares diferentes o Chiitoitsu precisa?",
+              "opcoes": [
+                "5",
+                "6",
+                "7",
+                "8"
+              ],
+              "correta": 2,
+              "explicacao": "Sete pares, todos diferentes.",
+              "dificuldade": 1,
+              "tags": [
+                "yaku",
+                "chiitoitsu"
+              ]
             }
           ]
         }
@@ -1595,7 +4767,7 @@
             {
               "id": "q088",
               "tipo": "multipla",
-              "pergunta": "Pinfu por Tsumo tem quantos fu?",
+              "pergunta": "Pinfu por tsumo tem quantos fu?",
               "opcoes": [
                 "20",
                 "22",
@@ -1603,7 +4775,7 @@
                 "40"
               ],
               "correta": 0,
-              "explicacao": "É a exceção: o Tsumo não soma os 2 fu.",
+              "explicacao": "É a exceção: o tsumo não soma os 2 fu.",
               "dificuldade": 2,
               "tags": [
                 "fu",
@@ -1661,6 +4833,177 @@
               "tags": [
                 "fu"
               ]
+            },
+            {
+              "id": "q332",
+              "tipo": "multipla",
+              "pergunta": "Trinca aberta de simples vale quantos fu?",
+              "opcoes": [
+                "0",
+                "2",
+                "4",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Aberta de simples 2, fechada de simples 4. Terminal ou honra dobra.",
+              "dificuldade": 1,
+              "tags": [
+                "fu"
+              ]
+            },
+            {
+              "id": "q333",
+              "tipo": "multipla",
+              "pergunta": "Trinca fechada de simples vale quantos fu?",
+              "opcoes": [
+                "2",
+                "4",
+                "8",
+                "16"
+              ],
+              "correta": 1,
+              "explicacao": "Fechada vale o dobro da aberta: 4 fu.",
+              "dificuldade": 2,
+              "tags": [
+                "fu"
+              ]
+            },
+            {
+              "id": "q334",
+              "tipo": "multipla",
+              "pergunta": "Trinca aberta de honra vale quantos fu?",
+              "opcoes": [
+                "2",
+                "4",
+                "8",
+                "16"
+              ],
+              "correta": 1,
+              "explicacao": "Terminal ou honra dobra o fu da trinca: aberta 4, fechada 8.",
+              "dificuldade": 2,
+              "tags": [
+                "fu"
+              ]
+            },
+            {
+              "id": "q335",
+              "tipo": "multipla",
+              "pergunta": "Espera kanchan soma quantos fu?",
+              "opcoes": [
+                "0",
+                "2",
+                "4",
+                "10"
+              ],
+              "correta": 1,
+              "explicacao": "Kanchan, penchan e tanki somam 2 fu. Ryanmen e shanpon não somam.",
+              "dificuldade": 1,
+              "tags": [
+                "fu",
+                "esperas",
+                "kanchan"
+              ]
+            },
+            {
+              "id": "q336",
+              "tipo": "multipla",
+              "pergunta": "Par de dragão soma quantos fu?",
+              "opcoes": [
+                "0",
+                "2",
+                "4",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Par de dragão, do seu vento ou do vento da rodada soma 2 fu.",
+              "dificuldade": 2,
+              "tags": [
+                "fu",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q337",
+              "tipo": "multipla",
+              "pergunta": "Tsumo, sem Pinfu, soma quantos fu?",
+              "opcoes": [
+                "0",
+                "2",
+                "4",
+                "10"
+              ],
+              "correta": 1,
+              "explicacao": "Tsumo soma 2 fu. Com Pinfu ele não soma.",
+              "dificuldade": 1,
+              "tags": [
+                "fu",
+                "tsumo"
+              ]
+            },
+            {
+              "id": "q338",
+              "tipo": "vf",
+              "pergunta": "Espera ryanmen não soma fu.",
+              "correta": true,
+              "explicacao": "Ryanmen e shanpon não somam fu de espera.",
+              "dificuldade": 1,
+              "tags": [
+                "fu",
+                "esperas",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q339",
+              "tipo": "multipla",
+              "pergunta": "Kan aberto de simples vale quantos fu?",
+              "opcoes": [
+                "4",
+                "8",
+                "16",
+                "32"
+              ],
+              "correta": 1,
+              "explicacao": "Kan vale 4 vezes a trinca: aberto de simples 8, fechado de simples 16.",
+              "dificuldade": 3,
+              "tags": [
+                "fu",
+                "kan"
+              ]
+            },
+            {
+              "id": "q340",
+              "tipo": "multipla",
+              "pergunta": "Mão fechada, ron, uma trinca fechada de [5m] e espera kanchan. Quantos fu antes de arredondar?",
+              "opcoes": [
+                "32",
+                "34",
+                "36",
+                "40"
+              ],
+              "correta": 2,
+              "explicacao": "20 da base + 10 do ron fechado + 4 da trinca + 2 do kanchan: 36, que arredonda para 40.",
+              "dificuldade": 3,
+              "tags": [
+                "fu"
+              ]
+            },
+            {
+              "id": "q341",
+              "tipo": "multipla",
+              "pergunta": "Ron com a mão aberta, sem nenhum fu além da base. Com quantos fu a mão fica?",
+              "opcoes": [
+                "20",
+                "22",
+                "25",
+                "30"
+              ],
+              "correta": 3,
+              "explicacao": "Mão aberta por ron com só os 20 da base fica com 30 fu, o mínimo dessa situação.",
+              "dificuldade": 3,
+              "tags": [
+                "fu"
+              ]
             }
           ]
         },
@@ -1705,7 +5048,7 @@
             {
               "id": "q094",
               "tipo": "multipla",
-              "pergunta": "Mangan por Ron de não-oya paga:",
+              "pergunta": "Mangan por ron de não-oya paga:",
               "opcoes": [
                 "8000",
                 "12000",
@@ -1722,7 +5065,7 @@
             {
               "id": "q095",
               "tipo": "multipla",
-              "pergunta": "Mangan por Tsumo de não-oya:",
+              "pergunta": "Mangan por tsumo de não-oya:",
               "opcoes": [
                 "2000 / 4000",
                 "1000 / 2000",
@@ -1753,6 +5096,186 @@
               "tags": [
                 "limites",
                 "yakuman"
+              ]
+            },
+            {
+              "id": "q342",
+              "tipo": "multipla",
+              "pergunta": "Mangan por ron do oya paga:",
+              "opcoes": [
+                "6000",
+                "8000",
+                "12000",
+                "18000"
+              ],
+              "correta": 2,
+              "explicacao": "O oya recebe uma vez e meia: Mangan do oya vale 12000.",
+              "dificuldade": 1,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q343",
+              "tipo": "multipla",
+              "pergunta": "Haneman por ron de não-oya paga:",
+              "opcoes": [
+                "8000",
+                "12000",
+                "16000",
+                "18000"
+              ],
+              "correta": 1,
+              "explicacao": "Haneman é uma vez e meia o Mangan: 12000.",
+              "dificuldade": 1,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q344",
+              "tipo": "multipla",
+              "pergunta": "Baiman corresponde a:",
+              "opcoes": [
+                "6 a 7 han",
+                "8 a 10 han",
+                "11 a 12 han",
+                "13 han ou mais"
+              ],
+              "correta": 1,
+              "explicacao": "Baiman vai de 8 a 10 han.",
+              "dificuldade": 1,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q345",
+              "tipo": "multipla",
+              "pergunta": "Sanbaiman corresponde a:",
+              "opcoes": [
+                "8 a 10 han",
+                "11 a 12 han",
+                "13 han ou mais",
+                "6 a 7 han"
+              ],
+              "correta": 1,
+              "explicacao": "Sanbaiman vai de 11 a 12 han.",
+              "dificuldade": 2,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q346",
+              "tipo": "multipla",
+              "pergunta": "Baiman por ron de não-oya paga:",
+              "opcoes": [
+                "12000",
+                "16000",
+                "24000",
+                "32000"
+              ],
+              "correta": 1,
+              "explicacao": "Baiman é o dobro do Mangan: 16000.",
+              "dificuldade": 2,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q347",
+              "tipo": "multipla",
+              "pergunta": "Sanbaiman por ron de não-oya paga:",
+              "opcoes": [
+                "16000",
+                "18000",
+                "24000",
+                "32000"
+              ],
+              "correta": 2,
+              "explicacao": "Sanbaiman é o triplo do Mangan: 24000.",
+              "dificuldade": 2,
+              "tags": [
+                "limites"
+              ]
+            },
+            {
+              "id": "q348",
+              "tipo": "multipla",
+              "pergunta": "Mangan por tsumo do oya. Quanto paga cada jogador?",
+              "opcoes": [
+                "2000",
+                "3000",
+                "4000",
+                "6000"
+              ],
+              "correta": 2,
+              "explicacao": "Os três pagam 4000 cada: 12000 no total.",
+              "dificuldade": 2,
+              "tags": [
+                "limites",
+                "tsumo"
+              ]
+            },
+            {
+              "id": "q349",
+              "tipo": "vf",
+              "pergunta": "4 han com 40 fu já é Mangan.",
+              "correta": true,
+              "explicacao": "4 han com 40 fu ou mais passa do limite e vira Mangan.",
+              "dificuldade": 2,
+              "tags": [
+                "limites",
+                "fu"
+              ]
+            },
+            {
+              "id": "q350",
+              "tipo": "vf",
+              "pergunta": "3 han com 70 fu já é Mangan.",
+              "correta": true,
+              "explicacao": "3 han com 70 fu passa do limite e vira Mangan.",
+              "dificuldade": 3,
+              "tags": [
+                "limites",
+                "fu"
+              ]
+            },
+            {
+              "id": "q351",
+              "tipo": "multipla",
+              "pergunta": "O que é Kazoe Yakuman?",
+              "opcoes": [
+                "13 han ou mais somando yaku e dora",
+                "Um yakuman de verdade, como Kokushi",
+                "Quatro kans",
+                "Mangan dobrado"
+              ],
+              "correta": 0,
+              "explicacao": "Na maioria das regras, chegar a 13 han somando tudo vale como yakuman.",
+              "dificuldade": 2,
+              "tags": [
+                "limites",
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q352",
+              "tipo": "multipla",
+              "pergunta": "Haneman por tsumo de não-oya. Quanto pagam o oya e os outros?",
+              "opcoes": [
+                "6000 do oya e 3000 dos outros",
+                "4000 do oya e 2000 dos outros",
+                "8000 do oya e 4000 dos outros",
+                "3000 de todos"
+              ],
+              "correta": 0,
+              "explicacao": "O oya paga o dobro: 6000 + 3000 + 3000 = 12000.",
+              "dificuldade": 3,
+              "tags": [
+                "limites",
+                "tsumo"
               ]
             }
           ]
@@ -1789,7 +5312,7 @@
                 "4000"
               ],
               "correta": 1,
-              "explicacao": "Muito comum: Riichi + Dora + Dora.",
+              "explicacao": "Muito comum: Riichi + dora + dora.",
               "dificuldade": 2,
               "tags": [
                 "tabela"
@@ -1815,7 +5338,7 @@
             {
               "id": "q100",
               "tipo": "multipla",
-              "pergunta": "Cada honba soma quanto num Ron?",
+              "pergunta": "Cada honba soma quanto num ron?",
               "opcoes": [
                 "100",
                 "300",
@@ -1823,7 +5346,7 @@
                 "1000"
               ],
               "correta": 1,
-              "explicacao": "300 por honba no Ron. No Tsumo, 100 de cada jogador.",
+              "explicacao": "300 por honba no ron. No tsumo, 100 de cada jogador.",
               "dificuldade": 1,
               "tags": [
                 "honba"
@@ -1856,6 +5379,181 @@
               "tags": [
                 "mesa"
               ]
+            },
+            {
+              "id": "q353",
+              "tipo": "multipla",
+              "pergunta": "2 han 30 fu, ron de não-oya:",
+              "opcoes": [
+                "1500",
+                "2000",
+                "2600",
+                "2900"
+              ],
+              "correta": 1,
+              "explicacao": "Pela tabela, 2 han 30 fu de não-oya vale 2000.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela"
+              ]
+            },
+            {
+              "id": "q354",
+              "tipo": "multipla",
+              "pergunta": "1 han 40 fu, ron de não-oya:",
+              "opcoes": [
+                "1000",
+                "1300",
+                "1600",
+                "2000"
+              ],
+              "correta": 1,
+              "explicacao": "Pela tabela, 1 han 40 fu de não-oya vale 1300.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela"
+              ]
+            },
+            {
+              "id": "q355",
+              "tipo": "multipla",
+              "pergunta": "3 han 40 fu, ron de não-oya:",
+              "opcoes": [
+                "3900",
+                "5200",
+                "6400",
+                "7700"
+              ],
+              "correta": 1,
+              "explicacao": "Pela tabela, 3 han 40 fu de não-oya vale 5200.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela"
+              ]
+            },
+            {
+              "id": "q356",
+              "tipo": "multipla",
+              "pergunta": "Chiitoitsu por ron de não-oya, sem mais nada (2 han 25 fu):",
+              "opcoes": [
+                "1300",
+                "1600",
+                "2000",
+                "3200"
+              ],
+              "correta": 1,
+              "explicacao": "Pela tabela, 2 han 25 fu de não-oya vale 1600.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela",
+                "chiitoitsu"
+              ]
+            },
+            {
+              "id": "q357",
+              "tipo": "multipla",
+              "pergunta": "3 han 30 fu, ron do oya:",
+              "opcoes": [
+                "3900",
+                "5800",
+                "6000",
+                "7700"
+              ],
+              "correta": 1,
+              "explicacao": "O oya recebe uma vez e meia: 3 han 30 fu vale 5800.",
+              "dificuldade": 3,
+              "tags": [
+                "tabela"
+              ]
+            },
+            {
+              "id": "q358",
+              "tipo": "multipla",
+              "pergunta": "2 han 30 fu, tsumo de não-oya. Quanto pagam o oya e os outros?",
+              "opcoes": [
+                "1000 do oya e 500 dos outros",
+                "500 de todos",
+                "2000 do oya e 1000 dos outros",
+                "700 do oya e 400 dos outros"
+              ],
+              "correta": 0,
+              "explicacao": "O oya paga o dobro dos outros: 1000 + 500 + 500 = 2000.",
+              "dificuldade": 3,
+              "tags": [
+                "tabela",
+                "tsumo"
+              ]
+            },
+            {
+              "id": "q359",
+              "tipo": "multipla",
+              "pergunta": "1 han 30 fu, tsumo do oya. Quanto paga cada jogador?",
+              "opcoes": [
+                "300",
+                "500",
+                "700",
+                "1000"
+              ],
+              "correta": 1,
+              "explicacao": "Cada um dos três paga 500: 1500 no total.",
+              "dificuldade": 3,
+              "tags": [
+                "tabela",
+                "tsumo"
+              ]
+            },
+            {
+              "id": "q360",
+              "tipo": "multipla",
+              "pergunta": "Ron de 3900 com 2 honba na mesa. Quanto quem descartou paga?",
+              "opcoes": [
+                "3900",
+                "4100",
+                "4500",
+                "5900"
+              ],
+              "correta": 2,
+              "explicacao": "Cada honba soma 300 no ron: 3900 + 600 = 4500.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela",
+                "honba"
+              ]
+            },
+            {
+              "id": "q361",
+              "tipo": "multipla",
+              "pergunta": "Empate por fim de muro: 2 tenpai e 2 noten. Quanto cada noten paga?",
+              "opcoes": [
+                "750",
+                "1000",
+                "1500",
+                "3000"
+              ],
+              "correta": 2,
+              "explicacao": "Os 3000 do noten bappu se dividem: cada noten paga 1500 e cada tenpai recebe 1500.",
+              "dificuldade": 2,
+              "tags": [
+                "mesa"
+              ]
+            },
+            {
+              "id": "q362",
+              "tipo": "multipla",
+              "pergunta": "Você venceu por ron de 2000 e há 2 varas de Riichi na mesa. Quanto ganha no total?",
+              "opcoes": [
+                "2000",
+                "2600",
+                "3000",
+                "4000"
+              ],
+              "correta": 3,
+              "explicacao": "Cada vara vale 1000 e vai para quem vence: 2000 + 2000 = 4000.",
+              "dificuldade": 2,
+              "tags": [
+                "tabela",
+                "riichi"
+              ]
             }
           ]
         }
@@ -1864,7 +5562,7 @@
     {
       "id": 8,
       "titulo": "Eficiência",
-      "descricao": "Shanten, ukeire e o melhor descarte",
+      "descricao": "Shanten, ukeire, o melhor descarte e a defesa",
       "niveis": [
         {
           "id": "8-1",
@@ -1955,6 +5653,192 @@
               "tags": [
                 "eficiencia",
                 "chiitoitsu"
+              ]
+            },
+            {
+              "id": "q363",
+              "tipo": "multipla",
+              "pergunta": "Uma mão a uma troca do tenpai tem quantos shanten?",
+              "opcoes": [
+                "0",
+                "1",
+                "2",
+                "-1"
+              ],
+              "correta": 1,
+              "explicacao": "A uma troca do tenpai é 1-shanten (iishanten). Em tenpai é 0.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q364",
+              "tipo": "multipla",
+              "pergunta": "Qual é o shanten de uma mão completa?",
+              "opcoes": [
+                "-1",
+                "0",
+                "1",
+                "2"
+              ],
+              "correta": 0,
+              "explicacao": "Tenpai é 0. A mão completa passa do tenpai: -1.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q365",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam [4m][6m], sem nada visível?",
+              "opcoes": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 1,
+              "explicacao": "Kanchan: só o [5m], com 4 cópias.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "ukeire",
+                "kanchan"
+              ]
+            },
+            {
+              "id": "q366",
+              "tipo": "multipla",
+              "pergunta": "Quantas pedras completam [3p][4p][5p][6p], sem nada visível?",
+              "opcoes": [
+                "3",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 2,
+              "explicacao": "Espera [3p] e [6p], e um de cada já está na mão: 3 + 3 = 6.",
+              "dificuldade": 3,
+              "tags": [
+                "eficiencia",
+                "ukeire",
+                "nobetan"
+              ]
+            },
+            {
+              "id": "q367",
+              "tipo": "multipla",
+              "pergunta": "Qual é o shanten desta mão?",
+              "opcoes": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "correta": 2,
+              "explicacao": "Três grupos prontos e quatro honras soltas: falta formar o par e mais um grupo. É 2-shanten.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia"
+              ],
+              "mao": "123m456p789s1z3z5z7z"
+            },
+            {
+              "id": "q368",
+              "tipo": "multipla",
+              "pergunta": "Qual é o shanten desta mão?",
+              "opcoes": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "correta": 1,
+              "explicacao": "Três grupos, o par de [1z] e duas honras soltas: uma troca útil leva ao tenpai. É 1-shanten.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia"
+              ],
+              "mao": "123m456p789s11z3z5z"
+            },
+            {
+              "id": "q369",
+              "tipo": "vf",
+              "pergunta": "Pedras que você já vê, na mão, nos descartes ou no indicador, não contam no ukeire.",
+              "correta": true,
+              "explicacao": "Ukeire conta só as pedras que ainda podem aparecer.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q370",
+              "tipo": "multipla",
+              "pergunta": "Você espera [3s] e [6s] e vê dois [3s] nos descartes. Quantas pedras restam para vencer?",
+              "opcoes": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "correta": 2,
+              "explicacao": "Restam dois [3s] e quatro [6s]: 6 pedras.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "ukeire",
+                "ryanmen"
+              ]
+            },
+            {
+              "id": "q371",
+              "tipo": "multipla",
+              "pergunta": "Qual destes blocos tem mais ukeire?",
+              "opcoes": [
+                "[4m][5m]",
+                "[4m][6m]",
+                "[8m][9m]",
+                "[9m] sozinho"
+              ],
+              "correta": 0,
+              "explicacao": "O ryanmen [4m][5m] aceita [3m] e [6m]: até 8 pedras.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "ukeire"
+              ]
+            },
+            {
+              "id": "q372",
+              "tipo": "vf",
+              "pergunta": "Uma pedra solta do meio, como [5p], se liga com mais pedras que uma terminal, como [1p].",
+              "correta": true,
+              "explicacao": "O [5p] forma bloco com [3p], [4p], [6p] e [7p]. O [1p] só com [2p] e [3p].",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q373",
+              "tipo": "multipla",
+              "pergunta": "A mão está em 1-shanten e você compra uma pedra útil. Para onde ela vai?",
+              "opcoes": [
+                "Tenpai",
+                "2-shanten",
+                "Continua em 1-shanten",
+                "Mão completa"
+              ],
+              "correta": 0,
+              "explicacao": "Pedra útil reduz o shanten em 1: de 1-shanten para tenpai.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "ukeire"
               ]
             }
           ]
@@ -2050,6 +5934,452 @@
                 "yakuhai"
               ],
               "mao": "234m567p2378s99s14z"
+            },
+            {
+              "id": "q138",
+              "tipo": "multipla",
+              "pergunta": "Sua mão tem 6 blocos. Qual deles você desmancha primeiro?",
+              "mao": "345m 24m 55p 46p 778s 12s",
+              "opcoes": [
+                "[1s][2s]",
+                "[2m][4m]",
+                "[7s][7s][8s]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1-2 de Sou. Ele espera na ponta e só o 3 de Sou completa. O 2-4 de Man ainda pode virar dois lados, e o 7-7-8 aceita três pedras diferentes.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q139",
+              "tipo": "multipla",
+              "pergunta": "Você comprou e precisa descartar. Qual pedra sai primeiro?",
+              "mao": "234m 9m 55p 678p 45s 79s 4z",
+              "opcoes": [
+                "[4z]",
+                "[9m]",
+                "[7s]"
+              ],
+              "correta": 0,
+              "explicacao": "O Norte (se ele não for o seu vento nem o da rodada). Sozinho ele só vira par e não vale yaku. O 9 de Man ainda pode virar 7-8-9 e o 7-9 de Sou espera o 8.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q140",
+              "tipo": "multipla",
+              "pergunta": "O 1 e o 4 de Pin estão sozinhos no naipe. Qual sai?",
+              "mao": "14p",
+              "opcoes": [
+                "[1p]",
+                "[4p]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1 de Pin. O 2 e o 3 que ajudariam o 1 encaixam melhor no 4, que ainda aceita o 5 e o 6.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q141",
+              "tipo": "multipla",
+              "pergunta": "Você é o oya, na rodada do Leste. Tem um Leste e um Dragão verde soltos. Qual guarda por mais tempo?",
+              "mao": "1z 6z",
+              "opcoes": [
+                "[1z]",
+                "[6z]"
+              ],
+              "correta": 0,
+              "explicacao": "O Leste. Para o oya na rodada do Leste, ele é o vento do assento e o da rodada: uma trinca dele vale 2 han.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q374",
+              "tipo": "multipla",
+              "pergunta": "Você é Sul na rodada Leste. Entre [2z] e [4z], qual descarta primeiro?",
+              "opcoes": [
+                "[4z]",
+                "[2z]",
+                "Tanto faz",
+                "Nenhum dos dois"
+              ],
+              "correta": 0,
+              "explicacao": "O [2z] é o seu vento e pode virar Yakuhai. O [4z] não vale nada para você.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "yakuhai"
+              ]
+            },
+            {
+              "id": "q375",
+              "tipo": "multipla",
+              "pergunta": "Qual descarte deixa esta mão em tenpai?",
+              "opcoes": [
+                "[3z]",
+                "[6s]",
+                "[1z]",
+                "[4s]"
+              ],
+              "correta": 0,
+              "explicacao": "O [3z] está sozinho e não ajuda em nada. Sem ele, a mão espera o [7s].",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "esperas"
+              ],
+              "mao": "234m567p456s68s11z3z"
+            },
+            {
+              "id": "q376",
+              "tipo": "multipla",
+              "pergunta": "Qual descarte deixa esta mão em tenpai com espera ryanmen?",
+              "opcoes": [
+                "[9s]",
+                "[6s]",
+                "[7s]",
+                "[1z]"
+              ],
+              "correta": 0,
+              "explicacao": "Sem o [9s], o [6s][7s] espera [5s] e [8s].",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "esperas",
+                "ryanmen"
+              ],
+              "mao": "234m567p11z345s67s9s"
+            },
+            {
+              "id": "q377",
+              "tipo": "multipla",
+              "pergunta": "Qual descarte deixa a melhor espera para o Riichi?",
+              "opcoes": [
+                "[6s]",
+                "[3s]",
+                "[4s]",
+                "[5z]"
+              ],
+              "correta": 0,
+              "explicacao": "Sem o [6s], o [3s][4s] espera [2s] e [5s] (ryanmen). Sem o [3s], sobra o kanchan [4s][6s].",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "esperas",
+                "ryanmen"
+              ],
+              "mao": "123m456p789s55z346s"
+            },
+            {
+              "id": "q378",
+              "tipo": "vf",
+              "pergunta": "Na dúvida, guardar pedras de 3 a 7 costuma ser melhor que guardar terminais.",
+              "correta": true,
+              "explicacao": "Pedras do meio formam mais blocos e esperas melhores.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia"
+              ]
+            },
+            {
+              "id": "q379",
+              "tipo": "multipla",
+              "pergunta": "Uma dora está solta na sua mão. O que costuma ser melhor?",
+              "opcoes": [
+                "Guardar um pouco, porque ela soma han",
+                "Descartar sempre primeiro",
+                "Nunca descartar",
+                "Tanto faz"
+              ],
+              "correta": 0,
+              "explicacao": "Dora aumenta o valor da mão. Vale guardar enquanto ela tiver chance de entrar num bloco.",
+              "dificuldade": 2,
+              "tags": [
+                "eficiencia",
+                "dora"
+              ]
+            },
+            {
+              "id": "q380",
+              "tipo": "multipla",
+              "pergunta": "Por que vale guardar um par de [5z]?",
+              "opcoes": [
+                "Pode virar trinca e dar Yakuhai",
+                "Dá dora",
+                "Evita furiten",
+                "Dá Pinfu"
+              ],
+              "correta": 0,
+              "explicacao": "Um pon de Haku já garante um yaku, mesmo com a mão aberta.",
+              "dificuldade": 1,
+              "tags": [
+                "eficiencia",
+                "yakuhai"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8-3",
+          "titulo": "Defesa",
+          "perguntas": [
+            {
+              "id": "q142",
+              "tipo": "multipla",
+              "pergunta": "Alguém declarou Riichi. Sua mão está em 2-shanten e não vale muito. O que fazer?",
+              "opcoes": [
+                "Defender",
+                "Atacar"
+              ],
+              "correta": 0,
+              "explicacao": "Defender. Faltam duas pedras para o tenpai: a chance de chegar lá antes de pagar a mão dele é pequena.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q143",
+              "tipo": "multipla",
+              "pergunta": "Ele descartou só o 8 de Man. O 5 de Man é suji?",
+              "mao": "8m",
+              "opcoes": [
+                "Sim, é suji",
+                "Não, é só meio suji"
+              ],
+              "correta": 1,
+              "explicacao": "Só meio suji. Ele ainda pode ter 3-4 de Man esperando o 2 ou o 5. Para o 5 valer como suji de verdade, o 2 também precisa ter saído.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q144",
+              "tipo": "multipla",
+              "pergunta": "Você quer montar uma armadilha esperando o 7 de Man com 6-8. Qual pedra é a melhor isca para descartar?",
+              "mao": "68m",
+              "opcoes": [
+                "[4m]",
+                "[5m]",
+                "[9m]"
+              ],
+              "correta": 0,
+              "explicacao": "O 4 de Man. O 7 é suji do 4: quem defende com suji acha o 7 seguro e descarta ele para você.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q145",
+              "tipo": "multipla",
+              "pergunta": "Alguém declarou Riichi e as 4 cópias do 3 de Pin estão à vista. Qual destas é a mais segura?",
+              "mao": "3333p",
+              "opcoes": [
+                "[1p]",
+                "[4p]",
+                "[6p]"
+              ],
+              "correta": 0,
+              "explicacao": "O 1 de Pin. Ele só seria esperado por um 2-3, e com os quatro 3 à vista ninguém tem 2-3. O 4 e o 6 ainda podem ser esperados de vários jeitos.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q381",
+              "tipo": "multipla",
+              "pergunta": "O que é genbutsu?",
+              "opcoes": [
+                "Pedra que o jogador em Riichi já descartou",
+                "Pedra do meio do naipe",
+                "A dora",
+                "Pedra que ninguém descartou"
+              ],
+              "correta": 0,
+              "explicacao": "Genbutsu é a pedra que já está nos descartes dele: é segura contra ele.",
+              "dificuldade": 1,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q382",
+              "tipo": "vf",
+              "pergunta": "Uma pedra que o jogador em Riichi já descartou é 100% segura contra ele.",
+              "correta": true,
+              "explicacao": "Ele não pode fazer ron numa pedra que descartou (furiten).",
+              "dificuldade": 1,
+              "tags": [
+                "defesa",
+                "furiten"
+              ]
+            },
+            {
+              "id": "q383",
+              "tipo": "multipla",
+              "pergunta": "O jogador em Riichi descartou o [4m]. Quais pedras são suji?",
+              "opcoes": [
+                "[1m] e [7m]",
+                "[3m] e [5m]",
+                "[2m] e [8m]",
+                "Só o [4m]"
+              ],
+              "correta": 0,
+              "explicacao": "Um ryanmen que espera [1m] ou [7m] também esperaria o [4m], e ele estaria em furiten.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q384",
+              "tipo": "vf",
+              "pergunta": "Suji é seguro contra qualquer espera.",
+              "correta": false,
+              "explicacao": "Suji só protege do ryanmen. Kanchan, penchan, shanpon e tanki ainda podem dar ron.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q385",
+              "tipo": "multipla",
+              "pergunta": "O que é betaori?",
+              "opcoes": [
+                "Desistir de vencer e só descartar pedras seguras",
+                "Atacar com tudo",
+                "Declarar Riichi de volta",
+                "Chamar pon para pular a vez"
+              ],
+              "correta": 0,
+              "explicacao": "Betaori é a defesa total: a mão vira só fonte de pedras seguras.",
+              "dificuldade": 1,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q386",
+              "tipo": "multipla",
+              "pergunta": "Contra um Riichi, qual destas costuma ser a mais perigosa?",
+              "opcoes": [
+                "[5p], sem informação",
+                "Uma pedra que ele já descartou",
+                "[1z] com três cópias à vista",
+                "Uma honra que ele já descartou"
+              ],
+              "correta": 0,
+              "explicacao": "Pedras do meio entram em muitas esperas. As outras são seguras ou quase.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q387",
+              "tipo": "multipla",
+              "pergunta": "Você vai descartar um [7z], e duas cópias já estão à vista. Com qual espera o jogador em Riichi ainda pode fazer ron nele?",
+              "opcoes": [
+                "Tanki",
+                "Shanpon",
+                "Ryanmen",
+                "Kanchan"
+              ],
+              "correta": 0,
+              "explicacao": "Honra não forma ryanmen nem kanchan. Para shanpon ele precisaria do par, e o [7z] da sua mão seria a quinta cópia. Sobra o tanki.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q388",
+              "tipo": "vf",
+              "pergunta": "Contra Riichi, honras costumam ser mais seguras que pedras do meio.",
+              "correta": true,
+              "explicacao": "Honras só dão ron em shanpon ou tanki. Pedras do meio entram em muitas esperas.",
+              "dificuldade": 1,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q389",
+              "tipo": "multipla",
+              "pergunta": "Por que o genbutsu é seguro?",
+              "opcoes": [
+                "Por furiten: ele não pode fazer ron numa pedra que descartou",
+                "Porque já saiu do jogo",
+                "Porque é dora",
+                "Porque é honra"
+              ],
+              "correta": 0,
+              "explicacao": "Se a pedra vencesse a mão dele, ele estaria em furiten e não poderia fazer ron.",
+              "dificuldade": 2,
+              "tags": [
+                "defesa",
+                "furiten"
+              ]
+            },
+            {
+              "id": "q390",
+              "tipo": "multipla",
+              "pergunta": "Ele descartou o [5s]. Quais pedras ficam mais seguras pelo suji?",
+              "opcoes": [
+                "[2s] e [8s]",
+                "[4s] e [6s]",
+                "[1s] e [9s]",
+                "[3s] e [7s]"
+              ],
+              "correta": 0,
+              "explicacao": "O [5s] é suji do [2s] e do [8s]: os ryanmen [3s][4s] e [6s][7s] esperariam o [5s].",
+              "dificuldade": 2,
+              "tags": [
+                "defesa"
+              ]
+            },
+            {
+              "id": "q391",
+              "tipo": "vf",
+              "pergunta": "Uma pedra que outro jogador descartou depois do Riichi, e na qual ele não fez ron, continua segura contra ele.",
+              "correta": true,
+              "explicacao": "Em Riichi, deixar passar a pedra vencedora deixa o jogador em furiten até o fim da mão.",
+              "dificuldade": 3,
+              "tags": [
+                "defesa",
+                "furiten",
+                "riichi"
+              ]
+            },
+            {
+              "id": "q392",
+              "tipo": "multipla",
+              "pergunta": "O que é kabe?",
+              "opcoes": [
+                "Ver as 4 cópias de uma pedra, o que deixa certas esperas impossíveis",
+                "O muro morto",
+                "A dora",
+                "Uma espera tanki"
+              ],
+              "correta": 0,
+              "explicacao": "Com as 4 cópias de [3p] à vista, ninguém pode esperar com [1p][2p] ou [4p][5p] usando o [3p].",
+              "dificuldade": 3,
+              "tags": [
+                "defesa"
+              ]
             }
           ]
         }
@@ -2087,12 +6417,12 @@
               "pergunta": "O que é Suuankou?",
               "opcoes": [
                 "Quatro trincas fechadas",
-                "Quatro Kans",
+                "Quatro kans",
                 "Quatro ventos",
                 "Quatro pares"
               ],
               "correta": 0,
-              "explicacao": "Se a última trinca vier por Ron, ela conta como aberta e a mão vira Sanankou + Toitoi.",
+              "explicacao": "Se a última trinca vier por ron, ela conta como aberta e a mão vira Sanankou + Toitoi.",
               "dificuldade": 2,
               "tags": [
                 "yakuman"
@@ -2109,7 +6439,7 @@
                 "Só verdes"
               ],
               "correta": 0,
-              "explicacao": "Haku, Hatsu e Chun em trinca ou Kan.",
+              "explicacao": "Haku, Hatsu e Chun em trinca ou kan.",
               "dificuldade": 1,
               "tags": [
                 "yakuman",
@@ -2202,6 +6532,134 @@
               "tags": [
                 "yakuman"
               ]
+            },
+            {
+              "id": "q393",
+              "tipo": "multipla",
+              "pergunta": "O que é Shousuushii?",
+              "opcoes": [
+                "Três trincas de vento e o par do quarto",
+                "Quatro trincas de vento",
+                "Três trincas de dragão",
+                "Só ventos"
+              ],
+              "correta": 0,
+              "explicacao": "Shousuushii são três trincas de vento e o par do quarto. Com as quatro trincas é Daisuushii.",
+              "dificuldade": 2,
+              "tags": [
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q394",
+              "tipo": "multipla",
+              "pergunta": "O que é Daisuushii?",
+              "opcoes": [
+                "Trincas dos quatro ventos",
+                "Três trincas de vento e um par",
+                "Trincas dos três dragões",
+                "Quatro kans"
+              ],
+              "correta": 0,
+              "explicacao": "Daisuushii são as trincas (ou kans) dos quatro ventos.",
+              "dificuldade": 2,
+              "tags": [
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q395",
+              "tipo": "multipla",
+              "pergunta": "O que é Chuuren Poutou?",
+              "opcoes": [
+                "1112345678999 de um naipe e mais uma do mesmo naipe",
+                "Só honras",
+                "Quatro kans",
+                "Sete pares de um naipe"
+              ],
+              "correta": 0,
+              "explicacao": "É a mão fechada de um naipe só com 1112345678999 e mais uma pedra desse naipe.",
+              "dificuldade": 3,
+              "tags": [
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q396",
+              "tipo": "multipla",
+              "pergunta": "O que é Suukantsu?",
+              "opcoes": [
+                "Quatro kans",
+                "Quatro trincas fechadas",
+                "Três kans",
+                "Quatro ventos"
+              ],
+              "correta": 0,
+              "explicacao": "Suukantsu é a mão com quatro kans. Três kans é Sankantsu, que vale 2 han.",
+              "dificuldade": 2,
+              "tags": [
+                "yakuman",
+                "kan"
+              ]
+            },
+            {
+              "id": "q397",
+              "tipo": "multipla",
+              "pergunta": "O que é Chiihou?",
+              "opcoes": [
+                "Quem não é oya vence por tsumo na primeira compra, sem chamadas antes",
+                "O oya vence com as 14 pedras iniciais",
+                "Ron no primeiro descarte",
+                "Vencer com quatro kans"
+              ],
+              "correta": 0,
+              "explicacao": "Chiihou é o tsumo na primeira compra de quem não é oya. O do oya, com as 14 iniciais, é Tenhou.",
+              "dificuldade": 3,
+              "tags": [
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q398",
+              "tipo": "vf",
+              "pergunta": "Kokushi Musou é sempre fechado.",
+              "correta": true,
+              "explicacao": "Não há como chamar pedras para Kokushi: ele é sempre fechado.",
+              "dificuldade": 1,
+              "tags": [
+                "yakuman"
+              ]
+            },
+            {
+              "id": "q399",
+              "tipo": "vf",
+              "pergunta": "Suuankou pode ser feito com pon.",
+              "correta": false,
+              "explicacao": "Suuankou são quatro trincas fechadas. Um pon já tira o yakuman.",
+              "dificuldade": 2,
+              "tags": [
+                "yakuman",
+                "chamadas"
+              ]
+            },
+            {
+              "id": "q400",
+              "tipo": "multipla",
+              "pergunta": "Qual yakuman esta mão tem?",
+              "opcoes": [
+                "Daisangen",
+                "Shousangen",
+                "Tsuuiisou",
+                "Suuankou"
+              ],
+              "correta": 0,
+              "explicacao": "Trincas de Haku, Hatsu e Chun: Daisangen.",
+              "dificuldade": 1,
+              "tags": [
+                "yakuman",
+                "yakuhai"
+              ],
+              "mao": "555z666z777z234m11p"
             }
           ]
         }
