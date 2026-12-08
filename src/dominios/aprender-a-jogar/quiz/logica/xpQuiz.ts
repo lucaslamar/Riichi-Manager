@@ -29,5 +29,8 @@ export const eventosDasEstrelas = (nivel: string, estrelas: Estrelas): EventoXp[
     xp: FONTES_XP.quizEstrela.xp * (indice + 1),
   }))
 
+/** Erro corrigido no Revisar erros: 5 XP, uma vez por pergunta. */
+export const eventoDoRevisar = (pergunta: PerguntaQuiz): EventoXp => ({ fonte: FONTES_XP.quizRevisar, chave: pergunta.id })
+
 /** Teste Geral passado: 100 XP, uma vez por capítulo. */
 export const eventoDoTeste = (capitulo: number): EventoXp => ({ fonte: FONTES_XP.quizTesteGeral, chave: String(capitulo) })

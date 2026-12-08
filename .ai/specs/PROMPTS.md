@@ -88,7 +88,7 @@ Spec: quiz.md → Goal 4. Sequential unlock at ≥ 70%, "Teste Geral" per chapte
 Commit: "feat: adiciona desbloqueio por nivel e teste geral".
 ```
 
-## 10 · Revisar erros + correção 门清限定
+## ✅ 10 · Revisar erros + correção 门清限定
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-revisar-erros.
 Spec: quiz.md → Goals 5, 6, 7. "Revisar erros" mode (reuse existing "questões para revisar"), fix 门清限定 → 門前限定 on the Riichi card, "Ver no Guia" links.

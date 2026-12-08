@@ -236,3 +236,22 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ─── Revisar erros e Ver no Guia ─────────────────────────────────────────── */
+
+.quiz-revisar {
+  margin-top: 8px;
+}
+
+.quiz-ver-guia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primario);
+  font-weight: 700;
+  cursor: pointer;
+}

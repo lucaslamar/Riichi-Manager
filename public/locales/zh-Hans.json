@@ -4803,7 +4803,9 @@
       "levelPassed": "本关通过！",
       "levelFailed": "答对 70% 即可通过本关。",
       "testPassed": "综合测试通过！",
-      "testFailed": "答对 70% 即可通过综合测试。"
+      "testFailed": "答对 70% 即可通过综合测试。",
+      "reviewPassed": "错题全部答对了！",
+      "reviewFailed": "答对的题已移出列表。"
     },
     "xpCap": "今天重复题目的 50 XP 已经拿满了。",
     "stars": "{{n}} / 3 颗星",
@@ -4820,6 +4822,12 @@
       "title": "重置测验进度？",
       "help": "关卡会重新锁定，星星会清空。已获得的 XP 保留。",
       "confirm": "重置"
+    },
+    "seeInGuide": "在指南中查看",
+    "review": {
+      "title": "复习错题",
+      "count": "{{n}} 道题待复习",
+      "empty": "答错的题会出现在这里"
     }
   }
 }

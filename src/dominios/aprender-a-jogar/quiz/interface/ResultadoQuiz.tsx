@@ -6,7 +6,8 @@ import { porcentagem, type FimDaRodada, type RespostaQuiz } from '../logica/roda
 import { EstrelasQuiz } from './EstrelasQuiz'
 
 /**
- * Fim da rodada: acertos e porcentagem, as estrelas do nível, se passou (70%)
+ * Fim da rodada: acertos e porcentagem, as estrelas do nível, se passou (70%,
+ * ou todas certas no Revisar erros)
  * e o XP do fim, uma linha por pergunta (com ícone além da cor), voltar à
  * lista e fazer de novo.
  */
@@ -29,7 +30,9 @@ export function ResultadoQuiz({
     tituloRef.current?.focus()
   }, [])
   const acertos = respostas.filter((resposta) => resposta.certa).length
-  const situacao = `quiz.result.${fim.tipo === 'teste' ? 'test' : 'level'}${fim.passou ? 'Passed' : 'Failed'}`
+  const situacao = `quiz.result.${{ nivel: 'level', teste: 'test', revisar: 'review' }[fim.tipo]}${fim.passou ? 'Passed' : 'Failed'}`
+  // Revisar erros sem erro sobrando não tem o que fazer de novo.
+  const podeRepetir = !(fim.tipo === 'revisar' && fim.passou)
 
   return (
     <section className="quiz-resultado" aria-labelledby="quiz-resultado-titulo">
@@ -61,9 +64,11 @@ export function ResultadoQuiz({
         <button type="button" className="treino-botao-principal" onClick={aoVoltar}>
           {t('quiz.result.back')}
         </button>
-        <button type="button" className="quiz-botao-secundario" onClick={aoFazerDeNovo}>
-          <i className="fas fa-rotate-right" aria-hidden="true" /> {t('quiz.result.again')}
-        </button>
+        {podeRepetir && (
+          <button type="button" className="quiz-botao-secundario" onClick={aoFazerDeNovo}>
+            <i className="fas fa-rotate-right" aria-hidden="true" /> {t('quiz.result.again')}
+          </button>
+        )}
       </div>
     </section>
   )

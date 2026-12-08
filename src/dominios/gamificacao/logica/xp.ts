@@ -25,6 +25,7 @@ export const FONTES_XP = {
   quizEstrela: { id: 'quiz-estrela', xp: 10 },
   /** Quiz: Teste Geral do capítulo passado (70%), uma vez por capítulo. */
   quizTesteGeral: { id: 'quiz-teste-geral', xp: 100 },
+  quizRevisar: { id: 'quiz-revisar', xp: 5 },
   /** Acerto no Treino: `xp: 2 × dificuldade`, até 150 por dia somando todos os modos. */
   treinoAcerto: { id: 'treino-acerto', xp: 2, limiteDiario: 150 },
   /** Treino: a cada 10 acertos seguidos. */

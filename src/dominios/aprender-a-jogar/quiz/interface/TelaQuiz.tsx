@@ -4,12 +4,13 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
 import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
-import type { BancoQuiz, CapituloQuiz, NivelQuiz } from '../logica/banco'
+import { embaralhar, type BancoQuiz, type CapituloQuiz, type NivelQuiz } from '../logica/banco'
 import {
   estrelasDa,
   nivelAberto,
   passou,
   perguntasDoTeste,
+  perguntasParaRevisar,
   registrarNivel,
   registrarTeste,
   testeAberto,
@@ -18,7 +19,7 @@ import {
 import { porcentagem } from '../logica/rodada'
 import { eventoDoTeste, eventosDasEstrelas } from '../logica/xpQuiz'
 import { carregarBancoQuiz } from '../persistencia/carregarBanco'
-import { atualizarProgressoQuiz, zerarProgressoQuiz } from '../persistencia/progressoQuizLocal'
+import { atualizarProgressoQuiz, lerProgressoQuiz, zerarProgressoQuiz } from '../persistencia/progressoQuizLocal'
 import { EstrelasQuiz } from './EstrelasQuiz'
 import { SessaoQuiz, type Rodada } from './SessaoQuiz'
 import { useProgressoQuiz } from './useProgressoQuiz'
@@ -59,6 +60,19 @@ function rodadaDoTeste(capitulo: CapituloQuiz, titulo: string): Rodada {
       const xp = aprovado ? ganharXp([eventoDoTeste(capitulo.id)]) : 0
       return { tipo: 'teste', passou: aprovado, xp }
     },
+  }
+}
+
+/**
+ * Revisar erros: as perguntas erradas dos capítulos abertos, em ordem sorteada.
+ * Cada acerto tira a pergunta da lista e vale os 5 XP do erro corrigido.
+ */
+function rodadaDeRevisar(banco: BancoQuiz, titulo: string): Rodada {
+  return {
+    titulo,
+    revisar: true,
+    sortear: () => embaralhar(perguntasParaRevisar(banco, lerProgressoQuiz())),
+    terminar: (respostas) => ({ tipo: 'revisar', passou: respostas.every((resposta) => resposta.certa), xp: 0 }),
   }
 }
 
@@ -148,10 +162,28 @@ function Capitulo({
   )
 }
 
+/** Entrada do Revisar erros no topo da lista, apagada quando não há erro. */
+function BotaoRevisar({ erros, aoAbrir }: { erros: number; aoAbrir: () => void }) {
+  const { t, numero } = useI18n()
+  return (
+    <button type="button" className="quiz-nivel quiz-revisar" disabled={erros === 0} onClick={aoAbrir}>
+      <span className="quiz-nivel__id">
+        <i className="fas fa-rotate" aria-hidden="true" />
+      </span>
+      <span className="quiz-nivel__titulo">
+        <strong>{t('quiz.review.title')}</strong>
+        <span>{erros === 0 ? t('quiz.review.empty') : t('quiz.review.count', { n: numero(erros) })}</span>
+      </span>
+      <i className="fas fa-chevron-right quiz-nivel__seta" aria-hidden="true" />
+    </button>
+  )
+}
+
 /**
  * Tela do Quiz, aberta pelo cartão do Aprender: os capítulos com os seus
  * níveis (abertos em sequência, com 70% no anterior) e o Teste Geral de cada
- * capítulo. Tocar num nível começa a rodada no lugar da lista.
+ * capítulo, com o Revisar erros no topo. Tocar num nível começa a rodada no
+ * lugar da lista.
  */
 export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
   const { t } = useI18n()
@@ -191,6 +223,10 @@ export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
       )}
       {carga.estado === 'pronto' && (
         <>
+          <BotaoRevisar
+            erros={perguntasParaRevisar(carga.banco, progresso).length}
+            aoAbrir={() => setRodada(rodadaDeRevisar(carga.banco, t('quiz.review.title')))}
+          />
           {carga.banco.capitulos.map((capitulo) => (
             <Capitulo
               key={capitulo.id}

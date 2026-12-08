@@ -7,10 +7,12 @@ import { ModalEtapa } from '@/dominios/centro-treinamento/interface/ModalEtapa'
 import { lerPerfil } from '@/dominios/perfil/persistencia/perfilLocal'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import { opcoesNaTela, type PerguntaQuiz } from '../logica/banco'
-import { contarResposta } from '../logica/progresso'
+import { lugarNoGuia } from '../logica/guia'
+import { registrarResposta } from '../logica/progresso'
 import type { FimDaRodada, RespostaQuiz } from '../logica/rodada'
-import { eventoDaResposta, jaAcertou, novoIdRodada } from '../logica/xpQuiz'
+import { eventoDaResposta, eventoDoRevisar, jaAcertou, novoIdRodada } from '../logica/xpQuiz'
 import { atualizarProgressoQuiz } from '../persistencia/progressoQuizLocal'
+import { ModalGuiaQuiz } from './ModalGuiaQuiz'
 import { ResultadoQuiz } from './ResultadoQuiz'
 import '@/dominios/centro-treinamento/interface/treino.css'
 import './quiz.css'
@@ -29,6 +31,8 @@ function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; ro
 /** O que abrir: um nível ou um Teste Geral. A tela de cima sorteia as perguntas e diz o que o fim vale. */
 export interface Rodada {
   titulo: string
+  /** Revisar erros: acertar dá também os 5 XP do erro corrigido. */
+  revisar?: boolean
   sortear: () => PerguntaQuiz[]
   /** Fim da rodada: grava o progresso, dá o XP do fim e diz o que mostrar no resultado. */
   terminar: (respostas: RespostaQuiz[]) => FimDaRodada
@@ -54,6 +58,7 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
   const [respostas, setRespostas] = useState<RespostaQuiz[]>([])
   const [resposta, setResposta] = useState<Resposta | null>(null)
   const [fim, setFim] = useState<FimDaRodada | null>(null)
+  const [guiaAberto, setGuiaAberto] = useState(false)
   const pergunta = perguntas[indice]
 
   const opcoes = useMemo(
@@ -78,8 +83,9 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
     if (resposta) return
     const certa = opcoes[escolhida].certa
     const repetida = jaAcertou(lerPerfil()?.eventosXp ?? [], pergunta)
-    const xp = certa ? ganharXp([eventoDaResposta(pergunta, repetida, idRodada)]) : 0
-    atualizarProgressoQuiz((atual) => contarResposta(atual, certa))
+    const eventos = [eventoDaResposta(pergunta, repetida, idRodada), ...(rodada.revisar ? [eventoDoRevisar(pergunta)] : [])]
+    const xp = certa ? ganharXp(eventos) : 0
+    atualizarProgressoQuiz((atual) => registrarResposta(atual, { id: pergunta.id, certa }))
     setResposta({ escolhida, xp, semXpDoDia: certa && repetida && xp === 0 })
     setRespostas([...respostas, { id: pergunta.id, certa }])
   }
@@ -91,11 +97,13 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
     }
     setIndice(indice + 1)
     setResposta(null)
+    setGuiaAberto(false)
   }
 
   const acertos = respostas.filter((item) => item.certa).length
   const acertou = resposta !== null && opcoes[resposta.escolhida].certa
   const certa = opcoes.find((opcao) => opcao.certa)
+  const lugar = lugarNoGuia(pergunta)
 
   return (
     <section className="ptd-inicio treino quiz">
@@ -175,8 +183,14 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
               <p className="quiz-explicacao">
                 <TextoComPedras texto={pergunta.explicacao} />
               </p>
+              {lugar && (
+                <button type="button" className="quiz-ver-guia" aria-haspopup="dialog" onClick={() => setGuiaAberto(true)}>
+                  <i className="fas fa-book-open" aria-hidden="true" /> {t('quiz.seeInGuide')}
+                </button>
+              )}
             </ModalEtapa>
           )}
+          {guiaAberto && lugar && <ModalGuiaQuiz lugar={lugar} aoFechar={() => setGuiaAberto(false)} />}
         </>
       )}
     </section>

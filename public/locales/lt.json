@@ -4953,7 +4953,9 @@
       "levelPassed": "Lygis įveiktas!",
       "levelFailed": "Atsakyk teisingai į 70 % ir įveiksi lygį.",
       "testPassed": "Bendrasis testas įveiktas!",
-      "testFailed": "Atsakyk teisingai į 70 % ir įveiksi bendrąjį testą."
+      "testFailed": "Atsakyk teisingai į 70 % ir įveiksi bendrąjį testą.",
+      "reviewPassed": "Ištaisei visas klaidas!",
+      "reviewFailed": "Teisingai atsakyti klausimai iškrito iš sąrašo."
     },
     "xpCap": "Šiandienos 50 XP už pakartotinius klausimus jau gavai.",
     "stars": "{{n}} iš 3 žvaigždžių",
@@ -4970,6 +4972,12 @@
       "title": "Atstatyti Quiz pažangą?",
       "help": "Lygiai vėl užrakinami, žvaigždės ištrinamos. Gauta XP lieka.",
       "confirm": "Atstatyti"
+    },
+    "seeInGuide": "Žiūrėti vadove",
+    "review": {
+      "title": "Kartoti klaidas",
+      "count": "Klausimų kartoti: {{n}}",
+      "empty": "Čia atsiras klausimai, į kuriuos atsakysi neteisingai"
     }
   }
 }

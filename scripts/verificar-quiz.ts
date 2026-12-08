@@ -1,11 +1,13 @@
 /**
  * Testes do Quiz: o banco (`public/quiz/pt-BR/quiz-riichi.json`), a lógica
- * das rodadas, a progressão (níveis, estrelas e Teste Geral), o XP e o salvo.
+ * das rodadas, a progressão (níveis, estrelas e Teste Geral), o XP, o salvo,
+ * o Revisar erros, o Ver no Guia e o rótulo menzen.
  *
  * Uso: npm run test:quiz
  */
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { dividirTextoComPedras, parseMao } from '../src/compartilhado/mahjong/notacao'
 import {
   interpretarBanco,
@@ -18,21 +20,23 @@ import {
 } from '../src/dominios/aprender-a-jogar/quiz/logica/banco'
 import {
   capituloAberto,
-  contarResposta,
   estrelasDa,
   interpretarProgressoQuiz,
   nivelAberto,
   perguntasDoTeste,
+  perguntasParaRevisar,
   PERGUNTAS_TESTE_GERAL,
   PROGRESSO_VAZIO,
   registrarNivel,
+  registrarResposta,
   registrarTeste,
   resumoDoQuiz,
   testeAberto,
   type ProgressoQuiz,
 } from '../src/dominios/aprender-a-jogar/quiz/logica/progresso'
 import { porcentagem, type RespostaQuiz } from '../src/dominios/aprender-a-jogar/quiz/logica/rodada'
-import { eventoDaResposta, eventoDoTeste, eventosDasEstrelas, jaAcertou } from '../src/dominios/aprender-a-jogar/quiz/logica/xpQuiz'
+import { lugarNoGuia } from '../src/dominios/aprender-a-jogar/quiz/logica/guia'
+import { eventoDaResposta, eventoDoRevisar, eventoDoTeste, eventosDasEstrelas, jaAcertou } from '../src/dominios/aprender-a-jogar/quiz/logica/xpQuiz'
 import {
   atualizarProgressoQuiz,
   CHAVE_ANTES_DE_ZERAR_QUIZ,
@@ -43,6 +47,7 @@ import {
   reiniciarMemoriaQuiz,
   zerarProgressoQuiz,
 } from '../src/dominios/aprender-a-jogar/quiz/persistencia/progressoQuizLocal'
+import { buscarTermoGlossario } from '../src/dominios/calculadora-mao/logica/glossario'
 import { FONTES_XP, idDoEvento } from '../src/dominios/gamificacao/logica/xp'
 import { criarPerfil } from '../src/dominios/perfil/logica/perfil'
 import { montarProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
@@ -252,7 +257,7 @@ caso('Teste Geral: passou uma vez, fica passado', () => {
 caso('progressão: resumo do Perfil (taxa de acerto, níveis e estrelas)', () => {
   assert.equal(resumoDoQuiz(banco, PROGRESSO_VAZIO).taxaDeAcerto, null)
   let progresso = comNivel(PROGRESSO_VAZIO, niveis[0], 9, 10)
-  progresso = contarResposta(contarResposta(contarResposta(progresso, true), true), false)
+  for (const [id, certa] of [['a', true], ['b', true], ['c', false]] as const) progresso = registrarResposta(progresso, { id, certa })
   assert.deepEqual(resumoDoQuiz(banco, progresso), {
     niveisConcluidos: 1,
     niveis: niveis.length,
@@ -267,7 +272,7 @@ caso('progressão: leitura tolerante do salvo', () => {
   assert.equal(interpretarProgressoQuiz({ versao: 2 }), null)
   assert.deepEqual(
     interpretarProgressoQuiz({ versao: 1, niveis: { '1-1': { melhor: 150 }, x: 3 }, respondidas: 4, acertos: 9 }),
-    { versao: 1, niveis: { '1-1': { melhor: 100, estrelas: 3 } }, testes: {}, respondidas: 4, acertos: 4 },
+    { versao: 1, niveis: { '1-1': { melhor: 100, estrelas: 3 } }, testes: {}, respondidas: 4, acertos: 4, erros: [] },
   )
 })
 
@@ -313,7 +318,7 @@ caso('salvo: valor ilegível vai para a cópia antes da primeira gravação', ()
   const dados = aparelho({ [CHAVE_PROGRESSO_QUIZ]: '{quebrado' })
   assert.deepEqual(lerProgressoQuiz(), PROGRESSO_VAZIO)
   assert.equal(dados.get(CHAVE_PROGRESSO_QUIZ), '{quebrado')
-  atualizarProgressoQuiz((progresso) => contarResposta(progresso, true))
+  atualizarProgressoQuiz((progresso) => registrarResposta(progresso, { id: 'q001', certa: true }))
   assert.equal(dados.get(CHAVE_COPIA_QUIZ), '{quebrado')
   assert.equal(lerProgressoQuiz().acertos, 1)
 })
@@ -338,6 +343,72 @@ caso('arquivo de progresso: leva o Quiz e ignora um Quiz quebrado', () => {
   const quebrado = validarProgresso(JSON.stringify({ ...arquivo, quiz: 'x' }))
   assert.ok(quebrado.ok)
   assert.equal(quebrado.progresso.quiz, undefined)
+})
+
+// ─── Revisar erros, Ver no Guia e rótulo menzen (passo 10) ───────────────────
+
+caso('Revisar erros: a errada entra na lista, sai quando é acertada (em qualquer rodada)', () => {
+  let progresso = registrarResposta(PROGRESSO_VAZIO, { id: 'q001', certa: false })
+  progresso = registrarResposta(progresso, { id: 'q002', certa: false })
+  progresso = registrarResposta(progresso, { id: 'q001', certa: false })
+  assert.deepEqual(progresso.erros, ['q002', 'q001'])
+  progresso = registrarResposta(progresso, { id: 'q002', certa: true })
+  assert.deepEqual(progresso.erros, ['q001'])
+  assert.equal(progresso.respondidas, 4)
+  assert.equal(progresso.acertos, 1)
+})
+
+caso('Revisar erros: só perguntas dos capítulos abertos, e id que saiu do banco fica de fora', () => {
+  const doCapitulo2 = banco.capitulos[1].niveis[0].perguntas[0].id
+  const progresso = { ...PROGRESSO_VAZIO, erros: ['q001', doCapitulo2, 'sumiu'] }
+  assert.deepEqual(perguntasParaRevisar(banco, progresso).map((pergunta) => pergunta.id), ['q001'])
+  let aberto = progresso
+  for (const nivel of banco.capitulos[0].niveis) aberto = comNivel(aberto, nivel, 7, 10)
+  assert.deepEqual(perguntasParaRevisar(banco, aberto).map((pergunta) => pergunta.id), ['q001', doCapitulo2])
+})
+
+caso('Revisar erros: progresso antigo sem erros e erros repetidos ou inválidos', () => {
+  assert.deepEqual(interpretarProgressoQuiz({ versao: 1 })?.erros, [])
+  assert.deepEqual(interpretarProgressoQuiz({ versao: 1, erros: ['a', 3, 'a', 'b'] })?.erros, ['a', 'b'])
+})
+
+caso('XP: erro corrigido no Revisar vale 5, uma vez por pergunta', () => {
+  const pergunta = todasAsPerguntas(banco)[0]
+  assert.equal(idDoEvento(eventoDoRevisar(pergunta)), `quiz-revisar:${pergunta.id}`)
+  assert.equal(FONTES_XP.quizRevisar.xp, 5)
+})
+
+caso('Ver no Guia: furiten, a forma de espera, eficiência e esperas em geral', () => {
+  const com = (tags: string[]) => lugarNoGuia({ ...todasAsPerguntas(banco)[0], tags })
+  assert.deepEqual(com(['esperas', 'furiten']), { termo: 'furiten', destacar: true })
+  assert.deepEqual(com(['esperas', 'kanchan']), { termo: 'kanchan', destacar: true })
+  assert.deepEqual(com(['eficiencia', 'ukeire']), { termo: 'ukeire', destacar: true })
+  assert.deepEqual(com(['eficiencia']), { termo: 'eficiencia', destacar: true })
+  assert.deepEqual(com(['esperas']), { termo: 'ryanmen', destacar: false })
+  assert.equal(com(['yaku', 'pinfu']), null)
+})
+
+caso('Ver no Guia: todo termo aberto existe no Guia de bolso, no bloco certo', () => {
+  for (const pergunta of todasAsPerguntas(banco)) {
+    const lugar = lugarNoGuia(pergunta)
+    if (!lugar) continue
+    const encontrado = buscarTermoGlossario(lugar.termo, 'pt-BR')
+    assert.ok(encontrado?.item, `${pergunta.id}: ${lugar.termo}`)
+    assert.equal(encontrado.secao.id, lugar.termo === 'furiten' ? 'vitoria' : 'esperas', pergunta.id)
+  }
+  const comGuia = todasAsPerguntas(banco).filter((pergunta) => lugarNoGuia(pergunta))
+  assert.ok(comGuia.length >= 30, `só ${comGuia.length} perguntas com Ver no Guia`)
+})
+
+caso('rótulo menzen: nenhum texto do app usa 门清限定 (o selo do Riichi é "só fechada")', () => {
+  const pastas = ['public/locales', 'public/quiz', 'src/dominios/aprender-a-jogar/conteudo', 'src/dominios/calculadora-mao']
+  const arquivos = (pasta: string): string[] =>
+    readdirSync(pasta, { withFileTypes: true }).flatMap((entrada) =>
+      entrada.isDirectory() ? arquivos(join(pasta, entrada.name)) : [join(pasta, entrada.name)],
+    )
+  for (const arquivo of pastas.flatMap(arquivos)) {
+    assert.ok(!readFileSync(arquivo, 'utf8').includes('门清限定'), arquivo)
+  }
 })
 
 let falhas = 0

@@ -4872,7 +4872,9 @@
       "levelPassed": "¡Aprobaste el nivel!",
       "levelFailed": "Acierta el 70% para aprobar el nivel.",
       "testPassed": "¡Aprobaste la prueba general!",
-      "testFailed": "Acierta el 70% para aprobar la prueba general."
+      "testFailed": "Acierta el 70% para aprobar la prueba general.",
+      "reviewPassed": "¡Corregiste todos los errores!",
+      "reviewFailed": "Las que acertaste salieron de la lista."
     },
     "xpCap": "Ya ganaste los 50 XP del día con preguntas repetidas.",
     "stars": "{{n}} de 3 estrellas",
@@ -4889,6 +4891,12 @@
       "title": "¿Reiniciar el progreso del Quiz?",
       "help": "Los niveles vuelven a bloquearse y las estrellas se borran. El XP que ganaste se mantiene.",
       "confirm": "Reiniciar"
+    },
+    "seeInGuide": "Ver en la Guía",
+    "review": {
+      "title": "Repasar errores",
+      "count": "{{n}} preguntas para repasar",
+      "empty": "Las preguntas que falles aparecen aquí"
     }
   }
 }

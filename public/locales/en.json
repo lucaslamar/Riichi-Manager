@@ -4849,7 +4849,9 @@
       "levelPassed": "You passed the level!",
       "levelFailed": "Get 70% to pass the level.",
       "testPassed": "You passed the final test!",
-      "testFailed": "Get 70% to pass the final test."
+      "testFailed": "Get 70% to pass the final test.",
+      "reviewPassed": "You fixed every mistake!",
+      "reviewFailed": "The ones you got right left the list."
     },
     "xpCap": "You already earned today's 50 XP from repeated questions.",
     "stars": "{{n}} of 3 stars",
@@ -4866,6 +4868,12 @@
       "title": "Reset Quiz progress?",
       "help": "Levels lock again and stars are cleared. The XP you earned stays.",
       "confirm": "Reset"
+    },
+    "seeInGuide": "See in the Guide",
+    "review": {
+      "title": "Review mistakes",
+      "count": "{{n}} questions to review",
+      "empty": "Questions you get wrong show up here"
     }
   }
 }

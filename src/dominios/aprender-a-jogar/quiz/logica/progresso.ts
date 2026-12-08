@@ -2,8 +2,8 @@ import { embaralhar, todosOsNiveis, type BancoQuiz, type CapituloQuiz, type Nive
 import { porcentagem, type RespostaQuiz } from './rodada'
 
 /**
- * Progressão do Quiz (spec quiz.md Goal 4), pura: o que está aberto, as
- * estrelas e o Teste Geral. Quem lê e grava é `persistencia/progressoQuizLocal.ts`.
+ * Progressão do Quiz (spec quiz.md Goals 4 e 5), pura: o que está aberto, as
+ * estrelas, o Teste Geral e os erros para revisar. Quem lê e grava é `persistencia/progressoQuizLocal.ts`.
  */
 
 /** Porcentagem para passar no nível e no Teste Geral. */
@@ -35,9 +35,11 @@ export interface ProgressoQuiz {
   /** Todas as respostas dadas no Quiz, para a taxa de acerto. */
   respondidas: number
   acertos: number
+  /** Ids das perguntas erradas e ainda não acertadas de novo, para o Revisar erros. */
+  erros: string[]
 }
 
-export const PROGRESSO_VAZIO: ProgressoQuiz = { versao: 1, niveis: {}, testes: {}, respondidas: 0, acertos: 0 }
+export const PROGRESSO_VAZIO: ProgressoQuiz = { versao: 1, niveis: {}, testes: {}, respondidas: 0, acertos: 0, erros: [] }
 
 export function estrelasDa(porcento: number): Estrelas {
   return FAIXAS_ESTRELAS.filter((faixa) => porcento >= faixa).length as Estrelas
@@ -69,12 +71,30 @@ export function perguntasDoTeste(capitulo: CapituloQuiz, aleatorio: () => number
   return embaralhar(todas, aleatorio).slice(0, PERGUNTAS_TESTE_GERAL)
 }
 
-/** Conta uma resposta na taxa de acerto. */
-export const contarResposta = (progresso: ProgressoQuiz, certa: boolean): ProgressoQuiz => ({
-  ...progresso,
-  respondidas: progresso.respondidas + 1,
-  acertos: progresso.acertos + (certa ? 1 : 0),
-})
+/**
+ * Uma resposta, em qualquer rodada: conta na taxa de acerto, e a pergunta
+ * errada entra nos erros e sai deles quando é acertada.
+ */
+export function registrarResposta(progresso: ProgressoQuiz, { id, certa }: RespostaQuiz): ProgressoQuiz {
+  const semEla = progresso.erros.filter((erro) => erro !== id)
+  return {
+    ...progresso,
+    respondidas: progresso.respondidas + 1,
+    acertos: progresso.acertos + (certa ? 1 : 0),
+    erros: certa ? semEla : [...semEla, id],
+  }
+}
+
+/** Revisar erros: as perguntas erradas dos capítulos abertos, na ordem em que foram erradas. */
+export function perguntasParaRevisar(banco: BancoQuiz, progresso: ProgressoQuiz): PerguntaQuiz[] {
+  const abertas = new Map(
+    banco.capitulos
+      .filter((capitulo) => capituloAberto(banco, progresso, capitulo))
+      .flatMap((capitulo) => capitulo.niveis.flatMap((nivel) => nivel.perguntas))
+      .map((pergunta) => [pergunta.id, pergunta]),
+  )
+  return progresso.erros.flatMap((id) => abertas.get(id) ?? [])
+}
 
 /** Fim da rodada de um nível: guarda a melhor porcentagem e as estrelas (nunca baixa). */
 export function registrarNivel(progresso: ProgressoQuiz, nivel: NivelQuiz, respostas: readonly RespostaQuiz[]): ProgressoQuiz {
@@ -131,5 +151,14 @@ export function interpretarProgressoQuiz(valor: unknown): ProgressoQuiz | null {
     testes[id] = { melhor, passou: teste.passou === true || passou(melhor) }
   }
   const respondidas = numeroOuZero(valor.respondidas)
-  return { versao: 1, niveis, testes, respondidas, acertos: Math.min(respondidas, numeroOuZero(valor.acertos)) }
+  // Progresso de antes do passo 10 não tem os erros.
+  const erros = Array.isArray(valor.erros) ? valor.erros.filter((id): id is string => typeof id === 'string') : []
+  return {
+    versao: 1,
+    niveis,
+    testes,
+    respondidas,
+    acertos: Math.min(respondidas, numeroOuZero(valor.acertos)),
+    erros: [...new Set(erros)],
+  }
 }
