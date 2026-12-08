@@ -8,6 +8,10 @@
 - **Níveis, estrelas e Teste Geral no Quiz**: os níveis abrem um depois do outro, e o próximo abre quando você acerta 70% no anterior. Cada nível dá até 3 estrelas (70%, 90% e 100%), e cada estrela nova vale XP. Com todos os níveis do capítulo passados, o Teste Geral sorteia 8 perguntas do capítulo e vale 100 XP na primeira vez que você passa. Acertar de novo uma pergunta vale 2 XP, até 50 por dia. O fim da lista tem Zerar progresso do Quiz, e o XP ganho continua. No Perfil, o Resumo mostra a taxa de acerto, os níveis e as estrelas do Quiz, e o progresso do Quiz vai junto no arquivo de progresso.
 - **Revisar erros e Ver no Guia no Quiz**: as perguntas que você erra vão para o Revisar erros, no topo da lista do Quiz, e saem quando você acerta. Cada erro corrigido ali vale mais 5 XP. Nas perguntas de esperas, eficiência e furiten, a correção ganhou o botão Ver no Guia, que abre o Guia de bolso no assunto da pergunta.
 
+### Alterado
+
+- **Menu**: a Notação MPSZ subiu para o mesmo nível das calculadoras, logo depois da Calculadora de Han e Fu (no modo Chinês, logo depois da Calculadora de Mão).
+
 ## 8.10.0 - 2026-12-05
 
 ### Adicionado

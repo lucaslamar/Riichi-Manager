@@ -6,7 +6,7 @@ import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { empilharCamada } from '@/compartilhado/interface/componentes/modal/pilhaCamadas'
 import { IconeMenu } from './IconeMenu'
 import {
-  SUBITEM_MPSZ,
+  ITEM_MPSZ,
   SUBITENS_CENTERPIECE,
   SUBITENS_NAVEGACAO,
   barraDaTela,
@@ -133,13 +133,11 @@ export default function Cabecalho({
     </button>
   )
 
-  const paiDoMpsz: DestinoNavegacao = itens.some((item) => item.destino === 'calculadoraRapida')
-    ? 'calculadoraRapida'
-    : 'centerpiece'
-  const atalhosDe = (destino: DestinoNavegacao) => [
-    ...(destino === 'centerpiece' ? SUBITENS_CENTERPIECE : []),
-    ...(destino === paiDoMpsz ? [SUBITEM_MPSZ] : []),
-  ]
+  // A Notação MPSZ fica no nível das calculadoras, logo depois da última que o modo tem.
+  const depoisDoMpsz = (['calculadoraRapida', 'calculadora', 'centerpiece'] as const).find((destino) =>
+    itens.some((item) => item.destino === destino),
+  )
+  const atalhosDe = (destino: DestinoNavegacao) => (destino === 'centerpiece' ? SUBITENS_CENTERPIECE : [])
 
   const listaItens = () => (
     <section className="drawer-secao">
@@ -175,6 +173,19 @@ export default function Cabecalho({
                     <span>{t(sub.chave)}</span>
                   </button>
                 ))}
+              {item.destino === depoisDoMpsz && (
+                <button
+                  className="item-menu-global"
+                  type="button"
+                  onClick={() => {
+                    setMaisAberto(false)
+                    aoAbrirAtalhoCenterpiece(ITEM_MPSZ.atalho)
+                  }}
+                >
+                  <IconeMenu icone={ITEM_MPSZ.icone} />
+                  <span>{t(ITEM_MPSZ.chave)}</span>
+                </button>
+              )}
               {/* Atalhos para as telas de dentro da Mesa partida e do Ranking. */}
               {(item.destino === 'partidas' || item.destino === 'ranking') &&
                 SUBITENS_NAVEGACAO[item.destino]

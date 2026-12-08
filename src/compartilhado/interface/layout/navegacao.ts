@@ -4,7 +4,7 @@
  * por cima. As outras telas ficam no Mais (e na sidebar). Idioma e os ajustes do app ficam na
  * engrenagem de cada tela; a tela Ajustes (com o Sobre e o Instalar) fica só no menu, fora do
  * carrossel e da barra (pedido do usuário em 05/12/2026). O Sorteador de Ventos e os dados são
- * subitens do Centerpiece, e a calculadora por MPSZ, da Calculadora de Han e Fu. O Mais lista todas as telas, também as da barra.
+ * subitens do Centerpiece. A calculadora por MPSZ fica no nível das calculadoras, logo depois delas. O Mais lista todas as telas, também as da barra.
  */
 import type { TelaPrincipal } from '@/app/App'
 import type { ModoJogo } from '@/compartilhado/modo-jogo/tipos'
@@ -70,10 +70,11 @@ export const SUBITENS_CENTERPIECE: readonly SubitemAtalho[] = [
 ]
 
 /**
- * A calculadora por MPSZ fica embaixo da Calculadora de Han e Fu (pedido do usuário em
- * 07/12/2026). No MCR, que não tem Han e Fu, fica embaixo do Centerpiece.
+ * A calculadora por MPSZ fica no menu no mesmo nível das calculadoras, logo depois da
+ * Calculadora de Han e Fu (pedido do usuário em 08/12/2026). No MCR, que não tem Han e Fu,
+ * fica depois da Calculadora de Mão.
  */
-export const SUBITEM_MPSZ: SubitemAtalho = { atalho: 'mpsz', chave: 'match.win.byNotation', icone: 'fa-keyboard' }
+export const ITEM_MPSZ: SubitemAtalho = { atalho: 'mpsz', chave: 'match.win.byNotation', icone: 'fa-keyboard' }
 
 /** Telas de dentro da Mesa partida e do Ranking que o menu lateral abre direto. */
 export type SubtelaPartida =
