@@ -66,9 +66,10 @@ const ROTULOS = { verdadeiro: 'V', falso: 'F', sim: 'S', nao: 'N' }
 
 // ─── Banco ───────────────────────────────────────────────────────────────────
 
-caso('banco: as 120 novas e as 25 do Tutorial, sem perder nenhuma na leitura', () => {
-  assert.equal(perguntasBrutas.length, 145)
+caso('banco: 400 perguntas, 16 em cada nível, sem perder nenhuma na leitura', () => {
+  assert.equal(perguntasBrutas.length, 400)
   assert.equal(todasAsPerguntas(banco).length, perguntasBrutas.length)
+  assert.ok(todosOsNiveis(banco).every((nivel) => nivel.perguntas.length === 16))
 })
 
 caso('banco: toda pergunta tem "correta" válida (índice nas opções ou verdadeiro/falso)', () => {
@@ -254,7 +255,7 @@ caso('rodada do nível: 8 perguntas sorteadas do nível, todas quando ele tem me
   assert.equal(sorteadas.length, PERGUNTAS_POR_RODADA)
   assert.equal(new Set(sorteadas.map((pergunta) => pergunta.id)).size, PERGUNTAS_POR_RODADA)
   assert.ok(sorteadas.every((pergunta) => grande.perguntas.includes(pergunta)))
-  const pequeno = niveis.find((nivel) => nivel.perguntas.length < PERGUNTAS_POR_RODADA)!
+  const pequeno: NivelQuiz = { ...niveis[0], perguntas: niveis[0].perguntas.slice(0, 5) }
   assert.equal(perguntasDoNivel(pequeno).length, pequeno.perguntas.length)
 })
 
