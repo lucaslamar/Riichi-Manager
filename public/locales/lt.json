@@ -411,7 +411,10 @@
       },
       "waits": "Jūsų laukimai",
       "otherWait": "Kita"
-    }
+    },
+    "quizAccuracy": "Quiz tikslumas",
+    "quizLevels": "Quiz lygiai",
+    "quizStars": "Quiz žvaigždės"
   },
   "learnHub": {
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
@@ -4946,7 +4949,27 @@
       "score": "{{correct}} iš {{total}}",
       "percent": "Teisingai {{n}}%",
       "back": "Grįžti į lygius",
-      "again": "Bandyti dar kartą"
+      "again": "Bandyti dar kartą",
+      "levelPassed": "Lygis įveiktas!",
+      "levelFailed": "Atsakyk teisingai į 70 % ir įveiksi lygį.",
+      "testPassed": "Bendrasis testas įveiktas!",
+      "testFailed": "Atsakyk teisingai į 70 % ir įveiksi bendrąjį testą."
+    },
+    "xpCap": "Šiandienos 50 XP už pakartotinius klausimus jau gavai.",
+    "stars": "{{n}} iš 3 žvaigždžių",
+    "locked": "Įveik ankstesnį lygį 70 % ir jis atsivers",
+    "best": "Geriausias: {{n}} %",
+    "test": {
+      "title": "{{n}} skyriaus bendrasis testas",
+      "help": "8 atsitiktiniai skyriaus klausimai",
+      "locked": "Įveik visus skyriaus lygius ir jis atsivers",
+      "passed": "Įveikta · geriausias: {{n}} %"
+    },
+    "reset": {
+      "button": "Atstatyti Quiz pažangą",
+      "title": "Atstatyti Quiz pažangą?",
+      "help": "Lygiai vėl užrakinami, žvaigždės ištrinamos. Gauta XP lieka.",
+      "confirm": "Atstatyti"
     }
   }
 }

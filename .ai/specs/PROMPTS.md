@@ -81,7 +81,7 @@ Test: every question has valid "correta" and parseable "mao".
 Commit: "feat: adiciona banco de 120 perguntas".
 ```
 
-## 09 · Progressão do quiz
+## ✅ 09 · Progressão do quiz
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-progressao.
 Spec: quiz.md → Goal 4. Sequential unlock at ≥ 70%, "Teste Geral" per chapter (8 random questions), progress saved locally with reset.

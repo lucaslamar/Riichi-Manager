@@ -408,7 +408,10 @@
       },
       "waits": "你的听牌形",
       "otherWait": "其他"
-    }
+    },
+    "quizAccuracy": "测验正确率",
+    "quizLevels": "测验关卡",
+    "quizStars": "测验星星"
   },
   "learnHub": {
     "tutorialHelp": "从零开始，一页一页学会打牌。",
@@ -4796,7 +4799,27 @@
       "score": "{{total}}题答对{{correct}}题",
       "percent": "正确率{{n}}%",
       "back": "返回关卡",
-      "again": "再做一次"
+      "again": "再做一次",
+      "levelPassed": "本关通过！",
+      "levelFailed": "答对 70% 即可通过本关。",
+      "testPassed": "综合测试通过！",
+      "testFailed": "答对 70% 即可通过综合测试。"
+    },
+    "xpCap": "今天重复题目的 50 XP 已经拿满了。",
+    "stars": "{{n}} / 3 颗星",
+    "locked": "上一关达到 70% 后解锁",
+    "best": "最佳：{{n}}%",
+    "test": {
+      "title": "第 {{n}} 章综合测试",
+      "help": "从本章随机抽 8 题",
+      "locked": "通过本章所有关卡后解锁",
+      "passed": "已通过 · 最佳：{{n}}%"
+    },
+    "reset": {
+      "button": "重置测验进度",
+      "title": "重置测验进度？",
+      "help": "关卡会重新锁定，星星会清空。已获得的 XP 保留。",
+      "confirm": "重置"
     }
   }
 }

@@ -409,7 +409,10 @@
       },
       "waits": "Tus esperas",
       "otherWait": "Otra"
-    }
+    },
+    "quizAccuracy": "Aciertos en el Quiz",
+    "quizLevels": "Niveles del Quiz",
+    "quizStars": "Estrellas del Quiz"
   },
   "learnHub": {
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",
@@ -4865,7 +4868,27 @@
       "score": "{{correct}} de {{total}}",
       "percent": "{{n}}% de aciertos",
       "back": "Volver a los niveles",
-      "again": "Hacer de nuevo"
+      "again": "Hacer de nuevo",
+      "levelPassed": "¡Aprobaste el nivel!",
+      "levelFailed": "Acierta el 70% para aprobar el nivel.",
+      "testPassed": "¡Aprobaste la prueba general!",
+      "testFailed": "Acierta el 70% para aprobar la prueba general."
+    },
+    "xpCap": "Ya ganaste los 50 XP del día con preguntas repetidas.",
+    "stars": "{{n}} de 3 estrellas",
+    "locked": "Aprueba el nivel anterior con 70% para abrirlo",
+    "best": "Mejor: {{n}}%",
+    "test": {
+      "title": "Prueba general del capítulo {{n}}",
+      "help": "8 preguntas al azar del capítulo",
+      "locked": "Aprueba todos los niveles del capítulo para abrirla",
+      "passed": "Aprobada · mejor: {{n}}%"
+    },
+    "reset": {
+      "button": "Reiniciar progreso del Quiz",
+      "title": "¿Reiniciar el progreso del Quiz?",
+      "help": "Los niveles vuelven a bloquearse y las estrellas se borran. El XP que ganaste se mantiene.",
+      "confirm": "Reiniciar"
     }
   }
 }

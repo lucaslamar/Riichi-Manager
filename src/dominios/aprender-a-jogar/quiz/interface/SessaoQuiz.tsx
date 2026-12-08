@@ -4,10 +4,13 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { FileiraPedras, TextoComPedras } from '@/compartilhado/interface/TextoComPedras'
 import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
 import { ModalEtapa } from '@/dominios/centro-treinamento/interface/ModalEtapa'
+import { lerPerfil } from '@/dominios/perfil/persistencia/perfilLocal'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
 import { opcoesNaTela, type PerguntaQuiz } from '../logica/banco'
-import type { RespostaQuiz } from '../logica/rodada'
-import { eventoDoAcerto } from '../logica/xpQuiz'
+import { contarResposta } from '../logica/progresso'
+import type { FimDaRodada, RespostaQuiz } from '../logica/rodada'
+import { eventoDaResposta, jaAcertou, novoIdRodada } from '../logica/xpQuiz'
+import { atualizarProgressoQuiz } from '../persistencia/progressoQuizLocal'
 import { ResultadoQuiz } from './ResultadoQuiz'
 import '@/dominios/centro-treinamento/interface/treino.css'
 import './quiz.css'
@@ -23,24 +26,34 @@ function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; ro
   )
 }
 
-interface PropsRodada {
+/** O que abrir: um nível ou um Teste Geral. A tela de cima sorteia as perguntas e diz o que o fim vale. */
+export interface Rodada {
   titulo: string
-  perguntas: PerguntaQuiz[]
-  aoSair: () => void
+  sortear: () => PerguntaQuiz[]
+  /** Fim da rodada: grava o progresso, dá o XP do fim e diz o que mostrar no resultado. */
+  terminar: (respostas: RespostaQuiz[]) => FimDaRodada
+}
+
+interface Resposta {
+  escolhida: number
+  xp: number
+  /** Acerto de pergunta já acertada antes que não deu XP: o limite do dia. */
+  semXpDoDia: boolean
 }
 
 /**
- * Uma rodada do Quiz (um nível): uma pergunta por vez, com a mão em fileira e
- * as opções embaralhadas. Responder abre a correção numa folha, como no Treino,
- * com a explicação e o XP. No fim, o resultado da rodada.
+ * Uma rodada do Quiz: uma pergunta por vez, com a mão em fileira e as opções
+ * embaralhadas. Responder conta na taxa de acerto, dá o XP e abre a correção
+ * numa folha, como no Treino. No fim, o resultado da rodada.
  */
-function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & { aoFazerDeNovo: () => void }) {
+function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair: () => void; aoFazerDeNovo: () => void }) {
   const { t, numero } = useI18n()
+  const [perguntas] = useState(rodada.sortear)
+  const [idRodada] = useState(() => novoIdRodada(Date.now()))
   const [indice, setIndice] = useState(0)
   const [respostas, setRespostas] = useState<RespostaQuiz[]>([])
-  const [escolhida, setEscolhida] = useState<number | null>(null)
-  const [xp, setXp] = useState(0)
-  const [terminou, setTerminou] = useState(false)
+  const [resposta, setResposta] = useState<Resposta | null>(null)
+  const [fim, setFim] = useState<FimDaRodada | null>(null)
   const pergunta = perguntas[indice]
 
   const opcoes = useMemo(
@@ -56,38 +69,45 @@ function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & 
 
   const enunciadoRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    if (terminou) return
+    if (fim) return
     enunciadoRef.current?.focus()
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [indice, terminou])
+  }, [indice, fim])
 
-  const responder = (escolha: number) => {
-    if (escolhida !== null) return
-    const certa = opcoes[escolha].certa
-    setEscolhida(escolha)
+  const responder = (escolhida: number) => {
+    if (resposta) return
+    const certa = opcoes[escolhida].certa
+    const repetida = jaAcertou(lerPerfil()?.eventosXp ?? [], pergunta)
+    const xp = certa ? ganharXp([eventoDaResposta(pergunta, repetida, idRodada)]) : 0
+    atualizarProgressoQuiz((atual) => contarResposta(atual, certa))
+    setResposta({ escolhida, xp, semXpDoDia: certa && repetida && xp === 0 })
     setRespostas([...respostas, { id: pergunta.id, certa }])
-    setXp(certa ? ganharXp([eventoDoAcerto(pergunta)]) : 0)
   }
 
   const avancar = () => {
     if (indice + 1 >= perguntas.length) {
-      setTerminou(true)
+      setFim(rodada.terminar(respostas))
       return
     }
     setIndice(indice + 1)
-    setEscolhida(null)
+    setResposta(null)
   }
 
-  const acertos = respostas.filter((resposta) => resposta.certa).length
-  const respondida = escolhida !== null
-  const acertou = respondida && opcoes[escolhida].certa
+  const acertos = respostas.filter((item) => item.certa).length
+  const acertou = resposta !== null && opcoes[resposta.escolhida].certa
   const certa = opcoes.find((opcao) => opcao.certa)
 
   return (
     <section className="ptd-inicio treino quiz">
-      <TituloTela titulo={titulo} aoVoltar={aoSair} />
-      {terminou ? (
-        <ResultadoQuiz perguntas={perguntas} respostas={respostas} aoVoltar={aoSair} aoFazerDeNovo={aoFazerDeNovo} />
+      <TituloTela titulo={rodada.titulo} aoVoltar={aoSair} />
+      {fim ? (
+        <ResultadoQuiz
+          perguntas={perguntas}
+          respostas={respostas}
+          fim={fim}
+          aoVoltar={aoSair}
+          aoFazerDeNovo={aoFazerDeNovo}
+        />
       ) : (
         <>
           <div className="treino-placar" role="status">
@@ -114,14 +134,14 @@ function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & 
           </div>
           <div className="treino-opcoes quiz-opcoes" role="group" aria-label={t('training.session.options')}>
             {opcoes.map((opcao, posicao) => {
-              const estado = !respondida ? '' : opcao.certa ? 'certa' : posicao === escolhida ? 'errada' : ''
+              const estado = !resposta ? '' : opcao.certa ? 'certa' : posicao === resposta.escolhida ? 'errada' : ''
               return (
                 <button
                   key={`${pergunta.id}-${opcao.texto}`}
                   type="button"
                   className={`treino-opcao quiz-opcao ${estado}`}
-                  disabled={respondida}
-                  aria-pressed={respondida ? posicao === escolhida : undefined}
+                  disabled={resposta !== null}
+                  aria-pressed={resposta ? posicao === resposta.escolhida : undefined}
                   onClick={() => responder(posicao)}
                 >
                   <span>
@@ -137,7 +157,7 @@ function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & 
               )
             })}
           </div>
-          {respondida && (
+          {resposta && (
             <ModalEtapa
               key={indice}
               titulo={t(acertou ? 'training.feedback.right' : 'training.feedback.wrong')}
@@ -145,7 +165,8 @@ function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & 
               rotuloSeguir={t(indice + 1 >= perguntas.length ? 'quiz.seeResult' : 'training.feedback.next')}
               aoSeguir={avancar}
             >
-              {xp > 0 && <p className="treino-xp">{t('training.feedback.xp', { n: xp })}</p>}
+              {resposta.xp > 0 && <p className="treino-xp">{t('training.feedback.xp', { n: resposta.xp })}</p>}
+              {resposta.semXpDoDia && <p className="treino-xp">{t('quiz.xpCap')}</p>}
               {!acertou && certa && (
                 <p className="quiz-certa">
                   {t('quiz.rightAnswer')} <TextoComPedras texto={certa.texto} />
@@ -162,9 +183,9 @@ function RodadaQuiz({ titulo, perguntas, aoSair, aoFazerDeNovo }: PropsRodada & 
   )
 }
 
-/** O nível aberto. Fazer de novo começa outra rodada do zero, com as opções embaralhadas de novo. */
-export function SessaoQuiz(props: PropsRodada) {
-  useVoltarPorDeslize(props.aoSair)
-  const [rodada, setRodada] = useState(0)
-  return <RodadaQuiz key={rodada} {...props} aoFazerDeNovo={() => setRodada(rodada + 1)} />
+/** A rodada aberta. Fazer de novo começa outra do zero: sorteia e embaralha de novo. */
+export function SessaoQuiz({ rodada, aoSair }: { rodada: Rodada; aoSair: () => void }) {
+  useVoltarPorDeslize(aoSair)
+  const [vez, setVez] = useState(0)
+  return <RodadaQuiz key={vez} rodada={rodada} aoSair={aoSair} aoFazerDeNovo={() => setVez(vez + 1)} />
 }

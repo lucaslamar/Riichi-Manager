@@ -408,7 +408,10 @@
       },
       "waits": "내 대기",
       "otherWait": "기타"
-    }
+    },
+    "quizAccuracy": "퀴즈 정답률",
+    "quizLevels": "퀴즈 레벨",
+    "quizStars": "퀴즈 별"
   },
   "learnHub": {
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",
@@ -4796,7 +4799,27 @@
       "score": "{{total}}문제 중 {{correct}}개",
       "percent": "정답률 {{n}}%",
       "back": "레벨 목록으로",
-      "again": "다시 하기"
+      "again": "다시 하기",
+      "levelPassed": "레벨 통과!",
+      "levelFailed": "70%를 맞히면 레벨을 통과합니다.",
+      "testPassed": "종합 테스트 통과!",
+      "testFailed": "70%를 맞히면 종합 테스트를 통과합니다."
+    },
+    "xpCap": "반복 문제로 오늘의 50 XP를 이미 받았습니다.",
+    "stars": "별 {{n}} / 3",
+    "locked": "이전 레벨을 70%로 통과하면 열립니다",
+    "best": "최고: {{n}}%",
+    "test": {
+      "title": "{{n}}장 종합 테스트",
+      "help": "장에서 무작위 8문제",
+      "locked": "장의 모든 레벨을 통과하면 열립니다",
+      "passed": "통과 · 최고: {{n}}%"
+    },
+    "reset": {
+      "button": "퀴즈 진행 초기화",
+      "title": "퀴즈 진행을 초기화할까요?",
+      "help": "레벨이 다시 잠기고 별이 지워집니다. 받은 XP는 그대로입니다.",
+      "confirm": "초기화"
     }
   }
 }

@@ -1,6 +1,6 @@
 /**
- * Testes do Quiz: o banco (`public/quiz/pt-BR/quiz-riichi.json`) e a lógica
- * pura das rodadas.
+ * Testes do Quiz: o banco (`public/quiz/pt-BR/quiz-riichi.json`), a lógica
+ * das rodadas, a progressão (níveis, estrelas e Teste Geral), o XP e o salvo.
  *
  * Uso: npm run test:quiz
  */
@@ -12,9 +12,40 @@ import {
   opcoesNaTela,
   problemasDaPergunta,
   todasAsPerguntas,
+  todosOsNiveis,
+  type NivelQuiz,
   type PerguntaQuiz,
 } from '../src/dominios/aprender-a-jogar/quiz/logica/banco'
-import { porcentagem } from '../src/dominios/aprender-a-jogar/quiz/logica/rodada'
+import {
+  capituloAberto,
+  contarResposta,
+  estrelasDa,
+  interpretarProgressoQuiz,
+  nivelAberto,
+  perguntasDoTeste,
+  PERGUNTAS_TESTE_GERAL,
+  PROGRESSO_VAZIO,
+  registrarNivel,
+  registrarTeste,
+  resumoDoQuiz,
+  testeAberto,
+  type ProgressoQuiz,
+} from '../src/dominios/aprender-a-jogar/quiz/logica/progresso'
+import { porcentagem, type RespostaQuiz } from '../src/dominios/aprender-a-jogar/quiz/logica/rodada'
+import { eventoDaResposta, eventoDoTeste, eventosDasEstrelas, jaAcertou } from '../src/dominios/aprender-a-jogar/quiz/logica/xpQuiz'
+import {
+  atualizarProgressoQuiz,
+  CHAVE_ANTES_DE_ZERAR_QUIZ,
+  CHAVE_COPIA_QUIZ,
+  CHAVE_PROGRESSO_QUIZ,
+  lerProgressoQuiz,
+  lerProgressoQuizParaExportar,
+  reiniciarMemoriaQuiz,
+  zerarProgressoQuiz,
+} from '../src/dominios/aprender-a-jogar/quiz/persistencia/progressoQuizLocal'
+import { FONTES_XP, idDoEvento } from '../src/dominios/gamificacao/logica/xp'
+import { criarPerfil } from '../src/dominios/perfil/logica/perfil'
+import { montarProgresso, validarProgresso } from '../src/dominios/perfil/logica/progresso'
 
 const casos: [string, () => void][] = []
 const caso = (nome: string, teste: () => void) => casos.push([nome, teste])
@@ -157,6 +188,156 @@ caso('opções: V ou F responde Sim/Não na pergunta e Verdadeiro/Falso na afirm
 caso('rodada: porcentagem de acerto', () => {
   assert.equal(porcentagem([]), 0)
   assert.equal(porcentagem([{ id: 'a', certa: true }, { id: 'b', certa: false }, { id: 'c', certa: true }]), 67)
+})
+
+// ─── Progressão (passo 09) ───────────────────────────────────────────────────
+
+const niveis = todosOsNiveis(banco)
+const certas = (acertos: number, total: number): RespostaQuiz[] =>
+  Array.from({ length: total }, (_, indice) => ({ id: `r${indice}`, certa: indice < acertos }))
+const comNivel = (progresso: ProgressoQuiz, nivel: NivelQuiz, acertos: number, total: number) =>
+  registrarNivel(progresso, nivel, certas(acertos, total))
+
+caso('progressão: estrelas com 70%, 90% e 100%', () => {
+  assert.deepEqual([0, 69, 70, 89, 90, 99, 100].map(estrelasDa), [0, 0, 1, 1, 2, 2, 3])
+})
+
+caso('progressão: só o primeiro nível abre no começo, o seguinte abre com 70% no anterior', () => {
+  assert.equal(nivelAberto(banco, PROGRESSO_VAZIO, niveis[0].id), true)
+  assert.equal(nivelAberto(banco, PROGRESSO_VAZIO, niveis[1].id), false)
+  const quase = comNivel(PROGRESSO_VAZIO, niveis[0], 6, 10)
+  assert.equal(nivelAberto(banco, quase, niveis[1].id), false)
+  const passou = comNivel(quase, niveis[0], 7, 10)
+  assert.equal(nivelAberto(banco, passou, niveis[1].id), true)
+  assert.equal(nivelAberto(banco, passou, niveis[2].id), false)
+})
+
+caso('progressão: o último nível de um capítulo abre o primeiro do seguinte, sem o Teste Geral', () => {
+  const [primeiro, segundo] = banco.capitulos
+  let progresso = PROGRESSO_VAZIO
+  for (const nivel of primeiro.niveis) progresso = comNivel(progresso, nivel, 7, 10)
+  assert.equal(capituloAberto(banco, progresso, segundo), true)
+  assert.equal(progresso.testes['1'], undefined)
+})
+
+caso('progressão: a melhor porcentagem e as estrelas nunca baixam', () => {
+  const nivel = niveis[0]
+  const otimo = comNivel(PROGRESSO_VAZIO, nivel, 10, 10)
+  const depois = comNivel(otimo, nivel, 2, 10)
+  assert.deepEqual(depois.niveis[nivel.id], { melhor: 100, estrelas: 3 })
+})
+
+caso('Teste Geral: abre com todos os níveis do capítulo passados, 8 perguntas do capítulo', () => {
+  const capitulo = banco.capitulos[0]
+  let progresso = PROGRESSO_VAZIO
+  for (const nivel of capitulo.niveis.slice(0, -1)) progresso = comNivel(progresso, nivel, 7, 10)
+  assert.equal(testeAberto(progresso, capitulo), false)
+  progresso = comNivel(progresso, capitulo.niveis[capitulo.niveis.length - 1], 7, 10)
+  assert.equal(testeAberto(progresso, capitulo), true)
+  const doCapitulo = new Set(capitulo.niveis.flatMap((nivel) => nivel.perguntas.map((pergunta) => pergunta.id)))
+  const sorteadas = perguntasDoTeste(capitulo)
+  assert.equal(sorteadas.length, PERGUNTAS_TESTE_GERAL)
+  assert.equal(new Set(sorteadas.map((pergunta) => pergunta.id)).size, PERGUNTAS_TESTE_GERAL)
+  assert.ok(sorteadas.every((pergunta) => doCapitulo.has(pergunta.id)))
+})
+
+caso('Teste Geral: passou uma vez, fica passado', () => {
+  const capitulo = banco.capitulos[0]
+  const passou = registrarTeste(PROGRESSO_VAZIO, capitulo, certas(6, 8))
+  assert.deepEqual(passou.testes['1'], { melhor: 75, passou: true })
+  assert.deepEqual(registrarTeste(passou, capitulo, certas(1, 8)).testes['1'], { melhor: 75, passou: true })
+  assert.equal(registrarTeste(PROGRESSO_VAZIO, capitulo, certas(5, 8)).testes['1'].passou, false)
+})
+
+caso('progressão: resumo do Perfil (taxa de acerto, níveis e estrelas)', () => {
+  assert.equal(resumoDoQuiz(banco, PROGRESSO_VAZIO).taxaDeAcerto, null)
+  let progresso = comNivel(PROGRESSO_VAZIO, niveis[0], 9, 10)
+  progresso = contarResposta(contarResposta(contarResposta(progresso, true), true), false)
+  assert.deepEqual(resumoDoQuiz(banco, progresso), {
+    niveisConcluidos: 1,
+    niveis: niveis.length,
+    estrelas: 2,
+    estrelasPossiveis: niveis.length * 3,
+    taxaDeAcerto: 67,
+  })
+})
+
+caso('progressão: leitura tolerante do salvo', () => {
+  assert.equal(interpretarProgressoQuiz(null), null)
+  assert.equal(interpretarProgressoQuiz({ versao: 2 }), null)
+  assert.deepEqual(
+    interpretarProgressoQuiz({ versao: 1, niveis: { '1-1': { melhor: 150 }, x: 3 }, respondidas: 4, acertos: 9 }),
+    { versao: 1, niveis: { '1-1': { melhor: 100, estrelas: 3 } }, testes: {}, respondidas: 4, acertos: 4 },
+  )
+})
+
+// ─── XP (passo 09) ───────────────────────────────────────────────────────────
+
+caso('XP: acerto novo 10 × dificuldade, repetição 2 XP com chave da rodada', () => {
+  const pergunta = todasAsPerguntas(banco).find((item) => item.dificuldade === 2)!
+  const novo = eventoDaResposta(pergunta, false, 'r1')
+  assert.equal(novo.xp, 20)
+  assert.equal(idDoEvento(novo), `quiz-acerto:${pergunta.id}`)
+  assert.equal(jaAcertou([idDoEvento(novo)], pergunta), true)
+  const repetido = eventoDaResposta(pergunta, true, 'r1')
+  assert.equal(idDoEvento(repetido), `quiz-repeticao:r1:${pergunta.id}`)
+  assert.equal(FONTES_XP.quizRepeticao.xp, 2)
+  assert.equal(FONTES_XP.quizRepeticao.limiteDiario, 50)
+})
+
+caso('XP: estrelas 10, 20 e 30, uma vez cada, e Teste Geral 100', () => {
+  const eventos = eventosDasEstrelas('1-1', 3)
+  assert.deepEqual(eventos.map(idDoEvento), ['quiz-estrela:1-1:1', 'quiz-estrela:1-1:2', 'quiz-estrela:1-1:3'])
+  assert.deepEqual(eventos.map((evento) => evento.xp), [10, 20, 30])
+  assert.deepEqual(eventosDasEstrelas('1-1', 0), [])
+  assert.equal(idDoEvento(eventoDoTeste(2)), 'quiz-teste-geral:2')
+  assert.equal(FONTES_XP.quizTesteGeral.xp, 100)
+})
+
+// ─── Salvo no aparelho (passo 09) ────────────────────────────────────────────
+
+function aparelho(inicial: Record<string, string> = {}) {
+  const dados = new Map(Object.entries(inicial))
+  ;(globalThis as { window?: unknown }).window = {
+    localStorage: {
+      getItem: (chave: string) => dados.get(chave) ?? null,
+      setItem: (chave: string, valor: string) => void dados.set(chave, valor),
+      removeItem: (chave: string) => void dados.delete(chave),
+    },
+  }
+  reiniciarMemoriaQuiz()
+  return dados
+}
+
+caso('salvo: valor ilegível vai para a cópia antes da primeira gravação', () => {
+  const dados = aparelho({ [CHAVE_PROGRESSO_QUIZ]: '{quebrado' })
+  assert.deepEqual(lerProgressoQuiz(), PROGRESSO_VAZIO)
+  assert.equal(dados.get(CHAVE_PROGRESSO_QUIZ), '{quebrado')
+  atualizarProgressoQuiz((progresso) => contarResposta(progresso, true))
+  assert.equal(dados.get(CHAVE_COPIA_QUIZ), '{quebrado')
+  assert.equal(lerProgressoQuiz().acertos, 1)
+})
+
+caso('salvo: zerar guarda o que havia e começa do zero', () => {
+  const dados = aparelho()
+  assert.equal(lerProgressoQuizParaExportar(), null)
+  atualizarProgressoQuiz((progresso) => comNivel(progresso, niveis[0], 10, 10))
+  const antes = dados.get(CHAVE_PROGRESSO_QUIZ)
+  zerarProgressoQuiz()
+  assert.equal(dados.get(CHAVE_ANTES_DE_ZERAR_QUIZ), antes)
+  assert.deepEqual(lerProgressoQuiz(), PROGRESSO_VAZIO)
+})
+
+caso('arquivo de progresso: leva o Quiz e ignora um Quiz quebrado', () => {
+  const progresso = comNivel(PROGRESSO_VAZIO, niveis[0], 8, 10)
+  const perfil = criarPerfil('Teste', new Date(0))
+  const arquivo = montarProgresso(perfil, null, '0.0.0', new Date(0), undefined, null, progresso)
+  const lido = validarProgresso(JSON.stringify(arquivo))
+  assert.ok(lido.ok)
+  assert.deepEqual(lido.progresso.quiz, progresso)
+  const quebrado = validarProgresso(JSON.stringify({ ...arquivo, quiz: 'x' }))
+  assert.ok(quebrado.ok)
+  assert.equal(quebrado.progresso.quiz, undefined)
 })
 
 let falhas = 0

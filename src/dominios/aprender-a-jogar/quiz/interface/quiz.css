@@ -187,3 +187,52 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ─── Progressão: estrelas, Teste Geral e zerar ───────────────────────────── */
+
+.quiz-estrelas {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
+.quiz-estrelas i {
+  color: var(--texto-apoio);
+  opacity: 0.35;
+}
+
+.quiz-estrelas i.cheia {
+  color: var(--texto-aviso);
+  opacity: 1;
+}
+
+.quiz-estrelas--grande {
+  justify-content: center;
+  gap: 8px;
+  font-size: 2rem;
+}
+
+.quiz-nivel--teste {
+  border-style: dashed;
+}
+
+.quiz-situacao {
+  margin: 0;
+  font-weight: 700;
+}
+
+.quiz-situacao.passou {
+  color: var(--texto-positivo);
+}
+
+.quiz-zerar {
+  display: block;
+  min-height: 44px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--texto-erro);
+  font-weight: 700;
+  cursor: pointer;
+}

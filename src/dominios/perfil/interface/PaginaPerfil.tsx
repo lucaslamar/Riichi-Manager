@@ -4,6 +4,7 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { modulosDoModo } from '@/dominios/aprender-a-jogar/logica/modulos'
 import { lerProgressoGuia } from '@/dominios/aprender-a-jogar/persistencia/progressoGuia'
+import { ResumoQuizPerfil } from '@/dominios/aprender-a-jogar/quiz/interface/ResumoQuizPerfil'
 import { CartaoDesafioDia } from '@/dominios/desafio-diario/interface/CartaoDesafioDia'
 import { TelaDesafio } from '@/dominios/desafio-diario/interface/TelaDesafio'
 import { CartaoSimuladorPerfil } from '@/dominios/centro-treinamento/simulador/interface/CartaoSimuladorPerfil'
@@ -29,7 +30,7 @@ import './pagina-perfil.css'
 
 /**
  * Perfil do jogador: foto, apelido, nome, clube, rank e XP, os nicks nos sites, o Desafio do dia (abre no lugar do Perfil),
- * o resumo do que já existe no app (módulos do Tutorial do modo atual) e as
+ * o resumo do que já existe no app (módulos do Tutorial do modo atual e, no Riichi, o Quiz) e as
  * conquistas. Ao lado do lápis, exportar e importar o progresso.
  */
 export default function PaginaPerfil() {
@@ -153,6 +154,7 @@ export default function PaginaPerfil() {
               {numero(modulosFeitos)} / {numero(modulos.length)}
             </dd>
           </div>
+          {modo === 'riichi' && <ResumoQuizPerfil />}
         </dl>
       </section>
 

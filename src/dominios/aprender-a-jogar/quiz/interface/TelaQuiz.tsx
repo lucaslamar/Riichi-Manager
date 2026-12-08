@@ -2,18 +2,30 @@ import { useEffect, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useVoltarPorDeslize } from '@/compartilhado/interface/hooks/voltarInterno'
-import type { BancoQuiz, PerguntaQuiz } from '../logica/banco'
+import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
+import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
+import type { BancoQuiz, CapituloQuiz, NivelQuiz } from '../logica/banco'
+import {
+  estrelasDa,
+  nivelAberto,
+  passou,
+  perguntasDoTeste,
+  registrarNivel,
+  registrarTeste,
+  testeAberto,
+  type ProgressoQuiz,
+} from '../logica/progresso'
+import { porcentagem } from '../logica/rodada'
+import { eventoDoTeste, eventosDasEstrelas } from '../logica/xpQuiz'
 import { carregarBancoQuiz } from '../persistencia/carregarBanco'
-import { SessaoQuiz } from './SessaoQuiz'
+import { atualizarProgressoQuiz, zerarProgressoQuiz } from '../persistencia/progressoQuizLocal'
+import { EstrelasQuiz } from './EstrelasQuiz'
+import { SessaoQuiz, type Rodada } from './SessaoQuiz'
+import { useProgressoQuiz } from './useProgressoQuiz'
 import '@/dominios/centro-treinamento/interface/treino.css'
 import './quiz.css'
 
 type Carga = { estado: 'carregando' } | { estado: 'erro' } | { estado: 'pronto'; banco: BancoQuiz }
-
-interface Rodada {
-  titulo: string
-  perguntas: PerguntaQuiz[]
-}
 
 /** A lista volta pelo deslize só quando está à vista (a rodada tem o seu). */
 function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
@@ -21,15 +33,133 @@ function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
   return null
 }
 
+/** Rodada de um nível: as perguntas dele, e no fim a melhor porcentagem, as estrelas e o XP de cada estrela nova. */
+function rodadaDoNivel(nivel: NivelQuiz): Rodada {
+  return {
+    titulo: `${nivel.id} · ${nivel.titulo}`,
+    sortear: () => nivel.perguntas,
+    terminar: (respostas) => {
+      const porcento = porcentagem(respostas)
+      const estrelas = estrelasDa(porcento)
+      atualizarProgressoQuiz((progresso) => registrarNivel(progresso, nivel, respostas))
+      const xp = ganharXp(eventosDasEstrelas(nivel.id, estrelas))
+      return { tipo: 'nivel', passou: passou(porcento), estrelas, xp }
+    },
+  }
+}
+
+/** Teste Geral: 8 perguntas sorteadas do capítulo. Passar com 70% dá XP uma vez. */
+function rodadaDoTeste(capitulo: CapituloQuiz, titulo: string): Rodada {
+  return {
+    titulo,
+    sortear: () => perguntasDoTeste(capitulo),
+    terminar: (respostas) => {
+      const aprovado = passou(porcentagem(respostas))
+      atualizarProgressoQuiz((progresso) => registrarTeste(progresso, capitulo, respostas))
+      const xp = aprovado ? ganharXp([eventoDoTeste(capitulo.id)]) : 0
+      return { tipo: 'teste', passou: aprovado, xp }
+    },
+  }
+}
+
+function Capitulo({
+  banco,
+  capitulo,
+  progresso,
+  aoAbrir,
+}: {
+  banco: BancoQuiz
+  capitulo: CapituloQuiz
+  progresso: ProgressoQuiz
+  aoAbrir: (rodada: Rodada) => void
+}) {
+  const { t, numero } = useI18n()
+  const tituloTeste = t('quiz.test.title', { n: numero(capitulo.id) })
+  const teste = progresso.testes[String(capitulo.id)]
+  const testeLiberado = testeAberto(progresso, capitulo)
+
+  return (
+    <section className="quiz-capitulo" aria-labelledby={`quiz-capitulo-${capitulo.id}`}>
+      <h2 id={`quiz-capitulo-${capitulo.id}`}>
+        <span className="quiz-capitulo__numero">{t('quiz.chapter', { n: numero(capitulo.id) })}</span>
+        {capitulo.titulo}
+      </h2>
+      <p className="quiz-capitulo__descricao">{capitulo.descricao}</p>
+      <ul className="quiz-niveis">
+        {capitulo.niveis.map((nivel) => {
+          const aberto = nivelAberto(banco, progresso, nivel.id)
+          const feito = progresso.niveis[nivel.id]
+          return (
+            <li key={nivel.id}>
+              <button
+                type="button"
+                className="quiz-nivel"
+                disabled={!aberto}
+                onClick={() => aoAbrir(rodadaDoNivel(nivel))}
+              >
+                <span className="quiz-nivel__id">{nivel.id}</span>
+                <span className="quiz-nivel__titulo">
+                  <strong>{nivel.titulo}</strong>
+                  <span>
+                    {!aberto
+                      ? t('quiz.locked')
+                      : feito
+                        ? t('quiz.best', { n: numero(feito.melhor) })
+                        : t('quiz.questions', { n: numero(nivel.perguntas.length) })}
+                  </span>
+                </span>
+                {aberto ? (
+                  <EstrelasQuiz estrelas={feito?.estrelas ?? 0} />
+                ) : (
+                  <i className="fas fa-lock quiz-nivel__seta" aria-hidden="true" />
+                )}
+              </button>
+            </li>
+          )
+        })}
+        <li>
+          <button
+            type="button"
+            className="quiz-nivel quiz-nivel--teste"
+            disabled={!testeLiberado}
+            onClick={() => aoAbrir(rodadaDoTeste(capitulo, tituloTeste))}
+          >
+            <span className="quiz-nivel__id">
+              <i className="fas fa-flag-checkered" aria-hidden="true" />
+            </span>
+            <span className="quiz-nivel__titulo">
+              <strong>{tituloTeste}</strong>
+              <span>
+                {!testeLiberado
+                  ? t('quiz.test.locked')
+                  : teste?.passou
+                    ? t('quiz.test.passed', { n: numero(teste.melhor) })
+                    : t('quiz.test.help')}
+              </span>
+            </span>
+            <i
+              className={`fas ${!testeLiberado ? 'fa-lock' : teste?.passou ? 'fa-circle-check' : 'fa-chevron-right'} quiz-nivel__seta`}
+              aria-hidden="true"
+            />
+          </button>
+        </li>
+      </ul>
+    </section>
+  )
+}
+
 /**
  * Tela do Quiz, aberta pelo cartão do Aprender: os capítulos com os seus
- * níveis, e tocar num nível começa a rodada no lugar da lista.
+ * níveis (abertos em sequência, com 70% no anterior) e o Teste Geral de cada
+ * capítulo. Tocar num nível começa a rodada no lugar da lista.
  */
 export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
-  const { t, numero } = useI18n()
+  const { t } = useI18n()
+  const progresso = useProgressoQuiz()
   const [tentativa, setTentativa] = useState(0)
   const [carga, setCarga] = useState<Carga>({ estado: 'carregando' })
   const [rodada, setRodada] = useState<Rodada | null>(null)
+  const [zerando, setZerando] = useState(false)
 
   useEffect(() => {
     let ativo = true
@@ -42,7 +172,9 @@ export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
     }
   }, [tentativa])
 
-  if (rodada) return <SessaoQuiz {...rodada} aoSair={() => setRodada(null)} />
+  if (rodada) return <SessaoQuiz rodada={rodada} aoSair={() => setRodada(null)} />
+
+  const temProgresso = progresso.respondidas > 0 || Object.keys(progresso.niveis).length > 0
 
   return (
     <section className="ptd-inicio treino quiz">
@@ -57,34 +189,37 @@ export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
           </button>
         </div>
       )}
-      {carga.estado === 'pronto' &&
-        carga.banco.capitulos.map((capitulo) => (
-          <section key={capitulo.id} className="quiz-capitulo" aria-labelledby={`quiz-capitulo-${capitulo.id}`}>
-            <h2 id={`quiz-capitulo-${capitulo.id}`}>
-              <span className="quiz-capitulo__numero">{t('quiz.chapter', { n: numero(capitulo.id) })}</span>
-              {capitulo.titulo}
-            </h2>
-            <p className="quiz-capitulo__descricao">{capitulo.descricao}</p>
-            <ul className="quiz-niveis">
-              {capitulo.niveis.map((nivel) => (
-                <li key={nivel.id}>
-                  <button
-                    type="button"
-                    className="quiz-nivel"
-                    onClick={() => setRodada({ titulo: `${nivel.id} · ${nivel.titulo}`, perguntas: nivel.perguntas })}
-                  >
-                    <span className="quiz-nivel__id">{nivel.id}</span>
-                    <span className="quiz-nivel__titulo">
-                      <strong>{nivel.titulo}</strong>
-                      <span>{t('quiz.questions', { n: numero(nivel.perguntas.length) })}</span>
-                    </span>
-                    <i className="fas fa-chevron-right quiz-nivel__seta" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      {carga.estado === 'pronto' && (
+        <>
+          {carga.banco.capitulos.map((capitulo) => (
+            <Capitulo
+              key={capitulo.id}
+              banco={carga.banco}
+              capitulo={capitulo}
+              progresso={progresso}
+              aoAbrir={setRodada}
+            />
+          ))}
+          {temProgresso && (
+            <button type="button" className="quiz-zerar" onClick={() => setZerando(true)}>
+              <i className="fas fa-rotate-left" aria-hidden="true" /> {t('quiz.reset.button')}
+            </button>
+          )}
+        </>
+      )}
+      {zerando && (
+        <ModalConfirmacao
+          titulo={t('quiz.reset.title')}
+          texto={t('quiz.reset.help')}
+          rotuloConfirmar={t('quiz.reset.confirm')}
+          perigo
+          aoFechar={() => setZerando(false)}
+          aoConfirmar={() => {
+            zerarProgressoQuiz()
+            setZerando(false)
+          }}
+        />
+      )}
     </section>
   )
 }

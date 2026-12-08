@@ -2,20 +2,24 @@ import { useEffect, useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { TextoComPedras } from '@/compartilhado/interface/TextoComPedras'
 import type { PerguntaQuiz } from '../logica/banco'
-import { porcentagem, type RespostaQuiz } from '../logica/rodada'
+import { porcentagem, type FimDaRodada, type RespostaQuiz } from '../logica/rodada'
+import { EstrelasQuiz } from './EstrelasQuiz'
 
 /**
- * Fim da rodada: acertos e porcentagem, uma linha por pergunta (com ícone além
- * da cor), voltar à lista e fazer de novo.
+ * Fim da rodada: acertos e porcentagem, as estrelas do nível, se passou (70%)
+ * e o XP do fim, uma linha por pergunta (com ícone além da cor), voltar à
+ * lista e fazer de novo.
  */
 export function ResultadoQuiz({
   perguntas,
   respostas,
+  fim,
   aoVoltar,
   aoFazerDeNovo,
 }: {
   perguntas: PerguntaQuiz[]
   respostas: RespostaQuiz[]
+  fim: FimDaRodada
   aoVoltar: () => void
   aoFazerDeNovo: () => void
 }) {
@@ -25,6 +29,7 @@ export function ResultadoQuiz({
     tituloRef.current?.focus()
   }, [])
   const acertos = respostas.filter((resposta) => resposta.certa).length
+  const situacao = `quiz.result.${fim.tipo === 'teste' ? 'test' : 'level'}${fim.passou ? 'Passed' : 'Failed'}`
 
   return (
     <section className="quiz-resultado" aria-labelledby="quiz-resultado-titulo">
@@ -35,6 +40,11 @@ export function ResultadoQuiz({
         <strong>{t('quiz.result.score', { correct: numero(acertos), total: numero(respostas.length) })}</strong>
         <span>{t('quiz.result.percent', { n: numero(porcentagem(respostas)) })}</span>
       </p>
+      {fim.estrelas !== undefined && <EstrelasQuiz estrelas={fim.estrelas} grande />}
+      <p className={`quiz-situacao${fim.passou ? ' passou' : ''}`}>
+        <i className={`fas ${fim.passou ? 'fa-circle-check' : 'fa-circle-info'}`} aria-hidden="true" /> {t(situacao)}
+      </p>
+      {fim.xp > 0 && <p className="treino-xp">{t('training.feedback.xp', { n: fim.xp })}</p>}
       <ol className="quiz-linhas">
         {respostas.map(({ id, certa }) => {
           const pergunta = perguntas.find((item) => item.id === id)

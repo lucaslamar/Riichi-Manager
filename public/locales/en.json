@@ -409,7 +409,10 @@
       },
       "waits": "Your waits",
       "otherWait": "Other"
-    }
+    },
+    "quizAccuracy": "Quiz accuracy",
+    "quizLevels": "Quiz levels",
+    "quizStars": "Quiz stars"
   },
   "learnHub": {
     "tutorialHelp": "Learn to play from scratch, page by page.",
@@ -4842,7 +4845,27 @@
       "score": "{{correct}} of {{total}}",
       "percent": "{{n}}% correct",
       "back": "Back to levels",
-      "again": "Try again"
+      "again": "Try again",
+      "levelPassed": "You passed the level!",
+      "levelFailed": "Get 70% to pass the level.",
+      "testPassed": "You passed the final test!",
+      "testFailed": "Get 70% to pass the final test."
+    },
+    "xpCap": "You already earned today's 50 XP from repeated questions.",
+    "stars": "{{n}} of 3 stars",
+    "locked": "Pass the previous level with 70% to unlock",
+    "best": "Best: {{n}}%",
+    "test": {
+      "title": "Chapter {{n}} final test",
+      "help": "8 random questions from the chapter",
+      "locked": "Pass every level in the chapter to unlock",
+      "passed": "Passed · best: {{n}}%"
+    },
+    "reset": {
+      "button": "Reset Quiz progress",
+      "title": "Reset Quiz progress?",
+      "help": "Levels lock again and stars are cleared. The XP you earned stays.",
+      "confirm": "Reset"
     }
   }
 }

@@ -1,10 +1,11 @@
 import { interpretarHistorico } from '@/dominios/desafio-diario/logica/historico'
 import type { HistoricoDesafio } from '@/dominios/desafio-diario/logica/tipos'
+import { interpretarProgressoQuiz, type ProgressoQuiz } from '@/dominios/aprender-a-jogar/quiz/logica/progresso'
 import { interpretarPerfil, type PerfilJogador } from './perfil'
 
 /**
  * Arquivo de progresso, para levar o Perfil a outro aparelho: o perfil (nome,
- * XP, conquistas), o progresso do Tutorial, os dias do Desafio do dia e os números do Treino. É separado do backup de partidas
+ * XP, conquistas), o progresso do Tutorial, os dias do Desafio do dia, os números do Treino e o progresso do Quiz. É separado do backup de partidas
  * (`services/backup`). Puro: quem lê e grava é `persistencia/progressoLocal.ts`.
  *
  * Mudou a forma de um jeito que versões antigas não entendem? Sobe `VERSAO_ARQUIVO`.
@@ -24,6 +25,8 @@ export interface ArquivoProgresso {
   desafio?: HistoricoDesafio
   /** Números do Treino (`riichi-treino-v1`, hoje os do Simulador). Arquivos antigos não têm. */
   treino?: Record<string, unknown>
+  /** Níveis, estrelas e Teste Geral do Quiz (`riichi-quiz-progresso-v1`). Arquivos antigos não têm. */
+  quiz?: ProgressoQuiz
 }
 
 export type ErroProgresso = 'naoEhJson' | 'naoEhProgresso' | 'versaoNova' | 'corrompido'
@@ -36,6 +39,7 @@ export function montarProgresso(
   agora: Date,
   desafio?: HistoricoDesafio,
   treino?: Record<string, unknown> | null,
+  quiz?: ProgressoQuiz | null,
 ): ArquivoProgresso {
   return {
     app: MARCA,
@@ -46,6 +50,7 @@ export function montarProgresso(
     tutorial,
     ...(desafio && { desafio }),
     ...(treino && { treino }),
+    ...(quiz && { quiz }),
   }
 }
 
@@ -73,6 +78,7 @@ export function validarProgresso(texto: string): ValidacaoProgresso {
   if (!perfil || typeof lido.exportadoEm !== 'string' || (tutorial !== null && !ehObjeto(tutorial))) {
     return { ok: false, erro: 'corrompido' }
   }
+  const quiz = interpretarProgressoQuiz(lido.quiz)
   return {
     ok: true,
     progresso: {
@@ -84,6 +90,7 @@ export function validarProgresso(texto: string): ValidacaoProgresso {
       tutorial,
       ...(ehObjeto(lido.desafio) && { desafio: interpretarHistorico(lido.desafio) }),
       ...(ehObjeto(lido.treino) && { treino: lido.treino }),
+      ...(quiz && { quiz }),
     },
   }
 }

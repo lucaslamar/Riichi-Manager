@@ -17,10 +17,14 @@ export const FONTES_XP = {
   // O Tutorial não tem mais perguntas (decisão do usuário em 03/12/2026). O XP
   // já ganho com elas (eventos 'tutorial-pergunta:…') fica no perfil, e esse
   // id não deve ser usado de novo.
-  // Quiz novo (passos 08 a 10 das specs): o acerto chama `ganharXp` com esta
-  // fonte e `xp: 10 × dificuldade`; as outras linhas da tabela entram como
-  // fontes novas (repetição 2, revisar erros 5, estrelas 10/20/30, Teste Geral 100).
+  /** Quiz: primeiro acerto da pergunta, `xp: 10 × dificuldade`, chave = id da pergunta. */
   quizAcerto: { id: 'quiz-acerto', xp: 10 },
+  /** Quiz: acerto de pergunta já acertada antes, até 50 por dia (decisão do usuário em 08/12/2026). */
+  quizRepeticao: { id: 'quiz-repeticao', xp: 2, limiteDiario: 50 },
+  /** Quiz: cada estrela do nível na primeira vez, `xp: 10 × estrela` (10, 20 e 30). */
+  quizEstrela: { id: 'quiz-estrela', xp: 10 },
+  /** Quiz: Teste Geral do capítulo passado (70%), uma vez por capítulo. */
+  quizTesteGeral: { id: 'quiz-teste-geral', xp: 100 },
   /** Acerto no Treino: `xp: 2 × dificuldade`, até 150 por dia somando todos os modos. */
   treinoAcerto: { id: 'treino-acerto', xp: 2, limiteDiario: 150 },
   /** Treino: a cada 10 acertos seguidos. */
