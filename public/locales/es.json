@@ -4895,7 +4895,7 @@
     "seeInGuide": "Ver en la Guía",
     "review": {
       "title": "Repasar errores",
-      "count": "{{n}} preguntas para repasar",
+      "count": "Preguntas para repasar: {{n}}",
       "empty": "Las preguntas que falles aparecen aquí"
     }
   }

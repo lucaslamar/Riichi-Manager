@@ -4872,7 +4872,7 @@
     "seeInGuide": "See in the Guide",
     "review": {
       "title": "Review mistakes",
-      "count": "{{n}} questions to review",
+      "count": "Questions to review: {{n}}",
       "empty": "Questions you get wrong show up here"
     }
   }

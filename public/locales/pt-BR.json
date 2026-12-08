@@ -4872,7 +4872,7 @@
     "seeInGuide": "Ver no Guia",
     "review": {
       "title": "Revisar erros",
-      "count": "{{n}} perguntas para revisar",
+      "count": "Perguntas para revisar: {{n}}",
       "empty": "As perguntas que você errar aparecem aqui"
     }
   }
