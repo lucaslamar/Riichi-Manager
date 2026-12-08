@@ -34,11 +34,11 @@ function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
   return null
 }
 
-/** Rodada de um nível: as perguntas dele, e no fim a melhor porcentagem, as estrelas e o XP de cada estrela nova. */
+/** Rodada de um nível: as perguntas dele em ordem sorteada, e no fim a melhor porcentagem, as estrelas e o XP de cada estrela nova. */
 function rodadaDoNivel(nivel: NivelQuiz): Rodada {
   return {
     titulo: `${nivel.id} · ${nivel.titulo}`,
-    sortear: () => nivel.perguntas,
+    sortear: () => embaralhar(nivel.perguntas),
     terminar: (respostas) => {
       const porcento = porcentagem(respostas)
       const estrelas = estrelasDa(porcento)
