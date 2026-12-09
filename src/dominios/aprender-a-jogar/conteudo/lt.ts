@@ -899,7 +899,7 @@ const modulos: TutorialModule[] = [
         id: 'palitos',
         number: '8.1',
         title: 'Lazdelės',
-        termos: ['riichi', 'honba'],
+        termos: ['riichi'],
         blocks: [
           {
             type: 'text',
@@ -1005,7 +1005,7 @@ const modulos: TutorialModule[] = [
         id: 'honba-empate',
         number: '8.6',
         title: 'Honba, lygiosios ir chombo',
-        termos: ['honba', 'empate'],
+        termos: ['empate'],
         blocks: [
           {
             type: 'text',
@@ -1522,7 +1522,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: 'Suklydęs žaidėjas dar ir moka baudą. Kiek – pamatysite {{onde:pontos}}.',
+        md: 'Suklydęs žaidėjas dar ir moka baudą. Kiek – matėte {{onde:pontos}}.',
       },
     ],
   },
@@ -1538,7 +1538,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: 'Kiekviena honba padaro kitą pergalę brangesnę. Kiek – pamatysite {{onde:pontos}}.',
+        md: 'Kiekviena honba padaro kitą pergalę brangesnę. Kiek – matėte {{onde:pontos}}.',
       },
     ],
   },
@@ -2245,16 +2245,40 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Toliau',
     cover:
-      'Yaku, furiten, chombo ir honba: tikro žaidimo taisyklės, dar neskaičiuojant taškų.',
+      'Yaku: tikro žaidimo taisyklės, dar neskaičiuojant taškų.',
     milestone: {
       title: 'Jau galite žaisti!',
       md: 'Prieš tęsdami ==sužaiskite raundą== (tonpuusen). Kol kas be yaku ir neskaičiuojant taškų: laimi užbaigęs ranką, o Rytai pereina taip, kaip ką tik matėte.\nTai, ką matėte iki šiol, yra **pagrindas**. Visas žaidimas yra platesnis, o kiti moduliai parodo likusią dalį.',
     },
+    modules: ['yakus'].map(modulo),
+  },
+  {
+    id: 'pontos-parte',
+    number: 3,
+    title: 'Taškai',
+    cover: 'Kiek verta kiekviena ranka, su dora ir kan.',
+    milestone: {
+      title: 'Žaiskite dar kartą!',
+      md: 'Prieš taškus ==sužaiskite partiją==, kurioje yaku jau privalomas. Vis dar neskaičiuodami taškų užsirašykite, kas laimi kiekvieną ranką, o pabaigoje laimi tas, kas laimėjo daugiausia rankų.',
+    },
+    modules: ['pontos', 'dora', 'kan'].map(modulo),
+  },
+  {
+    id: 'aprofundando',
+    number: 4,
+    title: 'Giliau',
+    cover:
+      'Daugiau taisyklių, galiojančių kiekvienoje partijoje.',
     modules: [
-      modulo('yakus'),
+      moduloRegras(
+        'regras',
+        11,
+        'Daugiau taisyklių',
+        'Detalės, kurios taip pat yra žaidimo dalis.',
+      ),
       moduloRegras(
         'chombo-honba',
-        7,
+        11.5,
         'Furiten, chombo ir honba',
         'Kada negalima laimėti ron būdu, klaida, kuri panaikina ranką, ir ranka, kuri kartojasi.',
         [
@@ -2282,32 +2306,6 @@ const tutorialParts: TutorialPart[] = [
             answer: 'Tai chombo. Be yaku ranka negali laimėti, o paskelbus pergalę taip ranka panaikinama.',
           },
         ],
-      ),
-    ],
-  },
-  {
-    id: 'pontos-parte',
-    number: 3,
-    title: 'Taškai',
-    cover: 'Kiek verta kiekviena ranka, su dora ir kan.',
-    milestone: {
-      title: 'Žaiskite dar kartą!',
-      md: 'Prieš taškus ==sužaiskite partiją==, kurioje yaku jau privalomas. Vis dar neskaičiuodami taškų užsirašykite, kas laimi kiekvieną ranką, o pabaigoje laimi tas, kas laimėjo daugiausia rankų.',
-    },
-    modules: ['pontos', 'dora', 'kan'].map(modulo),
-  },
-  {
-    id: 'aprofundando',
-    number: 4,
-    title: 'Giliau',
-    cover:
-      'Daugiau taisyklių, galiojančių kiekvienoje partijoje.',
-    modules: [
-      moduloRegras(
-        'regras',
-        11,
-        'Daugiau taisyklių',
-        'Detalės, kurios taip pat yra žaidimo dalis.',
       ),
     ],
   },

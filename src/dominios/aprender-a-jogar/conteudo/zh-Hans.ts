@@ -890,7 +890,7 @@ const modulos: TutorialModule[] = [
         id: 'palitos',
         number: '8.1',
         title: '点棒',
-        termos: ['riichi', 'honba'],
+        termos: ['riichi'],
         blocks: [
           {
             type: 'text',
@@ -996,7 +996,7 @@ const modulos: TutorialModule[] = [
         id: 'honba-empate',
         number: '8.6',
         title: '本场、流局和错和',
-        termos: ['honba', 'empate'],
+        termos: ['empate'],
         blocks: [
           {
             type: 'text',
@@ -1494,7 +1494,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '犯规的人还要付罚分。多少，你会在{{onde:pontos}}中看到。',
+        md: '犯规的人还要付罚分。多少，你已在{{onde:pontos}}中看到。',
       },
     ],
   },
@@ -1510,7 +1510,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '每个本场都会让下一次和牌更值钱。多少，你会在{{onde:pontos}}中看到。',
+        md: '每个本场都会让下一次和牌更值钱。多少，你已在{{onde:pontos}}中看到。',
       },
     ],
   },
@@ -2217,16 +2217,35 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: '更进一步',
     cover:
-      '役、振听、错和与本场：真正的游戏规则，但还不计点数。',
+      '役：真正的游戏规则，但还不计点数。',
     milestone: {
       title: '你已经可以玩了！',
       md: '继续之前，先==玩一局==（东风战）。现在不用役，也不计点数：谁先完成手牌谁赢，东按你刚看到的方式传下去。\n到这里是**基础**。完整的游戏还有更多，接下来的模块会介绍其余内容。',
     },
+    modules: ['yakus'].map(modulo),
+  },
+  {
+    id: 'pontos-parte',
+    number: 3,
+    title: '点数',
+    cover: '每手牌值多少，包括宝牌和杠。',
+    milestone: {
+      title: '再玩一局！',
+      md: '进入点数之前，先在要求有役的规则下==玩一局==。还是不计点数：记下每一局谁和了，最后和牌次数最多的人获胜。',
+    },
+    modules: ['pontos', 'dora', 'kan'].map(modulo),
+  },
+  {
+    id: 'aprofundando',
+    number: 4,
+    title: '深入学习',
+    cover:
+      '每局都适用的更多规则。',
     modules: [
-      modulo('yakus'),
+      moduloRegras('regras', 11, '更多规则', '这些细节也是游戏的一部分。'),
       moduloRegras(
         'chombo-honba',
-        7,
+        11.5,
         '振听、错和与本场',
         '不能荣和的时候、让手牌作废的失误，以及重复的一局。',
         [
@@ -2255,27 +2274,6 @@ const tutorialParts: TutorialPart[] = [
           },
         ],
       ),
-    ],
-  },
-  {
-    id: 'pontos-parte',
-    number: 3,
-    title: '点数',
-    cover: '每手牌值多少，包括宝牌和杠。',
-    milestone: {
-      title: '再玩一局！',
-      md: '进入点数之前，先在要求有役的规则下==玩一局==。还是不计点数：记下每一局谁和了，最后和牌次数最多的人获胜。',
-    },
-    modules: ['pontos', 'dora', 'kan'].map(modulo),
-  },
-  {
-    id: 'aprofundando',
-    number: 4,
-    title: '深入学习',
-    cover:
-      '每局都适用的更多规则。',
-    modules: [
-      moduloRegras('regras', 11, '更多规则', '这些细节也是游戏的一部分。'),
     ],
   },
   {

@@ -900,7 +900,7 @@ const modulos: TutorialModule[] = [
         id: 'palitos',
         number: '8.1',
         title: '점봉',
-        termos: ['riichi', 'honba'],
+        termos: ['riichi'],
         blocks: [
           {
             type: 'text',
@@ -1006,7 +1006,7 @@ const modulos: TutorialModule[] = [
         id: 'honba-empate',
         number: '8.6',
         title: '본장, 유국, 촌보',
-        termos: ['honba', 'empate'],
+        termos: ['empate'],
         blocks: [
           {
             type: 'text',
@@ -1515,7 +1515,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '실수한 사람은 벌칙으로 점수도 냅니다. 얼마인지는 {{onde:pontos}}에서 봅니다.',
+        md: '실수한 사람은 벌칙으로 점수도 냅니다. 얼마인지는 {{onde:pontos}}에서 보았습니다.',
       },
     ],
   },
@@ -1531,7 +1531,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '본장은 다음 화료를 더 비싸게 만듭니다. 얼마인지는 {{onde:pontos}}에서 봅니다.',
+        md: '본장은 다음 화료를 더 비싸게 만듭니다. 얼마인지는 {{onde:pontos}}에서 보았습니다.',
       },
     ],
   },
@@ -2238,16 +2238,35 @@ export const tutorialParts: TutorialPart[] = [
     number: 2,
     title: '한 걸음 더',
     cover:
-      '역, 후리텐, 촌보, 본장: 점수는 아직 세지 않고 실제 게임의 규칙을.',
+      '역: 점수는 아직 세지 않고 실제 게임의 규칙을.',
     milestone: {
       title: '이제 칠 수 있습니다!',
       md: '계속하기 전에 ==한 판 쳐 보세요==(동풍전). 지금은 역도 점수 계산도 없이: 손패를 완성한 사람이 이기고, 방금 본 대로 동이 넘어갑니다.\n지금까지 본 것은 **기초**입니다. 완전한 게임은 더 넓고, 다음 모듈들이 나머지를 보여 줍니다.',
     },
+    modules: ['yakus'].map(modulo),
+  },
+  {
+    id: 'pontos-parte',
+    number: 3,
+    title: '점수',
+    cover: '각 손패의 값, 도라와 깡까지.',
+    milestone: {
+      title: '다시 쳐 보세요!',
+      md: '점수로 넘어가기 전에, 역이 있어야 하는 규칙으로 ==한 판 쳐 보세요==. 점수는 아직 세지 않고 국마다 누가 이겼는지 적어 두었다가, 가장 많이 이긴 사람이 이깁니다.',
+    },
+    modules: ['pontos', 'dora', 'kan'].map(modulo),
+  },
+  {
+    id: 'aprofundando',
+    number: 4,
+    title: '더 깊이',
+    cover:
+      '모든 대국에 적용되는 더 많은 규칙.',
     modules: [
-      modulo('yakus'),
+      moduloRegras('regras', 11, '더 많은 규칙', '이것도 게임의 일부인 세부 규칙.'),
       moduloRegras(
         'chombo-honba',
-        7,
+        11.5,
         '후리텐, 촌보와 본장',
         '론으로 화료할 수 없을 때, 화료를 무효로 만드는 실수, 그리고 반복되는 국.',
         [
@@ -2276,27 +2295,6 @@ export const tutorialParts: TutorialPart[] = [
           },
         ],
       ),
-    ],
-  },
-  {
-    id: 'pontos-parte',
-    number: 3,
-    title: '점수',
-    cover: '각 손패의 값, 도라와 깡까지.',
-    milestone: {
-      title: '다시 쳐 보세요!',
-      md: '점수로 넘어가기 전에, 역이 있어야 하는 규칙으로 ==한 판 쳐 보세요==. 점수는 아직 세지 않고 국마다 누가 이겼는지 적어 두었다가, 가장 많이 이긴 사람이 이깁니다.',
-    },
-    modules: ['pontos', 'dora', 'kan'].map(modulo),
-  },
-  {
-    id: 'aprofundando',
-    number: 4,
-    title: '더 깊이',
-    cover:
-      '모든 대국에 적용되는 더 많은 규칙.',
-    modules: [
-      moduloRegras('regras', 11, '더 많은 규칙', '이것도 게임의 일부인 세부 규칙.'),
     ],
   },
   {

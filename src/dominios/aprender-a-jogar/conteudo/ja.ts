@@ -894,7 +894,7 @@ const modulos: TutorialModule[] = [
         id: 'palitos',
         number: '8.1',
         title: '点棒',
-        termos: ['riichi', 'honba'],
+        termos: ['riichi'],
         blocks: [
           {
             type: 'text',
@@ -1000,7 +1000,7 @@ const modulos: TutorialModule[] = [
         id: 'honba-empate',
         number: '8.6',
         title: '本場、流局、チョンボ',
-        termos: ['honba', 'empate'],
+        termos: ['empate'],
         blocks: [
           {
             type: 'text',
@@ -1507,7 +1507,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '間違えた人は罰則として支払いもします。いくらかは{{onde:pontos}}で見ます。',
+        md: '間違えた人は罰則として支払いもします。いくらかは{{onde:pontos}}で見ました。',
       },
     ],
   },
@@ -1523,7 +1523,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: '本場は次の和了を高くします。いくらかは{{onde:pontos}}で見ます。',
+        md: '本場は次の和了を高くします。いくらかは{{onde:pontos}}で見ました。',
       },
     ],
   },
@@ -2230,16 +2230,35 @@ const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'さらに先へ',
     cover:
-      '役、振聴、チョンボ、本場：点数はまだ数えずに、本当のゲームのルールを。',
+      '役：点数はまだ数えずに、本当のゲームのルールを。',
     milestone: {
       title: 'もう遊べます！',
       md: '先に進む前に、==1回遊びましょう==（東風戦）。今は役なし・点数なしで、手を完成させた人の勝ちです。東は今見たとおりに移ります。\nここまでが**基本**です。本当のゲームはさらに続き、次のモジュールで残りを説明します。',
     },
+    modules: ['yakus'].map(modulo),
+  },
+  {
+    id: 'pontos-parte',
+    number: 3,
+    title: '点数',
+    cover: '手の値段を、ドラとカンも含めて。',
+    milestone: {
+      title: 'もう一度遊びましょう！',
+      md: '点数に進む前に、役ありで==1回遊びましょう==。点数はまだ数えず、誰が和了したかを毎局メモして、和了の多い人の勝ちにします。',
+    },
+    modules: ['pontos', 'dora', 'kan'].map(modulo),
+  },
+  {
+    id: 'aprofundando',
+    number: 4,
+    title: 'もっと深く',
+    cover:
+      'どの対局にも関わるその他のルール。',
     modules: [
-      modulo('yakus'),
+      moduloRegras('regras', 11, 'その他のルール', 'これらもゲームの一部です。'),
       moduloRegras(
         'chombo-honba',
-        7,
+        11.5,
         '振聴、チョンボと本場',
         'ロンで和了できないとき、手を無効にするミス、そして繰り返される局。',
         [
@@ -2268,27 +2287,6 @@ const tutorialParts: TutorialPart[] = [
           },
         ],
       ),
-    ],
-  },
-  {
-    id: 'pontos-parte',
-    number: 3,
-    title: '点数',
-    cover: '手の値段を、ドラとカンも含めて。',
-    milestone: {
-      title: 'もう一度遊びましょう！',
-      md: '点数に進む前に、役ありで==1回遊びましょう==。点数はまだ数えず、誰が和了したかを毎局メモして、和了の多い人の勝ちにします。',
-    },
-    modules: ['pontos', 'dora', 'kan'].map(modulo),
-  },
-  {
-    id: 'aprofundando',
-    number: 4,
-    title: 'もっと深く',
-    cover:
-      'どの対局にも関わるその他のルール。',
-    modules: [
-      moduloRegras('regras', 11, 'その他のルール', 'これらもゲームの一部です。'),
     ],
   },
   {

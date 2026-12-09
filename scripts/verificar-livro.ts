@@ -6,6 +6,7 @@
  * Uso: npm run test:livro
  */
 import assert from 'node:assert/strict'
+import { IDIOMAS_SUPORTADOS } from '../src/compartilhado/i18n/idiomas'
 import { conteudoGuia } from '../src/dominios/aprender-a-jogar/conteudo'
 import {
   fimDoModulo,
@@ -65,6 +66,17 @@ teste('página salva que existe abre nela, e a que sumiu não abre', () => {
   assert.equal(indiceDaPaginaSalva(livro, 'nao-existe'), -1)
   assert.equal(indiceDaPaginaSalva(livro, 'nao-existe-quiz'), -1)
   assert.equal(indiceDaPaginaSalva(livro, undefined), -1)
+})
+
+teste('Furiten, chombo e honba é o 11.5, na Parte 4, depois do 11, em todos os idiomas', () => {
+  for (const idioma of IDIOMAS_SUPORTADOS) {
+    const parte4 = conteudoGuia(idioma).tutorialParts.find((parte) => parte.number === 4)
+    assert.ok(parte4, idioma)
+    assert.deepEqual(parte4.modules.map(({ id, number }) => [id, number]), [['regras', 11], ['chombo-honba', 11.5]], idioma)
+    const modulo = parte4.modules[1]
+    assert.deepEqual(modulo.pages.map(({ id, number }) => [id, number]), [['furiten', '11.5.1'], ['chombo', '11.5.2'], ['honba', '11.5.3']], idioma)
+  }
+  assert.ok(indiceDaPaginaSalva(livro, 'honba') > livro.findIndex(({ id }) => id === 'capa-regras'))
 })
 
 console.log(`Livro do Tutorial: ${testes} testes ok.`)

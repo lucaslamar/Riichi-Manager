@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.11.1 - 2026-12-08
+
+### Alterado
+
+- **Tutorial**: o módulo Furiten, chombo e honba saiu da Parte 2 e agora é o 11.5, na Parte 4 (Aprofundando), logo depois de Mais regras. A Parte 2 ficou só com os Yaku. Quem já tinha concluído o módulo continua com ele concluído. Nos Pontos, a palavra honba agora abre o glossário.
+
 ## 8.11.0 - 2026-12-08
 
 ### Adicionado

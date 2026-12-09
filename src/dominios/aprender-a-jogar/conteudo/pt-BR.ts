@@ -910,7 +910,7 @@ const modulos: TutorialModule[] = [
         id: 'palitos',
         number: '8.1',
         title: 'Os palitos',
-        termos: ['riichi', 'honba'],
+        termos: ['riichi'],
         blocks: [
           {
             type: 'text',
@@ -1016,7 +1016,7 @@ const modulos: TutorialModule[] = [
         id: 'honba-empate',
         number: '8.6',
         title: 'Honba, empate e chombo',
-        termos: ['honba', 'empate'],
+        termos: ['empate'],
         blocks: [
           {
             type: 'text',
@@ -1534,7 +1534,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: 'Quem erra também paga uma multa. Quanto, você vê na {{onde:pontos}}.',
+        md: 'Quem erra também paga uma multa. Quanto, você viu na {{onde:pontos}}.',
       },
     ],
   },
@@ -1550,7 +1550,7 @@ const topicosRegras: TopicoRegras[] = [
       },
       {
         type: 'tip',
-        md: 'Cada honba deixa a próxima vitória mais cara. Quanto, você vê na {{onde:pontos}}.',
+        md: 'Cada honba deixa a próxima vitória mais cara. Quanto, você viu na {{onde:pontos}}.',
       },
     ],
   },
@@ -2257,16 +2257,35 @@ export const tutorialParts: TutorialPart[] = [
     number: 2,
     title: 'Para ir além',
     cover:
-      'Yaku, furiten, chombo e honba: as regras do jogo de verdade, ainda sem contar pontos.',
+      'Yaku: as regras do jogo de verdade, ainda sem contar pontos.',
     milestone: {
       title: 'Você já pode jogar!',
       md: 'Antes de seguir, ==jogue uma rodada== (um tonpuusen). Por enquanto, sem yaku e sem contar pontos: quem completa a mão ganha, e o Leste passa adiante como você acabou de ver.\nO que você viu até aqui é a **base**. O jogo completo vai além, e os próximos módulos mostram o resto.',
     },
+    modules: ['yakus'].map(modulo),
+  },
+  {
+    id: 'pontos-parte',
+    number: 3,
+    title: 'Pontos',
+    cover: 'Quanto vale cada mão, com dora e kan.',
+    milestone: {
+      title: 'Jogue de novo!',
+      md: 'Antes dos pontos, ==jogue uma partida== já valendo o yaku. Ainda sem contar pontos: anote quem vence cada mão e, no fim, vence quem ganhou mais mãos.',
+    },
+    modules: ['pontos', 'dora', 'kan'].map(modulo),
+  },
+  {
+    id: 'aprofundando',
+    number: 4,
+    title: 'Aprofundando',
+    cover:
+      'Mais regras que também valem em toda partida.',
     modules: [
-      modulo('yakus'),
+      moduloRegras('regras', 11, 'Mais regras', 'Detalhes que também fazem parte do jogo.'),
       moduloRegras(
         'chombo-honba',
-        7,
+        11.5,
         'Furiten, chombo e honba',
         'Quando não dá para vencer por ron, o erro que anula a mão e a mão que se repete.',
         [
@@ -2295,27 +2314,6 @@ export const tutorialParts: TutorialPart[] = [
           },
         ],
       ),
-    ],
-  },
-  {
-    id: 'pontos-parte',
-    number: 3,
-    title: 'Pontos',
-    cover: 'Quanto vale cada mão, com dora e kan.',
-    milestone: {
-      title: 'Jogue de novo!',
-      md: 'Antes dos pontos, ==jogue uma partida== já valendo o yaku. Ainda sem contar pontos: anote quem vence cada mão e, no fim, vence quem ganhou mais mãos.',
-    },
-    modules: ['pontos', 'dora', 'kan'].map(modulo),
-  },
-  {
-    id: 'aprofundando',
-    number: 4,
-    title: 'Aprofundando',
-    cover:
-      'Mais regras que também valem em toda partida.',
-    modules: [
-      moduloRegras('regras', 11, 'Mais regras', 'Detalhes que também fazem parte do jogo.'),
     ],
   },
   {
