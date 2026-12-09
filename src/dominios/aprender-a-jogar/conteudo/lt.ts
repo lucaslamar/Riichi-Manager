@@ -1326,26 +1326,6 @@ const modulos: TutorialModule[] = [
 
 const topicosRegras: TopicoRegras[] = [
   {
-    id: 'furiten',
-    section: 'chombo-honba',
-    title: 'Furiten',
-    termos: ['furiten'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'Esant furiten negalima laimėti ron būdu, tik tsumo. Tai galioja ==visiems== jūsų laukiamiems akmenims, ne tik tam, dėl kurio atsirado furiten. Paskelbti ron esant furiten paprastai yra chombo.',
-      },
-      {
-        type: 'text',
-        md: '- **Dėl išmestų akmenų**: akmuo, kuris užbaigtų jūsų ranką, yra tarp jūsų išmestų akmenų. Trunka, kol pakeisite laukimą.\n- **Laikinas**: praleidote akmenį, kuris užbaigtų ranką, nepaskelbę ron. Trunka iki kito jūsų išmetimo.\n- **Po Riichi**: paskelbę Riichi praleidote akmenį, kuris užbaigtų ranką. Trunka iki rankos pabaigos.',
-      },
-      {
-        type: 'tip',
-        md: 'Svarbu rankos forma, ne yaku. Jei akmuo užbaigtų ranką, furiten galioja net jei su juo neturėtumėte yaku laimėti.',
-      },
-    ],
-  },
-  {
     id: 'kuikae',
     section: 'regras',
     title: 'Draudžiamas keitimas (kuikae)',
@@ -1507,42 +1487,6 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'chombo',
-    section: 'chombo-honba',
-    title: 'Chombo',
-    termos: ['chombo'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'Sunkus pažeidimas, sugadinantis ranką taip, kad jos nebeįmanoma atitaisyti. Dažniausi atvejai:\n- Paskelbti laimėjimą su nebaigta ranka, be yaku arba esant furiten.\n- Paskelbti Riichi nesant tenpai. Tai paaiškėja, kai ranka baigiasi lygiosiomis ir ją reikia parodyti.\n- Po Riichi padaryti uždarą kan, kuris pakeičia laukimą.\n- Nugriauti sieną arba per klaidą atskleisti ranką.',
-      },
-      {
-        type: 'text',
-        md: 'Ranka panaikinama ir žaidžiama iš naujo su tuo pačiu honba skaičiumi, o kas joje paskelbė Riichi, atsiima statymą.',
-      },
-      {
-        type: 'tip',
-        md: 'Suklydęs žaidėjas dar ir moka baudą. Kiek – matėte {{onde:pontos}}.',
-      },
-    ],
-  },
-  {
-    id: 'honba',
-    section: 'chombo-honba',
-    title: 'Honba',
-    termos: ['honba'],
-    blocks: [
-      {
-        type: 'text',
-        md: '**Honba** skaičius padidėja vienu, kai laimi oya arba kai ranka baigiasi be laimėtojo, net jei Rytai pereina kitam. Oya padeda ant stalo 100 taškų lazdelę, kad būtų matyti, kiek jų yra. Kai laimi ko, skaičius grįžta į nulį.',
-      },
-      {
-        type: 'tip',
-        md: 'Kiekviena honba padaro kitą pergalę brangesnę. Kiek – matėte {{onde:pontos}}.',
-      },
-    ],
-  },
-  {
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: Rytai ir Pietūs',
@@ -1563,8 +1507,64 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'sanma',
+    id: 'furiten',
     section: 'regras',
+    title: 'Furiten',
+    termos: ['furiten'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'Esant furiten negalima laimėti ron būdu, tik tsumo. Tai galioja ==visiems== jūsų laukiamiems akmenims, ne tik tam, dėl kurio atsirado furiten. Paskelbti ron esant furiten paprastai yra chombo.',
+      },
+      {
+        type: 'text',
+        md: '- **Dėl išmestų akmenų**: akmuo, kuris užbaigtų jūsų ranką, yra tarp jūsų išmestų akmenų. Trunka, kol pakeisite laukimą.\n- **Laikinas**: praleidote akmenį, kuris užbaigtų ranką, nepaskelbę ron. Trunka iki kito jūsų išmetimo.\n- **Po Riichi**: paskelbę Riichi praleidote akmenį, kuris užbaigtų ranką. Trunka iki rankos pabaigos.',
+      },
+      {
+        type: 'tip',
+        md: 'Svarbu rankos forma, ne yaku. Jei akmuo užbaigtų ranką, furiten galioja net jei su juo neturėtumėte yaku laimėti.',
+      },
+    ],
+  },
+  {
+    id: 'chombo',
+    section: 'regras',
+    title: 'Chombo',
+    termos: ['chombo'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'Sunkus pažeidimas, sugadinantis ranką taip, kad jos nebeįmanoma atitaisyti. Dažniausi atvejai:\n- Paskelbti laimėjimą su nebaigta ranka, be yaku arba esant furiten.\n- Paskelbti Riichi nesant tenpai. Tai paaiškėja, kai ranka baigiasi lygiosiomis ir ją reikia parodyti.\n- Po Riichi padaryti uždarą kan, kuris pakeičia laukimą.\n- Nugriauti sieną arba per klaidą atskleisti ranką.',
+      },
+      {
+        type: 'text',
+        md: 'Ranka panaikinama ir žaidžiama iš naujo su tuo pačiu honba skaičiumi, o kas joje paskelbė Riichi, atsiima statymą.',
+      },
+      {
+        type: 'tip',
+        md: 'Suklydęs žaidėjas dar ir moka baudą. Kiek – matėte {{onde:pontos}}.',
+      },
+    ],
+  },
+  {
+    id: 'honba',
+    section: 'regras',
+    title: 'Honba',
+    termos: ['honba'],
+    blocks: [
+      {
+        type: 'text',
+        md: '**Honba** skaičius padidėja vienu, kai laimi oya arba kai ranka baigiasi be laimėtojo, net jei Rytai pereina kitam. Oya padeda ant stalo 100 taškų lazdelę, kad būtų matyti, kiek jų yra. Kai laimi ko, skaičius grįžta į nulį.',
+      },
+      {
+        type: 'tip',
+        md: 'Kiekviena honba padaro kitą pergalę brangesnę. Kiek – matėte {{onde:pontos}}.',
+      },
+    ],
+  },
+  {
+    id: 'sanma',
+    section: 'tres-jogadores',
     title: "Sanma: 3 žaidėjai",
     blocks: [
       { type: 'text', md: "**Sanma** yra Riichi trims žaidėjams, populiarus Japonijoje ir Mahjong Soul. Taisyklės tos pačios, su skirtumais žemiau." },
@@ -2275,12 +2275,6 @@ const tutorialParts: TutorialPart[] = [
         11,
         'Daugiau taisyklių',
         'Detalės, kurios taip pat yra žaidimo dalis.',
-      ),
-      moduloRegras(
-        'chombo-honba',
-        11.5,
-        'Furiten, chombo ir honba',
-        'Kada negalima laimėti ron būdu, klaida, kuri panaikina ranką, ir ranka, kuri kartojasi.',
         [
           {
             type: 'quiz',
@@ -2404,6 +2398,14 @@ const tutorialParts: TutorialPart[] = [
         },
       ]),
     ],
+  },
+  {
+    id: 'sanma-parte',
+    number: 6,
+    title: 'Trys žaidėjai',
+    cover: 'Riichi trims žaidėjams. Jei jūsų stalas žaidžia tik keturiese, galite praleisti.',
+    optional: 'Neprivaloma',
+    modules: [moduloRegras('tres-jogadores', 13, 'Sanma', 'Kas keičiasi, kai žaidžia tik trys.')],
   },
 ]
 

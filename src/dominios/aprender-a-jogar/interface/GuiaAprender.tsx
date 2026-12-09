@@ -423,8 +423,7 @@ export default function GuiaAprender({
       case 'pagina':
         return alvo.pagina.number
       case 'capaModulo':
-        // Texto, para o 11.5 não virar "11,5" no formato de número do idioma.
-        return t('learn.module', { number: String(alvo.modulo.number) })
+        return t('learn.module', { number: alvo.modulo.number })
       case 'capaParte':
         return t('learn.part', { number: alvo.parte.number })
       default:

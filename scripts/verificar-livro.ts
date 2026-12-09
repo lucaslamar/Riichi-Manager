@@ -14,6 +14,8 @@ import {
   montarLivro,
   moduloDaPagina,
 } from '../src/dominios/aprender-a-jogar/logica/livro'
+import { modulosDoModo, modulosParaConcluir } from '../src/dominios/aprender-a-jogar/logica/modulos'
+import { rankPorConcluidos } from '../src/dominios/aprender-a-jogar/logica/rank'
 
 const conteudo = conteudoGuia('pt-BR')
 const livro = montarLivro(conteudo)
@@ -68,15 +70,35 @@ teste('página salva que existe abre nela, e a que sumiu não abre', () => {
   assert.equal(indiceDaPaginaSalva(livro, undefined), -1)
 })
 
-teste('Furiten, chombo e honba é o 11.5, na Parte 4, depois do 11, em todos os idiomas', () => {
+teste('Furiten, chombo e honba são o 11.5 a 11.7 e o Sanma é a Parte 6 opcional, em todos os idiomas', () => {
   for (const idioma of IDIOMAS_SUPORTADOS) {
-    const parte4 = conteudoGuia(idioma).tutorialParts.find((parte) => parte.number === 4)
+    const partes = conteudoGuia(idioma).tutorialParts
+    const parte4 = partes.find((parte) => parte.number === 4)
     assert.ok(parte4, idioma)
-    assert.deepEqual(parte4.modules.map(({ id, number }) => [id, number]), [['regras', 11], ['chombo-honba', 11.5]], idioma)
-    const modulo = parte4.modules[1]
-    assert.deepEqual(modulo.pages.map(({ id, number }) => [id, number]), [['furiten', '11.5.1'], ['chombo', '11.5.2'], ['honba', '11.5.3']], idioma)
+    assert.deepEqual(parte4.modules.map(({ id }) => id), ['regras'], idioma)
+    assert.deepEqual(
+      parte4.modules[0].pages.map(({ id, number }) => [id, number]).slice(4),
+      [['furiten', '11.5'], ['chombo', '11.6'], ['honba', '11.7']],
+      idioma,
+    )
+    assert.equal(parte4.modules[0].quiz?.length, 3, idioma)
+    const parte6 = partes[partes.length - 1]
+    assert.equal(parte6.number, 6, idioma)
+    assert.ok(parte6.optional, idioma)
+    assert.deepEqual(parte6.modules.map(({ id, number, pages }) => [id, number, pages.map((pagina) => pagina.number)]), [['tres-jogadores', 13, ['13.1']]], idioma)
+    assert.equal(parte6.modules[0].pages[0].id, 'sanma', idioma)
   }
-  assert.ok(indiceDaPaginaSalva(livro, 'honba') > livro.findIndex(({ id }) => id === 'capa-regras'))
+})
+
+teste('quem parou na capa do antigo módulo Furiten, chombo e honba abre no Furiten', () => {
+  assert.equal(indiceDaPaginaSalva(livro, 'capa-chombo-honba'), livro.findIndex(({ id }) => id === 'furiten'))
+})
+
+teste('o livro do Riichi se conclui sem a parte opcional, e o rank também', () => {
+  assert.equal(modulosParaConcluir('riichi').includes('tres-jogadores'), false)
+  assert.ok(modulosDoModo('riichi').includes('tres-jogadores'))
+  const semSanma = modulosParaConcluir('riichi') as string[]
+  assert.equal(rankPorConcluidos(semSanma, conteudo.tutorialParts).nivel, conteudo.ranks.length)
 })
 
 console.log(`Livro do Tutorial: ${testes} testes ok.`)

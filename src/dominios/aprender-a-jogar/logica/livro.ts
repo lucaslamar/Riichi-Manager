@@ -64,13 +64,17 @@ export function fimDoModulo(pagina: PaginaLivro): pagina is Extract<PaginaLivro,
   return pagina.tipo === 'pagina' && pagina.modulo.pages[pagina.modulo.pages.length - 1]?.id === pagina.id
 }
 
+/** Telas que saíram do livro e a que abre no lugar (o módulo Furiten, chombo e honba virou páginas do 11). */
+const PAGINAS_QUE_SAIRAM: Record<string, string> = { 'capa-chombo-honba': 'furiten' }
+
 /**
  * Onde abrir a página salva. Quem parou numa tela de quiz (`<módulo>-quiz` ou
  * `<módulo>-quiz-2`, de antes de o livro perder o quiz) segue para a tela
  * depois do módulo. Página que não existe mais: -1.
  */
-export function indiceDaPaginaSalva(livro: readonly PaginaLivro[], id: string | undefined): number {
-  if (!id) return -1
+export function indiceDaPaginaSalva(livro: readonly PaginaLivro[], salvo: string | undefined): number {
+  if (!salvo) return -1
+  const id = PAGINAS_QUE_SAIRAM[salvo] ?? salvo
   const indice = livro.findIndex((pagina) => pagina.id === id)
   if (indice >= 0) return indice
   const doQuiz = id.match(/^(.+)-quiz(-\d+)?$/)?.[1]

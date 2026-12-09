@@ -129,7 +129,7 @@ export function criarAuxiliares(
 /** Um assunto avulso (chombo, furiten…); vira uma página do módulo da sua seção. */
 export interface TopicoRegras {
   id: string
-  section: 'chombo-honba' | 'regras' | 'estrategia'
+  section: 'regras' | 'estrategia' | 'tres-jogadores'
   title: string
   termos?: string[]
   blocks: TutorialBlock[]

@@ -1314,26 +1314,6 @@ const modulos: TutorialModule[] = [
 
 const topicosRegras: TopicoRegras[] = [
   {
-    id: 'furiten',
-    section: 'chombo-honba',
-    title: '振听',
-    termos: ['furiten'],
-    blocks: [
-      {
-        type: 'text',
-        md: '振听时不能荣和，只能自摸。不只是造成振听的那张牌，==所有==听的牌都不能荣和。振听时宣言荣和通常属于错和。',
-      },
-      {
-        type: 'text',
-        md: '- **舍牌振听**：能完成手牌的牌在你自己的舍牌中。持续到你改变听牌为止。\n- **同巡振听**：你放过了能完成手牌的牌，没有宣言荣和。持续到你下次打牌。\n- **立直振听**：立直后放过了能完成手牌的牌。持续到本局结束。',
-      },
-      {
-        type: 'tip',
-        md: '看的是手牌的形状，而不是役。只要那张牌能完成手牌，即使没有役不能和牌，也算振听。',
-      },
-    ],
-  },
-  {
     id: 'kuikae',
     section: 'regras',
     title: '食替',
@@ -1479,42 +1459,6 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'chombo',
-    section: 'chombo-honba',
-    title: '错和',
-    termos: ['chombo'],
-    blocks: [
-      {
-        type: 'text',
-        md: '以无法挽回的方式破坏这一局的严重犯规。常见情况：\n- 手牌没完成、没有役或在振听时宣言和牌。\n- 没有听牌就宣言立直。流局要亮牌时就会暴露。\n- 立直后开了会改变听牌的暗杠。\n- 弄倒牌山，或者不小心亮出手牌。',
-      },
-      {
-        type: 'text',
-        md: '这一局作废并重打，本场数不变，在这一局立直的人拿回押注。',
-      },
-      {
-        type: 'tip',
-        md: '犯规的人还要付罚分。多少，你已在{{onde:pontos}}中看到。',
-      },
-    ],
-  },
-  {
-    id: 'honba',
-    section: 'chombo-honba',
-    title: '本场',
-    termos: ['honba'],
-    blocks: [
-      {
-        type: 'text',
-        md: '庄家和牌，或者一局没有人和牌就结束时，**本场**加一。即使庄家轮换，本场也会保留。庄家在桌上放一根100点棒来标记次数。闲家和牌时，次数归零。',
-      },
-      {
-        type: 'tip',
-        md: '每个本场都会让下一次和牌更值钱。多少，你已在{{onde:pontos}}中看到。',
-      },
-    ],
-  },
-  {
     id: 'hanchan',
     section: 'regras',
     title: '半庄：东场和南场',
@@ -1535,8 +1479,64 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'sanma',
+    id: 'furiten',
     section: 'regras',
+    title: '振听',
+    termos: ['furiten'],
+    blocks: [
+      {
+        type: 'text',
+        md: '振听时不能荣和，只能自摸。不只是造成振听的那张牌，==所有==听的牌都不能荣和。振听时宣言荣和通常属于错和。',
+      },
+      {
+        type: 'text',
+        md: '- **舍牌振听**：能完成手牌的牌在你自己的舍牌中。持续到你改变听牌为止。\n- **同巡振听**：你放过了能完成手牌的牌，没有宣言荣和。持续到你下次打牌。\n- **立直振听**：立直后放过了能完成手牌的牌。持续到本局结束。',
+      },
+      {
+        type: 'tip',
+        md: '看的是手牌的形状，而不是役。只要那张牌能完成手牌，即使没有役不能和牌，也算振听。',
+      },
+    ],
+  },
+  {
+    id: 'chombo',
+    section: 'regras',
+    title: '错和',
+    termos: ['chombo'],
+    blocks: [
+      {
+        type: 'text',
+        md: '以无法挽回的方式破坏这一局的严重犯规。常见情况：\n- 手牌没完成、没有役或在振听时宣言和牌。\n- 没有听牌就宣言立直。流局要亮牌时就会暴露。\n- 立直后开了会改变听牌的暗杠。\n- 弄倒牌山，或者不小心亮出手牌。',
+      },
+      {
+        type: 'text',
+        md: '这一局作废并重打，本场数不变，在这一局立直的人拿回押注。',
+      },
+      {
+        type: 'tip',
+        md: '犯规的人还要付罚分。多少，你已在{{onde:pontos}}中看到。',
+      },
+    ],
+  },
+  {
+    id: 'honba',
+    section: 'regras',
+    title: '本场',
+    termos: ['honba'],
+    blocks: [
+      {
+        type: 'text',
+        md: '庄家和牌，或者一局没有人和牌就结束时，**本场**加一。即使庄家轮换，本场也会保留。庄家在桌上放一根100点棒来标记次数。闲家和牌时，次数归零。',
+      },
+      {
+        type: 'tip',
+        md: '每个本场都会让下一次和牌更值钱。多少，你已在{{onde:pontos}}中看到。',
+      },
+    ],
+  },
+  {
+    id: 'sanma',
+    section: 'tres-jogadores',
     title: "三麻：3人",
     blocks: [
       { type: 'text', md: "**三麻**是3人打的立直麻将，在日本和雀魂很常见。规则相同，不同之处如下。" },
@@ -2242,12 +2242,11 @@ const tutorialParts: TutorialPart[] = [
     cover:
       '每局都适用的更多规则。',
     modules: [
-      moduloRegras('regras', 11, '更多规则', '这些细节也是游戏的一部分。'),
       moduloRegras(
-        'chombo-honba',
-        11.5,
-        '振听、错和与本场',
-        '不能荣和的时候、让手牌作废的失误，以及重复的一局。',
+        'regras',
+        11,
+        '更多规则',
+        '这些细节也是游戏的一部分。',
         [
           {
             type: 'quiz',
@@ -2364,6 +2363,14 @@ const tutorialParts: TutorialPart[] = [
         },
       ]),
     ],
+  },
+  {
+    id: 'sanma-parte',
+    number: 6,
+    title: '三人麻将',
+    cover: '三人打的立直麻将。如果你们只打四人局，可以跳过。',
+    optional: '选修',
+    modules: [moduloRegras('tres-jogadores', 13, '三麻', '只有三个人打时有哪些不同。')],
   },
 ]
 

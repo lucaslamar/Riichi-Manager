@@ -101,9 +101,9 @@ teste('conquistas: pronto para jogar é a Parte 1 do Riichi', () => {
   assert.ok(ids(desbloquearConquistas(perfilNovo(), situacao(MODULOS_PARA_JOGAR), AGORA)).includes('pronto-para-jogar'))
 })
 
-teste('conquistas: livro do Riichi pede todos os módulos do Riichi', () => {
+teste('conquistas: livro do Riichi pede todos os módulos do Riichi, menos o Sanma opcional', () => {
   const riichi = modulosParaConcluir('riichi')
-  assert.deepEqual(riichi, modulosDoModo('riichi'))
+  assert.deepEqual(riichi, modulosDoModo('riichi').filter((id) => id !== 'tres-jogadores'))
   const ganhas = ids(desbloquearConquistas(perfilNovo(), situacao(riichi), AGORA))
   assert.ok(ganhas.includes('livro-riichi'))
   assert.ok(!ganhas.includes('livro-mcr'))

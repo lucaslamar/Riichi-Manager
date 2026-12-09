@@ -1326,26 +1326,6 @@ const modulos: TutorialModule[] = [
 
 const topicosRegras: TopicoRegras[] = [
   {
-    id: 'furiten',
-    section: 'chombo-honba',
-    title: 'Furiten',
-    termos: ['furiten'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'En furiten no puedes ganar por ron, solo por tsumo. Vale para ==todas== tus esperas, no solo para la ficha que causó el furiten. Declarar ron en furiten suele ser chombo.',
-      },
-      {
-        type: 'text',
-        md: '- **Por los descartes**: alguna ficha que completaría tu mano está entre tus descartes. Dura hasta que cambies tu espera.\n- **Temporal**: dejaste pasar una ficha que completaría tu mano, sin declarar ron. Dura hasta tu próximo descarte.\n- **De Riichi**: después del Riichi, dejaste pasar una ficha que completaría tu mano. Dura hasta el fin de la mano.',
-      },
-      {
-        type: 'tip',
-        md: 'Lo que cuenta es la forma de la mano, no el yaku. Si la ficha completaría tu mano, el furiten vale aunque no tuvieras yaku para ganar con ella.',
-      },
-    ],
-  },
-  {
     id: 'kuikae',
     section: 'regras',
     title: 'Cambio prohibido (kuikae)',
@@ -1509,42 +1489,6 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'chombo',
-    section: 'chombo-honba',
-    title: 'Chombo',
-    termos: ['chombo'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'Falta grave que estropea la mano de una forma que no se puede deshacer. Los casos más comunes:\n- Declarar victoria sin la mano completa, sin yaku o en furiten.\n- Declarar Riichi sin estar en tenpai. Esto se ve cuando la mano termina en empate y tienes que mostrarla.\n- Hacer, después del Riichi, un kan cerrado que cambia la espera.\n- Derribar el muro o revelar la mano por error.',
-      },
-      {
-        type: 'text',
-        md: 'La mano se anula y se juega de nuevo, con el mismo número de honba, y quien declaró Riichi en ella recupera su apuesta.',
-      },
-      {
-        type: 'tip',
-        md: 'Quien se equivoca también paga una multa. Cuánto, lo viste en {{onde:pontos}}.',
-      },
-    ],
-  },
-  {
-    id: 'honba',
-    section: 'chombo-honba',
-    title: 'Honba',
-    termos: ['honba'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'El contador de **honba** sube uno cuando gana el oya o cuando la mano termina sin ganador, aunque el Este pase al siguiente. El oya pone un palito de 100 en la mesa para marcar cuántos hay. Cuando gana un ko, la cuenta vuelve a cero.',
-      },
-      {
-        type: 'tip',
-        md: 'Cada honba hace más cara la próxima victoria. Cuánto, lo viste en {{onde:pontos}}.',
-      },
-    ],
-  },
-  {
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: Este y Sur',
@@ -1565,8 +1509,64 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'sanma',
+    id: 'furiten',
     section: 'regras',
+    title: 'Furiten',
+    termos: ['furiten'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'En furiten no puedes ganar por ron, solo por tsumo. Vale para ==todas== tus esperas, no solo para la ficha que causó el furiten. Declarar ron en furiten suele ser chombo.',
+      },
+      {
+        type: 'text',
+        md: '- **Por los descartes**: alguna ficha que completaría tu mano está entre tus descartes. Dura hasta que cambies tu espera.\n- **Temporal**: dejaste pasar una ficha que completaría tu mano, sin declarar ron. Dura hasta tu próximo descarte.\n- **De Riichi**: después del Riichi, dejaste pasar una ficha que completaría tu mano. Dura hasta el fin de la mano.',
+      },
+      {
+        type: 'tip',
+        md: 'Lo que cuenta es la forma de la mano, no el yaku. Si la ficha completaría tu mano, el furiten vale aunque no tuvieras yaku para ganar con ella.',
+      },
+    ],
+  },
+  {
+    id: 'chombo',
+    section: 'regras',
+    title: 'Chombo',
+    termos: ['chombo'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'Falta grave que estropea la mano de una forma que no se puede deshacer. Los casos más comunes:\n- Declarar victoria sin la mano completa, sin yaku o en furiten.\n- Declarar Riichi sin estar en tenpai. Esto se ve cuando la mano termina en empate y tienes que mostrarla.\n- Hacer, después del Riichi, un kan cerrado que cambia la espera.\n- Derribar el muro o revelar la mano por error.',
+      },
+      {
+        type: 'text',
+        md: 'La mano se anula y se juega de nuevo, con el mismo número de honba, y quien declaró Riichi en ella recupera su apuesta.',
+      },
+      {
+        type: 'tip',
+        md: 'Quien se equivoca también paga una multa. Cuánto, lo viste en {{onde:pontos}}.',
+      },
+    ],
+  },
+  {
+    id: 'honba',
+    section: 'regras',
+    title: 'Honba',
+    termos: ['honba'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'El contador de **honba** sube uno cuando gana el oya o cuando la mano termina sin ganador, aunque el Este pase al siguiente. El oya pone un palito de 100 en la mesa para marcar cuántos hay. Cuando gana un ko, la cuenta vuelve a cero.',
+      },
+      {
+        type: 'tip',
+        md: 'Cada honba hace más cara la próxima victoria. Cuánto, lo viste en {{onde:pontos}}.',
+      },
+    ],
+  },
+  {
+    id: 'sanma',
+    section: 'tres-jogadores',
     title: "Sanma: 3 jugadores",
     blocks: [
       { type: 'text', md: "El **Sanma** es el Riichi con 3 jugadores, muy jugado en Japón y en Mahjong Soul. Las reglas son las mismas, con las diferencias de abajo." },
@@ -2272,12 +2272,11 @@ const tutorialParts: TutorialPart[] = [
     cover:
       'Más reglas que también valen en toda partida.',
     modules: [
-      moduloRegras('regras', 11, 'Más reglas', 'Detalles que también son parte del juego.'),
       moduloRegras(
-        'chombo-honba',
-        11.5,
-        'Furiten, chombo y honba',
-        'Cuándo no se puede ganar por ron, el error que anula la mano y la mano que se repite.',
+        'regras',
+        11,
+        'Más reglas',
+        'Detalles que también son parte del juego.',
         [
           {
             type: 'quiz',
@@ -2410,6 +2409,14 @@ const tutorialParts: TutorialPart[] = [
         ],
       ),
     ],
+  },
+  {
+    id: 'sanma-parte',
+    number: 6,
+    title: 'Tres jugadores',
+    cover: 'Riichi con 3 jugadores. Si tu mesa solo juega con 4, puedes saltarla.',
+    optional: 'Opcional',
+    modules: [moduloRegras('tres-jogadores', 13, 'Sanma', 'Lo que cambia cuando solo juegan 3.')],
   },
 ]
 

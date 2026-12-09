@@ -4,7 +4,8 @@
 
 ### Alterado
 
-- **Tutorial**: o módulo Furiten, chombo e honba saiu da Parte 2 e agora é o 11.5, na Parte 4 (Aprofundando), logo depois de Mais regras. A Parte 2 ficou só com os Yaku. Quem já tinha concluído o módulo continua com ele concluído. Nos Pontos, a palavra honba agora abre o glossário.
+- **Tutorial**: Furiten, chombo e honba saíram da Parte 2 e agora são as páginas 11.5, 11.6 e 11.7 de Mais regras, na Parte 4, onde antes ficava o Sanma. A Parte 2 ficou só com os Yaku. Nos Pontos, a palavra honba agora abre o glossário.
+- **Sanma no Tutorial**: o Sanma ganhou a Parte 6, Três jogadores, opcional como a parte de quem vem do Riichi no MCR. Ela não conta para o rank nem para a conquista do livro.
 
 ## 8.11.0 - 2026-12-08
 

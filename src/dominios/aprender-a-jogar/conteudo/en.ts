@@ -1329,26 +1329,6 @@ const modulos: TutorialModule[] = [
 
 const topicosRegras: TopicoRegras[] = [
   {
-    id: 'furiten',
-    section: 'chombo-honba',
-    title: 'Furiten',
-    termos: ['furiten'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'In furiten you cannot win by ron, only by tsumo. This applies to ==all== your waits, not just the tile that caused the furiten. Declaring ron in furiten is usually chombo.',
-      },
-      {
-        type: 'text',
-        md: '- **By discards**: a tile that would complete your hand is among your discards. It lasts until you change your wait.\n- **Temporary**: you let a tile that would complete your hand go by, without declaring ron. It lasts until your next discard.\n- **Riichi**: after Riichi, you let a tile that would complete your hand go by. It lasts until the end of the hand.',
-      },
-      {
-        type: 'tip',
-        md: 'What counts is the shape of the hand, not the yaku. If the tile would complete your hand, furiten applies even if you would have no yaku to win with it.',
-      },
-    ],
-  },
-  {
     id: 'kuikae',
     section: 'regras',
     title: 'Swap calling (kuikae)',
@@ -1512,42 +1492,6 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'chombo',
-    section: 'chombo-honba',
-    title: 'Chombo',
-    termos: ['chombo'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'A serious foul that spoils the hand in a way that can\'t be undone. The most common cases:\n- Declaring a win without a complete hand, without a yaku or in furiten.\n- Declaring Riichi without being in tenpai. This shows when the hand ends in a draw and you have to reveal it.\n- After Riichi, making a closed kan that changes your wait.\n- Knocking over the wall or revealing your hand by mistake.',
-      },
-      {
-        type: 'text',
-        md: 'The hand is voided and replayed with the same honba count, and anyone who declared Riichi in it takes their bet back.',
-      },
-      {
-        type: 'tip',
-        md: "The offender also pays a penalty. You saw how much in {{onde:pontos}}.",
-      },
-    ],
-  },
-  {
-    id: 'honba',
-    section: 'chombo-honba',
-    title: 'Honba',
-    termos: ['honba'],
-    blocks: [
-      {
-        type: 'text',
-        md: 'The **honba** count goes up by one when the oya wins or when the hand ends with no winner, even if East moves on. The oya puts a 100 stick on the table to count them. When a ko wins, the count goes back to zero.',
-      },
-      {
-        type: 'tip',
-        md: "Each honba makes the next win worth more. You saw how much in {{onde:pontos}}.",
-      },
-    ],
-  },
-  {
     id: 'hanchan',
     section: 'regras',
     title: 'Hanchan: East and South',
@@ -1568,8 +1512,64 @@ const topicosRegras: TopicoRegras[] = [
     ],
   },
   {
-    id: 'sanma',
+    id: 'furiten',
     section: 'regras',
+    title: 'Furiten',
+    termos: ['furiten'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'In furiten you cannot win by ron, only by tsumo. This applies to ==all== your waits, not just the tile that caused the furiten. Declaring ron in furiten is usually chombo.',
+      },
+      {
+        type: 'text',
+        md: '- **By discards**: a tile that would complete your hand is among your discards. It lasts until you change your wait.\n- **Temporary**: you let a tile that would complete your hand go by, without declaring ron. It lasts until your next discard.\n- **Riichi**: after Riichi, you let a tile that would complete your hand go by. It lasts until the end of the hand.',
+      },
+      {
+        type: 'tip',
+        md: 'What counts is the shape of the hand, not the yaku. If the tile would complete your hand, furiten applies even if you would have no yaku to win with it.',
+      },
+    ],
+  },
+  {
+    id: 'chombo',
+    section: 'regras',
+    title: 'Chombo',
+    termos: ['chombo'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'A serious foul that spoils the hand in a way that can\'t be undone. The most common cases:\n- Declaring a win without a complete hand, without a yaku or in furiten.\n- Declaring Riichi without being in tenpai. This shows when the hand ends in a draw and you have to reveal it.\n- After Riichi, making a closed kan that changes your wait.\n- Knocking over the wall or revealing your hand by mistake.',
+      },
+      {
+        type: 'text',
+        md: 'The hand is voided and replayed with the same honba count, and anyone who declared Riichi in it takes their bet back.',
+      },
+      {
+        type: 'tip',
+        md: "The offender also pays a penalty. You saw how much in {{onde:pontos}}.",
+      },
+    ],
+  },
+  {
+    id: 'honba',
+    section: 'regras',
+    title: 'Honba',
+    termos: ['honba'],
+    blocks: [
+      {
+        type: 'text',
+        md: 'The **honba** count goes up by one when the oya wins or when the hand ends with no winner, even if East moves on. The oya puts a 100 stick on the table to count them. When a ko wins, the count goes back to zero.',
+      },
+      {
+        type: 'tip',
+        md: "Each honba makes the next win worth more. You saw how much in {{onde:pontos}}.",
+      },
+    ],
+  },
+  {
+    id: 'sanma',
+    section: 'tres-jogadores',
     title: "Sanma: 3 players",
     blocks: [
       { type: 'text', md: "**Sanma** is Riichi with 3 players, widely played in Japan and on Mahjong Soul. The rules are the same, with the differences below." },
@@ -2275,12 +2275,11 @@ const tutorialParts: TutorialPart[] = [
     cover:
       'More rules that also apply in every game.',
     modules: [
-      moduloRegras('regras', 11, 'More rules', 'Details that are also part of the game.'),
       moduloRegras(
-        'chombo-honba',
-        11.5,
-        'Furiten, chombo and honba',
-        "When you can't win by ron, the mistake that voids a hand and the hand that repeats.",
+        'regras',
+        11,
+        'More rules',
+        'Details that are also part of the game.',
         [
           {
             type: 'quiz',
@@ -2407,6 +2406,14 @@ const tutorialParts: TutorialPart[] = [
         },
       ]),
     ],
+  },
+  {
+    id: 'sanma-parte',
+    number: 6,
+    title: 'Three players',
+    cover: 'Riichi with 3 players. If your table only plays with 4, you can skip it.',
+    optional: 'Optional',
+    modules: [moduloRegras('tres-jogadores', 13, 'Sanma', 'What changes when only 3 play.')],
   },
 ]
 
