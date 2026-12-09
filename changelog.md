@@ -1,5 +1,17 @@
 # Changelog - Riichi Manager
 
+## 8.11.0 - 2026-12-08
+
+### Adicionado
+
+- **Quiz**: no Aprender, o cartão Quiz abre 400 perguntas em 9 capítulos, das pedras ao Yakuman, 16 em cada nível, junto com as que estavam no fim dos módulos do Tutorial, sem repetir. Cada rodada sorteia até 8 perguntas do nível, em ordem sorteada. Cada nível mistura perguntas de múltipla escolha, com as opções em ordem diferente a cada vez, e de verdadeiro ou falso, com as pedras desenhadas no texto e a mão em fileira. Depois de cada resposta, a folha de baixo mostra se acertou, a resposta certa e a explicação, e o fim do nível mostra os acertos e a porcentagem. O primeiro acerto de cada pergunta vale 10 XP por nível de dificuldade. No modo Chinês, o Quiz fica Em breve.
+- **Níveis, estrelas e Teste Geral no Quiz**: os níveis abrem um depois do outro, e o próximo abre quando você acerta 70% no anterior. Cada nível dá até 3 estrelas (70%, 90% e 100%), e cada estrela nova vale XP. Com todos os níveis do capítulo passados, o Teste Geral sorteia 8 perguntas do capítulo e vale 100 XP na primeira vez que você passa. Acertar de novo uma pergunta vale 2 XP, até 50 por dia. O fim da lista tem Zerar progresso do Quiz, e o XP ganho continua. No Perfil, o Resumo mostra a taxa de acerto, os níveis e as estrelas do Quiz, e o progresso do Quiz vai junto no arquivo de progresso.
+- **Revisar erros e Ver no Guia no Quiz**: as perguntas que você erra vão para o Revisar erros, no topo da lista do Quiz, e saem quando você acerta. Cada erro corrigido ali vale mais 5 XP. Nas perguntas de esperas, eficiência e furiten, a correção ganhou o botão Ver no Guia, que abre o Guia de bolso no assunto da pergunta.
+
+### Alterado
+
+- **Menu**: a Notação MPSZ subiu para o mesmo nível das calculadoras, logo depois da Calculadora de Han e Fu (no modo Chinês, logo depois da Calculadora de Mão).
+
 ## 8.10.0 - 2026-12-05
 
 ### Adicionado

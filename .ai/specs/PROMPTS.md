@@ -73,7 +73,7 @@ Spec: quiz.md → "Data format" and Goal 2. Create TextoComPedras ([3s] tokens �
 Commit: "feat: renderiza pedras inline nos textos".
 ```
 
-## 08 · Banco de 120 perguntas
+## ✅ 08 · Banco de 120 perguntas
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-banco-120.
 Spec: quiz.md → Goals 1 and 3. Load public/quiz/pt-BR/quiz-riichi.json via BASE_URL, merge with existing levels (no duplicates, keep current lessons and progress), shuffle options.
@@ -81,14 +81,14 @@ Test: every question has valid "correta" and parseable "mao".
 Commit: "feat: adiciona banco de 120 perguntas".
 ```
 
-## 09 · Progressão do quiz
+## ✅ 09 · Progressão do quiz
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-progressao.
 Spec: quiz.md → Goal 4. Sequential unlock at ≥ 70%, "Teste Geral" per chapter (8 random questions), progress saved locally with reset.
 Commit: "feat: adiciona desbloqueio por nivel e teste geral".
 ```
 
-## 10 · Revisar erros + correção 门清限定
+## ✅ 10 · Revisar erros + correção 门清限定
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/quiz-revisar-erros.
 Spec: quiz.md → Goals 5, 6, 7. "Revisar erros" mode (reuse existing "questões para revisar"), fix 门清限定 → 門前限定 on the Riichi card, "Ver no Guia" links.

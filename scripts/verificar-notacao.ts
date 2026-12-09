@@ -281,7 +281,7 @@ caso('quiz-riichi.json: todo token com naipe e toda mão viram pedras', () => {
     assert.ok(dividirTextoComPedras(token).every((trecho) => 'pedra' in trecho), token)
   }
   for (const [, mao] of quiz.matchAll(/"mao": "([^"]*)"/g)) {
-    assert.equal(parseMao(mao).join('').length, mao.replace(/[mpsz]/g, '').length * 2, mao)
+    assert.equal(parseMao(mao).join('').length, mao.replace(/[mpsz\s]/g, '').length * 2, mao)
   }
 })
 

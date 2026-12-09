@@ -1,0 +1,257 @@
+/* Quiz: mesmo visual do Treino (treino.css), com as listas de capítulos e níveis. */
+
+.quiz-erro {
+  display: grid;
+  gap: 12px;
+}
+
+/* ─── Lista de capítulos e níveis ─────────────────────────────────────────── */
+
+.quiz-capitulo {
+  margin-top: 16px;
+}
+
+.quiz-capitulo h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.quiz-capitulo__numero {
+  color: var(--primario);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.quiz-capitulo__descricao {
+  margin: 2px 0 8px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.quiz-niveis {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-nivel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-nivel:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.quiz-nivel__id {
+  min-width: 2.25em;
+  color: var(--primario);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.quiz-nivel__titulo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quiz-nivel__titulo > span {
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+.quiz-nivel__seta {
+  color: var(--texto-apoio);
+}
+
+/* ─── Rodada ──────────────────────────────────────────────────────────────── */
+
+.quiz-enunciado {
+  line-height: 1.4;
+}
+
+.quiz .treino-pergunta {
+  margin-bottom: 16px;
+}
+
+/* Opção de texto: à esquerda, com o ✓ ou ✗ no canto depois de responder. */
+.quiz-opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.quiz-opcao .texto-pedra .yaku-tile {
+  --yaku-pedra: 1.5em;
+}
+
+.quiz-certa,
+.quiz-explicacao {
+  line-height: 1.45;
+}
+
+.quiz-certa {
+  font-weight: 700;
+}
+
+/* ─── Resultado ───────────────────────────────────────────────────────────── */
+
+.quiz-resultado {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.quiz-resultado h2 {
+  margin: 0;
+}
+
+.quiz-resultado h2:focus {
+  outline: none;
+}
+
+.quiz-placar-final {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.quiz-placar-final strong {
+  font-size: 2rem;
+}
+
+.quiz-linhas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-linhas li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--linha-divisoria);
+  font-size: 0.875rem;
+}
+
+.quiz-linhas .certa i {
+  color: var(--texto-positivo);
+}
+
+.quiz-linhas .errada i {
+  color: var(--texto-erro);
+}
+
+.quiz-resultado-botoes {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-botao-secundario {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── Progressão: estrelas, Teste Geral e zerar ───────────────────────────── */
+
+.quiz-estrelas {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
+.quiz-estrelas i {
+  color: var(--texto-apoio);
+  opacity: 0.35;
+}
+
+.quiz-estrelas i.cheia {
+  color: var(--texto-aviso);
+  opacity: 1;
+}
+
+.quiz-estrelas--grande {
+  justify-content: center;
+  gap: 8px;
+  font-size: 2rem;
+}
+
+.quiz-nivel--teste {
+  border-style: dashed;
+}
+
+.quiz-situacao {
+  margin: 0;
+  font-weight: 700;
+}
+
+.quiz-situacao.passou {
+  color: var(--texto-positivo);
+}
+
+.quiz-zerar {
+  display: block;
+  min-height: 44px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--texto-erro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── Revisar erros e Ver no Guia ─────────────────────────────────────────── */
+
+.quiz-revisar {
+  margin-top: 8px;
+}
+
+.quiz-ver-guia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primario);
+  font-weight: 700;
+  cursor: pointer;
+}

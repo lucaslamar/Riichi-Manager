@@ -409,7 +409,10 @@
       },
       "waits": "Tus esperas",
       "otherWait": "Otra"
-    }
+    },
+    "quizAccuracy": "Aciertos en el Quiz",
+    "quizLevels": "Niveles del Quiz",
+    "quizStars": "Estrellas del Quiz"
   },
   "learnHub": {
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",
@@ -4844,6 +4847,56 @@
       "cell": "{{date}}: {{score}} de {{total}}",
       "less": "Menos",
       "more": "Más"
+    }
+  },
+  "quiz": {
+    "help": "Preguntas por capítulo, de las fichas al Yakuman.",
+    "loading": "Cargando las preguntas…",
+    "error": "No se pudieron cargar las preguntas. Revisa la conexión.",
+    "chapter": "Capítulo {{n}}",
+    "questions": "{{n}} preguntas",
+    "progress": "Pregunta {{n}} de {{total}}",
+    "progressLabel": "pregunta",
+    "true": "Verdadero",
+    "false": "Falso",
+    "yes": "Sí",
+    "no": "No",
+    "rightAnswer": "Respuesta correcta:",
+    "seeResult": "Ver resultado",
+    "result": {
+      "title": "Resultado",
+      "score": "{{correct}} de {{total}}",
+      "percent": "{{n}}% de aciertos",
+      "back": "Volver a los niveles",
+      "again": "Hacer de nuevo",
+      "levelPassed": "¡Aprobaste el nivel!",
+      "levelFailed": "Acierta el 70% para aprobar el nivel.",
+      "testPassed": "¡Aprobaste la prueba general!",
+      "testFailed": "Acierta el 70% para aprobar la prueba general.",
+      "reviewPassed": "¡Corregiste todos los errores!",
+      "reviewFailed": "Las que acertaste salieron de la lista."
+    },
+    "xpCap": "Ya ganaste los 50 XP del día con preguntas repetidas.",
+    "stars": "{{n}} de 3 estrellas",
+    "locked": "Aprueba el nivel anterior con 70% para abrirlo",
+    "best": "Mejor: {{n}}%",
+    "test": {
+      "title": "Prueba general del capítulo {{n}}",
+      "help": "8 preguntas al azar del capítulo",
+      "locked": "Aprueba todos los niveles del capítulo para abrirla",
+      "passed": "Aprobada · mejor: {{n}}%"
+    },
+    "reset": {
+      "button": "Reiniciar progreso del Quiz",
+      "title": "¿Reiniciar el progreso del Quiz?",
+      "help": "Los niveles vuelven a bloquearse y las estrellas se borran. El XP que ganaste se mantiene.",
+      "confirm": "Reiniciar"
+    },
+    "seeInGuide": "Ver en la Guía",
+    "review": {
+      "title": "Repasar errores",
+      "count": "Preguntas para repasar: {{n}}",
+      "empty": "Las preguntas que falles aparecen aquí"
     }
   }
 }

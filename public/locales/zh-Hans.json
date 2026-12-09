@@ -408,7 +408,10 @@
       },
       "waits": "你的听牌形",
       "otherWait": "其他"
-    }
+    },
+    "quizAccuracy": "测验正确率",
+    "quizLevels": "测验关卡",
+    "quizStars": "测验星星"
   },
   "learnHub": {
     "tutorialHelp": "从零开始，一页一页学会打牌。",
@@ -4775,6 +4778,56 @@
       "cell": "{{date}}:{{total}} 中 {{score}}",
       "less": "少",
       "more": "多"
+    }
+  },
+  "quiz": {
+    "help": "按章节答题，从牌到役满。",
+    "loading": "正在加载题目…",
+    "error": "无法加载题目。请检查网络。",
+    "chapter": "第{{n}}章",
+    "questions": "{{n}}题",
+    "progress": "第{{n}}题，共{{total}}题",
+    "progressLabel": "题",
+    "true": "对",
+    "false": "错",
+    "yes": "是",
+    "no": "否",
+    "rightAnswer": "正确答案：",
+    "seeResult": "查看结果",
+    "result": {
+      "title": "结果",
+      "score": "{{total}}题答对{{correct}}题",
+      "percent": "正确率{{n}}%",
+      "back": "返回关卡",
+      "again": "再做一次",
+      "levelPassed": "本关通过！",
+      "levelFailed": "答对 70% 即可通过本关。",
+      "testPassed": "综合测试通过！",
+      "testFailed": "答对 70% 即可通过综合测试。",
+      "reviewPassed": "错题全部答对了！",
+      "reviewFailed": "答对的题已移出列表。"
+    },
+    "xpCap": "今天重复题目的 50 XP 已经拿满了。",
+    "stars": "{{n}} / 3 颗星",
+    "locked": "上一关达到 70% 后解锁",
+    "best": "最佳：{{n}}%",
+    "test": {
+      "title": "第 {{n}} 章综合测试",
+      "help": "从本章随机抽 8 题",
+      "locked": "通过本章所有关卡后解锁",
+      "passed": "已通过 · 最佳：{{n}}%"
+    },
+    "reset": {
+      "button": "重置测验进度",
+      "title": "重置测验进度？",
+      "help": "关卡会重新锁定，星星会清空。已获得的 XP 保留。",
+      "confirm": "重置"
+    },
+    "seeInGuide": "在指南中查看",
+    "review": {
+      "title": "复习错题",
+      "count": "{{n}} 道题待复习",
+      "empty": "答错的题会出现在这里"
     }
   }
 }

@@ -261,3 +261,12 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - Cada jogador tem, ao lado do botão dos descartes, o botão Riichi (72px de largura mínima, 44px de altura), vermelho quando ligado. A Mesa (geral) não tem.
 - Linha de status: depois da espera e das pedras, "Riichi" ou "Dama" no tenpai, e "Defesa" ou "Desistir" quando alguém está em riichi.
 - Formas de espera no Guia de bolso: seção própria depois de Espera e vitória, com uma pedra de exemplo por forma e as avançadas recuadas. No Aprender: página na Estratégia, com as cinco esperas em mãos com seta para as pedras esperadas.
+
+## Quiz (passos 08 a 10)
+
+- Mesmo visual do Treino: placar em blocos (a pergunta em `n/total` e as certas), enunciado com as pedras na linha, a mão na fileira do Guia, opções uma por linha no celular em pé (texto à esquerda, ✓ ou ✗ no canto além da cor) e a correção na folha de baixo, com o Próxima no rodapé.
+- Pedra dentro de uma opção fica um pouco maior que no texto (1,5em), para dar para distinguir as pedras parecidas.
+- Lista do Quiz: cada capítulo com o número em caixa alta na cor de destaque, o título e a descrição, e os níveis em cartões de 56px de altura com o id do nível, o título e quantas perguntas tem (ou a melhor porcentagem, depois de jogar), e as 3 estrelas à direita, cheias na cor de aviso. Nível trancado fica apagado, com cadeado e "Passe no nível anterior com 70% para abrir". O Teste Geral fecha cada capítulo num cartão de borda tracejada com bandeira, e mostra se está trancado, o que é ou a melhor porcentagem depois de passar. No fim da lista, "Zerar progresso do Quiz" em texto vermelho, só depois de jogar, com confirmação.
+- Revisar erros: o primeiro cartão da lista, no formato dos níveis, com o ícone de repetir e quantas perguntas há para revisar. Sem erros, fica apagado com "As perguntas que você errar aparecem aqui". No fim, se acertou todas, o resultado não mostra o Fazer de novo.
+- Ver no Guia: link com ícone de livro, na cor de destaque, embaixo da explicação na folha da correção (44px de altura). Abre o bloco do Guia de bolso numa modal pequena por cima da folha, com o item destacado e já à vista, como os termos destacados do app.
+- Resultado: as estrelas grandes no centro (o leitor de tela ouve "2 de 3 estrelas"), se passou (em verde, com ícone) ou quanto falta, e o XP do fim.

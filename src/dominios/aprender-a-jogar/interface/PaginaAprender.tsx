@@ -7,6 +7,7 @@ import { BotaoAjudaModo } from '@/dominios/centro-treinamento/interface/BotaoAju
 import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
 import { MODO_SIMULADOR, MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
 import { TelaSimulador } from '@/dominios/centro-treinamento/simulador/interface/TelaSimulador'
+import { TelaQuiz } from '../quiz/interface/TelaQuiz'
 import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
@@ -23,19 +24,21 @@ interface EntradaHub {
 
 /**
  * Aprender em cartões, no formato do hub da Partida: o Tutorial abre o livro por
- * cima da tela e o Quiz ainda não existe ("Em breve"). No Riichi, cada modo do
+ * cima da tela e o Quiz abre a lista de capítulos no lugar do hub. No Riichi, cada modo do
  * Treino é um cartão do mesmo tamanho, com o "?" que explica o modo, e tocar num
- * modo pronto abre o treino no lugar do hub. No modo Chinês o Treino é um cartão
- * "Em breve" (o treino é das regras do Riichi).
+ * modo pronto abre o treino no lugar do hub. No modo Chinês o Quiz e o Treino são
+ * cartões "Em breve" (os dois são das regras do Riichi).
  */
 export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
   const { t } = useI18n()
   const { isChines } = useModoJogo()
   const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
   const [simulador, setSimulador] = useState(false)
+  const [quiz, setQuiz] = useState(false)
 
   if (modoAberto && !isChines) return <SessaoTreino modo={modoAberto} aoSair={() => setModoAberto(null)} />
   if (simulador && !isChines) return <TelaSimulador aoSair={() => setSimulador(false)} />
+  if (quiz && !isChines) return <TelaQuiz aoSair={() => setQuiz(false)} />
 
   const modosTreino: EntradaHub[] = MODOS_TREINO.map((modo) => {
     const { disponivel } = modo
@@ -57,7 +60,14 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
       texto: t('learnHub.tutorialHelp'),
       aoTocar: aoAbrirTutorial,
     },
-    { chave: 'quiz', icone: 'fa-circle-question', titulo: t('learnHub.quiz'), texto: t('learnHub.soon') },
+    // O banco do Quiz é de Riichi: no modo Chinês fica "Em breve", como o Treino (decisão do usuário em 08/12/2026).
+    {
+      chave: 'quiz',
+      icone: 'fa-circle-question',
+      titulo: t('learnHub.quiz'),
+      texto: isChines ? t('learnHub.soon') : t('quiz.help'),
+      aoTocar: isChines ? undefined : () => setQuiz(true),
+    },
     ...(isChines
       ? [{ chave: 'treino', icone: 'fa-bullseye', titulo: t('learnHub.training'), texto: t('learnHub.soon') }]
       : [
