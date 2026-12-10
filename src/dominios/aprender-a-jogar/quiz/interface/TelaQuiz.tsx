@@ -23,6 +23,7 @@ import { eventoDoTeste, eventosDasEstrelas } from '../logica/xpQuiz'
 import { carregarBancoQuiz } from '../persistencia/carregarBanco'
 import { atualizarProgressoQuiz, lerProgressoQuiz, zerarProgressoQuiz } from '../persistencia/progressoQuizLocal'
 import { EstrelasQuiz } from './EstrelasQuiz'
+import { LicaoQuiz } from './LicaoQuiz'
 import { SessaoQuiz, type Rodada } from './SessaoQuiz'
 import { useProgressoQuiz } from './useProgressoQuiz'
 import '@/dominios/centro-treinamento/interface/treino.css'
@@ -83,11 +84,13 @@ function Capitulo({
   capitulo,
   progresso,
   aoAbrir,
+  aoAbrirNivel,
 }: {
   banco: BancoQuiz
   capitulo: CapituloQuiz
   progresso: ProgressoQuiz
   aoAbrir: (rodada: Rodada) => void
+  aoAbrirNivel: (nivel: NivelQuiz) => void
 }) {
   const { t, numero } = useI18n()
   const tituloTeste = t('quiz.test.title', { n: numero(capitulo.id) })
@@ -111,7 +114,7 @@ function Capitulo({
                 type="button"
                 className="quiz-nivel"
                 disabled={!aberto}
-                onClick={() => aoAbrir(rodadaDoNivel(nivel))}
+                onClick={() => aoAbrirNivel(nivel)}
               >
                 <span className="quiz-nivel__id">{nivel.id}</span>
                 <span className="quiz-nivel__titulo">
@@ -184,15 +187,16 @@ function BotaoRevisar({ erros, aoAbrir }: { erros: number; aoAbrir: () => void }
 /**
  * Tela do Quiz, aberta pelo cartão do Aprender: os capítulos com os seus
  * níveis (abertos em sequência, com 70% no anterior) e o Teste Geral de cada
- * capítulo, com o Revisar erros no topo. Tocar num nível começa a rodada no
- * lugar da lista.
+ * capítulo, com o Revisar erros no topo. Tocar num nível abre a lição dele e,
+ * dela, a rodada. O Continuar do Aprender abre direto a lição de `nivelInicial`.
  */
-export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
+export function TelaQuiz({ aoSair, nivelInicial }: { aoSair: () => void; nivelInicial?: string }) {
   const { t } = useI18n()
   const progresso = useProgressoQuiz()
   const [tentativa, setTentativa] = useState(0)
   const [carga, setCarga] = useState<Carga>({ estado: 'carregando' })
   const [rodada, setRodada] = useState<Rodada | null>(null)
+  const [idLicao, setIdLicao] = useState<string | null>(nivelInicial ?? null)
   const [zerando, setZerando] = useState(false)
 
   useEffect(() => {
@@ -206,7 +210,29 @@ export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
     }
   }, [tentativa])
 
-  if (rodada) return <SessaoQuiz rodada={rodada} aoSair={() => setRodada(null)} />
+  if (rodada) {
+    const voltarALista = () => {
+      setRodada(null)
+      setIdLicao(null)
+    }
+    return <SessaoQuiz rodada={rodada} aoSair={voltarALista} />
+  }
+
+  const capituloDaLicao =
+    carga.estado === 'pronto' && idLicao
+      ? carga.banco.capitulos.find((capitulo) => capitulo.niveis.some((nivel) => nivel.id === idLicao))
+      : undefined
+  const nivelDaLicao = capituloDaLicao?.niveis.find((nivel) => nivel.id === idLicao)
+  if (capituloDaLicao && nivelDaLicao) {
+    return (
+      <LicaoQuiz
+        nivel={nivelDaLicao}
+        capitulo={capituloDaLicao.id}
+        aoComecar={() => setRodada(rodadaDoNivel(nivelDaLicao))}
+        aoSair={() => setIdLicao(null)}
+      />
+    )
+  }
 
   const temProgresso = progresso.respondidas > 0 || Object.keys(progresso.niveis).length > 0
 
@@ -236,6 +262,7 @@ export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
               capitulo={capitulo}
               progresso={progresso}
               aoAbrir={setRodada}
+              aoAbrirNivel={(nivel) => setIdLicao(nivel.id)}
             />
           ))}
           {temProgresso && (

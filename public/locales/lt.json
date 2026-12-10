@@ -4980,7 +4980,6 @@
     "chapter": "{{n}} skyrius",
     "questions": "Klausimų: {{n}}",
     "progress": "Klausimas {{n}} iš {{total}}",
-    "progressLabel": "klausimas",
     "true": "Tiesa",
     "false": "Netiesa",
     "yes": "Taip",
@@ -5021,6 +5020,21 @@
       "title": "Kartoti klaidas",
       "count": "Klausimų kartoti: {{n}}",
       "empty": "Čia atsiras klausimai, į kuriuos atsakysi neteisingai"
+    },
+    "lesson": {
+      "level": "Lygis {{id}}",
+      "keyPoints": "Svarbiausia",
+      "example": "Pavyzdys",
+      "start": "Pradėti viktoriną"
+    },
+    "continue": {
+      "title": "Jūsų viktorinos pažanga",
+      "levels": "{{n}} / {{total}} lygių",
+      "next": "Kitas: {{nivel}}",
+      "done": "Įveikėte visus lygius!",
+      "start": "Pradėti",
+      "button": "Tęsti",
+      "list": "Žiūrėti lygius"
     }
   }
 }

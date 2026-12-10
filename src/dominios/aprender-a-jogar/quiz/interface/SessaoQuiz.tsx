@@ -17,16 +17,8 @@ import { ResultadoQuiz } from './ResultadoQuiz'
 import '@/dominios/centro-treinamento/interface/treino.css'
 import './quiz.css'
 
-/** Um número do placar, como no Treino: ícone, valor grande e o rótulo embaixo. */
-function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; rotulo: string }) {
-  return (
-    <span className="treino-placar-item" aria-hidden="true">
-      <i className={`fas ${icone}`} />
-      <strong>{valor}</strong>
-      <span>{rotulo}</span>
-    </span>
-  )
-}
+/** Letra de cada opção, na ordem da tela. */
+const LETRAS = 'ABCDEFGH'
 
 /** O que abrir: um nível ou um Teste Geral. A tela de cima sorteia as perguntas e diz o que o fim vale. */
 export interface Rodada {
@@ -118,21 +110,22 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
         />
       ) : (
         <>
-          <div className="treino-placar" role="status">
+          <div className="quiz-progresso" role="status">
             <span className="sr-only">
               {t('quiz.progress', { n: numero(indice + 1), total: numero(perguntas.length) })},{' '}
               {t('training.stats.correct', { correct: numero(acertos), answered: numero(respostas.length) })}
             </span>
-            <ItemPlacar
-              icone="fa-circle-question"
-              valor={`${numero(indice + 1)}/${numero(perguntas.length)}`}
-              rotulo={t('quiz.progressLabel')}
-            />
-            <ItemPlacar
-              icone="fa-circle-check"
-              valor={`${numero(acertos)}/${numero(respostas.length)}`}
-              rotulo={t('training.stats.correctLabel')}
-            />
+            <div className="quiz-progresso__barra" aria-hidden="true">
+              <span style={{ width: `${(respostas.length / perguntas.length) * 100}%` }} />
+            </div>
+            <div className="quiz-progresso__numeros" aria-hidden="true">
+              <span>
+                {numero(indice + 1)} / {numero(perguntas.length)}
+              </span>
+              <span>
+                <i className="fas fa-circle-check" /> {numero(acertos)}
+              </span>
+            </div>
           </div>
           <div className="treino-pergunta">
             <h2 ref={enunciadoRef} tabIndex={-1} className="treino-enunciado quiz-enunciado">
@@ -152,7 +145,10 @@ function RodadaQuiz({ rodada, aoSair, aoFazerDeNovo }: { rodada: Rodada; aoSair:
                   aria-pressed={resposta ? posicao === resposta.escolhida : undefined}
                   onClick={() => responder(posicao)}
                 >
-                  <span>
+                  <span className="quiz-opcao__letra" aria-hidden="true">
+                    {LETRAS[posicao]}
+                  </span>
+                  <span className="quiz-opcao__texto">
                     <TextoComPedras texto={opcao.texto} />
                   </span>
                   {estado && (

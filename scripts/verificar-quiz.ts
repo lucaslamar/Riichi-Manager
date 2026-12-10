@@ -121,6 +121,24 @@ caso('banco: todo token de pedra existe', () => {
   }
 })
 
+caso('banco: todo nível tem lição, com tokens e mão de exemplo que leem', () => {
+  for (const nivel of todosOsNiveis(banco)) {
+    const licao = nivel.licao
+    assert.ok(licao && licao.resumo.trim() && licao.pontos.length > 0, `${nivel.id}: sem lição`)
+    const textos = [licao.resumo, ...licao.pontos, ...(licao.exemplo ? [licao.exemplo.legenda] : [])]
+    for (const texto of textos) {
+      assert.ok(!texto.includes(';'), `${nivel.id}: ";" na lição`)
+      for (const [token] of texto.matchAll(/\[[^\]]*\]/g)) {
+        assert.ok(dividirTextoComPedras(token).every((trecho) => 'pedra' in trecho), `${nivel.id}: ${token}`)
+      }
+    }
+    if (licao.exemplo) {
+      const sobra = licao.exemplo.mao.replace(/\s/g, '').replace(/[0-9]+[mps]|[1-7]+z/g, '')
+      assert.ok(sobra === '' && parseMao(licao.exemplo.mao).length > 0, `${nivel.id}: mão do exemplo`)
+    }
+  }
+})
+
 caso('banco: textos sem ";" emendando frases', () => {
   for (const pergunta of perguntasBrutas) {
     assert.ok(!JSON.stringify(pergunta).includes(';'), pergunta.id)

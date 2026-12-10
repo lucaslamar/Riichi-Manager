@@ -30,9 +30,17 @@ export interface PerguntaVf extends PerguntaBase {
 
 export type PerguntaQuiz = PerguntaMultipla | PerguntaVf
 
+/** O resumo do tema que abre o nível, antes das perguntas. Pontos e legenda aceitam os tokens `[3s]`. */
+export interface LicaoNivel {
+  resumo: string
+  pontos: string[]
+  exemplo?: { mao: string; legenda: string }
+}
+
 export interface NivelQuiz {
   id: string
   titulo: string
+  licao?: LicaoNivel
   perguntas: PerguntaQuiz[]
 }
 

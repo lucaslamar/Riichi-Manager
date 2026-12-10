@@ -215,3 +215,10 @@ Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/seu-jogo.
 Spec: gamificacao.md → Goal 7 (statistics, XP, badges). "Seu jogo" in Perfil and Estatísticas, "Suas esperas", XP only for real games with 100/day cap, saved hands in export/import.
 Commit: "feat: adiciona estatisticas de seu jogo e xp das partidas".
 ```
+
+## ✅ 28 · Quiz com lição, barra e opções A–D
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Pedido do usuário em 10/12/2026 (prints de outro app como inspiração).
+Lição antes de cada nível (resumo, pontos-chave, mão de exemplo, Começar o quiz), barra fina de progresso na rodada, opções em cartões com letra A–D e cartão Continuar no topo do Aprender.
+Commit: "feat: licao antes do nivel, barra e opcoes a-d no quiz".
+```

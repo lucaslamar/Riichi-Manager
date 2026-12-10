@@ -4830,7 +4830,6 @@
     "chapter": "第{{n}}章",
     "questions": "{{n}}题",
     "progress": "第{{n}}题，共{{total}}题",
-    "progressLabel": "题",
     "true": "对",
     "false": "错",
     "yes": "是",
@@ -4871,6 +4870,21 @@
       "title": "复习错题",
       "count": "{{n}} 道题待复习",
       "empty": "答错的题会出现在这里"
+    },
+    "lesson": {
+      "level": "第 {{id}} 关",
+      "keyPoints": "要点",
+      "example": "示例",
+      "start": "开始测验"
+    },
+    "continue": {
+      "title": "测验进度",
+      "levels": "{{n}} / {{total}} 关",
+      "next": "下一关：{{nivel}}",
+      "done": "你已通过所有关卡！",
+      "start": "开始",
+      "button": "继续",
+      "list": "查看关卡"
     }
   }
 }

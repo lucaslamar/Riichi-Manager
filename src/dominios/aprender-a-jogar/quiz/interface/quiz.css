@@ -93,15 +93,88 @@
   margin-bottom: 16px;
 }
 
-/* Opção de texto: à esquerda, com o ✓ ou ✗ no canto depois de responder. */
-.quiz-opcao {
+/* Progresso da rodada: barra fina na largura toda, a pergunta à esquerda e as certas à direita. */
+.quiz-progresso {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+
+.quiz-progresso__barra {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--linha-divisoria);
+}
+
+.quiz-progresso__barra > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primario);
+  transition: width 0.3s ease;
+}
+
+.quiz-progresso__numeros {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.quiz-progresso__numeros i {
+  color: var(--texto-positivo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-progresso__barra > span {
+    transition: none;
+  }
+}
+
+/* Opção em cartão: a letra num quadrado à esquerda, o texto (ou a mão) e o ✓ ou ✗ no canto depois de responder. */
+.quiz .quiz-opcoes {
+  gap: 10px;
+}
+
+.quiz-opcao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px 10px 10px;
+  border-width: 2px;
+  border-radius: 14px;
   text-align: left;
   line-height: 1.35;
+}
+
+.quiz-opcao__letra {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--linha-divisoria);
+  color: var(--texto-principal);
+  font-weight: 900;
+}
+
+.quiz-opcao.certa .quiz-opcao__letra {
+  background: var(--texto-positivo);
+  color: var(--superficie);
+}
+
+.quiz-opcao.errada .quiz-opcao__letra {
+  background: var(--texto-erro);
+  color: var(--superficie);
+}
+
+.quiz-opcao__texto {
+  min-width: 0;
 }
 
 .quiz-opcao .texto-pedra .yaku-tile {
@@ -254,4 +327,145 @@
   color: var(--primario);
   font-weight: 700;
   cursor: pointer;
+}
+
+/* ─── Lição do nível ──────────────────────────────────────────────────────── */
+
+.quiz-licao {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.quiz-licao__topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.quiz-licao__topo h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.quiz-licao__topo .quiz-capitulo__numero {
+  display: block;
+}
+
+.quiz-licao__selo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.quiz-licao__resumo {
+  margin: 4px 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.quiz-licao__secao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+
+.quiz-licao__secao i {
+  color: var(--primario);
+}
+
+.quiz-licao__pontos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.25em;
+  line-height: 1.45;
+}
+
+.quiz-licao__pontos li::marker {
+  color: var(--primario);
+}
+
+.quiz-licao__exemplo {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.quiz-licao__exemplo figcaption {
+  color: var(--texto-apoio);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.quiz-licao__comecar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* ─── Continuar no Aprender ───────────────────────────────────────────────── */
+
+.quiz-continuar {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 16px;
+  padding: 16px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+
+.quiz-continuar__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quiz-continuar__topo h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.quiz-continuar__topo span {
+  color: var(--texto-apoio);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.quiz-continuar__proximo {
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.quiz-continuar__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border-radius: 24px;
 }

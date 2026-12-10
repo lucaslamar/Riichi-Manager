@@ -57,6 +57,10 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **Tela de perfil de um app de mahjong online** (capturas mostradas pelo usuário em 03/12/2026, sem dados de quem aparece nelas): inspiração para o Perfil (ver ROADMAP). Aproveitado só como lista de ideias de informação (conquistas por nível, mão em destaque, estilo de jogo, tendência de colocação, estatísticas por tipo de partida e yaku conquistados). Nada de arte, layout, nomes de selos ou textos copiados.
 
+## Quiz
+
+- **Telas de outro app de aprendizado de Riichi** (capturas mostradas pelo usuário em 10/12/2026): inspiração da pegada do Quiz. Aproveitadas as ideias de um cartão de progresso com Continuar no início, uma lição curta antes das perguntas (resumo, pontos-chave e mão de exemplo), a barra fina de progresso na rodada e as opções em cartões com letra. O visual, os textos das lições e as mãos de exemplo são do app, escritos do zero.
+
 ## Analisador de descarte
 
 - **Ferramentas de eficiência (tenhou 牌理 e simuladores de descarte)**: formato da tabela Todos os descartes (descarte, pedras úteis, total) e da explicação em texto ao tocar numa linha. Nada copiado, só a ideia de apresentação. O botão Conferir no tenhou só abre `tenhou.net/2/?q=<mão em MPSZ>` numa aba nova, depois de avisar: nada do tenhou roda no app.

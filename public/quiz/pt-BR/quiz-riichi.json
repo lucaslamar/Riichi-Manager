@@ -10,6 +10,19 @@
         {
           "id": "1-1",
           "titulo": "As pedras",
+          "licao": {
+            "resumo": "O jogo usa 136 pedras: três naipes numerados de 1 a 9 e as honras, com 4 cópias de cada.",
+            "pontos": [
+              "Naipes: caracteres (m), círculos (p) e bambus (s), de 1 a 9",
+              "Honras: os quatro ventos (Leste, Sul, Oeste e Norte) e os três dragões (Haku, Hatsu e Chun)",
+              "O 1 e o 9 de cada naipe são as terminais",
+              "São 34 tipos de pedra, com 4 cópias de cada"
+            ],
+            "exemplo": {
+              "mao": "19m 19p 19s 1234z 567z",
+              "legenda": "As terminais, os ventos e os dragões"
+            }
+          },
           "perguntas": [
             {
               "id": "q001",
@@ -269,6 +282,19 @@
         {
           "id": "1-2",
           "titulo": "Grupos e mão vencedora",
+          "licao": {
+            "resumo": "Uma mão vencedora tem 14 pedras: quatro grupos e um par.",
+            "pontos": [
+              "Sequência: três números seguidos do mesmo naipe, como [3p][4p][5p]",
+              "Trinca: três pedras iguais, como [7s][7s][7s]",
+              "Quadra (kan): quatro pedras iguais, que contam como um grupo só",
+              "As exceções são o Chiitoitsu (sete pares) e o Kokushi musou (treze órfãos)"
+            ],
+            "exemplo": {
+              "mao": "123m 456p 789s 111z 55z",
+              "legenda": "Quatro grupos e um par"
+            }
+          },
           "perguntas": [
             {
               "id": "q008",
@@ -499,6 +525,15 @@
         {
           "id": "1-3",
           "titulo": "Chamadas e mesa",
+          "licao": {
+            "resumo": "Dá para pegar o descarte de outro jogador para fechar um grupo. Isso abre a mão.",
+            "pontos": [
+              "Chi: só do jogador à sua esquerda, para fechar uma sequência",
+              "Pon: de qualquer jogador, para fechar uma trinca",
+              "Kan: com a quarta pedra igual, e você compra uma reposição do muro morto",
+              "Ron vem antes de pon e kan, que vêm antes de chi"
+            ]
+          },
           "perguntas": [
             {
               "id": "q013",
@@ -754,6 +789,15 @@
         {
           "id": "1-4",
           "titulo": "Começo e fim da mão",
+          "licao": {
+            "resumo": "Cada jogador começa com 13 pedras e, na sua vez, compra uma e descarta uma, até alguém vencer ou o muro acabar.",
+            "pontos": [
+              "Tsumo: vencer com a pedra que você comprou",
+              "Ron: vencer com o descarte de outro jogador",
+              "O muro morto guarda os indicadores de dora e as reposições do kan",
+              "Se o muro acaba sem vencedor, quem não está em tenpai paga quem está"
+            ]
+          },
           "perguntas": [
             {
               "id": "q129",
@@ -1029,6 +1073,15 @@
         {
           "id": "2-1",
           "titulo": "O que é yaku",
+          "licao": {
+            "resumo": "Para vencer, a mão precisa de pelo menos um yaku: uma condição que dá han.",
+            "pontos": [
+              "Sem yaku não dá para vencer, mesmo com a mão completa",
+              "Dora não é yaku: só soma han a uma mão que já tem yaku",
+              "Riichi e Tsumo com a mão fechada são yaku que qualquer mão fechada pode ter",
+              "Alguns yaku só valem com a mão fechada"
+            ]
+          },
           "perguntas": [
             {
               "id": "q020",
@@ -1267,6 +1320,19 @@
         {
           "id": "2-2",
           "titulo": "Tan'yao e Yakuhai",
+          "licao": {
+            "resumo": "Dois yaku fáceis de fazer, que também valem com a mão aberta.",
+            "pontos": [
+              "Tan'yao: só pedras de 2 a 8, sem terminais nem honras (1 han)",
+              "Yakuhai: trinca de dragão, do vento da rodada ou do seu vento (1 han cada)",
+              "Se o vento da rodada também é o seu, a trinca dele vale 2 han",
+              "Par de dragão não é yaku: precisa ser trinca ou quadra"
+            ],
+            "exemplo": {
+              "mao": "234m 567p 888p 345s 66s",
+              "legenda": "Tan'yao: tudo entre 2 e 8"
+            }
+          },
           "perguntas": [
             {
               "id": "q025",
@@ -1517,6 +1583,19 @@
         {
           "id": "2-3",
           "titulo": "Pinfu e Iipeikou",
+          "licao": {
+            "resumo": "Duas mãos feitas de sequências, que só valem com a mão fechada.",
+            "pontos": [
+              "Pinfu: quatro sequências, um par que não dá yaku e espera ryanmen (1 han)",
+              "Ryanmen é a espera dos dois lados, como [5s][6s] esperando [4s] e [7s]",
+              "Iipeikou: duas sequências iguais no mesmo naipe, como [2m][3m][4m] duas vezes (1 han)",
+              "Os dois somam com outros yaku, como Riichi e Tan'yao"
+            ],
+            "exemplo": {
+              "mao": "234m 678p 55p 234s 567s",
+              "legenda": "Pinfu: vence no [4s] ou no [7s] com a espera [5s][6s]"
+            }
+          },
           "perguntas": [
             {
               "id": "q032",
@@ -1757,6 +1836,15 @@
         {
           "id": "2-4",
           "titulo": "Situações especiais",
+          "licao": {
+            "resumo": "Alguns yaku vêm do momento da vitória, não da forma da mão.",
+            "pontos": [
+              "Ippatsu: vencer dentro de uma volta depois do Riichi, sem chamadas no meio (1 han)",
+              "Double Riichi: Riichi no primeiro descarte, sem chamadas antes (2 han no lugar do Riichi)",
+              "Haitei e Houtei: tsumo com a última pedra do muro ou ron no último descarte (1 han)",
+              "Rinshan kaihou: tsumo com a reposição do kan. Chankan: ron na pedra de um kan sobre pon (1 han)"
+            ]
+          },
           "perguntas": [
             {
               "id": "q036",
@@ -2025,6 +2113,19 @@
         {
           "id": "3-1",
           "titulo": "As formas básicas",
+          "licao": {
+            "resumo": "A espera é a pedra que completa a mão. A forma do bloco que falta decide quantas pedras vencem.",
+            "pontos": [
+              "Ryanmen: dois números seguidos, como [4m][5m], espera dos dois lados ([3m] e [6m])",
+              "Kanchan: falta o número do meio, como [4m][6m] esperando só o [5m]",
+              "Penchan: [1m][2m] ou [8m][9m], esperando só o [3m] ou o [7m]",
+              "Ryanmen aceita até 8 pedras. Kanchan e penchan, até 4"
+            ],
+            "exemplo": {
+              "mao": "123p 456s 789s 22z 45m",
+              "legenda": "Ryanmen: vence no [3m] ou no [6m]"
+            }
+          },
           "perguntas": [
             {
               "id": "q040",
@@ -2316,6 +2417,19 @@
         {
           "id": "3-2",
           "titulo": "Shanpon, Tanki e Nobetan",
+          "licao": {
+            "resumo": "Outras formas de espera, com pares e com pedras sozinhas.",
+            "pontos": [
+              "Shanpon: dois pares, e qualquer um deles pode virar trinca",
+              "Tanki: uma pedra sozinha esperando o seu par",
+              "Nobetan: quatro seguidas, como [4m][5m][6m][7m], esperando o [4m] ou o [7m]",
+              "Sanmenchan: cinco seguidas, como [3m][4m][5m][6m][7m], esperando [2m], [5m] e [8m]"
+            ],
+            "exemplo": {
+              "mao": "123m 456p 789s 33p 77s",
+              "legenda": "Shanpon: vence no [3p] ou no [7s]"
+            }
+          },
           "perguntas": [
             {
               "id": "q046",
@@ -2595,6 +2709,18 @@
         {
           "id": "3-3",
           "titulo": "Lendo a mão",
+          "licao": {
+            "resumo": "Numa mão de verdade, o mesmo trecho pode ser lido de mais de um jeito. A espera é a soma de todas as leituras.",
+            "pontos": [
+              "Separe os grupos prontos e olhe o que sobra",
+              "Leia o resto de todos os jeitos: como par, como sequência ou como trinca",
+              "Teste cada pedra: se ela completa a mão de algum jeito, está na espera"
+            ],
+            "exemplo": {
+              "mao": "123m 456p 789s 2344s",
+              "legenda": "Vence no [1s] ou no [4s]: [2s][3s][4s] com tanki no [4s], ou par de [4s] com [2s][3s]"
+            }
+          },
           "perguntas": [
             {
               "id": "q050",
@@ -2894,6 +3020,19 @@
         {
           "id": "4-1",
           "titulo": "Regras de furiten",
+          "licao": {
+            "resumo": "Se uma pedra que vence a sua mão está nos seus descartes, você não pode vencer por ron. Tsumo continua valendo.",
+            "pontos": [
+              "O furiten vale para toda a espera, mesmo que só uma das pedras esteja nos seus descartes",
+              "Sem Riichi, deixar passar um ron trava o ron até a sua próxima vez de jogar",
+              "Em Riichi, deixar passar a pedra que vence trava o ron até o fim da mão",
+              "Dá para declarar Riichi em furiten, mas aí só o tsumo vence"
+            ],
+            "exemplo": {
+              "mao": "123m 456p 789p 11z 45s",
+              "legenda": "Espera [3s] e [6s]: com um [6s] nos seus descartes, nenhum dos dois vence por ron"
+            }
+          },
           "perguntas": [
             {
               "id": "q055",
@@ -3127,6 +3266,19 @@
         {
           "id": "5-1",
           "titulo": "Indicadores",
+          "licao": {
+            "resumo": "A dora é a pedra seguinte à que o indicador mostra. Cada dora na mão soma 1 han, se a mão já tem yaku.",
+            "pontos": [
+              "Números: a seguinte no mesmo naipe, e depois do 9 volta ao 1",
+              "Ventos: Leste → Sul → Oeste → Norte → Leste",
+              "Dragões: Haku → Hatsu → Chun → Haku",
+              "O indicador em si não é dora"
+            ],
+            "exemplo": {
+              "mao": "9p 1p",
+              "legenda": "Indicador [9p]: a dora é o [1p]"
+            }
+          },
           "perguntas": [
             {
               "id": "q061",
@@ -3395,6 +3547,15 @@
         {
           "id": "5-2",
           "titulo": "Tipos de dora",
+          "licao": {
+            "resumo": "Além da dora do indicador, há outros jeitos de somar dora.",
+            "pontos": [
+              "Ura dora: a pedra embaixo do indicador, que só conta para quem venceu com Riichi",
+              "Kan dora: cada kan abre mais um indicador",
+              "Aka dora: os cincos vermelhos ([0m], [0p] e [0s]) valem 1 dora cada",
+              "Nenhuma dora é yaku: a mão ainda precisa de um yaku para vencer"
+            ]
+          },
           "perguntas": [
             {
               "id": "q066",
@@ -3666,6 +3827,18 @@
         {
           "id": "6-1",
           "titulo": "Mãos de cor",
+          "licao": {
+            "resumo": "Mãos de um naipe só valem bastante, e valem 1 han a menos com a mão aberta.",
+            "pontos": [
+              "Honitsu: um naipe só e honras (3 han fechada, 2 aberta)",
+              "Chinitsu: um naipe só, sem honras (6 han fechada, 5 aberta)",
+              "Com muitas pedras do mesmo naipe, as esperas ficam longas: confira todas"
+            ],
+            "exemplo": {
+              "mao": "123s 456s 789s 555z 11z",
+              "legenda": "Honitsu: só bambus e honras"
+            }
+          },
           "perguntas": [
             {
               "id": "q070",
@@ -3931,6 +4104,19 @@
         {
           "id": "6-2",
           "titulo": "Trincas",
+          "licao": {
+            "resumo": "Mãos feitas de trincas e quadras.",
+            "pontos": [
+              "Toitoi: quatro trincas (ou quadras) e um par, aberta ou fechada (2 han)",
+              "Sanankou: três trincas fechadas, feitas sem pegar descarte (2 han)",
+              "Trinca completada por ron conta como aberta para o Sanankou",
+              "Trinca de dragão ou de vento que dá yaku soma o Yakuhai"
+            ],
+            "exemplo": {
+              "mao": "222m 777p 333s 888s 55z",
+              "legenda": "Toitoi: quatro trincas e um par"
+            }
+          },
           "perguntas": [
             {
               "id": "q074",
@@ -4198,6 +4384,19 @@
         {
           "id": "6-3",
           "titulo": "Sequências especiais",
+          "licao": {
+            "resumo": "Yaku que pedem sequências, ou terminais e honras em todo grupo.",
+            "pontos": [
+              "Sanshoku: a mesma sequência nos três naipes (2 han fechada, 1 aberta)",
+              "Ittsu: 1-2-3, 4-5-6 e 7-8-9 no mesmo naipe (2 han fechada, 1 aberta)",
+              "Chanta: todo grupo e o par com terminal ou honra (2 han fechada, 1 aberta)",
+              "Junchan: como o Chanta, mas sem honras (3 han fechada, 2 aberta)"
+            ],
+            "exemplo": {
+              "mao": "345m 345p 345s 789m 22p",
+              "legenda": "Sanshoku: 3-4-5 nos três naipes"
+            }
+          },
           "perguntas": [
             {
               "id": "q078",
@@ -4462,6 +4661,19 @@
         {
           "id": "6-4",
           "titulo": "Sete pares e terminais",
+          "licao": {
+            "resumo": "Chiitoitsu é a mão de sete pares diferentes, uma exceção à forma de quatro grupos e um par.",
+            "pontos": [
+              "Só com a mão fechada (2 han), sempre com 25 fu",
+              "Na regra comum, quatro pedras iguais não contam como dois pares",
+              "A espera é sempre tanki: a pedra que forma o último par",
+              "Combina com Tan'yao, Honitsu e Chinitsu"
+            ],
+            "exemplo": {
+              "mao": "11m 44m 22p 66p 33s 99s 77z",
+              "legenda": "Sete pares diferentes"
+            }
+          },
           "perguntas": [
             {
               "id": "q083",
@@ -4729,6 +4941,15 @@
         {
           "id": "7-1",
           "titulo": "Fu",
+          "licao": {
+            "resumo": "Fu é a segunda medida da mão, junto com o han. Some tudo e arredonde para cima, de 10 em 10.",
+            "pontos": [
+              "Toda mão começa com 20 fu. Ron com a mão fechada soma 10 e tsumo soma 2 (menos no Pinfu)",
+              "Trinca de simples: 2 aberta e 4 fechada. Terminal ou honra dobra, e quadra vale 4 vezes a trinca",
+              "Espera kanchan, penchan ou tanki soma 2. Par que daria yaku também soma 2",
+              "Chiitoitsu é sempre 25 fu, sem arredondar"
+            ]
+          },
           "perguntas": [
             {
               "id": "q086",
@@ -5010,6 +5231,15 @@
         {
           "id": "7-2",
           "titulo": "Limites",
+          "licao": {
+            "resumo": "A partir de certo ponto, han e fu param de importar: a mão vale um limite fixo.",
+            "pontos": [
+              "Mangan: 5 han, ou 4 han com 40 fu, ou 3 han com 70 fu",
+              "Haneman 6 a 7 han, Baiman 8 a 10, Sanbaiman 11 a 12 e Yakuman 13 ou mais",
+              "Mangan de não-oya vale 8000. O oya recebe uma vez e meia: 12000",
+              "No tsumo, o oya paga o dobro dos outros"
+            ]
+          },
           "perguntas": [
             {
               "id": "q092",
@@ -5283,6 +5513,15 @@
         {
           "id": "7-3",
           "titulo": "Tabela e mesa",
+          "licao": {
+            "resumo": "Os valores mais comuns vêm da tabela, e a mesa ainda soma honba e varas de Riichi.",
+            "pontos": [
+              "Ron de não-oya com 30 fu: 1 han 1000, 2 han 2000 e 3 han 3900",
+              "Cada honba soma 300 no ron, ou 100 de cada jogador no tsumo",
+              "As varas de Riichi na mesa vão para quem vencer a mão",
+              "Empate no fim do muro: os noten pagam 3000 no total aos tenpai"
+            ]
+          },
           "perguntas": [
             {
               "id": "q097",
@@ -5567,6 +5806,15 @@
         {
           "id": "8-1",
           "titulo": "Conceitos",
+          "licao": {
+            "resumo": "Eficiência é escolher o descarte que leva a mão ao tenpai mais rápido.",
+            "pontos": [
+              "Shanten: quantas trocas úteis faltam para o tenpai (tenpai é 0)",
+              "Ukeire: quantas pedras melhoram a mão, sem contar as que você já vê",
+              "Pedras do meio se ligam com mais pedras que as terminais e as honras",
+              "Ryanmen aceita mais pedras que kanchan e penchan"
+            ]
+          },
           "perguntas": [
             {
               "id": "q103",
@@ -5846,6 +6094,15 @@
         {
           "id": "8-2",
           "titulo": "Escolhendo o descarte",
+          "licao": {
+            "resumo": "Na hora de descartar, fique com o que aceita mais pedras e solte o que menos ajuda.",
+            "pontos": [
+              "Compare o ukeire de cada descarte e prefira o maior",
+              "Honras soltas que não dão yaku costumam sair primeiro",
+              "Dragões e o seu vento podem virar Yakuhai: pense antes de soltar",
+              "Prefira blocos ryanmen a kanchan e penchan"
+            ]
+          },
           "perguntas": [
             {
               "id": "q108",
@@ -6131,6 +6388,15 @@
         {
           "id": "8-3",
           "titulo": "Defesa",
+          "licao": {
+            "resumo": "Quando alguém declara Riichi e a sua mão está longe, defender vale mais que atacar.",
+            "pontos": [
+              "Genbutsu: a pedra que ele já descartou é segura contra ele",
+              "Suji: se ele descartou o [4m], o [1m] e o [7m] ficam mais seguros contra ryanmen",
+              "Honras com cópias à vista costumam ser seguras. Pedras do meio são as mais perigosas",
+              "Betaori: desistir da mão e descartar só pedras seguras"
+            ]
+          },
           "perguntas": [
             {
               "id": "q142",
@@ -6393,6 +6659,19 @@
         {
           "id": "9-1",
           "titulo": "Os yakuman",
+          "licao": {
+            "resumo": "Yakuman é o maior limite: 32000 para não-oya e 48000 para o oya.",
+            "pontos": [
+              "Kokushi musou: as 13 terminais e honras, com uma delas repetida",
+              "Suuankou: quatro trincas fechadas",
+              "Daisangen: trincas dos três dragões",
+              "Há outros, como Tsuuiisou (só honras) e Ryuuiisou (só pedras verdes)"
+            ],
+            "exemplo": {
+              "mao": "119m 19p 19s 1234z 567z",
+              "legenda": "Kokushi musou"
+            }
+          },
           "perguntas": [
             {
               "id": "q113",
