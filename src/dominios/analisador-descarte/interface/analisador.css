@@ -881,3 +881,85 @@
 .piada-tenhou {
   white-space: pre-line;
 }
+
+/* Leitura da mão depois do descarte (LeituraOpcao). */
+.leitura-opcao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.leitura-opcao-linha {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cor-texto, #102a43);
+}
+
+.leitura-opcao-linha i {
+  color: var(--cor-sucesso, #1a7f37);
+}
+
+.leitura-opcao-formas ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leitura-opcao-forma {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leitura-opcao-forma-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.leitura-opcao-pedras {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.leitura-opcao-explica {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--texto-apoio, #52606d);
+}
+
+.leitura-opcao-valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.leitura-opcao-valor .opcao-descarte-rotulo {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.leitura-opcao-pilula {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cor-borda, #d9e0e8);
+  background: var(--cor-fundo-suave, rgba(127, 127, 127, 0.15));
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto, #102a43);
+}
+
+.leitura-opcao-pedras .chip-pedra {
+  width: 22px;
+  height: 30px;
+  padding: 1px;
+  cursor: default;
+}

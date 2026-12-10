@@ -4693,7 +4693,8 @@
       "melhoria": "más robos mejoran la mano",
       "valor": "guarda dora, aka o par de valor",
       "bloco": "es la ficha más débil de su bloque (método de los cinco bloques)",
-      "yaku": "más robos dejan tenpai con yaku sin depender del riichi"
+      "yaku": "más robos dejan tenpai con yaku sin depender del riichi",
+      "forma-boa": "en 1-shanten, más robos llevan a una espera buena (el robo que solo da kanchan, penchan o tanki vale la mitad)"
     },
     "mesa": "Mesa (general)",
     "tableHint": "Fichas vistas sin saber de quién: cuentan en las que quedan, pero no dicen si es segura.",
@@ -4760,7 +4761,45 @@
     },
     "note": "La sugerencia considera eficiencia, valor y, con descartes y riichi marcados, la defensa. No conoce el turno ni el marcador.",
     "apply": "Aplicar",
-    "recommended": "Descarte recomendado"
+    "recommended": "Descarte recomendado",
+    "reading": {
+      "goodShort": "{{count}} buenas",
+      "goodDraws": "{{boas}} de {{total}} robos útiles dejan espera de dos lados o más.",
+      "averageWait": "En tenpai, {{media}} fichas ganadoras de media.",
+      "shapes": "Bloques complejos",
+      "value": "Valor a la vista",
+      "doras": "Dora: {{count}}",
+      "paths": {
+        "tanyao": "Tanyao",
+        "yakuhaiPronto": "Yakuhai listo",
+        "yakuhaiPar": "Par de valor",
+        "honitsu": "Honitsu",
+        "chinitsu": "Chinitsu",
+        "honitsuPerto": "Honitsu cerca"
+      },
+      "shapeNames": {
+        "ryankan": "Ryankan",
+        "ryanmenMaisUm": "Ryanmen +1",
+        "kanchanMaisUm": "Kanchan +1",
+        "penchanMaisUm": "Penchan +1",
+        "nobetan": "Nobetan",
+        "nakabukure": "Nakabukure",
+        "sequenciaSalto": "Secuencia + salto",
+        "aryanmen": "Aryanmen",
+        "sanmenchan": "Sanmenchan"
+      },
+      "shapeHints": {
+        "ryankan": "Dos kanchan unidos: toma dos números. Bueno lejos del tenpai, pero puede terminar en un solo kanchan.",
+        "ryanmenMaisUm": "Dos lados con una copia de sobra: también puede ser trío. Fuerte; la copia sale primero si falta espacio.",
+        "kanchanMaisUm": "Kanchan con una copia: toma el medio y el trío. La copia apoya un bloque débil.",
+        "penchanMaisUm": "Penchan con una copia: toma la punta y el trío. Sigue débil, porque el penchan rara vez se vuelve de dos lados.",
+        "nobetan": "Cuatro seguidas: una secuencia lista y una ficha que atrae más robos. En tenpai, espera en las dos puntas.",
+        "nakabukure": "Secuencia con el medio repetido: guarda la secuencia y aún toma el medio y las puntas.",
+        "sequenciaSalto": "Secuencia con una ficha a dos casillas: la ficha suelta se vuelve kanchan o ryanmen con un robo.",
+        "aryanmen": "Dos lados junto a un par: en tenpai espera el par y las puntas, con menos fichas que un ryanmen limpio.",
+        "sanmenchan": "Cinco seguidas: en tenpai, espera en tres números."
+      }
+    }
   },
   "daily": {
     "titleDate": "Desafío {{date}}",

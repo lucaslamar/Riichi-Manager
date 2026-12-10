@@ -42,6 +42,9 @@ export function LinhaStatusDescarte({
           {[
             espera,
             t('discardAnalyzer.tiles', { count: melhor.totalUkeire }),
+            melhor.leitura?.pedrasBoas !== undefined &&
+              melhor.totalUkeire > 0 &&
+              t('discardAnalyzer.reading.goodShort', { count: melhor.leitura.pedrasBoas }),
             defesa && defesa !== 'atacar' && t(`discardAnalyzer.defenseShort.${defesa}`),
             conselhoRiichi &&
               t(

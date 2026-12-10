@@ -6,13 +6,16 @@ import { proximaDoraIndicada } from '@/dominios/calculadora-mao/interface/consta
 import {
   analisarDescartes,
   aplicarDefesa,
+  lerOpcao,
+  ordenarPorFormaBoa,
+  visiveisDaEntrada,
   indicePedra,
   pedrasIsoladas,
   valorDaPedra,
   type Seguranca, calcularSeguranca, type Jogador, type ModoDefesa } from '../logica'
 import { conselhoRiichi, type ConselhoRiichi } from './conselhoRiichi'
 import { desempatarPorYaku } from './desempateYaku'
-import type { AlvoYaku, OpcaoDescarte, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
+import type { AlvoYaku, EntradaAnalise, OpcaoDescarte, Pedra, Prioridade, ResultadoAnalise } from '../logica/tipos'
 
 /** 'mesa': descartes vistos sem saber de quem (rio geral). Contam como visíveis, mas não dão segurança. */
 export type Oponente = Jogador | 'mesa'
@@ -78,7 +81,7 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
     if (maoAdiada.pedras.length !== 14 - 3 * maoAdiada.melds.length) return null
     const sanma = !!maoAdiada.sanma
     const doras = maoAdiada.dora.map((indicador) => proximaDoraIndicada(indicador, sanma))
-    const analise = analisarDescartes({
+    const entrada: EntradaAnalise = {
       mao: maoAdiada.pedras,
       melds: maoAdiada.melds.map((meld) => ({ pedras: meld.pedras, sequencia: meld.tipo === 'chii' })),
       indicadoresDora: maoAdiada.dora,
@@ -90,7 +93,12 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
       alvo,
       prioridade,
       sanma,
-    })
+    }
+    const analise = analisarDescartes(entrada)
+    // Só na Calculadora: em 1-shanten a compra que leva a espera ruim vale meia pedra.
+    const formaBoa = ordenarPorFormaBoa(entrada, analise.opcoes)
+    analise.opcoes = formaBoa.opcoes
+    if (formaBoa.mudou) analise.motivo = 'forma-boa'
     const antes = analise.opcoes[0]
     analise.opcoes = desempatarPorYaku(analise.opcoes, maoAdiada, configuracao)
     if (analise.opcoes[0] !== antes) analise.motivo = 'yaku'
@@ -113,6 +121,10 @@ export function useAnaliseDescarte(mao: Mao, configuracao: ConfiguracaoCalculo, 
         const esperas = calcularEsperasPossiveis({ ...maoAdiada, pedras, indiceAgari: -1, agariMeld: null }, configuracao, 13)
         if (esperas.length > 0 && esperas.every((espera) => espera.semYaku)) opcao.avisos.push('sem-yaku')
       }
+    }
+    if (analise.shantenAtual <= SHANTEN_MAXIMO) {
+      const visiveis = visiveisDaEntrada(entrada)
+      for (const opcao of analise.opcoes.slice(0, OPCOES_CONFERIDAS)) opcao.leitura ??= lerOpcao(entrada, opcao, visiveis)
     }
     const riichi = defesa.modo === 'desistir' ? null : conselhoRiichi(maoAdiada, analise.opcoes[0], configuracao, doras)
     return { analise, riichi, defesa: defesa.modo }

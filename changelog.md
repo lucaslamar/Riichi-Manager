@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.13.0 - 2026-12-10
+
+### Adicionado
+
+- **Análise de descarte mais funda**: cada opção agora mostra quantas das pedras úteis levam a uma espera de dois lados ou mais e, no tenpai, com quantas pedras para bater em média. A folha também aponta os blocos complexos que ficam na mão (ryankan, nakabukure, nobetan e outros), com uma explicação curta de cada um, e o valor que a mão já tem (dora, Tanyao, Yakuhai, Honitsu). Ideias do Riichi Book, com texto próprio.
+
+### Alterado
+
+- **Descarte sugerido na Calculadora de Mão**: em 1-shanten, a pedra útil que só deixa espera ruim (kanchan, penchan, shanpon, tanki) vale meia pedra na escolha, então a sugestão prefere o descarte que leva a uma espera boa. A linha mostra "N boas" ao lado das pedras. O Treino e o Desafio do dia continuam como antes.
+
 ## 8.12.1 - 2026-12-10
 
 ### Alterado

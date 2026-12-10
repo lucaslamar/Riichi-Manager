@@ -17,6 +17,9 @@ import {
   nivelMinimoContraRiichi,
   pedrasIsoladas,
   segurancaContra,
+  formasComplexas,
+  lerOpcao,
+  ordenarPorFormaBoa,
 } from '../src/dominios/analisador-descarte/logica'
 import { parseMao } from '../src/compartilhado/mahjong/notacao'
 import { classificarEspera, pedrasQueCompletam } from '../src/dominios/analisador-descarte/logica/esperas'
@@ -196,8 +199,59 @@ caso('Ryankan do livro: com 19 pedras dos dois lados, descarta o 5m para garanti
   assert.equal(opcoes[0].pedra, '5m')
 })
 
+caso('Forma boa (só na Calculadora): no empate de pedras úteis, sobe o descarte com mais pedras para bater', () => {
+  // Riichi Book 1, cap. 1.3.1: com o ryankan 246p, soltar o 5m em vez do 2p.
+  const dados = entrada('455789m45667p77s 2p')
+  const analise = analisarDescartes(dados)
+  assert.equal(analise.opcoes[0].pedra, '2p')
+  const { opcoes, mudou } = ordenarPorFormaBoa(dados, analise.opcoes)
+  assert.equal(mudou, true)
+  assert.equal(opcoes[0].pedra, '5m')
+  assert.equal(opcoes[0].leitura?.pedrasBoas, 19)
+  assert.equal(opcoes.length, analise.opcoes.length)
+})
+
+caso('Forma boa: espera ruim vale meia pedra e não mexe fora do 1-shanten ou com alvo de yaku', () => {
+  const dados = entrada('1m1m3m4m5m6p7p8p2s4s6s7z7z2m')
+  const opcoes = ordenarPorFormaBoa(dados, analisarDescartes(dados).opcoes).opcoes
+  const leitura = opcoes.find((opcao) => opcao.pedra === '2s')?.leitura
+  assert.equal(leitura?.pedrasBoas, 4)
+  assert.equal(leitura?.aceitacaoPesada, 4 + 0.5 * 11)
+  const tenpai = entrada('11112222333m5m1s3s')
+  assert.equal(ordenarPorFormaBoa(tenpai, analisarDescartes(tenpai).opcoes).mudou, false)
+  const honitsu = entrada('455789m45667p77s 2p', { alvo: 'honitsu' })
+  assert.equal(ordenarPorFormaBoa(honitsu, analisarDescartes(honitsu).opcoes).mudou, false)
+})
+
+caso('Blocos complexos (cap. 1.3 e 1.4) pelo formato de cada pedaço do naipe', () => {
+  const nomes = (mpsz: string) => formasComplexas(contar(pedras(mpsz))).map(({ forma }) => forma)
+  assert.deepEqual(nomes('246p'), ['ryankan'])
+  assert.deepEqual(nomes('334m 889s'), ['ryanmenMaisUm', 'penchanMaisUm'])
+  assert.deepEqual(nomes('224p 3445s'), ['kanchanMaisUm', 'nakabukure'])
+  assert.deepEqual(nomes('2345m 3457p 3345s'), ['nobetan', 'sequenciaSalto', 'aryanmen'])
+  assert.deepEqual(nomes('34567m 123p 79s'), ['sanmenchan'])
+})
+
+caso('Valor à vista: dora, aka, tanyao, par de valor e honitsu', () => {
+  const dados = entrada('234m 0p55p 678s 3s 77z 2s', { doras: ['5p'], pedrasValor: ['7z'] })
+  const leitura = lerOpcao(dados, { pedra: '7z', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [] })
+  assert.equal(leitura.doras, 4)
+  assert.ok(!leitura.caminhos.includes('tanyao'))
+  const semHonra = lerOpcao(entrada('234m 0p55p 678s 3s 77z 2s', { pedrasValor: ['7z'] }), {
+    pedra: '7z', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [],
+  })
+  assert.ok(semHonra.caminhos.includes('yakuhaiPar') === false)
+  const comPar = lerOpcao(entrada('234m 0p55p 678s 3s 77z 2s', { pedrasValor: ['7z'] }), {
+    pedra: '3s', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [],
+  })
+  assert.ok(comPar.caminhos.includes('yakuhaiPar'))
+  const mesmoNaipe = lerOpcao(entrada('1123455789m 11z 3p 9m'), { pedra: '3p', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [] })
+  assert.ok(mesmoNaipe.caminhos.includes('honitsu'))
+})
+
 console.log(`
-${casos} casos passaram`)caso('Sanshoku (livro, cap. 3): mira a sequência certa e desempata pela eficiência', () => {
+${casos} casos passaram`)
+caso('Sanshoku (livro, cap. 3): mira a sequência certa e desempata pela eficiência', () => {
   const melhor = (mao: string) => analisarDescartes(entrada(mao, { alvo: 'sanshoku' })).opcoes[0]
   assert.equal(melhor('356m 345p 113478s 4z').pedra, '4z')
   assert.equal(melhor('23466m 788p 23445s 3p').pedra, '8p')
@@ -354,6 +408,56 @@ caso('Motor (motor.py): shanten, melhor descarte e esperas pela notação mpsz',
   assert.deepEqual(pedrasQueCompletam(contar(parseMao('11123m456p789s55z')), 0).map(codigoPedra), ['1m', '4m', '5z'])
   assert.equal(pedrasQueCompletam(contar(parseMao('1112345678999p')), 0).length, 9)
   assert.deepEqual(parseMao('12m 0p 7z'), ['1m', '2m', '0p', '7z'])
+})
+
+caso('Forma boa (só na Calculadora): no empate de pedras úteis, sobe o descarte com mais pedras para bater', () => {
+  // Riichi Book 1, cap. 1.3.1: com o ryankan 246p, soltar o 5m em vez do 2p.
+  const dados = entrada('455789m45667p77s 2p')
+  const analise = analisarDescartes(dados)
+  assert.equal(analise.opcoes[0].pedra, '2p')
+  const { opcoes, mudou } = ordenarPorFormaBoa(dados, analise.opcoes)
+  assert.equal(mudou, true)
+  assert.equal(opcoes[0].pedra, '5m')
+  assert.equal(opcoes[0].leitura?.pedrasBoas, 19)
+  assert.equal(opcoes.length, analise.opcoes.length)
+})
+
+caso('Forma boa: espera ruim vale meia pedra e não mexe fora do 1-shanten ou com alvo de yaku', () => {
+  const dados = entrada('1m1m3m4m5m6p7p8p2s4s6s7z7z2m')
+  const opcoes = ordenarPorFormaBoa(dados, analisarDescartes(dados).opcoes).opcoes
+  const leitura = opcoes.find((opcao) => opcao.pedra === '2s')?.leitura
+  assert.equal(leitura?.pedrasBoas, 4)
+  assert.equal(leitura?.aceitacaoPesada, 4 + 0.5 * 11)
+  const tenpai = entrada('11112222333m5m1s3s')
+  assert.equal(ordenarPorFormaBoa(tenpai, analisarDescartes(tenpai).opcoes).mudou, false)
+  const honitsu = entrada('455789m45667p77s 2p', { alvo: 'honitsu' })
+  assert.equal(ordenarPorFormaBoa(honitsu, analisarDescartes(honitsu).opcoes).mudou, false)
+})
+
+caso('Blocos complexos (cap. 1.3 e 1.4) pelo formato de cada pedaço do naipe', () => {
+  const nomes = (mpsz: string) => formasComplexas(contar(pedras(mpsz))).map(({ forma }) => forma)
+  assert.deepEqual(nomes('246p'), ['ryankan'])
+  assert.deepEqual(nomes('334m 889s'), ['ryanmenMaisUm', 'penchanMaisUm'])
+  assert.deepEqual(nomes('224p 3445s'), ['kanchanMaisUm', 'nakabukure'])
+  assert.deepEqual(nomes('2345m 3457p 3345s'), ['nobetan', 'sequenciaSalto', 'aryanmen'])
+  assert.deepEqual(nomes('34567m 123p 79s'), ['sanmenchan'])
+})
+
+caso('Valor à vista: dora, aka, tanyao, par de valor e honitsu', () => {
+  const dados = entrada('234m 0p55p 678s 3s 77z 2s', { doras: ['5p'], pedrasValor: ['7z'] })
+  const leitura = lerOpcao(dados, { pedra: '7z', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [] })
+  assert.equal(leitura.doras, 4)
+  assert.ok(!leitura.caminhos.includes('tanyao'))
+  const semHonra = lerOpcao(entrada('234m 0p55p 678s 3s 77z 2s', { pedrasValor: ['7z'] }), {
+    pedra: '7z', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [],
+  })
+  assert.ok(semHonra.caminhos.includes('yakuhaiPar') === false)
+  const comPar = lerOpcao(entrada('234m 0p55p 678s 3s 77z 2s', { pedrasValor: ['7z'] }), {
+    pedra: '3s', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [],
+  })
+  assert.ok(comPar.caminhos.includes('yakuhaiPar'))
+  const mesmoNaipe = lerOpcao(entrada('1123455789m 11z 3p 9m'), { pedra: '3p', shanten: 1, perfeito: false, ukeire: [], totalUkeire: 0, avisos: [] })
+  assert.ok(mesmoNaipe.caminhos.includes('honitsu'))
 })
 
 console.log(`

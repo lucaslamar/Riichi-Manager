@@ -43,6 +43,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Não regressão da Calculadora de Mão: `npm run test:furiten`, `test:batida`, `test:yakus-locais` e `test:chiitoitsu-quatro`, e no navegador o fluxo completo (Ron/Tsumo, dora, riichi, Finalizar mão). O selo Sai substitui o da Compra quando a recomendada é a própria compra. Com mão completa nada do analisador aparece. Com 13 pedras aparece só a linha de shanten.
 - Pedras no texto: `npm run test:notacao` confere os tokens e as mãos do `quiz-riichi.json`.
 - Ao mexer no ranking, meça o tempo: a primeira análise do dia é a mais lenta (cache vazio).
+- Leitura da mão e forma boa: `npm run test:analisador` (o exemplo do ryankan, a meia pedra da espera ruim, nada muda fora do 1-shanten ou com alvo de yaku, os blocos complexos e o valor à vista) e `npm run test:treino`, `test:simulador` e `test:desafio` sem mudança nas respostas. No navegador, 455789m45667p77s com a compra 2p: a linha diz "19 pedras · 19 boas" e recomenda o 5m.
 
 ## Treino
 

@@ -4670,7 +4670,8 @@
       "melhoria": "more draws improve the hand",
       "valor": "it keeps dora, red five or a value pair",
       "bloco": "it is the weakest tile in its block (five-block method)",
-      "yaku": "more draws reach tenpai with a yaku without riichi"
+      "yaku": "more draws reach tenpai with a yaku without riichi",
+      "forma-boa": "at 1-shanten, more draws lead to a good wait (a draw that only gives kanchan, penchan or tanki counts as half)"
     },
     "mesa": "Table (general)",
     "tableHint": "Tiles seen without knowing who discarded them: they count toward remaining tiles but not toward safety.",
@@ -4737,7 +4738,45 @@
     },
     "note": "The suggestion weighs efficiency, value and, with discards and riichi marked, defense. It does not know the turn or the score.",
     "apply": "Apply",
-    "recommended": "Recommended discard"
+    "recommended": "Recommended discard",
+    "reading": {
+      "goodShort": "{{count}} good",
+      "goodDraws": "{{boas}} of {{total}} useful draws leave a two-sided wait or better.",
+      "averageWait": "At tenpai, {{media}} winning tiles on average.",
+      "shapes": "Complex shapes",
+      "value": "Visible value",
+      "doras": "Dora: {{count}}",
+      "paths": {
+        "tanyao": "Tanyao",
+        "yakuhaiPronto": "Yakuhai ready",
+        "yakuhaiPar": "Value pair",
+        "honitsu": "Honitsu",
+        "chinitsu": "Chinitsu",
+        "honitsuPerto": "Honitsu close"
+      },
+      "shapeNames": {
+        "ryankan": "Ryankan",
+        "ryanmenMaisUm": "Ryanmen +1",
+        "kanchanMaisUm": "Kanchan +1",
+        "penchanMaisUm": "Penchan +1",
+        "nobetan": "Nobetan",
+        "nakabukure": "Nakabukure",
+        "sequenciaSalto": "Sequence + gap",
+        "aryanmen": "Aryanmen",
+        "sanmenchan": "Sanmenchan"
+      },
+      "shapeHints": {
+        "ryankan": "Two joined kanchan: takes two numbers. Good far from tenpai, but can end as a single kanchan.",
+        "ryanmenMaisUm": "Two-sided with a spare copy: can also become a triplet. Strong; the spare goes first if space runs out.",
+        "kanchanMaisUm": "Kanchan with a copy: takes the middle and the triplet. The copy backs up a weak block.",
+        "penchanMaisUm": "Penchan with a copy: takes the edge and the triplet. Still weak, since a penchan rarely turns two-sided.",
+        "nobetan": "Four in a row: a ready sequence plus a tile that pulls more draws. At tenpai, waits on both ends.",
+        "nakabukure": "Sequence with a doubled middle: keeps the sequence and still takes the middle and the ends.",
+        "sequenciaSalto": "Sequence with a tile two steps away: the loose tile becomes kanchan or ryanmen with one draw.",
+        "aryanmen": "Two-sided next to a pair: at tenpai waits on the pair and the ends, with fewer tiles than a clean ryanmen.",
+        "sanmenchan": "Five in a row: at tenpai, waits on three numbers."
+      }
+    }
   },
   "daily": {
     "titleDate": "Challenge {{date}}",

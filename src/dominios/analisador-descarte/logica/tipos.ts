@@ -8,6 +8,35 @@ export type Prioridade = 'velocidade' | 'valor'
 export type FormaEspera = 'ryanmen' | 'kanchan' | 'penchan' | 'shanpon' | 'tanki' | 'multipla'
 export type Naipe = 'm' | 'p' | 's'
 export type AvisoDescarte = 'furiten' | 'sem-yaku' | 'descarta-dora'
+/** Blocos complexos (Riichi Book 1, caps. 1.3 e 1.4). */
+export type FormaComplexa =
+  | 'ryankan'
+  | 'ryanmenMaisUm'
+  | 'kanchanMaisUm'
+  | 'penchanMaisUm'
+  | 'nobetan'
+  | 'nakabukure'
+  | 'sequenciaSalto'
+  | 'aryanmen'
+  | 'sanmenchan'
+/** Yaku que a mão já mostra depois do descarte. */
+export type CaminhoYaku = 'tanyao' | 'yakuhaiPronto' | 'yakuhaiPar' | 'honitsu' | 'chinitsu' | 'honitsuPerto'
+
+/** Leitura da mão depois do descarte, além das pedras úteis (`leitura.ts`). */
+export interface LeituraDescarte {
+  formas: { forma: FormaComplexa; pedras: Pedra[] }[]
+  caminhos: CaminhoYaku[]
+  /** Doras na mão e nos melds depois do descarte (indicadores e aka). */
+  doras: number
+  /** Tenpai: quantas pedras para bater ainda não apareceram. */
+  paraBater?: number
+  /** 1-shanten: compras úteis que deixam escolher espera de dois lados ou mais. */
+  pedrasBoas?: number
+  /** 1-shanten: pedras úteis com a compra que leva a espera ruim valendo meia. */
+  aceitacaoPesada?: number
+  /** 1-shanten: média de pedras para bater no tenpai que cada compra útil deixa. */
+  esperaMedia?: number
+}
 
 export interface MeldAnalise {
   pedras: Pedra[]
@@ -64,6 +93,8 @@ export interface OpcaoDescarte {
   /** Sequência do Sanshoku mirado (ex.: "345"). */
   sequencia?: string
   avisos: AvisoDescarte[]
+  /** Só nas primeiras opções da Calculadora (`leitura.ts`). */
+  leitura?: LeituraDescarte
 }
 
 /** Por que a melhor opção ganhou da segunda (o primeiro critério que as separou). */
@@ -77,6 +108,7 @@ export type MotivoDescarte =
   | 'seguranca'
   | 'bloco'
   | 'yaku'
+  | 'forma-boa'
 
 export interface ResultadoAnalise {
   /** −1 completa, 0 tenpai, n = n-shanten (já contando o melhor descarte). */

@@ -4774,7 +4774,8 @@
       "melhoria": "daugiau traukimų pagerina ranką",
       "valor": "išlaiko dora, raudoną penketą ar vertės porą",
       "bloco": "silpniausias akmuo savo bloke (penkių blokų metodas)",
-      "yaku": "daugiau traukimų veda į tenpai su yaku be riichi"
+      "yaku": "daugiau traukimų veda į tenpai su yaku be riichi",
+      "forma-boa": "esant 1-shanten, daugiau traukimų veda į gerą laukimą (traukimas, duodantis tik kanchan, penchan ar tanki, skaičiuojamas perpus)"
     },
     "mesa": "Stalas (bendras)",
     "tableHint": "Matyti akmenys, nežinant kas juos išmetė: skaičiuojami likusiuose, bet nesako, ar saugu.",
@@ -4841,7 +4842,45 @@
     },
     "note": "Pasiūlymas vertina efektyvumą, vertę ir, pažymėjus išmetimus bei riichi, gynybą. Ėjimo ir rezultato nežino.",
     "apply": "Taikyti",
-    "recommended": "Siūlomas metimas"
+    "recommended": "Siūlomas metimas",
+    "reading": {
+      "goodShort": "gerų: {{count}}",
+      "goodDraws": "{{boas}} iš {{total}} naudingų traukimų palieka dvipusį ar geresnį laukimą.",
+      "averageWait": "Esant tenpai, vidutiniškai {{media}} laiminčių akmenų.",
+      "shapes": "Sudėtingos formos",
+      "value": "Matoma vertė",
+      "doras": "Dora: {{count}}",
+      "paths": {
+        "tanyao": "Tanyao",
+        "yakuhaiPronto": "Yakuhai paruoštas",
+        "yakuhaiPar": "Vertinga pora",
+        "honitsu": "Honitsu",
+        "chinitsu": "Chinitsu",
+        "honitsuPerto": "Honitsu arti"
+      },
+      "shapeNames": {
+        "ryankan": "Ryankan",
+        "ryanmenMaisUm": "Ryanmen +1",
+        "kanchanMaisUm": "Kanchan +1",
+        "penchanMaisUm": "Penchan +1",
+        "nobetan": "Nobetan",
+        "nakabukure": "Nakabukure",
+        "sequenciaSalto": "Seka + tarpas",
+        "aryanmen": "Aryanmen",
+        "sanmenchan": "Sanmenchan"
+      },
+      "shapeHints": {
+        "ryankan": "Du sujungti kanchan: priima du skaičius. Gerai toli nuo tenpai, bet gali likti vienas kanchan.",
+        "ryanmenMaisUm": "Dvipusis su atsargine kopija: gali tapti ir trejetu. Stiprus; trūkstant vietos pirma išmetama atsarginė.",
+        "kanchanMaisUm": "Kanchan su kopija: priima vidurį ir trejetą. Kopija paremia silpną bloką.",
+        "penchanMaisUm": "Penchan su kopija: priima kraštą ir trejetą. Vis dar silpnas, nes penchan retai tampa dvipusiu.",
+        "nobetan": "Keturi iš eilės: paruošta seka ir akmuo, pritraukiantis daugiau traukimų. Tenpai metu laukia abiejų galų.",
+        "nakabukure": "Seka su pasikartojančiu viduriu: išlaiko seką ir dar priima vidurį bei galus.",
+        "sequenciaSalto": "Seka su akmeniu per vieną langelį: laisvas akmuo vienu traukimu tampa kanchan arba ryanmen.",
+        "aryanmen": "Dvipusis prie poros: tenpai metu laukia poros ir galų, bet su mažiau akmenų nei švarus ryanmen.",
+        "sanmenchan": "Penki iš eilės: tenpai metu laukia trijų skaičių."
+      }
+    }
   },
   "daily": {
     "titleDate": "Iššūkis {{date}}",

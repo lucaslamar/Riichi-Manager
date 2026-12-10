@@ -8,3 +8,5 @@ export { aplicarDefesa, calcularSeguranca, type Jogador, type ModoDefesa } from 
 export { nivelMinimoContraRiichi, segurancaContra, type Seguranca } from './seguranca'
 export { IMPOSSIVEL } from './alvos'
 export type * from './tipos'
+export { formasComplexas, lerOpcao, visiveisDaEntrada } from './leitura'
+export { ordenarPorFormaBoa } from './formaBoa'

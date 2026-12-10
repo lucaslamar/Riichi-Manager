@@ -6,6 +6,7 @@ import { dividirEmBlocos } from '../logica'
 import type { MotivoDescarte, OpcaoDescarte, Pedra } from '../logica/tipos'
 import { ExplicacaoDescarte } from './TabelaDescartes'
 import { rotuloShanten } from './rotulos'
+import { LeituraOpcao } from './LeituraOpcao'
 
 const OPCOES_VISIVEIS = 5
 
@@ -130,6 +131,7 @@ export function ListaOpcoesDescarte({ opcoes, mao, melds, motivo }: PropsListaOp
                 </span>
               )}
             </div>
+            <LeituraOpcao opcao={opcao} completa={posicao === 0} />
             {posicao === 0 && <BlocosDaMao mao={mao} melds={melds} descarte={opcao.pedra} />}
             {opcao.ukeire.length > 0 && (
               <div className="opcao-descarte-ukeire" aria-label={t('discardAnalyzer.usefulTiles')}>
