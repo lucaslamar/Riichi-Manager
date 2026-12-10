@@ -133,12 +133,15 @@ export default function PaginaCalculadoraMao({
 
   // Dedo para a esquerda vai para a próxima tela e para a direita volta para a
   // anterior (Aprender). Na finalização, a direita volta para a edição da mão (o
-  // mesmo do botão "Editar mão"). O MPSZ abre só pelo botão.
+  // mesmo do botão "Editar mão"). O MPSZ abre só pelo botão, e nele a direita
+  // volta para o teclado de peças antes de sair da tela.
   useDeslizeHorizontal({
     ativo: visivel,
     aoDeslizarDireita: finalizandoMao
       ? calculadora.voltarParaMontagem
-      : (aoVoltar ?? aoIrParaTelaAnterior),
+      : entradaNotacao && !entradaFixa
+        ? () => setEntradaNotacao(false)
+        : (aoVoltar ?? aoIrParaTelaAnterior),
     aoDeslizarEsquerda: aoVoltar ?? aoIrParaProximaTela,
   })
 
