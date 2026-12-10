@@ -53,6 +53,8 @@ interface PropsPaginaCalculadoraMao {
   visivel?: boolean
   /** Aberta pelo Centerpiece simples: deslizar para qualquer lado volta para lá. */
   aoVoltar?: () => void
+  /** Aberta pela folha de pontos do registro: a seta do título volta para ela. */
+  aoSairDaTela?: () => void
 }
 
 export default function PaginaCalculadoraMao({
@@ -63,6 +65,7 @@ export default function PaginaCalculadoraMao({
   aoIrParaTelaAnterior,
   visivel = true,
   aoVoltar,
+  aoSairDaTela,
 }: PropsPaginaCalculadoraMao = {}) {
   /**
    * Em telas grandes (tablets/desktop) todas as opções da finalização
@@ -155,7 +158,8 @@ export default function PaginaCalculadoraMao({
         const convertido = converterMaoParaCenterpiece(calculadora.resultado, {
           vencedorId: contextoCenterpiece?.vencedorId,
           pagadorId: contextoCenterpiece?.pagadorId,
-          vencedorEhLeste: contextoCenterpiece?.vencedorEhLeste,
+          // Fora da mesa, o dealer é o escolhido na própria mão.
+          vencedorEhLeste: contextoCenterpiece?.vencedorEhLeste ?? calculadora.resultado.isOya,
           honbaUsado: contextoCenterpiece?.honba,
         })
         if (convertido) {
@@ -170,7 +174,7 @@ export default function PaginaCalculadoraMao({
   return (
     <div>
       {/* Engrenagem do app no cabeçalho, ao lado da marca (aberta pelo Centerpiece, a tela é da mesa). */}
-      {visivel && !contextoCenterpiece && <TituloTela titulo={t('menu.handCalculator')} acoes={<BotaoConfiguracoes />} />}
+      {visivel && !contextoCenterpiece && <TituloTela titulo={t('menu.handCalculator')} aoVoltar={aoSairDaTela} acoes={<BotaoConfiguracoes />} />}
       <ContextoSanmaMao.Provider value={calculadora.mao.sanma ?? null}>
         <ModoCompletoCalculadora
           estado={calculadora}

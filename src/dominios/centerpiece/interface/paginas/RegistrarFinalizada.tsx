@@ -744,6 +744,7 @@ export default function RegistrarFinalizada({
           // Sem pontos o 0 é só placeholder: o primeiro dígito entra direto.
           inicial={lerPontos(pontos[calculando])}
           baseDaConta={torneio ? pontosPartida : undefined}
+          pontosIniciais={chines ? undefined : pontosPartida}
           textoSoma={(valor, saiu) => textoDaSoma(calculando, valor, saiu)}
           // O W.O. do MCR ainda não tem valores definidos.
           saiu={chines ? undefined : saidas[calculando]}
@@ -757,6 +758,7 @@ export default function RegistrarFinalizada({
                 }
               : undefined
           }
+          aoMostrarCalculadora={setCalculadoraAberta}
           aoFechar={() => setCalculando(null)}
           aoNavegar={(passo, valor, saiu) => {
             mudarSaida(calculando, saiu)

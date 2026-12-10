@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
-import { flushSync } from 'react-dom'
-import { toqueIgnorado } from '@/compartilhado/interface/hooks/useDeslizeHorizontal'
+import { createPortal, flushSync } from 'react-dom'
+import { toqueIgnorado, useDeslizeHorizontal } from '@/compartilhado/interface/hooks/useDeslizeHorizontal'
+import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import PaginaCalculadoraHanFu from '@/dominios/calculadora-han-fu/interface/paginas/PaginaCalculadoraHanFu'
+import PaginaCalculadoraMao from '@/dominios/calculadora-mao/interface/paginas/PaginaCalculadoraMao'
 import {
   apagar,
   avaliar,
@@ -34,8 +36,8 @@ function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece): number {
 }
 
 /**
- * Folha de pontos de um jogador da mesa: visor com a conta, atalhos de limite,
- * teclado de calculadora e a Calculadora (Han e Fu) opcional. Só grava no OK.
+ * Folha de pontos de um jogador da mesa: visor com a conta, teclado de calculadora
+ * e o Calcular mão (Calculadora de Mão, com a Han e Fu ao deslizar). Só grava no OK.
  */
 export default function CalculadoraPontosSheet({
   cadeira,
@@ -44,10 +46,12 @@ export default function CalculadoraPontosSheet({
   inicial,
   saiu: saiuInicial,
   baseDaConta,
+  pontosIniciais,
   textoSoma,
   aoConfirmar,
   aoNavegar,
   aoCalcularMao,
+  aoMostrarCalculadora,
   aoFechar,
 }: {
   cadeira: Cadeira
@@ -58,6 +62,8 @@ export default function CalculadoraPontosSheet({
   inicial: number | null
   /** Com o visor ainda vazio, o + e o Calcular mão somam daqui (os pontos de partida). */
   baseDaConta?: number
+  /** Pontos de partida das regras: um botão põe no visor, para a conta começar dali. */
+  pontosIniciais?: number
   /** "Soma X / 100.000" com o que está no visor. */
   textoSoma?: (pontos: number | null, saiu: boolean) => ReactNode
   /** W.O. do jogador. Ausente: a folha não oferece W.O. (MCR). */
@@ -74,6 +80,8 @@ export default function CalculadoraPontosSheet({
    * para gravar antes.
    */
   aoCalcularMao?: (pontos: number | null | undefined) => void
+  /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
+  aoMostrarCalculadora?: (aberta: boolean) => void
   aoFechar: () => void
 }) {
   const { t, numero } = useI18n()
@@ -112,7 +120,23 @@ export default function CalculadoraPontosSheet({
     setMexeu(false)
     setEditando(false)
   }
-  const [calculandoMao, setCalculandoMao] = useState(false)
+  /** Calcular mão aberto: pedras ou, deslizando para a esquerda, a Han e Fu. */
+  const [calculandoMao, setCalculandoMao] = useState<'pedras' | 'hanFu' | null>(null)
+  const comCalculadora = calculandoMao !== null
+  useEffect(() => {
+    if (!comCalculadora) return
+    aoMostrarCalculadora?.(true)
+    return () => aoMostrarCalculadora?.(false)
+  }, [comCalculadora, aoMostrarCalculadora])
+  // Na Han e Fu, a direita volta para as pedras (a mão montada continua lá).
+  useDeslizeHorizontal({
+    ativo: calculandoMao === 'hanFu',
+    aoDeslizarDireita: () => setCalculandoMao('pedras'),
+  })
+  const usarMao = (calculado: ResultadoCalculoParaCenterpiece) => {
+    setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado)))
+    setCalculandoMao(null)
+  }
   const resultado = avaliar(expressao)
   const conta = temOperacao(expressao)
   // O W.O. guarda os pontos da saída: sem eles não confirma.
@@ -205,6 +229,34 @@ export default function CalculadoraPontosSheet({
       {rotulo}
     </button>
   )
+
+  if (comCalculadora) {
+    // O CSS das calculadoras conta com elas como filhas diretas do `main`.
+    return createPortal(
+      <>
+        <PaginaCalculadoraMao
+          visivel={calculandoMao === 'pedras'}
+          aoUsarResultado={usarMao}
+          aoSairDaTela={() => setCalculandoMao(null)}
+          aoIrParaProximaTela={() => setCalculandoMao('hanFu')}
+        />
+        {calculandoMao === 'hanFu' && (
+          <>
+            <TituloTela
+              titulo={t('menu.quickCalculatorShort')}
+              aoVoltar={() => setCalculandoMao(null)}
+            />
+            <PaginaCalculadoraHanFu
+              comSeletores
+              rotuloUsar={t('tournament.points.useHand')}
+              aoUsarResultado={usarMao}
+            />
+          </>
+        )}
+      </>,
+      document.querySelector('main.conteudo-principal') ?? document.body,
+    )
+  }
 
   return (
     <>
@@ -308,11 +360,22 @@ export default function CalculadoraPontosSheet({
               {t('match.leftGame.tag')}
             </button>
           )}
+          {pontosIniciais !== undefined && (
+            <button
+              type="button"
+              className="btn-contorno cpt-calcular cpt-inicial"
+              aria-label={t('tournament.points.startingPointsHelp', { points: numero(pontosIniciais) })}
+              onClick={() => setExpressao(String(pontosIniciais))}
+            >
+              <i className="fas fa-flag-checkered" aria-hidden="true" />{' '}
+              {t('tournament.points.startingPoints', { points: numero(pontosIniciais) })}
+            </button>
+          )}
           <button
             type="button"
             className="btn-contorno cpt-calcular"
             onClick={() =>
-              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao(true)
+              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao('pedras')
             }
           >
             <i className="fas fa-calculator" aria-hidden="true" />{' '}
@@ -361,25 +424,6 @@ export default function CalculadoraPontosSheet({
           </div>
         </div>
       </Modal>
-
-      {calculandoMao && (
-        <Modal
-          titulo={t('tournament.points.calculateHand')}
-          aoFechar={() => setCalculandoMao(false)}
-          rotuloFechar={t('actions.close')}
-          tamanho="grande"
-          className="cpt-modal-mao"
-        >
-          <PaginaCalculadoraHanFu
-            comSeletores
-            rotuloUsar={t('tournament.points.useHand')}
-            aoUsarResultado={(calculado) => {
-              setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado)))
-              setCalculandoMao(false)
-            }}
-          />
-        </Modal>
-      )}
     </>
   )
 }

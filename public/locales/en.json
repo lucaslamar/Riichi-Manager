@@ -2902,6 +2902,8 @@
       "equals": "equals",
       "thousand": "three zeros",
       "useHand": "Use in the sum",
+      "startingPoints": "Start {{points}}",
+      "startingPointsHelp": "Start from the starting points, {{points}}",
       "previousPlayer": "Previous player",
       "nextPlayer": "Next player",
       "typeFor": "Type the points for {{name}}",

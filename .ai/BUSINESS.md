@@ -182,6 +182,8 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - A folha de pontos aceita teclado físico (dígitos, `-`, `+`, Backspace, Enter, Esc) com as mesmas regras das teclas. O teclado do sistema só abre ao tocar no visor, e usa `PROPS_TECLADO_COM_SINAL`, porque `numeric` não tem o menos no Samsung.
 - O primeiro dígito troca o valor inteiro, também ao reabrir (pedido do usuário em 22/11/2026, substitui "digitar continua o valor"). Sem valor, o 0 é só placeholder e OK deixa vazio. ⌫ tira só o último, e + ou − continuam a conta.
 - No torneio, com o visor intocado e vazio, o + e o Calcular mão somam dos pontos de partida. O − começa um número negativo.
+- No Riichi, o botão Inicial põe no visor os pontos de partida das regras do registro (pedido do usuário em 10/12/2026), para somar as mãos sem contar palitos. No MCR não aparece, porque todos começam com 0.
+- Calcular mão no Riichi abre a Calculadora de Mão (pedras) e, deslizando para a esquerda, a Han e Fu, como na barra de baixo (pedido do usuário em 10/12/2026, substitui a Han e Fu direta). A direita volta para a mão montada. Sem a mesa, quem é o dealer vem da própria mão (vento de assento Leste) ou do seletor da Han e Fu.
 - "Soma X / total" acompanha o que está sendo digitado.
 
 ## Privacidade e acessibilidade

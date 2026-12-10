@@ -125,6 +125,24 @@
   background: color-mix(in srgb, var(--texto-aviso) 18%, transparent);
 }
 
+/* W.O. e Inicial dividem a linha. Abaixo de 600px de altura vale a linha única de baixo. */
+@media (min-height: 601px) {
+  .cpt-corpo:has(> .cpt-wo):has(> .cpt-inicial) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  .cpt-corpo:has(> .cpt-wo):has(> .cpt-inicial) > :not(.cpt-wo, .cpt-inicial) {
+    grid-column: 1 / -1;
+  }
+}
+
+.cpt-inicial {
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+
 .cpt-soma--aviso {
   color: var(--texto-aviso);
 }

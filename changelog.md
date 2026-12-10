@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.12.0 - 2026-12-10
+
+### Adicionado
+
+- **Pontuação inicial no registro**: na folha de pontos de Registrar partida finalizada, o botão Inicial, ao lado do WO, põe no visor os pontos de partida das regras escolhidas (25.000 no Clube). Daí é só somar e subtrair as mãos, sem precisar contar palitos.
+
+### Alterado
+
+- **Calcular mão no registro**: na folha de pontos do Riichi, o Calcular mão agora abre a Calculadora de Mão, para montar a mão pedra por pedra. Deslizando para a esquerda, abre a Calculadora de Han e Fu, e para a direita volta para a mão montada. Em qualquer uma, Usar na conta soma os pontos da mão ao visor, e a seta do topo volta para a folha.
+
 ## 8.11.1 - 2026-12-08
 
 ### Alterado
