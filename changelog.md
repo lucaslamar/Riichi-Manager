@@ -9,6 +9,7 @@
 ### Alterado
 
 - **Calcular mão no registro**: na folha de pontos do Riichi, o Calcular mão agora abre a Calculadora de Mão, para montar a mão pedra por pedra. Deslizando para a esquerda, abre a Calculadora de Han e Fu, e para a direita volta para a mão montada. Em qualquer uma, Usar na conta soma os pontos da mão ao visor, e a seta do topo volta para a folha.
+- **Calculadora de Mão**: na finalização, o botão de De quem é a mão? agora vai até o fim da linha, como o Haitei.
 
 ## 8.11.1 - 2026-12-08
 

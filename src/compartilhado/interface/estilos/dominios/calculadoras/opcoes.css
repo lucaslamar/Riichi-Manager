@@ -576,6 +576,11 @@
   grid-column: 1 / -1;
 }
 
+/* Botão sozinho na linha (De quem é a mão?) vai até o fim, como o Haitei. */
+.linha-opcoes-mao .btn-toggle-mao:only-child:not(#_) {
+  grid-column: 1 / -1;
+}
+
 .linha-opcoes-compacta {
   grid-template-columns: repeat(2, minmax(96px, 1fr));
 }
