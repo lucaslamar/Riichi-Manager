@@ -4610,7 +4610,6 @@
     "allDiscardsHint": "Como en los sitios de eficiencia: cada descarte, las fichas que ayudan y cuántas quedan. Toca una fila para la explicación.",
     "explainTitle": "Descartar {{tile}}",
     "explainIntro": "Descartando el {{tile}}, la mano queda en {{estado}} y acepta {{count}} fichas.",
-    "explainTiles": "Fichas que ayudan: {{lista}}.",
     "explainWait": "Espera {{forma}} en {{lista}}.",
     "explainWaitAhead": "La mejor espera que deja algún robo es {{forma}}.",
     "explainIsBest": "Este es el mejor descarte.",

@@ -4587,7 +4587,6 @@
     "allDiscardsHint": "Like efficiency sites: each discard, the tiles that help and how many are left. Tap a row for the explanation.",
     "explainTitle": "Discard {{tile}}",
     "explainIntro": "Discarding {{tile}}, the hand is {{estado}} and accepts {{count}} tiles.",
-    "explainTiles": "Tiles that help: {{lista}}.",
     "explainWait": "{{forma}} wait on {{lista}}.",
     "explainWaitAhead": "The best wait some draw can leave is {{forma}}.",
     "explainIsBest": "This is the best discard.",

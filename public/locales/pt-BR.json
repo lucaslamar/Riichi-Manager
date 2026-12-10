@@ -4587,7 +4587,6 @@
     "allDiscardsHint": "Como nos sites de eficiência: cada descarte, as pedras que ajudam e quantas restam. Toque numa linha para a explicação.",
     "explainTitle": "Descartar {{tile}}",
     "explainIntro": "Descartando o {{tile}}, a mão fica em {{estado}} e aceita {{count}} pedras.",
-    "explainTiles": "Pedras que ajudam: {{lista}}.",
     "explainWait": "Espera {{forma}} em {{lista}}.",
     "explainWaitAhead": "A melhor espera que alguma compra deixa é {{forma}}.",
     "explainIsBest": "Este é o melhor descarte.",

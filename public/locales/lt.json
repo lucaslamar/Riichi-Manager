@@ -4691,7 +4691,6 @@
     "allDiscardsHint": "Kaip efektyvumo svetainėse: kiekvienas išmetimas, padedantys akmenys ir kiek jų liko. Palieskite eilutę, kad pamatytumėte paaiškinimą.",
     "explainTitle": "Išmesti {{tile}}",
     "explainIntro": "Išmetus {{tile}}, ranka yra {{estado}} ir priima {{count}} akmenis.",
-    "explainTiles": "Padedantys akmenys: {{lista}}.",
     "explainWait": "{{forma}} laukimas: {{lista}}.",
     "explainWaitAhead": "Geriausias laukimas, kurį gali palikti traukimas: {{forma}}.",
     "explainIsBest": "Tai geriausias išmetimas.",

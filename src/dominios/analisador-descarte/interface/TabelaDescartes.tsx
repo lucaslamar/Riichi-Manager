@@ -92,7 +92,7 @@ export function ExplicacaoDescarte({
   const { t } = useI18n()
   const ehMelhor = opcao === melhor
   const estado = rotuloShanten(t, opcao.shanten, opcao.perfeito)
-  const uteis = opcao.ukeire.filter((pedra) => pedra.restantes > 0).map((pedra) => pedra.pedra)
+  const uteis = opcao.ukeire.filter((pedra) => pedra.restantes > 0)
 
   return (
     <Modal
@@ -111,7 +111,23 @@ export function ExplicacaoDescarte({
           })}
         </p>
         {uteis.length > 0 && (
-          <p>{t('discardAnalyzer.explainTiles', { lista: listaDeNomes(uteis) })}</p>
+          <div className="opcao-descarte-ukeire explicacao-uteis" aria-label={t('discardAnalyzer.usefulTiles')}>
+            <span className="opcao-descarte-rotulo">{t('discardAnalyzer.usefulTiles')}</span>
+            <span className="opcao-descarte-pedras-uteis">
+              {uteis.map(({ pedra, restantes }) => (
+                <span
+                  key={pedra}
+                  className="pedra-ukeire"
+                  title={t('discardAnalyzer.remaining', { tile: nomePedraAcessivel(pedra), count: restantes })}
+                >
+                  <span className="chip-pedra" aria-label={nomePedraAcessivel(pedra)}>
+                    <PedraSvg pedra={pedra} />
+                  </span>
+                  <span className="pedra-ukeire-restantes">{restantes}</span>
+                </span>
+              ))}
+            </span>
+          </div>
         )}
         {opcao.espera && (
           <p>

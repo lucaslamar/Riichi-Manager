@@ -4541,7 +4541,6 @@
     "allDiscardsHint": "효율 사이트처럼 버림패마다 유효패와 남은 수를 보여준다. 줄을 누르면 설명이 나온다.",
     "explainTitle": "{{tile}} 버리기",
     "explainIntro": "{{tile}}을(를) 버리면 {{estado}}이고 유효패는 {{count}}장.",
-    "explainTiles": "도움이 되는 패: {{lista}}.",
     "explainWait": "{{forma}} 대기: {{lista}}.",
     "explainWaitAhead": "쯔모로 만들 수 있는 최선의 대기는 {{forma}}.",
     "explainIsBest": "이것이 최선의 버림패다.",

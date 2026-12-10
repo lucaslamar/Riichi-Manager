@@ -4541,7 +4541,6 @@
     "allDiscardsHint": "和效率网站一样:每种打法、有效牌和剩余张数。点一行看解释。",
     "explainTitle": "打{{tile}}",
     "explainIntro": "打{{tile}}后为{{estado}},进张{{count}}张。",
-    "explainTiles": "有效牌:{{lista}}。",
     "explainWait": "{{forma}}听:{{lista}}。",
     "explainWaitAhead": "摸牌后能形成的最好听牌是{{forma}}。",
     "explainIsBest": "这是最佳打法。",

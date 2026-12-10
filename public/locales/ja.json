@@ -4541,7 +4541,6 @@
     "allDiscardsHint": "牌効率サイトのように、打牌ごとの有効牌と残り枚数。行をタップすると解説が出ます。",
     "explainTitle": "{{tile}}を切る",
     "explainIntro": "{{tile}}を切ると{{estado}}で、受け入れは{{count}}枚。",
-    "explainTiles": "有効牌:{{lista}}。",
     "explainWait": "{{forma}}待ち:{{lista}}。",
     "explainWaitAhead": "ツモ次第で作れる最良の待ちは{{forma}}。",
     "explainIsBest": "これが最善の打牌です。",
