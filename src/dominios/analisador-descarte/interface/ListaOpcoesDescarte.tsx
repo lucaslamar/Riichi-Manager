@@ -132,7 +132,7 @@ export function ListaOpcoesDescarte({ opcoes, mao, melds, motivo }: PropsListaOp
               )}
             </div>
             <LeituraOpcao opcao={opcao} completa={posicao === 0} />
-            {posicao === 0 && <BlocosDaMao mao={mao} melds={melds} descarte={opcao.pedra} />}
+            <BlocosDaMao mao={mao} melds={melds} descarte={opcao.pedra} />
             {opcao.ukeire.length > 0 && (
               <div className="opcao-descarte-ukeire" aria-label={t('discardAnalyzer.usefulTiles')}>
                 <span className="opcao-descarte-rotulo">{t('discardAnalyzer.usefulTiles')}</span>

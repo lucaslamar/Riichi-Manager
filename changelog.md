@@ -9,6 +9,7 @@
 ### Alterado
 
 - **Descarte sugerido na Calculadora de Mão**: em 1-shanten, a pedra útil que só deixa espera ruim (kanchan, penchan, shanpon, tanki) vale meia pedra na escolha, então a sugestão prefere o descarte que leva a uma espera boa. A linha mostra "N boas" ao lado das pedras. O Treino e o Desafio do dia continuam como antes.
+- **Blocos depois do descarte**: agora aparecem em todas as opções da folha, não só na melhor, para comparar como a mão fica com cada descarte.
 
 ## 8.12.1 - 2026-12-10
 
