@@ -138,8 +138,6 @@ export function CampoNotacaoMao({
   semZero = false,
 }: PropsCampoNotacaoMao) {
   const sanma = !!useSanmaMao()
-  // No Sanma, como no MCR, o lugar do 0 (5 vermelho) vira o apagar.
-  const semTeclaZero = semZero || sanma
   const { t } = useI18n()
   // PC com mouse: o MPSZ ganha cara de calculadora, com o visor mostrando a notação digitada.
   const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
@@ -266,8 +264,8 @@ export function CampoNotacaoMao({
   }
 
   // Ref: o listener do teclado físico fica fixo e usa sempre o estado atual.
-  const acoes = useRef({ digitar, apagar, aoConfirmar, tocarNumero, tocarNaipe, akadora, semTeclaZero })
-  acoes.current = { digitar, apagar, aoConfirmar, tocarNumero, tocarNaipe, akadora, semTeclaZero }
+  const acoes = useRef({ digitar, apagar, aoConfirmar, tocarNumero, tocarNaipe, akadora })
+  acoes.current = { digitar, apagar, aoConfirmar, tocarNumero, tocarNaipe, akadora }
 
   useEffect(() => {
     const aoTeclar = (evento: KeyboardEvent) => {
@@ -281,8 +279,8 @@ export function CampoNotacaoMao({
       }
       if (document.querySelector(SELETOR_CAMADAS)) return
       const tecla = evento.key.toLowerCase()
-      // Sem Aka dora (ou sem a tecla) o 0 do teclado físico também não faz nada, como na tela.
-      if (tecla === '0' && (!acoes.current.akadora || acoes.current.semTeclaZero)) return
+      // Sem Aka dora o 0 do teclado físico também não faz nada, como a tecla da tela.
+      if (tecla === '0' && !acoes.current.akadora) return
       if (/^\d$/.test(tecla)) acoes.current.tocarNumero(tecla)
       else if (/^[mpsz]$/.test(tecla)) acoes.current.tocarNaipe(tecla)
       else if (TECLAS_FISICAS.test(tecla)) acoes.current.digitar(tecla)
@@ -423,7 +421,7 @@ export function CampoNotacaoMao({
         aria-label={t('notation.keyboard')}
         aria-describedby={erro ? idMensagem : undefined}
       >
-        {TECLAS.filter((tecla) => !semTeclaZero || tecla.valor !== '0').map((tecla) => (
+        {TECLAS.filter((tecla) => !semZero || tecla.valor !== '0').map((tecla) => (
           <button
             key={tecla.valor}
             className={`tecla-notacao-mao area-${tecla.area} ${tecla.classe ?? ''}`.trim()}
@@ -442,7 +440,7 @@ export function CampoNotacaoMao({
             {tecla.dica && <span className="dica-tecla-notacao-mao">{t(tecla.dica)}</span>}
           </button>
         ))}
-        {semTeclaZero && (
+        {semZero && (
           <button
             className="tecla-notacao-mao area-n0"
             type="button"

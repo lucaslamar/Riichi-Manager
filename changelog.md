@@ -5,7 +5,6 @@
 ### Alterado
 
 - **Calcular mão no registro**: agora é deslizando para a direita que a Calculadora de Mão abre a Han e Fu, e na Han e Fu deslizar para a esquerda volta para a folha de pontos. Na primeira vez, uma mãozinha grande indo para a direita mostra o gesto, sem cobrir nada: ela sai deslizando da tela no primeiro toque, seja numa pedra ou no deslize.
-- **Notação MPSZ no Sanma**: o teclado não tem mais o 0 (5 vermelho). No lugar dele fica o apagar, como no modo Chinês.
 - **Notação MPSZ**: com o teclado MPSZ aberto, deslizar para a direita volta para o teclado de peças, em vez de ir para o Aprender. O deslize seguinte é que sai da Calculadora.
 
 ## 8.12.0 - 2026-12-10

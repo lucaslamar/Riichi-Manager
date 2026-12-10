@@ -184,7 +184,7 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - No torneio, com o visor intocado e vazio, o + e o Calcular mão somam dos pontos de partida. O − começa um número negativo.
 - No Riichi, o botão Inicial põe no visor os pontos de partida das regras do registro (pedido do usuário em 10/12/2026), para somar as mãos sem contar palitos. No MCR não aparece, porque todos começam com 0.
 - Com o teclado MPSZ aberto (sem entrada fixa), deslizar para a direita volta para o teclado de peças, e só o deslize seguinte sai da tela (para o Aprender ou, no registro, para a Han e Fu). Pedido do usuário em 10/12/2026.
-- Teclado MPSZ no Sanma sem a tecla 0 (5 vermelho), como no MCR: o lugar vira o apagar, e o 0 do teclado físico não faz nada (pedido do usuário em 10/12/2026). O 5 vermelho segurando o 5 no teclado de pedras continua como estava.
+- Teclado MPSZ no Sanma mantém a tecla 0, porque o Sanma pode ter o 5 vermelho de pin e de sou (o 0m continua barrado). O usuário chegou a pedir para tirar e voltou atrás em 10/12/2026: não tirar.
 - Calcular mão no Riichi abre a Calculadora de Mão (pedras) e, deslizando para a direita, a Han e Fu (pedido do usuário em 10/12/2026, substitui a Han e Fu direta e o deslize para a esquerda da 8.12.0). Na Han e Fu, a esquerda volta para a folha de pontos. Na etapa de finalizar a mão, a direita continua voltando para a edição da mão. Na primeira vez aparece a dica do gesto (`riichi-manager-dica-deslize-han-fu`), que sai deslizando da tela no primeiro toque (pôr uma pedra ou deslizar), sem segurar o toque. Sem a mesa, quem é o dealer vem da própria mão (vento de assento Leste) ou do seletor da Han e Fu.
 - "Soma X / total" acompanha o que está sendo digitado.
 
