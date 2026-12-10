@@ -2902,6 +2902,8 @@
       "equals": "igual",
       "thousand": "três zeros",
       "useHand": "Usar na conta",
+      "startingPoints": "Inicial {{points}}",
+      "startingPointsHelp": "Começar com a pontuação inicial, {{points}}",
       "previousPlayer": "Jogador anterior",
       "nextPlayer": "Próximo jogador",
       "typeFor": "Digitar os pontos de {{name}}",

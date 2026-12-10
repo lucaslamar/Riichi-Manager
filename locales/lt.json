@@ -2964,6 +2964,8 @@
       "equals": "lygu",
       "thousand": "trys nuliai",
       "useHand": "Naudoti skaičiavime",
+      "startingPoints": "Pradiniai {{points}}",
+      "startingPointsHelp": "Pradėti nuo pradinių taškų, {{points}}",
       "previousPlayer": "Ankstesnis žaidėjas",
       "nextPlayer": "Kitas žaidėjas",
       "typeFor": "Įvesti {{name}} taškus",
