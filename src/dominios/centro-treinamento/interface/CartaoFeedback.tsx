@@ -8,6 +8,9 @@ import { formaDaEspera, pedrasUteis, SEQUENCIA_DO_BONUS } from '../logica/sessao
 import type { PerguntaDescarte, PerguntaPontos, PerguntaTreino, RespostaPontos } from '../logica/tipos'
 import { ModalAnalisarMao } from './ModalAnalisarMao'
 import { ModalEtapa } from './ModalEtapa'
+import { LeituraAprender } from './LeituraAprender'
+import { entradaDaMao, lerOpcao } from '@/dominios/analisador-descarte/logica'
+import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
 import type { RespostaDada } from './useTreino'
 
@@ -18,6 +21,20 @@ function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte;
   const { t } = useI18n()
   const linhas = pergunta.opcoes.slice(0, DESCARTES_NA_CORRECAO)
   const fora = pergunta.opcoes.find(({ pedra }) => pedra === escolhida && !linhas.some((linha) => linha.pedra === pedra))
+  // Pedras boas de cada linha em 1-shanten (só explica: a nota continua pelas pedras úteis).
+  const leituras = useMemo(() => {
+    const entrada = entradaDaMao(parseMao(pergunta.mao))
+    return new Map(pergunta.opcoes.map(({ pedra }) => [pedra, lerOpcao(entrada, { pedra })]))
+  }, [pergunta])
+  const boas = (pedra: string) => leituras.get(pedra)?.pedrasBoas
+  // Além das pedras úteis: o descarte de mesmo shanten com mais compras que levam a espera boa (meia pedra para a ruim).
+  const melhor = pergunta.opcoes[0]
+  const pelaForma = pergunta.opcoes
+    .filter((opcao) => opcao.shanten === melhor?.shanten && leituras.get(opcao.pedra)?.aceitacaoPesada !== undefined)
+    .sort((a, b) => (leituras.get(b.pedra)?.aceitacaoPesada ?? 0) - (leituras.get(a.pedra)?.aceitacaoPesada ?? 0))[0]
+  const outraPelaForma =
+    pelaForma && !pergunta.resposta.includes(pelaForma.pedra) &&
+    (leituras.get(pelaForma.pedra)?.aceitacaoPesada ?? 0) > (leituras.get(pergunta.resposta[0])?.aceitacaoPesada ?? 0)
   const rotulo = (pedra: string) => {
     if (pergunta.resposta.includes(pedra)) return t('training.feedback.best')
     if (pergunta.aceitaveis.includes(pedra)) return t('training.feedback.acceptable')
@@ -30,11 +47,22 @@ function CorrecaoDescarte({ pergunta, escolhida }: { pergunta: PerguntaDescarte;
           <PedraYaku pedra={pedra} />
           <span>
             {rotuloShanten(t, shanten)} · {t('training.feedback.usefulCount', { n: total })}
+            {boas(pedra) !== undefined && total > 0 && ` · ${t('discardAnalyzer.reading.goodShort', { count: boas(pedra) ?? 0 })}`}
           </span>
           {rotulo(pedra) && <strong>{rotulo(pedra)}</strong>}
           {pedra === escolhida && <span className="sr-only">{t('training.feedback.yourChoice')}</span>}
         </li>
       ))}
+      {outraPelaForma && pelaForma && (
+        <li className="treino-descartes-nota">
+          <i className="fas fa-lightbulb" aria-hidden="true" />{' '}
+          {t('discardAnalyzer.reading.shapeNote', {
+            tile: nomePedraAcessivel(pelaForma.pedra),
+            boas: leituras.get(pelaForma.pedra)?.pedrasBoas ?? 0,
+            total: pelaForma.total,
+          })}
+        </li>
+      )}
     </ul>
   )
 }
@@ -151,6 +179,11 @@ export function CartaoFeedback({
           <>
             {resposta.nota === 0.5 && <p className="treino-feedback-legenda">{t('training.feedback.acceptableHelp')}</p>}
             <CorrecaoDescarte pergunta={pergunta} escolhida={resposta.resposta} />
+            <LeituraAprender
+              mao={pergunta.mao}
+              descarte={pergunta.resposta[0]}
+              total={pergunta.opcoes.find(({ pedra }) => pedra === pergunta.resposta[0])?.total ?? 0}
+            />
             <button type="button" className="btn-contorno treino-botao-analisar" onClick={() => setAnalisando(true)}>
               <i className="fas fa-magnifying-glass-chart" aria-hidden="true" /> {t('training.feedback.analyze')}
             </button>
@@ -174,6 +207,7 @@ export function CartaoFeedback({
                 </li>
               ))}
             </ul>
+            <LeituraAprender mao={pergunta.mao} total={totalUteis} />
           </>
         )}
       </ModalEtapa>

@@ -4797,7 +4797,9 @@
         "sequenciaSalto": "Secuencia con una ficha a dos casillas: la ficha suelta se vuelve kanchan o ryanmen con un robo.",
         "aryanmen": "Dos lados junto a un par: en tenpai espera el par y las puntas, con menos fichas que un ryanmen limpio.",
         "sanmenchan": "Cinco seguidas: en tenpai, espera en tres números."
-      }
+      },
+      "handBlocks": "Bloques de la mano",
+      "shapeNote": "Por la calidad de la espera, {{tile}} también es fuerte: {{boas}} de {{total}} robos útiles llevan a espera de dos lados. La Calculadora la sugeriría; aquí la nota sigue las fichas útiles."
     }
   },
   "daily": {

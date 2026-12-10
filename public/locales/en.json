@@ -4774,7 +4774,9 @@
         "sequenciaSalto": "Sequence with a tile two steps away: the loose tile becomes kanchan or ryanmen with one draw.",
         "aryanmen": "Two-sided next to a pair: at tenpai waits on the pair and the ends, with fewer tiles than a clean ryanmen.",
         "sanmenchan": "Five in a row: at tenpai, waits on three numbers."
-      }
+      },
+      "handBlocks": "Hand blocks",
+      "shapeNote": "By wait quality, {{tile}} is also strong: {{boas}} of {{total}} useful draws lead to a two-sided wait. The Calculator would suggest it; here the score follows useful tiles."
     }
   },
   "daily": {

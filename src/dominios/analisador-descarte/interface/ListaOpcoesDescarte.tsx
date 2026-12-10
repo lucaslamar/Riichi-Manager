@@ -25,11 +25,14 @@ export function BlocosDaMao({
   melds,
   descarte,
   semRotulo = false,
+  rotulo,
 }: {
   mao: Pedra[]
   melds: number
   descarte?: Pedra
   semRotulo?: boolean
+  /** No lugar de "N blocos depois do descarte" (a mão de 13 do Aprender). */
+  rotulo?: string
 }) {
   const { t } = useI18n()
   const indice = descarte ? mao.indexOf(descarte) : -1
@@ -42,7 +45,7 @@ export function BlocosDaMao({
     <div className="opcao-descarte-blocos">
       {!semRotulo && (
         <span className="opcao-descarte-rotulo">
-          {t('discardAnalyzer.blocks', { count: blocos.length - fora + melds })}
+          {rotulo ?? t('discardAnalyzer.blocks', { count: blocos.length - fora + melds })}
         </span>
       )}
       <span className="blocos-mao">
@@ -131,7 +134,7 @@ export function ListaOpcoesDescarte({ opcoes, mao, melds, motivo }: PropsListaOp
                 </span>
               )}
             </div>
-            <LeituraOpcao opcao={opcao} completa={posicao === 0} />
+            <LeituraOpcao leitura={opcao.leitura} total={opcao.totalUkeire} completa={posicao === 0} />
             <BlocosDaMao mao={mao} melds={melds} descarte={opcao.pedra} />
             {opcao.ukeire.length > 0 && (
               <div className="opcao-descarte-ukeire" aria-label={t('discardAnalyzer.usefulTiles')}>

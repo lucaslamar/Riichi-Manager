@@ -4878,7 +4878,9 @@
         "sequenciaSalto": "Seka su akmeniu per vieną langelį: laisvas akmuo vienu traukimu tampa kanchan arba ryanmen.",
         "aryanmen": "Dvipusis prie poros: tenpai metu laukia poros ir galų, bet su mažiau akmenų nei švarus ryanmen.",
         "sanmenchan": "Penki iš eilės: tenpai metu laukia trijų skaičių."
-      }
+      },
+      "handBlocks": "Rankos blokai",
+      "shapeNote": "Pagal laukimo kokybę {{tile}} irgi stiprus: {{boas}} iš {{total}} naudingų traukimų veda į dvipusį laukimą. Skaičiuoklė siūlytų jį; čia vertinama pagal naudingus akmenis."
     }
   },
   "daily": {

@@ -4774,7 +4774,9 @@
         "sequenciaSalto": "Sequência com uma pedra a duas casas: a pedra solta vira kanchan ou ryanmen com uma compra.",
         "aryanmen": "Dois lados colados num par: no tenpai espera o par e as pontas, mas com menos pedras que um ryanmen limpo.",
         "sanmenchan": "Cinco seguidas: no tenpai, espera em três números."
-      }
+      },
+      "handBlocks": "Blocos da mão",
+      "shapeNote": "Pela qualidade da espera, {{tile}} também é forte: {{boas}} de {{total}} compras úteis levam a espera de dois lados. Na Calculadora, ela seria a sugerida; aqui a nota segue as pedras úteis."
     }
   },
   "daily": {

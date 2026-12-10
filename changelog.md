@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.14.0 - 2026-12-10
+
+### Adicionado
+
+- **Aprender com a leitura da mão**: a correção de Contar shanten, Esperas, Pedras úteis, Melhor descarte e Descarte iishanten agora mostra os blocos da mão, quantas pedras úteis levam a espera de dois lados, os blocos complexos com explicação e o valor à vista. No Melhor descarte, cada opção diz quantas são boas e, quando outra pedra é mais forte pela qualidade da espera, uma dica explica por quê. No Simulador, as pedras úteis de cada jogada abrem também os blocos e as pedras boas. A resposta certa e o XP não mudaram.
+
 ## 8.13.0 - 2026-12-10
 
 ### Adicionado

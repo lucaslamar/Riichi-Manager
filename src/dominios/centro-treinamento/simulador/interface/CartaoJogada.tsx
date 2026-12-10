@@ -3,6 +3,7 @@ import { TextoComPedras } from '@/compartilhado/interface/TextoComPedras'
 import { rotuloShanten } from '@/dominios/analisador-descarte/interface/rotulos'
 import { nomePedraAcessivel } from '@/dominios/calculadora-mao/interface/constantes'
 import { PedraYaku } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
+import { LeituraAprender } from '../../interface/LeituraAprender'
 import type { Cor, Jogada } from '../logica/jogo'
 
 /** A cor também tem ícone, para quem não distingue as cores. */
@@ -82,6 +83,7 @@ export function CartaoJogada({ jogada, numero }: { jogada: Jogada; numero: numbe
                 </li>
               ))}
             </ul>
+            <LeituraAprender mao={jogada.mao} descarte={escolhida.pedra} total={escolhida.total} completa={false} />
           </details>
         )}
       </div>

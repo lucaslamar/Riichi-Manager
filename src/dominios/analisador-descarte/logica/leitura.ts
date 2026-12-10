@@ -160,13 +160,8 @@ export function visiveisDaEntrada(entrada: EntradaAnalise): number[] {
   ])
 }
 
-/** Lê uma opção de descarte. A pedra descartada vai para o rio e segue visível. */
-export function lerOpcao(entrada: EntradaAnalise, opcao: OpcaoDescarte, visiveis = visiveisDaEntrada(entrada)): LeituraDescarte {
-  const contagem = contar(entrada.mao)
-  const indice = indicePedra(opcao.pedra)
-  contagem[indice]--
-  const posicao = entrada.mao.indexOf(opcao.pedra)
-  const maoSemDescarte = entrada.mao.filter((_, i) => i !== posicao)
+/** Leitura da mão já sem o descarte (13 pedras − 3 por meld). */
+function lerContagem(contagem: number[], entrada: EntradaAnalise, maoSemDescarte: Pedra[], visiveis: number[]): LeituraDescarte {
   const nMelds = entrada.melds.length
   const sanma = entrada.sanma ?? false
   const leitura: LeituraDescarte = {
@@ -179,11 +174,39 @@ export function lerOpcao(entrada: EntradaAnalise, opcao: OpcaoDescarte, visiveis
     const espera = classificarEspera(contagem, nMelds, sanma)
     leitura.paraBater = espera?.pedras.reduce((soma, pedra) => soma + Math.max(0, 4 - visiveis[indicePedra(pedra)]), 0) ?? 0
   } else if (shanten === 1) {
-    const copia = [...visiveis]
-    const conta = compraPorCompra(contagem, nMelds, copia, sanma)
+    const conta = compraPorCompra(contagem, nMelds, [...visiveis], sanma)
     leitura.pedrasBoas = conta.boas
     leitura.aceitacaoPesada = conta.ponderada
     leitura.esperaMedia = Math.round(conta.esperaMedia * 10) / 10
   }
   return leitura
+}
+
+/** Lê uma opção de descarte. A pedra descartada vai para o rio e segue visível. */
+export function lerOpcao(entrada: EntradaAnalise, opcao: Pick<OpcaoDescarte, 'pedra'>, visiveis = visiveisDaEntrada(entrada)): LeituraDescarte {
+  const contagem = contar(entrada.mao)
+  contagem[indicePedra(opcao.pedra)]--
+  const posicao = entrada.mao.indexOf(opcao.pedra)
+  return lerContagem(contagem, entrada, entrada.mao.filter((_, i) => i !== posicao), visiveis)
+}
+
+/** Mão do Aprender: fechada, sem rios nem dora, e os dragões como pedras de valor. */
+export function entradaDaMao(mao: Pedra[]): EntradaAnalise {
+  return {
+    mao,
+    melds: [],
+    indicadoresDora: [],
+    doras: [],
+    descartesProprios: [],
+    descartesOutros: [],
+    pedrasValor: ['5z', '6z', '7z'],
+    alvo: 'eficiencia',
+    prioridade: 'velocidade',
+  }
+}
+
+/** Leitura de uma mão de 13 pedras, antes da compra (Contar shanten, Esperas e Pedras úteis). */
+export function lerMaoTreze(mao: Pedra[]): LeituraDescarte {
+  const entrada = entradaDaMao(mao)
+  return lerContagem(contar(mao), entrada, mao, visiveisDaEntrada(entrada))
 }
