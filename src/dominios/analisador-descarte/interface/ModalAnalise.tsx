@@ -143,10 +143,6 @@ export function ModalAnalise({
         </div>
       </section>
 
-      <section className="analise-secao">
-        <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
-      </section>
-
       {analise.longe && (
         <section className="analise-secao">
           <h4 className="analise-subtitulo">{t('discardAnalyzer.isolated')}</h4>
@@ -338,6 +334,11 @@ export function ModalAnalise({
           aoAlternarRiichi={alternarRiichi}
           sanma={!!mao.sanma}
         />
+      </section>
+
+      {/* Conferir no tenhou por último (pedido do usuário): a análise vem primeiro. */}
+      <section className="analise-secao">
+        <ConferirTenhou pedras={mao.pedras} temMeld={mao.melds.length > 0} />
       </section>
     </Modal>
   )
