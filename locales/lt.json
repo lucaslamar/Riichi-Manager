@@ -2966,6 +2966,7 @@
       "useHand": "Naudoti skaičiavime",
       "startingPoints": "Pradiniai {{points}}",
       "startingPointsHelp": "Pradėti nuo pradinių taškų, {{points}}",
+      "swipeToHanFu": "Braukite į dešinę, kad atidarytumėte Han ir Fu",
       "previousPlayer": "Ankstesnis žaidėjas",
       "nextPlayer": "Kitas žaidėjas",
       "typeFor": "Įvesti {{name}} taškus",

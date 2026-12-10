@@ -2879,6 +2879,7 @@
       "useHand": "計算に使う",
       "startingPoints": "配給 {{points}}",
       "startingPointsHelp": "配給原点 {{points}} から始める",
+      "swipeToHanFu": "右にスワイプで翻・符計算を開く",
       "previousPlayer": "前のプレイヤー",
       "nextPlayer": "次のプレイヤー",
       "typeFor": "{{name}} の点数を入力",

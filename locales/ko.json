@@ -2879,6 +2879,7 @@
       "useHand": "계산에 사용",
       "startingPoints": "시작 {{points}}",
       "startingPointsHelp": "시작 점수 {{points}}에서 시작",
+      "swipeToHanFu": "오른쪽으로 밀어 판·부 계산 열기",
       "previousPlayer": "이전 플레이어",
       "nextPlayer": "다음 플레이어",
       "typeFor": "{{name}} 점수 입력",
