@@ -3,6 +3,7 @@ import { createPortal, flushSync } from 'react-dom'
 import { toqueIgnorado, useDeslizeHorizontal } from '@/compartilhado/interface/hooks/useDeslizeHorizontal'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
+import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import PaginaCalculadoraHanFu from '@/dominios/calculadora-han-fu/interface/paginas/PaginaCalculadoraHanFu'
@@ -22,6 +23,9 @@ import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
 import { PROPS_TECLADO_COM_SINAL } from './CampoUma'
 import './calculadora-pontos.css'
+
+/** Já viu a dica de deslizar para a Han e Fu: ela só aparece na primeira vez. */
+const CHAVE_DICA_HAN_FU = 'riichi-manager-dica-deslize-han-fu'
 
 // Como no teclado do celular: 1 2 3 em cima.
 const DIGITOS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
@@ -120,18 +124,28 @@ export default function CalculadoraPontosSheet({
     setMexeu(false)
     setEditando(false)
   }
-  /** Calcular mão aberto: pedras ou, deslizando para a esquerda, a Han e Fu. */
+  /** Calcular mão aberto: pedras ou, deslizando para a direita, a Han e Fu. */
   const [calculandoMao, setCalculandoMao] = useState<'pedras' | 'hanFu' | null>(null)
+  const [dicaHanFu, setDicaHanFu] = useState(() => !armazenamentoLocal.ler(CHAVE_DICA_HAN_FU))
+  const fecharDicaHanFu = () => {
+    if (!dicaHanFu) return
+    armazenamentoLocal.gravar(CHAVE_DICA_HAN_FU, '1')
+    setDicaHanFu(false)
+  }
+  const irParaHanFu = () => {
+    fecharDicaHanFu()
+    setCalculandoMao('hanFu')
+  }
   const comCalculadora = calculandoMao !== null
   useEffect(() => {
     if (!comCalculadora) return
     aoMostrarCalculadora?.(true)
     return () => aoMostrarCalculadora?.(false)
   }, [comCalculadora, aoMostrarCalculadora])
-  // Na Han e Fu, a direita volta para as pedras (a mão montada continua lá).
+  // Na Han e Fu, a esquerda volta para a folha de pontos.
   useDeslizeHorizontal({
     ativo: calculandoMao === 'hanFu',
-    aoDeslizarDireita: () => setCalculandoMao('pedras'),
+    aoDeslizarEsquerda: () => setCalculandoMao(null),
   })
   const usarMao = (calculado: ResultadoCalculoParaCenterpiece) => {
     setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado)))
@@ -238,8 +252,17 @@ export default function CalculadoraPontosSheet({
           visivel={calculandoMao === 'pedras'}
           aoUsarResultado={usarMao}
           aoSairDaTela={() => setCalculandoMao(null)}
-          aoIrParaProximaTela={() => setCalculandoMao('hanFu')}
+          aoIrParaTelaAnterior={irParaHanFu}
         />
+        {calculandoMao === 'pedras' && dicaHanFu && (
+          <div className="cpt-dica-deslize" role="status">
+            <i className="fas fa-hand-pointer cpt-dica-deslize__mao" aria-hidden="true" />
+            <span>{t('tournament.points.swipeToHanFu')}</span>
+            <button type="button" className="btn-primario" onClick={fecharDicaHanFu}>
+              {t('tournament.points.swipeToHanFuOk')}
+            </button>
+          </div>
+        )}
         {calculandoMao === 'hanFu' && (
           <>
             <TituloTela

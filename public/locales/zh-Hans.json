@@ -2879,6 +2879,8 @@
       "useHand": "用于计算",
       "startingPoints": "起始 {{points}}",
       "startingPointsHelp": "从起始点数 {{points}} 开始",
+      "swipeToHanFu": "向右滑动打开番符计算",
+      "swipeToHanFuOk": "知道了",
       "previousPlayer": "上一位玩家",
       "nextPlayer": "下一位玩家",
       "typeFor": "输入 {{name}} 的分数",

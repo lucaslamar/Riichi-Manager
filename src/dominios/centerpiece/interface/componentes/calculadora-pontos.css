@@ -138,6 +138,67 @@
   }
 }
 
+/* Dica da primeira vez no Calcular mão: no meio da área vazia da mão, acima do teclado. */
+/* :not(#_): as regras das calculadoras dão a altura da tela aos filhos do main. */
+.cpt-dica-deslize:not(#_) {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  bottom: auto;
+  margin: 0;
+}
+
+.cpt-dica-deslize {
+  position: fixed;
+  top: 28%;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  width: min(320px, calc(100vw - 32px));
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+  background: var(--superficie);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color: var(--texto-principal);
+  font-weight: 600;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.cpt-dica-deslize__mao {
+  color: var(--primario);
+  font-size: 2.25rem;
+  animation: cpt-dica-deslize 1.6s ease-in-out infinite;
+}
+
+.cpt-dica-deslize .btn-primario {
+  min-width: 120px;
+  min-height: 44px;
+}
+
+@keyframes cpt-dica-deslize {
+  0%,
+  100% {
+    transform: translateX(-28px);
+    opacity: 0.4;
+  }
+
+  60% {
+    transform: translateX(28px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpt-dica-deslize__mao {
+    animation: none;
+  }
+}
+
 .cpt-inicial {
   padding-inline: 8px;
   white-space: nowrap;

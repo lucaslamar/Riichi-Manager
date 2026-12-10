@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.12.1 - 2026-12-10
+
+### Alterado
+
+- **Calcular mão no registro**: agora é deslizando para a direita que a Calculadora de Mão abre a Han e Fu, e na Han e Fu deslizar para a esquerda volta para a folha de pontos. Na primeira vez, uma dica com a mãozinha mostra o gesto.
+
 ## 8.12.0 - 2026-12-10
 
 ### Adicionado

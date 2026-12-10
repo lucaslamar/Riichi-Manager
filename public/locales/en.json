@@ -2904,6 +2904,8 @@
       "useHand": "Use in the sum",
       "startingPoints": "Start {{points}}",
       "startingPointsHelp": "Start from the starting points, {{points}}",
+      "swipeToHanFu": "Swipe right to open Han and Fu",
+      "swipeToHanFuOk": "Got it",
       "previousPlayer": "Previous player",
       "nextPlayer": "Next player",
       "typeFor": "Type the points for {{name}}",
