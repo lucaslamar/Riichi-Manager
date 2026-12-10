@@ -4541,7 +4541,6 @@
     "allDiscardsHint": "牌効率サイトのように、打牌ごとの有効牌と残り枚数。行をタップすると解説が出ます。",
     "explainTitle": "{{tile}}を切る",
     "explainIntro": "{{tile}}を切ると{{estado}}で、受け入れは{{count}}枚。",
-    "explainTiles": "有効牌:{{lista}}。",
     "explainWait": "{{forma}}待ち:{{lista}}。",
     "explainWaitAhead": "ツモ次第で作れる最良の待ちは{{forma}}。",
     "explainIsBest": "これが最善の打牌です。",
@@ -4624,7 +4623,8 @@
       "melhoria": "改良牌が多い",
       "valor": "ドラ・赤・役牌の対子を残す",
       "bloco": "ブロックの中で一番弱い牌(5ブロック理論)",
-      "yaku": "リーチなしでも役のある聴牌になりやすい"
+      "yaku": "リーチなしでも役のある聴牌になりやすい",
+      "forma-boa": "イーシャンテンで良形テンパイになるツモが多い(カンチャン・ペンチャン・単騎にしかならないツモは半分で計算)"
     },
     "mesa": "卓(全体)",
     "tableHint": "誰の捨て牌か分からない牌:残り枚数には数えますが、安全かどうかは判定しません。",
@@ -4691,7 +4691,47 @@
     },
     "note": "提案は効率と打点、捨て牌とリーチを入れれば守備も考慮。巡目と点数状況は分からない。",
     "apply": "適用",
-    "recommended": "おすすめの打牌"
+    "recommended": "おすすめの打牌",
+    "reading": {
+      "goodShort": "良形{{count}}枚",
+      "goodDraws": "有効牌{{total}}枚のうち{{boas}}枚が両面以上の待ちになる。",
+      "averageWait": "テンパイ時の和了牌は平均{{media}}枚。",
+      "shapes": "複合形",
+      "value": "見えている打点",
+      "doras": "ドラ: {{count}}",
+      "paths": {
+        "tanyao": "タンヤオ",
+        "yakuhaiPronto": "役牌確定",
+        "yakuhaiPar": "役牌対子",
+        "honitsu": "混一色",
+        "chinitsu": "清一色",
+        "honitsuPerto": "混一色が近い"
+      },
+      "shapeNames": {
+        "ryankan": "両嵌",
+        "ryanmenMaisUm": "両面+1",
+        "kanchanMaisUm": "嵌張+1",
+        "penchanMaisUm": "辺張+1",
+        "nobetan": "延べ単",
+        "nakabukure": "中膨れ",
+        "sequenciaSalto": "順子+飛び",
+        "aryanmen": "亜両面",
+        "sanmenchan": "三面張"
+      },
+      "shapeHints": {
+        "ryankan": "嵌張が二つつながった形で、二種を受ける。遠い時は強いが、最後は嵌張一つになることもある。",
+        "ryanmenMaisUm": "両面に一枚余った形で、刻子にもなる。強い形で、余裕がなければ余りの一枚から切る。",
+        "kanchanMaisUm": "嵌張に一枚重なった形で、中と刻子を受ける。弱い塊を支える一枚。",
+        "penchanMaisUm": "辺張に一枚重なった形で、端と刻子を受ける。辺張は両面になりにくく、まだ弱い。",
+        "nobetan": "四連形: 完成した順子にツモを広げる一枚。テンパイでは両端待ち。",
+        "nakabukure": "真ん中が重なった順子: 順子を保ちつつ、真ん中と両端を受ける。",
+        "sequenciaSalto": "順子と一つ飛びの牌: 浮いた牌は一回のツモで嵌張か両面になる。",
+        "aryanmen": "対子にくっついた両面: テンパイでは対子と両端を待つが、きれいな両面より枚数が少ない。",
+        "sanmenchan": "五連形: テンパイでは三種待ち。"
+      },
+      "handBlocks": "手牌のブロック",
+      "shapeNote": "待ちの質で見ると{{tile}}も強い:有効牌{{total}}枚のうち{{boas}}枚が両面待ちになる。計算機ならこちらを勧めるが、ここの採点は有効牌の枚数で行う。"
+    }
   },
   "daily": {
     "titleDate": "チャレンジ {{date}}",

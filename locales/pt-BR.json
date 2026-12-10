@@ -4587,7 +4587,6 @@
     "allDiscardsHint": "Como nos sites de eficiência: cada descarte, as pedras que ajudam e quantas restam. Toque numa linha para a explicação.",
     "explainTitle": "Descartar {{tile}}",
     "explainIntro": "Descartando o {{tile}}, a mão fica em {{estado}} e aceita {{count}} pedras.",
-    "explainTiles": "Pedras que ajudam: {{lista}}.",
     "explainWait": "Espera {{forma}} em {{lista}}.",
     "explainWaitAhead": "A melhor espera que alguma compra deixa é {{forma}}.",
     "explainIsBest": "Este é o melhor descarte.",
@@ -4670,7 +4669,8 @@
       "melhoria": "mais compras melhoram a mão",
       "valor": "guarda dora, aka ou par de valor",
       "bloco": "é a peça mais fraca do seu bloco (método dos cinco blocos)",
-      "yaku": "mais compras deixam tenpai com yaku sem depender do riichi"
+      "yaku": "mais compras deixam tenpai com yaku sem depender do riichi",
+      "forma-boa": "em 1-shanten, mais compras levam a espera boa (compra que só dá kanchan, penchan ou tanki vale meia)"
     },
     "mesa": "Mesa (geral)",
     "tableHint": "Pedras vistas sem saber de quem: contam nas que restam, mas não dizem se é segura.",
@@ -4737,7 +4737,47 @@
     },
     "note": "A sugestão considera eficiência, valor e, com descartes e riichi marcados, a defesa. Não sabe o turno nem o placar.",
     "apply": "Aplicar",
-    "recommended": "Descarte recomendado"
+    "recommended": "Descarte recomendado",
+    "reading": {
+      "goodShort": "{{count}} boas",
+      "goodDraws": "{{boas}} de {{total}} compras úteis deixam espera de dois lados ou mais.",
+      "averageWait": "No tenpai, em média {{media}} pedras para bater.",
+      "shapes": "Blocos complexos",
+      "value": "Valor à vista",
+      "doras": "Dora: {{count}}",
+      "paths": {
+        "tanyao": "Tanyao",
+        "yakuhaiPronto": "Yakuhai pronto",
+        "yakuhaiPar": "Par de valor",
+        "honitsu": "Honitsu",
+        "chinitsu": "Chinitsu",
+        "honitsuPerto": "Honitsu perto"
+      },
+      "shapeNames": {
+        "ryankan": "Ryankan",
+        "ryanmenMaisUm": "Ryanmen +1",
+        "kanchanMaisUm": "Kanchan +1",
+        "penchanMaisUm": "Penchan +1",
+        "nobetan": "Nobetan",
+        "nakabukure": "Nakabukure",
+        "sequenciaSalto": "Sequência + salto",
+        "aryanmen": "Aryanmen",
+        "sanmenchan": "Sanmenchan"
+      },
+      "shapeHints": {
+        "ryankan": "Dois kanchan colados: pega dois números. Bom longe do tenpai, mas pode acabar num kanchan só.",
+        "ryanmenMaisUm": "Dois lados com uma cópia sobrando: também vira trinca. Forte, a cópia extra é a primeira a sair se faltar espaço.",
+        "kanchanMaisUm": "Kanchan com uma cópia: aceita o meio e a trinca. A cópia dá apoio a um bloco fraco.",
+        "penchanMaisUm": "Penchan com uma cópia: aceita a ponta e a trinca. Ainda fraco, porque o penchan custa a virar ryanmen.",
+        "nobetan": "Quatro seguidas: uma sequência pronta e uma pedra que puxa mais compras. No tenpai, espera nas duas pontas.",
+        "nakabukure": "Sequência com o meio repetido: guarda a sequência e ainda aceita o meio e as pontas.",
+        "sequenciaSalto": "Sequência com uma pedra a duas casas: a pedra solta vira kanchan ou ryanmen com uma compra.",
+        "aryanmen": "Dois lados colados num par: no tenpai espera o par e as pontas, mas com menos pedras que um ryanmen limpo.",
+        "sanmenchan": "Cinco seguidas: no tenpai, espera em três números."
+      },
+      "handBlocks": "Blocos da mão",
+      "shapeNote": "Pela qualidade da espera, {{tile}} também é forte: {{boas}} de {{total}} compras úteis levam a espera de dois lados. Na Calculadora, ela seria a sugerida; aqui a nota segue as pedras úteis."
+    }
   },
   "daily": {
     "titleDate": "Desafio {{date}}",

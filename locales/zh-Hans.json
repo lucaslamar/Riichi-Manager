@@ -4541,7 +4541,6 @@
     "allDiscardsHint": "和效率网站一样:每种打法、有效牌和剩余张数。点一行看解释。",
     "explainTitle": "打{{tile}}",
     "explainIntro": "打{{tile}}后为{{estado}},进张{{count}}张。",
-    "explainTiles": "有效牌:{{lista}}。",
     "explainWait": "{{forma}}听:{{lista}}。",
     "explainWaitAhead": "摸牌后能形成的最好听牌是{{forma}}。",
     "explainIsBest": "这是最佳打法。",
@@ -4624,7 +4623,8 @@
       "melhoria": "能改良手牌的摸牌更多",
       "valor": "保留宝牌、赤宝牌或役牌对子",
       "bloco": "是所在搭子中最弱的牌(五搭子理论)",
-      "yaku": "更多摸牌能在不立直的情况下有役听牌"
+      "yaku": "更多摸牌能在不立直的情况下有役听牌",
+      "forma-boa": "一向听时更多进张能成好型听牌(只能成嵌张、边张或单骑的进张按一半计)"
     },
     "mesa": "牌桌(全部)",
     "tableHint": "不知道是谁打出的牌:计入剩余张数,但不判断是否安全。",
@@ -4691,7 +4691,47 @@
     },
     "note": "建议考虑效率、打点,标记弃牌和立直后也考虑防守。不知道巡目和比分。",
     "apply": "应用",
-    "recommended": "建议打牌"
+    "recommended": "建议打牌",
+    "reading": {
+      "goodShort": "好型{{count}}张",
+      "goodDraws": "{{total}}张有效牌中有{{boas}}张能留下两面以上的听牌。",
+      "averageWait": "听牌时平均有{{media}}张和牌。",
+      "shapes": "复合形",
+      "value": "可见的打点",
+      "doras": "宝牌: {{count}}",
+      "paths": {
+        "tanyao": "断幺九",
+        "yakuhaiPronto": "役牌已成",
+        "yakuhaiPar": "役牌对子",
+        "honitsu": "混一色",
+        "chinitsu": "清一色",
+        "honitsuPerto": "接近混一色"
+      },
+      "shapeNames": {
+        "ryankan": "两嵌",
+        "ryanmenMaisUm": "两面+1",
+        "kanchanMaisUm": "嵌张+1",
+        "penchanMaisUm": "边张+1",
+        "nobetan": "延单",
+        "nakabukure": "中膨",
+        "sequenciaSalto": "顺子+跳张",
+        "aryanmen": "亚两面",
+        "sanmenchan": "三面听"
+      },
+      "shapeHints": {
+        "ryankan": "两个嵌张连在一起,能进两种牌。离听牌远时好用,但最后可能只剩一个嵌张。",
+        "ryanmenMaisUm": "两面多一张,也能成刻子。很强;位置不够时先打多出的那张。",
+        "kanchanMaisUm": "嵌张多一张,能进中张和刻子。这一张给弱的搭子做支撑。",
+        "penchanMaisUm": "边张多一张,能进边张和刻子。仍然弱,因为边张很难变成两面。",
+        "nobetan": "四连张: 一个完成的顺子加一张能扩大进张的牌。听牌时听两端。",
+        "nakabukure": "中间重复的顺子: 保留顺子,同时还能进中张和两端。",
+        "sequenciaSalto": "顺子加隔一位的牌: 这张浮牌进一张就成嵌张或两面。",
+        "aryanmen": "挨着对子的两面: 听牌时听对子和两端,但张数比干净的两面少。",
+        "sanmenchan": "五连张: 听牌时听三种牌。"
+      },
+      "handBlocks": "手牌的搭子",
+      "shapeNote": "从听牌质量看,{{tile}}也很强:{{total}}张有效牌中有{{boas}}张能成两面听。计算器会推荐它;这里按有效牌数量评分。"
+    }
   },
   "daily": {
     "titleDate": "挑战 {{date}}",
