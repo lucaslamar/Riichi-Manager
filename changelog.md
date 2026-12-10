@@ -4,7 +4,7 @@
 
 ### Alterado
 
-- **Calcular mão no registro**: agora é deslizando para a direita que a Calculadora de Mão abre a Han e Fu, e na Han e Fu deslizar para a esquerda volta para a folha de pontos. Na primeira vez, uma dica com a mãozinha mostra o gesto.
+- **Calcular mão no registro**: agora é deslizando para a direita que a Calculadora de Mão abre a Han e Fu, e na Han e Fu deslizar para a esquerda volta para a folha de pontos. Na primeira vez, uma mãozinha grande indo para a direita mostra o gesto, sem cobrir nada: ela sai deslizando da tela no primeiro toque, seja numa pedra ou no deslize.
 
 ## 8.12.0 - 2026-12-10
 

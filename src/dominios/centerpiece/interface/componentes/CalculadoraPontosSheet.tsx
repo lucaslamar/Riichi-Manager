@@ -126,16 +126,20 @@ export default function CalculadoraPontosSheet({
   }
   /** Calcular mão aberto: pedras ou, deslizando para a direita, a Han e Fu. */
   const [calculandoMao, setCalculandoMao] = useState<'pedras' | 'hanFu' | null>(null)
-  const [dicaHanFu, setDicaHanFu] = useState(() => !armazenamentoLocal.ler(CHAVE_DICA_HAN_FU))
-  const fecharDicaHanFu = () => {
-    if (!dicaHanFu) return
-    armazenamentoLocal.gravar(CHAVE_DICA_HAN_FU, '1')
-    setDicaHanFu(false)
-  }
-  const irParaHanFu = () => {
-    fecharDicaHanFu()
-    setCalculandoMao('hanFu')
-  }
+  /** Mãozinha do deslize: na tela, saindo (animação) ou já vista. */
+  const [dicaHanFu, setDicaHanFu] = useState<'visivel' | 'saindo' | null>(() =>
+    armazenamentoLocal.ler(CHAVE_DICA_HAN_FU) ? null : 'visivel',
+  )
+  // Qualquer toque (pôr uma pedra, deslizar) manda a mãozinha embora, sem segurar o toque.
+  useEffect(() => {
+    if (calculandoMao !== 'pedras' || dicaHanFu !== 'visivel') return
+    const aoTocar = () => {
+      armazenamentoLocal.gravar(CHAVE_DICA_HAN_FU, '1')
+      setDicaHanFu('saindo')
+    }
+    document.addEventListener('pointerdown', aoTocar, true)
+    return () => document.removeEventListener('pointerdown', aoTocar, true)
+  }, [calculandoMao, dicaHanFu])
   const comCalculadora = calculandoMao !== null
   useEffect(() => {
     if (!comCalculadora) return
@@ -252,15 +256,18 @@ export default function CalculadoraPontosSheet({
           visivel={calculandoMao === 'pedras'}
           aoUsarResultado={usarMao}
           aoSairDaTela={() => setCalculandoMao(null)}
-          aoIrParaTelaAnterior={irParaHanFu}
+          aoIrParaTelaAnterior={() => setCalculandoMao('hanFu')}
         />
         {calculandoMao === 'pedras' && dicaHanFu && (
-          <div className="cpt-dica-deslize" role="status">
+          <div
+            className={`cpt-dica-deslize${dicaHanFu === 'saindo' ? ' cpt-dica-deslize--saindo' : ''}`}
+            role="status"
+            onAnimationEnd={(evento) => {
+              if (dicaHanFu === 'saindo' && evento.target === evento.currentTarget) setDicaHanFu(null)
+            }}
+          >
             <i className="fas fa-hand-pointer cpt-dica-deslize__mao" aria-hidden="true" />
-            <span>{t('tournament.points.swipeToHanFu')}</span>
-            <button type="button" className="btn-primario" onClick={fecharDicaHanFu}>
-              {t('tournament.points.swipeToHanFuOk')}
-            </button>
+            <span className="sr-only">{t('tournament.points.swipeToHanFu')}</span>
           </div>
         )}
         {calculandoMao === 'hanFu' && (
