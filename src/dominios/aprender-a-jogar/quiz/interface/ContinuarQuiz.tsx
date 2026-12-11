@@ -1,34 +1,21 @@
-import { useEffect, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { todosOsNiveis, type BancoQuiz } from '../logica/banco'
-import { nivelPassou } from '../logica/progresso'
-import { carregarBancoQuiz } from '../persistencia/carregarBanco'
-import { useProgressoQuiz } from './useProgressoQuiz'
-import '@/dominios/centro-treinamento/interface/treino.css'
-import './quiz.css'
+import { nivelPassou, type ProgressoQuiz } from '../logica/progresso'
 
 /**
- * Cartão do topo do Aprender: quantos níveis do Quiz passaram, a barra e o
- * próximo nível, com o Continuar que abre a lição dele. Sem o banco (carregando
- * ou sem internet), o cartão não aparece e o cartão Quiz continua lá.
+ * Cartão do topo da lista do Quiz: quantos níveis passaram, a barra e o
+ * próximo nível, com o Continuar que abre a lição dele. Com todos passados, só o aviso.
  */
-export function ContinuarQuiz({ aoAbrir }: { aoAbrir: (nivel?: string) => void }) {
+export function ContinuarQuiz({
+  banco,
+  progresso,
+  aoAbrirNivel,
+}: {
+  banco: BancoQuiz
+  progresso: ProgressoQuiz
+  aoAbrirNivel: (id: string) => void
+}) {
   const { t, numero } = useI18n()
-  const progresso = useProgressoQuiz()
-  const [banco, setBanco] = useState<BancoQuiz | null>(null)
-
-  useEffect(() => {
-    let ativo = true
-    carregarBancoQuiz()
-      .then((carregado) => ativo && setBanco(carregado))
-      .catch(() => undefined)
-    return () => {
-      ativo = false
-    }
-  }, [])
-
-  if (!banco) return null
-
   const niveis = todosOsNiveis(banco)
   const feitos = niveis.filter((nivel) => nivelPassou(progresso, nivel.id)).length
   const proximo = niveis.find((nivel) => !nivelPassou(progresso, nivel.id))
@@ -51,18 +38,18 @@ export function ContinuarQuiz({ aoAbrir }: { aoAbrir: (nivel?: string) => void }
         <span style={{ width: `${porcento}%` }} />
       </div>
       <p className="quiz-continuar__proximo">
-        {proximo
-          ? t('quiz.continue.next', { nivel: `${proximo.id} · ${proximo.titulo}` })
-          : t('quiz.continue.done')}
+        {proximo ? t('quiz.continue.next', { nivel: `${proximo.id} · ${proximo.titulo}` }) : t('quiz.continue.done')}
       </p>
-      <button
-        type="button"
-        className="treino-botao-principal quiz-continuar__botao"
-        onClick={() => aoAbrir(proximo?.id)}
-      >
-        <i className={`fas ${proximo ? 'fa-play' : 'fa-list'}`} aria-hidden="true" />{' '}
-        {!proximo ? t('quiz.continue.list') : feitos === 0 ? t('quiz.continue.start') : t('quiz.continue.button')}
-      </button>
+      {proximo && (
+        <button
+          type="button"
+          className="treino-botao-principal quiz-continuar__botao"
+          onClick={() => aoAbrirNivel(proximo.id)}
+        >
+          <i className="fas fa-play" aria-hidden="true" />{' '}
+          {feitos === 0 ? t('quiz.continue.start') : t('quiz.continue.button')}
+        </button>
+      )}
     </section>
   )
 }

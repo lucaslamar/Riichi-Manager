@@ -7,7 +7,6 @@ import { BotaoAjudaModo } from '@/dominios/centro-treinamento/interface/BotaoAju
 import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTreino'
 import { MODO_SIMULADOR, MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
 import { TelaSimulador } from '@/dominios/centro-treinamento/simulador/interface/TelaSimulador'
-import { ContinuarQuiz } from '../quiz/interface/ContinuarQuiz'
 import { TelaQuiz } from '../quiz/interface/TelaQuiz'
 import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
 import '@/dominios/centerpiece/interface/partida.css'
@@ -27,8 +26,7 @@ interface EntradaHub {
  * Aprender em cartões, no formato do hub da Partida: o Tutorial abre o livro por
  * cima da tela e o Quiz abre a lista de capítulos no lugar do hub. No Riichi, cada modo do
  * Treino é um cartão do mesmo tamanho, com o "?" que explica o modo, e tocar num
- * modo pronto abre o treino no lugar do hub. No topo, no Riichi, o Continuar do
- * Quiz leva à lição do próximo nível. No modo Chinês o Quiz e o Treino são
+ * modo pronto abre o treino no lugar do hub. No modo Chinês o Quiz e o Treino são
  * cartões "Em breve" (os dois são das regras do Riichi).
  */
 export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
@@ -36,13 +34,11 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
   const { isChines } = useModoJogo()
   const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
   const [simulador, setSimulador] = useState(false)
-  /** Quiz aberto: `true` abre a lista, e o id de um nível abre direto a lição dele (o Continuar). */
-  const [quiz, setQuiz] = useState<boolean | string>(false)
+  const [quiz, setQuiz] = useState(false)
 
   if (modoAberto && !isChines) return <SessaoTreino modo={modoAberto} aoSair={() => setModoAberto(null)} />
   if (simulador && !isChines) return <TelaSimulador aoSair={() => setSimulador(false)} />
-  if (quiz && !isChines)
-    return <TelaQuiz aoSair={() => setQuiz(false)} nivelInicial={typeof quiz === 'string' ? quiz : undefined} />
+  if (quiz && !isChines) return <TelaQuiz aoSair={() => setQuiz(false)} />
 
   const modosTreino: EntradaHub[] = MODOS_TREINO.map((modo) => {
     const { disponivel } = modo
@@ -91,7 +87,6 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
   return (
     <section className="ptd-inicio pagina-aprender">
       <TituloTela titulo={t('menu.learn')} acoes={<BotaoConfiguracoes />} />
-      {!isChines && <ContinuarQuiz aoAbrir={(nivel) => setQuiz(nivel ?? true)} />}
       <div className="ptd-cards">
         {entradas.map((entrada) => (
           <div key={entrada.chave} className={`aprender-cartao ${entrada.ajuda ? 'com-ajuda' : ''}`}>

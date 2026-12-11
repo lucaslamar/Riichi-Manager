@@ -4903,7 +4903,8 @@
       "title": "Teste Geral do capítulo {{n}}",
       "help": "8 perguntas sorteadas do capítulo",
       "locked": "Passe em todos os níveis do capítulo para abrir",
-      "passed": "Passou · melhor: {{n}}%"
+      "passed": "Passou · melhor: {{n}}%",
+      "badge": "Exame"
     },
     "reset": {
       "button": "Zerar progresso do Quiz",

@@ -8,6 +8,7 @@ import { embaralhar, type BancoQuiz, type CapituloQuiz, type NivelQuiz } from '.
 import {
   estrelasDa,
   nivelAberto,
+  nivelPassou,
   passou,
   PERGUNTAS_POR_RODADA,
   perguntasDoNivel,
@@ -22,6 +23,7 @@ import { porcentagem } from '../logica/rodada'
 import { eventoDoTeste, eventosDasEstrelas } from '../logica/xpQuiz'
 import { carregarBancoQuiz } from '../persistencia/carregarBanco'
 import { atualizarProgressoQuiz, lerProgressoQuiz, zerarProgressoQuiz } from '../persistencia/progressoQuizLocal'
+import { ContinuarQuiz } from './ContinuarQuiz'
 import { EstrelasQuiz } from './EstrelasQuiz'
 import { LicaoQuiz } from './LicaoQuiz'
 import { SessaoQuiz, type Rodada } from './SessaoQuiz'
@@ -99,15 +101,23 @@ function Capitulo({
 
   return (
     <section className="quiz-capitulo" aria-labelledby={`quiz-capitulo-${capitulo.id}`}>
-      <h2 id={`quiz-capitulo-${capitulo.id}`}>
-        <span className="quiz-capitulo__numero">{t('quiz.chapter', { n: numero(capitulo.id) })}</span>
-        {capitulo.titulo}
-      </h2>
-      <p className="quiz-capitulo__descricao">{capitulo.descricao}</p>
+      <header className="quiz-capitulo__topo">
+        <span className="quiz-capitulo__selo" aria-hidden="true">
+          {numero(capitulo.id)}
+        </span>
+        <div>
+          <h2 id={`quiz-capitulo-${capitulo.id}`}>
+            <span className="sr-only">{t('quiz.chapter', { n: numero(capitulo.id) })}: </span>
+            {capitulo.titulo}
+          </h2>
+          <p className="quiz-capitulo__descricao">{capitulo.descricao}</p>
+        </div>
+      </header>
       <ul className="quiz-niveis">
         {capitulo.niveis.map((nivel) => {
           const aberto = nivelAberto(banco, progresso, nivel.id)
           const feito = progresso.niveis[nivel.id]
+          const aprovado = nivelPassou(progresso, nivel.id)
           return (
             <li key={nivel.id}>
               <button
@@ -116,10 +126,13 @@ function Capitulo({
                 disabled={!aberto}
                 onClick={() => aoAbrirNivel(nivel)}
               >
-                <span className="quiz-nivel__id">{nivel.id}</span>
+                <span className={`quiz-nivel__estado ${aprovado ? 'passou' : ''}`} aria-hidden="true">
+                  {!aberto ? <i className="fas fa-lock" /> : aprovado ? <i className="fas fa-check" /> : nivel.id}
+                </span>
                 <span className="quiz-nivel__titulo">
                   <strong>{nivel.titulo}</strong>
                   <span>
+                    {nivel.id} ·{' '}
                     {!aberto
                       ? t('quiz.locked')
                       : feito
@@ -127,10 +140,11 @@ function Capitulo({
                         : t('quiz.questions', { n: numero(Math.min(nivel.perguntas.length, PERGUNTAS_POR_RODADA)) })}
                   </span>
                 </span>
-                {aberto ? (
-                  <EstrelasQuiz estrelas={feito?.estrelas ?? 0} />
-                ) : (
-                  <i className="fas fa-lock quiz-nivel__seta" aria-hidden="true" />
+                {aberto && (
+                  <span className="quiz-nivel__fim">
+                    {feito && <EstrelasQuiz estrelas={feito.estrelas} />}
+                    <i className="fas fa-chevron-right quiz-nivel__seta" aria-hidden="true" />
+                  </span>
                 )}
               </button>
             </li>
@@ -143,11 +157,13 @@ function Capitulo({
             disabled={!testeLiberado}
             onClick={() => aoAbrir(rodadaDoTeste(capitulo, tituloTeste))}
           >
-            <span className="quiz-nivel__id">
-              <i className="fas fa-flag-checkered" aria-hidden="true" />
+            <span className={`quiz-nivel__estado ${teste?.passou ? 'passou' : ''}`} aria-hidden="true">
+              <i className={`fas ${!testeLiberado ? 'fa-lock' : teste?.passou ? 'fa-check' : 'fa-flag-checkered'}`} />
             </span>
             <span className="quiz-nivel__titulo">
-              <strong>{tituloTeste}</strong>
+              <strong>
+                {tituloTeste} <span className="quiz-selo-exame">{t('quiz.test.badge')}</span>
+              </strong>
               <span>
                 {!testeLiberado
                   ? t('quiz.test.locked')
@@ -156,10 +172,7 @@ function Capitulo({
                     : t('quiz.test.help')}
               </span>
             </span>
-            <i
-              className={`fas ${!testeLiberado ? 'fa-lock' : teste?.passou ? 'fa-circle-check' : 'fa-chevron-right'} quiz-nivel__seta`}
-              aria-hidden="true"
-            />
+            {testeLiberado && <i className="fas fa-chevron-right quiz-nivel__seta" aria-hidden="true" />}
           </button>
         </li>
       </ul>
@@ -172,8 +185,8 @@ function BotaoRevisar({ erros, aoAbrir }: { erros: number; aoAbrir: () => void }
   const { t, numero } = useI18n()
   return (
     <button type="button" className="quiz-nivel quiz-revisar" disabled={erros === 0} onClick={aoAbrir}>
-      <span className="quiz-nivel__id">
-        <i className="fas fa-rotate" aria-hidden="true" />
+      <span className="quiz-nivel__estado" aria-hidden="true">
+        <i className="fas fa-rotate" />
       </span>
       <span className="quiz-nivel__titulo">
         <strong>{t('quiz.review.title')}</strong>
@@ -187,16 +200,16 @@ function BotaoRevisar({ erros, aoAbrir }: { erros: number; aoAbrir: () => void }
 /**
  * Tela do Quiz, aberta pelo cartão do Aprender: os capítulos com os seus
  * níveis (abertos em sequência, com 70% no anterior) e o Teste Geral de cada
- * capítulo, com o Revisar erros no topo. Tocar num nível abre a lição dele e,
- * dela, a rodada. O Continuar do Aprender abre direto a lição de `nivelInicial`.
+ * capítulo, com o progresso (Continuar) e o Revisar erros no topo. Tocar num nível abre a lição dele e,
+ * dela, a rodada.
  */
-export function TelaQuiz({ aoSair, nivelInicial }: { aoSair: () => void; nivelInicial?: string }) {
+export function TelaQuiz({ aoSair }: { aoSair: () => void }) {
   const { t } = useI18n()
   const progresso = useProgressoQuiz()
   const [tentativa, setTentativa] = useState(0)
   const [carga, setCarga] = useState<Carga>({ estado: 'carregando' })
   const [rodada, setRodada] = useState<Rodada | null>(null)
-  const [idLicao, setIdLicao] = useState<string | null>(nivelInicial ?? null)
+  const [idLicao, setIdLicao] = useState<string | null>(null)
   const [zerando, setZerando] = useState(false)
 
   useEffect(() => {
@@ -251,6 +264,7 @@ export function TelaQuiz({ aoSair, nivelInicial }: { aoSair: () => void; nivelIn
       )}
       {carga.estado === 'pronto' && (
         <>
+          <ContinuarQuiz banco={carga.banco} progresso={progresso} aoAbrirNivel={setIdLicao} />
           <BotaoRevisar
             erros={perguntasParaRevisar(carga.banco, progresso).length}
             aoAbrir={() => setRodada(rodadaDeRevisar(carga.banco, t('quiz.review.title')))}

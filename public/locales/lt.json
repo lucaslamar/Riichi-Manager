@@ -5007,7 +5007,8 @@
       "title": "{{n}} skyriaus bendrasis testas",
       "help": "8 atsitiktiniai skyriaus klausimai",
       "locked": "Įveik visus skyriaus lygius ir jis atsivers",
-      "passed": "Įveikta · geriausias: {{n}} %"
+      "passed": "Įveikta · geriausias: {{n}} %",
+      "badge": "Egzaminas"
     },
     "reset": {
       "button": "Atstatyti Quiz pažangą",

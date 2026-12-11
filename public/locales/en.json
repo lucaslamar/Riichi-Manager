@@ -4903,7 +4903,8 @@
       "title": "Chapter {{n}} final test",
       "help": "8 random questions from the chapter",
       "locked": "Pass every level in the chapter to unlock",
-      "passed": "Passed · best: {{n}}%"
+      "passed": "Passed · best: {{n}}%",
+      "badge": "Exam"
     },
     "reset": {
       "button": "Reset Quiz progress",

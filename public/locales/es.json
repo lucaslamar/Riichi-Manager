@@ -4926,7 +4926,8 @@
       "title": "Prueba general del capítulo {{n}}",
       "help": "8 preguntas al azar del capítulo",
       "locked": "Aprueba todos los niveles del capítulo para abrirla",
-      "passed": "Aprobada · mejor: {{n}}%"
+      "passed": "Aprobada · mejor: {{n}}%",
+      "badge": "Examen"
     },
     "reset": {
       "button": "Reiniciar progreso del Quiz",

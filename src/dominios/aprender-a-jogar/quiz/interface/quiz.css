@@ -7,15 +7,39 @@
 
 /* ─── Lista de capítulos e níveis ─────────────────────────────────────────── */
 
+/* Cada capítulo é um cartão: o topo com o número num selo e a descrição, e os níveis em linhas. */
 .quiz-capitulo {
   margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 16px;
+  background: var(--superficie);
+}
+
+.quiz-capitulo__topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-bottom: 1px solid var(--linha-divisoria);
+}
+
+.quiz-capitulo__selo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-size: 1.25rem;
+  font-weight: 900;
 }
 
 .quiz-capitulo h2 {
-  display: flex;
-  flex-direction: column;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .quiz-capitulo__numero {
@@ -27,16 +51,16 @@
 }
 
 .quiz-capitulo__descricao {
-  margin: 2px 0 8px;
+  margin: 2px 0 0;
   color: var(--texto-apoio);
   font-size: 0.875rem;
+  line-height: 1.35;
 }
 
 .quiz-niveis {
   display: grid;
-  gap: 8px;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
   list-style: none;
 }
 
@@ -44,13 +68,12 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
-  min-height: 56px;
+  min-height: 60px;
   padding: 8px 14px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 14px;
-  background: var(--superficie);
+  border: 0;
+  background: none;
   color: var(--texto-principal);
   text-align: left;
   cursor: pointer;
@@ -61,11 +84,23 @@
   opacity: 0.55;
 }
 
-.quiz-nivel__id {
-  min-width: 2.25em;
+/* Quadrado do estado: o id do nível, o ✓ de passou, o cadeado ou o ícone do Teste Geral. */
+.quiz-nivel__estado {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--linha-divisoria);
   color: var(--primario);
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   font-weight: 900;
+}
+
+.quiz-nivel__estado.passou {
+  color: var(--texto-positivo);
 }
 
 .quiz-nivel__titulo {
@@ -79,8 +114,26 @@
   font-size: 0.8125rem;
 }
 
+.quiz-nivel__fim {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .quiz-nivel__seta {
   color: var(--texto-apoio);
+}
+
+.quiz-selo-exame {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--texto-aviso);
+  color: var(--escuro);
+  font-size: 0.75rem;
+  font-weight: 800;
+  vertical-align: 1px;
 }
 
 /* ─── Rodada ──────────────────────────────────────────────────────────────── */
@@ -286,7 +339,7 @@
 }
 
 .quiz-nivel--teste {
-  border-style: dashed;
+  border-top: 1px dashed var(--linha-divisoria);
 }
 
 .quiz-situacao {
@@ -314,6 +367,9 @@
 
 .quiz-revisar {
   margin-top: 8px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 16px;
+  background: var(--superficie);
 }
 
 .quiz-ver-guia {
@@ -430,7 +486,7 @@
 .quiz-continuar {
   display: grid;
   gap: 10px;
-  margin: 8px 0 16px;
+  margin: 8px 0 0;
   padding: 16px;
   border: 1px solid var(--linha-divisoria);
   border-radius: 16px;
