@@ -4876,7 +4876,6 @@
     "chapter": "Capítulo {{n}}",
     "questions": "{{n}} perguntas",
     "progress": "Pergunta {{n}} de {{total}}",
-    "progressLabel": "pergunta",
     "true": "Verdadeiro",
     "false": "Falso",
     "yes": "Sim",
@@ -4904,7 +4903,8 @@
       "title": "Teste Geral do capítulo {{n}}",
       "help": "8 perguntas sorteadas do capítulo",
       "locked": "Passe em todos os níveis do capítulo para abrir",
-      "passed": "Passou · melhor: {{n}}%"
+      "passed": "Passou · melhor: {{n}}%",
+      "badge": "Exame"
     },
     "reset": {
       "button": "Zerar progresso do Quiz",
@@ -4917,6 +4917,21 @@
       "title": "Revisar erros",
       "count": "Perguntas para revisar: {{n}}",
       "empty": "As perguntas que você errar aparecem aqui"
+    },
+    "lesson": {
+      "level": "Nível {{id}}",
+      "keyPoints": "Pontos-chave",
+      "example": "Exemplo",
+      "start": "Começar o quiz"
+    },
+    "continue": {
+      "title": "Seu progresso no Quiz",
+      "levels": "{{n}} / {{total}} níveis",
+      "next": "Próximo: {{nivel}}",
+      "done": "Você passou em todos os níveis!",
+      "start": "Começar",
+      "button": "Continuar",
+      "list": "Ver os níveis"
     }
   }
 }

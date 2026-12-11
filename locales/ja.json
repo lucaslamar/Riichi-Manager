@@ -4830,7 +4830,6 @@
     "chapter": "第{{n}}章",
     "questions": "{{n}}問",
     "progress": "{{total}}問中{{n}}問目",
-    "progressLabel": "問目",
     "true": "正しい",
     "false": "誤り",
     "yes": "はい",
@@ -4858,7 +4857,8 @@
       "title": "第{{n}}章 総合テスト",
       "help": "章からランダムに8問",
       "locked": "章のすべてのレベルに合格すると開きます",
-      "passed": "合格 · 最高: {{n}}%"
+      "passed": "合格 · 最高: {{n}}%",
+      "badge": "試験"
     },
     "reset": {
       "button": "クイズの進捗をリセット",
@@ -4871,6 +4871,21 @@
       "title": "間違いを復習",
       "count": "復習する問題 {{n}}問",
       "empty": "間違えた問題がここに表示されます"
+    },
+    "lesson": {
+      "level": "レベル {{id}}",
+      "keyPoints": "ポイント",
+      "example": "例",
+      "start": "クイズを始める"
+    },
+    "continue": {
+      "title": "クイズの進捗",
+      "levels": "{{n}} / {{total}} レベル",
+      "next": "次: {{nivel}}",
+      "done": "すべてのレベルに合格しました！",
+      "start": "始める",
+      "button": "続ける",
+      "list": "レベル一覧"
     }
   }
 }

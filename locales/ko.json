@@ -4830,7 +4830,6 @@
     "chapter": "{{n}}장",
     "questions": "{{n}}문제",
     "progress": "{{total}}문제 중 {{n}}번",
-    "progressLabel": "문제",
     "true": "참",
     "false": "거짓",
     "yes": "예",
@@ -4858,7 +4857,8 @@
       "title": "{{n}}장 종합 테스트",
       "help": "장에서 무작위 8문제",
       "locked": "장의 모든 레벨을 통과하면 열립니다",
-      "passed": "통과 · 최고: {{n}}%"
+      "passed": "통과 · 최고: {{n}}%",
+      "badge": "시험"
     },
     "reset": {
       "button": "퀴즈 진행 초기화",
@@ -4871,6 +4871,21 @@
       "title": "틀린 문제 복습",
       "count": "복습할 문제 {{n}}개",
       "empty": "틀린 문제가 여기에 나타납니다"
+    },
+    "lesson": {
+      "level": "레벨 {{id}}",
+      "keyPoints": "핵심 포인트",
+      "example": "예시",
+      "start": "퀴즈 시작"
+    },
+    "continue": {
+      "title": "퀴즈 진행 상황",
+      "levels": "{{n}} / {{total}} 레벨",
+      "next": "다음: {{nivel}}",
+      "done": "모든 레벨을 통과했어요!",
+      "start": "시작",
+      "button": "계속",
+      "list": "레벨 보기"
     }
   }
 }

@@ -4876,7 +4876,6 @@
     "chapter": "Chapter {{n}}",
     "questions": "{{n}} questions",
     "progress": "Question {{n}} of {{total}}",
-    "progressLabel": "question",
     "true": "True",
     "false": "False",
     "yes": "Yes",
@@ -4904,7 +4903,8 @@
       "title": "Chapter {{n}} final test",
       "help": "8 random questions from the chapter",
       "locked": "Pass every level in the chapter to unlock",
-      "passed": "Passed · best: {{n}}%"
+      "passed": "Passed · best: {{n}}%",
+      "badge": "Exam"
     },
     "reset": {
       "button": "Reset Quiz progress",
@@ -4917,6 +4917,21 @@
       "title": "Review mistakes",
       "count": "Questions to review: {{n}}",
       "empty": "Questions you get wrong show up here"
+    },
+    "lesson": {
+      "level": "Level {{id}}",
+      "keyPoints": "Key points",
+      "example": "Example",
+      "start": "Start the quiz"
+    },
+    "continue": {
+      "title": "Your Quiz progress",
+      "levels": "{{n}} / {{total}} levels",
+      "next": "Next: {{nivel}}",
+      "done": "You passed every level!",
+      "start": "Start",
+      "button": "Continue",
+      "list": "See the levels"
     }
   }
 }
