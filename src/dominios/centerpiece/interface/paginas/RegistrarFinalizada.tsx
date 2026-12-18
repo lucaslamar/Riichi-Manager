@@ -35,7 +35,7 @@ import {
   carregarRegrasRegistro,
   salvarRegrasRegistro,
 } from '../../persistencia/repositorioRegrasRegistro'
-import { lerPontos } from '../../logica/entradaPontos'
+import { completarQuarto, lerPontos } from '../../logica/entradaPontos'
 import CalculadoraPontosSheet from '../componentes/CalculadoraPontosSheet'
 import AtrasoRegistro from '../componentes/AtrasoRegistro'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -383,6 +383,12 @@ export default function RegistrarFinalizada({
     chines
       ? mudarRegistro(digitarTotal(registro, lugar as Cadeira, lerPontos(valor)))
       : setPontos(pontos.map((atual, indice) => (indice === lugar ? valor : atual)))
+  /** Confirmou um lugar: com três preenchidos, o quarto recebe o que falta (sem W.O. na mesa). */
+  const confirmarPontos = (lugar: number, valor: string) => {
+    if (chines || saidas.some(Boolean)) return mudarPontos(lugar, valor)
+    const novos = pontos.map((atual, indice) => (indice === lugar ? valor : atual))
+    setPontos(completarQuarto(novos, totalMesa) ?? novos)
+  }
 
   const pausar = (novo: Andamento) => {
     setAndamento(novo)
@@ -599,7 +605,12 @@ export default function RegistrarFinalizada({
           <span className="sr-only">{t('tournament.tables.rulesLocked')}</span>
         </div>
       ) : (
-        <div className="fin-preset">
+        <button
+          type="button"
+          className="fin-preset fin-preset--botao"
+          aria-haspopup="dialog"
+          onClick={() => setRegrasAbertas(true)}
+        >
           <span>
             <strong>
               {`${t(tipoPartida === 'leste' ? 'tableConfig.gameEast' : 'tableConfig.gameHanchan')} · ${t(`match.manual.rulesets.${conjunto}`)}`}
@@ -613,7 +624,7 @@ export default function RegistrarFinalizada({
               </span>
             )}
           </span>
-        </div>
+        </button>
       )}
 
       {limpando && (
@@ -771,7 +782,8 @@ export default function RegistrarFinalizada({
           }}
           aoConfirmar={(valor, saiu, peloEnter) => {
             mudarSaida(calculando, saiu)
-            mudarPontos(calculando, valor === null ? '' : String(valor))
+            if (saiu) mudarPontos(calculando, valor === null ? '' : String(valor))
+            else confirmarPontos(calculando, valor === null ? '' : String(valor))
             // Enter no teclado físico já abre o próximo lugar ainda sem pontos.
             const proximo = peloEnter
               ? [1, 2, 3]

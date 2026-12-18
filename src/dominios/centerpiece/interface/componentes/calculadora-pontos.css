@@ -437,7 +437,7 @@
   color: var(--texto-aviso);
 }
 
-/* Quadro só visual (não é botão), rente à barra de baixo. */
+/* Quadro rente à barra de baixo. Na avulsa é botão e abre as regras; no torneio, só visual. */
 .fin-preset {
   margin-top: auto;
   border: 1px solid var(--linha-divisoria);
@@ -446,6 +446,13 @@
   background: var(--superficie);
   color: var(--texto-principal);
   text-align: left;
+}
+
+.fin-preset--botao {
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
 }
 
 .fin-preset > span:first-child,

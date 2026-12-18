@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.19.0 - 2026-12-18
+
+### Adicionado
+
+- **Quarto jogador preenchido sozinho**: no Registrar partida finalizada, depois de pôr os pontos de três jogadores, o quarto recebe o que falta para a mesa fechar. É só revisar.
+- **Resumo das regras abre a folha**: no Registrar partida finalizada, tocar no quadro das regras abre a folha, agora chamada Regras da partida, como o ícone de controles.
+
 ## 8.18.0 - 2026-12-18
 
 ### Adicionado

@@ -150,7 +150,7 @@ console.log(`Regras de registro: ${testes} testes passaram.`)
 
 // Campo de pontos: negativos pelo teclado e pelo ±, "-" pendente e soma com negativos.
 {
-  const { limparPontos, inverterSinal, lerPontos, fecharPontos, formatarPontos } = await import(
+  const { limparPontos, inverterSinal, lerPontos, fecharPontos, formatarPontos, completarQuarto } = await import(
     '../src/dominios/centerpiece/logica/entradaPontos'
   )
   assert.equal(limparPontos('-900'), '-900')
@@ -167,5 +167,9 @@ console.log(`Regras de registro: ${testes} testes passaram.`)
   assert.equal(formatarPontos('-12300', 'pt-BR'), '-12.300')
   const soma = ['-900', '-15000', '58000', '57900'].map((texto) => lerPontos(texto) ?? 0).reduce((a, b) => a + b, 0)
   assert.equal(soma, 4 * 25000)
+  assert.deepEqual(completarQuarto(['40000', '', '30000', '-5000'], 100000), ['40000', '35000', '30000', '-5000'])
+  assert.deepEqual(completarQuarto(['50000', '-', '60000', '10000'], 100000), ['50000', '-20000', '60000', '10000'])
+  assert.equal(completarQuarto(['40000', '', '', '-5000'], 100000), null)
+  assert.equal(completarQuarto(['40000', '25000', '30000', '5000'], 100000), null)
   console.log('Campo de pontos ok.')
 }

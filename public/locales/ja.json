@@ -2385,6 +2385,7 @@
         "personalizado": "点数・オカ・ウマを自分で決めます。"
       },
       "rulesTitle": "点数のルール",
+      "sheetTitle": "対局ルール",
       "editRules": "点数のルールを編集",
       "umaFixedLine": "固定ウマ",
       "umaFloatingLine": "変動ウマ",

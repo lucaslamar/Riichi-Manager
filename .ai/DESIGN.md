@@ -280,3 +280,7 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - Revisar erros: o primeiro cartão da lista, no formato dos níveis, com o ícone de repetir e quantas perguntas há para revisar. Sem erros, fica apagado com "As perguntas que você errar aparecem aqui". No fim, se acertou todas, o resultado não mostra o Fazer de novo.
 - Ver no Guia: link com ícone de livro, na cor de destaque, embaixo da explicação na folha da correção (44px de altura). Abre o bloco do Guia de bolso numa modal pequena por cima da folha, com o item destacado e já à vista, como os termos destacados do app.
 - Resultado: as estrelas grandes no centro (o leitor de tela ouve "2 de 3 estrelas"), se passou (em verde, com ícone) ou quanto falta, e o XP do fim.
+
+## Registrar partida finalizada: folha Regras da partida (8.19.0)
+
+- A folha de regras do Registrar partida finalizada se chama "Regras da partida" (tipo de partida, ventos, pontuação e W.O.). Tocar no resumo das regras, acima da barra de baixo, também abre a folha, além do ícone de controles. No torneio o resumo continua só visual.

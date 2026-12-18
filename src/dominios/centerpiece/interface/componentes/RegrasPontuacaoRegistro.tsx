@@ -178,7 +178,7 @@ function FolhaRegras({
 
   return (
     <Modal
-      titulo={t('match.manual.rulesTitle')}
+      titulo={t('match.manual.sheetTitle')}
       aoFechar={aoFechar}
       rotuloFechar={t('actions.close')}
       tamanho="media"

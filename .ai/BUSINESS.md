@@ -467,3 +467,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Rótulo 门清限定 (spec quiz.md Goal 6): não existe no app. O selo do Riichi é "só fechada" em pt-BR, e em chinês simplificado o livro usa 仅门清, que está certo. O teste do Quiz falha se 门清限定 aparecer nos textos.
 - Perfil: no modo Riichi, o Resumo mostra a taxa de acerto no Quiz (todas as respostas), os níveis passados e as estrelas, sobre o total do banco. O progresso do Quiz vai no arquivo de progresso, e importar troca o deste aparelho pelo do arquivo (arquivo sem Quiz deixa o daqui).
 - Os textos do banco seguem a convenção do app: nomes de Yaku e patamares com maiúscula (Tan'yao, Mangan), e ron, tsumo, dora, pon, chi, kan e yaku em minúscula no meio da frase. Token sem pedra (como `[10s]` ou `[1]` sem naipe) virou texto.
+
+## Registrar partida finalizada: quarto preenchido (pedido do usuário em 18/12/2026, 8.19.0)
+
+- Com três lugares preenchidos, o quarto recebe o que falta para a mesa fechar (total da mesa menos a soma), e a pessoa revisa (palitos de riichi que ficaram na mesa, por exemplo). Não vale com W.O. na mesa nem no modo Chinês, nem sobrescreve um lugar já preenchido.
