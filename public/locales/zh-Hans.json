@@ -4887,5 +4887,32 @@
       "button": "继续",
       "list": "查看关卡"
     }
+  },
+  "friendChallenge": {
+    "button": "挑战好友",
+    "invite": "我在 Riichi Manager 向你发起挑战：{{question}}",
+    "copied": "链接已复制，粘贴到聊天里即可。",
+    "failed": "无法分享链接。",
+    "title": "好友挑战",
+    "from": "{{name}} 向你发起挑战",
+    "fromSomeone": "一位好友向你发起挑战",
+    "finish": "完成",
+    "sendResult": "发送结果",
+    "hubHelp": "用链接发一手牌给好友来解。",
+    "howTo": "回答练习或每日挑战中的问题，然后在解析中点按“挑战好友”。好友打开链接即可解同一手牌，无需注册。计分类问题暂时不能生成链接。",
+    "share": {
+      "title": "Riichi Manager · 好友挑战",
+      "titleFrom": "Riichi Manager · {{name}} 的挑战"
+    },
+    "errors": {
+      "title": "无法打开此挑战链接",
+      "tipo": "链接中的题目类型不存在。",
+      "mao": "链接中的手牌写法有误。",
+      "tamanho": "链接中的手牌张数不对。",
+      "copias": "链接中的手牌有超过 4 张相同的牌。",
+      "semEspera": "链接中的手牌没有听牌，所以没有听的牌。",
+      "help": "链接可能在复制时被截断了。请让好友再发一次。",
+      "back": "前往学习"
+    }
   }
 }

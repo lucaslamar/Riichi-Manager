@@ -12,6 +12,7 @@ import { LeituraAprender } from './LeituraAprender'
 import { entradaDaMao, lerOpcao } from '@/dominios/analisador-descarte/logica'
 import { parseMao } from '@/compartilhado/mahjong/notacao'
 import { textoDoHanFu, textoDoPagamento } from './textosPontos'
+import { BotaoDesafiarAmigo } from '@/dominios/desafio-amigo/interface/BotaoDesafiarAmigo'
 import type { RespostaDada } from './useTreino'
 
 /** Descartes mostrados na correção: os 4 melhores e, se ficou de fora, o escolhido. */
@@ -100,6 +101,7 @@ function CorrecaoPontos({ pergunta, resposta }: { pergunta: PerguntaPontos; resp
  * Esperas e nas Pedras úteis, a correção pedra a pedra fica no próprio teclado:
  * fechar a folha deixa o teclado à vista, com o Próxima no fim da tela. O
  * Desafio do dia usa a mesma folha, com o próprio XP em `topo` e o seu botão.
+ * No fim, o "Desafiar amigo" manda a mesma mão por link (menos nos Pontos).
  */
 export function CartaoFeedback({
   pergunta,
@@ -210,6 +212,7 @@ export function CartaoFeedback({
             <LeituraAprender mao={pergunta.mao} total={totalUteis} />
           </>
         )}
+        <BotaoDesafiarAmigo pergunta={pergunta} />
       </ModalEtapa>
       {analisando && <ModalAnalisarMao mao={pergunta.mao} aoFechar={() => setAnalisando(false)} />}
     </>

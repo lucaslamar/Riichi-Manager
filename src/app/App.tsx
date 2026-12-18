@@ -27,6 +27,7 @@ import PaginaPlacarMcr from '@/dominios/placar-mcr/interface/PaginaPlacarMcr'
 import PaginaPerfil from '@/dominios/perfil/interface/PaginaPerfil'
 import AvisoSubidaRank from '@/dominios/perfil/interface/AvisoSubidaRank'
 import VigiaConquistas from '@/dominios/perfil/interface/VigiaConquistas'
+import { ehLinkDeDesafio } from '@/dominios/desafio-amigo/logica/link'
 
 const PaginaCenterpiece = lazy(
   () => import('@/dominios/centerpiece/interface/paginas/PaginaCenterpiece'),
@@ -65,6 +66,8 @@ export default function App() {
   // Contador próprio: `navegar` zera a subtela no mesmo ciclo, então a chave não pode vir dela.
   const toquesSubtela = useRef(0)
   const [toquesAba, setToquesAba] = useState(0)
+  /** Hash do link de Desafio Amigo aberto. Ir para outra tela fecha o desafio. */
+  const [linkAmigo, setLinkAmigo] = useState<string | null>(null)
 
   // Guia Aprender a jogar: tela cheia por cima de tudo. `chave` remonta o guia
   // a cada abertura, sempre na capa.
@@ -80,9 +83,25 @@ export default function App() {
     setEntradaDoSimples(null)
     setSubtela(null)
     setDadosDoMenu(null)
+    setLinkAmigo(null)
     setToquesAba((toques) => toques + 1)
     setTela(proxima)
   }, [])
+  // Link de Desafio Amigo (#/desafio-amigo?…): abre no Aprender, ao abrir o app ou
+  // com ele já aberto. O hash sai do endereço para o voltar e o recarregar não repetirem.
+  useEffect(() => {
+    const abrirLinkAmigo = () => {
+      const { hash, pathname, search } = window.location
+      if (!ehLinkDeDesafio(hash)) return
+      window.history.replaceState(window.history.state, '', `${pathname}${search}`)
+      navegar('aprender')
+      setLinkAmigo(hash)
+    }
+    abrirLinkAmigo()
+    window.addEventListener('hashchange', abrirLinkAmigo)
+    return () => window.removeEventListener('hashchange', abrirLinkAmigo)
+  }, [navegar])
+
   const navegarSubtela = useCallback(
     (aba: DestinoComSubitens, destino: SubtelaPartida) => {
       navegar(aba)
@@ -260,7 +279,11 @@ export default function App() {
         {/* O mesmo invólucro do hub da Partida: acerta a altura com a barra inferior. */}
         {tela === 'aprender' && (
           <section className="ptd-modulo">
-            <PaginaAprender aoAbrirTutorial={abrirGuia} />
+            <PaginaAprender
+              aoAbrirTutorial={abrirGuia}
+              linkAmigo={linkAmigo}
+              aoFecharLinkAmigo={() => setLinkAmigo(null)}
+            />
           </section>
         )}
         {tela === 'regras' && <PaginaRegras />}

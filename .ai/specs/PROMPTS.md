@@ -181,7 +181,7 @@ Spec: centro-treinamento.md → Goal 3 (share text, history, heatmap, streaks) a
 Commit: "feat: adiciona historico e compartilhamento do desafio".
 ```
 
-## 23 · Desafio Amigo
+## ✅ 23 · Desafio Amigo
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/desafio-amigo.
 Spec: centro-treinamento.md → Goal 4. Link in URL hash, validation, friendly errors.

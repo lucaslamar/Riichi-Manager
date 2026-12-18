@@ -8,6 +8,8 @@ import { SessaoTreino } from '@/dominios/centro-treinamento/interface/SessaoTrei
 import { MODO_SIMULADOR, MODOS_TREINO } from '@/dominios/centro-treinamento/logica/modos'
 import { TelaSimulador } from '@/dominios/centro-treinamento/simulador/interface/TelaSimulador'
 import { TelaQuiz } from '../quiz/interface/TelaQuiz'
+import { TelaDesafioAmigo } from '@/dominios/desafio-amigo/interface/TelaDesafioAmigo'
+import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { ModoComPerguntas } from '@/dominios/centro-treinamento/logica/sessao'
 import '@/dominios/centerpiece/interface/partida.css'
 import './pagina-aprender.css'
@@ -27,15 +29,26 @@ interface EntradaHub {
  * cima da tela e o Quiz abre a lista de capítulos no lugar do hub. No Riichi, cada modo do
  * Treino é um cartão do mesmo tamanho, com o "?" que explica o modo, e tocar num
  * modo pronto abre o treino no lugar do hub. No modo Chinês o Quiz e o Treino são
- * cartões "Em breve" (os dois são das regras do Riichi).
+ * cartões "Em breve" (os dois são das regras do Riichi). O link de um amigo
+ * (`linkAmigo`) abre o desafio por cima de tudo, nos dois modos.
  */
-export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: () => void }) {
+export default function PaginaAprender({
+  aoAbrirTutorial,
+  linkAmigo = null,
+  aoFecharLinkAmigo,
+}: {
+  aoAbrirTutorial: () => void
+  linkAmigo?: string | null
+  aoFecharLinkAmigo?: () => void
+}) {
   const { t } = useI18n()
   const { isChines } = useModoJogo()
   const [modoAberto, setModoAberto] = useState<ModoComPerguntas | null>(null)
   const [simulador, setSimulador] = useState(false)
   const [quiz, setQuiz] = useState(false)
+  const [comoDesafiar, setComoDesafiar] = useState(false)
 
+  if (linkAmigo) return <TelaDesafioAmigo key={linkAmigo} hash={linkAmigo} aoSair={() => aoFecharLinkAmigo?.()} />
   if (modoAberto && !isChines) return <SessaoTreino modo={modoAberto} aoSair={() => setModoAberto(null)} />
   if (simulador && !isChines) return <TelaSimulador aoSair={() => setSimulador(false)} />
   if (quiz && !isChines) return <TelaQuiz aoSair={() => setQuiz(false)} />
@@ -80,7 +93,13 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
             aoTocar: () => setSimulador(true),
             ajuda: <BotaoAjudaModo modo={MODO_SIMULADOR} />,
           },
-          { chave: 'amigo', icone: 'fa-handshake', titulo: t('training.friend'), texto: t('learnHub.soon') },
+          {
+            chave: 'amigo',
+            icone: 'fa-handshake',
+            titulo: t('training.friend'),
+            texto: t('friendChallenge.hubHelp'),
+            aoTocar: () => setComoDesafiar(true),
+          },
         ]),
   ]
 
@@ -104,6 +123,16 @@ export default function PaginaAprender({ aoAbrirTutorial }: { aoAbrirTutorial: (
           </div>
         ))}
       </div>
+      {comoDesafiar && (
+        <Modal
+          titulo={t('training.friend')}
+          aoFechar={() => setComoDesafiar(false)}
+          rotuloFechar={t('actions.close')}
+          tamanho="pequena"
+        >
+          <p>{t('friendChallenge.howTo')}</p>
+        </Modal>
+      )}
     </section>
   )
 }

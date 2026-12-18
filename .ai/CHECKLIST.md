@@ -84,6 +84,11 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Exportar e importar o progresso levam o Desafio do dia junto. Um arquivo antigo, sem ele, não apaga os dias do aparelho.
 - Histórico e compartilhar: no resultado, "Compartilhar resultado" abre a folha do sistema no celular (no PC copia e avisa) com o título, a nota, o tempo e os quadrados. "Seu histórico" bate com os dias jogados, e o calendário cabe em 320px. No Ranking, o cartão "Desafio do dia" aparece só no jogador marcado como Você.
 
+## Desafio Amigo
+
+- `npm run test:desafio-amigo`. Mudou o formato do link ou o `perguntaDaMao`? Links já mandados precisam continuar abrindo com a mesma pergunta.
+- No navegador (celular de 375px): "Desafiar amigo" aparece no fim da correção do Treino e da Resolução do Desafio do dia, e não no Calcular pontos nem nas batidas. No PC o link é copiado com aviso. Abrir o link (ao abrir o app e com ele aberto) mostra "Fulano desafiou você", a mão e a correção. "Enviar resultado" copia título, nota com tempo e quadrado. Link errado (tipo, mão, 12 pedras, 5 iguais, esperas fora de tenpai) mostra o motivo e "Ir para o Aprender".
+
 ## Quiz
 
 - `npm run test:quiz` e `npm run test:notacao`. Mexeu no `quiz-riichi.json`? O teste confere `correta`, mãos, tokens, ids, perguntas repetidas e as 16 perguntas de cada nível. Pergunta nova com mão de espera ou shanten: confira a resposta com o analisador de descarte antes de entrar no banco.

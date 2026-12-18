@@ -4933,5 +4933,32 @@
       "button": "Continue",
       "list": "See the levels"
     }
+  },
+  "friendChallenge": {
+    "button": "Challenge a friend",
+    "invite": "I challenge you on Riichi Manager: {{question}}",
+    "copied": "Link copied. Just paste it in the chat.",
+    "failed": "Couldn't share the link.",
+    "title": "Friend challenge",
+    "from": "{{name}} challenged you",
+    "fromSomeone": "A friend challenged you",
+    "finish": "Done",
+    "sendResult": "Send result",
+    "hubHelp": "Send a hand by link for a friend to solve.",
+    "howTo": "Answer a Training or Daily challenge question and tap Challenge a friend in the review. Your friend opens the link and solves the same hand, no sign-up. Scoring questions cannot be sent as links yet.",
+    "share": {
+      "title": "Riichi Manager · Friend challenge",
+      "titleFrom": "Riichi Manager · {{name}}'s challenge"
+    },
+    "errors": {
+      "title": "This challenge link doesn't open",
+      "tipo": "The link's question type doesn't exist.",
+      "mao": "The link's hand is written wrong.",
+      "tamanho": "The link's hand doesn't have the right number of tiles.",
+      "copias": "The link's hand has more than 4 identical tiles.",
+      "semEspera": "The link's hand is not in tenpai, so it has no waits.",
+      "help": "The link may have been cut when copied. Ask your friend to send it again.",
+      "back": "Go to Learn"
+    }
   }
 }
