@@ -13,10 +13,13 @@ export default function CardAcertoContas({
   linhas,
   apostas,
   nomeDe,
+  semSaldos = false,
 }: {
   linhas: readonly ResultadoFinal[]
   apostas: ConfigApostas
   nomeDe: (cadeira: Cadeira) => string
+  /** O saldo de cada um já aparece na linha do jogador (Confirmar resultado). */
+  semSaldos?: boolean
 }) {
   const { t, idioma } = useI18n()
   const { aviso, mostrar } = useAviso()
@@ -64,6 +67,7 @@ export default function CardAcertoContas({
         </button>
       </div>
 
+      {!semSaldos && (
       <ul className="apc-saldos">
         {acerto.linhas.map((linha) => (
           <li key={linha.id}>
@@ -74,6 +78,7 @@ export default function CardAcertoContas({
           </li>
         ))}
       </ul>
+      )}
 
       <h4 className="apc-subtitulo">{t('bets.whoPaysWhom')}</h4>
       {acerto.transferencias.length === 0 ? (

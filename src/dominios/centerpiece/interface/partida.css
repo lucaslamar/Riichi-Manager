@@ -1454,6 +1454,20 @@ body:has(.ptd-modulo) {
   border-bottom: 0;
 }
 
+/* Com aposta: o resultado em cima e o dinheiro embaixo, alinhados à direita. */
+.fin-final {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.fin-dinheiro {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
 .fin-mudanca-nome {
   overflow: hidden;
   text-overflow: ellipsis;

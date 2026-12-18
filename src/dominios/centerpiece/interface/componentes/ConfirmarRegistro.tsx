@@ -3,7 +3,8 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { MudancaRanking } from '../../logica/ranking'
 import type { Cadeira, ResultadoFinal } from '../../logica/partida'
-import type { ConfigApostas } from '@/dominios/apostas/logica/apostas'
+import { acertoDoResultado } from '@/dominios/apostas/logica/acerto'
+import { formatarDinheiro, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import CardAcertoContas from './CardAcertoContas'
 
 /**
@@ -37,12 +38,15 @@ export default function ConfirmarRegistro({
   aoConfirmar: () => void
   aoFechar: () => void
 }) {
-  const { t, numero } = useI18n()
+  const { t, numero, idioma } = useI18n()
   const comSinal = (valor: number) => `${valor > 0 ? '+' : ''}${numero(valor)}`
   const lugar = (posicao: number) => t('match.result.place', { place: posicao })
   const linhas = [...resultado].sort((uma, outra) => uma.colocacao - outra.colocacao)
   // Sem oka na partida, a coluna Oka (sempre 0) não aparece.
   const comOka = linhas.some((linha) => linha.oka !== 0)
+  // Com aposta, o saldo de cada um fica na linha dele, embaixo do resultado.
+  const saldos = apostas ? acertoDoResultado(resultado, apostas).linhas : []
+  const saldoDe = (cadeira: Cadeira) => saldos.find((linha) => linha.id === String(cadeira))?.centavos
 
   // Return aciona o botão principal, como num diálogo do macOS. Com o foco num botão
   // (chegou pelo Tab), o Enter fica com ele: Cancelar continua cancelando.
@@ -150,13 +154,23 @@ export default function ConfirmarRegistro({
                   </span>
                 )}
               </div>
-              <strong className={linha.final < 0 ? 'ptd-negativo' : 'ptd-positivo'}>{comSinal(linha.final)}</strong>
+              {apostas ? (
+                <span className="fin-final">
+                  <strong className={linha.final < 0 ? 'ptd-negativo' : 'ptd-positivo'}>{comSinal(linha.final)}</strong>
+                  <span className={`fin-dinheiro ${(saldoDe(linha.cadeira) ?? 0) < 0 ? 'ptd-negativo' : 'ptd-positivo'}`}>
+                    <span className="sr-only">{t('bets.title')}: </span>
+                    {`${(saldoDe(linha.cadeira) ?? 0) > 0 ? '+' : ''}${formatarDinheiro(saldoDe(linha.cadeira) ?? 0, apostas.moeda, idioma)}`}
+                  </span>
+                </span>
+              ) : (
+                <strong className={linha.final < 0 ? 'ptd-negativo' : 'ptd-positivo'}>{comSinal(linha.final)}</strong>
+              )}
             </li>
           )
         })}
       </ol>
       {mudancas.length > 0 && <p className="cfg-ajuda fin-legenda">{t(tituloRanking)}</p>}
-      {apostas && <CardAcertoContas linhas={resultado} apostas={apostas} nomeDe={nomeDe} />}
+      {apostas && <CardAcertoContas linhas={resultado} apostas={apostas} nomeDe={nomeDe} semSaldos />}
     </Modal>
   )
 }
