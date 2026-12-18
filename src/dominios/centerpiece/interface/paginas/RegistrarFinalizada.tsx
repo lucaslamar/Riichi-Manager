@@ -717,6 +717,7 @@ export default function RegistrarFinalizada({
           nomeDe={nomeDaPrevia}
           semUma={chines}
           comPontos={!!mesaMcr?.torneio}
+          apostas={!torneio && !chines && apostasLigadas(apostas) ? apostas : undefined}
           // Torneio: a mesa vale para o ranking do torneio, não para o geral.
           tituloRanking={
             torneio || mesaMcr?.torneio ? 'tournament.positionChange.confirmTitle' : undefined

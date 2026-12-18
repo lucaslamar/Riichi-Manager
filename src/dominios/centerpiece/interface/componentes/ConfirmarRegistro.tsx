@@ -3,6 +3,8 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { MudancaRanking } from '../../logica/ranking'
 import type { Cadeira, ResultadoFinal } from '../../logica/partida'
+import type { ConfigApostas } from '@/dominios/apostas/logica/apostas'
+import CardAcertoContas from './CardAcertoContas'
 
 /**
  * Confirmação do Registrar partida finalizada: uma linha por jogador com a
@@ -16,6 +18,7 @@ export default function ConfirmarRegistro({
   semUma = false,
   comPontos = false,
   tituloRanking = 'match.manual.rankingTitle',
+  apostas,
   aoConfirmar,
   aoFechar,
 }: {
@@ -29,6 +32,8 @@ export default function ConfirmarRegistro({
   comPontos?: boolean
   /** Chave do texto que diz qual ranking é. */
   tituloRanking?: string
+  /** Aposta ligada: o acerto de contas aparece embaixo, antes de registrar. */
+  apostas?: ConfigApostas
   aoConfirmar: () => void
   aoFechar: () => void
 }) {
@@ -151,6 +156,7 @@ export default function ConfirmarRegistro({
         })}
       </ol>
       {mudancas.length > 0 && <p className="cfg-ajuda fin-legenda">{t(tituloRanking)}</p>}
+      {apostas && <CardAcertoContas linhas={resultado} apostas={apostas} nomeDe={nomeDe} />}
     </Modal>
   )
 }
