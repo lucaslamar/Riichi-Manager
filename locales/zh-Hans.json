@@ -417,7 +417,9 @@
     "tutorialHelp": "从零开始，一页一页学会打牌。",
     "quiz": "测验",
     "training": "训练",
-    "soon": "即将推出"
+    "soon": "即将推出",
+    "pocketGuide": "口袋指南",
+    "pocketGuideHelp": "随时查看规则和计分。"
   },
   "tileKeyboard": {
     "label": "牌键盘",
@@ -536,7 +538,8 @@
       "options": "答案",
       "confirm": "确认",
       "discardLabel": "手牌：点击一张牌打出",
-      "discardTile": "打出{{tile}}"
+      "discardTile": "打出{{tile}}",
+      "discardDrawnTile": "打出摸到的{{tile}}"
     },
     "feedback": {
       "yakuLegend": "绿色 ✓ 是选对的役，+ 是漏选的，红色 ✗ 是这手牌没有的。",
@@ -585,11 +588,7 @@
       "hand": "第 {{n}} 手",
       "points": "{{n}} 分",
       "correct": "{{answered}} 题答对 {{correct}} 题",
-      "streak": "连对 {{n}} 题",
-      "correctLabel": "答对",
-      "streakLabel": "连对",
-      "handLabel": "手",
-      "pointsLabel": "分"
+      "streak": "连对 {{n}} 题"
     },
     "help": {
       "button": "{{name}}训练什么？"

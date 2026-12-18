@@ -418,7 +418,9 @@
     "tutorialHelp": "Learn to play from scratch, page by page.",
     "quiz": "Quiz",
     "training": "Training",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "pocketGuide": "Pocket guide",
+    "pocketGuideHelp": "Rules and scoring to look up anytime."
   },
   "tileKeyboard": {
     "label": "Tile keyboard",
@@ -537,7 +539,8 @@
       "options": "Answers",
       "confirm": "Confirm",
       "discardLabel": "Hand: tap a tile to discard it",
-      "discardTile": "Discard {{tile}}"
+      "discardTile": "Discard {{tile}}",
+      "discardDrawnTile": "Discard {{tile}}, the drawn tile"
     },
     "feedback": {
       "yakuLegend": "Green ✓ are the Yaku you marked right, + are the ones you missed and red ✗ the ones the hand does not have.",
@@ -586,11 +589,7 @@
       "hand": "Hand {{n}}",
       "points": "{{n}} points",
       "correct": "{{correct}} of {{answered}} correct",
-      "streak": "{{n}} in a row",
-      "correctLabel": "correct",
-      "streakLabel": "in a row",
-      "handLabel": "hand",
-      "pointsLabel": "points"
+      "streak": "{{n}} in a row"
     },
     "help": {
       "button": "What does {{name}} train?"
