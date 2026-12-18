@@ -122,6 +122,20 @@
   object-fit: contain;
 }
 
+/* Haku é a pedra lisa: na bola, sem moldura, parecia foto que não carregou. */
+.avatar-pedra--haku {
+  position: relative;
+}
+
+.avatar-pedra--haku::after {
+  position: absolute;
+  width: 40%;
+  height: 52%;
+  border: 3px solid var(--pedra-texto-primario, var(--primario));
+  border-radius: 5px;
+  content: '';
+}
+
 .perfil-contas h2 {
   margin: 0 0 8px;
   font-size: 1rem;

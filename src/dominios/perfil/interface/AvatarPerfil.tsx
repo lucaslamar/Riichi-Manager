@@ -1,7 +1,21 @@
+import { usePreferencias } from '@/compartilhado/preferencias/PreferenciasProvider'
 import { urlPedra } from '@/dominios/calculadora-mao/interface/constantes'
 import type { Avatar } from '../logica/avatares'
 import CartaTaro from './CartaTaro'
 import DesenhoAvatar from './DesenhoAvatar'
+
+/**
+ * A pedra na cor das pedras do app (pretas no claro, brancas no escuro, ou a dos
+ * Ajustes), como na Calculadora: a arte e a face da bola combinam.
+ */
+function AvatarPedra({ arquivo }: { arquivo: string }) {
+  const { pedrasEfetivas, temaEfetivo } = usePreferencias()
+  return (
+    <span className={`avatar-pedra ${arquivo === 'Haku' ? 'avatar-pedra--haku' : ''}`}>
+      <img src={urlPedra(arquivo, 'svg', pedrasEfetivas, temaEfetivo === 'escuro')} alt="" />
+    </span>
+  )
+}
 
 /**
  * O conteúdo da foto do Perfil, dentro do círculo de quem chama. Sem foto
@@ -13,11 +27,7 @@ export default function AvatarPerfil({ avatar, inicial }: { avatar?: Avatar; ini
 
   switch (desenho.tipo) {
     case 'pedra':
-      return (
-        <span className="avatar-pedra">
-          <img src={urlPedra(desenho.arquivo, 'svg')} alt="" />
-        </span>
-      )
+      return <AvatarPedra arquivo={desenho.arquivo} />
     case 'icone':
       return <i className={`fas ${desenho.classe} avatar-icone`} aria-hidden="true" />
     case 'carta':
