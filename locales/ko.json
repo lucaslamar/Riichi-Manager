@@ -2385,6 +2385,7 @@
         "personalizado": "점수, 오카, 우마를 직접 정해요."
       },
       "rulesTitle": "점수 규칙",
+      "sheetTitle": "대국 규칙",
       "editRules": "점수 규칙 편집",
       "umaFixedLine": "고정 우마",
       "umaFloatingLine": "변동 우마",
