@@ -418,7 +418,9 @@
     "tutorialHelp": "Aprenda a jogar do zero, página por página.",
     "quiz": "Quiz",
     "training": "Treino",
-    "soon": "Em breve"
+    "soon": "Em breve",
+    "pocketGuide": "Guia de bolso",
+    "pocketGuideHelp": "Regras e pontuação para consultar a qualquer hora."
   },
   "tileKeyboard": {
     "label": "Teclado de pedras",

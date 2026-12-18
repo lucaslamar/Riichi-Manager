@@ -420,7 +420,9 @@
     "tutorialHelp": "Išmokite žaisti nuo nulio, puslapis po puslapio.",
     "quiz": "Viktorina",
     "training": "Treniruotė",
-    "soon": "Netrukus"
+    "soon": "Netrukus",
+    "pocketGuide": "Kišeninis gidas",
+    "pocketGuideHelp": "Taisyklės ir taškai, kai tik prireiks."
   },
   "tileKeyboard": {
     "label": "Akmenėlių klaviatūra",

@@ -418,7 +418,9 @@
     "tutorialHelp": "Aprende a jugar desde cero, página por página.",
     "quiz": "Quiz",
     "training": "Entrenamiento",
-    "soon": "Próximamente"
+    "soon": "Próximamente",
+    "pocketGuide": "Guía de bolsillo",
+    "pocketGuideHelp": "Reglas y puntuación para consultar en cualquier momento."
   },
   "tileKeyboard": {
     "label": "Teclado de fichas",

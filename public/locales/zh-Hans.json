@@ -417,7 +417,9 @@
     "tutorialHelp": "从零开始，一页一页学会打牌。",
     "quiz": "测验",
     "training": "训练",
-    "soon": "即将推出"
+    "soon": "即将推出",
+    "pocketGuide": "口袋指南",
+    "pocketGuideHelp": "随时查看规则和计分。"
   },
   "tileKeyboard": {
     "label": "牌键盘",

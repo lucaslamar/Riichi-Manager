@@ -259,7 +259,7 @@ Update BUSINESS (XP rule) and DESIGN.
 Commit: "feat: adiciona dica no treino de descarte". Minor version.
 ```
 
-## 32 · Guia de bolso no Aprender
+## ✅ 32 · Guia de bolso no Aprender
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/guia-no-aprender.
 In the PaginaAprender hub add a "Guia de bolso" card (same ptd-card-inicio size), right after Tutorial and Quiz, open-book or hat icon (the same one of BotaoYakus).
