@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.16.1 - 2026-12-18
+
+### Alterado
+
+- **Botões da correção do Treino**: Analisar mão, Jogar esta mão e Desafiar amigo agora têm a mesma largura, um embaixo do outro, com texto normal em vez de caixa alta.
+
 ## 8.16.0 - 2026-12-18
 
 ### Adicionado
