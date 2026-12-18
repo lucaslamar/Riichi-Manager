@@ -10,6 +10,7 @@
 
 - **Perfil no modo claro**: os ícones de Editar, Exportar, Importar e do Desafio do dia ficam numa pastilha suave da cor do tema, e os botões ganharam fundo e borda visíveis. O modo escuro não mudou.
 - **Fotos de pedra no Perfil**: seguem a cor das pedras do app, como na Calculadora. No modo claro, com as pedras pretas, os números não somem mais no fundo escuro, e o Haku ganhou uma moldura para não parecer foto que não carregou.
+- **Fotos de Tarô no modo claro**: o fundo atrás da carta ficou claro, na cor do tema, em vez do roxo quase preto. As cartas não mudaram.
 
 ## 8.17.0 - 2026-12-18
 

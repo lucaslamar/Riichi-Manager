@@ -322,7 +322,7 @@ export default function CartaTaro({ id, numeral }: { id: string; numeral: string
           <stop offset="100%" stopColor={escuro} />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" fill={ESCURO} />
+      <rect className="carta-taro__fundo" width="64" height="64" fill={ESCURO} />
       <rect x="16" y="4" width="32" height="56" rx="4" fill={`url(#${degrade})`} stroke={OURO} strokeWidth="1.4" />
       <rect x="18.5" y="6.5" width="27" height="51" rx="2" {...linha(0.55)} />
       {voluta(18.5, 6.5, 1, 1)}

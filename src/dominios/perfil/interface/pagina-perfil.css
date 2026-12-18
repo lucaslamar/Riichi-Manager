@@ -122,6 +122,11 @@
   object-fit: contain;
 }
 
+/* Tarô no modo claro: o fundo atrás da carta acompanha o tema, a carta não muda. */
+:root[data-tema='claro'] .carta-taro__fundo {
+  fill: color-mix(in srgb, var(--primario) 12%, var(--cor-superficie));
+}
+
 /* Haku é a pedra lisa: na bola, sem moldura, parecia foto que não carregou. */
 .avatar-pedra--haku {
   position: relative;
