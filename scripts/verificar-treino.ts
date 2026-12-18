@@ -291,6 +291,21 @@ teste('descarte: melhor, aceitável e errada pelo shanten e pelas pedras úteis 
   assert.deepEqual([...notas].sort(), [0, 0.5, 1], 'aparecem melhores, aceitáveis e erradas')
 })
 
+teste('descarte: a comprada é sorteada entre as 14, a mão segue em ordem e a semente fixa a comprada', () => {
+  const aleatorio = comSemente(29)
+  const ultimas = new Set<boolean>()
+  for (let vez = 0; vez < 60; vez++) {
+    const pergunta = gerarDescarte(aleatorio)
+    const pedras = parseMao(pergunta.mao)
+    assert.ok(pedras.includes(pergunta.compra), `${pergunta.compra} em ${pergunta.mao}`)
+    assert.equal(contagemEmMpsz(contarPedras(pedras)), pergunta.mao, 'a mão continua em ordem')
+    ultimas.add(pedras[13] === pergunta.compra)
+  }
+  assert.deepEqual([...ultimas].sort(), [false, true], 'nem sempre a última pedra')
+  const comSementeFixa = () => perguntaDaMao('descarte', { mao: '333678m23p23445s4z' }, comSemente(7))
+  assert.deepEqual(comSementeFixa(), comSementeFixa(), 'Desafio do dia: a mesma comprada para todos')
+})
+
 teste('esperas: só o conjunto exato está certo, em qualquer ordem', () => {
   const pergunta = { tipo: 'esperas', dificuldade: 1, mao: '11123m456p789s55z', resposta: ['1m', '4m', '5z'] } as const
   const correta = { ...pergunta, resposta: [...pergunta.resposta] }

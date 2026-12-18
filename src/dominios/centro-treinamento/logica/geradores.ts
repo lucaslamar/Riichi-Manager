@@ -356,13 +356,19 @@ export function dificuldadeDoDescarte(opcoes: OpcaoTreinoDescarte[]): Dificuldad
   return distancia >= 4 ? 2 : 3
 }
 
-export function perguntaDeDescarte(tipo: PerguntaDescarte['tipo'], contagem: number[]): PerguntaDescarte {
+export function perguntaDeDescarte(
+  tipo: PerguntaDescarte['tipo'],
+  contagem: number[],
+  aleatorio: Aleatorio = Math.random,
+): PerguntaDescarte {
   const opcoes = opcoesDeDescarte(contagem)
   const { melhores, aceitaveis } = classificarDescartes(opcoes)
+  const pedras = contagem.flatMap((quantidade, pedra) => Array<number>(quantidade).fill(pedra))
   return {
     tipo,
     dificuldade: dificuldadeDoDescarte(opcoes),
     mao: contagemEmMpsz(contagem),
+    compra: codigoPedra(sortearDe(aleatorio, pedras)),
     resposta: melhores,
     aceitaveis,
     opcoes,
@@ -387,7 +393,7 @@ export function gerarDescarte(aleatorio: Aleatorio = Math.random, pedras: Pedras
     const contagem = maoDeQuatorze(aleatorio, pedras)
     const shanten = shantenContagem(contagem, 0)
     if (shanten < 1 || shanten > 2) continue
-    const pergunta = perguntaDeDescarte('descarte', contagem)
+    const pergunta = perguntaDeDescarte('descarte', contagem, aleatorio)
     if (pergunta.resposta.length > 2 || pergunta.dificuldade !== alvo) continue
     return pergunta
   }
@@ -403,7 +409,7 @@ export function gerarDescarteIishanten(aleatorio: Aleatorio = Math.random, pedra
     if (tentativa % TENTATIVAS_POR_ALVO === 0) alvo = 1 + sortearAte(aleatorio, 3)
     const contagem = maoDeQuatorze(aleatorio, pedras)
     if (shantenContagem(contagem, 0) !== 1) continue
-    const pergunta = perguntaDeDescarte('descarteIishanten', contagem)
+    const pergunta = perguntaDeDescarte('descarteIishanten', contagem, aleatorio)
     const mantem = pergunta.opcoes.filter(({ shanten }) => shanten === 1).length
     if (mantem < 3 || pergunta.resposta.length > 2 || pergunta.dificuldade !== alvo) continue
     return pergunta

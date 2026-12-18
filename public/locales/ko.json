@@ -536,7 +536,8 @@
       "options": "답",
       "confirm": "확인",
       "discardLabel": "손패: 패를 눌러 버리기",
-      "discardTile": "{{tile}} 버리기"
+      "discardTile": "{{tile}} 버리기",
+      "discardDrawnTile": "쯔모한 {{tile}} 버리기"
     },
     "feedback": {
       "yakuLegend": "초록 ✓는 맞게 고른 역, +는 빠뜨린 역, 빨간 ✗는 손패에 없는 역이에요.",
@@ -585,11 +586,7 @@
       "hand": "{{n}}번째 손패",
       "points": "{{n}}점",
       "correct": "{{answered}}문제 중 {{correct}}문제 정답",
-      "streak": "{{n}}연속",
-      "correctLabel": "정답",
-      "streakLabel": "연속",
-      "handLabel": "번째 손패",
-      "pointsLabel": "점"
+      "streak": "{{n}}연속"
     },
     "help": {
       "button": "{{name}}은(는) 무엇을 훈련하나요?"

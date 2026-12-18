@@ -223,7 +223,7 @@ Lição antes de cada nível (resumo, pontos-chave, mão de exemplo, Começar o 
 Commit: "feat: licao antes do nivel, barra e opcoes a-d no quiz".
 ```
 
-## 29 · Melhor descarte: layout da mão e placar
+## ✅ 29 · Melhor descarte: layout da mão e placar
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-layout. User request 17/12/2026 (screenshots of Aprender > Melhor descarte).
 Scope: the discard question screen used by Melhor descarte, Descarte iishanten and the discard puzzles of Desafio do dia (RespostaDescarte / MaoTreino / SessaoTreino). Do not touch other Treino modes except the shared scoreboard.

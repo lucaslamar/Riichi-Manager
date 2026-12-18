@@ -536,7 +536,8 @@
       "options": "回答",
       "confirm": "確定",
       "discardLabel": "手牌：牌をタップして切る",
-      "discardTile": "{{tile}}を切る"
+      "discardTile": "{{tile}}を切る",
+      "discardDrawnTile": "ツモった{{tile}}を切る"
     },
     "feedback": {
       "yakuLegend": "緑の✓は正しく選んだ役、+は選び忘れた役、赤の✗は手にない役です。",
@@ -585,11 +586,7 @@
       "hand": "{{n}}局目",
       "points": "{{n}}点",
       "correct": "{{answered}}問中{{correct}}問正解",
-      "streak": "{{n}}連続",
-      "correctLabel": "正解",
-      "streakLabel": "連続",
-      "handLabel": "局目",
-      "pointsLabel": "点"
+      "streak": "{{n}}連続"
     },
     "help": {
       "button": "{{name}}で何を鍛える？"

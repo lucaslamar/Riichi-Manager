@@ -34,7 +34,8 @@ export function perguntaDoDesafio(desafio: Desafio): PerguntaDesafio {
           }
         : { ...perguntaDePontos(calculada, aleatorio), dificuldade: desafio.dificuldade }
   } else {
-    pergunta = { ...perguntaDaMao(desafio.tipo, desafio), dificuldade: desafio.dificuldade }
+    // A pedra comprada do descarte sai da id: a mesma mão na tela de todos.
+    pergunta = { ...perguntaDaMao(desafio.tipo, desafio, aleatorioComSemente(desafio.id)), dificuldade: desafio.dificuldade }
   }
   guardadas.set(chave, pergunta)
   return pergunta

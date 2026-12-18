@@ -539,7 +539,8 @@
       "options": "Atsakymai",
       "confirm": "Patvirtinti",
       "discardLabel": "Ranka: palieskite akmenį, kad išmestumėte",
-      "discardTile": "Išmesti {{tile}}"
+      "discardTile": "Išmesti {{tile}}",
+      "discardDrawnTile": "Išmesti {{tile}}, paimtą akmenį"
     },
     "feedback": {
       "yakuLegend": "Žalia ✓ – teisingai pažymėti Yaku, + – praleisti, raudona ✗ – tie, kurių rankoje nėra.",
@@ -588,11 +589,7 @@
       "hand": "Ranka {{n}}",
       "points": "{{n}} taškai",
       "correct": "{{correct}} iš {{answered}} teisingai",
-      "streak": "{{n}} iš eilės",
-      "correctLabel": "teisingai",
-      "streakLabel": "iš eilės",
-      "handLabel": "ranka",
-      "pointsLabel": "taškai"
+      "streak": "{{n}} iš eilės"
     },
     "help": {
       "button": "Ką treniruoja „{{name}}“?"

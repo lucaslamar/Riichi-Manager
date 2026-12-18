@@ -537,7 +537,8 @@
       "options": "Respuestas",
       "confirm": "Confirmar",
       "discardLabel": "Mano: toca una ficha para descartarla",
-      "discardTile": "Descartar {{tile}}"
+      "discardTile": "Descartar {{tile}}",
+      "discardDrawnTile": "Descartar {{tile}}, la ficha robada"
     },
     "feedback": {
       "yakuLegend": "✓ verde son los Yaku que marcaste bien, + los que faltaron y ✗ rojo los que la mano no tiene.",
@@ -586,11 +587,7 @@
       "hand": "Mano {{n}}",
       "points": "{{n}} puntos",
       "correct": "{{correct}} de {{answered}} correctas",
-      "streak": "{{n}} seguidas",
-      "correctLabel": "correctas",
-      "streakLabel": "seguidas",
-      "handLabel": "mano",
-      "pointsLabel": "puntos"
+      "streak": "{{n}} seguidas"
     },
     "help": {
       "button": "¿Qué entrena {{name}}?"
