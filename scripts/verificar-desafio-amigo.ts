@@ -54,14 +54,16 @@ teste('formato do link da spec', () => {
 
 teste('todas as mãos da base voltam iguais pelo link, com a mesma pergunta', () => {
   const base = BASE as Record<string, { mao: string }[]>
+  // A pedra comprada do descarte é sorteada na tela, não vai no link: fica fixa para comparar.
+  const primeira = () => 0
   for (const tipo of TIPOS_DESAFIO_AMIGO) {
     for (const item of base[tipo]) {
-      const pergunta = perguntaDaMao(tipo, item)
+      const pergunta = perguntaDaMao(tipo, item, primeira)
       const desafio = desafioDaPergunta(pergunta, 'Ana')
       assert.ok(desafio, `${tipo} ${item.mao}`)
       const leitura = lerDesafio(hashDe(linkDoDesafio(BASE_APP, desafio)))
       assert.ok(leitura.ok, `${tipo} ${item.mao}: ${leitura.ok ? '' : leitura.erro}`)
-      assert.deepEqual(perguntaDaMao(leitura.desafio.tipo, { mao: leitura.desafio.mao }), pergunta)
+      assert.deepEqual(perguntaDaMao(leitura.desafio.tipo, { mao: leitura.desafio.mao }, primeira), pergunta)
     }
   }
 })

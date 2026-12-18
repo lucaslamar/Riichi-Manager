@@ -322,7 +322,10 @@ export default function CartaTaro({ id, numeral }: { id: string; numeral: string
           <stop offset="100%" stopColor={escuro} />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" fill={ESCURO} />
+      {/* A bola na cor da carta, com os aros dourados do Zodíaco (pedido do usuário em 18/12/2026). */}
+      <rect width="64" height="64" fill={escuro} />
+      <circle cx="32" cy="32" r="29.5" fill="none" stroke={OURO} strokeWidth={1.6} />
+      <circle cx="32" cy="32" r="27" fill="none" stroke={OURO} strokeWidth={0.7} strokeDasharray="1.6 1.6" />
       <rect x="16" y="4" width="32" height="56" rx="4" fill={`url(#${degrade})`} stroke={OURO} strokeWidth="1.4" />
       <rect x="18.5" y="6.5" width="27" height="51" rx="2" {...linha(0.55)} />
       {voluta(18.5, 6.5, 1, 1)}

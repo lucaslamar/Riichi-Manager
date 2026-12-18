@@ -95,8 +95,9 @@ export function TelaDesafioAmigo({ hash, aoSair }: { hash: string; aoSair: () =>
     setRespondida({ resposta, certa: nota === 1, nota, xp, bonus: 0 })
   }
 
+  const descarte = pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten'
   return (
-    <section className="ptd-inicio treino desafio">
+    <section className={`ptd-inicio treino desafio ${descarte ? 'treino-descarte' : ''}`}>
       {titulo}
       <p className="desafio-aviso">
         <i className="fas fa-handshake" aria-hidden="true" />{' '}

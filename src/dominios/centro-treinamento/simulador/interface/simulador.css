@@ -481,6 +481,18 @@
   font-size: 1rem;
 }
 
+/* As 6 opções numa linha embaixo da mão: Tenpai mais largo, os números iguais. */
+.sim-pergunta-turno .treino-opcoes {
+  grid-template-columns: minmax(0, 1.8fr) repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-pergunta-turno .treino-opcao {
+  min-height: 48px;
+  padding: 0 4px;
+  font-size: 1rem;
+}
+
 .sim-resposta-turno {
   margin: 0;
   font-weight: 700;

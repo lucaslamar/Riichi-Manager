@@ -1,5 +1,31 @@
 # Changelog - Riichi Manager
 
+## 8.18.0 - 2026-12-18
+
+### Adicionado
+
+- **Guia de bolso no Aprender**: um cartão novo, logo depois do Tutorial e do Quiz, abre o mesmo Guia de bolso da Calculadora, com o guia do Riichi ou do Chinês conforme o modo.
+
+### Alterado
+
+- **Perfil no modo claro**: os ícones de Editar, Exportar, Importar e do Desafio do dia ficam numa pastilha suave da cor do tema, e os botões ganharam fundo e borda visíveis. O modo escuro não mudou.
+- **Fotos de pedra no Perfil**: seguem a cor das pedras do app, como na Calculadora. No modo claro, com as pedras pretas, os números não somem mais no fundo escuro, e o Haku ganhou uma moldura para não parecer foto que não carregou.
+- **Simulador, pergunta de shanten a cada turno**: fica embaixo da mão, no lugar do botão Descartar, com as 6 opções numa linha só (Tenpai, 1, 2, 3, 4 e 5+). A mão não desce mais para o fim da tela a cada turno.
+- **Fotos de Tarô**: a bola inteira fica na cor da carta, com dois aros dourados, como as do Zodíaco chinês, em vez do fundo roxo quase preto. Vale nos dois modos.
+
+## 8.17.0 - 2026-12-18
+
+### Alterado
+
+- **Mão do descarte**: no Melhor descarte, no Descarte iishanten e nos descartes do Desafio do dia, a mão aparece como 13 pedras em ordem e a comprada à parte, como na mesa. Deitado, no tablet e no computador, as 14 ficam numa linha só, maiores, e o cartão da mão ocupa o centro da tela. Em pé continua 7 + 7, com a comprada no fim da segunda linha.
+- **Placar do Treino**: virou uma linha discreta embaixo do título, "3 de 5 certas · 🔥 2", com a sequência só quando há. No Calcular pontos, "Mão 3 · 120 pontos".
+
+## 8.16.1 - 2026-12-18
+
+### Alterado
+
+- **Botões da correção do Treino**: Analisar mão, Jogar esta mão e Desafiar amigo agora têm a mesma largura, um embaixo do outro, com texto normal em vez de caixa alta.
+
 ## 8.16.0 - 2026-12-18
 
 ### Adicionado

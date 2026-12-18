@@ -15,17 +15,6 @@ import { RespostaShanten } from './RespostaShanten'
 import { useTreino } from './useTreino'
 import './treino.css'
 
-/** Um número do placar: ícone, valor grande e o rótulo embaixo. O leitor de tela lê a frase do placar. */
-function ItemPlacar({ icone, valor, rotulo }: { icone: string; valor: string; rotulo: string }) {
-  return (
-    <span className="treino-placar-item" aria-hidden="true">
-      <i className={`fas ${icone}`} />
-      <strong>{valor}</strong>
-      <span>{rotulo}</span>
-    </span>
-  )
-}
-
 /** O deslize volta pela tela do modo. Fica num componente para registrar de novo depois do Simulador. */
 function VoltarPorDeslize({ aoVoltar }: { aoVoltar: () => void }) {
   useVoltarPorDeslize(aoVoltar)
@@ -50,10 +39,20 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
     enunciadoRef.current?.scrollIntoView({ block: 'nearest' })
   }, [numero])
 
+  const placar =
+    modo === 'pontos'
+      ? [t('training.stats.hand', { n: numero }), t('training.stats.points', { n: treino.pontos.toLocaleString(idioma) })]
+      : [
+          t('training.stats.correct', {
+            correct: treino.acertos.toLocaleString(idioma),
+            answered: treino.respondidas.toLocaleString(idioma),
+          }),
+        ]
+
   if (jogando) return <TelaSimulador maoInicial={jogando} aoSair={() => setJogando(null)} />
 
   return (
-    <section className="ptd-inicio treino">
+    <section className={`ptd-inicio treino ${pergunta.tipo === 'descarte' || pergunta.tipo === 'descarteIishanten' ? 'treino-descarte' : ''}`}>
       <VoltarPorDeslize aoVoltar={aoSair} />
       <TituloTela
         titulo={t(`training.modes.${modo}.name`)}
@@ -65,33 +64,29 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           />
         }
       />
-      {/* Placar em blocos, com o número grande (pedido do usuário em 05/12/2026). O leitor de tela ouve a frase inteira. */}
-      <div className="treino-placar" role="status">
+      {/* Placar numa linha discreta (pedido do usuário em 17/12/2026). O leitor de tela ouve a frase inteira. */}
+      <p className="treino-placar" role="status">
         <span className="sr-only">
-          {modo === 'pontos'
-            ? `${t('training.stats.hand', { n: numero })}, ${t('training.stats.points', { n: treino.pontos })}`
-            : t('training.stats.correct', { correct: treino.acertos.toLocaleString(idioma), answered: treino.respondidas })}
+          {placar.join(', ')}
           {treino.sequencia > 0 && `, ${t('training.stats.streak', { n: treino.sequencia })}`}
         </span>
-        {modo === 'pontos' ? (
-          <>
-            <ItemPlacar icone="fa-hand" valor={numero.toLocaleString(idioma)} rotulo={t('training.stats.handLabel')} />
-            <ItemPlacar icone="fa-star" valor={treino.pontos.toLocaleString(idioma)} rotulo={t('training.stats.pointsLabel')} />
-            {treino.sequencia > 0 && (
-              <ItemPlacar icone="fa-fire" valor={treino.sequencia.toLocaleString(idioma)} rotulo={t('training.stats.streakLabel')} />
-            )}
-          </>
-        ) : (
-          <>
-            <ItemPlacar
-              icone="fa-circle-check"
-              valor={`${treino.acertos.toLocaleString(idioma)}/${treino.respondidas.toLocaleString(idioma)}`}
-              rotulo={t('training.stats.correctLabel')}
-            />
-            <ItemPlacar icone="fa-fire" valor={treino.sequencia.toLocaleString(idioma)} rotulo={t('training.stats.streakLabel')} />
-          </>
-        )}
-      </div>
+        <span aria-hidden="true">
+          {placar.map((parte, indice) => (
+            <span key={parte}>
+              {indice > 0 && <span className="treino-placar-separador">·</span>}
+              {parte}
+            </span>
+          ))}
+          {treino.sequencia > 0 && (
+            <>
+              <span className="treino-placar-separador">·</span>
+              <span className="treino-sequencia">
+                <i className="fas fa-fire" /> {treino.sequencia.toLocaleString(idioma)}
+              </span>
+            </>
+          )}
+        </span>
+      </p>
       <div className="treino-pergunta">
         <h2 ref={enunciadoRef} tabIndex={-1} className="treino-enunciado">
           {t(`training.modes.${modo}.question`)}

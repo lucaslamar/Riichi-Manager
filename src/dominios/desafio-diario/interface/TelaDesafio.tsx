@@ -192,7 +192,7 @@ export function TelaDesafio({ data, aoSair }: { data: string; aoSair: () => void
   const pergunta = perguntaDoDesafio(atual)
   const bloco = ehBatida(atual) ? 'batida' : 'resolucao'
   return (
-    <section className="ptd-inicio treino desafio">
+    <section className={`ptd-inicio treino desafio ${pergunta.tipo === 'descarte' ? 'treino-descarte' : ''}`}>
       {titulo}
       <p className="desafio-status" role="status">
         <span>

@@ -103,48 +103,17 @@
 
 /* ─── Sessão ──────────────────────────────────────────────────────────────── */
 
-/* Acertos e sequência, discretos, logo abaixo do cabeçalho. */
-/* Placar em blocos lado a lado: o ícone, o número grande e o rótulo embaixo. */
+/* Acertos e sequência numa linha discreta logo abaixo do cabeçalho ("3 de 5 certas · 🔥 2"). */
 .treino-placar {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 8px;
-  margin: 8px 0 4px;
-}
-
-.treino-placar-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 10px;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 14px;
-  padding: 10px 14px;
-  background: var(--superficie);
-}
-
-.treino-placar-item > i {
-  grid-row: 1 / 3;
-  color: var(--primario);
-  font-size: 1.25rem;
-}
-
-.treino-placar-item > strong {
-  color: var(--texto-principal);
-  font-size: 1.375rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 900;
-  line-height: 1.15;
-}
-
-.treino-placar-item > span {
-  overflow: hidden;
+  margin: 0;
   color: var(--texto-apoio);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.treino-placar-separador {
+  margin: 0 6px;
 }
 
 .treino-sequencia,
@@ -182,6 +151,48 @@
   .treino-mao {
     grid-template-columns: repeat(13, minmax(0, 1fr));
     max-width: calc(13 * 52px + 12 * 4px + 24px);
+  }
+}
+
+/*
+ * Descarte: 13 pedras e a comprada à parte, a 12px (4px de coluna vazia entre dois vãos de 4px),
+ * como no Simulador. Em pé, 7 + 7 com a comprada no fim da 2ª linha: a 7ª pedra da 1ª linha
+ * ocupa a coluna vazia e a seguinte, mas só na largura de uma pedra, colada à 6ª.
+ */
+.treino-mao-descarte {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) 4px minmax(0, 1fr);
+  max-width: calc(7 * 60px + 7 * 4px + 4px + 24px);
+}
+
+.treino-mao-descarte > :nth-child(7) {
+  grid-column: 7 / 9;
+  justify-self: start;
+  width: calc(100% - 8px);
+}
+
+.treino-mao-descarte > .treino-compra {
+  grid-column: 8;
+}
+
+/* Deitado, no iPad e no PC: as 14 numa linha, até 52px cada, e a tela do descarte mais larga. */
+@media (min-width: 640px) and (orientation: landscape), (min-width: 768px) {
+  .ptd-inicio.treino-descarte {
+    width: min(100%, 880px);
+  }
+
+  .treino-mao-descarte {
+    grid-template-columns: repeat(13, minmax(0, 1fr)) 4px minmax(0, 1fr);
+    max-width: calc(14 * 52px + 14 * 4px + 4px + 24px);
+  }
+
+  .treino-mao-descarte > :nth-child(7) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .treino-mao-descarte > .treino-compra {
+    grid-column: 15;
   }
 }
 
@@ -423,8 +434,23 @@
   font-size: 0.8125rem;
 }
 
-.treino-botao-analisar {
+/* Ações da correção (Analisar, Jogar, Desafiar): mesma largura, empilhadas, sem caixa alta. */
+.btn-contorno.treino-botao-analisar {
+  display: flex;
+  width: 100%;
   min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-width: 1px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* O aviso do link só ocupa espaço quando tem texto. */
+.treino-botao-analisar + .desafio-compartilhar-aviso {
+  min-height: 0;
   margin-top: 4px;
 }
 

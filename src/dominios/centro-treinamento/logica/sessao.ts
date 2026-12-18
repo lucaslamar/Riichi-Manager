@@ -56,14 +56,18 @@ export const LIMITE_MAOS_SALVAS = 500
 const CHANCE_DA_BASE = 0.5
 
 /** A pergunta de uma mão da base: a resposta sai do motor do analisador, nunca da base. */
-export function perguntaDaMao(modo: ModoComPerguntas, { mao }: MaoBase): PerguntaTreino {
+export function perguntaDaMao(
+  modo: ModoComPerguntas,
+  { mao }: MaoBase,
+  aleatorio: Aleatorio = Math.random,
+): PerguntaTreino {
   const contagem = contar(parseMao(mao))
   if (modo === 'esperas') {
     const esperas = pedrasQueCompletam(contagem, 0)
     const dificuldade = dificuldadeDasEsperas(esperas.length, contagem)
     return { tipo: 'esperas', dificuldade, mao, resposta: esperas.map(codigoPedra) }
   }
-  if (modo === 'descarte' || modo === 'descarteIishanten') return perguntaDeDescarte(modo, contagem)
+  if (modo === 'descarte' || modo === 'descarteIishanten') return perguntaDeDescarte(modo, contagem, aleatorio)
   if (modo === 'ukeire') {
     const { pedras, total } = ukeireDaMao(contagem)
     return { tipo: 'ukeire', dificuldade: dificuldadeDoUkeire(pedras.length), mao, resposta: pedras, total }
@@ -98,7 +102,10 @@ export function proximaPergunta(
 ): ProximaPergunta {
   const candidatas = conhecidas.filter((item) => !recentes.has(item.mao) && servePara(item, ajustes))
   if (candidatas.length > 0 && aleatorio() < CHANCE_DA_BASE) {
-    return { pergunta: perguntaDaMao(modo, candidatas[Math.floor(aleatorio() * candidatas.length)]), nova: null }
+    return {
+      pergunta: perguntaDaMao(modo, candidatas[Math.floor(aleatorio() * candidatas.length)], aleatorio),
+      nova: null,
+    }
   }
   let pergunta = GERADORES[modo](aleatorio, ajustes.pedras)
   for (let tentativa = 0; tentativa < 20 && recentes.has(pergunta.mao); tentativa++) {

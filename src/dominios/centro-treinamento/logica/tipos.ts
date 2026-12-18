@@ -48,7 +48,10 @@ export interface OpcaoTreinoDescarte {
 export interface PerguntaDescarte {
   tipo: 'descarte' | 'descarteIishanten'
   dificuldade: Dificuldade
+  /** As 14 pedras em ordem. É a chave da mão na base, nas salvas e no link. */
   mao: string
+  /** A pedra comprada, sorteada entre as 14: a tela mostra as outras 13 em ordem e ela à parte. */
+  compra: string
   /** As melhores (mais de uma quando empatam). */
   resposta: string[]
   aceitaveis: string[]

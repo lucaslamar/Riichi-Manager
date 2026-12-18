@@ -11,12 +11,15 @@ export function RespostaShanten({
   aoResponder,
   opcoes = OPCOES,
   rotulo,
+  rotuloAcessivel,
 }: {
   resposta: number | null
   certa: number
   aoResponder: (shanten: number) => void
   opcoes?: readonly number[]
   rotulo?: (shanten: number) => string
+  /** Nome lido pelo leitor de tela quando o rótulo visível é curto ("1" → "1-shanten"). */
+  rotuloAcessivel?: (shanten: number) => string
 }) {
   const { t } = useI18n()
   const respondida = resposta !== null
@@ -36,6 +39,7 @@ export function RespostaShanten({
           className={`treino-opcao ${estado(opcao)}`}
           disabled={respondida}
           aria-pressed={respondida ? opcao === resposta : undefined}
+          aria-label={rotuloAcessivel?.(opcao)}
           onClick={() => aoResponder(opcao)}
         >
           {rotulo ? rotulo(opcao) : rotuloShanten(t, opcao)}

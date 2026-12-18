@@ -418,7 +418,9 @@
     "tutorialHelp": "Aprenda a jogar do zero, página por página.",
     "quiz": "Quiz",
     "training": "Treino",
-    "soon": "Em breve"
+    "soon": "Em breve",
+    "pocketGuide": "Guia de bolso",
+    "pocketGuideHelp": "Regras e pontuação para consultar a qualquer hora."
   },
   "tileKeyboard": {
     "label": "Teclado de pedras",
@@ -537,7 +539,8 @@
       "options": "Respostas",
       "confirm": "Confirmar",
       "discardLabel": "Mão: toque na pedra para descartar",
-      "discardTile": "Descartar {{tile}}"
+      "discardTile": "Descartar {{tile}}",
+      "discardDrawnTile": "Descartar {{tile}}, a pedra comprada"
     },
     "feedback": {
       "yakuLegend": "✓ verde são os Yaku que você marcou certo, + são os que faltaram e ✗ vermelho os que a mão não tem.",
@@ -586,11 +589,7 @@
       "hand": "Mão {{n}}",
       "points": "{{n}} pontos",
       "correct": "{{correct}} de {{answered}} certas",
-      "streak": "{{n}} seguidas",
-      "correctLabel": "certas",
-      "streakLabel": "seguidas",
-      "handLabel": "mão",
-      "pointsLabel": "pontos"
+      "streak": "{{n}} seguidas"
     },
     "help": {
       "button": "O que treina {{name}}?"

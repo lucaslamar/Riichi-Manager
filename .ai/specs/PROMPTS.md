@@ -223,7 +223,7 @@ Lição antes de cada nível (resumo, pontos-chave, mão de exemplo, Começar o 
 Commit: "feat: licao antes do nivel, barra e opcoes a-d no quiz".
 ```
 
-## 29 · Melhor descarte: layout da mão e placar
+## ✅ 29 · Melhor descarte: layout da mão e placar
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-layout. User request 17/12/2026 (screenshots of Aprender > Melhor descarte).
 Scope: the discard question screen used by Melhor descarte, Descarte iishanten and the discard puzzles of Desafio do dia (RespostaDescarte / MaoTreino / SessaoTreino). Do not touch other Treino modes except the shared scoreboard.
@@ -259,7 +259,7 @@ Update BUSINESS (XP rule) and DESIGN.
 Commit: "feat: adiciona dica no treino de descarte". Minor version.
 ```
 
-## 32 · Guia de bolso no Aprender
+## ✅ 32 · Guia de bolso no Aprender
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/guia-no-aprender.
 In the PaginaAprender hub add a "Guia de bolso" card (same ptd-card-inicio size), right after Tutorial and Quiz, open-book or hat icon (the same one of BotaoYakus).
