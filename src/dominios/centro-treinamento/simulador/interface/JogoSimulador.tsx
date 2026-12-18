@@ -97,6 +97,10 @@ export function JogoSimulador({
   const [respostasTurno, setRespostasTurno] = useState<Record<number, ShantenRespondido>>({})
   const responderShanten = useResponderShanten(semente, oficial)
   const rotuloShanten = useRotuloShanten()
+  // Pergunta do turno numa linha: Tenpai, 1, 2, 3, 4 e 5+ (o leitor de tela ouve o nome inteiro).
+  const ultimaOpcao = OPCOES_SHANTEN[OPCOES_SHANTEN.length - 1]
+  const rotuloCurto = (shanten: number) =>
+    shanten === 0 ? rotuloShanten(0) : shanten === ultimaOpcao ? `${numero(shanten)}+` : numero(shanten)
 
   const mao14 = maoCompleta(estado)
   const melhores = useMemo(
@@ -215,18 +219,6 @@ export function JogoSimulador({
     <>
       {status}
       {contexto}
-      {perguntarAgora && (
-        <div className="sim-pergunta-turno">
-          <p className="treino-enunciado">{t('training.simulator.shanten.turnQuestion')}</p>
-          <RespostaShanten
-            resposta={null}
-            certa={-1}
-            aoResponder={responderTurno}
-            opcoes={OPCOES_SHANTEN}
-            rotulo={rotuloShanten}
-          />
-        </div>
-      )}
       {opcoes.perguntarTurno && respostaDoTurno && !estado.fim && (
         <p
           className={`sim-resposta-turno ${respostaDoTurno.acertou ? 'certa' : 'errada'}`}
@@ -277,6 +269,20 @@ export function JogoSimulador({
           aoRever={rever}
           aoJogarDeNovo={aoJogarDeNovo}
         />
+      ) : perguntarAgora ? (
+        // A pergunta do turno fica embaixo da mão, no lugar do Descartar, com as
+        // 6 opções numa linha (pedido do usuário em 18/12/2026).
+        <div className="sim-pergunta-turno">
+          <p className="treino-enunciado">{t('training.simulator.shanten.turnQuestion')}</p>
+          <RespostaShanten
+            resposta={null}
+            certa={-1}
+            aoResponder={responderTurno}
+            opcoes={OPCOES_SHANTEN}
+            rotulo={rotuloCurto}
+            rotuloAcessivel={rotuloShanten}
+          />
+        </div>
       ) : (
         <button
           type="button"

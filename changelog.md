@@ -10,6 +10,7 @@
 
 - **Perfil no modo claro**: os ícones de Editar, Exportar, Importar e do Desafio do dia ficam numa pastilha suave da cor do tema, e os botões ganharam fundo e borda visíveis. O modo escuro não mudou.
 - **Fotos de pedra no Perfil**: seguem a cor das pedras do app, como na Calculadora. No modo claro, com as pedras pretas, os números não somem mais no fundo escuro, e o Haku ganhou uma moldura para não parecer foto que não carregou.
+- **Simulador, pergunta de shanten a cada turno**: fica embaixo da mão, no lugar do botão Descartar, com as 6 opções numa linha só (Tenpai, 1, 2, 3, 4 e 5+). A mão não desce mais para o fim da tela a cada turno.
 - **Fotos de Tarô**: a bola inteira fica na cor da carta, com dois aros dourados, como as do Zodíaco chinês, em vez do fundo roxo quase preto. Vale nos dois modos.
 
 ## 8.17.0 - 2026-12-18
