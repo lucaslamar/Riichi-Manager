@@ -418,7 +418,9 @@
     "tutorialHelp": "Learn to play from scratch, page by page.",
     "quiz": "Quiz",
     "training": "Training",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "pocketGuide": "Pocket guide",
+    "pocketGuideHelp": "Rules and scoring to look up anytime."
   },
   "tileKeyboard": {
     "label": "Tile keyboard",

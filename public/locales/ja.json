@@ -417,7 +417,9 @@
     "tutorialHelp": "ゼロから一ページずつ遊び方を学べます。",
     "quiz": "クイズ",
     "training": "トレーニング",
-    "soon": "近日公開"
+    "soon": "近日公開",
+    "pocketGuide": "ポケットガイド",
+    "pocketGuideHelp": "ルールと点数をいつでも確認できます。"
   },
   "tileKeyboard": {
     "label": "牌のキーボード",

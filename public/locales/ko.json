@@ -417,7 +417,9 @@
     "tutorialHelp": "처음부터 한 페이지씩 플레이 방법을 배워요.",
     "quiz": "퀴즈",
     "training": "훈련",
-    "soon": "곧 제공"
+    "soon": "곧 제공",
+    "pocketGuide": "포켓 가이드",
+    "pocketGuideHelp": "규칙과 점수를 언제든지 확인하세요."
   },
   "tileKeyboard": {
     "label": "패 키보드",
