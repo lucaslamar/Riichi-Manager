@@ -4917,6 +4917,9 @@
   },
   "bets": {
     "title": "赌注",
+    "noticeTitle": "仅限 18 岁以上",
+    "noticeBody": "本应用不收取也不支付任何款项，只计算玩家之间约定的金额。请遵守所在地的法律。如果你容易沉迷赌博，我们不建议开启。",
+    "noticeEstimate": "开局前可在下方查看可能要付多少。",
     "estimateTitle": "可能要付多少",
     "estimateFourth": "负分结束的第四名支付",
     "estimateDouble": "放铳双倍役满(64,000 荣和)支付",

@@ -470,6 +470,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 
 ## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.19.0)
 
+- Jogo responsável (pedido do usuário em 18/12/2026): ao ligar a aposta aparece um aviso de que é só para maiores de 18 anos, que o app não recebe nem paga dinheiro (só calcula o combinado entre os jogadores), para conferir as leis do país e que, para quem tem tendência a apostar, não recomendamos ligar. O app nunca movimenta dinheiro, não cobra nada e a aposta começa desligada. Os textos falam em acerto de contas entre jogadores, sem chamar para apostar.
 - Estimativa antes de jogar (pedido do usuário em 18/12/2026), com as regras e a taxa da mesa e o mesmo arredondamento para cima do acerto: quanto paga o 4º que termina negativado (0 pontos, onde o tobi começa), quanto paga quem toma um double yakuman (ron de filho, 64.000) e termina em 4º com o resto, e quanto recebe o 1º que termina com 40.000 a mais que o inicial. Na uma flutuante, usa a menor de cada coluna. Sanma e partida já jogada não mostram estimativa.
 
 - Aposta é opcional e por partida. Começa desligada em toda Nova partida. Desligada, nada muda em tela, pontuação, ranking, histórico ou exportação.

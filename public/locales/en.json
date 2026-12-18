@@ -4963,6 +4963,9 @@
   },
   "bets": {
     "title": "Betting",
+    "noticeTitle": "Adults 18+ only",
+    "noticeBody": "The app never receives or pays money. It only calculates the amounts agreed between players. Check the laws where you live. If you are prone to gambling, we don’t recommend turning this on.",
+    "noticeEstimate": "See below how much it could cost before you play.",
     "estimateTitle": "What it could cost",
     "estimateFourth": "4th who ends below zero pays",
     "estimateDouble": "Dealing into a double yakuman (64,000 ron) pays",

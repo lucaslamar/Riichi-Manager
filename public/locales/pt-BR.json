@@ -4963,6 +4963,9 @@
   },
   "bets": {
     "title": "Apostas",
+    "noticeTitle": "Só para maiores de 18 anos",
+    "noticeBody": "O app não recebe nem paga dinheiro: só calcula os valores combinados entre os jogadores. Confira as leis do seu país. Se você tem tendência a apostar, não recomendamos ligar.",
+    "noticeEstimate": "Veja abaixo quanto pode sair do bolso antes de jogar.",
     "estimateTitle": "Quanto pode sair do bolso",
     "estimateFourth": "4º que termina negativado paga",
     "estimateDouble": "Quem toma double yakuman (ron de 64.000) paga",

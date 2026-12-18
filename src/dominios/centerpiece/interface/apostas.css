@@ -17,6 +17,24 @@
   font-size: 0.875rem;
 }
 
+.apc-aviso {
+  border: 1px solid var(--texto-erro);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--texto-principal);
+  background: var(--superficie);
+  font-size: 0.875rem;
+}
+
+.apc-aviso strong {
+  display: block;
+  color: var(--texto-erro);
+}
+
+.apc-aviso p {
+  margin: 4px 0 0;
+}
+
 .apc-estimativa {
   border: 1px solid var(--linha-divisoria);
   border-radius: 10px;

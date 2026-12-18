@@ -66,6 +66,14 @@ export default function CamposApostas({
 
       {apostas.ativa && (
         <>
+          {/* Jogo responsável: aparece assim que liga, antes da taxa. */}
+          <div className="apc-aviso" role="note">
+            <strong>
+              <i className="fas fa-circle-exclamation" aria-hidden="true" /> {t('bets.noticeTitle')}
+            </strong>
+            <p>{t('bets.noticeBody')}</p>
+            {base && <p>{t('bets.noticeEstimate')}</p>}
+          </div>
           <div className="apc-taxa">
             <label className="cfg-campo">
               <span className="cfg-campo-rotulo">{t('bets.every')}</span>
