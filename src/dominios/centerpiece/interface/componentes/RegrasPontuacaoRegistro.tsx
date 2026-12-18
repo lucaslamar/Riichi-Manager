@@ -182,7 +182,7 @@ function FolhaRegras({
 
   return (
     <Modal
-      titulo={t('match.manual.rulesTitle')}
+      titulo={t('match.manual.sheetTitle')}
       aoFechar={aoFechar}
       rotuloFechar={t('actions.close')}
       tamanho="media"
@@ -208,6 +208,9 @@ function FolhaRegras({
       }
     >
       <div className="reg-folha-corpo" {...propsToque}>
+        {opcoes.apostas && (
+          <CamposApostas apostas={opcoes.apostas} aoMudar={(apostas) => setOpcoes({ ...opcoes, apostas })} />
+        )}
         <div className="cfg-campo">
           <span className="cfg-campo-rotulo">{t('tableConfig.gameType')}</span>
           <BotoesOpcao<OpcoesPartidaRegistro['tipoPartida']>
@@ -301,9 +304,6 @@ function FolhaRegras({
         />
         <CampoTobi tobi={rascunho.tobi} aoMudar={(tobi) => mudar({ tobi })} />
         <CamposSaida regra={opcoes.saida} aoMudar={(saida) => setOpcoes({ ...opcoes, saida })} />
-        {opcoes.apostas && (
-          <CamposApostas apostas={opcoes.apostas} aoMudar={(apostas) => setOpcoes({ ...opcoes, apostas })} />
-        )}
       </div>
     </Modal>
   )

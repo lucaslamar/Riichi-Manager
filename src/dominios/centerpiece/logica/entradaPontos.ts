@@ -25,6 +25,17 @@ export function lerPontos(texto: string): number | null {
   return /^-?\d+$/.test(limpo) ? Number(limpo) : null
 }
 
+/**
+ * Três lugares com pontos e um vazio: o vazio recebe o que falta para a mesa fechar.
+ * A pessoa revisa (palitos que ficaram na mesa, por exemplo). Fora disso, null.
+ */
+export function completarQuarto(pontos: readonly string[], totalMesa: number): string[] | null {
+  const vazios = pontos.filter((texto) => lerPontos(texto) === null)
+  if (pontos.length !== 4 || vazios.length !== 1) return null
+  const soma = pontos.reduce((total, texto) => total + (lerPontos(texto) ?? 0), 0)
+  return pontos.map((texto) => (lerPontos(texto) === null ? String(totalMesa - soma) : texto))
+}
+
 /** Ao sair do campo: "-" sozinho volta a vazio, e o resto fica como número limpo. */
 export function fecharPontos(texto: string): string {
   const valor = lerPontos(texto)

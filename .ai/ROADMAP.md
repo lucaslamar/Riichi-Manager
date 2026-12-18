@@ -10,6 +10,7 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 ## Aguardando decisão
 
 - **Apostas, próximos passos (pedido do usuário em 18/12/2026):** o acerto de contas entrou na 8.19.0. Faltam dois prompts, nesta ordem: (2) limite de yakuman por mão (1x, 2x ou sem limite, padrão sem limite, só nas partidas, com aviso no resultado quando cortou a mão) e (3) filtro do Ranking por partidas com e sem aposta, o cartão "Com aposta × Sem aposta" do jogador, o saldo em apostas por moeda e o selo de moeda no Histórico.
+  - Pedidos do usuário em 18/12/2026 para o passo (3): filtro de apostas também no funil do Histórico (Com aposta · Sem aposta). No cartão de cada jogador do Ranking, quanto apostou e o saldo de ganhos e perdas. No filtro "Com aposta" do Ranking, saber quem é o 1º colocado só nas partidas apostadas. Na tela do jogador, ganhos e perdas em dinheiro somando as apostas e a premiação de torneio (que já tem valor e moeda guardados). Antes de fazer: confirmar com o usuário o que é "quanto apostou" (total que pagou, ou número de partidas apostadas) e se a inscrição do torneio entra como perda.
 
 - **Três jogadores no Treino de Pontos (decisão do usuário em 03/12/2026):** o Calcular pontos é só de 4 jogadores por enquanto. Sanma muda o pagamento do tsumo e tira o 2 a 8 de man.
 
