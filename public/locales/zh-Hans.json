@@ -4913,5 +4913,34 @@
       "help": "链接可能在复制时被截断了。请让好友再发一次。",
       "back": "前往学习"
     }
+  },
+  "bets": {
+    "title": "赌注",
+    "enableHelp": "结束时显示谁付给谁。不改变分数和排名。",
+    "every": "每(点)",
+    "worth": "金额",
+    "currency": "货币",
+    "presets": "快捷金额",
+    "invalid": "请输入大于零的数值。",
+    "summary": "每 {{points}} 点 {{value}}",
+    "settlement": "结算",
+    "whoPaysWhom": "谁付给谁",
+    "pays": "{{payer}} 付 {{amount}} → {{receiver}}",
+    "noTransfers": "无人需要付款。",
+    "share": "分享结算",
+    "howTitle": "计算方式",
+    "howRate": "赌注:{{rate}}。",
+    "howBase": "基础是含马点和返点的最终分数,与排名使用的相同。",
+    "howRound": "除第一名外,每位玩家都向上取整到 {{points}} 点的下一个倍数,就像符向上取整到十位。负数也向上取整:−12,100 变为 −12,000。",
+    "howFirst": "取整打破了零和,所以第一名({{name}})承担差额:{{before}} 变为 {{after}}。",
+    "howRanking": "赌注不会改变对局分数或排名。",
+    "colPlayer": "玩家",
+    "colFinal": "最终",
+    "colRounded": "取整后",
+    "colMoney": "金额",
+    "add": "添加赌注",
+    "edit": "编辑赌注",
+    "save": "保存",
+    "scoresKept": "对局分数不变。"
   }
 }

@@ -5,6 +5,7 @@ import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import { garantirJogadoresPorNomes } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import { criarPartida, type Partida } from '../../logica/partida'
 import type { ConfigMesa } from '../../logica/configMesa'
+import type { ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import { guardarNomeNasPartidas } from '../../logica/ranking'
 import {
   carregarPartidas,
@@ -52,8 +53,10 @@ export const acoesPartidas = {
     nomes?: readonly string[],
     /** Sanma: 3 jogadores (o 4º id fica vazio). */
     sanma?: { regras: RegrasSanma },
+    apostas?: ConfigApostas,
   ) {
-    const partida = criarPartida(gerarId(), config, jogadorIds, new Date().toISOString(), nomes, sanma)
+    const criada = criarPartida(gerarId(), config, jogadorIds, new Date().toISOString(), nomes, sanma)
+    const partida = apostas ? { ...criada, apostas } : criada
     definirPartidas([...lerPartidas(), partida])
     return partida.id
   },

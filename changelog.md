@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.19.0 - 2026-12-18
+
+### Adicionado
+
+- **Apostas e acerto de contas**: a Nova partida ganhou a aba Apostas nas regras da mesa, desligada por padrão. Com ela ligada, a mesa diz quanto vale cada tanto de pontos (por exemplo R$ 0,25 a cada 1.000) e, no fim, o card "Acerto de contas" mostra o saldo de cada um e quem paga quem, com o menor número de transferências. A conta usa a pontuação final com uma e oka, arredonda para cima como o fu e deixa a diferença com o 1º. O ⓘ explica a conta com os números da partida, e o botão de compartilhar manda o texto pronto para o WhatsApp.
+- **Aposta numa partida já jogada**: no detalhe do Histórico, "Adicionar aposta" liga ou muda a aposta sem mexer nos pontos. Partidas com aposta contam no ranking como qualquer outra.
+
 ## 8.18.0 - 2026-12-18
 
 ### Adicionado

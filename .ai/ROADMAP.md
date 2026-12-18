@@ -9,6 +9,8 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 
 ## Aguardando decisão
 
+- **Apostas, próximos passos (pedido do usuário em 18/12/2026):** o acerto de contas entrou na 8.19.0. Faltam dois prompts, nesta ordem: (2) limite de yakuman por mão (1x, 2x ou sem limite, padrão sem limite, só nas partidas, com aviso no resultado quando cortou a mão) e (3) filtro do Ranking por partidas com e sem aposta, o cartão "Com aposta × Sem aposta" do jogador, o saldo em apostas por moeda e o selo de moeda no Histórico.
+
 - **Três jogadores no Treino de Pontos (decisão do usuário em 03/12/2026):** o Calcular pontos é só de 4 jogadores por enquanto. Sanma muda o pagamento do tsumo e tira o 2 a 8 de man.
 
 - **Quiz em outros idiomas e no MCR (passo 08, 08/12/2026):** o banco do Quiz só existe em pt-BR, e os outros idiomas usam o mesmo arquivo. As perguntas do Tutorial continuam no conteúdo do livro nos 7 idiomas (Riichi e MCR), sem aparecer, como base de um `quiz-riichi.json` traduzido e de um banco do MCR. No modo Chinês o cartão Quiz fica "Em breve" (decisão do usuário em 08/12/2026).

@@ -4959,5 +4959,34 @@
       "help": "The link may have been cut when copied. Ask your friend to send it again.",
       "back": "Go to Learn"
     }
+  },
+  "bets": {
+    "title": "Betting",
+    "enableHelp": "At the end, shows who pays whom. Scores and ranking stay the same.",
+    "every": "Every (points)",
+    "worth": "Worth",
+    "currency": "Currency",
+    "presets": "Quick values",
+    "invalid": "Use values greater than zero.",
+    "summary": "{{value}} every {{points}} points",
+    "settlement": "Settlement",
+    "whoPaysWhom": "Who pays whom",
+    "pays": "{{payer}} pays {{amount}} → {{receiver}}",
+    "noTransfers": "Nobody needs to pay anyone.",
+    "share": "Share settlement",
+    "howTitle": "How it was calculated",
+    "howRate": "Rate: {{rate}}.",
+    "howBase": "The base is the final score with uma and oka, the same one the ranking uses.",
+    "howRound": "Every player except 1st rounds up to the next multiple of {{points}} points, just like fu rounds up to the next 10. Negatives round up too: −12,100 becomes −12,000.",
+    "howFirst": "Rounding breaks the zero sum, so 1st place ({{name}}) takes the difference: {{before}} becomes {{after}}.",
+    "howRanking": "Betting does not change the match scores or the ranking.",
+    "colPlayer": "Player",
+    "colFinal": "Final",
+    "colRounded": "Rounded",
+    "colMoney": "Amount",
+    "add": "Add betting",
+    "edit": "Edit betting",
+    "save": "Save",
+    "scoresKept": "The match scores do not change."
   }
 }

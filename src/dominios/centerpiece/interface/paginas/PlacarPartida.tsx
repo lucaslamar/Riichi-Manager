@@ -40,6 +40,8 @@ import MesaQuadrada from '../componentes/MesaQuadrada'
 import PlacaJogador from '../componentes/PlacaJogador'
 import JogarDados from '../componentes/JogarDados'
 import ListaResultado from '../componentes/ListaResultado'
+import CardAcertoContas from '../componentes/CardAcertoContas'
+import { apostasLigadas } from '@/dominios/apostas/logica/apostas'
 import ModalBatida from '../componentes/ModalBatida'
 import ModalRio from '../componentes/ModalRio'
 import RecursosDaMesa from '../componentes/RecursosDaMesa'
@@ -738,12 +740,14 @@ function ResultadoFinalTela({
   aoCorrigir: () => void
 }) {
   const { t } = useI18n()
+  const resultado = calcularResultado(partida)
 
   return (
+    <>
     <section className="card ptd-resultado">
       <h2>{t('match.result.title')}</h2>
       <p className="ptd-apoio">{t(`match.result.reason.${partida.fim}`)}</p>
-      <ListaResultado linhas={calcularResultado(partida)} nomeDe={nomeDe} />
+      <ListaResultado linhas={resultado} nomeDe={nomeDe} />
       <div className="ptd-acoes-folha">
         <button type="button" className="btn-contorno" onClick={aoCorrigir}>
           {t('match.result.correct')}
@@ -753,5 +757,9 @@ function ResultadoFinalTela({
         </button>
       </div>
     </section>
+    {apostasLigadas(partida.apostas) && (
+      <CardAcertoContas linhas={resultado} apostas={partida.apostas} nomeDe={nomeDe} />
+    )}
+    </>
   )
 }

@@ -467,3 +467,16 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Rótulo 门清限定 (spec quiz.md Goal 6): não existe no app. O selo do Riichi é "só fechada" em pt-BR, e em chinês simplificado o livro usa 仅门清, que está certo. O teste do Quiz falha se 门清限定 aparecer nos textos.
 - Perfil: no modo Riichi, o Resumo mostra a taxa de acerto no Quiz (todas as respostas), os níveis passados e as estrelas, sobre o total do banco. O progresso do Quiz vai no arquivo de progresso, e importar troca o deste aparelho pelo do arquivo (arquivo sem Quiz deixa o daqui).
 - Os textos do banco seguem a convenção do app: nomes de Yaku e patamares com maiúscula (Tan'yao, Mangan), e ron, tsumo, dora, pon, chi, kan e yaku em minúscula no meio da frase. Token sem pedra (como `[10s]` ou `[1]` sem naipe) virou texto.
+
+## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.19.0)
+
+- Aposta é opcional e por partida. Começa desligada em toda Nova partida. Desligada, nada muda em tela, pontuação, ranking, histórico ou exportação.
+- A taxa é "a cada N pontos vale V": N (padrão 1.000) e V maiores que zero, sem negativo. Atalhos de V: 0,10 · 0,25 · 0,50 · 1,00 na moeda escolhida. A moeda padrão vem do idioma (pt-BR = BRL, en = USD, es e lt = EUR, ja = JPY, zh-Hans = CNY, ko = KRW) e o código ISO fica salvo com a partida.
+- A base do dinheiro é a pontuação final, com uma e oka (o `final` do `ResultadoFinal`, o mesmo do ranking). Nunca pontos brutos menos os iniciais.
+- Arredondamento "como o fu": cada jogador, menos o 1º, arredonda para cima (rumo a +∞) até o próximo múltiplo de N. +8.200 vira +9.000, −12.100 vira −12.000 e múltiplo exato fica igual. Isso quebra a soma zero, então o 1º fica com a diferença: o valor dele é a soma dos outros com o sinal trocado (convenção dos salões japoneses). Empate em 1º segue a ordem do resultado da partida (prioridade da cadeira).
+- Dinheiro = (arredondado ÷ N) × V, sempre em inteiros da menor unidade da moeda. A soma dá exatamente zero.
+- Quem paga quem: o maior devedor paga ao maior credor até zerar todo mundo, no máximo 3 transferências com 4 jogadores (2 no Sanma).
+- Partida finalizada (Histórico): dá para ligar, mudar ou desligar a aposta depois. Isso nunca muda os pontos nem o resultado gravado.
+- Partida com aposta conta no ranking, no histórico e nas estatísticas igual a qualquer outra. A aposta só acrescenta o acerto por cima.
+- Partida sem o campo (todas as antigas e arquivos de exportação antigos) carrega sem aposta. Campo com valor que não dá para ler também vira sem aposta.
+- Ideias que vêm depois, em prompts próprios: limite de yakuman por mão e filtro do ranking por partidas com aposta (ver ROADMAP).

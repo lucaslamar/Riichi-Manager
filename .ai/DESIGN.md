@@ -280,3 +280,12 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - Revisar erros: o primeiro cartão da lista, no formato dos níveis, com o ícone de repetir e quantas perguntas há para revisar. Sem erros, fica apagado com "As perguntas que você errar aparecem aqui". No fim, se acertou todas, o resultado não mostra o Fazer de novo.
 - Ver no Guia: link com ícone de livro, na cor de destaque, embaixo da explicação na folha da correção (44px de altura). Abre o bloco do Guia de bolso numa modal pequena por cima da folha, com o item destacado e já à vista, como os termos destacados do app.
 - Resultado: as estrelas grandes no centro (o leitor de tela ouve "2 de 3 estrelas"), se passou (em verde, com ícone) ou quanto falta, e o XP do fim.
+
+## Apostas (8.19.0)
+
+- Na Nova partida, a aposta é a última aba da folha de regras da mesa ("Apostas"), para não mexer no grid da tela, travado no iPad. Ligada, o resumo das regras ganha uma linha "Apostas · R$ 0,25 a cada 1.000 pontos". Desligada, a tela fica igual à de antes. O Torneio não tem a aba.
+- A aba tem o Sim/Não com a explicação, e só com Sim aparecem "A cada (pontos)", "Vale" e "Moeda" numa linha, os atalhos de valor e o resumo da taxa. Valor vazio, zero ou negativo mostra "Use valores maiores que zero." em vermelho e desliga o Feito.
+- Card "Acerto de contas", logo abaixo do resultado final (na tela do fim da partida e no detalhe do Histórico): título com a taxa embaixo, ⓘ e compartilhar (44px) à direita. Primeiro o saldo de cada jogador, nome em negrito e valor em verde (positivo) ou vermelho (negativo), depois "Quem paga quem" com "Fulano → Ciclano" e o valor. O leitor de tela ouve "Fulano paga R$ 3,50 → Ciclano".
+- O ⓘ abre a folha "Como foi calculado" com os números desta partida: a taxa, a base (uma e oka), a regra do arredondamento, a tabela Final · Arredondado · Valor de cada jogador e a frase do 1º com a diferença (antes e depois).
+- Compartilhar manda o texto puro (título com a taxa e uma linha por transferência). No PC copia e avisa.
+- No detalhe do Histórico, o botão "Adicionar aposta" (ou "Editar aposta") fica embaixo do resultado e abre a folha Apostas, com o aviso "Os pontos da partida não mudam." no topo.

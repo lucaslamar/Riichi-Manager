@@ -10,6 +10,7 @@ import CampoBusca from '@/compartilhado/interface/componentes/busca/CampoBusca'
 import AbasModal from '@/compartilhado/interface/componentes/modal/AbasModal'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { normalizarTexto } from '@/dominios/jogadores/logica/jogadores'
+import { apostasValidas, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import {
   calcularOka,
   IDS_PRESET,
@@ -22,6 +23,7 @@ import { umaValida, valoresDaUma } from '../../logica/uma'
 import { useConfigMesa } from '../hooks/useConfigMesa'
 import BotoesOpcao from './BotoesOpcao'
 import CampoTobi from './CampoTobi'
+import CamposApostas from './CamposApostas'
 import CampoUma from './CampoUma'
 import EscolhaOka from './EscolhaOka'
 import '../config-mesa.css'
@@ -67,8 +69,11 @@ function Buscavel({ termos, className, children }: { termos: string; className?:
 
 interface PropsConfigMesaSheet {
   inicial: ConfigMesa
-  aoConcluir: (config: ConfigMesa) => void
+  /** `apostas` só volta quando a folha foi aberta com elas (Nova partida). */
+  aoConcluir: (config: ConfigMesa, apostas?: ConfigApostas) => void
   aoFechar: () => void
+  /** Com valor, a folha ganha a aba Apostas no fim. O Torneio não passa. */
+  apostas?: ConfigApostas
   titulo?: string
   abasExtras?: readonly AbaExtra[]
   /** Rodapé Cancelar e Salvar, no lugar de Reiniciar e Concluir. */
@@ -117,6 +122,7 @@ export default function ConfigMesaSheet({
   abasFim = [],
   variante,
   aoMudarVariante,
+  apostas: apostasIniciais,
 }: PropsConfigMesaSheet) {
   const { t } = useI18n()
   const { config, alterar, escolherPreset, reiniciar } = useConfigMesa(inicial)
@@ -139,10 +145,14 @@ export default function ConfigMesaSheet({
   const [texto, setTexto] = useState('')
   const busca = normalizarTexto(texto)
   const [aba, setAba] = useState<IdSecao>(abasExtras[0]?.id ?? 'pontuacao')
+  const [apostas, setApostas] = useState(apostasIniciais)
+  const apostasOk = !apostas?.ativa || apostasValidas(apostas)
+  const mostrarApostas = !!apostas && (busca ? bate(busca, t('bets.title'), t('bets.enableHelp')) : aba === 'apostas')
   const mostrar = (id: IdSecaoMesa) => secoes.includes(id) && (!!busca || aba === id)
   const abas = [
     ...abasExtras.map(({ id, rotulo }) => ({ chave: id, rotulo })),
     ...SECOES.filter(({ id }) => secoes.includes(id)).map(({ id, chave }) => ({ chave: id as IdSecao, rotulo: t(chave) })),
+    ...(apostas ? [{ chave: 'apostas', rotulo: t('bets.title') }] : []),
     ...abasFim.map(({ id, rotulo }) => ({ chave: id, rotulo })),
   ]
   const naAbaFim = !busca && abasFim.some((extra) => extra.id === aba)
@@ -162,8 +172,8 @@ export default function ConfigMesaSheet({
           <button
             type="button"
             className="btn-primario"
-            disabled={!umaValida(config.uma) || !podeConcluir}
-            onClick={() => aoConcluir(config)}
+            disabled={!umaValida(config.uma) || !podeConcluir || !apostasOk}
+            onClick={() => aoConcluir(config, apostas)}
           >
             {t(rodapeSalvar ? 'tournament.settings.save' : 'tableConfig.done')}
           </button>
@@ -206,7 +216,7 @@ export default function ConfigMesaSheet({
         ) : null,
       )}
 
-      {!busca && !abasExtras.some((extra) => extra.id === aba) && !naAbaFim && (
+      {!busca && !abasExtras.some((extra) => extra.id === aba) && !naAbaFim && aba !== 'apostas' && (
         <div className="cfg-conjunto-regras">
           <span className="cfg-campo-rotulo">{t('tableConfig.preset')}</span>
           {/* Personalizado não é botão: nenhum fica marcado quando os valores são outros. */}
@@ -551,6 +561,13 @@ export default function ConfigMesaSheet({
         aoMudar={(checarFuriten) => alterar({ checarFuriten })}
       />
       </section>
+      )}
+
+      {apostas && mostrarApostas && (
+        <section className="cfg-secao" data-secao="apostas">
+          <h3 className="cfg-grupo">{t('bets.title')}</h3>
+          <CamposApostas apostas={apostas} aoMudar={setApostas} />
+        </section>
       )}
 
       <p className="cfg-sem-resultado" role="status">

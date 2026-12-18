@@ -15,6 +15,12 @@ import { usePartidas } from '../hooks/usePartidas'
 import { useConfigSanma } from '@/compartilhado/configuracoes/useConfigSanma'
 import { useVarianteModulo } from '@/compartilhado/configuracoes/useVarianteModulo'
 import { jogadoresDaVariante, type Variante } from '@/compartilhado/mahjong/variante'
+import {
+  apostasLigadas,
+  apostasPadrao,
+  formatarDinheiro,
+  type ConfigApostas,
+} from '@/dominios/apostas/logica/apostas'
 
 /** Setup: tipo de partida, assentos 2×2, resumo das regras e "Iniciar mesa". */
 export default function SetupPartida({
@@ -24,13 +30,15 @@ export default function SetupPartida({
   aoVoltar: () => void
   aoIniciar: (id: string) => void
 }) {
-  const { t, numero } = useI18n()
+  const { t, numero, idioma } = useI18n()
   const { jogadores } = useJogadores()
   const { criar } = usePartidas()
   const [config, setConfig] = useState<ConfigMesa>(() => carregarUltimaConfig(armazenamentoLocal))
   const [assentos, setAssentos] = useState<(string | null)[]>([null, null, null, null])
   const [escolhendo, setEscolhendo] = useState<Cadeira | null>(null)
   const [regrasAbertas, setRegrasAbertas] = useState(false)
+  // Aposta começa desligada em toda partida nova.
+  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao(idioma))
   const { regrasSanma } = useConfigSanma()
   const [variante, setVariante] = useVarianteModulo('partida')
   const sanma = variante === 'sanma'
@@ -63,6 +71,7 @@ export default function SetupPartida({
         ids,
         ids.map((id) => nomeDe(id) ?? ''),
         sanma ? { regras: regrasSanma } : undefined,
+        apostasLigadas(apostas) ? apostas : undefined,
       ),
     )
   }
@@ -138,6 +147,11 @@ export default function SetupPartida({
             })}
           </span>
           <ResumoRegrasCalculo regras={config.regrasCalculo} className="ptd-apoio" />
+          {apostasLigadas(apostas) && (
+            <span className="ptd-apoio">
+              {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, apostas.moeda, idioma), points: numero(apostas.pontosPorUnidade) })}`}
+            </span>
+          )}
         </span>
         <i className="fas fa-wrench" aria-hidden="true" />
         <span className="sr-only">{t('tableConfig.title')}</span>
@@ -185,8 +199,10 @@ export default function SetupPartida({
           variante={variante}
           aoMudarVariante={trocarVariante}
           aoFechar={() => setRegrasAbertas(false)}
-          aoConcluir={(nova) => {
+          apostas={apostas}
+          aoConcluir={(nova, novasApostas) => {
             setConfig(nova)
+            if (novasApostas) setApostas(novasApostas)
             setRegrasAbertas(false)
           }}
         />

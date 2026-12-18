@@ -21,6 +21,9 @@ import {
 } from '../../logica/filtrosAndamento'
 import CardMesa from '../componentes/CardMesa'
 import ListaResultado from '../componentes/ListaResultado'
+import CardAcertoContas from '../componentes/CardAcertoContas'
+import FolhaApostas from '../componentes/FolhaApostas'
+import { apostasLigadas, apostasPadrao } from '@/dominios/apostas/logica/apostas'
 import { ListaMaos, ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
 import ModalHistoricoAcoes from '../componentes/ModalHistoricoAcoes'
@@ -45,12 +48,13 @@ export default function PaginaHistorico({
   aoRegistrarPartida: () => void
 }) {
   const { t, idioma, numero } = useI18n()
-  const { partidas, descartar } = usePartidas()
+  const { partidas, descartar, atualizar } = usePartidas()
   const { jogadores } = useJogadores()
   const { aviso, mostrar } = useAviso()
   const [abertaId, setAbertaId] = useState<string | null>(null)
   const [paraExcluir, setParaExcluir] = useState<string | null>(null)
   const [acoesAbertas, setAcoesAbertas] = useState(false)
+  const [apostasAbertas, setApostasAbertas] = useState(false)
   const [tipo, setTipo] = useState<FiltroTipoMesa>('todas')
   const [busca, setBusca] = useState('')
   const [filtrosLista, setFiltrosLista] = useState<FiltrosLista>(FILTROS_LISTA_PADRAO)
@@ -132,6 +136,13 @@ export default function PaginaHistorico({
       <section className="ptd-inicio ptd-detalhe-historico">
         <TituloTela titulo={data(aberta.finalizadaEm)} aoVoltar={() => setAbertaId(null)} />
         <ListaResultado linhas={aberta.resultado ?? []} nomeDe={nomeNa(aberta)} />
+        {apostasLigadas(aberta.apostas) && (
+          <CardAcertoContas linhas={aberta.resultado ?? []} apostas={aberta.apostas} nomeDe={nomeNa(aberta)} />
+        )}
+        <button type="button" className="btn-contorno ptd-btn-largo" onClick={() => setApostasAbertas(true)}>
+          <i className="fas fa-coins" aria-hidden="true" />{' '}
+          {t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
+        </button>
         <h3 className="ptd-rotulo">{t('match.hands.title')}</h3>
         {aberta.registradaManual ? (
           <p className="ptd-vazio">{t('match.manual.noHands')}</p>
@@ -147,6 +158,21 @@ export default function PaginaHistorico({
               <i className="fas fa-file-pen" aria-hidden="true" /> {t('match.history.title')}
             </button>
           </>
+        )}
+        {apostasAbertas && (
+          <FolhaApostas
+            inicial={aberta.apostas ?? { ...apostasPadrao(idioma), ativa: true }}
+            aoFechar={() => setApostasAbertas(false)}
+            aoSalvar={(apostas) => {
+              // Só a aposta muda: pontos, resultado e ranking da partida ficam como estão.
+              atualizar(aberta.id, (partida) => {
+                const proxima: Partida = { ...partida, apostas }
+                if (!apostas.ativa) delete proxima.apostas
+                return proxima
+              })
+              setApostasAbertas(false)
+            }}
+          />
         )}
         {acoesAbertas && (
           <ModalHistoricoAcoes

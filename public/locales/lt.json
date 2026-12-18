@@ -5063,5 +5063,34 @@
       "help": "Kopijuojant nuoroda galėjo nusikirsti. Paprašykite draugo atsiųsti ją dar kartą.",
       "back": "Eiti į Mokytis"
     }
+  },
+  "bets": {
+    "title": "Statymai",
+    "enableHelp": "Pabaigoje rodo, kas kam moka. Taškai ir reitingas nesikeičia.",
+    "every": "Kas (taškų)",
+    "worth": "Vertė",
+    "currency": "Valiuta",
+    "presets": "Greitos sumos",
+    "invalid": "Naudokite didesnes už nulį reikšmes.",
+    "summary": "{{value}} už kas {{points}} taškų",
+    "settlement": "Atsiskaitymas",
+    "whoPaysWhom": "Kas kam moka",
+    "pays": "{{payer}} moka {{amount}} → {{receiver}}",
+    "noTransfers": "Niekam nereikia mokėti.",
+    "share": "Dalintis atsiskaitymu",
+    "howTitle": "Kaip apskaičiuota",
+    "howRate": "Statymas: {{rate}}.",
+    "howBase": "Pagrindas yra galutinis rezultatas su uma ir oka, toks pat kaip reitinge.",
+    "howRound": "Kiekvienas žaidėjas, išskyrus 1-ąjį, apvalina aukštyn iki kito {{points}} taškų kartotinio, kaip fu apvalinamas iki kito dešimtuko. Neigiami taip pat kyla: −12 100 tampa −12 000.",
+    "howFirst": "Apvalinimas sugadina nulinę sumą, todėl 1-asis ({{name}}) pasiima skirtumą: {{before}} tampa {{after}}.",
+    "howRanking": "Statymai nekeičia partijos taškų ir reitingo.",
+    "colPlayer": "Žaidėjas",
+    "colFinal": "Galutinis",
+    "colRounded": "Suapvalinta",
+    "colMoney": "Suma",
+    "add": "Pridėti statymą",
+    "edit": "Keisti statymą",
+    "save": "Išsaugoti",
+    "scoresKept": "Partijos taškai nesikeičia."
   }
 }

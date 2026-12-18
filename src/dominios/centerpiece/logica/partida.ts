@@ -13,6 +13,7 @@ import { desmarcarRiichi, type Lance, type RegistroMao } from './descartes'
 import { pontosParaColocacao, REGRA_SAIDA_PADRAO } from './saidaDaPartida'
 import { calcularUma } from './uma'
 import type { MaoMontada } from './tipos-integracao'
+import type { ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import { vezInicial, type EstadoVez } from './vez'
 import {
   calcularNoten,
@@ -146,6 +147,8 @@ export interface Partida {
   regrasSanma?: RegrasSanma
   /** Linha do tempo das ações, inclusive as desfeitas. Ausente em partidas antigas. */
   historico?: EntradaHistorico[]
+  /** Aposta combinada na mesa. Ausente = sem aposta, como toda partida antiga. Não muda pontos nem ranking. */
+  apostas?: ConfigApostas
 }
 
 /** Cadeiras com jogador: as 4 no yonma, as 3 de baixo, da direita e de cima no Sanma. */

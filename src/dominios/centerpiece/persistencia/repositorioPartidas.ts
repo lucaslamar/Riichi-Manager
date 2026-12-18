@@ -1,6 +1,7 @@
 import type { ModoJogo } from '../../../compartilhado/modo-jogo/tipos'
 import type { ArmazenamentoChaveValor } from '../../../compartilhado/persistencia/armazenamento'
 import { normalizarSimples, SIMPLES_INICIAL, type EstadoSimples } from '../logica/centerpieceSimples'
+import { lerApostas } from '../../apostas/logica/apostas'
 import { normalizarConfig } from '../logica/configMesa'
 import { migrarMesaAntiga } from '../logica/migrarMesaAntiga'
 import type { Partida } from '../logica/partida'
@@ -37,8 +38,10 @@ export function carregarPartidas(
     try {
       const lido = JSON.parse(salvo) as { partidas?: Partida[] }
       if (Array.isArray(lido.partidas)) {
-        return lido.partidas.map((partida) => ({
+        return lido.partidas.map(({ apostas, ...partida }) => ({
           ...partida,
+          // Sem o campo ou com valor que não dá para ler, fica sem aposta.
+          ...(lerApostas(apostas) ? { apostas: lerApostas(apostas) } : {}),
           // Dados antigos: preset que saiu e campos novos não podem quebrar nada.
           config: normalizarConfig(partida.config),
           vez: pausarVez(partida.vez, migracao.agora),
