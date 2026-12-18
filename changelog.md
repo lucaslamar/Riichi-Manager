@@ -13,6 +13,12 @@
 - **Mão do descarte**: no Melhor descarte, no Descarte iishanten e nos descartes do Desafio do dia, a mão aparece como 13 pedras em ordem e a comprada à parte, como na mesa. Deitado, no tablet e no computador, as 14 ficam numa linha só, maiores, e o cartão da mão ocupa o centro da tela. Em pé continua 7 + 7, com a comprada no fim da segunda linha.
 - **Placar do Treino**: virou uma linha discreta embaixo do título, "3 de 5 certas · 🔥 2", com a sequência só quando há. No Calcular pontos, "Mão 3 · 120 pontos".
 
+## 8.16.1 - 2026-12-18
+
+### Alterado
+
+- **Botões da correção do Treino**: Analisar mão, Jogar esta mão e Desafiar amigo agora têm a mesma largura, um embaixo do outro, com texto normal em vez de caixa alta.
+
 ## 8.16.0 - 2026-12-18
 
 ### Adicionado

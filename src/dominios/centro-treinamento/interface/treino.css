@@ -434,8 +434,23 @@
   font-size: 0.8125rem;
 }
 
-.treino-botao-analisar {
+/* Ações da correção (Analisar, Jogar, Desafiar): mesma largura, empilhadas, sem caixa alta. */
+.btn-contorno.treino-botao-analisar {
+  display: flex;
+  width: 100%;
   min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-width: 1px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* O aviso do link só ocupa espaço quando tem texto. */
+.treino-botao-analisar + .desafio-compartilhar-aviso {
+  min-height: 0;
   margin-top: 4px;
 }
 
