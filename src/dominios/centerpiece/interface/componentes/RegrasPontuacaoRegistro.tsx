@@ -12,7 +12,8 @@ import {
   type ConjuntoRegistro,
   type RegrasPontuacao,
 } from '../../logica/regrasPontuacao'
-import { umaValida } from '../../logica/uma'
+import { umaDoPrimeiroEQuarto, umaValida } from '../../logica/uma'
+import { calcularOka } from '../../logica/configMesa'
 import { regraSaidaValida, type RegraSaida } from '../../logica/saidaDaPartida'
 import { apostasValidas, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import CamposApostas from './CamposApostas'
@@ -209,7 +210,11 @@ function FolhaRegras({
     >
       <div className="reg-folha-corpo" {...propsToque}>
         {opcoes.apostas && (
-          <CamposApostas apostas={opcoes.apostas} aoMudar={(apostas) => setOpcoes({ ...opcoes, apostas })} />
+          <CamposApostas
+            apostas={opcoes.apostas}
+            aoMudar={(apostas) => setOpcoes({ ...opcoes, apostas })}
+            base={{ pontosPartida, pontosRetorno, ...umaDoPrimeiroEQuarto(uma), oka: calcularOka(rascunho) / 1000 }}
+          />
         )}
         <div className="cfg-campo">
           <span className="cfg-campo-rotulo">{t('tableConfig.gameType')}</span>

@@ -99,3 +99,43 @@ export function quemPagaQuem(saldos: readonly { id: string; centavos: number }[]
   }
   return transferencias
 }
+
+/** Pontos a mais que o 1º do cenário da estimativa termina (pedido do usuário em 18/12/2026). */
+export const VANTAGEM_PRIMEIRO_ESTIMATIVA = 40000
+
+/** Ron de double yakuman de um filho: quem tomou perde isto e termina em 4º. */
+export const DOUBLE_YAKUMAN_ESTIMATIVA = 64000
+
+export interface BaseEstimativa {
+  pontosPartida: number
+  pontosRetorno: number
+  /** Em milhares, como a uma da mesa. */
+  umaPrimeiro: number
+  umaQuarto: number
+  /** Em milhares; 0 sem oka. */
+  oka: number
+}
+
+/**
+ * Antes da partida: quanto paga o 4º que termina negativado (0 pontos, onde o tobi
+ * começa) e quanto recebe o 1º que termina com 40.000 a mais que o inicial. Mesmo
+ * arredondamento para cima do acerto. E quanto paga quem toma um double yakuman (ron de
+ * filho, 64.000) e termina em 4º com o resto. Só uma ideia: sem tobi, dá para pagar mais.
+ */
+export function estimarApostas(
+  base: BaseEstimativa,
+  apostas: ConfigApostas,
+): { pagaQuarto: number; recebePrimeiro: number; pagaDoubleYakuman: number } {
+  const dinheiro = (final: number) =>
+    (arredondarParaCima(Math.round(final * 1000), apostas.pontosPorUnidade) / apostas.pontosPorUnidade) *
+    apostas.valorPorUnidade
+  const quarto = (0 - base.pontosRetorno) / 1000 + base.umaQuarto
+  const primeiro =
+    (base.pontosPartida + VANTAGEM_PRIMEIRO_ESTIMATIVA - base.pontosRetorno) / 1000 + base.umaPrimeiro + base.oka
+  const doubleYakuman = (base.pontosPartida - DOUBLE_YAKUMAN_ESTIMATIVA - base.pontosRetorno) / 1000 + base.umaQuarto
+  return {
+    pagaQuarto: Math.max(0, -dinheiro(quarto)),
+    recebePrimeiro: Math.max(0, dinheiro(primeiro)),
+    pagaDoubleYakuman: Math.max(0, -dinheiro(doubleYakuman)),
+  }
+}

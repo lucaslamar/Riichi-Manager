@@ -4,7 +4,7 @@
  * Uso: npm run test:apostas
  */
 import assert from 'node:assert/strict'
-import { acertoDoResultado, arredondarParaCima, calcularAcerto, quemPagaQuem } from '../src/dominios/apostas/logica/acerto'
+import { acertoDoResultado, arredondarParaCima, calcularAcerto, estimarApostas, quemPagaQuem } from '../src/dominios/apostas/logica/acerto'
 import {
   apostasLigadas,
   apostasValidas,
@@ -119,6 +119,19 @@ teste('empate em 1º no resultado: vale a ordem da cadeira', () => {
   assert.equal(linhas[0].id, '2')
   assert.deepEqual(linhas.slice(1).map((linha) => linha.id), ['0', '1', '3'])
   assert.equal(soma(linhas.map((linha) => linha.centavos)), 0)
+})
+
+teste('estimativa: 4º negativado paga e 1º com 40.000 a mais recebe', () => {
+  // Clube sem oka: 25.000, uma 15/5. 4º com 0 = −25 −15 = −40 → R$ 10,00. 1º com 65.000 = +40 +15 = +55 → R$ 13,75.
+  const semOka = { pontosPartida: 25000, pontosRetorno: 25000, umaPrimeiro: 15, umaQuarto: -15, oka: 0 }
+  // Double yakuman: 25.000 − 64.000 = −39.000, menos o retorno 25.000 = −64, −15 de uma = −79 → R$ 19,75.
+  assert.deepEqual(estimarApostas(semOka, REAL), { pagaQuarto: 1000, recebePrimeiro: 1375, pagaDoubleYakuman: 1975 })
+  // Com oka (retorno 30.000): 4º = −30 −15 = −45. 1º = (65.000 − 30.000) + 15 + 20 = +70.
+  const comOka = { pontosPartida: 25000, pontosRetorno: 30000, umaPrimeiro: 15, umaQuarto: -15, oka: 20 }
+  // Double yakuman com retorno 30.000: −39.000 − 30.000 = −69 −15 = −84 → R$ 21,00.
+  assert.deepEqual(estimarApostas(comOka, REAL), { pagaQuarto: 1125, recebePrimeiro: 1750, pagaDoubleYakuman: 2100 })
+  // Quebrado arredonda para cima: −40,5 vira −40.
+  assert.equal(estimarApostas({ ...semOka, umaQuarto: -15.5 }, REAL).pagaQuarto, 1000)
 })
 
 teste('validação: valor e unidade maiores que zero', () => {

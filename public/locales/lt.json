@@ -5067,6 +5067,11 @@
   },
   "bets": {
     "title": "Statymai",
+    "estimateTitle": "Kiek gali kainuoti",
+    "estimateFourth": "4-asis, baigęs minuse, moka",
+    "estimateDouble": "Pataikęs į dvigubą yakuman (64 000 ron) moka",
+    "estimateFirst": "1-asis su {{points}} daugiau gauna",
+    "estimateHelp": "Įvertinimas pagal šio stalo taisykles. Be tobi gali kainuoti daugiau.",
     "enableHelp": "Pabaigoje rodo, kas kam moka. Taškai ir reitingas nesikeičia.",
     "every": "Kas (taškų)",
     "worth": "Vertė",

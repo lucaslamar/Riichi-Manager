@@ -4917,6 +4917,11 @@
   },
   "bets": {
     "title": "赌注",
+    "estimateTitle": "可能要付多少",
+    "estimateFourth": "负分结束的第四名支付",
+    "estimateDouble": "放铳双倍役满(64,000 荣和)支付",
+    "estimateFirst": "多 {{points}} 点的第一名收到",
+    "estimateHelp": "按本桌规则估算。没有击飞时可能付得更多。",
     "enableHelp": "结束时显示谁付给谁。不改变分数和排名。",
     "every": "每(点)",
     "worth": "金额",

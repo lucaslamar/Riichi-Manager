@@ -470,6 +470,8 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 
 ## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.19.0)
 
+- Estimativa antes de jogar (pedido do usuário em 18/12/2026), com as regras e a taxa da mesa e o mesmo arredondamento para cima do acerto: quanto paga o 4º que termina negativado (0 pontos, onde o tobi começa), quanto paga quem toma um double yakuman (ron de filho, 64.000) e termina em 4º com o resto, e quanto recebe o 1º que termina com 40.000 a mais que o inicial. Na uma flutuante, usa a menor de cada coluna. Sanma e partida já jogada não mostram estimativa.
+
 - Aposta é opcional e por partida. Começa desligada em toda Nova partida. Desligada, nada muda em tela, pontuação, ranking, histórico ou exportação.
 - A taxa é "a cada N pontos vale V": N (padrão 1.000) e V maiores que zero, sem negativo. Atalhos de V: 0,10 · 0,25 · 0,50 · 1,00 na moeda escolhida. A moeda padrão vem do idioma (pt-BR = BRL, en = USD, es e lt = EUR, ja = JPY, zh-Hans = CNY, ko = KRW) e o código ISO fica salvo com a partida.
 - A base do dinheiro é a pontuação final, com uma e oka (o `final` do `ResultadoFinal`, o mesmo do ranking). Nunca pontos brutos menos os iniciais.

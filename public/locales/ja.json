@@ -4917,6 +4917,11 @@
   },
   "bets": {
     "title": "賭け",
+    "estimateTitle": "支払いの目安",
+    "estimateFourth": "マイナスで終わった4位の支払い",
+    "estimateDouble": "ダブル役満(64,000のロン)に振り込んだ場合の支払い",
+    "estimateFirst": "{{points}}点浮きの1位の受け取り",
+    "estimateHelp": "この卓のルールでの目安です。トビなしならさらに払うこともあります。",
     "enableHelp": "終局後に誰が誰にいくら払うかを表示します。点数とランキングは変わりません。",
     "every": "点数単位",
     "worth": "金額",

@@ -4963,6 +4963,11 @@
   },
   "bets": {
     "title": "Betting",
+    "estimateTitle": "What it could cost",
+    "estimateFourth": "4th who ends below zero pays",
+    "estimateDouble": "Dealing into a double yakuman (64,000 ron) pays",
+    "estimateFirst": "1st with {{points}} extra receives",
+    "estimateHelp": "Estimate with this table’s rules. Without tobi, it can cost more.",
     "enableHelp": "At the end, shows who pays whom. Scores and ranking stay the same.",
     "every": "Every (points)",
     "worth": "Worth",

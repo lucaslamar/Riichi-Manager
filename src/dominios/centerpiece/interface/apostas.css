@@ -17,6 +17,32 @@
   font-size: 0.875rem;
 }
 
+.apc-estimativa {
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--texto-principal);
+  background: var(--superficie);
+}
+
+.apc-estimativa ul {
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apc-estimativa li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.apc-estimativa p {
+  margin: 0;
+}
+
 .apc-card {
   display: flex;
   flex-direction: column;

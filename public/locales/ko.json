@@ -4917,6 +4917,11 @@
   },
   "bets": {
     "title": "내기",
+    "estimateTitle": "예상 지출",
+    "estimateFourth": "마이너스로 끝난 4위가 내는 금액",
+    "estimateDouble": "더블 역만(64,000 론)에 방총하면 내는 금액",
+    "estimateFirst": "{{points}}점 더 딴 1위가 받는 금액",
+    "estimateHelp": "이 탁의 규칙으로 계산한 예상입니다. 토비가 없으면 더 낼 수도 있습니다.",
     "enableHelp": "종료 후 누가 누구에게 얼마를 내는지 보여 줍니다. 점수와 랭킹은 바뀌지 않습니다.",
     "every": "점수 단위",
     "worth": "금액",

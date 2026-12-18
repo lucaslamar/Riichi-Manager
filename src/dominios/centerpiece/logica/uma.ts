@@ -66,6 +66,16 @@ export function valoresDaUma(uma: UmaMesa, pontosFinais: readonly number[], reto
   return uma.tipo === 'fixa' ? uma.valores : uma.tabela[linhaDaContagem(pontosFinais, retorno)]
 }
 
+/** Uma do 1º e do 4º para estimar. Na flutuante, a menor de cada coluna (o caso mais duro). */
+export function umaDoPrimeiroEQuarto(uma: UmaMesa): { umaPrimeiro: number; umaQuarto: number } {
+  if (uma.tipo === 'fixa') return { umaPrimeiro: uma.valores[0], umaQuarto: uma.valores[3] }
+  const linhas = LINHAS_FLUTUANTE.map((linha) => uma.tabela[linha])
+  return {
+    umaPrimeiro: Math.min(...linhas.map((valores) => valores[0])),
+    umaQuarto: Math.min(...linhas.map((valores) => valores[3])),
+  }
+}
+
 /**
  * Uma de cada jogador, na ordem de `pontosFinais`. Empate de pontos soma a uma das
  * colocações empatadas e divide entre os empatados. `paraColocar` troca quem decide a

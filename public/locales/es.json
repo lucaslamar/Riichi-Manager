@@ -4986,6 +4986,11 @@
   },
   "bets": {
     "title": "Apuestas",
+    "estimateTitle": "Cuánto puede costar",
+    "estimateFourth": "El 4.º que termina en negativo paga",
+    "estimateDouble": "Quien recibe un doble yakuman (ron de 64.000) paga",
+    "estimateFirst": "El 1.º con {{points}} de más recibe",
+    "estimateHelp": "Estimación con las reglas de esta mesa. Sin tobi, puede costar más.",
     "enableHelp": "Al final, muestra quién paga a quién. No cambia los puntos ni el ranking.",
     "every": "Cada (puntos)",
     "worth": "Vale",

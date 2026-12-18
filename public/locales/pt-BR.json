@@ -4963,6 +4963,11 @@
   },
   "bets": {
     "title": "Apostas",
+    "estimateTitle": "Quanto pode sair do bolso",
+    "estimateFourth": "4º que termina negativado paga",
+    "estimateDouble": "Quem toma double yakuman (ron de 64.000) paga",
+    "estimateFirst": "1º com {{points}} a mais recebe",
+    "estimateHelp": "Estimativa com as regras desta mesa. Sem tobi, dá para pagar mais.",
     "enableHelp": "No fim, mostra quem paga quem. Não muda pontos nem ranking.",
     "every": "A cada (pontos)",
     "worth": "Vale",

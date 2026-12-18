@@ -19,7 +19,7 @@ import {
   type ConfigMesa,
 } from '../../logica/configMesa'
 import { exemploPontuacao } from '../../logica/exemploPontuacao'
-import { umaValida, valoresDaUma } from '../../logica/uma'
+import { umaDoPrimeiroEQuarto, umaValida, valoresDaUma } from '../../logica/uma'
 import { useConfigMesa } from '../hooks/useConfigMesa'
 import BotoesOpcao from './BotoesOpcao'
 import CampoTobi from './CampoTobi'
@@ -566,7 +566,21 @@ export default function ConfigMesaSheet({
       {apostas && mostrarApostas && (
         <section className="cfg-secao" data-secao="apostas">
           <h3 className="cfg-grupo">{t('bets.title')}</h3>
-          <CamposApostas apostas={apostas} aoMudar={setApostas} />
+          <CamposApostas
+            apostas={apostas}
+            aoMudar={setApostas}
+            // Sanma tem uma e retorno próprios: sem estimativa por enquanto.
+            base={
+              sanma
+                ? undefined
+                : {
+                    pontosPartida: config.pontosPartida,
+                    pontosRetorno: config.pontosRetorno,
+                    ...umaDoPrimeiroEQuarto(config.uma),
+                    oka: calcularOka(config) / 1000,
+                  }
+            }
+          />
         </section>
       )}
 
