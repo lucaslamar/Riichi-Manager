@@ -14,6 +14,8 @@ import {
 } from '../../logica/regrasPontuacao'
 import { umaValida } from '../../logica/uma'
 import { regraSaidaValida, type RegraSaida } from '../../logica/saidaDaPartida'
+import { apostasValidas, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
+import CamposApostas from './CamposApostas'
 import CamposSaida from './CamposSaida'
 import CampoTobi from './CampoTobi'
 import BotoesOpcao from './BotoesOpcao'
@@ -26,6 +28,8 @@ interface OpcoesPartidaRegistro {
   /** undefined: a mesa já vem com os ventos (clube) e a pergunta some. */
   ordemVentos?: boolean
   saida: RegraSaida
+  /** undefined: a folha não mostra apostas. */
+  apostas?: ConfigApostas
 }
 
 /** Deslize (px) bem mais horizontal que vertical para trocar de conjunto. */
@@ -191,7 +195,11 @@ function FolhaRegras({
           <button
             type="button"
             className="btn-primario"
-            disabled={!umaValida(uma) || !regraSaidaValida(opcoes.saida)}
+            disabled={
+              !umaValida(uma) ||
+              !regraSaidaValida(opcoes.saida) ||
+              (!!opcoes.apostas?.ativa && !apostasValidas(opcoes.apostas))
+            }
             onClick={() => aoSalvar(conjunto, rascunho, opcoes)}
           >
             {t('players.save')}
@@ -293,6 +301,9 @@ function FolhaRegras({
         />
         <CampoTobi tobi={rascunho.tobi} aoMudar={(tobi) => mudar({ tobi })} />
         <CamposSaida regra={opcoes.saida} aoMudar={(saida) => setOpcoes({ ...opcoes, saida })} />
+        {opcoes.apostas && (
+          <CamposApostas apostas={opcoes.apostas} aoMudar={(apostas) => setOpcoes({ ...opcoes, apostas })} />
+        )}
       </div>
     </Modal>
   )

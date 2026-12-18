@@ -61,6 +61,12 @@ import {
   type Andamento,
   type PartidaPausada,
 } from '../../logica/partidaPausada'
+import {
+  apostasLigadas,
+  apostasPadrao,
+  formatarDinheiro,
+  type ConfigApostas,
+} from '@/dominios/apostas/logica/apostas'
 import '../config-mesa.css'
 
 const LUGARES = [0, 1, 2, 3] as const
@@ -130,9 +136,11 @@ export default function RegistrarFinalizada({
     mudancas: (previa: Partida) => MudancaRanking[]
   }
 }) {
-  const { t, numero } = useI18n()
+  const { t, numero, idioma } = useI18n()
   const { jogadores } = useJogadores()
   const { partidas, adicionar } = usePartidas()
+  // Aposta começa desligada, como na Nova partida.
+  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao(idioma))
   const chines = useModoJogoAtual() === 'mcr'
   const placaresMcr = usePlacaresMcr()
   const [registro, mudarRegistro, descartarRegistro] = useRegistroMcr(mesaMcr)
@@ -612,6 +620,11 @@ export default function RegistrarFinalizada({
                 {`${t('match.manual.windOrder')}: ${t(ordemEscolhida ? 'match.manual.windOrderYes' : 'match.manual.windOrderNo')}`}
               </span>
             )}
+            {apostasLigadas(apostas) && (
+              <span className="ptd-apoio">
+                {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, apostas.moeda, idioma), points: numero(apostas.pontosPorUnidade) })}`}
+              </span>
+            )}
           </span>
         </div>
       )}
@@ -637,8 +650,10 @@ export default function RegistrarFinalizada({
             tipoPartida,
             ordemVentos: encontro ? undefined : ordemEscolhida,
             saida: regraSaida,
+            apostas,
           }}
           aoSalvar={(novo, editadas, opcoes) => {
+            if (opcoes.apostas) setApostas(opcoes.apostas)
             guardar(
               novo,
               novo === 'personalizado' ? editadas : personalizado,
@@ -724,6 +739,7 @@ export default function RegistrarFinalizada({
               id,
               ...(encontro ? { encontro } : {}),
               ...(torneio ? { vinculoTorneio: torneio.vinculo } : {}),
+              ...(!torneio && apostasLigadas(apostas) ? { apostas } : {}),
             })
             if (retomada) descartarPausada(retomada.id)
             aoRegistrar(id)

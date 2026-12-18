@@ -476,6 +476,7 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Arredondamento "como o fu": cada jogador, menos o 1º, arredonda para cima (rumo a +∞) até o próximo múltiplo de N. +8.200 vira +9.000, −12.100 vira −12.000 e múltiplo exato fica igual. Isso quebra a soma zero, então o 1º fica com a diferença: o valor dele é a soma dos outros com o sinal trocado (convenção dos salões japoneses). Empate em 1º segue a ordem do resultado da partida (prioridade da cadeira).
 - Dinheiro = (arredondado ÷ N) × V, sempre em inteiros da menor unidade da moeda. A soma dá exatamente zero.
 - Quem paga quem: o maior devedor paga ao maior credor até zerar todo mundo, no máximo 3 transferências com 4 jogadores (2 no Sanma).
+- Registrar partida finalizada (avulsa e mesa do clube): a aposta fica no fim da folha Regras de pontuação, desligada a cada registro novo. No torneio e no modo Chinês não aparece. Salvar para continuar ainda não guarda a aposta: ao retomar, ela volta desligada.
 - Partida finalizada (Histórico): dá para ligar, mudar ou desligar a aposta depois. Isso nunca muda os pontos nem o resultado gravado.
 - Partida com aposta conta no ranking, no histórico e nas estatísticas igual a qualquer outra. A aposta só acrescenta o acerto por cima.
 - Partida sem o campo (todas as antigas e arquivos de exportação antigos) carrega sem aposta. Campo com valor que não dá para ler também vira sem aposta.
