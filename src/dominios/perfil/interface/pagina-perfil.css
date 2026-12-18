@@ -327,6 +327,38 @@
   outline-offset: 2px;
 }
 
+/*
+ * Modo claro (pedido do usuário em 18/12/2026): o azul cheio pesava sobre o
+ * creme. O ícone vai numa pastilha suave da cor do tema e o botão ganha
+ * fundo de superfície e borda visível, como os cartões.
+ */
+:root[data-tema='claro'] .perfil-acao {
+  border-color: color-mix(in srgb, var(--primario) 18%, transparent);
+  background: color-mix(in srgb, var(--primario) 4%, var(--cor-superficie));
+}
+
+:root[data-tema='claro'] .perfil-acao > i,
+:root[data-tema='claro'] .perfil-desafio--ativo > i:first-child {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primario) 12%, transparent);
+  color: var(--primario);
+}
+
+:root[data-tema='claro'] .perfil-acao > i {
+  width: 30px;
+  height: 26px;
+  font-size: 0.95rem;
+}
+
+:root[data-tema='claro'] .perfil-desafio--ativo > i:first-child {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
 /* ─── Desafio do dia (em breve) ─────────────────────────────────────────── */
 .perfil-desafio {
   display: flex;

@@ -6,6 +6,10 @@
 
 - **Guia de bolso no Aprender**: um cartão novo, logo depois do Tutorial e do Quiz, abre o mesmo Guia de bolso da Calculadora, com o guia do Riichi ou do Chinês conforme o modo.
 
+### Alterado
+
+- **Perfil no modo claro**: os ícones de Editar, Exportar, Importar e do Desafio do dia ficam numa pastilha suave da cor do tema, e os botões ganharam fundo e borda visíveis. O modo escuro não mudou.
+
 ## 8.17.0 - 2026-12-18
 
 ### Alterado
