@@ -8,6 +8,7 @@
  * app produziria. Os pontos saem de uma semente fixa; os sorteios de mesa do
  * torneio usam o aleatório do próprio app e mudam a cada geração.
  */
+import type { ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import type { Jogador } from '@/dominios/jogadores/logica/jogadores'
 import { rodadasIniciais, proximaRodada } from '@/dominios/torneio/logica/formatos'
 import { criarTemporada, novoEncontro } from '@/dominios/torneio/logica/temporada'
@@ -149,6 +150,43 @@ export function gerarPartidasDeTeste(agora: Date, quantidade = 80, semente = 202
     )
     return sortear() < 0.35 ? { ...partida, registradaManual: false } : partida
   })
+}
+
+const APOSTAS_TESTE: readonly ConfigApostas[] = [
+  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 25, moeda: 'BRL' },
+  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 100, moeda: 'BRL' },
+  { ativa: true, pontosPorUnidade: 100, valorPorUnidade: 50, moeda: 'JPY' },
+]
+
+/** Uma em cada quatro avulsas finalizadas ganha aposta, com taxas e moedas variadas. */
+export function comApostasDeTeste(partidas: readonly Partida[]): Partida[] {
+  return partidas.map((partida, indice) =>
+    indice % 4 === 0 ? { ...partida, apostas: APOSTAS_TESTE[(indice / 4) % APOSTAS_TESTE.length] } : partida,
+  )
+}
+
+/**
+ * Mesas abertas com aposta: duas já no resultado final (uma com alguém muito negativo,
+ * como depois de um yakuman, e outra em iene) e uma recém-começada para jogar até o fim.
+ */
+export function gerarMesasComApostaDeTeste(agora: Date): Partida[] {
+  const quando = agora.toISOString()
+  const mesa = (indices: number[]) => indices.map((indice) => IDS[indice]) as [string, string, string, string]
+  const noResultado = (id: string, ids: [string, string, string, string], pontos: number[], apostas: ConfigApostas): Partida => {
+    const partida = criarPartida(id, CONFIG_AVULSA, ids, quando, ids.map(nomeDe))
+    return {
+      ...partida,
+      apostas,
+      fim: 'ultimaMao',
+      placar: { ...partida.placar, pontos: { 0: pontos[0], 1: pontos[1], 2: pontos[2], 3: pontos[3] } },
+    }
+  }
+  const recem = mesa([2, 5, 8, 11])
+  return [
+    noResultado(`${PREFIXO_TESTE}aposta-yakuman`, mesa([1, 4, 7, 10]), [74300, 28200, 13400, -15900], APOSTAS_TESTE[0]),
+    noResultado(`${PREFIXO_TESTE}aposta-iene`, mesa([0, 3, 6, 9]), [41300, 32200, 17900, 8600], APOSTAS_TESTE[2]),
+    { ...criarPartida(`${PREFIXO_TESTE}aposta-nova`, CONFIG_AVULSA, recem, quando, recem.map(nomeDe)), apostas: APOSTAS_TESTE[1] },
+  ]
 }
 
 /**

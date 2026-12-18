@@ -6,7 +6,9 @@ import { acoesPartidas, usePartidas } from '../hooks/usePartidas'
 import { acoesClube } from '../hooks/useClube'
 import {
   PREFIXO_TESTE,
+  comApostasDeTeste,
   gerarClubeDeTeste,
+  gerarMesasComApostaDeTeste,
   gerarJogadoresDeTeste,
   gerarPartidasDeTeste,
   gerarTorneiosDeTeste,
@@ -15,7 +17,8 @@ import {
 /**
  * Só em `npm run dev` (fica fora do build): gera ou apaga a massa de teste
  * (jogadores, partidas avulsas, torneios, temporada e encontros do clube, e os
- * placares e o torneio do modo Chinês).
+ * placares e o torneio do modo Chinês). Parte das avulsas tem aposta, e há mesas
+ * abertas com aposta, duas já no resultado final.
  * Texto fixo em português, sem i18n, por não chegar ao usuário.
  */
 export default function FerramentasDev() {
@@ -32,7 +35,8 @@ export default function FerramentasDev() {
     const mcr = gerarDadosMcrDeTeste(agora)
     acoesJogadores.incluir(gerarJogadoresDeTeste(agora))
     acoesPartidas.substituirTeste(PREFIXO_TESTE, [
-      ...gerarPartidasDeTeste(agora),
+      ...comApostasDeTeste(gerarPartidasDeTeste(agora)),
+      ...gerarMesasComApostaDeTeste(agora),
       ...torneios.partidas,
       ...clube.partidas,
     ])
