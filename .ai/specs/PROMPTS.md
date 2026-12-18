@@ -37,7 +37,7 @@ Build only the analyzer modal (target yaku, priority, dora read-only, discards o
 Commit: "feat: adiciona modal do analisador de descarte".
 ```
 
-## 03 · Analisador na calculadora
+## ✅ 03 · Analisador na calculadora
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/analisador-na-calculadora.
 Spec: analisador-descarte.md → Goal 8. Allowed calculator changes ONLY: header button, recommended-tile glow, status line "1-shanten · Melhor descarte".
@@ -181,7 +181,7 @@ Spec: centro-treinamento.md → Goal 3 (share text, history, heatmap, streaks) a
 Commit: "feat: adiciona historico e compartilhamento do desafio".
 ```
 
-## 23 · Desafio Amigo
+## ✅ 23 · Desafio Amigo
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/desafio-amigo.
 Spec: centro-treinamento.md → Goal 4. Link in URL hash, validation, friendly errors.
@@ -221,4 +221,61 @@ Commit: "feat: adiciona estatisticas de seu jogo e xp das partidas".
 Follow .ai/specs/REGRAS-PROMPT.md. Pedido do usuário em 10/12/2026 (prints de outro app como inspiração).
 Lição antes de cada nível (resumo, pontos-chave, mão de exemplo, Começar o quiz), barra fina de progresso na rodada, opções em cartões com letra A–D e cartão Continuar no topo do Aprender.
 Commit: "feat: licao antes do nivel, barra e opcoes a-d no quiz".
+```
+
+## 29 · Melhor descarte: layout da mão e placar
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-layout. User request 17/12/2026 (screenshots of Aprender > Melhor descarte).
+Scope: the discard question screen used by Melhor descarte, Descarte iishanten and the discard puzzles of Desafio do dia (RespostaDescarte / MaoTreino / SessaoTreino). Do not touch other Treino modes except the shared scoreboard.
+1. Landscape phone, tablet and desktop: the 14 tiles in ONE row (today it wraps 13 + 1). Tiles grow to fill the card width, max 52px. Portrait stays 7 + 7 (max 60px).
+2. The 14th tile (the draw) is separated by a gap (12px, like the Simulador) and the hand is read as 13 + draw. In portrait the draw is the last tile of row 2, still with the gap. Generated hands: pick the draw at random among the 14 and keep the 13 sorted.
+3. Scoreboard of the Treino session becomes one discreet line under the header: "3 de 5 certas · 🔥 2" (streak part only when > 0). Screen reader keeps the full sentence. Applies to all Treino modes (shared component); Calcular pontos keeps its Mão/Pontos meaning in the same line format.
+4. Landscape/desktop: free space goes to a side column (used by the Dica in step 31); for now just keep the hand card centered and wider, no empty half screen.
+Check iPhone SE portrait, Android landscape, iPad Mini (locked reference), desktop 1360px.
+Commit: "style: mao do descarte em uma linha e placar compacto no treino". Minor version.
+```
+
+## 30 · Melhor descarte: confirmar e correção na mão
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-confirmar. Needs step 29.
+Same scope as step 29 (Melhor descarte, Descarte iishanten, Desafio do dia discards).
+1. Tap a tile: it rises 6px (like the Simulador) and a primary button "Descartar 5p" (tile name via i18n) appears under the hand, 48px, full width on phone. Tap another tile switches; tap the raised one again lowers it. Only the button answers.
+2. Keyboard: arrows move between tiles, Enter/Space raises, Enter on the button answers. aria-pressed on the raised tile.
+3. After answering, the correction sheet (ModalEtapa) stays as it is. When it closes, the hand shows the result in place: best tile(s) with green outline, the chosen tile with ✓ (best), ~ (aceitável, yellow) or ✕ (red), always icon + color (never color alone). "Próxima" stays at the end of the screen.
+4. Nothing changes in grading, XP, half point for aceitável, or the Desafio do dia rules.
+Commit: "feat: confirma descarte e mostra correcao na mao". Minor version.
+```
+
+## 31 · Melhor descarte: Dica
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-dica. Needs step 30.
+Treino only (Melhor descarte and Descarte iishanten). NOT in Desafio do dia (official attempt, same for everyone).
+1. "Dica" button (secondary, 44px, lightbulb icon) under the hand in portrait, in the side column in landscape/desktop.
+2. 1st tap: highlights the complete blocks (groups and pairs already formed, from the analyzer engine) with a soft green background, and a one-line text "Blocos prontos ficam na mão".
+3. 2nd tap: the 3 tiles whose discard is worst (higher shanten or fewest useful tiles) fade to 40% and become non-selectable. Button then reads "Sem mais dicas" (disabled).
+4. A correct answer after any hint gives half the XP (round down) and counts as a hit; aceitável after a hint gives a quarter. Streak rules unchanged. Correction sheet shows "Com dica".
+5. Strings in pt-BR.json, aria-label on the button, text never depends on color only.
+Update BUSINESS (XP rule) and DESIGN.
+Commit: "feat: adiciona dica no treino de descarte". Minor version.
+```
+
+## 32 · Guia de bolso no Aprender
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/guia-no-aprender.
+In the PaginaAprender hub add a "Guia de bolso" card (same ptd-card-inicio size), right after Tutorial and Quiz, open-book or hat icon (the same one of BotaoYakus).
+It opens the SAME modal the Calculadora opens (ModalYakus): in Riichi the Riichi guide, in the Chinese mode ConteudoGuiaMcr. No new screen, no copy of the guide, no change in the Calculadora.
+aria-label, 44px, label in pt-BR.json. Update DESIGN (hub order) and ARCHITECTURE.
+Commit: "feat: abre o guia de bolso pelo aprender". Minor version.
+```
+
+## 33 · Já sei jogar (nivelamento)
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/ja-sei-jogar. User request 17/12/2026: people who already know the rules can skip the Tutorial without a "zeroed" profile.
+1. In the Aprender hub, while the Riichi Tutorial is not complete, a secondary card "Já sei jogar" under the Tutorial card. Riichi only (Chinese mode: hidden).
+2. Placement test: 12 questions drawn from public/quiz/pt-BR/quiz-riichi.json, mixing chapters (Yaku, shanten, waits, scoring), same quiz UI (A–D options, progress bar). No lesson before.
+3. Pass with 80% (10 of 12). Passing: marks every Riichi Tutorial module as read and unlocks ALL Quiz levels (no stars, levels not counted as passed in Continuar). It gives NO XP and NO Tutorial achievements (it must not become a rank shortcut). Show "Tudo liberado" with what was unlocked.
+4. Failing: show the score and the topics missed with links to the Tutorial/Guia; the test can be retaken after 24h (local date/time stored).
+5. Persist in the progress file (export/import keeps it), migrate with backup, never wipe existing progress.
+Update BUSINESS (placement rules), DESIGN, ARCHITECTURE, CHECKLIST.
+Commit: "feat: adiciona teste ja sei jogar no aprender". Minor version.
 ```

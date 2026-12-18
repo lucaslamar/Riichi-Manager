@@ -4956,5 +4956,32 @@
       "button": "Continuar",
       "list": "Ver los niveles"
     }
+  },
+  "friendChallenge": {
+    "button": "Desafiar a un amigo",
+    "invite": "Te desafío en Riichi Manager: {{question}}",
+    "copied": "Enlace copiado. Solo pégalo en la conversación.",
+    "failed": "No se pudo compartir el enlace.",
+    "title": "Desafío de amigo",
+    "from": "{{name}} te desafió",
+    "fromSomeone": "Un amigo te desafió",
+    "finish": "Terminar",
+    "sendResult": "Enviar resultado",
+    "hubHelp": "Envía una mano por enlace para que un amigo la resuelva.",
+    "howTo": "Responde una pregunta del Entrenamiento o del Desafío del día y toca Desafiar a un amigo en la corrección. Tu amigo abre el enlace y resuelve la misma mano, sin registrarse. Las preguntas de puntuación aún no se envían por enlace.",
+    "share": {
+      "title": "Riichi Manager · Desafío de amigo",
+      "titleFrom": "Riichi Manager · Desafío de {{name}}"
+    },
+    "errors": {
+      "title": "Este enlace de desafío no abre",
+      "tipo": "El tipo de pregunta del enlace no existe.",
+      "mao": "La mano del enlace está mal escrita.",
+      "tamanho": "La mano del enlace no tiene el número correcto de fichas.",
+      "copias": "La mano del enlace tiene más de 4 fichas iguales.",
+      "semEspera": "La mano del enlace no está en tenpai, así que no tiene esperas.",
+      "help": "Puede que el enlace se haya cortado al copiarlo. Pide a tu amigo que lo envíe otra vez.",
+      "back": "Ir a Aprender"
+    }
   }
 }

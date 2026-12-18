@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.16.0 - 2026-12-18
+
+### Adicionado
+
+- **Desafiar um amigo**: na correção do Treino e do Desafio do dia, o botão Desafiar amigo manda a mesma mão por link, pelo WhatsApp ou onde quiser (no computador o link é copiado). Quem abre vê "Fulano desafiou você", resolve a mão no app, sem cadastro, vê a correção e pode enviar o resultado de volta no formato do Desafio do dia. Resolver certo dá 10 XP, até 5 desafios por dia. Vale para Contar shanten, Esperas, Pedras úteis e os descartes. Link cortado ou errado mostra o motivo e leva ao Aprender.
+
 ## 8.14.0 - 2026-12-10
 
 ### Adicionado

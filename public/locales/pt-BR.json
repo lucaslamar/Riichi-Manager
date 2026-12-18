@@ -4933,5 +4933,32 @@
       "button": "Continuar",
       "list": "Ver os níveis"
     }
+  },
+  "friendChallenge": {
+    "button": "Desafiar amigo",
+    "invite": "Te desafio no Riichi Manager: {{question}}",
+    "copied": "Link copiado. É só colar na conversa.",
+    "failed": "Não deu para compartilhar o link.",
+    "title": "Desafio de amigo",
+    "from": "{{name}} desafiou você",
+    "fromSomeone": "Um amigo desafiou você",
+    "finish": "Concluir",
+    "sendResult": "Enviar resultado",
+    "hubHelp": "Mande uma mão por link para um amigo resolver.",
+    "howTo": "Responda uma pergunta do Treino ou do Desafio do dia e toque em Desafiar amigo na correção. Seu amigo abre o link e resolve a mesma mão, sem cadastro. As perguntas de pontuação ainda não viram link.",
+    "share": {
+      "title": "Riichi Manager · Desafio de amigo",
+      "titleFrom": "Riichi Manager · Desafio de {{name}}"
+    },
+    "errors": {
+      "title": "Este link de desafio não abre",
+      "tipo": "O tipo de pergunta do link não existe.",
+      "mao": "A mão do link está escrita errado.",
+      "tamanho": "A mão do link não tem o número certo de pedras.",
+      "copias": "A mão do link tem mais de 4 pedras iguais.",
+      "semEspera": "A mão do link não está em tenpai, então não tem esperas.",
+      "help": "O link pode ter sido cortado ao copiar. Peça para o seu amigo mandar de novo.",
+      "back": "Ir para o Aprender"
+    }
   }
 }

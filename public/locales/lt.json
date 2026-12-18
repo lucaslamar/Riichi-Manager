@@ -5037,5 +5037,32 @@
       "button": "Tęsti",
       "list": "Žiūrėti lygius"
     }
+  },
+  "friendChallenge": {
+    "button": "Mesti iššūkį draugui",
+    "invite": "Metu tau iššūkį Riichi Manager: {{question}}",
+    "copied": "Nuoroda nukopijuota. Tiesiog įklijuokite ją pokalbyje.",
+    "failed": "Nepavyko pasidalyti nuoroda.",
+    "title": "Draugo iššūkis",
+    "from": "{{name}} metė jums iššūkį",
+    "fromSomeone": "Draugas metė jums iššūkį",
+    "finish": "Baigti",
+    "sendResult": "Siųsti rezultatą",
+    "hubHelp": "Nusiųskite ranką nuoroda, kad draugas ją išspręstų.",
+    "howTo": "Atsakykite į Treniruotės arba Dienos iššūkio klausimą ir paaiškinime palieskite Mesti iššūkį draugui. Draugas atidaro nuorodą ir sprendžia tą pačią ranką be registracijos. Taškų skaičiavimo klausimų dar negalima siųsti nuoroda.",
+    "share": {
+      "title": "Riichi Manager · Draugo iššūkis",
+      "titleFrom": "Riichi Manager · {{name}} iššūkis"
+    },
+    "errors": {
+      "title": "Ši iššūkio nuoroda neatsidaro",
+      "tipo": "Nuorodos klausimo tipas neegzistuoja.",
+      "mao": "Nuorodos ranka užrašyta neteisingai.",
+      "tamanho": "Nuorodos rankoje netinkamas akmenėlių skaičius.",
+      "copias": "Nuorodos rankoje yra daugiau nei 4 vienodi akmenėliai.",
+      "semEspera": "Nuorodos ranka nėra tenpai, todėl laukimų nėra.",
+      "help": "Kopijuojant nuoroda galėjo nusikirsti. Paprašykite draugo atsiųsti ją dar kartą.",
+      "back": "Eiti į Mokytis"
+    }
   }
 }
