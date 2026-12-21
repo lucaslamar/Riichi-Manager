@@ -26,7 +26,7 @@ export default function CardAcertoContas({
   const [explicacaoAberta, setExplicacaoAberta] = useState(false)
   const acerto = acertoDoResultado(linhas, apostas)
   const nome = (id: string) => nomeDe(Number(id) as Cadeira)
-  const dinheiro = (centavos: number) => formatarDinheiro(centavos, apostas.moeda, idioma)
+  const dinheiro = (centavos: number) => formatarDinheiro(centavos, idioma)
   const comSinal = (centavos: number) => `${centavos > 0 ? '+' : ''}${dinheiro(centavos)}`
   const taxa = t('bets.summary', {
     value: dinheiro(apostas.valorPorUnidade),

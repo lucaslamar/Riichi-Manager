@@ -474,14 +474,15 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 
 ## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.20.0)
 
-- Jogo responsável (pedido do usuário em 18/12/2026): ao ligar a aposta aparece um aviso de que é só para maiores de 18 anos, que o app não recebe nem paga dinheiro (só calcula o combinado entre os jogadores), para conferir as leis do país e que, para quem tem tendência a apostar, não recomendamos ligar. O app nunca movimenta dinheiro, não cobra nada e a aposta começa desligada. Os textos falam em acerto de contas entre jogadores, sem chamar para apostar.
+- Jogo responsável (pedido do usuário em 18/12/2026): ao ligar a aposta aparece um aviso de que é só para maiores de 18 anos, que os valores são em Riichi Coin, que o app não recebe nem paga nada (só calcula o combinado entre os jogadores), para conferir as leis do país e que, para quem tem tendência a apostar, não recomendamos ligar. O app nunca movimenta dinheiro, não cobra nada e a aposta começa desligada. Os textos falam em acerto de contas entre jogadores, sem chamar para apostar.
 - Estimativa antes de jogar (pedido do usuário em 18/12/2026), com as regras e a taxa da mesa e o mesmo arredondamento para cima do acerto: quanto paga o 4º que termina negativado (0 pontos, onde o tobi começa), quanto paga quem toma um double yakuman (ron de filho, 64.000) e termina em 4º com o resto, e quanto recebe o 1º que termina com 40.000 a mais que o inicial. Na uma flutuante, usa a menor de cada coluna. Sanma e partida já jogada não mostram estimativa.
 
 - Aposta é opcional e por partida. Começa desligada em toda Nova partida. Desligada, nada muda em tela, pontuação, ranking, histórico ou exportação.
-- A taxa é "a cada N pontos vale V": N (padrão 1.000) e V maiores que zero, sem negativo. Atalhos de V: 0,10 · 0,25 · 0,50 · 1,00 na moeda escolhida. A moeda padrão vem do idioma (pt-BR = BRL, en = USD, es e lt = EUR, ja = JPY, zh-Hans = CNY, ko = KRW) e o código ISO fica salvo com a partida.
-- A base do dinheiro é a pontuação final, com uma e oka (o `final` do `ResultadoFinal`, o mesmo do ranking). Nunca pontos brutos menos os iniciais.
+- Riichi Coin (decisão do usuário em 20/12/2026, depois de consultar uma advogada): todo valor de aposta é em Riichi Coin (RC), a moeda do app, em qualquer idioma. Não existe escolha de moeda real (R$, US$, € etc.). O formato tem centavos: "RC 0,25", negativo "-RC 2,50". Aposta salva antes, com moeda real, carrega como RC.
+- A taxa é "a cada N pontos vale V": N (padrão 1.000) e V maiores que zero, sem negativo. Atalhos de V: RC 0,10 · 0,25 · 0,50 · 1,00. Padrão RC 0,25 a cada 1.000 pontos.
+- A base do valor é a pontuação final, com uma e oka (o `final` do `ResultadoFinal`, o mesmo do ranking). Nunca pontos brutos menos os iniciais.
 - Arredondamento "como o fu": cada jogador, menos o 1º, arredonda para cima (rumo a +∞) até o próximo múltiplo de N. +8.200 vira +9.000, −12.100 vira −12.000 e múltiplo exato fica igual. Isso quebra a soma zero, então o 1º fica com a diferença: o valor dele é a soma dos outros com o sinal trocado (convenção dos salões japoneses). Empate em 1º segue a ordem do resultado da partida (prioridade da cadeira).
-- Dinheiro = (arredondado ÷ N) × V, sempre em inteiros da menor unidade da moeda. A soma dá exatamente zero.
+- Valor = (arredondado ÷ N) × V, sempre em inteiros de centésimos de RC. A soma dá exatamente zero.
 - Quem paga quem: o maior devedor paga ao maior credor até zerar todo mundo, no máximo 3 transferências com 4 jogadores (2 no Sanma).
 - Registrar partida finalizada (avulsa e mesa do clube): a aposta fica no topo da folha Regras da partida, desligada a cada registro novo. No torneio e no modo Chinês não aparece. Salvar para continuar ainda não guarda a aposta: ao retomar, ela volta desligada.
 - Partida finalizada (Histórico): dá para ligar, mudar ou desligar a aposta depois. Isso nunca muda os pontos nem o resultado gravado.

@@ -3,19 +3,18 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import {
   apostasValidas,
   ATALHOS_VALOR,
-  casasDaMoeda,
+  CASAS_RC,
   formatarDinheiro,
-  MOEDAS,
   type ConfigApostas,
 } from '@/dominios/apostas/logica/apostas'
 import { estimarApostas, type BaseEstimativa } from '@/dominios/apostas/logica/acerto'
 import BotoesOpcao from './BotoesOpcao'
 import '../apostas.css'
 
-/** "1,5" ou "1.5" na menor unidade da moeda; vazio ou inválido vira 0, que bloqueia salvar. */
-function lerValor(texto: string, casas: number): number {
+/** "1,5" ou "1.5" em centésimos de RC; vazio ou inválido vira 0, que bloqueia salvar. */
+function lerValor(texto: string): number {
   const numero = Number(texto.trim().replace(',', '.'))
-  return texto.trim() !== '' && Number.isFinite(numero) ? Math.round(numero * 10 ** casas) : 0
+  return texto.trim() !== '' && Number.isFinite(numero) ? Math.round(numero * 10 ** CASAS_RC) : 0
 }
 
 /** Liga a aposta e diz quanto vale cada N pontos. Inválido mostra o aviso e bloqueia salvar. */
@@ -30,16 +29,14 @@ export default function CamposApostas({
   base?: BaseEstimativa
 }) {
   const { t, idioma } = useI18n()
-  const casas = casasDaMoeda(apostas.moeda)
-  const textoDoValor = (valor: number, casasMoeda = casas) =>
+  const textoDoValor = (valor: number) =>
     new Intl.NumberFormat(idioma, {
-      minimumFractionDigits: casasMoeda,
-      maximumFractionDigits: casasMoeda,
+      minimumFractionDigits: CASAS_RC,
+      maximumFractionDigits: CASAS_RC,
       useGrouping: false,
-    }).format(valor / 10 ** casasMoeda)
+    }).format(valor / 10 ** CASAS_RC)
   const [textoPontos, setTextoPontos] = useState(String(apostas.pontosPorUnidade))
   const [textoValor, setTextoValor] = useState(textoDoValor(apostas.valorPorUnidade))
-  const moedas = MOEDAS.includes(apostas.moeda as (typeof MOEDAS)[number]) ? MOEDAS : [...MOEDAS, apostas.moeda]
 
   const mudarValor = (valorPorUnidade: number) => {
     setTextoValor(textoDoValor(valorPorUnidade))
@@ -105,29 +102,9 @@ export default function CamposApostas({
                 aria-invalid={!(apostas.valorPorUnidade > 0)}
                 onChange={(evento) => {
                   setTextoValor(evento.target.value)
-                  aoMudar({ ...apostas, valorPorUnidade: lerValor(evento.target.value, casas) })
+                  aoMudar({ ...apostas, valorPorUnidade: lerValor(evento.target.value) })
                 }}
               />
-            </label>
-            <label className="cfg-campo">
-              <span className="cfg-campo-rotulo">{t('bets.currency')}</span>
-              <select
-                className="cfg-entrada"
-                value={apostas.moeda}
-                onChange={(evento) => {
-                  const moeda = evento.target.value
-                  const novasCasas = casasDaMoeda(moeda)
-                  const valorPorUnidade = lerValor(textoValor, novasCasas)
-                  setTextoValor(textoDoValor(valorPorUnidade, novasCasas))
-                  aoMudar({ ...apostas, moeda, valorPorUnidade })
-                }}
-              >
-                {moedas.map((moeda) => (
-                  <option key={moeda} value={moeda}>
-                    {moeda}
-                  </option>
-                ))}
-              </select>
             </label>
           </div>
 
@@ -139,7 +116,7 @@ export default function CamposApostas({
               aoEscolher={mudarValor}
               opcoes={ATALHOS_VALOR.map((valor) => ({
                 valor,
-                rotulo: formatarDinheiro(valor, apostas.moeda, idioma),
+                rotulo: formatarDinheiro(valor, idioma),
               }))}
             />
           </div>
@@ -148,7 +125,7 @@ export default function CamposApostas({
             <>
               <p className="cfg-ajuda">
                 {t('bets.summary', {
-                  value: formatarDinheiro(apostas.valorPorUnidade, apostas.moeda, idioma),
+                  value: formatarDinheiro(apostas.valorPorUnidade, idioma),
                   points: new Intl.NumberFormat(idioma).format(apostas.pontosPorUnidade),
                 })}
               </p>
@@ -169,7 +146,7 @@ export default function CamposApostas({
 function EstimativaApostas({ base, apostas }: { base: BaseEstimativa; apostas: ConfigApostas }) {
   const { t, idioma } = useI18n()
   const estimativa = estimarApostas(base, apostas)
-  const dinheiro = (centavos: number) => formatarDinheiro(centavos, apostas.moeda, idioma)
+  const dinheiro = (centavos: number) => formatarDinheiro(centavos, idioma)
   return (
     <div className="apc-estimativa">
       <strong>{t('bets.estimateTitle')}</strong>

@@ -153,12 +153,12 @@ export function gerarPartidasDeTeste(agora: Date, quantidade = 80, semente = 202
 }
 
 const APOSTAS_TESTE: readonly ConfigApostas[] = [
-  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 25, moeda: 'BRL' },
-  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 100, moeda: 'BRL' },
-  { ativa: true, pontosPorUnidade: 100, valorPorUnidade: 50, moeda: 'JPY' },
+  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 25 },
+  { ativa: true, pontosPorUnidade: 1000, valorPorUnidade: 100 },
+  { ativa: true, pontosPorUnidade: 100, valorPorUnidade: 50 },
 ]
 
-/** Uma em cada quatro avulsas finalizadas ganha aposta, com taxas e moedas variadas. */
+/** Uma em cada quatro avulsas finalizadas ganha aposta, com taxas variadas. */
 export function comApostasDeTeste(partidas: readonly Partida[]): Partida[] {
   return partidas.map((partida, indice) =>
     indice % 4 === 0 ? { ...partida, apostas: APOSTAS_TESTE[(indice / 4) % APOSTAS_TESTE.length] } : partida,

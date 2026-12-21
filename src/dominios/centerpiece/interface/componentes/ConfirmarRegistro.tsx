@@ -159,7 +159,7 @@ export default function ConfirmarRegistro({
                   <strong className={linha.final < 0 ? 'ptd-negativo' : 'ptd-positivo'}>{comSinal(linha.final)}</strong>
                   <span className={`fin-dinheiro ${(saldoDe(linha.cadeira) ?? 0) < 0 ? 'ptd-negativo' : 'ptd-positivo'}`}>
                     <span className="sr-only">{t('bets.title')}: </span>
-                    {`${(saldoDe(linha.cadeira) ?? 0) > 0 ? '+' : ''}${formatarDinheiro(saldoDe(linha.cadeira) ?? 0, apostas.moeda, idioma)}`}
+                    {`${(saldoDe(linha.cadeira) ?? 0) > 0 ? '+' : ''}${formatarDinheiro(saldoDe(linha.cadeira) ?? 0, idioma)}`}
                   </span>
                 </span>
               ) : (

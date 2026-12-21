@@ -38,7 +38,7 @@ export default function SetupPartida({
   const [escolhendo, setEscolhendo] = useState<Cadeira | null>(null)
   const [regrasAbertas, setRegrasAbertas] = useState(false)
   // Aposta começa desligada em toda partida nova.
-  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao(idioma))
+  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao())
   const { regrasSanma } = useConfigSanma()
   const [variante, setVariante] = useVarianteModulo('partida')
   const sanma = variante === 'sanma'
@@ -149,7 +149,7 @@ export default function SetupPartida({
           <ResumoRegrasCalculo regras={config.regrasCalculo} className="ptd-apoio" />
           {apostasLigadas(apostas) && (
             <span className="ptd-apoio">
-              {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, apostas.moeda, idioma), points: numero(apostas.pontosPorUnidade) })}`}
+              {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, idioma), points: numero(apostas.pontosPorUnidade) })}`}
             </span>
           )}
         </span>

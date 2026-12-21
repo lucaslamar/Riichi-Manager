@@ -140,7 +140,7 @@ export default function RegistrarFinalizada({
   const { jogadores } = useJogadores()
   const { partidas, adicionar } = usePartidas()
   // Aposta começa desligada, como na Nova partida.
-  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao(idioma))
+  const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao())
   const chines = useModoJogoAtual() === 'mcr'
   const placaresMcr = usePlacaresMcr()
   const [registro, mudarRegistro, descartarRegistro] = useRegistroMcr(mesaMcr)
@@ -633,7 +633,7 @@ export default function RegistrarFinalizada({
             )}
             {apostasLigadas(apostas) && (
               <span className="ptd-apoio">
-                {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, apostas.moeda, idioma), points: numero(apostas.pontosPorUnidade) })}`}
+                {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, idioma), points: numero(apostas.pontosPorUnidade) })}`}
               </span>
             )}
           </span>

@@ -161,7 +161,7 @@ export default function PaginaHistorico({
         )}
         {apostasAbertas && (
           <FolhaApostas
-            inicial={aberta.apostas ?? { ...apostasPadrao(idioma), ativa: true }}
+            inicial={aberta.apostas ?? { ...apostasPadrao(), ativa: true }}
             aoFechar={() => setApostasAbertas(false)}
             aoSalvar={(apostas) => {
               // Só a aposta muda: pontos, resultado e ranking da partida ficam como estão.

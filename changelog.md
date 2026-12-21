@@ -4,10 +4,10 @@
 
 ### Adicionado
 
-- **Apostas e acerto de contas**: a Nova partida ganhou a aba Apostas nas regras da mesa, desligada por padrão. Com ela ligada, a mesa diz quanto vale cada tanto de pontos (por exemplo R$ 0,25 a cada 1.000) e, no fim, o card "Acerto de contas" mostra o saldo de cada um e quem paga quem, com o menor número de transferências. A conta usa a pontuação final com uma e oka, arredonda para cima como o fu e deixa a diferença com o 1º. O ⓘ explica a conta com os números da partida, e o botão de compartilhar manda o texto pronto para o WhatsApp.
-- **Aposta no Registrar partida finalizada**: a folha, agora chamada Regras da partida, ganhou a aposta no topo, desligada por padrão. Ligada, o resumo das regras mostra a taxa, o Confirmar resultado mostra o dinheiro de cada um na própria linha, junto com o ranking, e quem paga quem embaixo e a partida entra no Histórico com ele.
-- **Aviso de jogo responsável:** ao ligar a aposta, a folha avisa que é só para maiores de 18 anos, que o app não movimenta dinheiro, para conferir as leis do seu país e que não recomendamos ligar para quem tem tendência a apostar.
-- **Quanto pode sair do bolso:** ao ligar a aposta, a folha mostra quanto paga o 4º que termina negativado, quanto paga quem toma um double yakuman e quanto recebe o 1º com 40.000 a mais, com as regras e a taxa da mesa.
+- **Apostas e acerto de contas**: a Nova partida ganhou a aba Apostas nas regras da mesa, desligada por padrão. Com ela ligada, a mesa diz quanto vale cada tanto de pontos em Riichi Coin, a moeda do app (por exemplo RC 0,25 a cada 1.000) e, no fim, o card "Acerto de contas" mostra o saldo de cada um e quem paga quem, com o menor número de transferências. A conta usa a pontuação final com uma e oka, arredonda para cima como o fu e deixa a diferença com o 1º. O ⓘ explica a conta com os números da partida, e o botão de compartilhar manda o texto pronto para o WhatsApp.
+- **Aposta no Registrar partida finalizada**: a folha, agora chamada Regras da partida, ganhou a aposta no topo, desligada por padrão. Ligada, o resumo das regras mostra a taxa, o Confirmar resultado mostra o valor de cada um na própria linha, junto com o ranking, e quem paga quem embaixo e a partida entra no Histórico com ele.
+- **Aviso de jogo responsável:** ao ligar a aposta, a folha avisa que é só para maiores de 18 anos, que os valores são em Riichi Coin e o app não recebe nem paga nada, para conferir as leis do seu país e que não recomendamos ligar para quem tem tendência a apostar.
+- **Quanto pode ganhar ou perder:** ao ligar a aposta, a folha mostra quanto paga o 4º que termina negativado, quanto paga quem toma um double yakuman e quanto recebe o 1º com 40.000 a mais, com as regras e a taxa da mesa.
 - **Aposta numa partida já jogada**: no detalhe do Histórico, "Adicionar aposta" liga ou muda a aposta sem mexer nos pontos. Partidas com aposta contam no ranking como qualquer outra.
 
 ## 8.19.0 - 2026-12-18
