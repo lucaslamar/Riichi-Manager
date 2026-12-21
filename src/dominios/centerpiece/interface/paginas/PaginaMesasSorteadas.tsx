@@ -177,6 +177,17 @@ export default function PaginaMesasSorteadas({
         </small>
       </p>
 
+      {/* Quem fica de fora vem antes das mesas: é a primeira coisa que o grupo pergunta. */}
+      {deFora.length > 0 && (
+        <section className="clb-mesa clb-de-fora" aria-labelledby="clb-de-fora-titulo">
+          <h3 id="clb-de-fora-titulo" className="clb-mesa-titulo">
+            {t('match.club.sitOutTitle', { count: deFora.length })}
+          </h3>
+          <p className="clb-de-fora-nomes">{nomesDeFora}</p>
+          <p className="clb-mesa-aviso">{t('match.club.sitOutHelp', { count: deFora.length })}</p>
+        </section>
+      )}
+
       {dia.estatistica && (
         <QualidadeSorteio
           key={sorteio.encontro.id}
@@ -241,16 +252,6 @@ export default function PaginaMesasSorteadas({
           )
         })}
       </ul>
-
-      {deFora.length > 0 && (
-        <section className="clb-mesa clb-de-fora" aria-labelledby="clb-de-fora-titulo">
-          <h3 id="clb-de-fora-titulo" className="clb-mesa-titulo">
-            {t('match.club.sitOutTitle', { count: deFora.length })}
-          </h3>
-          <p className="clb-de-fora-nomes">{nomesDeFora}</p>
-          <p className="clb-mesa-aviso">{t('match.club.sitOutHelp', { count: deFora.length })}</p>
-        </section>
-      )}
 
       {aviso && (
         <p className="ptd-aviso" role="status">

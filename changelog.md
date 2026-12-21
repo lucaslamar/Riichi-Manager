@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.22.1 - 2026-12-21
+
+### Alterado
+
+- **Quem fica de fora em cima**: nas mesas sorteadas do clube, o cartão de quem fica de fora agora vem logo abaixo da faixa do encontro, antes das mesas.
+
 ## 8.22.0 - 2026-12-21
 
 ### Adicionado
