@@ -5,6 +5,9 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
+import FolhaFormatoMesas from '@/compartilhado/interface/componentes/sorteio/FolhaFormatoMesas'
+import type { FormatoTextoMesas } from '@/compartilhado/interface/componentes/sorteio/formatoTextoMesas'
+import { textoCompactoDasMesas } from '@/compartilhado/sorteio/textoMesas'
 import { situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
 import { chaveDaEntrada, textoDasMesas } from '../../logica/listaClube'
 import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
@@ -30,6 +33,7 @@ export default function PaginaMesasSorteadas({
   const { t, idioma } = useI18n()
   const { sorteio, encontros, sortearDeNovo, abortarEncontro, comecarDoZero } = useClube()
   const [menu, setMenu] = useState(false)
+  const [escolhendoFormato, setEscolhendoFormato] = useState(false)
   const [zerando, setZerando] = useState(false)
   const [abortandoEncontro, setAbortandoEncontro] = useState(false)
   const { partidas: partidasRiichi } = usePartidas()
@@ -69,12 +73,22 @@ export default function PaginaMesasSorteadas({
   const pessoas = sorteio.encontro.jogadores.length
   const dica = dia.proxima > 1 ? t('match.clubDay.newDrawHint', { n: dia.proxima }) : undefined
 
-  const compartilhar = async () => {
-    const texto = textoDasMesas(sorteio.mesas, {
-      titulo: t('match.club.shareTitle', { date: data }),
-      mesa: (numero) => t('match.table.number', { number: numero }),
-      vento: (vento) => t(CHAVE_VENTO[vento]),
-    })
+  const compartilhar = async (formato: FormatoTextoMesas) => {
+    setEscolhendoFormato(false)
+    const mesa = (numero: number) => t('match.table.number', { number: numero })
+    const texto =
+      formato === 'nomes'
+        ? textoCompactoDasMesas(
+            sorteio.mesas.map((sorteada) => ({
+              rotulo: mesa(sorteada.numero),
+              nomes: sorteada.assentos.map(({ jogador }) => jogador.nome),
+            })),
+          )
+        : textoDasMesas(sorteio.mesas, {
+            titulo: t('match.club.shareTitle', { date: data }),
+            mesa,
+            vento: (vento) => t(CHAVE_VENTO[vento]),
+          })
     const resultado = await compartilharTexto(texto, t('match.club.resultTitle'))
     if (resultado === 'copiado') mostrar(t('match.club.copied'))
     if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
@@ -111,7 +125,8 @@ export default function PaginaMesasSorteadas({
               className="cm-btn-icone"
               aria-label={t('match.club.share')}
               title={t('match.club.share')}
-              onClick={compartilhar}
+              aria-haspopup="dialog"
+              onClick={() => setEscolhendoFormato(true)}
             >
               <i className="fas fa-share-nodes" aria-hidden="true" />
             </button>
@@ -203,6 +218,10 @@ export default function PaginaMesasSorteadas({
         <p className="ptd-aviso" role="status">
           {aviso}
         </p>
+      )}
+
+      {escolhendoFormato && (
+        <FolhaFormatoMesas aoEscolher={compartilhar} aoFechar={() => setEscolhendoFormato(false)} />
       )}
 
       {menu && (

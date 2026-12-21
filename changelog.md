@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.21.0 - 2026-12-21
+
+### Adicionado
+
+- **Copiar as mesas só com os nomes**: no resultado do sorteio do clube e no Compartilhar > Texto da rodada do torneio, dá para escolher entre "Com ventos", o texto de sempre, e "Só os nomes", uma mesa por linha ("Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D"), pronto para colar no WhatsApp. O app lembra a última escolha. No PC, o texto é copiado.
+
 ## 8.20.1 - 2026-12-20
 
 ### Corrigido

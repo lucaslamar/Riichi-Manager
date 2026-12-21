@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict'
 import type { ArmazenamentoChaveValor } from '../src/compartilhado/persistencia/armazenamento'
 import { formatoValido, lerCortes } from '../src/dominios/torneio/logica/configuracao'
+import { textoDaRodada } from '../src/dominios/torneio/logica/mesas'
 import { analisarLista, entradasDoTorneio, idsDaLista, limparColagem } from '../src/dominios/torneio/logica/listaTorneio'
 import { rodadaAleatoria } from '../src/dominios/torneio/logica/formatos/rodadaAleatoria'
 import type { Jogador } from '../src/dominios/jogadores/logica/jogadores'
@@ -328,5 +329,32 @@ assert.ok(podeEncerrar({ status: 'em_andamento' }))
 assert.ok(!podeEncerrar({ status: 'rascunho' }))
 assert.ok(!podeEncerrar({ status: 'finalizado' }))
 assert.ok(!podeEncerrar({ status: 'em_andamento', transferidoEm: '2026-11-21' }))
+
+{
+  // Compartilhar só os nomes: uma mesa por linha, sem ventos e sem a cadeira vazia do Sanma.
+  const rotulos = {
+    titulo: 'Rodada 1',
+    mesa: (numero: number) => `Mesa ${numero}`,
+    vento: (vento: string) => vento,
+    nome: (id: string) => ({ a: 'Jogador A', b: 'Jogador B', c: 'Jogador C', d: 'Jogador D', e: 'Jogador É', f: 'Silva, F', g: 'Jogador G' })[id] ?? id,
+    ventos: false,
+  }
+  const rodada = {
+    numero: 1,
+    geradaEm: agora.toISOString(),
+    mesas: [
+      { numero: 1, assentos: ['a', 'b', 'c', 'd'] as [string, string, string, string] },
+      { numero: 2, assentos: ['e', 'f', 'g', ''] as [string, string, string, string] },
+    ],
+  }
+  assert.equal(
+    textoDaRodada(rodada, rotulos),
+    'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D\nMesa 2: Jogador É, Silva, F, Jogador G',
+  )
+  assert.equal(textoDaRodada({ ...rodada, mesas: rodada.mesas.slice(0, 1) }, rotulos), 'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D')
+  const comVentos = textoDaRodada(rodada, { ...rotulos, ventos: true })
+  assert.ok(comVentos.startsWith('Rodada 1\n\n*Mesa 1*\n東 leste: Jogador A'), 'com ventos continua igual')
+  assert.ok(!comVentos.includes('北 norte: \n') && comVentos.endsWith('西 oeste: Jogador G'), 'Sanma sem o Norte')
+}
 
 console.log('Torneio: modelo, histórico, migração, lista e configurações ok.')

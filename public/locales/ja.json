@@ -1957,6 +1957,15 @@
       "copied": "クリップボードにコピーしました",
       "shareFailed": "共有できませんでした。",
       "share": "共有",
+      "shareFormat": {
+        "title": "共有の形式",
+        "winds": "風あり",
+        "windsHelp": "各卓の席ごとの風つき",
+        "names": "名前のみ",
+        "namesHelp": "1卓を1行で、風なし",
+        "full": "すべて",
+        "fullHelp": "各卓の状況と結果つき"
+      },
       "meeting": "クラブ例会",
       "redraw": "もう一度抽選",
       "redrawTitle": "もう一度抽選しますか？",

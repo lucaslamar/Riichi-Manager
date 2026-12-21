@@ -1976,6 +1976,15 @@
       "copied": "Copied to clipboard",
       "shareFailed": "Could not share.",
       "share": "Share",
+      "shareFormat": {
+        "title": "How to share",
+        "winds": "With winds",
+        "windsHelp": "Each table with the wind of each seat",
+        "names": "Names only",
+        "namesHelp": "One table per line, no winds",
+        "full": "Full",
+        "fullHelp": "The tables with status and results"
+      },
       "meeting": "Club meeting",
       "redraw": "Draw again",
       "redrawTitle": "Draw again?",

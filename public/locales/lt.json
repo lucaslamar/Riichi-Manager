@@ -2014,6 +2014,15 @@
       "copied": "Nukopijuota į iškarpinę",
       "shareFailed": "Nepavyko pasidalyti.",
       "share": "Dalintis",
+      "shareFormat": {
+        "title": "Kaip dalintis",
+        "winds": "Su vėjais",
+        "windsHelp": "Kiekvienas stalas su kiekvienos vietos vėju",
+        "names": "Tik vardai",
+        "namesHelp": "Vienas stalas eilutėje, be vėjų",
+        "full": "Visas",
+        "fullHelp": "Stalai su būsena ir rezultatais"
+      },
       "meeting": "Klubo susitikimas",
       "redraw": "Burti iš naujo",
       "redrawTitle": "Burti iš naujo?",

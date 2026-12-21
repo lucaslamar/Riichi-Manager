@@ -17,6 +17,7 @@ import {
   type SorteioClube,
 } from '../src/dominios/centerpiece/logica/encontroClube'
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
+import { textoCompactoDasMesas } from '../src/compartilhado/sorteio/textoMesas'
 import {
   acrescentarNomes,
   chaveDaEntrada,
@@ -220,6 +221,24 @@ teste('compartilhar: texto simples com kanji, vento e nome', () => {
     'Riichi Manager · Mesas do clube · 05/11/2026\n\nMesa 1\n東 Leste: Ana\n南 Sul: Bruno\n西 Oeste: Carla\n北 Norte: Diego',
   )
   assert.equal(KANJI_VENTO.leste, '東')
+})
+
+teste('compartilhar só os nomes: uma mesa por linha, na ordem das cadeiras', () => {
+  const duas = textoCompactoDasMesas([
+    { rotulo: 'Mesa 1', nomes: ['Jogador A', 'Jogador B', 'Jogador C', 'Jogador D'] },
+    { rotulo: 'Mesa 2', nomes: ['Jogador E', 'Jogador F', 'Jogador G', 'Jogador H'] },
+  ])
+  assert.equal(duas, 'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D\nMesa 2: Jogador E, Jogador F, Jogador G, Jogador H')
+  assert.equal(
+    textoCompactoDasMesas([{ rotulo: 'Mesa 1', nomes: ['Jogador A', 'Jogador B', 'Jogador C', 'Jogador D'] }]),
+    'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D',
+  )
+  assert.equal(
+    textoCompactoDasMesas([{ rotulo: 'Mesa 1', nomes: ['Ána Paula', 'Silva, João', 'Zé', 'Çaio'] }]),
+    'Mesa 1: Ána Paula, Silva, João, Zé, Çaio',
+    'vírgula e acento ficam como foram escritos',
+  )
+  assert.equal(textoCompactoDasMesas([]), '')
 })
 
 teste('convidado: reconhecido pelo prefixo do id', () => {

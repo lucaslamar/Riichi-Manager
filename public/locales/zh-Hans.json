@@ -1957,6 +1957,15 @@
       "copied": "已复制到剪贴板",
       "shareFailed": "无法分享。",
       "share": "分享",
+      "shareFormat": {
+        "title": "分享方式",
+        "winds": "带风位",
+        "windsHelp": "每桌附上各座位的风位",
+        "names": "只有名字",
+        "namesHelp": "每桌一行，不带风位",
+        "full": "完整",
+        "fullHelp": "各桌的状态和结果"
+      },
       "meeting": "俱乐部聚会",
       "redraw": "重新抽签",
       "redrawTitle": "重新抽签？",

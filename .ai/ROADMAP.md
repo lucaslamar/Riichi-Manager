@@ -44,6 +44,26 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 - **W.O. no meio da partida:** confirmar a ordem com dois ou mais W.O. e definir valores para o Chinês.
 - **Salvar para continuar:** levar ao Chinês (hoje o rascunho dele já salva sozinho, sem rodada nem lista) e ao Finalizar mesa do torneio.
 
+## Gestão de mesas do clube (ideias do usuário em 21/12/2026)
+
+Viraram os passos 34 a 38 (o 34, copiar as mesas sem os ventos, já saiu na 8.21.0) do `specs/PROMPTS.md`. Cada passo lista as decisões que o Claude Code confirma com o usuário antes de codar.
+
+- **Sortear quem fica de fora** (passo 35): com 13 pessoas, por exemplo, 3 mesas e 1 de fora. Proposta: rodízio justo no mesmo dia (quem já ficou de fora tem a menor chance de ficar de novo) e marcas de "não sortear".
+- **Staff para fechar mesa no torneio** (passo 36): lista de staff no torneio, sugerida quando faltam pessoas para fechar uma mesa ou no lugar do WO. Proposta: o resultado conta para os outros três, e o staff fica fora da classificação e do prêmio.
+- **Mesa de Sanma quando sobram 3** (passo 38, decisão do usuário em 21/12/2026): não gostou de mesas de 3 como regra. Vira uma opção nos Ajustes, desligada por padrão, que só monta uma mesa de Sanma quando sobram exatamente 3 (7, 11, 15…). Com 1 ou 2 sobrando, ficam de fora. Só no Riichi.
+- **Relógio estilo xadrez na mesa** (passo 37): reserva de tempo por jogador, com alguns segundos livres por vez. O timer por vez de hoje continua como padrão. Não confundir com o relógio LCD da rodada do torneio, que só tem a cara de relógio de xadrez. Proposta: só avisa quando a reserva acaba, sem penalidade.
+
+## Sugestões do Claude aguardando aprovação (21/12/2026)
+
+Passos com ⏸ no `specs/PROMPTS.md` (38 a 43). Nada disso entra sem o sim do usuário.
+
+- Modo telão: as mesas da rodada em tela cheia para TV, projetor ou tablet (passo 39).
+- Desfazer em vez de confirmar nas listas, como pede a Apple HIG para ações frequentes e reversíveis (passo 40).
+- Auditoria de tamanho de texto (zoom de 200%) e contraste AA nos três temas (passo 41).
+- Um executor de testes com resumo e um CI que só verifica os PRs, sem deploy (passo 42).
+- Dividir BUSINESS e DESIGN por domínio para cada prompt ler menos contexto (passo 43).
+- Sem passo ainda: dividir os maiores arquivos (`calculadoras/responsivo.css`, `RegistrarFinalizada`, `PaginaMesasTorneio`, `PlacarPartida`, `ConfigMesaSheet`) com os testes de captura do iPad como guarda, e um núcleo único para os relógios (`vez.ts`, `torneio/logica/relogio.ts` e o de xadrez).
+
 ## Premiação
 
 - Controle de pagamento de parcelas por jogador.

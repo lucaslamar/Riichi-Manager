@@ -1,0 +1,69 @@
+import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import Modal from '@/compartilhado/interface/componentes/modal/Modal'
+import {
+  gravarFormatoTextoMesas,
+  lerFormatoTextoMesas,
+  type FormatoTextoMesas,
+} from './formatoTextoMesas'
+
+/**
+ * Folha de ações do texto das mesas (Clube e Torneio): o texto de sempre ou só os
+ * nomes, uma mesa por linha. A última escolha vem primeiro.
+ */
+export default function FolhaFormatoMesas({
+  aoEscolher,
+  aoFechar,
+  completo = false,
+}: {
+  aoEscolher: (formato: FormatoTextoMesas) => void
+  aoFechar: () => void
+  /** Torneio sem ventos no app: o texto de sempre é "Completo" (status e resultados). */
+  completo?: boolean
+}) {
+  const { t } = useI18n()
+  const opcoes: { formato: FormatoTextoMesas; icone: string; rotulo: string; ajuda: string }[] = [
+    {
+      formato: 'ventos',
+      icone: 'fa-compass',
+      rotulo: t(completo ? 'match.club.shareFormat.full' : 'match.club.shareFormat.winds'),
+      ajuda: t(completo ? 'match.club.shareFormat.fullHelp' : 'match.club.shareFormat.windsHelp'),
+    },
+    {
+      formato: 'nomes',
+      icone: 'fa-align-left',
+      rotulo: t('match.club.shareFormat.names'),
+      ajuda: t('match.club.shareFormat.namesHelp'),
+    },
+  ]
+  if (lerFormatoTextoMesas() === 'nomes') opcoes.reverse()
+
+  return (
+    <Modal
+      titulo={t('match.club.shareFormat.title')}
+      aoFechar={aoFechar}
+      rotuloFechar={t('actions.close')}
+      tamanho="pequena"
+    >
+      <ul className="trn-menu trn-compartilhar">
+        {opcoes.map((opcao) => (
+          <li key={opcao.formato}>
+            <button
+              type="button"
+              aria-label={`${opcao.rotulo}. ${opcao.ajuda}`}
+              onClick={() => {
+                gravarFormatoTextoMesas(opcao.formato)
+                aoEscolher(opcao.formato)
+              }}
+            >
+              <i className={`fas ${opcao.icone}`} aria-hidden="true" />
+              <span>
+                {opcao.rotulo}
+                <small>{opcao.ajuda}</small>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Modal>
+  )
+}

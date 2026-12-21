@@ -22,6 +22,7 @@ import {
   reiniciarSorteio,
   sortearDeNovo,
   statusNaTela,
+  textoDaRodada,
   trocarMesa,
   trocarRodada,
 } from '../../logica/mesas'
@@ -749,6 +750,21 @@ export default function PaginaMesasTorneio({
           nomeArquivo={nomeDeArquivo(torneio.nome, t('tournament.tables.round', { round: rodada.numero }))}
           aoAvisar={mostrar}
           aoFechar={() => setCompartilhando(false)}
+          mesasSoNomes={{
+            titulo: torneio.nome,
+            completo: !comVentos,
+            texto: () =>
+              textoDaRodada(rodada, {
+                titulo: torneio.nome,
+                mesa: (numeroMesa) =>
+                  ehMesaFinal(torneio, rodada)
+                    ? t('tournament.tables.finalTable')
+                    : t('match.table.number', { number: numeroMesa }),
+                vento: (vento) => t(CHAVE_VENTO[vento]),
+                nome: nomeDe,
+                ventos: false,
+              }),
+          }}
           extras={[
             {
               icone: 'fa-file-export',

@@ -1957,6 +1957,15 @@
       "copied": "클립보드에 복사했어요",
       "shareFailed": "공유하지 못했어요.",
       "share": "공유",
+      "shareFormat": {
+        "title": "공유 방식",
+        "winds": "바람 포함",
+        "windsHelp": "탁마다 자리별 바람 포함",
+        "names": "이름만",
+        "namesHelp": "한 줄에 한 탁, 바람 없이",
+        "full": "전체",
+        "fullHelp": "탁별 상태와 결과 포함"
+      },
       "meeting": "클럽 모임",
       "redraw": "다시 추첨",
       "redrawTitle": "다시 추첨할까요?",

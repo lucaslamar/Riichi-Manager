@@ -1983,6 +1983,15 @@
       "copied": "Copiado al portapapeles",
       "shareFailed": "No se pudo compartir.",
       "share": "Compartir",
+      "shareFormat": {
+        "title": "Cómo compartir",
+        "winds": "Con vientos",
+        "windsHelp": "Cada mesa con el viento de cada asiento",
+        "names": "Solo los nombres",
+        "namesHelp": "Una mesa por línea, sin vientos",
+        "full": "Completo",
+        "fullHelp": "Las mesas con el estado y los resultados"
+      },
       "meeting": "Encuentro del club",
       "redraw": "Sortear de nuevo",
       "redrawTitle": "¿Sortear de nuevo?",

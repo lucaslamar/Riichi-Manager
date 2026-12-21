@@ -58,6 +58,8 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Convidado é reconhecido pelo nome sem acento e sem maiúscula, também se for cadastrado no meio do dia.
 - "Começar do zero" marca os sorteios de hoje com `foraDoDia`: deixam de contar, sem sair do histórico.
 - O clube continua só de 4 pessoas por mesa (Sanma no clube ainda não existe).
+- Hoje o sorteio do clube só sai com múltiplo de 4 (`sortearMesas` recusa com `naoMultiplo`). Com sobra, o rodapé da lista mostra quantos faltam e quantos sobram, e o organizador tira ou acrescenta nomes à mão. O sortear quem fica de fora é o passo 35 do `PROMPTS.md`.
+- Compartilhar as mesas (8.21.0, Clube e Torneio, Riichi e MCR): o texto com os ventos continua igual e é o padrão. A outra opção, Só os nomes, manda uma mesa por linha ("Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D"), sem título, na ordem das cadeiras do sorteio (o Leste vem primeiro, sem dizer). No Sanma a cadeira vazia não entra. O app lembra a última escolha. No torneio, Só os nomes não leva status nem resultado, e sem ventos no app a primeira opção se chama Completo.
 
 ### Ranking do torneio
 

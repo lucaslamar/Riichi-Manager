@@ -7,6 +7,7 @@ import { proximaRodada, rodadasIniciais } from './formatos'
 import { comRegrasDoFormato, relogioParado, statusDaMesa, type StatusMesa } from './torneio'
 import type { MesaTorneio, Relogio, RodadaTorneio, Torneio } from './tipos'
 import type { RodadaDoSorteio } from '@/compartilhado/sorteio/contagens'
+import { textoCompactoDasMesas } from '@/compartilhado/sorteio/textoMesas'
 
 export function relogioDaRodada(torneio: Torneio, rodada: RodadaTorneio): Relogio {
   return rodada.relogio ?? relogioParado(torneio.timers.rodadaSegundos)
@@ -123,7 +124,10 @@ export function maoAtual(partida: Partida): string {
   return `${KANJI_VENTO[partida.placar.rodadaVento]}${partida.placar.rodadaNumero}`
 }
 
-/** Texto para o WhatsApp: rodada, mesas, ventos e nomes. */
+/**
+ * Texto para o WhatsApp: rodada, mesas, ventos e nomes. Sem os ventos, o texto
+ * compacto do Clube: uma mesa por linha, sem título.
+ */
 export function textoDaRodada(
   rodada: RodadaTorneio,
   rotulos: {
@@ -131,20 +135,26 @@ export function textoDaRodada(
     mesa: (numero: number) => string
     vento: (vento: Vento) => string
     nome: (jogadorId: string) => string
-    /** false: só os nomes, os ventos saem na mesa. */
+    /** false: só os nomes, uma mesa por linha. */
     ventos?: boolean
   },
 ): string {
+  // Sanma: a cadeira vazia (北) não entra.
+  if (rotulos.ventos === false) {
+    return textoCompactoDasMesas(
+      rodada.mesas.map((mesa) => ({
+        rotulo: rotulos.mesa(mesa.numero),
+        nomes: mesa.assentos.map((jogadorId) => (jogadorId === '' ? '' : rotulos.nome(jogadorId))),
+      })),
+    )
+  }
   const blocos = rodada.mesas.map((mesa) =>
     [
       `*${rotulos.mesa(mesa.numero)}*`,
-      // Sanma: a cadeira vazia (北) não entra.
       ...mesa.assentos.flatMap((jogadorId, indice) =>
         jogadorId === ''
           ? []
-          : rotulos.ventos === false
-            ? `• ${rotulos.nome(jogadorId)}`
-            : `${KANJI_VENTO[ORDEM_VENTOS[indice]]} ${rotulos.vento(ORDEM_VENTOS[indice])}: ${rotulos.nome(jogadorId)}`,
+          : `${KANJI_VENTO[ORDEM_VENTOS[indice]]} ${rotulos.vento(ORDEM_VENTOS[indice])}: ${rotulos.nome(jogadorId)}`,
       ),
     ].join('\n'),
   )

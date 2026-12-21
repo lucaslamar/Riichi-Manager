@@ -1976,6 +1976,15 @@
       "copied": "Copiado para a área de transferência",
       "shareFailed": "Não foi possível compartilhar.",
       "share": "Compartilhar",
+      "shareFormat": {
+        "title": "Como compartilhar",
+        "winds": "Com ventos",
+        "windsHelp": "Cada mesa com o vento de cada cadeira",
+        "names": "Só os nomes",
+        "namesHelp": "Uma mesa por linha, sem os ventos",
+        "full": "Completo",
+        "fullHelp": "As mesas com o status e os resultados"
+      },
       "meeting": "Encontro do clube",
       "redraw": "Sortear novamente",
       "redrawTitle": "Sortear de novo?",
