@@ -1991,6 +1991,9 @@
       },
       "sitOutLine": {
         "other": "休み：{{names}}"
+      },
+      "clockElapsed": {
+        "other": "ラウンド開始から{{count}}分"
       }
     },
     "cards": {

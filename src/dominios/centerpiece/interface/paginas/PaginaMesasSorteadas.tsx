@@ -8,7 +8,10 @@ import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/Qual
 import FolhaFormatoMesas from '@/compartilhado/interface/componentes/sorteio/FolhaFormatoMesas'
 import type { FormatoTextoMesas } from '@/compartilhado/interface/componentes/sorteio/formatoTextoMesas'
 import { textoCompactoDasMesas } from '@/compartilhado/sorteio/textoMesas'
-import { ehMesaSanma, situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
+import { ehMesaSanma, RELOGIO_ZERADO, situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
+import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
+import RelogioLcd from '@/dominios/torneio/interface/componentes/RelogioLcd'
+import { estaRodando } from '@/dominios/torneio/logica/relogio'
 import { chaveDaEntrada, textoDasMesas } from '../../logica/listaClube'
 import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -32,7 +35,9 @@ export default function PaginaMesasSorteadas({
   aoRegistrarMesa: (mesa: MesaDoSorteio) => void
 }) {
   const { t, idioma } = useI18n()
-  const { sorteio, encontros, sortearDeNovo, abortarEncontro, comecarDoZero } = useClube()
+  const { sorteio, encontros, sortearDeNovo, abortarEncontro, comecarDoZero, salvarRelogio } = useClube()
+  const relogio = sorteio?.relogio ?? RELOGIO_ZERADO
+  const agora = useAgora(estaRodando(relogio))
   const [menu, setMenu] = useState(false)
   const [escolhendoFormato, setEscolhendoFormato] = useState(false)
   const [zerando, setZerando] = useState(false)
@@ -176,6 +181,18 @@ export default function PaginaMesasSorteadas({
             : t('match.types.inProgressTag')}
         </small>
       </p>
+
+      {/* Cronômetro da rodada, o mesmo visor do torneio, contando quanto as mesas já duram. */}
+      <div className="trn-timer-geral">
+        <RelogioLcd
+          rodada={dia.numero}
+          relogio={relogio}
+          agora={agora}
+          somenteLeitura={false}
+          aoSalvar={salvarRelogio}
+          crescente
+        />
+      </div>
 
       {/* Quem fica de fora vem antes das mesas: é a primeira coisa que o grupo pergunta. */}
       {deFora.length > 0 && (

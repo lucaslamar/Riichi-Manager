@@ -1991,6 +1991,9 @@
       },
       "sitOutLine": {
         "other": "轮空：{{names}}"
+      },
+      "clockElapsed": {
+        "other": "本轮已进行 {{count}} 分钟"
       }
     },
     "cards": {

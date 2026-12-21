@@ -2019,6 +2019,10 @@
       "sitOutLine": {
         "one": "Se queda fuera: {{names}}",
         "other": "Se quedan fuera: {{names}}"
+      },
+      "clockElapsed": {
+        "one": "{{count}} minuto de ronda",
+        "other": "{{count}} minutos de ronda"
       }
     },
     "cards": {

@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.23.0 - 2026-12-21
+
+### Adicionado
+
+- **Cronômetro da rodada no clube**: as mesas sorteadas ganharam o mesmo visor de relógio do torneio, contando para cima a partir de 0:00, para saber quanto as mesas já duram. Toque no play para começar e pause quando quiser. No celular, o toque no visor abre em tela cheia.
+
+### Alterado
+
+- **Um nome embaixo do outro**: nas mesas sorteadas do clube, os jogadores de cada mesa aparecem em coluna, na ordem das cadeiras.
+
 ## 8.22.1 - 2026-12-21
 
 ### Alterado

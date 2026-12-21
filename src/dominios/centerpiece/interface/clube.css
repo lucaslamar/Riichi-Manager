@@ -448,7 +448,8 @@ body.teclado-aberto .clb-enviar {
 
 .clb-mesa-assentos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Um nome embaixo do outro, na ordem das cadeiras (pedido do usuário em 21/12/2026). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -929,9 +930,6 @@ body.teclado-aberto .clb-enviar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .clb-mesa-assentos {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (min-width: 900px) {

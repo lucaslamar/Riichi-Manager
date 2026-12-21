@@ -2012,6 +2012,10 @@
       "sitOutLine": {
         "one": "Sits out: {{names}}",
         "other": "Sit out: {{names}}"
+      },
+      "clockElapsed": {
+        "one": "{{count}} minute into the round",
+        "other": "{{count}} minutes into the round"
       }
     },
     "cards": {

@@ -16,6 +16,7 @@ import { chaveDaEntrada, PREFIXO_CONVIDADO, type EntradaLista } from '../../logi
 import { lerPlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
 import { lerPartidas } from './usePartidas'
 import { carregarClube, salvarClube, type EstadoClube } from '../../persistencia/repositorioClube'
+import type { Relogio } from '@/dominios/torneio/logica/tipos'
 
 /** Regras do sorteio vindas das configurações do clube. */
 export interface RegrasDoSorteio {
@@ -151,6 +152,11 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
           ? atual.encontros.filter((item) => item.id !== sorteio.encontro.id)
           : atual.encontros,
       })
+    },
+    /** Cronômetro da rodada: inicia, pausa e volta a correr do mesmo ponto. */
+    salvarRelogio(relogio: Relogio) {
+      const atual = lerEstado()
+      if (atual.sorteio) definir({ ...atual, sorteio: { ...atual.sorteio, relogio } })
     },
     /** A mesa já teve a partida registrada: o card mostra isso em vez do botão. */
     marcarRegistrada(numero: number, partidaId: string) {

@@ -4,6 +4,7 @@ import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
 import { compararSorteios, type Comparacao } from '@/compartilhado/sorteio/estatistica'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
 import RelogioLcd from '../componentes/RelogioLcd'
 import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
 import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
@@ -50,17 +51,6 @@ import { regrasWoDe } from '../../logica/wo'
 import FolhaAusencia from '../componentes/FolhaAusencia'
 import { useEnviarRelatorio } from '../hooks/useEnviarRelatorio'
 import { useCompartilharResultado } from '../hooks/useCompartilharResultado'
-
-/** Agora, atualizado a cada segundo enquanto algum relógio corre. */
-function useAgora(ativo: boolean) {
-  const [agora, setAgora] = useState(() => Date.now())
-  useEffect(() => {
-    if (!ativo) return
-    const intervalo = window.setInterval(() => setAgora(Date.now()), 1000)
-    return () => window.clearInterval(intervalo)
-  }, [ativo])
-  return ativo ? agora : Date.now()
-}
 
 export interface AcoesMesa {
   /** Registrar partida finalizada com a mesa travada; `corrigir` traz a partida a substituir. */

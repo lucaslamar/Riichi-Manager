@@ -2012,6 +2012,10 @@
       "sitOutLine": {
         "one": "Fica de fora: {{names}}",
         "other": "Ficam de fora: {{names}}"
+      },
+      "clockElapsed": {
+        "one": "{{count}} minuto de rodada",
+        "other": "{{count}} minutos de rodada"
       }
     },
     "cards": {

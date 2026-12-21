@@ -10,6 +10,7 @@ import {
   comecarDiaDoZero,
   ehMesaSanma,
   historicoDoDia,
+  RELOGIO_ZERADO,
   marcarMesaRegistrada,
   mesasParaGuardar,
   rodadasDoDia,
@@ -21,6 +22,7 @@ import {
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
 import { textoCompactoDasMesas } from '../src/compartilhado/sorteio/textoMesas'
 import { planoDeMesas } from '../src/dominios/centerpiece/logica/ficaDeFora'
+import { iniciar, pausar, segundosCorridos } from '../src/dominios/torneio/logica/relogio'
 import {
   acrescentarNomes,
   chaveDaEntrada,
@@ -572,6 +574,15 @@ teste('Sanma: guardada com o Norte vazio e o histórico continua lendo', () => {
   const guardadas = mesasParaGuardar(resultado.mesas)
   assert.ok(guardadas.every((mesa) => mesa.assentos.length === 4))
   assert.equal(guardadas[1].assentos[3], '')
+})
+
+teste('cronômetro da rodada: conta para cima e pausa sem perder o tempo', () => {
+  assert.equal(segundosCorridos(RELOGIO_ZERADO, 1_000_000), 0, 'parado em zero')
+  const correndo = iniciar(RELOGIO_ZERADO, 1_000_000)
+  assert.equal(segundosCorridos(correndo, 1_000_000 + 90_000), 90)
+  const pausado = pausar(correndo, 1_000_000 + 600_000)
+  assert.equal(segundosCorridos(pausado, 9_999_999_999), 600, 'pausado não anda')
+  assert.equal(segundosCorridos(iniciar(pausado, 2_000_000), 2_000_000 + 60_000), 660, 'volta do mesmo ponto')
 })
 
 console.log(`Clube: ${testes} testes passaram.`)

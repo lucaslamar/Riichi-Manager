@@ -9,6 +9,7 @@ import { estatisticaDaGrade, type EstatisticaDaGrade } from '@/compartilhado/sor
 import { sortearRodada } from '@/compartilhado/sorteio/rodada'
 import { embaralhar, inteiroAleatorioSeguro } from '@/compartilhado/sorteio/aleatorio'
 import { normalizarTexto } from '@/dominios/jogadores/logica/jogadores'
+import type { Relogio } from '@/dominios/torneio/logica/tipos'
 import { chaveDaEntrada, type EntradaLista } from './listaClube'
 import { ORDEM_VENTOS, type Partida } from './partida'
 import { contarVezes, escolherEmRodizio, planoDeMesas } from './ficaDeFora'
@@ -38,7 +39,11 @@ export interface MesaDoSorteio extends MesaSorteada<EntradaLista> {
 export interface SorteioClube {
   encontro: EncontroClube
   mesas: MesaDoSorteio[]
+  /** Cronômetro da rodada, contando para cima. Ausente = parado em zero. */
+  relogio?: Relogio
 }
+
+export const RELOGIO_ZERADO: Relogio = { totalSegundos: 0, acrescimoSegundos: 0, corridoSegundos: 0, iniciadoEm: null }
 
 type GrupoAbertas =
   | { tipo: 'encontro'; encontroId: string; partidas: Partida[] }

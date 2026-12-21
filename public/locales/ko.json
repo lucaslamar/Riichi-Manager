@@ -1991,6 +1991,9 @@
       },
       "sitOutLine": {
         "other": "휴식: {{names}}"
+      },
+      "clockElapsed": {
+        "other": "라운드 {{count}}분 경과"
       }
     },
     "cards": {
