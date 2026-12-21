@@ -52,9 +52,15 @@
 .apc-estimativa li {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 12px;
   padding: 4px 0;
   font-variant-numeric: tabular-nums;
+}
+
+.apc-estimativa li > strong {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .apc-estimativa p {

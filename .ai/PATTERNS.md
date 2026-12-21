@@ -32,7 +32,7 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - Ao alterar a inicialização de tema ou preferências visuais, mantenha `index.html` e `src/compartilhado/preferencias/PreferenciasProvider.tsx` consistentes: o HTML aplica preferências antes da primeira pintura.
 - Respeite as fronteiras de persistência e use os adaptadores existentes para recursos de plataforma. Preserve o funcionamento no GitHub Pages.
 - Evite duplicar estados ou manter informações derivadas que possam ser calculadas a partir dos dados existentes.
-- Valores de aposta sempre em Riichi Coin (RC), nunca em moeda real, e em inteiros de centésimos de RC, nunca em número quebrado. Formatação só na tela, com `formatarDinheiro` ("RC 0,25"). Conta de dinheiro mora em função pura de `src/dominios/apostas/logica`, testada sem React.
+- Valores de aposta sempre em Riichi Coin (RC), nunca em moeda real, e em inteiros de centésimos de RC, nunca em número quebrado. Formatação só na tela, com `formatarDinheiro` ("0,25 RC", espaço que não quebra). Conta de dinheiro mora em função pura de `src/dominios/apostas/logica`, testada sem React.
 - Campo novo e opcional na partida (como `apostas`): ausente quer dizer o comportamento de antes, e a leitura passa por uma função que valida e descarta o valor que não dá para ler.
 
 - Relatórios para compartilhar saem de funções puras que devolvem `Relatorio` (`src/compartilhado/relatorio`). Tela nova que compartilha cria uma função `relatorioDe…` em vez de montar imagem na interface.

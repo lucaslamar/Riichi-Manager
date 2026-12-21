@@ -7,27 +7,27 @@ export interface ConfigApostas {
   ativa: boolean
   /** "A cada 1.000 pontos": pontos de uma unidade da aposta. */
   pontosPorUnidade: number
-  /** Quanto vale uma unidade, em centésimos de RC (25 = RC 0,25). */
+  /** Quanto vale uma unidade, em centésimos de RC (25 = 0,25 RC). */
   valorPorUnidade: number
 }
 
 /** Casas decimais da Riichi Coin. */
 export const CASAS_RC = 2
 
-/** Atalhos de valor, em centésimos de RC: RC 0,10 · 0,25 · 0,50 · 1,00. */
+/** Atalhos de valor, em centésimos de RC: 0,10 · 0,25 · 0,50 · 1,00 RC. */
 export const ATALHOS_VALOR = [10, 25, 50, 100] as const
 
 export function apostasPadrao(): ConfigApostas {
   return { ativa: false, pontosPorUnidade: 1000, valorPorUnidade: 25 }
 }
 
-/** "RC 2,25" e "-RC 2,25", com o separador decimal do idioma. */
+/** "2,25 RC" e "-2,25 RC", com o separador decimal do idioma e espaço que não quebra. */
 export function formatarDinheiro(centesimos: number, idioma: string): string {
   const numero = new Intl.NumberFormat(idioma, {
     minimumFractionDigits: CASAS_RC,
     maximumFractionDigits: CASAS_RC,
   }).format(Math.abs(centesimos) / 10 ** CASAS_RC)
-  return `${centesimos < 0 ? '-' : ''}RC ${numero}`
+  return `${centesimos < 0 ? '-' : ''}${numero}\u00a0RC`
 }
 
 const inteiroPositivo = (valor: unknown): valor is number =>
