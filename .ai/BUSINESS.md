@@ -468,7 +468,11 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Perfil: no modo Riichi, o Resumo mostra a taxa de acerto no Quiz (todas as respostas), os níveis passados e as estrelas, sobre o total do banco. O progresso do Quiz vai no arquivo de progresso, e importar troca o deste aparelho pelo do arquivo (arquivo sem Quiz deixa o daqui).
 - Os textos do banco seguem a convenção do app: nomes de Yaku e patamares com maiúscula (Tan'yao, Mangan), e ron, tsumo, dora, pon, chi, kan e yaku em minúscula no meio da frase. Token sem pedra (como `[10s]` ou `[1]` sem naipe) virou texto.
 
-## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.19.0)
+## Registrar partida finalizada: quarto preenchido (pedido do usuário em 18/12/2026, 8.19.0)
+
+- Com três lugares preenchidos, o quarto recebe o que falta para a mesa fechar (total da mesa menos a soma), e a pessoa revisa (palitos de riichi que ficaram na mesa, por exemplo). Não vale com W.O. na mesa nem no modo Chinês, nem sobrescreve um lugar já preenchido.
+
+## Apostas e acerto de contas (pedido do usuário em 18/12/2026, 8.20.0)
 
 - Jogo responsável (pedido do usuário em 18/12/2026): ao ligar a aposta aparece um aviso de que é só para maiores de 18 anos, que o app não recebe nem paga dinheiro (só calcula o combinado entre os jogadores), para conferir as leis do país e que, para quem tem tendência a apostar, não recomendamos ligar. O app nunca movimenta dinheiro, não cobra nada e a aposta começa desligada. Os textos falam em acerto de contas entre jogadores, sem chamar para apostar.
 - Estimativa antes de jogar (pedido do usuário em 18/12/2026), com as regras e a taxa da mesa e o mesmo arredondamento para cima do acerto: quanto paga o 4º que termina negativado (0 pontos, onde o tobi começa), quanto paga quem toma um double yakuman (ron de filho, 64.000) e termina em 4º com o resto, e quanto recebe o 1º que termina com 40.000 a mais que o inicial. Na uma flutuante, usa a menor de cada coluna. Sanma e partida já jogada não mostram estimativa.
@@ -479,7 +483,6 @@ Na checagem de furiten da mesa, as esperas são informação privada do jogador.
 - Arredondamento "como o fu": cada jogador, menos o 1º, arredonda para cima (rumo a +∞) até o próximo múltiplo de N. +8.200 vira +9.000, −12.100 vira −12.000 e múltiplo exato fica igual. Isso quebra a soma zero, então o 1º fica com a diferença: o valor dele é a soma dos outros com o sinal trocado (convenção dos salões japoneses). Empate em 1º segue a ordem do resultado da partida (prioridade da cadeira).
 - Dinheiro = (arredondado ÷ N) × V, sempre em inteiros da menor unidade da moeda. A soma dá exatamente zero.
 - Quem paga quem: o maior devedor paga ao maior credor até zerar todo mundo, no máximo 3 transferências com 4 jogadores (2 no Sanma).
-- Registrar partida finalizada: com três lugares preenchidos, o quarto recebe o que falta para a mesa fechar (total da mesa menos a soma), e a pessoa revisa. Não vale com W.O. na mesa nem no modo Chinês, nem sobrescreve um lugar já preenchido (pedido do usuário em 18/12/2026).
 - Registrar partida finalizada (avulsa e mesa do clube): a aposta fica no topo da folha Regras da partida, desligada a cada registro novo. No torneio e no modo Chinês não aparece. Salvar para continuar ainda não guarda a aposta: ao retomar, ela volta desligada.
 - Partida finalizada (Histórico): dá para ligar, mudar ou desligar a aposta depois. Isso nunca muda os pontos nem o resultado gravado.
 - Partida com aposta conta no ranking, no histórico e nas estatísticas igual a qualquer outra. A aposta só acrescenta o acerto por cima.
