@@ -275,7 +275,7 @@ Goal: a compact text to paste in WhatsApp, one table per line, no winds:
 Commit: "feat: copia mesas sem os ventos no clube e no torneio". Minor version.
 ```
 
-## 35 · Club: draw who sits out
+## ✅ 35 · Club: draw who sits out
 
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-fica-de-fora. User request 21/12/2026 ("se tiver 13 pessoas, sortear alguém pra ficar de fora").
@@ -347,7 +347,7 @@ CONFIRM WITH LUCAS BEFORE CODING (defaults are a proposal):
 Update BUSINESS, DESIGN (seat states), PATTERNS (clock pattern now in 3 places). Commit: "feat: relogio estilo xadrez na mesa". Minor version.
 ```
 
-## 38 · Club: Sanma table when exactly 3 are left over (setting)
+## ✅ 38 · Club: Sanma table when exactly 3 are left over (setting)
 
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-sanma-sobra-3. Lucas approved on 21/12/2026 as an OPTION in Ajustes, off by default. Needs step 35.

@@ -1960,14 +1960,6 @@
         "one": "Falta {{count}} jugador para la primera mesa",
         "other": "Faltan {{count}} jugadores para la primera mesa"
       },
-      "missing": {
-        "one": "Falta {{count}} jugador para cerrar la mesa",
-        "other": "Faltan {{count}} jugadores para cerrar la mesa"
-      },
-      "leftover": {
-        "one": "o sobra {{count}}",
-        "other": "o sobran {{count}}"
-      },
       "clear": "Vaciar lista",
       "clearTitle": "¿Vaciar la lista?",
       "clearHelp": "Los nombres y el último sorteo salen de esta pantalla. Las partidas ya registradas siguen en el historial.",
@@ -2003,7 +1995,31 @@
       "abortMeeting": "Abortar encuentro",
       "abortMeetingTitle": "¿Abortar el encuentro?",
       "abortMeetingHelp": "El sorteo se deshace y la lista vuelve para que la edites y sortees de nuevo. Las partidas ya registradas siguen en el historial.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "Reglas del sorteo",
+      "drawWinds": "Sortear los vientos",
+      "drawWindsHelp": "Apagado, cada mesa decide los vientos y las mesas salen solo con los nombres",
+      "sanmaLeftover": "Mesa de Sanma cuando sobran 3",
+      "sanmaLeftoverHelp": "Con 7, 11, 15… personas, 3 juegan Sanma. Si sobran 1 o 2, se quedan fuera",
+      "readySitOut": {
+        "one": "{{players}} jugadores · {{tables}} mesas · {{count}} se queda fuera",
+        "other": "{{players}} jugadores · {{tables}} mesas · {{count}} se quedan fuera"
+      },
+      "readySanma": "{{players}} jugadores · {{tables}} mesas + 1 de Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "El registro de Sanma todavía no existe",
+      "sitOutTitle": {
+        "one": "Se queda fuera",
+        "other": "Se quedan fuera"
+      },
+      "sitOutHelp": {
+        "one": "Juega en la próxima ronda",
+        "other": "Juegan en la próxima ronda"
+      },
+      "sitOutLine": {
+        "one": "Se queda fuera: {{names}}",
+        "other": "Se quedan fuera: {{names}}"
+      }
     },
     "cards": {
       "honba": {

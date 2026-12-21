@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "첫 탁까지 {{count}}명 더 필요해요"
       },
-      "missing": {
-        "other": "탁을 채우려면 {{count}}명 더 필요해요"
-      },
-      "leftover": {
-        "other": "또는 {{count}}명 남아요"
-      },
       "clear": "명단 지우기",
       "clearTitle": "명단을 지울까요?",
       "clearHelp": "이름과 지난 추첨이 이 화면에서 사라져요. 이미 기록한 대국은 기록에 남아요.",
@@ -1977,7 +1971,27 @@
       "abortMeeting": "모임 중단",
       "abortMeetingTitle": "모임을 중단할까요?",
       "abortMeetingHelp": "추첨이 취소되고 명단을 수정해 다시 추첨할 수 있습니다. 이미 기록된 대국은 기록에 남습니다.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "추첨 규칙",
+      "drawWinds": "바람도 추첨",
+      "drawWindsHelp": "끄면 바람은 탁에서 정하고 탁에는 이름만 나옵니다",
+      "sanmaLeftover": "3명 남으면 삼마 탁",
+      "sanmaLeftoverHelp": "7, 11, 15…명이면 3명이 삼마를 합니다. 1~2명 남으면 쉽니다",
+      "readySitOut": {
+        "other": "{{players}}명 · {{tables}}탁 · {{count}}명 휴식"
+      },
+      "readySanma": "{{players}}명 · {{tables}}탁 + 삼마 1탁",
+      "sanmaTable": "{{table}} (삼마)",
+      "sanmaNoRegister": "삼마 결과 기록은 아직 없습니다",
+      "sitOutTitle": {
+        "other": "휴식"
+      },
+      "sitOutHelp": {
+        "other": "다음 라운드에 참여합니다"
+      },
+      "sitOutLine": {
+        "other": "휴식: {{names}}"
+      }
     },
     "cards": {
       "honba": {

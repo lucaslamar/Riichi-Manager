@@ -1985,18 +1985,6 @@
         "many": "Pirmam stalui trūksta {{count}} žaidėjo",
         "other": "Pirmam stalui trūksta {{count}} žaidėjų"
       },
-      "missing": {
-        "one": "Stalui užpildyti trūksta {{count}} žaidėjo",
-        "few": "Stalui užpildyti trūksta {{count}} žaidėjų",
-        "many": "Stalui užpildyti trūksta {{count}} žaidėjo",
-        "other": "Stalui užpildyti trūksta {{count}} žaidėjų"
-      },
-      "leftover": {
-        "one": "arba lieka {{count}}",
-        "few": "arba lieka {{count}}",
-        "many": "arba lieka {{count}}",
-        "other": "arba lieka {{count}}"
-      },
       "clear": "Išvalyti sąrašą",
       "clearTitle": "Išvalyti sąrašą?",
       "clearHelp": "Vardai ir paskutiniai burtai dings iš šio ekrano. Jau užregistruotos partijos liks istorijoje.",
@@ -2034,7 +2022,39 @@
       "abortMeeting": "Nutraukti susitikimą",
       "abortMeetingTitle": "Nutraukti susitikimą?",
       "abortMeetingHelp": "Burtai atšaukiami, o sąrašą galėsite redaguoti ir burti iš naujo. Jau užregistruotos partijos lieka istorijoje.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "Burtų taisyklės",
+      "drawWinds": "Burti vėjus",
+      "drawWindsHelp": "Išjungus vėjus nusprendžia stalas, o staluose matyti tik vardai",
+      "sanmaLeftover": "Sanma stalas, kai lieka 3",
+      "sanmaLeftoverHelp": "Kai žmonių 7, 11, 15…, 3 žaidžia Sanma. Kai lieka 1 ar 2, jie praleidžia",
+      "readySitOut": {
+        "one": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
+        "few": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
+        "many": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
+        "other": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia"
+      },
+      "readySanma": "{{players}} žaid. · {{tables}} stal. + 1 Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "Sanma rezultatų registruoti dar negalima",
+      "sitOutTitle": {
+        "one": "Praleidžia",
+        "few": "Praleidžia",
+        "many": "Praleidžia",
+        "other": "Praleidžia"
+      },
+      "sitOutHelp": {
+        "one": "Žais kitame rate",
+        "few": "Žais kitame rate",
+        "many": "Žais kitame rate",
+        "other": "Žais kitame rate"
+      },
+      "sitOutLine": {
+        "one": "Praleidžia: {{names}}",
+        "few": "Praleidžia: {{names}}",
+        "many": "Praleidžia: {{names}}",
+        "other": "Praleidžia: {{names}}"
+      }
     },
     "cards": {
       "honba": {

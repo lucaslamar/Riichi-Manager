@@ -1,5 +1,14 @@
 # Changelog - Riichi Manager
 
+## 8.22.0 - 2026-12-21
+
+### Adicionado
+
+- **Regras do sorteio do clube**: um ícone novo na lista do clube abre "Sortear os ventos" e, no Riichi, "Mesa de Sanma quando sobram 3".
+- **Sorteio sem ventos**: com a opção desligada, as mesas saem só com os nomes e a mesa decide os ventos. O Compartilhar manda direto uma mesa por linha.
+- **Qualquer número de pessoas**: o clube sorteia a partir de 4 pessoas, e quem não fecha mesa fica de fora. No mesmo dia é rodízio: quem ficou de fora joga a próxima rodada, e quem ficou menos vezes sai antes. Os nomes aparecem embaixo das mesas e no fim do texto compartilhado.
+- **Mesa de Sanma quando sobram 3**: com a opção ligada, 7, 11 ou 15 pessoas formam uma mesa de 3 no fim, e ninguém fica de fora. Sobrando 1 ou 2, eles ficam de fora. O registro do resultado de Sanma ainda não existe.
+
 ## 8.21.0 - 2026-12-21
 
 ### Adicionado

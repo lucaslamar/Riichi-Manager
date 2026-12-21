@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "第一桌还差 {{count}} 人"
       },
-      "missing": {
-        "other": "凑满一桌还差 {{count}} 人"
-      },
-      "leftover": {
-        "other": "或多出 {{count}} 人"
-      },
       "clear": "清空名单",
       "clearTitle": "清空名单？",
       "clearHelp": "名字和上次抽签会从这个页面移除。已记录的对局仍在历史中。",
@@ -1977,7 +1971,27 @@
       "abortMeeting": "中止聚会",
       "abortMeetingTitle": "中止这次聚会？",
       "abortMeetingHelp": "抽签将被撤销，名单可以重新编辑并再次抽签。已记录的对局仍保留在历史中。",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "抽签规则",
+      "drawWinds": "抽签决定风位",
+      "drawWindsHelp": "关闭后由各桌自己定风位，牌桌只显示名字",
+      "sanmaLeftover": "剩 3 人时开三麻桌",
+      "sanmaLeftoverHelp": "7、11、15…人时，3 人打三麻。剩 1 或 2 人时轮空",
+      "readySitOut": {
+        "other": "{{players}} 人 · {{tables}} 桌 · {{count}} 人轮空"
+      },
+      "readySanma": "{{players}} 人 · {{tables}} 桌 + 1 桌三麻",
+      "sanmaTable": "{{table}}（三麻）",
+      "sanmaNoRegister": "三麻的成绩还不能登记",
+      "sitOutTitle": {
+        "other": "轮空"
+      },
+      "sitOutHelp": {
+        "other": "下一轮上场"
+      },
+      "sitOutLine": {
+        "other": "轮空：{{names}}"
+      }
     },
     "cards": {
       "honba": {

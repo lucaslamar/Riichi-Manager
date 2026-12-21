@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "最初の卓まであと{{count}}人"
       },
-      "missing": {
-        "other": "卓を組むにはあと{{count}}人"
-      },
-      "leftover": {
-        "other": "または{{count}}人余り"
-      },
       "clear": "リストを消去",
       "clearTitle": "リストを消去しますか？",
       "clearHelp": "名前と前回の抽選がこの画面から消えます。記録済みの対局は履歴に残ります。",
@@ -1977,7 +1971,27 @@
       "abortMeeting": "集まりを中止",
       "abortMeetingTitle": "集まりを中止しますか？",
       "abortMeetingHelp": "抽選は取り消され、リストを編集して再抽選できます。記録済みの対局は履歴に残ります。",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "抽選のルール",
+      "drawWinds": "風も抽選する",
+      "drawWindsHelp": "オフにすると風は卓で決め、卓は名前だけで表示します",
+      "sanmaLeftover": "3人余ったら三麻卓",
+      "sanmaLeftoverHelp": "7、11、15…人なら3人が三麻。1人か2人余ったら休みです",
+      "readySitOut": {
+        "other": "{{players}}人 · {{tables}}卓 · {{count}}人休み"
+      },
+      "readySanma": "{{players}}人 · {{tables}}卓 + 三麻1卓",
+      "sanmaTable": "{{table}}（三麻）",
+      "sanmaNoRegister": "三麻の結果登録はまだありません",
+      "sitOutTitle": {
+        "other": "休み"
+      },
+      "sitOutHelp": {
+        "other": "次のラウンドで打ちます"
+      },
+      "sitOutLine": {
+        "other": "休み：{{names}}"
+      }
     },
     "cards": {
       "honba": {

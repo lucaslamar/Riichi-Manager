@@ -1953,14 +1953,6 @@
         "one": "Falta {{count}} jogador para a primeira mesa",
         "other": "Faltam {{count}} jogadores para a primeira mesa"
       },
-      "missing": {
-        "one": "Falta {{count}} jogador para fechar a mesa",
-        "other": "Faltam {{count}} jogadores para fechar a mesa"
-      },
-      "leftover": {
-        "one": "ou sobra {{count}}",
-        "other": "ou sobram {{count}}"
-      },
       "clear": "Limpar lista",
       "clearTitle": "Limpar a lista?",
       "clearHelp": "Os nomes e o último sorteio saem desta tela. As partidas já registradas continuam no histórico.",
@@ -1996,7 +1988,31 @@
       "abortMeeting": "Abortar encontro",
       "abortMeetingTitle": "Abortar o encontro?",
       "abortMeetingHelp": "O sorteio é desfeito e a lista volta para você editar e sortear de novo. As partidas já registradas continuam no histórico.",
-      "meetingDone": "concluído"
+      "meetingDone": "concluído",
+      "drawRules": "Regras do sorteio",
+      "drawWinds": "Sortear os ventos",
+      "drawWindsHelp": "Desligado, a mesa decide os ventos e as mesas saem só com os nomes",
+      "sanmaLeftover": "Mesa de Sanma quando sobram 3",
+      "sanmaLeftoverHelp": "Com 7, 11, 15… pessoas, 3 jogam Sanma. Sobrando 1 ou 2, eles ficam de fora",
+      "readySitOut": {
+        "one": "{{players}} jogadores · {{tables}} mesas · {{count}} fica de fora",
+        "other": "{{players}} jogadores · {{tables}} mesas · {{count}} ficam de fora"
+      },
+      "readySanma": "{{players}} jogadores · {{tables}} mesas + 1 de Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "O registro de Sanma ainda não existe",
+      "sitOutTitle": {
+        "one": "Fica de fora",
+        "other": "Ficam de fora"
+      },
+      "sitOutHelp": {
+        "one": "Joga na próxima rodada",
+        "other": "Jogam na próxima rodada"
+      },
+      "sitOutLine": {
+        "one": "Fica de fora: {{names}}",
+        "other": "Ficam de fora: {{names}}"
+      }
     },
     "cards": {
       "honba": {

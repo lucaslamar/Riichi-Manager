@@ -8,11 +8,12 @@ import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/Qual
 import FolhaFormatoMesas from '@/compartilhado/interface/componentes/sorteio/FolhaFormatoMesas'
 import type { FormatoTextoMesas } from '@/compartilhado/interface/componentes/sorteio/formatoTextoMesas'
 import { textoCompactoDasMesas } from '@/compartilhado/sorteio/textoMesas'
-import { situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
+import { ehMesaSanma, situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
 import { chaveDaEntrada, textoDasMesas } from '../../logica/listaClube'
 import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
+import { useRegrasDoSorteio } from '../hooks/useConfigClube'
 import { useClube } from '../hooks/useClube'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { usePlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
@@ -45,6 +46,7 @@ export default function PaginaMesasSorteadas({
     : partidasRiichi
   const { aviso, mostrar } = useAviso()
   const [refazendo, setRefazendo] = useState(false)
+  const regras = useRegrasDoSorteio()
 
   if (!sorteio) {
     return (
@@ -63,6 +65,20 @@ export default function PaginaMesasSorteadas({
     new Date(sorteio.encontro.criadoEm),
   )
 
+  const semVentos = !!sorteio.encontro.semVentos
+  const rotuloDaMesa = (mesa: MesaDoSorteio) => {
+    const rotulo = t('match.table.number', { number: mesa.numero })
+    return ehMesaSanma(mesa) ? t('match.club.sanmaTable', { table: rotulo }) : rotulo
+  }
+  const entradaPorChave = new Map(sorteio.encontro.jogadores.map((entrada) => [chaveDaEntrada(entrada), entrada]))
+  const deFora = (sorteio.encontro.ficaramDeFora ?? []).flatMap((chave) => {
+    const entrada = entradaPorChave.get(chave)
+    return entrada ? [entrada] : []
+  })
+  const nomesDeFora = deFora.map((entrada) => entrada.nome).join(', ')
+  /** O Sanma ainda não tem registro: a mesa dele não conta para "encontro concluído". */
+  const mesasComRegistro = sorteio.mesas.filter((mesa) => !ehMesaSanma(mesa))
+
   /** A mesa conta como registrada enquanto a partida dela existir no histórico. */
   const registrada = (mesa: MesaDoSorteio) =>
     !!mesa.partidaId && partidas.some((partida) => partida.id === mesa.partidaId)
@@ -75,20 +91,24 @@ export default function PaginaMesasSorteadas({
 
   const compartilhar = async (formato: FormatoTextoMesas) => {
     setEscolhendoFormato(false)
-    const mesa = (numero: number) => t('match.table.number', { number: numero })
-    const texto =
+    const rotulos = new Map(sorteio.mesas.map((sorteada) => [sorteada.numero, rotuloDaMesa(sorteada)]))
+    const mesas =
       formato === 'nomes'
         ? textoCompactoDasMesas(
             sorteio.mesas.map((sorteada) => ({
-              rotulo: mesa(sorteada.numero),
+              rotulo: rotulos.get(sorteada.numero)!,
               nomes: sorteada.assentos.map(({ jogador }) => jogador.nome),
             })),
           )
         : textoDasMesas(sorteio.mesas, {
             titulo: t('match.club.shareTitle', { date: data }),
-            mesa,
+            mesa: (numero) => rotulos.get(numero)!,
             vento: (vento) => t(CHAVE_VENTO[vento]),
           })
+    const linhaDeFora = deFora.length
+      ? t('match.club.sitOutLine', { count: deFora.length, names: nomesDeFora })
+      : ''
+    const texto = linhaDeFora ? `${mesas}${formato === 'nomes' ? '\n' : '\n\n'}${linhaDeFora}` : mesas
     const resultado = await compartilharTexto(texto, t('match.club.resultTitle'))
     if (resultado === 'copiado') mostrar(t('match.club.copied'))
     if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
@@ -125,8 +145,8 @@ export default function PaginaMesasSorteadas({
               className="cm-btn-icone"
               aria-label={t('match.club.share')}
               title={t('match.club.share')}
-              aria-haspopup="dialog"
-              onClick={() => setEscolhendoFormato(true)}
+              aria-haspopup={semVentos ? undefined : 'dialog'}
+              onClick={() => (semVentos ? compartilhar('nomes') : setEscolhendoFormato(true))}
             >
               <i className="fas fa-share-nodes" aria-hidden="true" />
             </button>
@@ -151,7 +171,7 @@ export default function PaginaMesasSorteadas({
           {t('match.club.meeting')} · <time dateTime={sorteio.encontro.criadoEm}>{dataHora}</time>
         </span>
         <small>
-          {sorteio.mesas.every(registrada)
+          {mesasComRegistro.every(registrada)
             ? t('match.club.meetingDone')
             : t('match.types.inProgressTag')}
         </small>
@@ -170,18 +190,22 @@ export default function PaginaMesasSorteadas({
 
       <ul className="clb-mesas">
         {sorteio.mesas.map((mesa) => {
-          const rotulo = t('match.table.number', { number: mesa.numero })
+          const rotulo = rotuloDaMesa(mesa)
           return (
             <li key={mesa.numero} className="clb-mesa">
               <h3 className="clb-mesa-titulo">{rotulo}</h3>
               <ul className="clb-mesa-assentos" aria-label={rotulo}>
                 {mesa.assentos.map(({ vento, jogador }) => (
-                  <li key={vento} className="clb-assento">
-                    <span className="clb-assento-kanji" aria-hidden="true">
-                      {KANJI_VENTO[vento]}
-                    </span>
-                    <span className="clb-assento-vento">{t(CHAVE_VENTO[vento])}</span>
-                    <span className="sr-only">: </span>
+                  <li key={vento} className={semVentos ? 'clb-assento clb-assento--sem-vento' : 'clb-assento'}>
+                    {!semVentos && (
+                      <>
+                        <span className="clb-assento-kanji" aria-hidden="true">
+                          {KANJI_VENTO[vento]}
+                        </span>
+                        <span className="clb-assento-vento">{t(CHAVE_VENTO[vento])}</span>
+                        <span className="sr-only">: </span>
+                      </>
+                    )}
                     <strong className="clb-assento-nome">
                       {jogador.nome}
                       {!jogador.jogadorId && (
@@ -193,7 +217,11 @@ export default function PaginaMesasSorteadas({
                   </li>
                 ))}
               </ul>
-              {registrada(mesa) ? (
+              {ehMesaSanma(mesa) ? (
+                <p className="clb-mesa-aviso">
+                  <i className="fas fa-circle-info" aria-hidden="true" /> {t('match.club.sanmaNoRegister')}
+                </p>
+              ) : registrada(mesa) ? (
                 <p className="clb-mesa-feita" role="status">
                   <i className="fas fa-circle-check" aria-hidden="true" />{' '}
                   {t('match.club.tableRegistered')}
@@ -213,6 +241,16 @@ export default function PaginaMesasSorteadas({
           )
         })}
       </ul>
+
+      {deFora.length > 0 && (
+        <section className="clb-mesa clb-de-fora" aria-labelledby="clb-de-fora-titulo">
+          <h3 id="clb-de-fora-titulo" className="clb-mesa-titulo">
+            {t('match.club.sitOutTitle', { count: deFora.length })}
+          </h3>
+          <p className="clb-de-fora-nomes">{nomesDeFora}</p>
+          <p className="clb-mesa-aviso">{t('match.club.sitOutHelp', { count: deFora.length })}</p>
+        </section>
+      )}
 
       {aviso && (
         <p className="ptd-aviso" role="status">
@@ -284,7 +322,7 @@ export default function PaginaMesasSorteadas({
           rotuloConfirmar={t('match.club.redraw')}
           aoFechar={() => setRefazendo(false)}
           aoConfirmar={() => {
-            sortearDeNovo(sorteio.encontro.id)
+            sortearDeNovo(sorteio.encontro.id, regras)
             setRefazendo(false)
           }}
         />

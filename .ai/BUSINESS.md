@@ -57,8 +57,13 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Só contam sorteios com mesa iniciada ou registrada, e só entre quem está na lista agora. Sorteio refeito antes de jogar não conta.
 - Convidado é reconhecido pelo nome sem acento e sem maiúscula, também se for cadastrado no meio do dia.
 - "Começar do zero" marca os sorteios de hoje com `foraDoDia`: deixam de contar, sem sair do histórico.
-- O clube continua só de 4 pessoas por mesa (Sanma no clube ainda não existe).
-- Hoje o sorteio do clube só sai com múltiplo de 4 (`sortearMesas` recusa com `naoMultiplo`). Com sobra, o rodapé da lista mostra quantos faltam e quantos sobram, e o organizador tira ou acrescenta nomes à mão. O sortear quem fica de fora é o passo 35 do `PROMPTS.md`.
+- Regras do sorteio do clube (8.22.0, decididas pelo usuário em 21/12/2026), no ícone de controles da lista, valendo no Riichi e no MCR: "Sortear os ventos" (ligado por padrão) e "Mesa de Sanma quando sobram 3" (desligado por padrão, só no Riichi, escondido no MCR).
+- Com os ventos desligados, a mesa decide os ventos: as mesas sorteadas mostram só os nomes, o Compartilhar manda direto o texto Só os nomes e os ventos não pesam no sorteio. O encontro guarda isso (`semVentos`), então mudar a opção depois não muda um sorteio já feito.
+- Qualquer número de pessoas sorteia a partir de 4. O que não fecha mesa fica de fora (`total % 4`). Rodízio no mesmo dia: quem ficou de fora na rodada anterior não fica de novo (joga a próxima, garantido), e quem ficou menos vezes sai antes. Empate é sorteado. "Começar do zero" zera o rodízio. Sem marcas de "não sortear" (o usuário não quis).
+- Sortear de novo antes de alguma mesa começar mantém os mesmos de fora.
+- Quem fica de fora aparece num cartão embaixo das mesas e numa última linha do texto compartilhado ("Fica de fora: Jogador M"), nos dois formatos.
+- Mesa de Sanma: só quando sobram exatamente 3 (3, 7, 11, 15…). Sobrando 1 ou 2, eles ficam de fora. Nunca mais de uma mesa de 3. Quem vai para ela sai em rodízio no dia (quem já jogou Sanma hoje vai menos). Ela é a última mesa, "Mesa 4 (Sanma)", com Leste, Sul e Oeste.
+- A mesa de Sanma não tem "Registrar resultado": o Registrar partida finalizada ainda é só de 4. Ela mostra o aviso e não conta para o encontro concluído. Levar o registro para 3 fica para um passo próprio.
 - Compartilhar as mesas (8.21.0, Clube e Torneio, Riichi e MCR): o texto com os ventos continua igual e é o padrão. A outra opção, Só os nomes, manda uma mesa por linha ("Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D"), sem título, na ordem das cadeiras do sorteio (o Leste vem primeiro, sem dizer). No Sanma a cadeira vazia não entra. O app lembra a última escolha. No torneio, Só os nomes não leva status nem resultado, e sem ventos no app a primeira opção se chama Completo.
 
 ### Ranking do torneio

@@ -1093,3 +1093,42 @@ body.teclado-aberto .clb-enviar {
     line-height: 1.2;
   }
 }
+
+/* ─── Sorteio sem ventos, mesa de Sanma e quem fica de fora ─── */
+.clb-assento--sem-vento {
+  min-height: 48px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+
+.clb-mesa-aviso {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.clb-de-fora {
+  margin-top: 12px;
+}
+
+.clb-de-fora-nomes {
+  margin: 0;
+  color: var(--texto-principal);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.clb-de-fora .clb-mesa-aviso {
+  justify-content: center;
+}
+
+.clb-regras-sorteio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

@@ -8,6 +8,8 @@ import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import {
   agruparAbertas,
   comecarDiaDoZero,
+  ehMesaSanma,
+  historicoDoDia,
   marcarMesaRegistrada,
   mesasParaGuardar,
   rodadasDoDia,
@@ -18,6 +20,7 @@ import {
 } from '../src/dominios/centerpiece/logica/encontroClube'
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
 import { textoCompactoDasMesas } from '../src/compartilhado/sorteio/textoMesas'
+import { planoDeMesas } from '../src/dominios/centerpiece/logica/ficaDeFora'
 import {
   acrescentarNomes,
   chaveDaEntrada,
@@ -27,6 +30,7 @@ import {
   limparLista,
   sugestoesParaLinha,
   textoDasMesas,
+  type EntradaLista,
 } from '../src/dominios/centerpiece/logica/listaClube'
 import {
   criarPartida,
@@ -440,6 +444,134 @@ teste('clube: convidado com o mesmo nome é a mesma pessoa', () => {
     assert.ok(sentados.includes(chaveDaEntrada(entrada)), entrada.nome)
     assert.ok(!sentados.includes(''))
   }
+})
+
+// ─── Quem fica de fora e mesa de Sanma ─────────────────────────────────────
+/** Aleatório com semente, para o mesmo sorteio sair sempre igual. */
+function semeado(semente: number) {
+  let estado = semente
+  return (limite: number) => {
+    estado = (estado * 1103515245 + 12345) % 2147483648
+    return estado % limite
+  }
+}
+const pessoas = (quantidade: number) =>
+  Array.from({ length: quantidade }, (_, indice) => ({ nome: `Jogador ${indice + 1}`, jogadorId: `j${indice + 1}` }))
+
+teste('plano de mesas: quem fica de fora e Sanma só quando sobram 3', () => {
+  assert.deepEqual(planoDeMesas(12, false), { mesas: 3, sanma: false, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(13, false), { mesas: 3, sanma: false, ficamDeFora: 1, podeSortear: true })
+  assert.deepEqual(planoDeMesas(15, false), { mesas: 3, sanma: false, ficamDeFora: 3, podeSortear: true })
+  assert.deepEqual(planoDeMesas(15, true), { mesas: 3, sanma: true, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(14, true), { mesas: 3, sanma: false, ficamDeFora: 2, podeSortear: true })
+  assert.deepEqual(planoDeMesas(3, true), { mesas: 0, sanma: true, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(3, false), { mesas: 0, sanma: false, ficamDeFora: 3, podeSortear: false })
+})
+
+/** Rodadas de um dia, guardadas como o hook guarda, com quem ficou de fora. */
+function diaDeClube(lista: EntradaLista[], rodadas: number, opcoes: { sanma?: boolean; semente?: number } = {}) {
+  const encontros: EncontroClube[] = []
+  const jogadas: { encontro: { id: string } }[] = []
+  const resultados = []
+  for (let rodada = 0; rodada < rodadas; rodada++) {
+    const anteriores = historicoDoDia(encontros, jogadas, DIA, lista)
+    const resultado = sortearDoDia(lista, anteriores, {
+      sanma: opcoes.sanma,
+      aleatorio: opcoes.semente === undefined ? undefined : semeado(opcoes.semente + rodada),
+    })
+    assert.ok(resultado.ok)
+    const id = `d${rodada}`
+    encontros.push({
+      id,
+      criadoEm: DIA.toISOString(),
+      jogadores: lista,
+      mesas: mesasParaGuardar(resultado.mesas),
+      ficaramDeFora: resultado.ficamDeFora.map(chaveDaEntrada),
+    })
+    jogadas.push({ encontro: { id } })
+    resultados.push(resultado)
+  }
+  return resultados
+}
+
+teste('fica de fora: 13, 14, 15 e 17 pessoas, ninguém repetido nem perdido', () => {
+  for (const [total, fora] of [[13, 1], [14, 2], [15, 3], [17, 1], [12, 0]] as const) {
+    const lista = pessoas(total)
+    const [resultado] = diaDeClube(lista, 1)
+    assert.ok(resultado.ok)
+    assert.equal(resultado.ficamDeFora.length, fora, `${total}`)
+    assert.equal(resultado.mesas.length, Math.floor(total / 4))
+    assert.ok(resultado.mesas.every((mesa) => mesa.assentos.length === 4))
+    const todos = [...resultado.mesas.flatMap((mesa) => mesa.assentos.map(({ jogador }) => jogador.nome)), ...resultado.ficamDeFora.map((entrada) => entrada.nome)]
+    assert.equal(new Set(todos).size, total)
+  }
+})
+
+teste('fica de fora: quem ficou de fora joga a próxima e o rodízio passa por todos', () => {
+  for (let vez = 0; vez < 20; vez++) {
+    const lista = pessoas(13)
+    const resultados = diaDeClube(lista, 13)
+    const fora = resultados.map((resultado) => (resultado.ok ? resultado.ficamDeFora[0].nome : ''))
+    for (let rodada = 1; rodada < fora.length; rodada++) assert.notEqual(fora[rodada], fora[rodada - 1], 'joga a próxima')
+    assert.equal(new Set(fora).size, 13, 'ninguém fica de fora duas vezes antes de todos ficarem uma')
+  }
+  const tres = diaDeClube(pessoas(13), 3).map((resultado) => (resultado.ok ? resultado.ficamDeFora[0].nome : ''))
+  assert.equal(new Set(tres).size, 3)
+})
+
+teste('fica de fora: com a mesma semente, o mesmo sorteio', () => {
+  const um = diaDeClube(pessoas(14), 2, { semente: 7 })
+  const outro = diaDeClube(pessoas(14), 2, { semente: 7 })
+  assert.deepEqual(um, outro)
+})
+
+teste('fica de fora: sortear de novo mantém os mesmos de fora', () => {
+  const lista = pessoas(14)
+  const primeiro = sortearDoDia(lista, [])
+  assert.ok(primeiro.ok)
+  const chaves = primeiro.ficamDeFora.map(chaveDaEntrada)
+  for (let vez = 0; vez < 10; vez++) {
+    const deNovo = sortearDoDia(lista, [], { manterFora: chaves })
+    assert.ok(deNovo.ok)
+    assert.deepEqual(deNovo.ficamDeFora.map(chaveDaEntrada).sort(), [...chaves].sort())
+  }
+})
+
+teste('Sanma: 7, 11 e 15 com a opção ligada fazem uma mesa de 3 e ninguém fica de fora', () => {
+  for (const total of [3, 7, 11, 15]) {
+    const [resultado] = diaDeClube(pessoas(total), 1, { sanma: true })
+    assert.ok(resultado.ok)
+    assert.equal(resultado.ficamDeFora.length, 0)
+    const sanma = resultado.mesas.filter(ehMesaSanma)
+    assert.equal(sanma.length, 1, `${total}`)
+    assert.equal(resultado.mesas[resultado.mesas.length - 1], sanma[0], 'a mesa de Sanma é a última')
+    assert.deepEqual(sanma[0].assentos.map((assento) => assento.vento), ['leste', 'sul', 'oeste'])
+  }
+  for (const total of [13, 14]) {
+    const [resultado] = diaDeClube(pessoas(total), 1, { sanma: true })
+    assert.ok(resultado.ok)
+    assert.equal(resultado.mesas.filter(ehMesaSanma).length, 0, 'sobra 1 ou 2: fica de fora')
+    assert.equal(resultado.ficamDeFora.length, total % 4)
+  }
+  const [desligado] = diaDeClube(pessoas(11), 1)
+  assert.ok(desligado.ok)
+  assert.equal(desligado.ficamDeFora.length, 3, 'opção desligada: os 3 ficam de fora')
+})
+
+teste('Sanma: no mesmo dia, quem já jogou Sanma joga menos', () => {
+  const resultados = diaDeClube(pessoas(11), 3, { sanma: true })
+  const naSanma = resultados.flatMap((resultado) =>
+    resultado.ok ? resultado.mesas.filter(ehMesaSanma).flatMap((mesa) => mesa.assentos.map(({ jogador }) => jogador.nome)) : [],
+  )
+  assert.equal(new Set(naSanma).size, 9, '3 rodadas, 9 pessoas diferentes')
+})
+
+teste('Sanma: guardada com o Norte vazio e o histórico continua lendo', () => {
+  const [resultado] = diaDeClube(pessoas(7), 1, { sanma: true })
+  assert.ok(resultado.ok)
+  const guardadas = mesasParaGuardar(resultado.mesas)
+  assert.ok(guardadas.every((mesa) => mesa.assentos.length === 4))
+  assert.equal(guardadas[1].assentos[3], '')
 })
 
 console.log(`Clube: ${testes} testes passaram.`)
