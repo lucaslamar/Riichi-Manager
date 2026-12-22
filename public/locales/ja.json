@@ -1994,6 +1994,11 @@
       },
       "clockElapsed": {
         "other": "ラウンド開始から{{count}}分"
+      },
+      "stopwatch": "ラウンドのストップウォッチ",
+      "stopwatchHelp": "抽選した卓の画面に、ラウンドの経過時間を表示します",
+      "sitOutMore": {
+        "other": "ほか{{count}}人"
       }
     },
     "cards": {

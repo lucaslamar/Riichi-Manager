@@ -5,7 +5,7 @@ import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { CartaoSwitch } from '@/dominios/configuracoes/interface/ListaAjustesApp'
 import { useConfigClube } from '../hooks/useConfigClube'
 
-/** Regras do sorteio do clube: sortear os ventos e a mesa de Sanma quando sobram 3 (só no Riichi). */
+/** Regras do sorteio do clube: sortear os ventos, a mesa de Sanma quando sobram 3 (só no Riichi) e o cronômetro. */
 export default function FolhaRegrasSorteio({ aoFechar }: { aoFechar: () => void }) {
   const { t } = useI18n()
   const { config, mudarConfig } = useConfigClube()
@@ -30,6 +30,13 @@ export default function FolhaRegrasSorteio({ aoFechar }: { aoFechar: () => void 
             aoMudar={(sanma) => mudarConfig({ sanma })}
           />
         )}
+        <CartaoSwitch
+          icone="fa-stopwatch"
+          titulo={t('match.club.stopwatch')}
+          descricao={t('match.club.stopwatchHelp')}
+          ligado={config.cronometro}
+          aoMudar={(cronometro) => mudarConfig({ cronometro })}
+        />
       </div>
     </Modal>
   )

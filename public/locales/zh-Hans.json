@@ -1994,6 +1994,11 @@
       },
       "clockElapsed": {
         "other": "本轮已进行 {{count}} 分钟"
+      },
+      "stopwatch": "本轮计时",
+      "stopwatchHelp": "在抽好的牌桌页面显示本轮已经进行了多久",
+      "sitOutMore": {
+        "other": "等另外 {{count}} 人"
       }
     },
     "cards": {

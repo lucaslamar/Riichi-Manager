@@ -9,10 +9,12 @@ export interface ConfigClube {
   ventos: boolean
   /** Sobrar exatamente 3 vira uma mesa de Sanma, em vez de ficarem de fora. */
   sanma: boolean
+  /** Cronômetro da rodada nas mesas sorteadas. Desligado por padrão. */
+  cronometro: boolean
 }
 
 export const CHAVE_CONFIG_CLUBE = 'riichi-manager-clube-config-v1'
-const PADRAO: ConfigClube = { ventos: true, sanma: false }
+const PADRAO: ConfigClube = { ventos: true, sanma: false, cronometro: false }
 
 const ouvintes = new Set<() => void>()
 let atual: ConfigClube | null = null
@@ -20,7 +22,7 @@ let atual: ConfigClube | null = null
 function ler(): ConfigClube {
   try {
     const salvo = JSON.parse(localStorageDireto.ler(CHAVE_CONFIG_CLUBE) ?? 'null') as Partial<ConfigClube> | null
-    return { ventos: salvo?.ventos !== false, sanma: salvo?.sanma === true }
+    return { ventos: salvo?.ventos !== false, sanma: salvo?.sanma === true, cronometro: salvo?.cronometro === true }
   } catch {
     return { ...PADRAO }
   }

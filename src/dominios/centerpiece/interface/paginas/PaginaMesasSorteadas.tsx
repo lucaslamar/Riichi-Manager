@@ -16,7 +16,8 @@ import { chaveDaEntrada, textoDasMesas } from '../../logica/listaClube'
 import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
-import { useRegrasDoSorteio } from '../hooks/useConfigClube'
+import { useConfigClube, useRegrasDoSorteio } from '../hooks/useConfigClube'
+import PainelFicamDeFora from '../componentes/PainelFicamDeFora'
 import { useClube } from '../hooks/useClube'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { usePlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
@@ -37,7 +38,8 @@ export default function PaginaMesasSorteadas({
   const { t, idioma } = useI18n()
   const { sorteio, encontros, sortearDeNovo, abortarEncontro, comecarDoZero, salvarRelogio } = useClube()
   const relogio = sorteio?.relogio ?? RELOGIO_ZERADO
-  const agora = useAgora(estaRodando(relogio))
+  const { config } = useConfigClube()
+  const agora = useAgora(config.cronometro && estaRodando(relogio))
   const [menu, setMenu] = useState(false)
   const [escolhendoFormato, setEscolhendoFormato] = useState(false)
   const [zerando, setZerando] = useState(false)
@@ -182,28 +184,22 @@ export default function PaginaMesasSorteadas({
         </small>
       </p>
 
-      {/* Cronômetro da rodada, o mesmo visor do torneio, contando quanto as mesas já duram. */}
-      <div className="trn-timer-geral">
-        <RelogioLcd
-          rodada={dia.numero}
-          relogio={relogio}
-          agora={agora}
-          somenteLeitura={false}
-          aoSalvar={salvarRelogio}
-          crescente
-        />
-      </div>
+      {/* Cronômetro da rodada (opção do clube): o visor do torneio, contando quanto as mesas já duram. */}
+      {config.cronometro && (
+        <div className="trn-timer-geral">
+          <RelogioLcd
+            rodada={dia.numero}
+            relogio={relogio}
+            agora={agora}
+            somenteLeitura={false}
+            aoSalvar={salvarRelogio}
+            crescente
+          />
+        </div>
+      )}
 
       {/* Quem fica de fora vem antes das mesas: é a primeira coisa que o grupo pergunta. */}
-      {deFora.length > 0 && (
-        <section className="clb-mesa clb-de-fora" aria-labelledby="clb-de-fora-titulo">
-          <h3 id="clb-de-fora-titulo" className="clb-mesa-titulo">
-            {t('match.club.sitOutTitle', { count: deFora.length })}
-          </h3>
-          <p className="clb-de-fora-nomes">{nomesDeFora}</p>
-          <p className="clb-mesa-aviso">{t('match.club.sitOutHelp', { count: deFora.length })}</p>
-        </section>
-      )}
+      {deFora.length > 0 && <PainelFicamDeFora nomes={deFora.map((entrada) => entrada.nome)} />}
 
       {dia.estatistica && (
         <QualidadeSorteio

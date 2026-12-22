@@ -1,5 +1,13 @@
 # Changelog - Riichi Manager
 
+## 8.24.0 - 2026-12-21
+
+### Alterado
+
+- **Cronômetro como opção**: o cronômetro da rodada do clube agora é uma opção das Regras do sorteio, desligada por padrão.
+- **Quem fica de fora**: o cartão ganhou o jeito do painel de qualidade do sorteio, com a quantidade numa pílula. Até 4 nomes ficam à vista, e com mais dá para abrir a lista inteira.
+- **Regras do sorteio no rodapé**: o ícone saiu do topo e foi para o rodapé da lista do clube, ao lado da lixeira, como no torneio.
+
 ## 8.23.0 - 2026-12-21
 
 ### Adicionado

@@ -1994,6 +1994,11 @@
       },
       "clockElapsed": {
         "other": "라운드 {{count}}분 경과"
+      },
+      "stopwatch": "라운드 스톱워치",
+      "stopwatchHelp": "추첨된 탁 화면에 라운드가 얼마나 지났는지 보여 줍니다",
+      "sitOutMore": {
+        "other": "외 {{count}}명"
       }
     },
     "cards": {

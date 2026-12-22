@@ -2016,6 +2016,12 @@
       "clockElapsed": {
         "one": "{{count}} minuto de rodada",
         "other": "{{count}} minutos de rodada"
+      },
+      "stopwatch": "Cronômetro da rodada",
+      "stopwatchHelp": "Mostra nas mesas sorteadas quanto tempo a rodada já durou",
+      "sitOutMore": {
+        "one": "e mais {{count}}",
+        "other": "e mais {{count}}"
       }
     },
     "cards": {

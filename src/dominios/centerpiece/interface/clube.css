@@ -1109,20 +1109,17 @@ body.teclado-aberto .clb-enviar {
   font-size: 0.875rem;
 }
 
-.clb-de-fora {
-  gap: 4px;
+.clb-de-fora-cabecalho {
+  cursor: default;
+}
+
+.clb-pilula-de-fora {
+  background: var(--primario);
 }
 
 .clb-de-fora-nomes {
-  margin: 0;
-  color: var(--texto-principal);
   font-weight: 700;
-  text-align: center;
   overflow-wrap: anywhere;
-}
-
-.clb-de-fora .clb-mesa-aviso {
-  justify-content: center;
 }
 
 .clb-regras-sorteio {

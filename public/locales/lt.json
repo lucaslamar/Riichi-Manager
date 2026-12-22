@@ -2060,6 +2060,14 @@
         "few": "Ratas vyksta {{count}} min.",
         "many": "Ratas vyksta {{count}} min.",
         "other": "Ratas vyksta {{count}} min."
+      },
+      "stopwatch": "Rato chronometras",
+      "stopwatchHelp": "Ištrauktų stalų ekrane rodo, kiek laiko jau trunka ratas",
+      "sitOutMore": {
+        "one": "ir dar {{count}}",
+        "few": "ir dar {{count}}",
+        "many": "ir dar {{count}}",
+        "other": "ir dar {{count}}"
       }
     },
     "cards": {

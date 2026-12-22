@@ -2023,6 +2023,12 @@
       "clockElapsed": {
         "one": "{{count}} minuto de ronda",
         "other": "{{count}} minutos de ronda"
+      },
+      "stopwatch": "Cronómetro de la ronda",
+      "stopwatchHelp": "Muestra en las mesas sorteadas cuánto lleva la ronda",
+      "sitOutMore": {
+        "one": "y {{count}} más",
+        "other": "y {{count}} más"
       }
     },
     "cards": {

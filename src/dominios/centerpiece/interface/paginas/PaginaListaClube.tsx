@@ -163,16 +163,6 @@ export default function PaginaListaClube({
         aoVoltar={aoVoltar}
         acoes={
           <span className="clb-acoes-titulo">
-            <button
-              type="button"
-              className="cm-btn-icone"
-              aria-label={t('match.club.drawRules')}
-              title={t('match.club.drawRules')}
-              aria-haspopup="dialog"
-              onClick={() => setRegrasAbertas(true)}
-            >
-              <i className="fas fa-sliders" aria-hidden="true" />
-            </button>
             <BotaoConfiguracoes />
           </span>
         }
@@ -324,6 +314,17 @@ export default function PaginaListaClube({
               onClick={() => setLimpando(true)}
             >
               <i className="fas fa-trash" aria-hidden="true" />
+            </button>
+            {/* Regras do sorteio junto das ações da lista, como as configurações do torneio. */}
+            <button
+              type="button"
+              className="trn-adicionar-cadastro"
+              aria-label={t('match.club.drawRules')}
+              title={t('match.club.drawRules')}
+              aria-haspopup="dialog"
+              onClick={() => setRegrasAbertas(true)}
+            >
+              <i className="fas fa-sliders" aria-hidden="true" />
             </button>
             <button
               type="button"
