@@ -118,7 +118,7 @@
   margin-bottom: 10px;
 }
 
-/* O texto é sempre WO: ligado se vê pelo fundo, pela borda e pelo ✓. */
+/* Com W.O. ou multa: fundo, borda e o que há no lugar do título. */
 .cpt-calcular.cpt-wo--ativo:not(#_) {
   border-color: var(--texto-aviso);
   color: var(--texto-aviso);
@@ -135,26 +135,6 @@
 
   .cpt-corpo:has(> .cpt-wo):has(> .cpt-inicial) > :not(.cpt-wo, .cpt-inicial) {
     grid-column: 1 / -1;
-  }
-
-  /* Calcular mão e Penalidades também dividem a linha. */
-  .cpt-corpo:has(> .cpt-penalidade) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 8px;
-  }
-
-  .cpt-corpo:has(> .cpt-penalidade) > :is(.cpt-visor, .cpt-teclado),
-  .cpt-corpo:has(> .cpt-penalidade):not(:has(> .cpt-wo)) > .cpt-inicial {
-    grid-column: 1 / -1;
-  }
-
-  .cpt-corpo:has(> .cpt-penalidade):has(> .cpt-wo) > .cpt-calcular:not(#_) {
-    grid-column: auto;
-  }
-
-  .cpt-corpo:has(> .cpt-penalidade) > .cpt-calcular {
-    padding-inline: 6px;
   }
 }
 
@@ -234,9 +214,16 @@
   }
 }
 
+.cpt-wo,
 .cpt-inicial {
   padding-inline: 8px;
   white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .cpt-calcular:not(#_) {
+    font-size: 0.8125rem;
+  }
 }
 
 .cpt-soma--aviso {
@@ -451,16 +438,6 @@
 
   .cpt-corpo:has(> .cpt-wo) .cpt-resultado {
     font-size: 1.4rem;
-  }
-
-  /* Sem altura para outra linha: Penalidades vira só o ícone. */
-  .cpt-corpo > .cpt-penalidade:not(#_) {
-    width: 48px;
-    flex: 0 0 48px;
-  }
-
-  .cpt-penalidade > span {
-    display: none;
   }
 }
 

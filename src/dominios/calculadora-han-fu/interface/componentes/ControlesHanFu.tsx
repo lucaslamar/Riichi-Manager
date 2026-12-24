@@ -40,7 +40,7 @@ export interface CorrecaoControle {
   valorCerto?: string
 }
 
-function ControleNumericoHanFu({
+export function ControleNumericoHanFu({
   rotulo,
   valor,
   minimo,

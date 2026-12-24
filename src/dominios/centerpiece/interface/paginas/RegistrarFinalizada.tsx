@@ -46,7 +46,6 @@ import {
 import { completarQuarto, lerPontos } from '../../logica/entradaPontos'
 import CalculadoraPontosSheet from '../componentes/CalculadoraPontosSheet'
 import AtrasoRegistro from '../componentes/AtrasoRegistro'
-import ModalPenalidades from '../componentes/ModalPenalidades'
 import {
   digitarPenalidades,
   PENALIDADE_VAZIA,
@@ -308,8 +307,6 @@ export default function RegistrarFinalizada({
   /** Quanto sai do resultado de quem está no lugar. */
   const multaDe = (lugar: number) =>
     listaPenalidades.reduce((soma, { cadeira, valor }) => soma + (cadeira === lugar ? valor : 0), 0)
-  /** Por cima da calculadora de pontos, só com o jogador dela. */
-  const [penalizando, setPenalizando] = useState(false)
   const [escolhendo, setEscolhendo] = useState<number | null>(null)
   /** Torneio: jogador com a calculadora de pontos aberta. */
   const [calculando, setCalculando] = useState<Cadeira | null>(null)
@@ -852,8 +849,19 @@ export default function RegistrarFinalizada({
           // No Sanma o resultado não olha quem saiu.
           saiu={chines || sanma ? undefined : saidas[calculando]}
           sanma={sanma}
-          multa={multaDe(calculando)}
-          aoPenalizar={chines ? undefined : () => setPenalizando(true)}
+          penalidade={
+            chines
+              ? undefined
+              : {
+                  digitada: penalidades[assentos[calculando] ?? ''] ?? PENALIDADE_VAZIA,
+                  valorChombo,
+                  multa: multaDe(calculando),
+                  aoSalvar: (digitada) => {
+                    const id = assentos[calculando]
+                    if (id) setPenalidades({ ...penalidades, [id]: digitada })
+                  },
+                }
+          }
           aoCalcularMao={
             chines
               ? (valor) => {
@@ -883,20 +891,6 @@ export default function RegistrarFinalizada({
               : undefined
             setCalculando(proximo === undefined ? null : (proximo as Cadeira))
           }}
-        />
-      )}
-
-      {penalizando && calculando !== null && assentos[calculando] && (
-        <ModalPenalidades
-          nome={nomeDaPrevia(calculando)}
-          inicial={penalidades[assentos[calculando]] ?? PENALIDADE_VAZIA}
-          valorChombo={valorChombo}
-          aoSalvar={(digitada) => {
-            const id = assentos[calculando]
-            if (id) setPenalidades({ ...penalidades, [id]: digitada })
-            setPenalizando(false)
-          }}
-          aoFechar={() => setPenalizando(false)}
         />
       )}
 

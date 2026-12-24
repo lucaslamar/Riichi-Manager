@@ -2235,7 +2235,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "ペナルティ{{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2526,7 +2525,11 @@
       "judge": "審判のペナルティ",
       "reason": "理由（任意）",
       "chomboTimes": "チョンボ×{{times}}",
-      "judgeReason": "審判：{{reason}}"
+      "judgeReason": "審判：{{reason}}",
+      "withWo": "WO・ペナルティ",
+      "left": "途中退席（WO）",
+      "chomboLess": "チョンボを減らす",
+      "chomboMore": "チョンボを増やす"
     }
   },
   "spokenTiles": {

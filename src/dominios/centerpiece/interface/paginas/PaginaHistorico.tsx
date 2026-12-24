@@ -21,8 +21,8 @@ import {
   type FiltrosLista,
 } from '../../logica/filtrosAndamento'
 import CardMesa from '../componentes/CardMesa'
-import ListaResultado from '../componentes/ListaResultado'
-import CardAcertoContas from '../componentes/CardAcertoContas'
+import TabelaResultado from '../componentes/TabelaResultado'
+import { AcoesAcerto } from '../componentes/AcertoContas'
 import FolhaApostas from '../componentes/FolhaApostas'
 import { apostasLigadas, apostasPadrao } from '@/dominios/apostas/logica/apostas'
 import { ListaMaos, ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -136,13 +136,14 @@ export default function PaginaHistorico({
     return (
       <section className="ptd-inicio ptd-detalhe-historico">
         <TituloTela titulo={data(aberta.finalizadaEm)} aoVoltar={() => setAbertaId(null)} />
-        <ListaResultado
+        <TabelaResultado
           linhas={aberta.resultado ?? []}
           nomeDe={nomeNa(aberta)}
           penalidades={penalidadesDaPartida(aberta)}
+          apostas={apostasLigadas(aberta.apostas) ? aberta.apostas : undefined}
         />
         {apostasLigadas(aberta.apostas) && (
-          <CardAcertoContas linhas={aberta.resultado ?? []} apostas={aberta.apostas} nomeDe={nomeNa(aberta)} />
+          <AcoesAcerto linhas={aberta.resultado ?? []} apostas={aberta.apostas} nomeDe={nomeNa(aberta)} />
         )}
         <button type="button" className="btn-contorno ptd-btn-largo" onClick={() => setApostasAbertas(true)}>
           <i className="fas fa-coins" aria-hidden="true" />{' '}

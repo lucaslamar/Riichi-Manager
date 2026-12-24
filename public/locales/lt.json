@@ -2304,7 +2304,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "bauda {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2601,7 +2600,11 @@
       "judge": "Teisėjo bauda",
       "reason": "Priežastis (nebūtina)",
       "chomboTimes": "Chombo ×{{times}}",
-      "judgeReason": "Teisėjas: {{reason}}"
+      "judgeReason": "Teisėjas: {{reason}}",
+      "withWo": "WO ir baudos",
+      "left": "Išėjo per partiją (WO)",
+      "chomboLess": "Atimti chombo",
+      "chomboMore": "Pridėti chombo"
     }
   },
   "spokenTiles": {

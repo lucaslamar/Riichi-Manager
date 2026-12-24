@@ -21,7 +21,9 @@ import {
 } from '../../logica/expressaoPontos'
 import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
+import type { PenalidadeDigitada } from '../../logica/penalidades'
 import { PROPS_TECLADO_COM_SINAL } from './CampoUma'
+import ModalPenalidades from './ModalPenalidades'
 import './calculadora-pontos.css'
 
 /** Já viu a dica de deslizar para a Han e Fu: ela só aparece na primeira vez. */
@@ -55,8 +57,7 @@ export default function CalculadoraPontosSheet({
   aoConfirmar,
   aoNavegar,
   aoCalcularMao,
-  aoPenalizar,
-  multa = 0,
+  penalidade,
   aoMostrarCalculadora,
   aoFechar,
   sanma = false,
@@ -87,10 +88,14 @@ export default function CalculadoraPontosSheet({
    * para gravar antes.
    */
   aoCalcularMao?: (pontos: number | null | undefined) => void
-  /** Abre as penalidades do jogador. Ausente: sem o botão (MCR). */
-  aoPenalizar?: () => void
-  /** O que as penalidades já tiram do resultado dele. */
-  multa?: number
+  /** Chombo e penalidade do juiz dele. Grava no Salvar do modal. Ausente: sem o botão (MCR). */
+  penalidade?: {
+    digitada: PenalidadeDigitada
+    valorChombo: number | null
+    /** O que já sai do resultado dele. */
+    multa: number
+    aoSalvar: (digitada: PenalidadeDigitada) => void
+  }
   /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
   aoMostrarCalculadora?: (aberta: boolean) => void
   aoFechar: () => void
@@ -121,6 +126,7 @@ export default function CalculadoraPontosSheet({
     !mexeu && expressao === '' && baseDaConta !== undefined ? String(baseDaConta) : expressao
   const somarNoVisor = () => setExpressao(operar(inicioDaConta(), '+'))
   const [saiu, setSaiu] = useState(!!saiuInicial)
+  const [penalizando, setPenalizando] = useState(false)
   /** Visor tocado: vira campo e chama o teclado do sistema. */
   const [editando, setEditando] = useState(false)
   const campo = useRef<HTMLInputElement | null>(null)
@@ -250,6 +256,15 @@ export default function CalculadoraPontosSheet({
         },
       }
     : {}
+
+  // Um botão só para o que marca a pessoa: W.O. e multas.
+  const tituloMultas = t(saiuInicial === undefined ? 'match.penalties.title' : 'match.penalties.withWo')
+  const marcas = [
+    saiu && t('match.leftGame.tag'),
+    penalidade && penalidade.multa > 0 && `−${numero(penalidade.multa)}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
 
   const tecla = (rotulo: string, falado: string, acao: () => void, classe = '') => (
     <button type="button" className={`cpt-tecla${classe}`} aria-label={falado} onClick={acao}>
@@ -389,15 +404,15 @@ export default function CalculadoraPontosSheet({
             )}
           </div>
 
-          {saiuInicial !== undefined && (
+          {penalidade && (
             <button
               type="button"
-              className={`btn-contorno cpt-calcular cpt-wo${saiu ? ' cpt-wo--ativo' : ''}`}
-              aria-pressed={saiu}
-              onClick={() => setSaiu(!saiu)}
+              className={`btn-contorno cpt-calcular cpt-wo${marcas ? ' cpt-wo--ativo' : ''}`}
+              aria-haspopup="dialog"
+              aria-label={[tituloMultas, marcas].filter(Boolean).join(', ')}
+              onClick={() => setPenalizando(true)}
             >
-              <i className={`fas ${saiu ? 'fa-check' : 'fa-user-slash'}`} aria-hidden="true" />{' '}
-              {t('match.leftGame.tag')}
+              <i className="fas fa-gavel" aria-hidden="true" /> {marcas || tituloMultas}
             </button>
           )}
           {pontosIniciais !== undefined && (
@@ -421,18 +436,6 @@ export default function CalculadoraPontosSheet({
             <i className="fas fa-calculator" aria-hidden="true" />{' '}
             {t('tournament.points.calculateHand')}
           </button>
-          {aoPenalizar && (
-            <button
-              type="button"
-              className={`btn-contorno cpt-calcular cpt-penalidade${multa > 0 ? ' cpt-wo--ativo' : ''}`}
-              aria-haspopup="dialog"
-              aria-label={[t('match.penalties.title'), multa > 0 && `−${numero(multa)}`].filter(Boolean).join(', ')}
-              onClick={aoPenalizar}
-            >
-              <i className="fas fa-gavel" aria-hidden="true" />{' '}
-              <span>{multa > 0 ? `−${numero(multa)}` : t('match.penalties.title')}</span>
-            </button>
-          )}
 
           <div className={`cpt-teclado${comZeros ? '' : ' cpt-teclado--sem-zeros'}`}>
             {tecla('C', t('tournament.points.clear'), () => setExpressao(''), ' cpt-tecla--acao')}
@@ -476,6 +479,20 @@ export default function CalculadoraPontosSheet({
           </div>
         </div>
       </Modal>
+      {penalizando && penalidade && (
+        <ModalPenalidades
+          titulo={`${tituloMultas} · ${nome}`}
+          inicial={penalidade.digitada}
+          saiu={saiuInicial === undefined ? undefined : saiu}
+          valorChombo={penalidade.valorChombo}
+          aoSalvar={(digitada, comWo) => {
+            penalidade.aoSalvar(digitada)
+            setSaiu(comWo)
+            setPenalizando(false)
+          }}
+          aoFechar={() => setPenalizando(false)}
+        />
+      )}
     </>
   )
 }

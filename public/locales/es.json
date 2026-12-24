@@ -2265,7 +2265,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "penalización {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2558,7 +2557,11 @@
       "judge": "Penalización del árbitro",
       "reason": "Motivo (opcional)",
       "chomboTimes": "Chombo ×{{times}}",
-      "judgeReason": "Árbitro: {{reason}}"
+      "judgeReason": "Árbitro: {{reason}}",
+      "withWo": "WO y multas",
+      "left": "Salió a mitad (WO)",
+      "chomboLess": "Quitar un chombo",
+      "chomboMore": "Sumar un chombo"
     }
   },
   "spokenTiles": {

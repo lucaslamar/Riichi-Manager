@@ -8,88 +8,43 @@ import type { Cadeira, ResultadoFinal } from '../../logica/partida'
 import { useAviso } from '../hooks/useAviso'
 import '../apostas.css'
 
-/** "Acerto de contas": saldo de cada um e quem paga quem, abaixo do resultado final. */
-export default function CardAcertoContas({
-  linhas,
-  apostas,
-  nomeDe,
-  semSaldos = false,
-}: {
+interface PropsAcerto {
   linhas: readonly ResultadoFinal[]
   apostas: ConfigApostas
   nomeDe: (cadeira: Cadeira) => string
-  /** O saldo de cada um já aparece na linha do jogador (Confirmar resultado). */
-  semSaldos?: boolean
-}) {
+}
+
+/** O acerto da partida com os textos prontos. */
+function useAcerto({ linhas, apostas, nomeDe }: PropsAcerto) {
   const { t, idioma } = useI18n()
-  const { aviso, mostrar } = useAviso()
-  const [explicacaoAberta, setExplicacaoAberta] = useState(false)
   const acerto = acertoDoResultado(linhas, apostas)
   const nome = (id: string) => nomeDe(Number(id) as Cadeira)
   const dinheiro = (centavos: number) => formatarDinheiro(centavos, idioma)
-  const comSinal = (centavos: number) => `${centavos > 0 ? '+' : ''}${dinheiro(centavos)}`
   const taxa = t('bets.summary', {
     value: dinheiro(apostas.valorPorUnidade),
     points: new Intl.NumberFormat(idioma).format(apostas.pontosPorUnidade),
   })
+  const frase = (item: Acerto['transferencias'][number]) =>
+    t('bets.pays', { payer: nome(item.de), amount: dinheiro(item.centavos), receiver: nome(item.para) })
+  return { acerto, nome, dinheiro, taxa, frase }
+}
 
-  const compartilhar = async () => {
-    const texto = [
-      `${t('bets.settlement')} · ${taxa}`,
-      ...(acerto.transferencias.length === 0
-        ? [t('bets.noTransfers')]
-        : acerto.transferencias.map((item) =>
-            t('bets.pays', { payer: nome(item.de), amount: dinheiro(item.centavos), receiver: nome(item.para) }),
-          )),
-    ].join('\n')
-    const resultado = await compartilharTexto(texto)
-    if (resultado === 'copiado') mostrar(t('match.club.copied'))
-    if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
-  }
+/** "Quem paga quem", continuação da tabela do resultado. */
+export function TransferenciasAcerto(props: PropsAcerto) {
+  const { t } = useI18n()
+  const { acerto, nome, dinheiro, taxa, frase } = useAcerto(props)
 
   return (
-    <section className="card apc-card" aria-labelledby="apc-titulo">
-      <div className="apc-cabecalho">
-        <div>
-          <h3 id="apc-titulo">{t('bets.settlement')}</h3>
-          <p className="ptd-apoio">{taxa}</p>
-        </div>
-        <button
-          type="button"
-          className="ptd-btn-icone"
-          aria-label={t('bets.howTitle')}
-          onClick={() => setExplicacaoAberta(true)}
-        >
-          <i className="fas fa-circle-info" aria-hidden="true" />
-        </button>
-        <button type="button" className="ptd-btn-icone" aria-label={t('bets.share')} onClick={compartilhar}>
-          <i className="fas fa-share-from-square" aria-hidden="true" />
-        </button>
-      </div>
-
-      {!semSaldos && (
-      <ul className="apc-saldos">
-        {acerto.linhas.map((linha) => (
-          <li key={linha.id}>
-            <strong>{nome(linha.id)}</strong>
-            <strong className={linha.centavos < 0 ? 'ptd-negativo' : linha.centavos > 0 ? 'ptd-positivo' : ''}>
-              {comSinal(linha.centavos)}
-            </strong>
-          </li>
-        ))}
-      </ul>
-      )}
-
-      <h4 className="apc-subtitulo">{t('bets.whoPaysWhom')}</h4>
+    <>
+      <h3 className="apc-subtitulo">
+        {t('bets.whoPaysWhom')} <span className="ptd-apoio">{taxa}</span>
+      </h3>
       {acerto.transferencias.length === 0 ? (
-        <p className="ptd-apoio">{t('bets.noTransfers')}</p>
+        <p className="ptd-apoio apc-ninguem">{t('bets.noTransfers')}</p>
       ) : (
         <ul className="apc-transferencias">
           {acerto.transferencias.map((item) => (
-            <li
-              key={`${item.de}-${item.para}`}
-              aria-label={t('bets.pays', { payer: nome(item.de), amount: dinheiro(item.centavos), receiver: nome(item.para) })}
-            >
+            <li key={`${item.de}-${item.para}`} aria-label={frase(item)}>
               <span className="apc-nomes" aria-hidden="true">
                 <strong>{nome(item.de)}</strong>
                 <i className="fas fa-arrow-right" />
@@ -100,12 +55,43 @@ export default function CardAcertoContas({
           ))}
         </ul>
       )}
+    </>
+  )
+}
 
+/** Compartilhar e a explicação da conta, com texto, junto dos outros botões da tela. */
+export function AcoesAcerto(props: PropsAcerto) {
+  const { t } = useI18n()
+  const { aviso, mostrar } = useAviso()
+  const [explicacaoAberta, setExplicacaoAberta] = useState(false)
+  const { acerto, nome, dinheiro, taxa, frase } = useAcerto(props)
+  const comSinal = (centavos: number) => `${centavos > 0 ? '+' : ''}${dinheiro(centavos)}`
+
+  const compartilhar = async () => {
+    const texto = [
+      `${t('bets.settlement')} · ${taxa}`,
+      ...(acerto.transferencias.length === 0 ? [t('bets.noTransfers')] : acerto.transferencias.map(frase)),
+    ].join('\n')
+    const resultado = await compartilharTexto(texto)
+    if (resultado === 'copiado') mostrar(t('match.club.copied'))
+    if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
+  }
+
+  return (
+    <>
+      <div className="ptd-acoes-folha apc-acoes">
+        <button type="button" className="btn-contorno" onClick={() => setExplicacaoAberta(true)}>
+          {t('bets.howTitle')}
+        </button>
+        <button type="button" className="btn-contorno" onClick={compartilhar}>
+          {t('bets.share')}
+        </button>
+      </div>
       {explicacaoAberta && (
         <FolhaComoFoiCalculado
           acerto={acerto}
           taxa={taxa}
-          apostas={apostas}
+          apostas={props.apostas}
           nome={nome}
           dinheiro={comSinal}
           aoFechar={() => setExplicacaoAberta(false)}
@@ -116,7 +102,7 @@ export default function CardAcertoContas({
           {aviso}
         </p>
       )}
-    </section>
+    </>
   )
 }
 

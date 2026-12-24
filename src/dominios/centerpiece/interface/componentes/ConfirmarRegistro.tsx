@@ -7,7 +7,7 @@ import type { Penalidade } from '../../logica/penalidades'
 import { useTextoPenalidades } from '../hooks/useTextoPenalidades'
 import { acertoDoResultado } from '@/dominios/apostas/logica/acerto'
 import { formatarDinheiro, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
-import CardAcertoContas from './CardAcertoContas'
+import { TransferenciasAcerto } from './AcertoContas'
 
 /**
  * Confirmação do Registrar partida finalizada: uma linha por jogador com a
@@ -185,7 +185,11 @@ export default function ConfirmarRegistro({
       </ol>
       {mudancas.length > 0 && <p className="cfg-ajuda fin-legenda">{t(tituloRanking)}</p>}
       {aviso && <p className="cfg-ajuda fin-legenda">{aviso}</p>}
-      {apostas && <CardAcertoContas linhas={resultado} apostas={apostas} nomeDe={nomeDe} semSaldos />}
+      {apostas && (
+        <div className="ptd-planilha">
+          <TransferenciasAcerto linhas={resultado} apostas={apostas} nomeDe={nomeDe} />
+        </div>
+      )}
     </Modal>
   )
 }

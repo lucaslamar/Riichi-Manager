@@ -2235,7 +2235,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "페널티 {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2526,7 +2525,11 @@
       "judge": "심판 페널티",
       "reason": "사유 (선택)",
       "chomboTimes": "촌보 ×{{times}}",
-      "judgeReason": "심판: {{reason}}"
+      "judgeReason": "심판: {{reason}}",
+      "withWo": "WO·페널티",
+      "left": "중도 퇴장 (WO)",
+      "chomboLess": "촌보 줄이기",
+      "chomboMore": "촌보 늘리기"
     }
   },
   "spokenTiles": {

@@ -67,69 +67,58 @@
   margin: 0;
 }
 
-.apc-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.apc-cabecalho {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.apc-cabecalho > div {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.apc-cabecalho h3 {
-  margin: 0;
-  color: var(--texto-principal);
-  font-size: 1.0625rem;
-}
-
-.apc-cabecalho p {
-  margin: 2px 0 0;
-}
-
+/* Cabeçalho de seção dentro da tabela do resultado. */
 .apc-subtitulo {
-  margin: 8px 0 0;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 10px;
+  color: var(--texto-principal);
+  background: var(--superficie);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
-.apc-saldos,
+.apc-subtitulo > .ptd-apoio:not(#_) {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* Botões de apoio, menores que os da tela. */
+.ptd-detalhe-historico > .apc-acoes:not(#_) {
+  margin-block: 10px;
+}
+
+.apc-acoes > .btn-contorno {
+  min-height: 44px;
+  padding: 6px;
+  font-size: 0.75rem;
+}
+
+.apc-ninguem {
+  margin: 0;
+  padding: 10px;
+}
+
 .apc-transferencias {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.apc-saldos > li,
 .apc-transferencias > li {
   display: flex;
   min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--linha-divisoria);
-  padding: 6px 0;
+  border-top: 1px solid var(--linha-divisoria);
+  padding: 6px 10px;
   color: var(--texto-principal);
   font-variant-numeric: tabular-nums;
-}
-
-.apc-saldos > li:last-child,
-.apc-transferencias > li:last-child {
-  border-bottom: 0;
-}
-
-.apc-saldos > li > strong:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 .apc-nomes {

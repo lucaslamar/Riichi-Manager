@@ -491,31 +491,27 @@
   font: inherit;
 }
 
-/* Penalidades: chombo e juiz lado a lado, o motivo embaixo. */
+/* W.O. e multas: um campo embaixo do outro. */
 .fin-penalidade {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 10px;
-}
-
-.fin-penalidade > label {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 4px;
-  min-width: 0;
+  gap: 14px;
 }
 
-.fin-penalidade > label > span {
-  color: var(--texto-apoio);
-  font-size: 0.8125rem;
+.fin-penalidade > .cfg-ajuda {
+  margin: 0;
 }
 
-.fin-penalidade > .fin-penalidade-motivo {
-  grid-column: 1 / -1;
+.fin-penalidade-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.fin-penalidade select,
+.fin-penalidade-campo > span {
+  font-weight: 700;
+}
+
 .fin-penalidade input {
   width: 100%;
   min-height: 44px;

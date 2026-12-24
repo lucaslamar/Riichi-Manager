@@ -2258,7 +2258,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "penalty {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2551,7 +2550,11 @@
       "judge": "Referee penalty",
       "reason": "Reason (optional)",
       "chomboTimes": "Chombo ×{{times}}",
-      "judgeReason": "Referee: {{reason}}"
+      "judgeReason": "Referee: {{reason}}",
+      "withWo": "WO & penalties",
+      "left": "Left mid-game (WO)",
+      "chomboLess": "Remove a chombo",
+      "chomboMore": "Add a chombo"
     }
   },
   "spokenTiles": {

@@ -2258,7 +2258,6 @@
     "result": {
       "title": "Resultado final",
       "place": "{{place}}º",
-      "breakdown": "{{raw}} pontos · uma {{uma}} · oka {{oka}}",
       "penalty": "multa {{points}}",
       "correct": "Voltar e corrigir",
       "finish": "Finalizar",
@@ -2551,7 +2550,11 @@
       "judge": "Penalidade do juiz",
       "reason": "Motivo (opcional)",
       "chomboTimes": "Chombo ×{{times}}",
-      "judgeReason": "Juiz: {{reason}}"
+      "judgeReason": "Juiz: {{reason}}",
+      "withWo": "WO e multas",
+      "left": "Saiu no meio (WO)",
+      "chomboLess": "Tirar um chombo",
+      "chomboMore": "Somar um chombo"
     }
   },
   "spokenTiles": {

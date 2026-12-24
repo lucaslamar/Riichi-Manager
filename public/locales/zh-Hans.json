@@ -2235,7 +2235,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "罚{{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2526,7 +2525,11 @@
       "judge": "裁判处罚",
       "reason": "原因（可选）",
       "chomboTimes": "错和×{{times}}",
-      "judgeReason": "裁判：{{reason}}"
+      "judgeReason": "裁判：{{reason}}",
+      "withWo": "WO与处罚",
+      "left": "中途离场（WO）",
+      "chomboLess": "减少错和",
+      "chomboMore": "增加错和"
     }
   },
   "spokenTiles": {

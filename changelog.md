@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.30.2 - 2026-12-24
+
+### Alterado
+
+- **Resultado em tabela**: pontos, uma, oka, final e o valor da aposta em RC ficam na mesma tabela, com quem paga quem logo embaixo. Os ícones soltos viraram botões com texto, junto dos outros.
+- **WO e multas** agora são um botão só na calculadora de pontos. Na janela, os campos ficam um embaixo do outro e o chombo usa − e +.
+
 ## 8.30.1 - 2026-12-24
 
 ### Alterado

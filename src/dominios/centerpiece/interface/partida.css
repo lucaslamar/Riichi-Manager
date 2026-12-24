@@ -575,21 +575,81 @@
   gap: 12px;
 }
 
-.ptd-resultado-lista {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Resultado final em tabela, com o acerto da aposta na mesma moldura. */
+.ptd-planilha {
+  overflow: hidden;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 10px;
 }
 
-.ptd-resultado-lista > li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--linha-divisoria);
-  padding: 10px 0;
+.ptd-planilha table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--texto-principal);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
+}
+
+.ptd-planilha :is(th, td) {
+  border-bottom: 1px solid var(--linha-divisoria);
+  border-left: 1px solid var(--linha-divisoria);
+  padding: 10px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ptd-planilha :is(th, td):first-child {
+  border-left: 0;
+  padding-left: 10px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ptd-planilha tbody:last-child > tr:last-child > :is(th, td) {
+  border-bottom: 0;
+}
+
+.ptd-planilha table:not(:last-child) tbody > tr:last-child > :is(th, td) {
+  border-bottom: 1px solid var(--linha-divisoria);
+}
+
+.ptd-planilha thead th {
+  color: var(--texto-apoio);
+  background: var(--superficie);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ptd-planilha-lugar {
+  color: var(--texto-apoio);
+  font-weight: 800;
+}
+
+.ptd-planilha .ptd-planilha-com-nota > :is(th, td) {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.ptd-planilha .ptd-planilha-nota > td {
+  padding-block: 0 8px;
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+}
+
+/* 320px: com oka e aposta são seis colunas. */
+@media (max-width: 374px) {
+  .ptd-planilha table {
+    font-size: 0.75rem;
+  }
+
+  .ptd-planilha :is(th, td) {
+    padding-inline: 4px;
+  }
+
+  .ptd-planilha thead th {
+    font-size: 0.6875rem;
+  }
 }
 
 .ptd-resultado-lugar {
