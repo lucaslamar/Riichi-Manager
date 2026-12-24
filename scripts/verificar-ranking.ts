@@ -4,6 +4,7 @@
  * Uso: npm run test:ranking
  */
 import assert from 'node:assert/strict'
+import { REGRAS_SANMA_PADRAO } from '../src/compartilhado/mahjong/variante'
 import { umaFixa } from '../src/dominios/centerpiece/logica/uma'
 import { alterarConfig, configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
@@ -245,6 +246,22 @@ teste('mudança no ranking: antes e depois da partida nova', () => {
   assert.equal(mudancas[2].antes, null, 'estreia no ranking')
   assert.deepEqual([a.antes, a.depois], [{ total: -5, posicao: 2 }, { total: 40, posicao: 2 }])
   assert.deepEqual(mudancas[2].depois, { total: -35, posicao: 4 })
+})
+
+teste('Sanma registrada à mão não muda o ranking', () => {
+  const quatro = finalizada(new Date(2026, 10, 1))
+  const sanma = criarPartidaManual('s', BASE, {
+    jogadorIds: ['a', 'b', 'c'],
+    nomes: [],
+    pontos: [45000, 35000, 25000],
+    pontosPartida: 35000,
+    pontosRetorno: 40000,
+    uma: umaFixa([15, 5, -5, -15]),
+    sanma: { regras: REGRAS_SANMA_PADRAO },
+  }, '2026-11-02T12:00:00.000Z')
+  assert.equal(partidasDoHistorico([quatro, sanma]).length, 2, 'aparece no histórico')
+  assert.deepEqual(computeRanking([quatro, sanma], FILTROS_PADRAO, AGORA), computeRanking([quatro], FILTROS_PADRAO, AGORA))
+  assert.deepEqual(mudancaNoRanking([quatro], sanma, AGORA, () => true), [])
 })
 
 /** Partida registrada fora do app, com os pontos de a, b, c e d nessa ordem. */

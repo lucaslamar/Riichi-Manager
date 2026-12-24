@@ -31,12 +31,12 @@ const CHAVE_DICA_HAN_FU = 'riichi-manager-dica-deslize-han-fu'
 const DIGITOS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 
 /** Quanto o vencedor ganhou na mão calculada (honba incluído). */
-function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece): number {
+function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece, jogadores: 3 | 4): number {
   if (resultado.tipoVitoria === 'ron') return resultado.pontosRon ?? 0
   const naoDealer = resultado.pagamentoNaoDealer ?? 0
   return resultado.vencedorEhLeste
-    ? naoDealer * 3
-    : (resultado.pagamentoDealer ?? 0) + naoDealer * 2
+    ? naoDealer * (jogadores - 1)
+    : (resultado.pagamentoDealer ?? 0) + naoDealer * (jogadores - 2)
 }
 
 /**
@@ -57,6 +57,7 @@ export default function CalculadoraPontosSheet({
   aoCalcularMao,
   aoMostrarCalculadora,
   aoFechar,
+  sanma = false,
 }: {
   cadeira: Cadeira
   /** No lugar do kanji, quando a ordem dos ventos não é conhecida. */
@@ -87,6 +88,8 @@ export default function CalculadoraPontosSheet({
   /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
   aoMostrarCalculadora?: (aberta: boolean) => void
   aoFechar: () => void
+  /** Mesa de 3: o Calcular mão abre direto na Han e Fu, com os pagamentos do Sanma. */
+  sanma?: boolean
 }) {
   const { t, numero } = useI18n()
   // No MCR os pontos são pequenos: sem 00 e 000, com − e + maiores.
@@ -152,7 +155,7 @@ export default function CalculadoraPontosSheet({
     aoDeslizarEsquerda: () => setCalculandoMao(null),
   })
   const usarMao = (calculado: ResultadoCalculoParaCenterpiece) => {
-    setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado)))
+    setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado, sanma ? 3 : 4)))
     setCalculandoMao(null)
   }
   const resultado = avaliar(expressao)
@@ -279,6 +282,7 @@ export default function CalculadoraPontosSheet({
             <PaginaCalculadoraHanFu
               comSeletores
               rotuloUsar={t('tournament.points.useHand')}
+              variante={sanma ? 'sanma' : undefined}
               aoUsarResultado={usarMao}
             />
           </>
@@ -405,7 +409,7 @@ export default function CalculadoraPontosSheet({
             type="button"
             className="btn-contorno cpt-calcular"
             onClick={() =>
-              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao('pedras')
+              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao(sanma ? 'hanFu' : 'pedras')
             }
           >
             <i className="fas fa-calculator" aria-hidden="true" />{' '}

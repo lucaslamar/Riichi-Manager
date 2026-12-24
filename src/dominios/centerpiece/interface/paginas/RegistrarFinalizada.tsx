@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { useConfigSanma } from '@/compartilhado/configuracoes/useConfigSanma'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
@@ -20,8 +21,15 @@ import {
   type RascunhoRegistro,
 } from '@/dominios/placar-mcr/logica/registroFinalizado'
 import { alterarConfig, type ConfigMesa } from '../../logica/configMesa'
-import type { MesaDoSorteio } from '../../logica/encontroClube'
-import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira, type Partida } from '../../logica/partida'
+import { ehMesaSanma, type MesaDoSorteio } from '../../logica/encontroClube'
+import {
+  CADEIRAS,
+  CADEIRAS_SANMA,
+  KANJI_VENTO,
+  ORDEM_VENTOS,
+  type Cadeira,
+  type Partida,
+} from '../../logica/partida'
 import { criarPartidaManual } from '../../logica/partidaManual'
 import {
   configBaseDoConjunto,
@@ -69,14 +77,14 @@ import {
 } from '@/dominios/apostas/logica/apostas'
 import '../config-mesa.css'
 
-const LUGARES = [0, 1, 2, 3] as const
 /** Campo completo: "-" sozinho (ainda digitando) não conta. Negativos entram na soma. */
 const pontosValidos = (texto: string) => lerPontos(texto) !== null
 
 /**
  * Partida jogada fora do app: regras, jogadores, pontos, uma e oka. Com `clube`,
  * vem de uma mesa sorteada: os quatro já preenchidos na ordem dos ventos (convidados
- * pelo nome), as regras de clube e a partida ligada ao encontro. Com `torneio`, os
+ * pelo nome), as regras de clube e a partida ligada ao encontro. A mesa de Sanma do
+ * clube tem três lugares e as regras de Sanma dos Ajustes. Com `torneio`, os
  * quatro e as regras vêm travados da mesa do torneio (e os pontos, ao corrigir).
  * No modo Chinês é a mesma tela com a regra MCR (soma zero, sem uma nem oka), e o
  * rascunho fica salvo, para ir somando durante a partida.
@@ -142,6 +150,13 @@ export default function RegistrarFinalizada({
   // Aposta começa desligada, como na Nova partida.
   const [apostas, setApostas] = useState<ConfigApostas>(() => apostasPadrao())
   const chines = useModoJogoAtual() === 'mcr'
+  const { regrasSanma } = useConfigSanma()
+  const sanma = !!clube && !chines && ehMesaSanma(clube.mesa)
+  const lugares = sanma ? CADEIRAS_SANMA : CADEIRAS
+  const jogadoresNaMesa = lugares.length
+  /** Os outros lugares a partir de um, na ordem da mesa (dá a volta). */
+  const outrosLugares = (lugar: number, passo: 1 | -1 = 1) =>
+    lugares.slice(1).map((volta) => (lugar + passo * volta + jogadoresNaMesa) % jogadoresNaMesa)
   const placaresMcr = usePlacaresMcr()
   const [registro, mudarRegistro, descartarRegistro] = useRegistroMcr(mesaMcr)
   /** Calcular mão do MCR: de quem é a vitória. */
@@ -164,7 +179,7 @@ export default function RegistrarFinalizada({
         : undefined),
   )
   const encontro = clube ? { id: clube.encontroId, mesa: clube.mesa.numero } : retomada?.encontro
-  const podeSalvar = !!aoVerSalvas && !torneio && !chines
+  const podeSalvar = !!aoVerSalvas && !torneio && !chines && !sanma
   const [andamento, setAndamento] = useState<Andamento>(() => {
     if (!retomada) return ANDAMENTO_INICIAL
     const { rodada, honba, cadeiraDealer, palitos } = retomada
@@ -191,7 +206,9 @@ export default function RegistrarFinalizada({
     : conjunto === 'personalizado' && personalizado
       ? personalizado
       : regrasDoPreset(conjunto === 'personalizado' ? 'padrao' : conjunto)
-  const { pontosPartida, pontosRetorno, uma, tobi } = regras
+  const { uma, tobi } = regras
+  const pontosPartida = sanma ? regrasSanma.pontosIniciais : regras.pontosPartida
+  const pontosRetorno = sanma ? regrasSanma.pontosRetorno : regras.pontosRetorno
   const [limpando, setLimpando] = useState(false)
   const baseConjunto = configBaseDoConjunto(conjunto)
   // Tipo de partida: o último usado aqui, senão o do conjunto. No torneio vem da mesa.
@@ -244,14 +261,14 @@ export default function RegistrarFinalizada({
         ? [...torneio.jogadorIds]
         : mesaClube
           ? [...mesaClube.ids]
-          : [null, null, null, null],
+          : lugares.map(() => null),
   )
   const [pontosRiichi, setPontos] = useState(() =>
     retomada
       ? retomada.assentos.map((assento) => assento.pontos?.toString() ?? '')
       : torneio?.pontosIniciais
         ? torneio.pontosIniciais.map(String)
-        : ['', '', '', ''],
+        : lugares.map(() => ''),
   )
   const assentos = chines ? registro.assentos : assentosRiichi
   const setAssentos = (proximos: (string | null)[]) =>
@@ -260,7 +277,7 @@ export default function RegistrarFinalizada({
     ? registro.pontos.map((valor) => (valor === null ? '' : String(valor)))
     : pontosRiichi
   const [saidas, setSaidas] = useState<readonly boolean[]>(() =>
-    LUGARES.map(
+    lugares.map(
       (lugar) => retomada?.assentos[lugar].saiu ?? !!torneio?.saidasIniciais?.includes(lugar),
     ),
   )
@@ -276,7 +293,7 @@ export default function RegistrarFinalizada({
   }
 
   // No MCR o que um ganha sai dos outros: a mesa soma zero.
-  const totalMesa = chines ? 0 : pontosPartida * 4
+  const totalMesa = chines ? 0 : pontosPartida * jogadoresNaMesa
   const efetivos = pontos
   const pontosCompletos = efetivos.every(pontosValidos)
   const pontosNumeros = pontosCompletos ? efetivos.map((texto) => lerPontos(texto) ?? 0) : undefined
@@ -288,7 +305,7 @@ export default function RegistrarFinalizada({
       comSaida,
       palitosNaMesa: andamento.palitos,
     })
-  const cadeirasQueSairam = LUGARES.filter((lugar) => saidas[lugar])
+  const cadeirasQueSairam = lugares.filter((lugar) => saidas[lugar])
   const fechamento = fechar(soma, cadeirasQueSairam.length > 0)
   const completo =
     assentos.every(Boolean) &&
@@ -303,9 +320,10 @@ export default function RegistrarFinalizada({
             'previa',
             { ...base, saida: regraSaida },
             {
-              jogadorIds: assentos as unknown as readonly [string, string, string, string],
+              jogadorIds: assentos as unknown as readonly [string, string, string, string?],
               nomes: assentos.map((id) => nomeDe(id) ?? ''),
-              pontos: pontosNumeros as unknown as readonly [number, number, number, number],
+              pontos: pontosNumeros as unknown as readonly [number, number, number, number?],
+              sanma: sanma ? { regras: regrasSanma } : undefined,
               pontosPartida,
               pontosRetorno,
               uma,
@@ -322,7 +340,7 @@ export default function RegistrarFinalizada({
         : null,
     // A prévia só depende do que foi digitado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [completo, assentos, efetivos.join(), pontosPartida, pontosRetorno, uma, base, ordemDosVentos, saidas, regraSaida, andamento.palitos],
+    [completo, assentos, efetivos.join(), pontosPartida, pontosRetorno, uma, base, ordemDosVentos, saidas, regraSaida, andamento.palitos, regrasSanma],
   )
 
   const previaMcr =
@@ -360,7 +378,7 @@ export default function RegistrarFinalizada({
       pontosTrocados[origem] = pontos[lugar]
       setPontos(pontosTrocados)
       // O W.O. anda com a pessoa.
-      setSaidas(LUGARES.map((i) => saidas[i === lugar ? origem : i === origem ? lugar : i]))
+      setSaidas(lugares.map((i) => saidas[i === lugar ? origem : i === origem ? lugar : i]))
     } else if (origem < 0) {
       setSaidas(saidas.map((saiu, i) => i !== lugar && saiu))
     }
@@ -391,7 +409,7 @@ export default function RegistrarFinalizada({
     chines
       ? mudarRegistro(digitarTotal(registro, lugar as Cadeira, lerPontos(valor)))
       : setPontos(pontos.map((atual, indice) => (indice === lugar ? valor : atual)))
-  /** Confirmou um lugar: com três preenchidos, o quarto recebe o que falta (sem W.O. na mesa). */
+  /** Confirmou um lugar: com só um vazio, ele recebe o que falta (sem W.O. na mesa). */
   const confirmarPontos = (lugar: number, valor: string) => {
     if (chines || saidas.some(Boolean)) return mudarPontos(lugar, valor)
     const novos = pontos.map((atual, indice) => (indice === lugar ? valor : atual))
@@ -408,7 +426,7 @@ export default function RegistrarFinalizada({
         ordemDosVentos,
         conjunto,
         config: { ...base, pontosPartida, pontosRetorno, uma, saida: regraSaida },
-        assentos: LUGARES.map((lugar) => ({
+        assentos: lugares.map((lugar) => ({
           jogadorId: assentos[lugar],
           nome: nomeDe(assentos[lugar]) ?? '',
           pontos: lerPontos(pontos[lugar]),
@@ -430,7 +448,7 @@ export default function RegistrarFinalizada({
     Object.values(atrasos).some(Boolean) ||
     (!lugaresDoSorteio && assentos.some(Boolean))
   const limparMesa = () => {
-    const vazios = [null, null, null, null]
+    const vazios = lugares.map(() => null)
     if (chines) {
       mudarRegistro({
         ...registro,
@@ -439,8 +457,8 @@ export default function RegistrarFinalizada({
       })
     } else {
       if (!lugaresDoSorteio) setAssentosRiichi(vazios)
-      setPontos(['', '', '', ''])
-      setSaidas([false, false, false, false])
+      setPontos(lugares.map(() => ''))
+      setSaidas(lugares.map(() => false))
       setAtrasos({})
       setAndamento(ANDAMENTO_INICIAL)
     }
@@ -517,8 +535,8 @@ export default function RegistrarFinalizada({
             <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
           </p>
         )}
-        <div className="ptd-assentos trn-mesa-assentos">
-          {LUGARES.map((lugar) => {
+        <div className={`ptd-assentos trn-mesa-assentos${sanma ? ' ptd-assentos--sanma' : ''}`}>
+          {lugares.map((lugar) => {
             const id = assentos[lugar]
             // Avulsa: lugar ainda sem jogador. Tocar escolhe quem senta.
             if (!id) {
@@ -600,6 +618,20 @@ export default function RegistrarFinalizada({
             <span className="ptd-apoio">{t('placar.mcr.resumoRegras')}</span>
           </span>
         </div>
+      ) : sanma ? (
+        <div className="fin-preset">
+          <span>
+            <strong>{t('sanma.sanma')}</strong>
+            <span className="ptd-apoio">
+              {t('match.setup.rulesSummary', {
+                start: numero(pontosPartida),
+                target: numero(pontosRetorno),
+                uma: regrasSanma.uma.join('/'),
+              })}
+            </span>
+            <span className="ptd-apoio">{t('match.manual.sanmaRules')}</span>
+          </span>
+        </div>
       ) : torneio ? (
         <div className="fin-preset">
           <span>
@@ -650,7 +682,7 @@ export default function RegistrarFinalizada({
           aoConfirmar={limparMesa}
         />
       )}
-      {!torneio && !chines && (
+      {!torneio && !chines && !sanma && (
         <RegrasPontuacaoRegistro
           conjunto={conjunto}
           regras={regras}
@@ -680,7 +712,7 @@ export default function RegistrarFinalizada({
         <FolhaAndamento
           titulo={t(folhaAndamento === 'salvar' ? 'match.paused.save' : 'match.paused.edit')}
           inicial={andamento}
-          nomes={LUGARES.map(
+          nomes={lugares.map(
             (lugar) =>
               nomeDe(assentos[lugar]) ?? t('match.manual.choosePlayer', { number: lugar + 1 }),
           )}
@@ -708,7 +740,7 @@ export default function RegistrarFinalizada({
             : undefined
         }
         limpar={{ pode: temAlgo, aoTocar: () => setLimpando(true) }}
-        configurar={torneio || chines ? undefined : () => setRegrasAbertas(true)}
+        configurar={torneio || chines || sanma ? undefined : () => setRegrasAbertas(true)}
       />
 
       {confirmando && previa?.resultado && (
@@ -717,6 +749,7 @@ export default function RegistrarFinalizada({
           nomeDe={nomeDaPrevia}
           semUma={chines}
           comPontos={!!mesaMcr?.torneio}
+          aviso={sanma ? t('match.manual.sanmaNoRanking') : undefined}
           apostas={!torneio && !chines && apostasLigadas(apostas) ? apostas : undefined}
           // Torneio: a mesa vale para o ranking do torneio, não para o geral.
           tituloRanking={
@@ -775,7 +808,9 @@ export default function RegistrarFinalizada({
           pontosIniciais={chines ? undefined : pontosPartida}
           textoSoma={(valor, saiu) => textoDaSoma(calculando, valor, saiu)}
           // O W.O. do MCR ainda não tem valores definidos.
-          saiu={chines ? undefined : saidas[calculando]}
+          // No Sanma o resultado não olha quem saiu.
+          saiu={chines || sanma ? undefined : saidas[calculando]}
+          sanma={sanma}
           aoCalcularMao={
             chines
               ? (valor) => {
@@ -792,9 +827,7 @@ export default function RegistrarFinalizada({
             mudarSaida(calculando, saiu)
             if (valor !== undefined) mudarPontos(calculando, valor === null ? '' : String(valor))
             // Próximo lugar com jogador, na ordem dos ventos (dá a volta na mesa).
-            const vizinho = [1, 2, 3]
-              .map((volta) => (calculando + passo * volta + 4) % 4)
-              .find((lugar) => assentos[lugar])
+            const vizinho = outrosLugares(calculando, passo).find((lugar) => assentos[lugar])
             if (vizinho !== undefined) setCalculando(vizinho as Cadeira)
           }}
           aoConfirmar={(valor, saiu, peloEnter) => {
@@ -803,9 +836,7 @@ export default function RegistrarFinalizada({
             else confirmarPontos(calculando, valor === null ? '' : String(valor))
             // Enter no teclado físico já abre o próximo lugar ainda sem pontos.
             const proximo = peloEnter
-              ? [1, 2, 3]
-                  .map((volta) => (calculando + volta) % 4)
-                  .find((lugar) => assentos[lugar] && !pontos[lugar])
+              ? outrosLugares(calculando).find((lugar) => assentos[lugar] && !pontos[lugar])
               : undefined
             setCalculando(proximo === undefined ? null : (proximo as Cadeira))
           }}
@@ -815,7 +846,7 @@ export default function RegistrarFinalizada({
       {vencedorMao !== null && (
         <CalcularMaoRegistro
           vencedor={vencedorMao}
-          nomes={LUGARES.map((lugar) => nomeDe(assentos[lugar]) ?? '—')}
+          nomes={lugares.map((lugar) => nomeDe(assentos[lugar]) ?? '—')}
           pontos={registro.pontos.map((valor) => valor ?? 0)}
           aoMostrarCalculadora={setCalculadoraAberta}
           aoSomar={(mao) => {
@@ -862,10 +893,8 @@ export default function RegistrarFinalizada({
             setAssentos(proximos)
             mudarSaida(escolhendo, false)
             // Como na Nova partida: a folha segue aberta no próximo jogador vazio
-            // e só fecha quando os quatro estão escolhidos.
-            const seguinte = [1, 2, 3]
-              .map((passo) => (escolhendo + passo) % 4)
-              .find((lugar) => proximos[lugar] === null)
+            // e só fecha quando todos estão escolhidos.
+            const seguinte = outrosLugares(escolhendo).find((lugar) => proximos[lugar] === null)
             setEscolhendo(seguinte ?? null)
             // Mesa completa: já abre a calculadora no primeiro lugar (o Leste), se
             // ninguém lançou pontos ali ainda.

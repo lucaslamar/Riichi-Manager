@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7, 11, 15…명이면 3명이 삼마를 합니다. 1~2명 남으면 쉽니다",
       "readySanma": "{{players}}명 · {{tables}}탁 + 삼마 1탁",
       "sanmaTable": "{{table}} (삼마)",
-      "sanmaNoRegister": "삼마 결과 기록은 아직 없습니다",
       "sitOutTitle": {
         "other": "휴식"
       },
@@ -2448,7 +2447,9 @@
       "clearHelp": "이 화면의 플레이어, 점수, WO를 지웁니다. 규칙과 저장된 데이터는 유지됩니다.",
       "clearHelpSeated": "이 화면의 점수, WO, 지각을 지웁니다. 추첨된 플레이어는 유지됩니다.",
       "tapHint": "눌러서 플레이어와 점수를 기록하세요. 길게 누르면 플레이어를 바꿉니다.",
-      "tapHintMouse": "눌러서 플레이어와 점수를 기록하세요. 오른쪽 클릭하면 플레이어를 바꿉니다."
+      "tapHintMouse": "눌러서 플레이어와 점수를 기록하세요. 오른쪽 클릭하면 플레이어를 바꿉니다.",
+      "sanmaRules": "규칙은 설정의 삼마 규칙을 따릅니다.",
+      "sanmaNoRanking": "삼마 대국은 전체 랭킹에 포함되지 않습니다."
     },
     "listFilters": {
       "search": "테이블, 모임, 대회 검색",

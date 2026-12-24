@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7、11、15…人时，3 人打三麻。剩 1 或 2 人时轮空",
       "readySanma": "{{players}} 人 · {{tables}} 桌 + 1 桌三麻",
       "sanmaTable": "{{table}}（三麻）",
-      "sanmaNoRegister": "三麻的成绩还不能登记",
       "sitOutTitle": {
         "other": "轮空"
       },
@@ -2448,7 +2447,9 @@
       "clearHelp": "清除本页的玩家、点数和WO。规则与已保存内容保留。",
       "clearHelpSeated": "清除本页的点数、WO与迟到。抽签玩家保留。",
       "tapHint": "点击登记玩家和点数。长按更换玩家。",
-      "tapHintMouse": "点击登记玩家和点数。右键更换玩家。"
+      "tapHintMouse": "点击登记玩家和点数。右键更换玩家。",
+      "sanmaRules": "规则来自设置中的三麻规则。",
+      "sanmaNoRanking": "三麻对局不计入总排名。"
     },
     "listFilters": {
       "search": "搜索牌桌、聚会和比赛",

@@ -32,7 +32,10 @@ import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import { numerosDaParede, paredeDaSoma } from '../src/dominios/centerpiece/logica/dados'
 import { analisarLista } from '../src/dominios/torneio/logica/listaTorneio'
 import { computeRanking, FILTROS_PADRAO } from '../src/dominios/centerpiece/logica/filtrosRanking'
+import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
+import { completarQuarto } from '../src/dominios/centerpiece/logica/entradaPontos'
 import { mudancaNoRanking } from '../src/dominios/centerpiece/logica/ranking'
+import { dividirPartida, montarPartida } from '../src/services/storage/partidaArmazenada'
 import { gerarRodizioSanma } from '../src/dominios/torneio/logica/formatos'
 import { rodadaAleatoria } from '../src/dominios/torneio/logica/formatos/rodadaAleatoria'
 import {
@@ -457,6 +460,68 @@ caso('dados no Sanma: Leste 4/7/10, Sul 2/5/8/11, Oeste 3/6/9/12', () => {
   assert.equal(paredeDaSoma(8, 3), 'direita')
   assert.equal(paredeDaSoma(9, 3), 'esquerda')
   assert.deepEqual(numerosDaParede(0), [1, 5, 9])
+})
+
+// ─── Registrar a mesa de Sanma do clube ──────────────────────────────────────
+
+const manualSanma = (pontos: [number, number, number], regras = REGRAS_SANMA_PADRAO) => {
+  const config = configDoPreset('padrao')
+  return criarPartidaManual(
+    's',
+    config,
+    {
+      jogadorIds: ['a', 'b', 'c'],
+      nomes: ['A', 'B', 'C'],
+      pontos,
+      pontosPartida: regras.pontosIniciais,
+      pontosRetorno: regras.pontosRetorno,
+      uma: config.uma,
+      ordemDosVentos: true,
+      sanma: { regras },
+    },
+    '2026-12-24T12:00:00.000Z',
+  )
+}
+const finais = (partida: ReturnType<typeof manualSanma>) =>
+  partida.resultado?.map(({ jogadorId, colocacao, final }) => [jogadorId, colocacao, final])
+
+caso('registro de Sanma: 45.000 / 35.000 / 25.000 dá +35 / −5 / −30', () => {
+  const partida = manualSanma([45000, 35000, 25000])
+  assert.deepEqual(finais(partida), [
+    ['a', 1, 35],
+    ['b', 2, -5],
+    ['c', 3, -30],
+  ])
+  assert.deepEqual(partida.resultado?.map((linha) => linha.oka), [15, 0, 0])
+  assert.equal(partida.variante, 'sanma')
+  assert.deepEqual(partida.regrasSanma, REGRAS_SANMA_PADRAO)
+  assert.equal(partida.assentos[3].jogadorId, '')
+  assert.equal(partida.placar.pontos[3], 0)
+})
+caso('registro de Sanma: empate em 1º divide uma e oka', () => {
+  assert.deepEqual(finais(manualSanma([40000, 40000, 25000])), [
+    ['a', 1, 15],
+    ['b', 1, 15],
+    ['c', 3, -30],
+  ])
+})
+caso('registro de Sanma: pontos negativos', () => {
+  assert.deepEqual(finais(manualSanma([80000, 30000, -5000])), [
+    ['a', 1, 70],
+    ['b', 2, -10],
+    ['c', 3, -60],
+  ])
+})
+caso('registro de Sanma: com dois lugares preenchidos, o terceiro recebe o resto', () => {
+  assert.deepEqual(completarQuarto(['45000', '', '25000'], 105000), ['45000', '35000', '25000'])
+  assert.equal(completarQuarto(['45000', '', ''], 105000), null)
+})
+caso('registro de Sanma: sem os detalhes (podada), continua de 3 e com o resultado', () => {
+  const partida = manualSanma([45000, 35000, 25000])
+  const { resumo } = dividirPartida(partida)
+  const lida = montarPartida(JSON.parse(JSON.stringify(resumo)))
+  assert.equal(cadeirasDaPartida(lida).length, 3)
+  assert.deepEqual(calcularResultado(lida), partida.resultado)
 })
 
 let falhas = 0

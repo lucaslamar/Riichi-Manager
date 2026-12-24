@@ -321,6 +321,12 @@
   aspect-ratio: 1;
 }
 
+/* Sanma: o Oeste ocupa a linha toda, sem virar um quadrado gigante. */
+.trn-mesa-assentos.ptd-assentos--sanma > :last-child {
+  min-height: 120px;
+  aspect-ratio: auto;
+}
+
 .trn-mesa-assentos .ptd-assento-kanji {
   font-size: clamp(2rem, 10vw, 3rem);
 }

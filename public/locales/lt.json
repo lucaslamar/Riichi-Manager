@@ -2035,7 +2035,6 @@
       "sanmaLeftoverHelp": "Kai žmonių 7, 11, 15…, 3 žaidžia Sanma. Kai lieka 1 ar 2, jie praleidžia",
       "readySanma": "{{players}} žaid. · {{tables}} stal. + 1 Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "Sanma rezultatų registruoti dar negalima",
       "sitOutTitle": {
         "one": "Praleidžia",
         "few": "Praleidžia",
@@ -2523,7 +2522,9 @@
       "clearHelp": "Pašalina žaidėjus, taškus ir WO iš šio ekrano. Taisyklės ir išsaugoti duomenys lieka.",
       "clearHelpSeated": "Pašalina taškus, WO ir vėlavimus. Ištraukti žaidėjai lieka.",
       "tapHint": "Bakstelėkite žaidėjams ir taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
-      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją."
+      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
+      "sanmaRules": "Taisyklės imamos iš nustatymų, iš Sanma taisyklių.",
+      "sanmaNoRanking": "Sanma partijos į bendrąjį reitingą neįskaičiuojamos."
     },
     "listFilters": {
       "search": "Ieškoti stalų, susitikimų ir turnyrų",

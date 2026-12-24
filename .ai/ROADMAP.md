@@ -49,7 +49,7 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 Viraram os passos 34 a 38 (o 34 saiu na 8.21.0, o 35 e o 38 na 8.22.0) do `specs/PROMPTS.md`. Cada passo lista as decisões que o Claude Code confirma com o usuário antes de codar.
 
 - **Staff para fechar mesa no torneio** (passo 36): lista de staff no torneio, sugerida quando faltam pessoas para fechar uma mesa ou no lugar do WO. Proposta: o resultado conta para os outros três, e o staff fica fora da classificação e do prêmio.
-- **Registrar a mesa de Sanma do clube**: o Registrar partida finalizada é só de 4, então a mesa de 3 do clube (8.22.0) mostra um aviso no lugar do registro. Levar o formulário para 3 jogadores.
+- **Registrar Sanma avulso**: a mesa de 3 do clube já registra (8.28.0). Fora do clube, o Registrar partida finalizada continua só de 4. Também ficaram de fora do registro de Sanma o W.O. no meio, o Salvar para continuar e a aposta.
 - **Relógio estilo xadrez na mesa** (passo 37): reserva de tempo por jogador, com alguns segundos livres por vez. O timer por vez de hoje continua como padrão. Não confundir com o relógio LCD da rodada do torneio, que só tem a cara de relógio de xadrez. Proposta: só avisa quando a reserva acaba, sem penalidade.
 
 ## Sugestões do Claude aguardando aprovação (21/12/2026)

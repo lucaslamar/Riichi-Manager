@@ -362,6 +362,38 @@ Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-sanma-sobra-3. Lucas appro
 Update BUSINESS (Clube), DESIGN (Ajustes), ROADMAP. Commit: "feat: mesa de sanma no clube quando sobram 3". Minor version.
 ```
 
+## ✅ 44 · Clube: registrar a mesa de Sanma
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/registrar-sanma-clube. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 44, add "## 44 · Clube: registrar a mesa de Sanma" with this prompt under "Gestão de mesas do clube", then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: every 4-player path of RegistrarFinalizada (avulsa, clube, torneio) and the whole MCR path stay exactly as they are. The Tournament stays 4 only. Sanma stays out of the Ranking geral and its statistics (current rule in filtrosRanking.ts and ranking.ts). Calculadora de Mão is closed. Saved data is never rewritten.
+
+Context: since 8.22.0 the club draw can create one Sanma table (3 seats, `ehMesaSanma` in encontroClube.ts), but PaginaMesasSorteadas shows "O registro de Sanma ainda não existe" instead of the button. The engine is ready: `criarPartida(..., { regras })` creates a Sanma game with an empty 4th id, and `calcularResultado` already handles Sanma (`calcularResultadoSanma`). What is missing is the form and `criarPartidaManual`.
+
+Scope: ONLY the Sanma table that comes from the club draw. Registering a loose Sanma game is out of this step.
+
+1. `criarPartidaManual`: optional Sanma rules. With them it creates the game with `variante: 'sanma'` + `regrasSanma`, 3 real seats and '' in seat 3, points of seat 3 = 0. Without them, identical to today.
+2. RegistrarFinalizada, when the club table has 3 seats:
+   - Show only Leste, Sul and Oeste. `LUGARES`, the "next seat" loops (`% 4`), the table total and "completo" are hardcoded for 4: derive them from the number of seats instead of scattering `if sanma`.
+   - Rules come from `useConfigSanma()` (starting points, return, uma), copied into the game on save. Table total = starting points × 3.
+   - `completarQuarto` only works with 4 fields: generalize it so that with 2 filled the 3rd gets the rest. The 4-player tests must pass unchanged.
+   - The rules card is read-only: "Sanma" + starting points, return and uma, and says the rules come from Ajustes. Hide the presets (Clube/EMA/WRC) and the rules icon in the footer.
+   - Hide W.O. no meio da partida and "Salvar para continuar": `calcularResultadoSanma` ignores who left, and the paused game does not store the variant. Hide the bet too in this step.
+3. ConfirmarRegistro: 3 lines with points, uma and oka. `mudancaNoRanking` returns [] for Sanma, so show one line: "Partidas de Sanma não contam no Ranking geral."
+4. PaginaMesasSorteadas: replace the notice with the same "Registrar resultado" button and the same registered state. Remove `mesasComRegistro`: the Sanma table now counts for "encontro concluído". Delete `match.club.sanmaNoRegister` from the 7 locales.
+5. Check, and fix only if broken: the registered Sanma game in the Histórico (list, detail, delete, backup and restore), the day rotation (`historicoDoDia` must count the draw as played when only the Sanma table was registered) and the achievements based on finished games.
+6. New strings in the 7 locales (`test:i18n`). aria-labels, 44px, 3 seats comfortable at 320px and on iPad portrait.
+7. Tests:
+   - verificar-sanma.ts: manual game with default rules (105.000 total). 45.000 / 35.000 / 25.000 must give +35 / −5 / −30 (return 40.000, uma +15/0/−15, oka +15 to 1st). Also a tie for 1st and a negative score.
+   - verificar-clube.ts: 7 people, both tables registered = encontro concluído; only the Sanma table registered = the draw counts in the day rotation.
+   - verificar-ranking.ts: the manual Sanma game does not change the Ranking.
+
+Update BUSINESS (Clube: remove "A mesa de Sanma não tem Registrar resultado" and write the new rule), DESIGN, ARCHITECTURE, CHECKLIST, and remove the item from ROADMAP. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: registra o resultado da mesa de sanma no clube".
+```
+
 ---
 
 ## 30 · Melhor descarte: confirmar e correção na mão

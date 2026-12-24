@@ -4,6 +4,7 @@
  * Uso: npm run test:clube
  */
 import assert from 'node:assert/strict'
+import { REGRAS_SANMA_PADRAO } from '../src/compartilhado/mahjong/variante'
 import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import {
   adicionarNaEspera,
@@ -14,6 +15,7 @@ import {
   historicoDoDia,
   RELOGIO_ZERADO,
   marcarMesaRegistrada,
+  mesasRegistradas,
   mesasParaGuardar,
   rodadasDoDia,
   situacaoDoDia,
@@ -645,6 +647,47 @@ teste('Sanma: guardada com o Norte vazio e o histórico continua lendo', () => {
   const guardadas = mesasParaGuardar(resultado.mesas)
   assert.ok(guardadas.every((mesa) => mesa.assentos.length === 4))
   assert.equal(guardadas[1].assentos[3], '')
+})
+
+teste('Sanma: 7 pessoas, as duas mesas registradas concluem o encontro, e só a de Sanma já conta no dia', () => {
+  const lista = pessoas(7)
+  const [resultado] = diaDeClube(lista, 1, { sanma: true })
+  assert.ok(resultado.ok)
+  const encontro: EncontroClube = {
+    id: 'e1',
+    criadoEm: new Date(2026, 11, 24, 19).toISOString(),
+    jogadores: lista,
+    mesas: mesasParaGuardar(resultado.mesas),
+  }
+  const mesaSanma = resultado.mesas.find(ehMesaSanma)!
+  const config = configDoPreset('padrao')
+  const registrada = {
+    ...criarPartidaManual(
+      'sanma',
+      config,
+      {
+        jogadorIds: mesaSanma.assentos.map(({ jogador }) => chaveDaEntrada(jogador)) as [string, string, string],
+        nomes: mesaSanma.assentos.map(({ jogador }) => jogador.nome),
+        pontos: [45000, 35000, 25000],
+        pontosPartida: 35000,
+        pontosRetorno: 40000,
+        uma: config.uma,
+        sanma: { regras: REGRAS_SANMA_PADRAO },
+      },
+      new Date(2026, 11, 24, 20).toISOString(),
+    ),
+    encontro: { id: 'e1', mesa: mesaSanma.numero },
+  }
+  const dia = new Date(2026, 11, 24, 21)
+  assert.equal(historicoDoDia([encontro], [], dia, lista).length, 0, 'sem mesa registrada não conta')
+  const [rodada] = historicoDoDia([encontro], [registrada], dia, lista)
+  assert.equal(rodada.sanma.length, 3, 'só a mesa de Sanma registrada: a rodada conta')
+
+  let sorteio: SorteioClube = { encontro, mesas: resultado.mesas }
+  sorteio = marcarMesaRegistrada(sorteio, mesaSanma.numero, 'sanma')
+  assert.equal(mesasRegistradas(sorteio, [registrada]), 1)
+  sorteio = marcarMesaRegistrada(sorteio, resultado.mesas.find((mesa) => !ehMesaSanma(mesa))!.numero, 'quatro')
+  assert.equal(mesasRegistradas(sorteio, [registrada, { id: 'quatro' }]), sorteio.mesas.length)
 })
 
 teste('cronômetro da rodada: conta para cima e pausa sem perder o tempo', () => {

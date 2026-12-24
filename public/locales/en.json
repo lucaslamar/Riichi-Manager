@@ -2001,7 +2001,6 @@
       "sanmaLeftoverHelp": "With 7, 11, 15… people, 3 play Sanma. With 1 or 2 left over, they sit out",
       "readySanma": "{{players}} players · {{tables}} tables + 1 Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "Sanma results can’t be recorded yet",
       "sitOutTitle": {
         "one": "Sits out",
         "other": "Sit out"
@@ -2473,7 +2472,9 @@
       "clearHelp": "Removes players, points and WO from this screen. Rules and saved data stay.",
       "clearHelpSeated": "Removes points, WO and lateness from this screen. Drawn players stay.",
       "tapHint": "Tap to enter players and points. Long press swaps the player.",
-      "tapHintMouse": "Click to enter players and points. Right-click swaps the player."
+      "tapHintMouse": "Click to enter players and points. Right-click swaps the player.",
+      "sanmaRules": "The rules come from Settings, under Sanma rules.",
+      "sanmaNoRanking": "Sanma games do not count toward the overall Ranking."
     },
     "listFilters": {
       "search": "Search tables, meetups and tournaments",

@@ -1,5 +1,16 @@
 # Changelog - Riichi Manager
 
+## 8.28.0 - 2026-12-24
+
+### Adicionado
+
+- **Registrar a mesa de Sanma do clube**: a mesa de 3 agora tem o mesmo Registrar resultado das outras, com Leste, Sul e Oeste e as Regras de Sanma dos Ajustes (pontos iniciais, retorno e uma).
+- Com dois lugares preenchidos, o terceiro recebe os pontos que faltam.
+
+### Alterado
+
+- O encontro do clube só fica concluído quando a mesa de Sanma também é registrada.
+
 ## 8.27.0 - 2026-12-24
 
 ### Adicionado

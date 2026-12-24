@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7、11、15…人なら3人が三麻。1人か2人余ったら休みです",
       "readySanma": "{{players}}人 · {{tables}}卓 + 三麻1卓",
       "sanmaTable": "{{table}}（三麻）",
-      "sanmaNoRegister": "三麻の結果登録はまだありません",
       "sitOutTitle": {
         "other": "休み"
       },
@@ -2448,7 +2447,9 @@
       "clearHelp": "この画面のプレイヤー、点数、WOを消します。ルールと保存済みのデータは残ります。",
       "clearHelpSeated": "この画面の点数、WO、遅刻を消します。抽選のプレイヤーは残ります。",
       "tapHint": "タップしてプレイヤーと点数を登録。長押しでプレイヤーを交代。",
-      "tapHintMouse": "クリックしてプレイヤーと点数を登録。右クリックでプレイヤーを交代。"
+      "tapHintMouse": "クリックしてプレイヤーと点数を登録。右クリックでプレイヤーを交代。",
+      "sanmaRules": "ルールは設定の三麻ルールに従います。",
+      "sanmaNoRanking": "三麻の対局は総合ランキングに含まれません。"
     },
     "listFilters": {
       "search": "卓・集まり・大会を検索",

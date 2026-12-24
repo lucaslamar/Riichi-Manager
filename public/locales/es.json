@@ -2008,7 +2008,6 @@
       "sanmaLeftoverHelp": "Con 7, 11, 15… personas, 3 juegan Sanma. Si sobran 1 o 2, se quedan fuera",
       "readySanma": "{{players}} jugadores · {{tables}} mesas + 1 de Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "El registro de Sanma todavía no existe",
       "sitOutTitle": {
         "one": "Se queda fuera",
         "other": "Se quedan fuera"
@@ -2480,7 +2479,9 @@
       "clearHelp": "Quita jugadores, puntos y WO de esta pantalla. Las reglas y lo guardado se conservan.",
       "clearHelpSeated": "Quita puntos, WO y retrasos de esta pantalla. Los jugadores del sorteo se conservan.",
       "tapHint": "Toca para registrar jugadores y puntos. Mantén pulsado para cambiar el jugador.",
-      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador."
+      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador.",
+      "sanmaRules": "Las reglas vienen de Ajustes, en Reglas de Sanma.",
+      "sanmaNoRanking": "Las partidas de Sanma no cuentan en el Ranking general."
     },
     "listFilters": {
       "search": "Buscar mesas, encuentros y torneos",

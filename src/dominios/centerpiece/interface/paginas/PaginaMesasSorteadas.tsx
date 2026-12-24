@@ -40,7 +40,7 @@ export default function PaginaMesasSorteadas({
   aoRegistrarMesa,
 }: {
   aoVoltar: () => void
-  /** Abre o registro de partida finalizada com os quatro desta mesa. */
+  /** Abre o registro de partida finalizada com quem está nesta mesa. */
   aoRegistrarMesa: (mesa: MesaDoSorteio) => void
 }) {
   const { t, idioma } = useI18n()
@@ -104,8 +104,6 @@ export default function PaginaMesasSorteadas({
     return entrada ? [entrada] : []
   })
   const nomesDeFora = deFora.map((entrada) => entrada.nome)
-  /** O Sanma ainda não tem registro: a mesa dele não conta para "encontro concluído". */
-  const mesasComRegistro = sorteio.mesas.filter((mesa) => !ehMesaSanma(mesa))
 
   /** A mesa conta como registrada enquanto a partida dela existir no histórico. */
   const registrada = (mesa: MesaDoSorteio) =>
@@ -231,7 +229,7 @@ export default function PaginaMesasSorteadas({
           {t('match.club.meeting')} · <time dateTime={sorteio.encontro.criadoEm}>{dataHora}</time>
         </span>
         <small>
-          {mesasComRegistro.every(registrada)
+          {sorteio.mesas.every(registrada)
             ? t('match.club.meetingDone')
             : t('match.types.inProgressTag')}
         </small>
@@ -296,11 +294,7 @@ export default function PaginaMesasSorteadas({
                   </li>
                 ))}
               </ul>
-              {ehMesaSanma(mesa) ? (
-                <p className="clb-mesa-aviso">
-                  <i className="fas fa-circle-info" aria-hidden="true" /> {t('match.club.sanmaNoRegister')}
-                </p>
-              ) : registrada(mesa) ? (
+              {registrada(mesa) ? (
                 <p className="clb-mesa-feita" role="status">
                   <i className="fas fa-circle-check" aria-hidden="true" />{' '}
                   {t('match.club.tableRegistered')}

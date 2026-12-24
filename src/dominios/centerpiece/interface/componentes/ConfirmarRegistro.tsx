@@ -19,6 +19,7 @@ export default function ConfirmarRegistro({
   semUma = false,
   comPontos = false,
   tituloRanking = 'match.manual.rankingTitle',
+  aviso,
   apostas,
   aoConfirmar,
   aoFechar,
@@ -33,6 +34,8 @@ export default function ConfirmarRegistro({
   comPontos?: boolean
   /** Chave do texto que diz qual ranking é. */
   tituloRanking?: string
+  /** No lugar do ranking, quando a partida não conta nele (Sanma). */
+  aviso?: string
   /** Aposta ligada: o acerto de contas aparece embaixo, antes de registrar. */
   apostas?: ConfigApostas
   aoConfirmar: () => void
@@ -170,6 +173,7 @@ export default function ConfirmarRegistro({
         })}
       </ol>
       {mudancas.length > 0 && <p className="cfg-ajuda fin-legenda">{t(tituloRanking)}</p>}
+      {aviso && <p className="cfg-ajuda fin-legenda">{aviso}</p>}
       {apostas && <CardAcertoContas linhas={resultado} apostas={apostas} nomeDe={nomeDe} semSaldos />}
     </Modal>
   )
