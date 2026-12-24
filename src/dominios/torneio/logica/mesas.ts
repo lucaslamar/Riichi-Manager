@@ -99,6 +99,23 @@ export function sortearDeNovo(
   agora: string,
   temporada: readonly RodadaDoSorteio[] = [],
 ): Torneio {
+  const novo = novoSorteio(torneio, partidas, agora, temporada)
+  // Atraso e penalidade são da pessoa: seguem com ela para a mesa nova.
+  return {
+    ...novo,
+    rodadas: novo.rodadas.map((rodada) => {
+      const anotacoes = torneio.rodadas.find((item) => item.numero === rodada.numero)?.anotacoes
+      return anotacoes ? { ...rodada, anotacoes } : rodada
+    }),
+  }
+}
+
+function novoSorteio(
+  torneio: Torneio,
+  partidas: readonly Partida[],
+  agora: string,
+  temporada: readonly RodadaDoSorteio[],
+): Torneio {
   const temPartida = partidas.some((partida) => partida.vinculoTorneio?.torneioId === torneio.id)
   if (!temPartida) {
     const doZero = comRegrasDoFormato(torneio)

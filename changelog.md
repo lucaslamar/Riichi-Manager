@@ -1,5 +1,17 @@
 # Changelog - Riichi Manager
 
+## 8.32.0 - 2026-12-24
+
+### Adicionado
+
+- **Penalidades na mesa sorteada**, no torneio e no clube: tocar na pessoa abre o WO e as penalidades dela, antes mesmo do resultado. O card mostra quanto já sai e fica vermelho com WO. Ao registrar, tudo já vem preenchido.
+- **Som do relógio**: 3 bipes a cada 10 minutos e um botão para silenciar. O timer do torneio começa com som e o cronômetro do clube começa mudo.
+- **Ficam de fora** (clube): lixeira para tirar quem foi embora.
+
+### Alterado
+
+- Quem faltou é marcado no card da pessoa, no lugar do ícone ao lado de Registrar resultado. Com alguém marcado, o botão da mesa vira Confirmar WO.
+
 ## 8.31.0 - 2026-12-24
 
 ### Adicionado

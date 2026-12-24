@@ -9,9 +9,12 @@ import RelogioLcd from '../componentes/RelogioLcd'
 import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
 import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
 import { usePartidasDoTorneio } from '@/dominios/torneio/interface/hooks/usePartidasDoTorneio'
-import { CHAVE_VENTO, KANJI_VENTO, ORDEM_VENTOS, type Partida } from '@/dominios/centerpiece/logica/partida'
-import { penalidadesDaPartida } from '@/dominios/centerpiece/logica/penalidades'
+import { CADEIRAS, CHAVE_VENTO, KANJI_VENTO, ORDEM_VENTOS, type Partida } from '@/dominios/centerpiece/logica/partida'
+import { penalidadesDaPartida, valorDoChombo } from '@/dominios/centerpiece/logica/penalidades'
+import MultasDoAssento from '@/dominios/centerpiece/interface/componentes/MultasDoAssento'
+import ModalPenalidades from '@/dominios/centerpiece/interface/componentes/ModalPenalidades'
 import { useTextoPenalidades } from '@/dominios/centerpiece/interface/hooks/useTextoPenalidades'
+import { anotacaoDe, anotar, penalidadeDaAnotacao } from '../../logica/anotacoes'
 import { estatisticaDoTorneio } from '../../logica/estatisticaGrade'
 import { deveLembrarBackup, type ModoExportacao } from '../../logica/exportacao'
 import { ACRESCIMO_SEGUNDOS } from '../../logica/configuracao'
@@ -89,6 +92,8 @@ export default function PaginaMesasTorneio({
   const { partidas, descartarDoTorneio, adicionar, descartar } = usePartidasDoTorneio()
   /** Número da mesa com a folha de ausência aberta. */
   const [mesaAusencia, setMesaAusencia] = useState<number | null>(null)
+  /** Id de quem está com as penalidades abertas. */
+  const [penalizando, setPenalizando] = useState<string | null>(null)
   const nomeDoTorneio = useNomeNoTorneio()
   const { aviso, mostrar } = useAviso()
   const emJogo = rodadaAtual(torneio, partidas)
@@ -200,6 +205,11 @@ export default function PaginaMesasTorneio({
     fechada && !somenteLeitura ? proximaRodada(torneio, partidas, new Date().toISOString(), undefined, temporada()) : null
 
   const regrasWo = regrasWoDe(torneio)
+  const valorChombo = valorDoChombo(torneio.config)
+  // No Chinês as penalidades não existem.
+  const podeAnotar = !somenteLeitura && torneio.jogo !== 'mcr'
+  const ausentesMarcados = (mesa: MesaTorneio) =>
+    regrasWo ? CADEIRAS.filter((cadeira) => anotacaoDe(rodada, mesa.assentos[cadeira]).wo === 'faltou') : []
   const mesaDaAusencia = rodada.mesas.find((mesa) => mesa.numero === mesaAusencia)
   const estatistica = estatisticaDoTorneio(torneio, rodada.numero)
   const podeRefazer = podeSortearRodada(torneio, partidas, rodada.numero)
@@ -318,6 +328,7 @@ export default function PaginaMesasTorneio({
       {torneio.status !== 'finalizado' && (
         <div className="trn-timer-geral">
           <RelogioLcd
+            key={rodada.numero}
             rodada={rodada.numero}
             relogio={relogioGeral}
             agora={agora}
@@ -359,6 +370,15 @@ export default function PaginaMesasTorneio({
           const rotulo = t('match.table.number', { number: mesa.numero })
           const relogio = relogioDaMesa(torneio, mesa)
           const final = ehMesaFinal(torneio, rodada)
+          // Com alguém marcado como ausente, a mesa não joga: o botão dela confirma o WO.
+          const confirmaWo = !partida && ausentesMarcados(mesa).length > 0
+          const rotuloBotao = t(
+            status === 'finalizada'
+              ? 'tournament.tables.fix'
+              : confirmaWo
+                ? 'tournament.wo.confirm'
+                : 'match.club.registerResult',
+          )
           const resultadoDe = (cadeira: number) => partida?.resultado?.find((linha) => linha.cadeira === cadeira)
           return (
             <li
@@ -386,8 +406,10 @@ export default function PaginaMesasTorneio({
                   if (jogadorId === '') return null
                   const vento = ORDEM_VENTOS[indice]
                   const linha = resultadoDe(indice)
+                  const anotacao = partida ? {} : anotacaoDe(rodada, jogadorId)
+                  const comWo = !!anotacao.wo || !!linha?.saiu || !!partida?.wo?.ausentes.includes(indice as 0 | 1 | 2 | 3)
                   return (
-                    <li key={vento} className="clb-assento">
+                    <li key={vento} className={`clb-assento${comWo ? ' trn-assento--wo' : ''}`}>
                       {comVentos ? (
                         <>
                           <span className={`clb-assento-kanji trn-kanji trn-kanji--${vento}`} aria-hidden="true">
@@ -402,6 +424,16 @@ export default function PaginaMesasTorneio({
                         </span>
                       )}
                       <strong className="clb-assento-nome">{nomeDe(jogadorId)}</strong>
+                      {podeAnotar && !partida && (
+                        <MultasDoAssento
+                          nome={nomeDe(jogadorId)}
+                          anotacao={anotacao}
+                          valorChombo={valorChombo}
+                          porMinuto={regrasWo?.porMinuto}
+                          comWo={!!regrasWo}
+                          aoTocar={() => setPenalizando(jogadorId)}
+                        />
+                      )}
                       {status === 'em_andamento' && partida && (
                         <span className="trn-assento-pontos">{numero(partida.placar.pontos[indice as 0 | 1 | 2 | 3])}</span>
                       )}
@@ -481,25 +513,17 @@ export default function PaginaMesasTorneio({
                 <button
                   type="button"
                   className="btn-contorno clb-mesa-botao"
-                  aria-label={`${t(status === 'finalizada' ? 'tournament.tables.fix' : 'match.club.registerResult')}, ${rotulo}`}
+                  aria-label={`${rotuloBotao}, ${rotulo}`}
+                  aria-haspopup={confirmaWo ? 'dialog' : undefined}
                   // O adm lança o resultado final. Mesa já registrada: a correção substitui a partida.
-                  onClick={() => (partida?.wo ? setMesaAusencia(mesa.numero) : aoLancarResultado(rodada, mesa, partida))}
+                  onClick={() => (partida?.wo || confirmaWo ? setMesaAusencia(mesa.numero) : aoLancarResultado(rodada, mesa, partida))}
                 >
-                  <i className={`fas ${status === 'finalizada' ? 'fa-pen' : 'fa-clipboard-check'}`} aria-hidden="true" />{' '}
-                  {t(status === 'finalizada' ? 'tournament.tables.fix' : 'match.club.registerResult')}
+                  <i
+                    className={`fas ${status === 'finalizada' ? 'fa-pen' : confirmaWo ? 'fa-user-slash' : 'fa-clipboard-check'}`}
+                    aria-hidden="true"
+                  />{' '}
+                  {rotuloBotao}
                 </button>
-                {regrasWo && status !== 'finalizada' && !partida && (
-                  <button
-                    type="button"
-                    className="cm-btn-icone"
-                    aria-label={`${t('tournament.wo.register')}, ${rotulo}`}
-                    title={t('tournament.wo.register')}
-                    aria-haspopup="dialog"
-                    onClick={() => setMesaAusencia(mesa.numero)}
-                  >
-                    <i className="fas fa-user-slash" aria-hidden="true" />
-                  </button>
-                )}
                 </div>
               )}
             </li>
@@ -695,6 +719,35 @@ export default function PaginaMesasTorneio({
         </Modal>
       )}
 
+      {penalizando && (
+        <ModalPenalidades
+          titulo={`${t(regrasWo ? 'match.penalties.withWo' : 'match.penalties.title')} · ${nomeDe(penalizando)}`}
+          inicial={penalidadeDaAnotacao(anotacaoDe(rodada, penalizando))}
+          wo={regrasWo ? (anotacaoDe(rodada, penalizando).wo ?? 'nao') : undefined}
+          podeFaltar
+          valorChombo={valorChombo}
+          atraso={
+            regrasWo
+              ? {
+                  minutos: anotacaoDe(rodada, penalizando).atraso ?? 0,
+                  limite: regrasWo.toleranciaMinutos,
+                  porMinuto: regrasWo.porMinuto,
+                }
+              : undefined
+          }
+          aoSalvar={(digitada, wo, minutos) => {
+            const marcaWo = wo === 'nao' ? undefined : wo
+            salvar(
+              trocarRodada(torneio, rodada.numero, (atual) =>
+                anotar(atual, penalizando, { ...digitada, atraso: minutos, wo: marcaWo }),
+              ),
+            )
+            setPenalizando(null)
+          }}
+          aoFechar={() => setPenalizando(null)}
+        />
+      )}
+
       {regrasWo && mesaDaAusencia && (
         <FolhaAusencia
           key={mesaDaAusencia.numero}
@@ -703,6 +756,7 @@ export default function PaginaMesasTorneio({
           mesa={mesaDaAusencia}
           partida={partidaDaMesa(partidas, torneio.id, rodada.numero, mesaDaAusencia.numero)}
           partidas={partidas}
+          marcados={ausentesMarcados(mesaDaAusencia)}
           regras={regrasWo}
           nome={nomeDe}
           aoAplicar={({ remover, adicionar: novas, torneio: remontado }) => {

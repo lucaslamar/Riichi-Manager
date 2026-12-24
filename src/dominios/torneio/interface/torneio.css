@@ -1419,6 +1419,64 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   min-height: 44px;
 }
 
+/* O card da pessoa abre o WO e as penalidades dela. O martelo mostra o que já tem. */
+.clb-mesas .clb-assento:has(> .trn-assento-toque) {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.clb-mesas .clb-assento--sem-vento:has(> .trn-assento-toque) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.trn-assento-toque {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.trn-assento-toque:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .clb-assento:has(> .trn-assento-toque:hover) {
+    outline: 1px solid color-mix(in srgb, var(--primario) 50%, transparent);
+  }
+}
+
+.trn-multas {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clb-assento--sem-vento > .trn-multas {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.trn-multas--ativas {
+  color: var(--texto-erro);
+}
+
+/* Sem vento e sem resultado, o nome fica no meio do card. */
+.trn-mesa .clb-assento:has(.trn-sem-vento):not(:has(.trn-assento-pontos)) :is(.clb-assento-kanji, .clb-assento-nome) {
+  grid-row: 1 / span 2;
+}
+
+.clb-mesas .trn-assento--wo {
+  background: color-mix(in srgb, var(--texto-erro) 18%, var(--cor-superficie-alt, var(--fundo)));
+}
+
 .trn-atraso,
 .trn-wo-linha {
   display: block;
@@ -1649,6 +1707,22 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1;
+}
+
+/* Som em cima e iniciar embaixo: lado a lado não caberiam no celular com a hora. */
+.lcd-botoes {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.lcd-botoes > .lcd-alternar {
+  flex: 1;
+}
+
+.lcd-botoes > .lcd-som {
+  padding: 4px 0 0;
+  font-size: 1rem;
 }
 
 .lcd-alternar {

@@ -20,6 +20,7 @@ import {
   rodadasDoDia,
   situacaoDoDia,
   sortearDoDia,
+  tirarDaEspera,
   type EncontroClube,
   type SorteioClube,
 } from '../src/dominios/centerpiece/logica/encontroClube'
@@ -38,6 +39,7 @@ import {
   sugestoesParaLinha,
   gruposDaTabela,
   textoDasMesas,
+  tirarDaLista,
   type EntradaLista,
 } from '../src/dominios/centerpiece/logica/listaClube'
 import {
@@ -592,6 +594,20 @@ teste('chegou depois do sorteio: espera com quem ficou de fora, e 4 esperando fo
     'os 4 que esperam há mais tempo',
   )
   assert.deepEqual(formado.encontro.ficaramDeFora, cheio.encontro.ficaramDeFora?.slice(4))
+})
+
+teste('quem estava de fora foi embora: sai do encontro e da lista, e quem joga não sai', () => {
+  const jogadores = ['Ana', 'Bia', 'Caio', 'Davi', 'Eva', 'Gabi'].map((nome): EntradaLista => ({ nome }))
+  const chaves = jogadores.map(chaveDaEntrada)
+  const sorteio: SorteioClube = {
+    encontro: { id: 'e', criadoEm: '2026-12-24T12:00:00.000Z', jogadores, ficaramDeFora: chaves.slice(4) },
+    mesas: [],
+  }
+  const depois = tirarDaEspera(sorteio, chaves[5])
+  assert.deepEqual(depois.encontro.ficaramDeFora, [chaves[4]])
+  assert.equal(depois.encontro.jogadores.length, 5)
+  assert.equal(tirarDaEspera(sorteio, chaves[0]), sorteio)
+  assert.equal(tirarDaLista('Ana\nGabi\nEva', chaves[5], []), 'Ana\nEva')
 })
 
 teste('fica de fora: com a mesma semente, o mesmo sorteio', () => {

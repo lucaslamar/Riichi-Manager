@@ -10,6 +10,7 @@ import {
   marcarMesaRegistrada,
   mesasParaGuardar,
   sortearDoDia,
+  tirarDaEspera,
   type EncontroClube,
   type MesaDoSorteio,
   type SorteioClube,
@@ -18,7 +19,8 @@ import { chaveDaEntrada, PREFIXO_CONVIDADO, type EntradaLista } from '../../logi
 import { lerPlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
 import { lerPartidas } from './usePartidas'
 import { carregarClube, salvarClube, type EstadoClube } from '../../persistencia/repositorioClube'
-import type { Relogio } from '@/dominios/torneio/logica/tipos'
+import { anotar } from '@/dominios/torneio/logica/anotacoes'
+import type { AnotacaoJogador, Relogio } from '@/dominios/torneio/logica/tipos'
 
 /** Regras do sorteio vindas das configurações do clube. */
 export interface RegrasDoSorteio {
@@ -108,7 +110,9 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
         ...(ficaramDeFora.length > 0 ? { ficaramDeFora } : {}),
         ...(regras.comVentos ? {} : { semVentos: true as const }),
       }
-      const sorteio: SorteioClube = { encontro, mesas: resultado.mesas }
+      // Refazer o sorteio antes de jogar: a penalidade segue com a pessoa.
+      const anotacoes = naoComecou ? anterior?.anotacoes : undefined
+      const sorteio: SorteioClube = { encontro, mesas: resultado.mesas, ...(anotacoes ? { anotacoes } : {}) }
       const encontros = atual.encontros.filter((item) => !(naoComecou && item.id === anterior?.encontro.id))
       definir({
         ...atual,
@@ -131,6 +135,16 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
     adicionarNaEspera(chegaram: readonly EntradaLista[], lista: string) {
       const { sorteio } = lerEstado()
       if (sorteio) trocarSorteio(adicionarNaEspera(sorteio, chegaram), lista)
+    },
+    /** Quem estava de fora foi embora. `lista`: a de presença, já sem a pessoa. */
+    tirarDaEspera(chave: string, lista: string) {
+      const { sorteio } = lerEstado()
+      if (sorteio) trocarSorteio(tirarDaEspera(sorteio, chave), lista)
+    },
+    /** WO e penalidades de uma pessoa, antes do resultado da mesa. */
+    anotar(chave: string, anotacao: AnotacaoJogador) {
+      const atual = lerEstado()
+      if (atual.sorteio) definir({ ...atual, sorteio: anotar(atual.sorteio, chave, anotacao) })
     },
     /** Mesa nova com os 4 primeiros da espera, sem mexer nas outras. */
     formarMesaDaEspera() {

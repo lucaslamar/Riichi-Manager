@@ -2066,7 +2066,11 @@
       "tableFormed": "Stalas {{number}} sudarytas",
       "addGuest": "Pridėti {{name}} kaip svečią",
       "sitOutLess": "Rodyti mažiau",
-      "searchOrGuest": "Ieškoti arba pridėti svečią"
+      "searchOrGuest": "Ieškoti arba pridėti svečią",
+      "sitOutRemove": "Pašalinti: {{name}}",
+      "sitOutRemoveTitle": "Pašalinti: {{name}}?",
+      "sitOutRemoveHelp": "Pašalinama iš susitikimo ir dalyvių sąrašo. Jei sugrįš, tiesiog pridėkite iš naujo.",
+      "sitOutRemoveConfirm": "Pašalinti"
     },
     "cards": {
       "honba": {
@@ -2607,7 +2611,8 @@
       "chomboMore": "Pridėti chombo",
       "judgeLess": "Sumažinti baudą {{points}}",
       "judgeMore": "Padidinti baudą {{points}}",
-      "judgeType": "Palieskite skaičių, kad įrašytumėte."
+      "judgeType": "Palieskite skaičių, kad įrašytumėte.",
+      "leftShort": "Išėjo anksčiau"
     }
   },
   "spokenTiles": {
@@ -2894,7 +2899,9 @@
         "many": "Liko {{count}} sekundės",
         "other": "Liko {{count}} sekundžių"
       },
-      "paused": "Pristabdyta"
+      "paused": "Pristabdyta",
+      "soundOff": "Nutildyti laikrodį",
+      "soundOn": "Įjungti laikrodžio garsą"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3321,7 +3328,8 @@
       "whyPresent": "+10 atvykusiems yra namų taisyklė. Trūkstant 1 suma lygi nuliui. Trūkstant daugiau tyčia ne, kad niekas daug nelaimėtų nežaidęs.",
       "whyLate": "Vėlavimas pagal WRC ir EMA: −1 už minutę iki 10 minučių. Vėliau WO.",
       "lateLess": "Atimti vėlavimo minutę",
-      "lateMore": "Pridėti vėlavimo minutę"
+      "lateMore": "Pridėti vėlavimo minutę",
+      "missedHelp": "Neatvykęs nežaidžia. Išsaugoję paspauskite patvirtinimo mygtuką prie stalo."
     }
   },
   "backup": {

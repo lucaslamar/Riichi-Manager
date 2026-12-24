@@ -44,6 +44,18 @@ export interface MesaTorneio {
   relogio?: Relogio
 }
 
+/** O que o organizador anota de cada pessoa antes do resultado. Depois dele, vale o da partida. */
+export interface AnotacaoJogador {
+  /** `faltou`: não apareceu. `saiu`: foi embora no meio. */
+  wo?: 'faltou' | 'saiu'
+  /** Minutos. */
+  atraso?: number
+  chombos?: number
+  /** Texto do campo, como no formulário do resultado. */
+  juiz?: string
+  motivo?: string
+}
+
 export interface RodadaTorneio {
   /** Começa em 1. */
   numero: number
@@ -52,6 +64,8 @@ export interface RodadaTorneio {
   mesas: MesaTorneio[]
   geradaEm: string
   relogio?: Relogio
+  /** Por jogador, para trocar de mesa sem perder. */
+  anotacoes?: Readonly<Record<string, AnotacaoJogador>>
 }
 
 interface TimersTorneio {

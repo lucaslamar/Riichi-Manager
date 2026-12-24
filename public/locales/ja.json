@@ -2003,7 +2003,11 @@
       "tableFormed": "卓{{number}}を作りました",
       "addGuest": "{{name}}をゲストとして追加",
       "sitOutLess": "閉じる",
-      "searchOrGuest": "検索またはゲストを追加"
+      "searchOrGuest": "検索またはゲストを追加",
+      "sitOutRemove": "{{name}}を外す",
+      "sitOutRemoveTitle": "{{name}}を外しますか？",
+      "sitOutRemoveHelp": "集まりと出席リストから外れます。戻ってきたら、もう一度追加できます。",
+      "sitOutRemoveConfirm": "外す"
     },
     "cards": {
       "honba": {
@@ -2532,7 +2536,8 @@
       "chomboMore": "チョンボを増やす",
       "judgeLess": "ペナルティを{{points}}減らす",
       "judgeMore": "ペナルティを{{points}}増やす",
-      "judgeType": "数字をタップして入力できます。"
+      "judgeType": "数字をタップして入力できます。",
+      "leftShort": "途中退席"
     }
   },
   "spokenTiles": {
@@ -2801,7 +2806,9 @@
       "secondsLeft": {
         "other": "残り{{count}}秒"
       },
-      "paused": "一時停止中"
+      "paused": "一時停止中",
+      "soundOff": "時計を消音",
+      "soundOn": "時計の音を出す"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3195,7 +3202,8 @@
       "whyPresent": "出席者の+10はハウスルールです。欠席1人なら合計0になります。2人以上で0にならないのは、対局せずに大きく稼がないためです。",
       "whyLate": "遅刻はWRCとEMAに従い、10分まで1分ごとに−1。それを超えると不戦です。",
       "lateLess": "遅刻を1分減らす",
-      "lateMore": "遅刻を1分増やす"
+      "lateMore": "遅刻を1分増やす",
+      "missedHelp": "欠席者は対局しません。保存後、卓の「不戦を確定」ボタンを押してください。"
     }
   },
   "backup": {

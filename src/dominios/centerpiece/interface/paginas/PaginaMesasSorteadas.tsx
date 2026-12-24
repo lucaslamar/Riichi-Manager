@@ -17,7 +17,20 @@ import { ehMesaSanma, RELOGIO_ZERADO, situacaoDoDia, type MesaDoSorteio } from '
 import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
 import RelogioLcd from '@/dominios/torneio/interface/componentes/RelogioLcd'
 import { estaRodando } from '@/dominios/torneio/logica/relogio'
-import { acrescentarNomes, chaveDaEntrada, entradasDaLista, gruposDaTabela, textoDasMesas } from '../../logica/listaClube'
+import {
+  acrescentarNomes,
+  chaveDaEntrada,
+  entradasDaLista,
+  gruposDaTabela,
+  textoDasMesas,
+  tirarDaLista,
+  type EntradaLista,
+} from '../../logica/listaClube'
+import { configDoPreset } from '../../logica/configMesa'
+import { valorDoChombo } from '../../logica/penalidades'
+import { anotacaoDe, penalidadeDaAnotacao } from '@/dominios/torneio/logica/anotacoes'
+import ModalPenalidades from '../componentes/ModalPenalidades'
+import MultasDoAssento from '../componentes/MultasDoAssento'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import { CHAVE_VENTO, KANJI_VENTO, type Vento } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -30,6 +43,9 @@ import { useClube } from '../hooks/useClube'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { usePlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
 import { usePartidas } from '../hooks/usePartidas'
+
+/** O registro da mesa do clube começa nas regras do Clube. */
+const VALOR_CHOMBO = valorDoChombo(configDoPreset('padrao'))
 
 /**
  * Resultado do sorteio: um card por mesa, com os ventos já definidos. As partidas
@@ -54,6 +70,8 @@ export default function PaginaMesasSorteadas({
     salvarRelogio,
     adicionarNaEspera,
     formarMesaDaEspera,
+    tirarDaEspera,
+    anotar,
   } = useClube()
   const { jogadores } = useJogadores()
   const { qrNasImagens } = usePreferencias()
@@ -74,6 +92,9 @@ export default function PaginaMesasSorteadas({
     : partidasRiichi
   const { aviso, mostrar } = useAviso()
   const [refazendo, setRefazendo] = useState(false)
+  /** Quem está saindo da espera, até confirmar. */
+  const [saindo, setSaindo] = useState<EntradaLista | null>(null)
+  const [penalizando, setPenalizando] = useState<{ entrada: EntradaLista; sanma: boolean } | null>(null)
   const regras = useRegrasDoSorteio()
 
   if (!sorteio) {
@@ -255,6 +276,7 @@ export default function PaginaMesasSorteadas({
         entradas={deFora}
         podeFormarMesa={deFora.length >= 4}
         aoAdicionar={() => setAdicionando(true)}
+        aoTirar={setSaindo}
         aoFormarMesa={() => {
           formarMesaDaEspera()
           mostrar(t('match.club.tableFormed', { number: Math.max(...sorteio.mesas.map((mesa) => mesa.numero)) + 1 }))
@@ -275,12 +297,20 @@ export default function PaginaMesasSorteadas({
       <ul className="clb-mesas">
         {sorteio.mesas.map((mesa) => {
           const rotulo = rotuloDaMesa(mesa)
+          const feita = registrada(mesa)
+          const saidas = feita ? partidasRiichi.find((partida) => partida.id === mesa.partidaId)?.saidas : undefined
           return (
             <li key={mesa.numero} className="clb-mesa">
               <h3 className="clb-mesa-titulo">{rotulo}</h3>
               <ul className="clb-mesa-assentos" aria-label={rotulo}>
-                {mesa.assentos.map(({ vento, jogador }) => (
-                  <li key={vento} className={semVentos ? 'clb-assento clb-assento--sem-vento' : 'clb-assento'}>
+                {mesa.assentos.map(({ vento, jogador }, indice) => {
+                  const anotacao = feita || chines ? {} : anotacaoDe(sorteio, chaveDaEntrada(jogador))
+                  const comWo = !!anotacao.wo || !!saidas?.some((cadeira) => cadeira === indice)
+                  return (
+                  <li
+                    key={vento}
+                    className={`clb-assento${semVentos ? ' clb-assento--sem-vento' : ''}${comWo ? ' trn-assento--wo' : ''}`}
+                  >
                     {!semVentos && (
                       <>
                         <span className="clb-assento-kanji" aria-hidden="true">
@@ -291,10 +321,20 @@ export default function PaginaMesasSorteadas({
                       </>
                     )}
                     <NomeDoAssento entrada={jogador} />
+                    {!feita && !chines && (
+                      <MultasDoAssento
+                        nome={jogador.nome}
+                        anotacao={anotacao}
+                        valorChombo={VALOR_CHOMBO}
+                        comWo={!ehMesaSanma(mesa)}
+                        aoTocar={() => setPenalizando({ entrada: jogador, sanma: ehMesaSanma(mesa) })}
+                      />
+                    )}
                   </li>
-                ))}
+                  )
+                })}
               </ul>
-              {registrada(mesa) ? (
+              {feita ? (
                 <p className="clb-mesa-feita" role="status">
                   <i className="fas fa-circle-check" aria-hidden="true" />{' '}
                   {t('match.club.tableRegistered')}
@@ -319,6 +359,35 @@ export default function PaginaMesasSorteadas({
         <p className="ptd-aviso" role="status">
           {aviso}
         </p>
+      )}
+
+      {penalizando && (
+        <ModalPenalidades
+          titulo={`${t(penalizando.sanma ? 'match.penalties.title' : 'match.penalties.withWo')} · ${penalizando.entrada.nome}`}
+          inicial={penalidadeDaAnotacao(anotacaoDe(sorteio, chaveDaEntrada(penalizando.entrada)))}
+          wo={penalizando.sanma ? undefined : (anotacaoDe(sorteio, chaveDaEntrada(penalizando.entrada)).wo ?? 'nao')}
+          valorChombo={VALOR_CHOMBO}
+          aoSalvar={(digitada, wo) => {
+            anotar(chaveDaEntrada(penalizando.entrada), { ...digitada, wo: wo === 'nao' ? undefined : wo })
+            setPenalizando(null)
+          }}
+          aoFechar={() => setPenalizando(null)}
+        />
+      )}
+
+      {saindo && (
+        <ModalConfirmacao
+          titulo={t('match.club.sitOutRemoveTitle', { name: saindo.nome })}
+          texto={t('match.club.sitOutRemoveHelp')}
+          rotuloConfirmar={t('match.club.sitOutRemoveConfirm')}
+          perigo
+          aoFechar={() => setSaindo(null)}
+          aoConfirmar={() => {
+            const chave = chaveDaEntrada(saindo)
+            tirarDaEspera(chave, tirarDaLista(lista, chave, jogadores))
+            setSaindo(null)
+          }}
+        />
       )}
 
       {adicionando && (

@@ -2003,7 +2003,11 @@
       "tableFormed": "{{number}}번 탁을 만들었습니다",
       "addGuest": "{{name}} 게스트로 추가",
       "sitOutLess": "접기",
-      "searchOrGuest": "검색 또는 게스트 추가"
+      "searchOrGuest": "검색 또는 게스트 추가",
+      "sitOutRemove": "{{name}} 빼기",
+      "sitOutRemoveTitle": "{{name}} 님을 뺄까요?",
+      "sitOutRemoveHelp": "모임과 참석 명단에서 빠집니다. 돌아오면 다시 추가하면 됩니다.",
+      "sitOutRemoveConfirm": "빼기"
     },
     "cards": {
       "honba": {
@@ -2532,7 +2536,8 @@
       "chomboMore": "촌보 늘리기",
       "judgeLess": "페널티 {{points}} 줄이기",
       "judgeMore": "페널티 {{points}} 늘리기",
-      "judgeType": "숫자를 눌러 입력하세요."
+      "judgeType": "숫자를 눌러 입력하세요.",
+      "leftShort": "중도 퇴장"
     }
   },
   "spokenTiles": {
@@ -2801,7 +2806,9 @@
       "secondsLeft": {
         "other": "{{count}}초 남음"
       },
-      "paused": "일시정지됨"
+      "paused": "일시정지됨",
+      "soundOff": "시계 음소거",
+      "soundOn": "시계 소리 켜기"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3195,7 +3202,8 @@
       "whyPresent": "출석자 +10은 하우스 룰입니다. 결석 1명이면 합계 0이고, 더 많으면 일부러 0이 되지 않게 했습니다.",
       "whyLate": "지각은 WRC와 EMA 기준으로 10분까지 1분당 −1이며, 이후는 부전입니다.",
       "lateLess": "지각 1분 줄이기",
-      "lateMore": "지각 1분 늘리기"
+      "lateMore": "지각 1분 늘리기",
+      "missedHelp": "결석자는 대국하지 않습니다. 저장한 뒤 테이블의 ‘부전 확정’ 버튼을 누르세요."
     }
   },
   "backup": {

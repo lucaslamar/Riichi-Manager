@@ -17,6 +17,7 @@ import {
 } from '../../logica/relogio'
 import type { Relogio } from '../../logica/tipos'
 import { useAlarmeRelogio } from '../hooks/useAlarmeRelogio'
+import { useSomRelogio } from '../hooks/useSomRelogio'
 
 const DURACAO_ACRESCIMO_MS = 1200
 const DESLIZE_PARA_FECHAR_PX = 80
@@ -41,7 +42,7 @@ export default function RelogioLcd({
   agora: number
   somenteLeitura: boolean
   aoSalvar: (relogio: Relogio) => void
-  /** Cronômetro (Clube): conta para cima, sem tempo-limite, sem alarme e sem o +5. */
+  /** Cronômetro (Clube): conta para cima, sem tempo-limite, sem alarme do fim e sem o +5. */
   crescente?: boolean
 }) {
   const { t } = useI18n()
@@ -72,7 +73,8 @@ export default function RelogioLcd({
     return () => window.clearTimeout(espera)
   }, [acrescimo])
 
-  useAlarmeRelogio(esgotado, rodando)
+  useAlarmeRelogio(relogio, agora, crescente)
+  const { mudo, alternarSom } = useSomRelogio(crescente ? 'cronometro' : 'timer')
 
   // Barra mini do celular: aparece quando o visor normal sai da tela.
   useEffect(() => {
@@ -113,6 +115,14 @@ export default function RelogioLcd({
 
   const rotuloAlternar = t(rodando ? 'tournament.tables.pause' : 'tournament.tables.start')
   const iconeAlternar = `fas ${rodando ? 'fa-pause' : 'fa-play'}`
+  const botaoSom = (classe?: string) => {
+    const rotulo = t(mudo ? 'tournament.clock.soundOn' : 'tournament.clock.soundOff')
+    return (
+      <button type="button" className={classe} aria-label={rotulo} title={rotulo} onClick={alternarSom}>
+        <i className={`fas ${mudo ? 'fa-volume-xmark' : 'fa-volume-high'}`} aria-hidden="true" />
+      </button>
+    )
+  }
   const inicioToque = useRef<number | null>(null)
 
   return (
@@ -131,16 +141,19 @@ export default function RelogioLcd({
               {tempo}
             </span>
           </button>
-          <button
-            type="button"
-            className="lcd-alternar"
-            disabled={somenteLeitura || esgotado}
-            aria-label={rotuloAlternar}
-            title={rotuloAlternar}
-            onClick={alternar}
-          >
-            <i className={iconeAlternar} aria-hidden="true" />
-          </button>
+          <span className="lcd-botoes">
+            {botaoSom('lcd-alternar lcd-som')}
+            <button
+              type="button"
+              className="lcd-alternar"
+              disabled={somenteLeitura || esgotado}
+              aria-label={rotuloAlternar}
+              title={rotuloAlternar}
+              onClick={alternar}
+            >
+              <i className={iconeAlternar} aria-hidden="true" />
+            </button>
+          </span>
           {acrescimo && (
             <span className="lcd-acrescimo" aria-hidden="true">
               +5:00
@@ -230,6 +243,7 @@ export default function RelogioLcd({
           <span className="lcd-tela-cheia-digitos">{tempo}</span>
           {esgotado && <p className="lcd-tela-cheia-aviso">{t('tournament.tables.timeUp')}</p>}
           <div className="lcd-tela-cheia-controles">
+            {botaoSom()}
             <button type="button" disabled={somenteLeitura || esgotado} aria-label={rotuloAlternar} onClick={alternar}>
               <i className={iconeAlternar} aria-hidden="true" />
             </button>

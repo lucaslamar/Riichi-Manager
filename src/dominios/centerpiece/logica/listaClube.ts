@@ -123,6 +123,14 @@ export function acrescentarNomes(
   return { texto: juntos.texto, repetidos: juntos.repetidos }
 }
 
+/** Tira da lista a linha de uma pessoa, escrita com o nome ou o apelido. */
+export function tirarDaLista(texto: string, chave: string, jogadores: readonly Jogador[]): string {
+  const { nomes } = limparLista(texto, jogadores)
+  return nomes
+    .filter((nome) => chaveDaEntrada({ nome, jogadorId: jogadorDaLinha(jogadores, nome)?.id }) !== chave)
+    .join('\n')
+}
+
 /** As mesas e, no fim, quem fica de fora, para a tabela em texto ou em imagem. */
 export function gruposDaTabela(
   mesas: readonly MesaSorteada<EntradaLista>[],

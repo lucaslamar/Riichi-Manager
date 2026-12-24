@@ -27,6 +27,17 @@ export function fracaoRestante(relogio: Relogio, agora: number): number {
 export const estaRodando = (relogio: Relogio) => relogio.iniciadoEm !== null
 export const acabou = (relogio: Relogio, agora: number) => segundosRestantes(relogio, agora) === 0
 
+/** De quanto em quanto tempo os relógios avisam que o tempo passou. */
+const AVISO_SEGUNDOS = 10 * 60
+/** Voltando ao app muito depois da marca, o aviso não faz mais sentido. */
+const TOLERANCIA_AVISO_SEGUNDOS = 60
+
+export const avisosTocados = (relogio: Relogio, agora: number) =>
+  Math.floor(segundosCorridos(relogio, agora) / AVISO_SEGUNDOS)
+
+export const passouDoAviso = (relogio: Relogio, agora: number) =>
+  segundosCorridos(relogio, agora) % AVISO_SEGUNDOS >= TOLERANCIA_AVISO_SEGUNDOS
+
 export function iniciar(relogio: Relogio, agora: number): Relogio {
   return relogio.iniciadoEm === null ? { ...relogio, iniciadoEm: agora } : relogio
 }

@@ -2003,7 +2003,11 @@
       "tableFormed": "第 {{number}} 桌已组成",
       "addGuest": "将 {{name}} 添加为访客",
       "sitOutLess": "收起",
-      "searchOrGuest": "搜索或添加访客"
+      "searchOrGuest": "搜索或添加访客",
+      "sitOutRemove": "移除{{name}}",
+      "sitOutRemoveTitle": "要移除{{name}}吗？",
+      "sitOutRemoveHelp": "将从本次聚会和出席名单中移除。如果回来，重新添加即可。",
+      "sitOutRemoveConfirm": "移除"
     },
     "cards": {
       "honba": {
@@ -2532,7 +2536,8 @@
       "chomboMore": "增加错和",
       "judgeLess": "处罚减少{{points}}",
       "judgeMore": "处罚增加{{points}}",
-      "judgeType": "点按数字可直接输入。"
+      "judgeType": "点按数字可直接输入。",
+      "leftShort": "中途离开"
     }
   },
   "spokenTiles": {
@@ -2801,7 +2806,9 @@
       "secondsLeft": {
         "other": "剩余 {{count}} 秒"
       },
-      "paused": "已暂停"
+      "paused": "已暂停",
+      "soundOff": "时钟静音",
+      "soundOn": "开启时钟声音"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3195,7 +3202,8 @@
       "whyPresent": "出席者+10为自定规则。缺1人时合计为零。缺更多人时特意不归零，避免未对局却大量得分。",
       "whyLate": "迟到遵循WRC与EMA：10分钟内每分钟−1，之后记为弃权。",
       "lateLess": "减少1分钟迟到",
-      "lateMore": "增加1分钟迟到"
+      "lateMore": "增加1分钟迟到",
+      "missedHelp": "缺席者不参赛。保存后请点击牌桌上的确认按钮。"
     }
   },
   "backup": {

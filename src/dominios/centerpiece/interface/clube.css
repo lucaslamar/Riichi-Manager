@@ -1132,6 +1132,18 @@ body.teclado-aberto .clb-enviar {
   grid-template-rows: auto;
 }
 
+.clb-de-fora-pessoa {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: 0;
+}
+
+.clb-de-fora-pessoa > .cm-btn-icone {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-end: -8px;
+}
+
 .clb-mesa-aviso {
   display: flex;
   min-height: 44px;

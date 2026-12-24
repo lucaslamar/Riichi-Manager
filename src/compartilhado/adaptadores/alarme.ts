@@ -4,7 +4,12 @@
  */
 let contexto: AudioContext | null = null
 
-export function tocarAlarme() {
+/** Tempo esgotado. */
+export const tocarAlarme = () => tresBipes(880)
+/** Passaram 10 minutos: mais grave, para não parecer o fim. */
+export const tocarAviso = () => tresBipes(523)
+
+function tresBipes(frequencia: number) {
   const Contexto = window.AudioContext
   if (!Contexto) return
   contexto ??= new Contexto()
@@ -16,7 +21,7 @@ export function tocarAlarme() {
     const volume = contexto.createGain()
     const inicio = contexto.currentTime + atraso
     oscilador.type = 'square'
-    oscilador.frequency.value = 880
+    oscilador.frequency.value = frequencia
     volume.gain.setValueAtTime(0.15, inicio)
     volume.gain.exponentialRampToValueAtTime(0.001, inicio + 0.18)
     oscilador.connect(volume).connect(contexto.destination)

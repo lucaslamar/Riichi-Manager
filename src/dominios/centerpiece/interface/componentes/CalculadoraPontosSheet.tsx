@@ -490,12 +490,12 @@ export default function CalculadoraPontosSheet({
         <ModalPenalidades
           titulo={`${tituloMultas} · ${nome}`}
           inicial={penalidade.digitada}
-          saiu={saiuInicial === undefined ? undefined : saiu}
+          wo={saiuInicial === undefined ? undefined : saiu ? 'saiu' : 'nao'}
           valorChombo={penalidade.valorChombo}
           atraso={penalidade.atraso}
-          aoSalvar={(digitada, comWo, minutos) => {
+          aoSalvar={(digitada, wo, minutos) => {
             penalidade.aoSalvar(digitada, minutos)
-            setSaiu(comWo)
+            setSaiu(wo === 'saiu')
             setPenalizando(false)
           }}
           aoFechar={() => setPenalizando(false)}

@@ -180,6 +180,22 @@ assert.ok(
   ),
 )
 
+// WO e penalidades anotados seguem a pessoa, com o id daqui.
+{
+  const comAnotacao = {
+    ...pacote,
+    torneio: {
+      ...pacote.torneio,
+      rodadas: pacote.torneio.rodadas.map((rodada) => ({
+        ...rodada,
+        anotacoes: Object.fromEntries(pacote.torneio.jogadorIds.map((id) => [id, { atraso: 2 }])),
+      })),
+    },
+  }
+  const { torneio: comIds } = importarTorneio(comAnotacao, plano, { conflito: 'substituir', sufixoImportado: '' }, { gerarId, agora })
+  assert.deepEqual(Object.keys(comIds.rodadas[0].anotacoes ?? {}).sort(), [...comIds.jogadorIds].sort())
+}
+
 // Relógios seguem do instante salvo.
 assert.deepEqual(limpo.torneio.rodadas[0].relogio, pacote.torneio.rodadas[0].relogio)
 

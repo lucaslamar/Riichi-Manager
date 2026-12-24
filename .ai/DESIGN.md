@@ -202,7 +202,9 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - O ? fica sempre ao lado de um título, nunca no meio ou no fim de um texto de apoio. Embaixo do Formato vão no máximo duas linhas: o que é e quantos jogadores precisa. O resto vai no ? do Formato.
 - O ? com mais de uma ideia não é parágrafo corrido: título curto, uma linha por caso (rótulo em negrito e frase curta embaixo), o caso atual em destaque e o porquê no fim.
 - Valor padrão escolhido pelo app tem um ? com o porquê do padrão, não só o que o campo faz.
-- Registrar ausência é o ícone ao lado de Registrar resultado. A folha mostra os pontos de cada um antes de confirmar.
+- Nas mesas sorteadas do torneio e do clube, o card da pessoa é o botão das penalidades dela (`MultasDoAssento`, pedido do usuário em 24/12/2026, 8.32.0, no lugar do ícone de ausência ao lado de Registrar resultado). O martelo à direita mostra o que já tem ("WO · −8") sem tocar. Com WO o card fica avermelhado, sempre com o texto junto da cor. Com alguém marcado como Faltou, o botão da mesa vira Confirmar WO e abre a folha com os pontos de cada um.
+- Som do relógio (pedido do usuário em 24/12/2026, 8.32.0): alto-falante dentro do visor, em cima do iniciar e pausar, e na tela cheia. O aviso de 10 minutos é mais grave que o alarme do fim, para não confundir.
+- Lixeira de Ficam de fora: 44px, no canto direito de cada pessoa, com confirmação, porque convidado sem cadastro teria que ser digitado de novo.
 - WO usa selo neutro e "Faltou" ou "Presente" no lugar dos pontos da mesa, sem colocação.
 - QR das imagens é uma assinatura discreta (pedido do usuário em 22/11/2026): 148 px em 1080, escuro em fundo lilás claro só no QR, nos dois temas, com o convite e o endereço em texto leve na cor de apoio. Não usar caixa clara na largura toda nem competir com as mesas. Ao mudar, confira a leitura com jsqr também na imagem reduzida à metade.
 - Cabeçalho da rodada: quatro ações de 44px no celular. No menu lateral elas descem para uma linha abaixo do título, também com 44px.

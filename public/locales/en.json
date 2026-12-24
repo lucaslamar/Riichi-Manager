@@ -2024,7 +2024,11 @@
       "tableFormed": "Table {{number}} formed",
       "addGuest": "Add {{name}} as a guest",
       "sitOutLess": "Show less",
-      "searchOrGuest": "Search or add a guest"
+      "searchOrGuest": "Search or add a guest",
+      "sitOutRemove": "Remove {{name}}",
+      "sitOutRemoveTitle": "Remove {{name}}?",
+      "sitOutRemoveHelp": "They leave the meeting and the attendance list. If they come back, just add them again.",
+      "sitOutRemoveConfirm": "Remove"
     },
     "cards": {
       "honba": {
@@ -2557,7 +2561,8 @@
       "chomboMore": "Add a chombo",
       "judgeLess": "Take {{points}} off the penalty",
       "judgeMore": "Add {{points}} to the penalty",
-      "judgeType": "Tap the number to type."
+      "judgeType": "Tap the number to type.",
+      "leftShort": "Left midway"
     }
   },
   "spokenTiles": {
@@ -2828,7 +2833,9 @@
         "one": "{{count}} second left",
         "other": "{{count}} seconds left"
       },
-      "paused": "Paused"
+      "paused": "Paused",
+      "soundOff": "Mute the clock",
+      "soundOn": "Unmute the clock"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3233,7 +3240,8 @@
       "whyPresent": "The +10 for each player present is a house rule. With 1 absent the table sums to zero. With more it does not, on purpose, so nobody wins big without playing.",
       "whyLate": "Lateness follows WRC and EMA: −1 per minute up to 10 minutes. After that it is a WO.",
       "lateLess": "Remove one late minute",
-      "lateMore": "Add one late minute"
+      "lateMore": "Add one late minute",
+      "missedHelp": "A no-show doesn’t play. After saving, tap Confirm WO on the table."
     }
   },
   "backup": {

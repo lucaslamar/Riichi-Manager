@@ -2031,7 +2031,11 @@
       "tableFormed": "Mesa {{number}} formada",
       "addGuest": "Añadir a {{name}} como invitado",
       "sitOutLess": "Ver menos",
-      "searchOrGuest": "Buscar o añadir invitado"
+      "searchOrGuest": "Buscar o añadir invitado",
+      "sitOutRemove": "Quitar a {{name}}",
+      "sitOutRemoveTitle": "¿Quitar a {{name}}?",
+      "sitOutRemoveHelp": "Sale del encuentro y de la lista de asistencia. Si vuelve, basta con añadir a la persona de nuevo.",
+      "sitOutRemoveConfirm": "Quitar"
     },
     "cards": {
       "honba": {
@@ -2564,7 +2568,8 @@
       "chomboMore": "Sumar un chombo",
       "judgeLess": "Quitar {{points}} de la penalización",
       "judgeMore": "Sumar {{points}} a la penalización",
-      "judgeType": "Toca el número para escribir."
+      "judgeType": "Toca el número para escribir.",
+      "leftShort": "Se fue antes"
     }
   },
   "spokenTiles": {
@@ -2835,7 +2840,9 @@
         "one": "Falta {{count}} segundo",
         "other": "Faltan {{count}} segundos"
       },
-      "paused": "En pausa"
+      "paused": "En pausa",
+      "soundOff": "Silenciar el reloj",
+      "soundOn": "Activar el sonido del reloj"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3251,7 +3258,8 @@
       "whyPresent": "Los +10 de cada presente son regla de la casa. Con 1 ausente la mesa cierra en cero. Con más no cierra, a propósito, para que nadie gane mucho sin jugar.",
       "whyLate": "El retraso sigue WRC y EMA: −1 por minuto hasta 10 minutos. Después es WO.",
       "lateLess": "Quitar un minuto de retraso",
-      "lateMore": "Sumar un minuto de retraso"
+      "lateMore": "Sumar un minuto de retraso",
+      "missedHelp": "Quien falta no juega. Después de guardar, toca Confirmar WO en la mesa."
     }
   },
   "backup": {

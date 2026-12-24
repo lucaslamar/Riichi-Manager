@@ -21,7 +21,9 @@ import {
   type RascunhoRegistro,
 } from '@/dominios/placar-mcr/logica/registroFinalizado'
 import { alterarConfig, type ConfigMesa } from '../../logica/configMesa'
-import { ehMesaSanma, type MesaDoSorteio } from '../../logica/encontroClube'
+import { ehMesaSanma, type MesaDoSorteio, type SorteioClube } from '../../logica/encontroClube'
+import { chaveDaEntrada } from '../../logica/listaClube'
+import { penalidadeDaAnotacao } from '@/dominios/torneio/logica/anotacoes'
 import {
   CADEIRAS,
   CADEIRAS_SANMA,
@@ -113,7 +115,8 @@ export default function RegistrarFinalizada({
   aoVerSalvas?: () => void
   /** Abre com tudo o que foi salvo. */
   retomar?: PartidaPausada
-  clube?: { mesa: MesaDoSorteio; encontroId: string }
+  /** `anotacoes`: WO e penalidades marcados na mesa, por `chaveDaEntrada`. */
+  clube?: { mesa: MesaDoSorteio; encontroId: string; anotacoes?: SorteioClube['anotacoes'] }
   /** Mesa sorteada do modo Chinês (torneio ou clube), registrada pelos totais. */
   mesaMcr?: {
     /** Chave do rascunho desta mesa. */
@@ -146,6 +149,8 @@ export default function RegistrarFinalizada({
     saidasIniciais?: readonly Cadeira[]
     /** Corrigir: chombo e penalidade do juiz, e quem estava em cada lugar. */
     penalidadesIniciais?: { lista: readonly Penalidade[]; jogadorIds: readonly string[] }
+    /** Anotadas na mesa antes do resultado. */
+    penalidadesAnotadas?: PenalidadesDigitadas
     atraso?: {
       limite: number
       porMinuto: number
@@ -289,9 +294,16 @@ export default function RegistrarFinalizada({
   const pontos = chines
     ? registro.pontos.map((valor) => (valor === null ? '' : String(valor)))
     : pontosRiichi
+  /** Clube: o que foi anotado na mesa de quem está no lugar. */
+  const anotadoNoClube = (lugar: number) => {
+    const assento = clube?.mesa.assentos[lugar]
+    return (assento && clube?.anotacoes?.[chaveDaEntrada(assento.jogador)]) ?? {}
+  }
   const [saidas, setSaidas] = useState<readonly boolean[]>(() =>
     lugares.map(
-      (lugar) => retomada?.assentos[lugar].saiu ?? !!torneio?.saidasIniciais?.includes(lugar),
+      (lugar) =>
+        retomada?.assentos[lugar].saiu ??
+        (!!torneio?.saidasIniciais?.includes(lugar) || (!sanma && anotadoNoClube(lugar).wo === 'saiu')),
     ),
   )
   const [atrasos, setAtrasos] = useState<Readonly<Record<string, number>>>(() => torneio?.atraso?.iniciais ?? {})
@@ -300,7 +312,10 @@ export default function RegistrarFinalizada({
     const iniciais = retomada?.penalidades
       ? { lista: retomada.penalidades, jogadorIds: retomada.assentos.map(({ jogadorId }) => jogadorId) }
       : torneio?.penalidadesIniciais
-    return iniciais ? digitarPenalidades(iniciais.lista, iniciais.jogadorIds, numero) : {}
+    if (!iniciais && mesaClube && !retomada)
+      return Object.fromEntries(mesaClube.ids.map((id, lugar) => [id, penalidadeDaAnotacao(anotadoNoClube(lugar))]))
+    if (!iniciais) return torneio?.penalidadesAnotadas ?? {}
+    return digitarPenalidades(iniciais.lista, iniciais.jogadorIds, numero)
   })
   const valorChombo = valorDoChombo(base)
   const listaPenalidades = useMemo(
@@ -645,6 +660,12 @@ export default function RegistrarFinalizada({
                           className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
                         >
                           {valor === null ? t('tournament.points.points') : numero(valor)}
+                        </span>
+                      )}
+                      {/* WO marcado na mesa: ainda faltam os pontos da saída. */}
+                      {saidas[lugar] && (
+                        <span className="ptd-assento-apoio">
+                          {valor === null ? t('match.leftGame.needPoints') : numero(valor)}
                         </span>
                       )}
                       {textoMulta && <span className="ptd-assento-apoio fin-negativo">{textoMulta}</span>}

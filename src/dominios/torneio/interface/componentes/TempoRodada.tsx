@@ -44,8 +44,8 @@ export default function TempoRodada({ vinculo }: { vinculo: Vinculo }) {
 /** Toca o alarme da rodada longe da tela das mesas. */
 export function AlarmeRodada({ vinculo }: { vinculo: Vinculo }) {
   const { t } = useI18n()
-  const { rodando, esgotado } = useRelogioRodada(vinculo)
-  useAlarmeRelogio(esgotado, rodando)
+  const { relogio, rodando, agora, esgotado } = useRelogioRodada(vinculo)
+  useAlarmeRelogio(relogio, agora)
   return (
     <span className="sr-only" aria-live="polite">
       {rodando && esgotado ? t('tournament.tables.timeUp') : ''}
