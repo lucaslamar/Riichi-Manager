@@ -184,6 +184,7 @@ export default function PaginaPlacarMcr() {
             : { ...REGISTRO_EM_BRANCO, assentos: [...mesa.assentos] },
           nomes: Object.fromEntries(mesa.assentos.map((id) => [id, nomeDoTorneio(torneio, id)])),
           torneio: {
+            vinculo: { torneioId, rodada: vinculo.rodada, mesa: vinculo.mesa },
             previa: (folha) =>
               partidasDoTorneioMcr([
                 { ...placarDoRegistro(folha, 'previa', new Date().toISOString()), ...extras },

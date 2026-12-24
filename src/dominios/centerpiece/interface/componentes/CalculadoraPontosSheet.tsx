@@ -21,6 +21,7 @@ import {
 } from '../../logica/expressaoPontos'
 import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
+import { ContextoLinhaModal } from '@/compartilhado/interface/componentes/modal/navegacaoModal'
 import type { PenalidadeDigitada } from '../../logica/penalidades'
 import { PROPS_TECLADO_COM_SINAL } from './CampoUma'
 import ModalPenalidades, { type AtrasoDoJogador } from './ModalPenalidades'
@@ -280,7 +281,8 @@ export default function CalculadoraPontosSheet({
   if (comCalculadora) {
     // O CSS das calculadoras conta com elas como filhas diretas do `main`.
     return createPortal(
-      <>
+      // As modais das calculadoras não são do registro.
+      <ContextoLinhaModal.Provider value={null}>
         <PaginaCalculadoraMao
           visivel={calculandoMao === 'pedras'}
           aoUsarResultado={usarMao}
@@ -313,7 +315,7 @@ export default function CalculadoraPontosSheet({
             />
           </>
         )}
-      </>,
+      </ContextoLinhaModal.Provider>,
       document.querySelector('main.conteudo-principal') ?? document.body,
     )
   }

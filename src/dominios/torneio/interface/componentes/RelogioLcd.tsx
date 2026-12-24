@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
-import { tocarAlarme } from '@/compartilhado/adaptadores/alarme'
 import { manterTelaAcesa } from '@/compartilhado/adaptadores/telaAcesa'
-import { vibrar } from '@/compartilhado/adaptadores/vibracao'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { ACRESCIMO_SEGUNDOS } from '../../logica/configuracao'
 import {
+  ALERTA_SEGUNDOS,
   acabou,
   acrescentar,
   estaRodando,
@@ -17,8 +16,8 @@ import {
   segundosRestantes,
 } from '../../logica/relogio'
 import type { Relogio } from '../../logica/tipos'
+import { useAlarmeRelogio } from '../hooks/useAlarmeRelogio'
 
-const ALERTA_SEGUNDOS = 5 * 60
 const DURACAO_ACRESCIMO_MS = 1200
 const DESLIZE_PARA_FECHAR_PX = 80
 
@@ -73,15 +72,7 @@ export default function RelogioLcd({
     return () => window.clearTimeout(espera)
   }, [acrescimo])
 
-  // O alarme toca uma vez, na passagem para o zero com o relógio correndo nesta tela.
-  const esgotadoAntes = useRef(esgotado)
-  useEffect(() => {
-    if (esgotado && !esgotadoAntes.current && rodando) {
-      tocarAlarme()
-      vibrar([300, 120, 300])
-    }
-    esgotadoAntes.current = esgotado
-  }, [esgotado, rodando])
+  useAlarmeRelogio(esgotado, rodando)
 
   // Barra mini do celular: aparece quando o visor normal sai da tela.
   useEffect(() => {

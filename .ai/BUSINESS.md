@@ -154,6 +154,7 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Os valores mudam por torneio, na aba Pontuação. O encontro novo herda os do Brasileirão.
 - WO soma pontos e conta como partida no torneio (e no mínimo do Brasileirão), mas não entra na média de colocação, na melhor rodada do "Ainda alcança", no histórico nem no Ranking geral.
 - O desconto de atraso faz parte do resultado da partida, então vale também no Ranking geral.
+- Registrar o resultado de uma mesa não para o tempo da rodada, e o alarme de tempo esgotado toca também nessa tela (pedido do usuário em 24/12/2026, 8.31.0).
 - Remontar: com outra mesa em WO na rodada, os presentes dela completam a mesa atual e os ausentes vão para ela.
 - Faltar ao encontro inteiro não é WO: a pessoa só não entra na lista do dia.
 

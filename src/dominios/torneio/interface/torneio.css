@@ -529,6 +529,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Tempo da rodada no registro: no título da tela e embaixo do título das modais. */
+.trn-tempo-rodada {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.titulo-tela + .trn-tempo-rodada {
+  margin-inline: auto 4px;
+  padding-inline-start: 8px;
+}
+
+.barra-tela-pc > .titulo-tela + .trn-tempo-rodada {
+  margin-inline-end: 20px;
+}
+
+.trn-tempo-rodada--alerta {
+  color: var(--texto-principal);
+  font-weight: 800;
+}
+
+.trn-tempo-rodada--esgotado {
+  color: var(--texto-erro);
+  font-weight: 800;
+}
+
 /* ─── Ranking do torneio ──────────────────────────────────────────────────── */
 .trn-tabela-ranking abbr {
   text-decoration: none;

@@ -56,6 +56,8 @@ import {
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import RodapeRegistro from '../componentes/RodapeRegistro'
 import CardAssento from '../componentes/CardAssento'
+import { ContextoLinhaModal } from '@/compartilhado/interface/componentes/modal/navegacaoModal'
+import TempoRodada, { AlarmeRodada } from '@/dominios/torneio/interface/componentes/TempoRodada'
 import ConfirmarRegistro from '../componentes/ConfirmarRegistro'
 import { nomesNoRanking } from '../componentes/nomesNoRanking'
 import {
@@ -122,6 +124,8 @@ export default function RegistrarFinalizada({
     nomes: Readonly<Record<string, string>>
     /** Torneio: a soma tem que fechar, e a prévia e o ranking são os dele. */
     torneio?: {
+      /** De qual rodada é o tempo mostrado. */
+      vinculo: { torneioId: string; rodada: number; mesa: number }
       previa: (registro: RascunhoRegistro) => Partida
       mudancas: (previa: Partida) => MudancaRanking[]
     }
@@ -502,462 +506,474 @@ export default function RegistrarFinalizada({
     setSaidas(saidas.map((saiu, lugar) => saiu && assentos[lugar] !== jogadorId))
   }
 
-  return (
-    // Com a calculadora de mão aberta, a tela some e o título é o dela.
-    <section
-      className="ptd-inicio fin-tela"
-      style={calculadoraAberta ? { display: 'none' } : undefined}
-    >
-      {!calculadoraAberta && (
-        <TituloTela
-          titulo={
-            mesaMcr
-              ? mesaMcr.titulo
-              : torneio
-              ? torneio.titulo
-              : encontro
-                ? t('match.table.number', { number: encontro.mesa })
-                : t('match.manual.title')
-          }
-          aoVoltar={aoVoltar}
-          acoes={
-            // No topo: a barra de baixo só comporta 3 ícones em 320px.
-            podeSalvar && !encontro && !retomada && pausadas.length > 0 ? (
-              <button
-                type="button"
-                className="cm-btn-icone fin-topo-salvas"
-                aria-label={t('match.paused.listCount', { count: pausadas.length })}
-                title={t('match.paused.listCount', { count: pausadas.length })}
-                onClick={aoVerSalvas}
-              >
-                <i className="fas fa-hourglass-half" aria-hidden="true" />
-                <span className="rkf-contagem" aria-hidden="true">
-                  {numero(pausadas.length)}
-                </span>
-              </button>
-            ) : undefined
-          }
-        />
-      )}
+  const vinculoRodada = torneio?.vinculo ?? mesaMcr?.torneio?.vinculo
+  // O tempo da rodada divide a linha com o título: na tela estreita, "R1 · M1" não corta a mesa.
+  const telaEstreita = useMediaQuery('(max-width: 379px)')
+  const tempoRodada = vinculoRodada && <TempoRodada vinculo={vinculoRodada} />
 
-      {podeSalvar && retomada && (
-        <button
-          type="button"
-          className="ptd-resumo-regras"
-          aria-haspopup="dialog"
-          onClick={() => setFolhaAndamento('editar')}
-        >
-          <span>
-            <strong>{textoAndamento(andamento)}</strong>
-            <span className="ptd-apoio">
-              {t('match.paused.dealerIs', { name: nomeDaPrevia(andamento.cadeiraDealer) })}
-            </span>
-          </span>
-          <i className="fas fa-pen" aria-hidden="true" />
-          <span className="sr-only">{t('match.paused.edit')}</span>
-        </button>
-      )}
-      <>
-        {/* Dica no topo. Na retomada a rodada ocupa o lugar dela. */}
-        {!retomada && (
-          <p className="fin-dica">
-            <i className="fas fa-hand-pointer" aria-hidden="true" />
-            <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
-          </p>
+  return (
+    <ContextoLinhaModal.Provider value={tempoRodada}>
+      {/* Com a calculadora de mão aberta, a tela some e o título é o dela. */}
+      <section
+        className="ptd-inicio fin-tela"
+        style={calculadoraAberta ? { display: 'none' } : undefined}
+      >
+        {!calculadoraAberta && (
+          <TituloTela
+            titulo={
+              vinculoRodada && telaEstreita
+                ? t('tournament.tables.badgeShort', { round: vinculoRodada.rodada + 1, table: vinculoRodada.mesa + 1 })
+                : mesaMcr
+                ? mesaMcr.titulo
+                : torneio
+                ? torneio.titulo
+                : encontro
+                  ? t('match.table.number', { number: encontro.mesa })
+                  : t('match.manual.title')
+            }
+            aoVoltar={aoVoltar}
+            acoes={
+              // No topo: a barra de baixo só comporta 3 ícones em 320px.
+              podeSalvar && !encontro && !retomada && pausadas.length > 0 ? (
+                <button
+                  type="button"
+                  className="cm-btn-icone fin-topo-salvas"
+                  aria-label={t('match.paused.listCount', { count: pausadas.length })}
+                  title={t('match.paused.listCount', { count: pausadas.length })}
+                  onClick={aoVerSalvas}
+                >
+                  <i className="fas fa-hourglass-half" aria-hidden="true" />
+                  <span className="rkf-contagem" aria-hidden="true">
+                    {numero(pausadas.length)}
+                  </span>
+                </button>
+              ) : (
+                tempoRodada
+              )
+            }
+          />
         )}
-        <div className={`ptd-assentos trn-mesa-assentos${sanma ? ' ptd-assentos--sanma' : ''}`}>
-          {lugares.map((lugar) => {
-            const id = assentos[lugar]
-            // Avulsa: lugar ainda sem jogador. Tocar escolhe quem senta.
-            if (!id) {
+        {vinculoRodada && <AlarmeRodada vinculo={vinculoRodada} />}
+
+        {podeSalvar && retomada && (
+          <button
+            type="button"
+            className="ptd-resumo-regras"
+            aria-haspopup="dialog"
+            onClick={() => setFolhaAndamento('editar')}
+          >
+            <span>
+              <strong>{textoAndamento(andamento)}</strong>
+              <span className="ptd-apoio">
+                {t('match.paused.dealerIs', { name: nomeDaPrevia(andamento.cadeiraDealer) })}
+              </span>
+            </span>
+            <i className="fas fa-pen" aria-hidden="true" />
+            <span className="sr-only">{t('match.paused.edit')}</span>
+          </button>
+        )}
+        <>
+          {/* Dica no topo. Na retomada a rodada ocupa o lugar dela. */}
+          {!retomada && (
+            <p className="fin-dica">
+              <i className="fas fa-hand-pointer" aria-hidden="true" />
+              <span>{t(lugaresDoSorteio ? (comMouse ? 'tournament.points.swapHintMouse' : 'tournament.points.swapHint') : 'match.manual.tapHint')}</span>
+            </p>
+          )}
+          <div className={`ptd-assentos trn-mesa-assentos${sanma ? ' ptd-assentos--sanma' : ''}`}>
+            {lugares.map((lugar) => {
+              const id = assentos[lugar]
+              // Avulsa: lugar ainda sem jogador. Tocar escolhe quem senta.
+              if (!id) {
+                return (
+                  <CardAssento
+                    key={lugar}
+                    cadeira={lugar}
+                    marca={ordemDosVentos ? undefined : lugar + 1}
+                    principal={t('match.setup.assign')}
+                    ocupado={false}
+                    rotulo={t('match.manual.choosePlayer', { number: lugar + 1 })}
+                    aoTocar={() => setEscolhendo(lugar)}
+                  />
+                )
+              }
+              const cadastrado = jogadores.find((item) => item.id === id)
+              const nomes = cadastrado
+                ? nomesNoRanking(cadastrado)
+                : { principal: nomeDe(id) ?? '—', apoio: undefined }
+              const valor = lerPontos(pontos[lugar])
+              const vento = ordemDosVentos
+                ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
+                : String(lugar + 1)
+              const nomeFalado = nomes.apoio ?? nomes.principal
+              const multa = multaDe(lugar)
+              const minutos = atrasoDe(lugar)
+              const textoMulta = [
+                multa > 0 && t('match.result.penalty', { points: numero(multa) }),
+                minutos > 0 && t('tournament.wo.lateBy', { minutes: minutos }),
+              ]
+                .filter(Boolean)
+                .join(' · ')
               return (
                 <CardAssento
                   key={lugar}
                   cadeira={lugar}
                   marca={ordemDosVentos ? undefined : lugar + 1}
-                  principal={t('match.setup.assign')}
-                  ocupado={false}
-                  rotulo={t('match.manual.choosePlayer', { number: lugar + 1 })}
-                  aoTocar={() => setEscolhendo(lugar)}
+                  principal={nomes.principal}
+                  apoio={nomes.apoio}
+                  ocupado={valor !== null}
+                  rotulo={[
+                    valor === null
+                      ? t('tournament.points.seatEmpty', { wind: vento, name: nomeFalado })
+                      : t(saidas[lugar] ? 'match.leftGame.seat' : 'tournament.points.seatFilled', {
+                          wind: vento,
+                          name: nomeFalado,
+                          points: numero(valor),
+                        }),
+                    textoMulta,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                  destaque={
+                    <>
+                      {saidas[lugar] ? (
+                        <span className="ptd-assento-pontos ptd-assento-pontos--wo">
+                          {t('match.leftGame.tag')}
+                        </span>
+                      ) : (
+                        <span
+                          className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
+                        >
+                          {valor === null ? t('tournament.points.points') : numero(valor)}
+                        </span>
+                      )}
+                      {textoMulta && <span className="ptd-assento-apoio fin-negativo">{textoMulta}</span>}
+                    </>
+                  }
+                  aoTocar={() => setCalculando(lugar)}
+                  // Trocar alguém da mesa: toque longo.
+                  aoTocarLongo={() => setEscolhendo(lugar)}
                 />
               )
-            }
-            const cadastrado = jogadores.find((item) => item.id === id)
-            const nomes = cadastrado
-              ? nomesNoRanking(cadastrado)
-              : { principal: nomeDe(id) ?? '—', apoio: undefined }
-            const valor = lerPontos(pontos[lugar])
-            const vento = ordemDosVentos
-              ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
-              : String(lugar + 1)
-            const nomeFalado = nomes.apoio ?? nomes.principal
-            const multa = multaDe(lugar)
-            const minutos = atrasoDe(lugar)
-            const textoMulta = [
-              multa > 0 && t('match.result.penalty', { points: numero(multa) }),
-              minutos > 0 && t('tournament.wo.lateBy', { minutes: minutos }),
-            ]
-              .filter(Boolean)
-              .join(' · ')
-            return (
-              <CardAssento
-                key={lugar}
-                cadeira={lugar}
-                marca={ordemDosVentos ? undefined : lugar + 1}
-                principal={nomes.principal}
-                apoio={nomes.apoio}
-                ocupado={valor !== null}
-                rotulo={[
-                  valor === null
-                    ? t('tournament.points.seatEmpty', { wind: vento, name: nomeFalado })
-                    : t(saidas[lugar] ? 'match.leftGame.seat' : 'tournament.points.seatFilled', {
-                        wind: vento,
-                        name: nomeFalado,
-                        points: numero(valor),
-                      }),
-                  textoMulta,
-                ]
-                  .filter(Boolean)
-                  .join(', ')}
-                destaque={
-                  <>
-                    {saidas[lugar] ? (
-                      <span className="ptd-assento-pontos ptd-assento-pontos--wo">
-                        {t('match.leftGame.tag')}
-                      </span>
-                    ) : (
-                      <span
-                        className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
-                      >
-                        {valor === null ? t('tournament.points.points') : numero(valor)}
-                      </span>
-                    )}
-                    {textoMulta && <span className="ptd-assento-apoio fin-negativo">{textoMulta}</span>}
-                  </>
-                }
-                aoTocar={() => setCalculando(lugar)}
-                // Trocar alguém da mesa: toque longo.
-                aoTocarLongo={() => setEscolhendo(lugar)}
-              />
-            )
-          })}
-        </div>
-      </>
+            })}
+          </div>
+        </>
 
-      {/* Só mostra o preset, rente à barra. Quem muda é o ícone de configs dela. */}
-      {chines ? (
-        <div className="fin-preset">
-          <span>
-            <strong>{t('placar.mcr.regrasMcr')}</strong>
-            <span className="ptd-apoio">{t('placar.mcr.resumoRegras')}</span>
-          </span>
-        </div>
-      ) : sanma ? (
-        <div className="fin-preset">
-          <span>
-            <strong>{t('sanma.sanma')}</strong>
-            <span className="ptd-apoio">
-              {t('match.setup.rulesSummary', {
-                start: numero(pontosPartida),
-                target: numero(pontosRetorno),
-                uma: regrasSanma.uma.join('/'),
-              })}
+        {/* Só mostra o preset, rente à barra. Quem muda é o ícone de configs dela. */}
+        {chines ? (
+          <div className="fin-preset">
+            <span>
+              <strong>{t('placar.mcr.regrasMcr')}</strong>
+              <span className="ptd-apoio">{t('placar.mcr.resumoRegras')}</span>
             </span>
-            <span className="ptd-apoio">{t('match.manual.sanmaRules')}</span>
-          </span>
-        </div>
-      ) : torneio ? (
-        <div className="fin-preset">
-          <span>
-            <strong>
-              {`${t(base.tipoPartida === 'leste' ? 'tableConfig.gameEast' : 'tableConfig.gameHanchan')} · ${t('match.manual.rulesTitle')}`}
-            </strong>
-            <span className="ptd-apoio">{resumoRegras(regras)}</span>
-            <span className="ptd-apoio">{resumoTobi}</span>
-            {cadeirasQueSairam.length > 0 && <span className="ptd-apoio">{resumoSaida}</span>}
-          </span>
-          <span className="sr-only">{t('tournament.tables.rulesLocked')}</span>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="fin-preset fin-preset--botao"
-          aria-haspopup="dialog"
-          onClick={() => setRegrasAbertas(true)}
-        >
-          <span>
-            <strong>
-              {`${t(tipoPartida === 'leste' ? 'tableConfig.gameEast' : 'tableConfig.gameHanchan')} · ${t(`match.manual.rulesets.${conjunto}`)}`}
-            </strong>
-            <span className="ptd-apoio">{resumoRegras(regras)}</span>
-            <span className="ptd-apoio">{resumoTobi}</span>
-            {cadeirasQueSairam.length > 0 && <span className="ptd-apoio">{resumoSaida}</span>}
-            {!encontro && (
+          </div>
+        ) : sanma ? (
+          <div className="fin-preset">
+            <span>
+              <strong>{t('sanma.sanma')}</strong>
               <span className="ptd-apoio">
-                {`${t('match.manual.windOrder')}: ${t(ordemEscolhida ? 'match.manual.windOrderYes' : 'match.manual.windOrderNo')}`}
+                {t('match.setup.rulesSummary', {
+                  start: numero(pontosPartida),
+                  target: numero(pontosRetorno),
+                  uma: regrasSanma.uma.join('/'),
+                })}
               </span>
+              <span className="ptd-apoio">{t('match.manual.sanmaRules')}</span>
+            </span>
+          </div>
+        ) : torneio ? (
+          <div className="fin-preset">
+            <span>
+              <strong>
+                {`${t(base.tipoPartida === 'leste' ? 'tableConfig.gameEast' : 'tableConfig.gameHanchan')} · ${t('match.manual.rulesTitle')}`}
+              </strong>
+              <span className="ptd-apoio">{resumoRegras(regras)}</span>
+              <span className="ptd-apoio">{resumoTobi}</span>
+              {cadeirasQueSairam.length > 0 && <span className="ptd-apoio">{resumoSaida}</span>}
+            </span>
+            <span className="sr-only">{t('tournament.tables.rulesLocked')}</span>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="fin-preset fin-preset--botao"
+            aria-haspopup="dialog"
+            onClick={() => setRegrasAbertas(true)}
+          >
+            <span>
+              <strong>
+                {`${t(tipoPartida === 'leste' ? 'tableConfig.gameEast' : 'tableConfig.gameHanchan')} · ${t(`match.manual.rulesets.${conjunto}`)}`}
+              </strong>
+              <span className="ptd-apoio">{resumoRegras(regras)}</span>
+              <span className="ptd-apoio">{resumoTobi}</span>
+              {cadeirasQueSairam.length > 0 && <span className="ptd-apoio">{resumoSaida}</span>}
+              {!encontro && (
+                <span className="ptd-apoio">
+                  {`${t('match.manual.windOrder')}: ${t(ordemEscolhida ? 'match.manual.windOrderYes' : 'match.manual.windOrderNo')}`}
+                </span>
+              )}
+              {apostasLigadas(apostas) && (
+                <span className="ptd-apoio">
+                  {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, idioma), points: numero(apostas.pontosPorUnidade) })}`}
+                </span>
+              )}
+            </span>
+          </button>
+        )}
+
+        {limpando && (
+          <ModalConfirmacao
+            titulo={t('match.manual.clearTitle')}
+            texto={t(lugaresDoSorteio ? 'match.manual.clearHelpSeated' : 'match.manual.clearHelp')}
+            rotuloConfirmar={t('match.manual.clear')}
+            perigo
+            aoFechar={() => setLimpando(false)}
+            aoConfirmar={limparMesa}
+          />
+        )}
+        {!torneio && !chines && !sanma && (
+          <RegrasPontuacaoRegistro
+            conjunto={conjunto}
+            regras={regras}
+            pontosAtuais={pontosNumeros}
+            editando={regrasAbertas}
+            setEditando={setRegrasAbertas}
+            opcoes={{
+              tipoPartida,
+              ordemVentos: encontro ? undefined : ordemEscolhida,
+              saida: regraSaida,
+              apostas,
+            }}
+            aoSalvar={(novo, editadas, opcoes) => {
+              if (opcoes.apostas) setApostas(opcoes.apostas)
+              guardar(
+                novo,
+                novo === 'personalizado' ? editadas : personalizado,
+                opcoes.tipoPartida,
+                opcoes.saida,
+              )
+              if (opcoes.ordemVentos !== undefined) setOrdemEscolhida(opcoes.ordemVentos)
+            }}
+          />
+        )}
+
+        {folhaAndamento && (
+          <FolhaAndamento
+            titulo={t(folhaAndamento === 'salvar' ? 'match.paused.save' : 'match.paused.edit')}
+            inicial={andamento}
+            nomes={lugares.map(
+              (lugar) =>
+                nomeDe(assentos[lugar]) ?? t('match.manual.choosePlayer', { number: lugar + 1 }),
             )}
-            {apostasLigadas(apostas) && (
-              <span className="ptd-apoio">
-                {`${t('bets.title')} · ${t('bets.summary', { value: formatarDinheiro(apostas.valorPorUnidade, idioma), points: numero(apostas.pontosPorUnidade) })}`}
-              </span>
-            )}
-          </span>
-        </button>
-      )}
+            ordemDosVentos={ordemDosVentos}
+            aviso={tobi && negativado ? t('tableConfig.negative.saveWarning') : undefined}
+            aoSalvar={(novo) => {
+              if (folhaAndamento === 'salvar') return pausar(novo)
+              setAndamento(novo)
+              setFolhaAndamento(null)
+            }}
+            aoFechar={() => setFolhaAndamento(null)}
+          />
+        )}
 
-      {limpando && (
-        <ModalConfirmacao
-          titulo={t('match.manual.clearTitle')}
-          texto={t(lugaresDoSorteio ? 'match.manual.clearHelpSeated' : 'match.manual.clearHelp')}
-          rotuloConfirmar={t('match.manual.clear')}
-          perigo
-          aoFechar={() => setLimpando(false)}
-          aoConfirmar={limparMesa}
-        />
-      )}
-      {!torneio && !chines && !sanma && (
-        <RegrasPontuacaoRegistro
-          conjunto={conjunto}
-          regras={regras}
-          pontosAtuais={pontosNumeros}
-          editando={regrasAbertas}
-          setEditando={setRegrasAbertas}
-          opcoes={{
-            tipoPartida,
-            ordemVentos: encontro ? undefined : ordemEscolhida,
-            saida: regraSaida,
-            apostas,
-          }}
-          aoSalvar={(novo, editadas, opcoes) => {
-            if (opcoes.apostas) setApostas(opcoes.apostas)
-            guardar(
-              novo,
-              novo === 'personalizado' ? editadas : personalizado,
-              opcoes.tipoPartida,
-              opcoes.saida,
-            )
-            if (opcoes.ordemVentos !== undefined) setOrdemEscolhida(opcoes.ordemVentos)
-          }}
-        />
-      )}
-
-      {folhaAndamento && (
-        <FolhaAndamento
-          titulo={t(folhaAndamento === 'salvar' ? 'match.paused.save' : 'match.paused.edit')}
-          inicial={andamento}
-          nomes={lugares.map(
-            (lugar) =>
-              nomeDe(assentos[lugar]) ?? t('match.manual.choosePlayer', { number: lugar + 1 }),
-          )}
-          ordemDosVentos={ordemDosVentos}
-          aviso={tobi && negativado ? t('tableConfig.negative.saveWarning') : undefined}
-          aoSalvar={(novo) => {
-            if (folhaAndamento === 'salvar') return pausar(novo)
-            setAndamento(novo)
-            setFolhaAndamento(null)
-          }}
-          aoFechar={() => setFolhaAndamento(null)}
-        />
-      )}
-
-      {/* O resultado aparece na confirmação, antes de gravar. */}
-      <RodapeRegistro
-        soma={soma}
-        total={totalMesa}
-        fechamento={fechamento}
-        podeRegistrar={!!previa}
-        aoRegistrar={() => setConfirmando(true)}
-        salvar={
-          podeSalvar
-            ? { pode: assentos.some(Boolean), aoTocar: () => setFolhaAndamento('salvar') }
-            : undefined
-        }
-        limpar={{ pode: temAlgo, aoTocar: () => setLimpando(true) }}
-        configurar={torneio || chines || sanma ? undefined : () => setRegrasAbertas(true)}
-      />
-
-      {confirmando && previa?.resultado && (
-        <ConfirmarRegistro
-          resultado={previa.resultado}
-          penalidades={previa.penalidades}
-          nomeDe={nomeDaPrevia}
-          semUma={chines}
-          comPontos={!!mesaMcr?.torneio}
-          aviso={sanma ? t('match.manual.sanmaNoRanking') : undefined}
-          apostas={!torneio && !chines && apostasLigadas(apostas) ? apostas : undefined}
-          // Torneio: a mesa vale para o ranking do torneio, não para o geral.
-          tituloRanking={
-            torneio || mesaMcr?.torneio ? 'tournament.positionChange.confirmTitle' : undefined
-          }
-          mudancas={
-            mesaMcr?.torneio
-              ? mesaMcr.torneio.mudancas(previa)
-              : torneio
-              ? torneio.mudancas(previa)
-              : mudancaNoRanking(
-                  chines ? partidasDoRankingMcr(placaresMcr) : partidas,
-                  previa,
-                  new Date(),
-                  (id) =>
-                  jogadores.some((jogador) => jogador.id === id),
-                )
-          }
-          aoFechar={() => setConfirmando(false)}
-          aoConfirmar={() => {
-            const id = gerarId()
-            if (chines) {
-              const registrado = mesaMcr?.registrar(registro) ?? id
-              if (!mesaMcr)
-                acoesPlacaresMcr.criar(placarDoRegistro(registro, id, new Date().toISOString()))
-              descartarRegistro()
-              aoRegistrar(registrado)
-              return
-            }
-            adicionar({
-              ...previa,
-              id,
-              ...(encontro ? { encontro } : {}),
-              ...(torneio ? { vinculoTorneio: torneio.vinculo } : {}),
-              ...(!torneio && apostasLigadas(apostas) ? { apostas } : {}),
-            })
-            if (retomada) descartarPausada(retomada.id)
-            aoRegistrar(id)
-          }}
-        />
-      )}
-
-      {calculando !== null && (
-        <CalculadoraPontosSheet
-          cadeira={calculando}
-          marca={ordemDosVentos ? undefined : calculando + 1}
-          nome={(() => {
-            const cadastrado = jogadores.find((item) => item.id === assentos[calculando])
-            return cadastrado
-              ? nomesNoRanking(cadastrado).principal
-              : (nomeDe(assentos[calculando]) ?? '')
-          })()}
-          // Sem pontos o 0 é só placeholder: o primeiro dígito entra direto.
-          inicial={lerPontos(pontos[calculando])}
-          baseDaConta={torneio ? pontosPartida : undefined}
-          pontosIniciais={chines ? undefined : pontosPartida}
-          textoSoma={(valor, saiu) => textoDaSoma(calculando, valor, saiu)}
-          // O W.O. do MCR ainda não tem valores definidos.
-          // No Sanma o resultado não olha quem saiu.
-          saiu={chines || sanma ? undefined : saidas[calculando]}
-          sanma={sanma}
-          penalidade={
-            chines
-              ? undefined
-              : {
-                  digitada: penalidades[assentos[calculando] ?? ''] ?? PENALIDADE_VAZIA,
-                  valorChombo,
-                  multa: multaDe(calculando),
-                  atraso: torneio?.atraso && {
-                    minutos: atrasoDe(calculando),
-                    limite: torneio.atraso.limite,
-                    porMinuto: torneio.atraso.porMinuto,
-                  },
-                  aoSalvar: (digitada, minutos) => {
-                    const id = assentos[calculando]
-                    if (!id) return
-                    setPenalidades({ ...penalidades, [id]: digitada })
-                    if (torneio?.atraso) setAtrasos({ ...atrasos, [id]: minutos })
-                  },
-                }
-          }
-          aoCalcularMao={
-            chines
-              ? (valor) => {
-                  if (valor !== undefined)
-                    mudarPontos(calculando, valor === null ? '' : String(valor))
-                  setVencedorMao(calculando)
-                  setCalculando(null)
-                }
+        {/* O resultado aparece na confirmação, antes de gravar. */}
+        <RodapeRegistro
+          soma={soma}
+          total={totalMesa}
+          fechamento={fechamento}
+          podeRegistrar={!!previa}
+          aoRegistrar={() => setConfirmando(true)}
+          salvar={
+            podeSalvar
+              ? { pode: assentos.some(Boolean), aoTocar: () => setFolhaAndamento('salvar') }
               : undefined
           }
-          aoMostrarCalculadora={setCalculadoraAberta}
-          aoFechar={() => setCalculando(null)}
-          aoNavegar={(passo, valor, saiu) => {
-            mudarSaida(calculando, saiu)
-            if (valor !== undefined) mudarPontos(calculando, valor === null ? '' : String(valor))
-            // Próximo lugar com jogador, na ordem dos ventos (dá a volta na mesa).
-            const vizinho = outrosLugares(calculando, passo).find((lugar) => assentos[lugar])
-            if (vizinho !== undefined) setCalculando(vizinho as Cadeira)
-          }}
-          aoConfirmar={(valor, saiu, peloEnter) => {
-            mudarSaida(calculando, saiu)
-            if (saiu) mudarPontos(calculando, valor === null ? '' : String(valor))
-            else confirmarPontos(calculando, valor === null ? '' : String(valor))
-            // Enter no teclado físico já abre o próximo lugar ainda sem pontos.
-            const proximo = peloEnter
-              ? outrosLugares(calculando).find((lugar) => assentos[lugar] && !pontos[lugar])
-              : undefined
-            setCalculando(proximo === undefined ? null : (proximo as Cadeira))
-          }}
+          limpar={{ pode: temAlgo, aoTocar: () => setLimpando(true) }}
+          configurar={torneio || chines || sanma ? undefined : () => setRegrasAbertas(true)}
         />
-      )}
 
-      {vencedorMao !== null && (
-        <CalcularMaoRegistro
-          vencedor={vencedorMao}
-          nomes={lugares.map((lugar) => nomeDe(assentos[lugar]) ?? '—')}
-          pontos={registro.pontos.map((valor) => valor ?? 0)}
-          aoMostrarCalculadora={setCalculadoraAberta}
-          aoSomar={(mao) => {
-            mudarRegistro(somarMao(registro, mao))
-            // Volta para a calculadora dele, já com o total novo.
-            setCalculando(vencedorMao)
-            setVencedorMao(null)
-          }}
-          aoFechar={() => {
-            setCalculando(vencedorMao)
-            setVencedorMao(null)
-          }}
-        />
-      )}
-
-      {escolhendo !== null && (
-        <SeletorJogador
-          titulo={
-            ordemDosVentos
-              ? KANJI_VENTO[ORDEM_VENTOS[escolhendo]]
-              : t('match.manual.choosePlayer', { number: escolhendo + 1 })
-          }
-          idsEscolhidos={assentos.filter((id): id is string => !!id)}
-          // Em Escolhidos, cada um mostra o vento onde está (sem ordem dos ventos, só "Já escolhido").
-          rotuloEscolhido={(jogadorId) => {
-            const lugar = assentos.indexOf(jogadorId)
-            return ordemDosVentos
-              ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
-              : t('players.alreadyChosen')
-          }}
-          // Tocar em quem já foi escolhido tira a pessoa do lugar, como na Nova partida.
-          // No torneio a mesa nunca fica com lugar vazio: os dois trocam de lugar.
-          aoDesmarcar={(jogadorId) =>
-            torneio || mesaMcr
-              ? trocarNoTorneio(escolhendo, jogadorId)
-              : tirarDoLugar(jogadorId)
-          }
-          aoEscolher={(jogador) => {
-            if (torneio || mesaMcr) {
-              trocarNoTorneio(escolhendo, jogador.id)
-              return
+        {confirmando && previa?.resultado && (
+          <ConfirmarRegistro
+            resultado={previa.resultado}
+            penalidades={previa.penalidades}
+            nomeDe={nomeDaPrevia}
+            semUma={chines}
+            comPontos={!!mesaMcr?.torneio}
+            aviso={sanma ? t('match.manual.sanmaNoRanking') : undefined}
+            apostas={!torneio && !chines && apostasLigadas(apostas) ? apostas : undefined}
+            // Torneio: a mesa vale para o ranking do torneio, não para o geral.
+            tituloRanking={
+              torneio || mesaMcr?.torneio ? 'tournament.positionChange.confirmTitle' : undefined
             }
-            const proximos = assentos.map((atual, i) => (i === escolhendo ? jogador.id : atual))
-            setAssentos(proximos)
-            mudarSaida(escolhendo, false)
-            // Como na Nova partida: a folha segue aberta no próximo jogador vazio
-            // e só fecha quando todos estão escolhidos.
-            const seguinte = outrosLugares(escolhendo).find((lugar) => proximos[lugar] === null)
-            setEscolhendo(seguinte ?? null)
-            // Mesa completa: já abre a calculadora no primeiro lugar (o Leste), se
-            // ninguém lançou pontos ali ainda.
-            if (seguinte === undefined && lerPontos(pontos[0]) === null) setCalculando(0)
-          }}
-          aoFechar={() => setEscolhendo(null)}
-        />
-      )}
-    </section>
+            mudancas={
+              mesaMcr?.torneio
+                ? mesaMcr.torneio.mudancas(previa)
+                : torneio
+                ? torneio.mudancas(previa)
+                : mudancaNoRanking(
+                    chines ? partidasDoRankingMcr(placaresMcr) : partidas,
+                    previa,
+                    new Date(),
+                    (id) =>
+                    jogadores.some((jogador) => jogador.id === id),
+                  )
+            }
+            aoFechar={() => setConfirmando(false)}
+            aoConfirmar={() => {
+              const id = gerarId()
+              if (chines) {
+                const registrado = mesaMcr?.registrar(registro) ?? id
+                if (!mesaMcr)
+                  acoesPlacaresMcr.criar(placarDoRegistro(registro, id, new Date().toISOString()))
+                descartarRegistro()
+                aoRegistrar(registrado)
+                return
+              }
+              adicionar({
+                ...previa,
+                id,
+                ...(encontro ? { encontro } : {}),
+                ...(torneio ? { vinculoTorneio: torneio.vinculo } : {}),
+                ...(!torneio && apostasLigadas(apostas) ? { apostas } : {}),
+              })
+              if (retomada) descartarPausada(retomada.id)
+              aoRegistrar(id)
+            }}
+          />
+        )}
+
+        {calculando !== null && (
+          <CalculadoraPontosSheet
+            cadeira={calculando}
+            marca={ordemDosVentos ? undefined : calculando + 1}
+            nome={(() => {
+              const cadastrado = jogadores.find((item) => item.id === assentos[calculando])
+              return cadastrado
+                ? nomesNoRanking(cadastrado).principal
+                : (nomeDe(assentos[calculando]) ?? '')
+            })()}
+            // Sem pontos o 0 é só placeholder: o primeiro dígito entra direto.
+            inicial={lerPontos(pontos[calculando])}
+            baseDaConta={torneio ? pontosPartida : undefined}
+            pontosIniciais={chines ? undefined : pontosPartida}
+            textoSoma={(valor, saiu) => textoDaSoma(calculando, valor, saiu)}
+            // O W.O. do MCR ainda não tem valores definidos.
+            // No Sanma o resultado não olha quem saiu.
+            saiu={chines || sanma ? undefined : saidas[calculando]}
+            sanma={sanma}
+            penalidade={
+              chines
+                ? undefined
+                : {
+                    digitada: penalidades[assentos[calculando] ?? ''] ?? PENALIDADE_VAZIA,
+                    valorChombo,
+                    multa: multaDe(calculando),
+                    atraso: torneio?.atraso && {
+                      minutos: atrasoDe(calculando),
+                      limite: torneio.atraso.limite,
+                      porMinuto: torneio.atraso.porMinuto,
+                    },
+                    aoSalvar: (digitada, minutos) => {
+                      const id = assentos[calculando]
+                      if (!id) return
+                      setPenalidades({ ...penalidades, [id]: digitada })
+                      if (torneio?.atraso) setAtrasos({ ...atrasos, [id]: minutos })
+                    },
+                  }
+            }
+            aoCalcularMao={
+              chines
+                ? (valor) => {
+                    if (valor !== undefined)
+                      mudarPontos(calculando, valor === null ? '' : String(valor))
+                    setVencedorMao(calculando)
+                    setCalculando(null)
+                  }
+                : undefined
+            }
+            aoMostrarCalculadora={setCalculadoraAberta}
+            aoFechar={() => setCalculando(null)}
+            aoNavegar={(passo, valor, saiu) => {
+              mudarSaida(calculando, saiu)
+              if (valor !== undefined) mudarPontos(calculando, valor === null ? '' : String(valor))
+              // Próximo lugar com jogador, na ordem dos ventos (dá a volta na mesa).
+              const vizinho = outrosLugares(calculando, passo).find((lugar) => assentos[lugar])
+              if (vizinho !== undefined) setCalculando(vizinho as Cadeira)
+            }}
+            aoConfirmar={(valor, saiu, peloEnter) => {
+              mudarSaida(calculando, saiu)
+              if (saiu) mudarPontos(calculando, valor === null ? '' : String(valor))
+              else confirmarPontos(calculando, valor === null ? '' : String(valor))
+              // Enter no teclado físico já abre o próximo lugar ainda sem pontos.
+              const proximo = peloEnter
+                ? outrosLugares(calculando).find((lugar) => assentos[lugar] && !pontos[lugar])
+                : undefined
+              setCalculando(proximo === undefined ? null : (proximo as Cadeira))
+            }}
+          />
+        )}
+
+        {vencedorMao !== null && (
+          <CalcularMaoRegistro
+            vencedor={vencedorMao}
+            nomes={lugares.map((lugar) => nomeDe(assentos[lugar]) ?? '—')}
+            pontos={registro.pontos.map((valor) => valor ?? 0)}
+            aoMostrarCalculadora={setCalculadoraAberta}
+            aoSomar={(mao) => {
+              mudarRegistro(somarMao(registro, mao))
+              // Volta para a calculadora dele, já com o total novo.
+              setCalculando(vencedorMao)
+              setVencedorMao(null)
+            }}
+            aoFechar={() => {
+              setCalculando(vencedorMao)
+              setVencedorMao(null)
+            }}
+          />
+        )}
+
+        {escolhendo !== null && (
+          <SeletorJogador
+            titulo={
+              ordemDosVentos
+                ? KANJI_VENTO[ORDEM_VENTOS[escolhendo]]
+                : t('match.manual.choosePlayer', { number: escolhendo + 1 })
+            }
+            idsEscolhidos={assentos.filter((id): id is string => !!id)}
+            // Em Escolhidos, cada um mostra o vento onde está (sem ordem dos ventos, só "Já escolhido").
+            rotuloEscolhido={(jogadorId) => {
+              const lugar = assentos.indexOf(jogadorId)
+              return ordemDosVentos
+                ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
+                : t('players.alreadyChosen')
+            }}
+            // Tocar em quem já foi escolhido tira a pessoa do lugar, como na Nova partida.
+            // No torneio a mesa nunca fica com lugar vazio: os dois trocam de lugar.
+            aoDesmarcar={(jogadorId) =>
+              torneio || mesaMcr
+                ? trocarNoTorneio(escolhendo, jogadorId)
+                : tirarDoLugar(jogadorId)
+            }
+            aoEscolher={(jogador) => {
+              if (torneio || mesaMcr) {
+                trocarNoTorneio(escolhendo, jogador.id)
+                return
+              }
+              const proximos = assentos.map((atual, i) => (i === escolhendo ? jogador.id : atual))
+              setAssentos(proximos)
+              mudarSaida(escolhendo, false)
+              // Como na Nova partida: a folha segue aberta no próximo jogador vazio
+              // e só fecha quando todos estão escolhidos.
+              const seguinte = outrosLugares(escolhendo).find((lugar) => proximos[lugar] === null)
+              setEscolhendo(seguinte ?? null)
+              // Mesa completa: já abre a calculadora no primeiro lugar (o Leste), se
+              // ninguém lançou pontos ali ainda.
+              if (seguinte === undefined && lerPontos(pontos[0]) === null) setCalculando(0)
+            }}
+            aoFechar={() => setEscolhendo(null)}
+          />
+        )}
+      </section>
+    </ContextoLinhaModal.Provider>
   )
 }

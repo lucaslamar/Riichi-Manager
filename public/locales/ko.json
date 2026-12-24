@@ -2800,7 +2800,8 @@
       },
       "secondsLeft": {
         "other": "{{count}}초 남음"
-      }
+      },
+      "paused": "일시정지됨"
     },
     "ranking": {
       "title": "Tournament ranking",

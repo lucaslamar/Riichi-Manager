@@ -2800,7 +2800,8 @@
       },
       "secondsLeft": {
         "other": "剩余 {{count}} 秒"
-      }
+      },
+      "paused": "已暂停"
     },
     "ranking": {
       "title": "Tournament ranking",

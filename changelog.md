@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.31.0 - 2026-12-24
+
+### Adicionado
+
+- **Tempo da rodada ao registrar** (torneio): o relógio aparece pequeno no título da tela e embaixo do título das janelas que ela abre. Só para ver: iniciar, pausar e somar 5 minutos continuam na tela das mesas.
+
+### Corrigido
+
+- O alarme de tempo esgotado também toca enquanto o resultado de uma mesa é registrado.
+
 ## 8.30.5 - 2026-12-24
 
 ### Alterado

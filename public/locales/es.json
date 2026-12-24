@@ -2834,7 +2834,8 @@
       "secondsLeft": {
         "one": "Falta {{count}} segundo",
         "other": "Faltan {{count}} segundos"
-      }
+      },
+      "paused": "En pausa"
     },
     "ranking": {
       "title": "Tournament ranking",

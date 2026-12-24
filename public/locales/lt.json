@@ -2893,7 +2893,8 @@
         "few": "Liko {{count}} sekundės",
         "many": "Liko {{count}} sekundės",
         "other": "Liko {{count}} sekundžių"
-      }
+      },
+      "paused": "Pristabdyta"
     },
     "ranking": {
       "title": "Tournament ranking",

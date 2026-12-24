@@ -5,6 +5,9 @@
  */
 import type { Relogio } from './tipos'
 
+/** Os últimos 5 minutos mudam de cor. */
+export const ALERTA_SEGUNDOS = 5 * 60
+
 /** Quanto já correu, com o trecho em andamento. O cronômetro do clube mostra isso. */
 export function segundosCorridos(relogio: Relogio, agora: number): number {
   const rodando = relogio.iniciadoEm === null ? 0 : Math.max(0, (agora - relogio.iniciadoEm) / 1000)
