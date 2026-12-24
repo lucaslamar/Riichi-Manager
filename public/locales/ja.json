@@ -1958,7 +1958,12 @@
         "names": "名前のみ",
         "namesHelp": "各卓の名前だけ、風なし",
         "full": "すべて",
-        "fullHelp": "各卓の状況と結果つき"
+        "fullHelp": "各卓の状況と結果つき",
+        "tableImage": "表（画像）",
+        "tableImageHelp": "行と列のあるPNG、アプリの配色",
+        "tableText": "表（テキスト）",
+        "tableTextHelp": "罫線つきの等幅文字、コピーできます",
+        "imageCta": "{{app}}で抽選した卓です。あなたのクラブもどうぞ。"
       },
       "meeting": "クラブ例会",
       "redraw": "もう一度抽選",

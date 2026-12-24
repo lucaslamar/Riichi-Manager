@@ -22,6 +22,7 @@ import {
   type SorteioClube,
 } from '../src/dominios/centerpiece/logica/encontroClube'
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
+import { faixasDaTabela, tabelaEmTexto } from '../src/compartilhado/sorteio/tabelaMesas'
 import { linhaComVento, textoDosGrupos } from '../src/compartilhado/sorteio/textoMesas'
 import { planoDeMesas } from '../src/dominios/centerpiece/logica/ficaDeFora'
 import { iniciar, pausar, segundosCorridos } from '../src/dominios/torneio/logica/relogio'
@@ -33,6 +34,7 @@ import {
   jogadorDaLinha,
   limparLista,
   sugestoesParaLinha,
+  gruposDaTabela,
   textoDasMesas,
   type EntradaLista,
 } from '../src/dominios/centerpiece/logica/listaClube'
@@ -246,6 +248,40 @@ teste('compartilhar só os nomes: como o com ventos, um nome por linha, e quem f
   assert.equal(textoDasMesas(mesas, { ...rotulos, foraDaRodada }), `${nomes}\n\nFicam de fora\nJogador E\nJogador F`)
   const comVentos = textoDasMesas(mesas, { ...rotulos, vento: (vento) => vento, foraDaRodada })
   assert.ok(comVentos.endsWith('norte (北): Jogador D\n\nFicam de fora\nJogador E\nJogador F'))
+})
+
+teste('tabela em texto: linhas alinhadas, vento, quem fica de fora e nome comprido cortado', () => {
+  const mesas = [
+    {
+      numero: 1,
+      assentos: ORDEM_VENTOS.map((vento, indice) => ({ vento, jogador: { nome: ['Ana', 'Zé', 'Jogador C', 'D'][indice] } })),
+    },
+  ]
+  const mesa = (numero: number) => `Mesa ${numero}`
+  const foraDaRodada = { rotulo: 'Fica de fora', linhas: ['Eva'] }
+  assert.equal(
+    tabelaEmTexto('T', gruposDaTabela(mesas, { mesa, foraDaRodada })),
+    [
+      'T', '', '```',
+      '+--------------+', '| Mesa 1       |', '+--------------+',
+      '| Ana          |', '| Zé           |', '| Jogador C    |', '| D            |',
+      '+--------------+', '| Fica de fora |', '+--------------+', '| Eva          |', '+--------------+',
+      '```',
+    ].join('\n'),
+  )
+  const comVentos = tabelaEmTexto('T', gruposDaTabela(mesas, { mesa, vento: (vento) => vento, foraDaRodada: { rotulo: '', linhas: [] } }))
+  assert.ok(comVentos.includes('| leste | Ana       |') && comVentos.includes('| sul   | Zé        |'), comVentos)
+
+  const comprida = tabelaEmTexto('T', [{ rotulo: 'Mesa 1', pessoas: [{ nome: 'Nome muito comprido de alguém ```' }, { nome: '赤木しげる' }] }])
+  const linhas = comprida.split('```')[1].trim().split('\n')
+  assert.ok(linhas.every((linha) => [...linha].length <= 28) && comprida.includes('…'))
+  assert.equal(comprida.split('```').length, 3, 'a crase do nome não fecha o bloco')
+  assert.equal([...linhas[4]].length, 28 - 5, 'kanji conta duas casas')
+})
+
+teste('tabela em imagem: até 3 colunas por faixa, 4 viram 2 e 2', () => {
+  const tamanhos = (total: number) => faixasDaTabela(Array.from({ length: total }, (_, indice) => indice)).map((faixa) => faixa.length)
+  assert.deepEqual([1, 2, 3, 4, 5, 7].map(tamanhos), [[1], [2], [3], [2, 2], [3, 2], [3, 3, 1]])
 })
 
 teste('texto das mesas: cadeira vazia não entra e o vento que já é kanji não repete', () => {

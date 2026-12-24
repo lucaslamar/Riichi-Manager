@@ -1958,7 +1958,12 @@
         "names": "只有名字",
         "namesHelp": "每桌只列名字，不带风位",
         "full": "完整",
-        "fullHelp": "各桌的状态和结果"
+        "fullHelp": "各桌的状态和结果",
+        "tableImage": "表格图片",
+        "tableImageHelp": "带行列的 PNG，使用应用配色",
+        "tableText": "表格文字",
+        "tableTextHelp": "带线条的等宽文字，可以复制",
+        "imageCta": "牌桌由 {{app}} 抽签。也来组织你的俱乐部吧。"
       },
       "meeting": "俱乐部聚会",
       "redraw": "重新抽签",

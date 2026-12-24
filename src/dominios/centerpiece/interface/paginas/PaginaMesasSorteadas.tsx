@@ -1,6 +1,12 @@
 import '@/dominios/torneio/interface/torneio.css'
 import { useState } from 'react'
 import { compartilharTexto } from '@/compartilhado/adaptadores/compartilhar'
+import { salvarArquivo } from '@/compartilhado/adaptadores/arquivo'
+import { nomeApp } from '@/compartilhado/marca/nome-app'
+import { usePreferencias } from '@/compartilhado/preferencias/PreferenciasProvider'
+import { imagemDaTabela } from '@/compartilhado/relatorio/imagemRelatorio'
+import { nomeDeArquivo } from '@/compartilhado/relatorio/relatorio'
+import { tabelaEmTexto, type GrupoDaTabela } from '@/compartilhado/sorteio/tabelaMesas'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
@@ -11,9 +17,9 @@ import { ehMesaSanma, RELOGIO_ZERADO, situacaoDoDia, type MesaDoSorteio } from '
 import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
 import RelogioLcd from '@/dominios/torneio/interface/componentes/RelogioLcd'
 import { estaRodando } from '@/dominios/torneio/logica/relogio'
-import { acrescentarNomes, chaveDaEntrada, entradasDaLista, textoDasMesas } from '../../logica/listaClube'
+import { acrescentarNomes, chaveDaEntrada, entradasDaLista, gruposDaTabela, textoDasMesas } from '../../logica/listaClube'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
-import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
+import { CHAVE_VENTO, KANJI_VENTO, type Vento } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
 import { useConfigClube, useRegrasDoSorteio } from '../hooks/useConfigClube'
@@ -50,6 +56,7 @@ export default function PaginaMesasSorteadas({
     formarMesaDaEspera,
   } = useClube()
   const { jogadores } = useJogadores()
+  const { qrNasImagens } = usePreferencias()
   const relogio = sorteio?.relogio ?? RELOGIO_ZERADO
   const { config } = useConfigClube()
   const agora = useAgora(config.cronometro && estaRodando(relogio))
@@ -124,15 +131,44 @@ export default function PaginaMesasSorteadas({
     adicionarNaEspera(entradas, acrescentarNomes(lista, novos, jogadores).texto)
   }
 
+  const compartilharImagem = async (grupos: GrupoDaTabela[]) => {
+    const nomeDoApp = nomeApp(chines ? 'mcr' : 'riichi')
+    try {
+      const blob = await imagemDaTabela(
+        {
+          titulo: t('match.club.resultTitle'),
+          subtitulo: `${t('match.club.meeting')} · ${data}`,
+          chamada: t('match.club.shareFormat.imageCta', { app: nomeDoApp }),
+          grupos,
+        },
+        { nomeDoApp, comQr: qrNasImagens },
+      )
+      const resultado = await salvarArquivo(`${nomeDeArquivo(t('match.club.resultTitle'), data)}.png`, blob, 'image/png')
+      if (resultado === 'baixado') mostrar(t('tournament.share.imageSaved'))
+      if (resultado === 'falhou') mostrar(t('tournament.share.imageError'))
+    } catch {
+      mostrar(t('tournament.share.imageError'))
+    }
+  }
+
   const compartilhar = async (formato: FormatoTextoMesas) => {
     setEscolhendoFormato(false)
     const rotulos = new Map(sorteio.mesas.map((sorteada) => [sorteada.numero, rotuloDaMesa(sorteada)]))
-    const texto = textoDasMesas(sorteio.mesas, {
-      titulo: t('match.club.shareTitle', { date: data }),
-      mesa: (numero) => rotulos.get(numero)!,
-      vento: formato === 'ventos' ? (vento) => t(CHAVE_VENTO[vento]) : undefined,
+    const titulo = t('match.club.shareTitle', { date: data })
+    const comVentos = formato !== 'nomes' && !semVentos
+    const partes = {
+      mesa: (numero: number) => rotulos.get(numero)!,
+      vento: comVentos ? (vento: Vento) => t(CHAVE_VENTO[vento]) : undefined,
       foraDaRodada: { rotulo: t('match.club.sitOutTitle', { count: deFora.length }), linhas: nomesDeFora },
-    })
+    }
+    if (formato === 'imagem') {
+      await compartilharImagem(gruposDaTabela(sorteio.mesas, partes))
+      return
+    }
+    const texto =
+      formato === 'tabela'
+        ? tabelaEmTexto(titulo, gruposDaTabela(sorteio.mesas, partes))
+        : textoDasMesas(sorteio.mesas, { titulo, ...partes })
     const resultado = await compartilharTexto(texto, t('match.club.resultTitle'))
     if (resultado === 'copiado') mostrar(t('match.club.copied'))
     if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
@@ -169,8 +205,8 @@ export default function PaginaMesasSorteadas({
               className="cm-btn-icone"
               aria-label={t('match.club.share')}
               title={t('match.club.share')}
-              aria-haspopup={semVentos ? undefined : 'dialog'}
-              onClick={() => (semVentos ? compartilhar('nomes') : setEscolhendoFormato(true))}
+              aria-haspopup="dialog"
+              onClick={() => setEscolhendoFormato(true)}
             >
               <i className="fas fa-share-nodes" aria-hidden="true" />
             </button>
@@ -300,7 +336,11 @@ export default function PaginaMesasSorteadas({
       )}
 
       {escolhendoFormato && (
-        <FolhaFormatoMesas aoEscolher={compartilhar} aoFechar={() => setEscolhendoFormato(false)} />
+        <FolhaFormatoMesas
+          formatos={semVentos ? ['nomes', 'imagem', 'tabela'] : ['ventos', 'nomes', 'imagem', 'tabela']}
+          aoEscolher={compartilhar}
+          aoFechar={() => setEscolhendoFormato(false)}
+        />
       )}
 
       {menu && (

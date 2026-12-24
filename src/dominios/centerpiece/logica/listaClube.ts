@@ -6,6 +6,7 @@
  * apelido ou nome exibido, sem acento e sem diferença de maiúsculas). As outras
  * entram como convidados: jogam, mas não vão para o cadastro nem para o ranking.
  */
+import type { GrupoDaTabela } from '@/compartilhado/sorteio/tabelaMesas'
 import { linhaComVento, textoDosGrupos, type GrupoEmTexto } from '@/compartilhado/sorteio/textoMesas'
 import { nomeExibido, normalizarTexto, type Jogador } from '@/dominios/jogadores/logica/jogadores'
 import { KANJI_VENTO, type Vento } from './partida'
@@ -120,6 +121,27 @@ export function acrescentarNomes(
     jogadores,
   )
   return { texto: juntos.texto, repetidos: juntos.repetidos }
+}
+
+/** As mesas e, no fim, quem fica de fora, para a tabela em texto ou em imagem. */
+export function gruposDaTabela(
+  mesas: readonly MesaSorteada<EntradaLista>[],
+  rotulos: {
+    mesa: (numero: number) => string
+    /** Sem ele, só os nomes. */
+    vento?: (vento: Vento) => string
+    foraDaRodada: GrupoEmTexto
+  },
+): GrupoDaTabela[] {
+  const grupos = mesas.map((mesa) => ({
+    rotulo: rotulos.mesa(mesa.numero),
+    pessoas: mesa.assentos.map(({ vento, jogador }) => ({
+      nome: jogador.nome,
+      ...(rotulos.vento ? { vento: rotulos.vento(vento), kanji: KANJI_VENTO[vento] } : {}),
+    })),
+  }))
+  const { rotulo, linhas } = rotulos.foraDaRodada
+  return linhas.length ? [...grupos, { rotulo, pessoas: linhas.map((nome) => ({ nome })) }] : grupos
 }
 
 /** Texto para compartilhar o sorteio: um bloco por mesa e, no fim, quem fica de fora. */

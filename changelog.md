@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.27.0 - 2026-12-24
+
+### Adicionado
+
+- **Tabela em imagem**: as mesas do clube saem num PNG com linhas e colunas, uma coluna por mesa e quem fica de fora na última.
+- **Tabela em texto**: as mesas em letra de máquina, com linhas, prontas para colar no WhatsApp.
+
 ## 8.26.4 - 2026-12-24
 
 ### Alterado

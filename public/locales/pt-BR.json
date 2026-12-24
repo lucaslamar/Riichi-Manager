@@ -1975,7 +1975,12 @@
         "names": "Só os nomes",
         "namesHelp": "Cada mesa com os nomes, sem os ventos",
         "full": "Completo",
-        "fullHelp": "As mesas com o status e os resultados"
+        "fullHelp": "As mesas com o status e os resultados",
+        "tableImage": "Tabela em imagem",
+        "tableImageHelp": "Um PNG com linhas e colunas, nas cores do app",
+        "tableText": "Tabela em texto",
+        "tableTextHelp": "Com linhas, em letra de máquina, dá para copiar",
+        "imageCta": "Mesas sorteadas no {{app}}. Organize o seu clube também."
       },
       "meeting": "Encontro do clube",
       "redraw": "Sortear novamente",

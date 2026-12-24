@@ -2009,7 +2009,12 @@
         "names": "Tik vardai",
         "namesHelp": "Kiekvienas stalas su vardais, be vėjų",
         "full": "Visas",
-        "fullHelp": "Stalai su būsena ir rezultatais"
+        "fullHelp": "Stalai su būsena ir rezultatais",
+        "tableImage": "Lentelė paveikslėlyje",
+        "tableImageHelp": "PNG su eilutėmis ir stulpeliais, programėlės spalvomis",
+        "tableText": "Lentelė tekstu",
+        "tableTextHelp": "Su linijomis, lygiapločiu šriftu, galima kopijuoti",
+        "imageCta": "Stalai ištraukti su {{app}}. Organizuok ir savo klubą."
       },
       "meeting": "Klubo susitikimas",
       "redraw": "Burti iš naujo",

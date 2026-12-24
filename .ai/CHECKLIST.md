@@ -16,6 +16,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Partidas, ranking e clubes: `npm run test:partida`, `npm run test:ranking` e `npm run test:clube`.
 - Torneios e formatos: `npm run test:torneio` e `npm run test:formatos`.
 - Quem chega depois do sorteio: `npm run test:clube` confere a espera, a mesa formada com 4 e que as outras mesas não mudam.
+- Tabela das mesas: `npm run test:clube` confere o texto alinhado, o corte e as faixas da imagem. A imagem em si, conferir no navegador, e a do torneio não pode mudar.
 - Texto das mesas: `npm run test:clube` e `npm run test:torneio` conferem os dois formatos (um nome por linha, "Leste (東): nome", quem fica de fora no fim, Sanma sem o Norte).
 - Nome no cadastro: `npm run test:jogadores` confere a inicial maiúscula, as ligações e o apelido sem mudança.
 - Sorteio do clube: `npm run test:clube` confere quem fica de fora (13, 14, 15 e 17, rodízio, semente, sortear de novo) e a mesa de Sanma (3, 7, 11, 15, e 13 e 14 sem Sanma). Com múltiplo de 4, sem Sanma e com ventos, nada pode mudar. O cronômetro do clube também está no `test:clube`. Ao mexer no `RelogioLcd`, confira o relógio do torneio (contagem regressiva, +5 e alarme) sem mudança.

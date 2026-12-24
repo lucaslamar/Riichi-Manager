@@ -1975,7 +1975,12 @@
         "names": "Names only",
         "namesHelp": "Each table with the names, no winds",
         "full": "Full",
-        "fullHelp": "The tables with status and results"
+        "fullHelp": "The tables with status and results",
+        "tableImage": "Table as image",
+        "tableImageHelp": "A PNG with rows and columns, in the app colors",
+        "tableText": "Table as text",
+        "tableTextHelp": "With lines, in monospace, can be copied",
+        "imageCta": "Tables drawn with {{app}}. Organize your club too."
       },
       "meeting": "Club meeting",
       "redraw": "Draw again",

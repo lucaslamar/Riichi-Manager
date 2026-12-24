@@ -1958,7 +1958,12 @@
         "names": "이름만",
         "namesHelp": "탁마다 이름만, 바람 없이",
         "full": "전체",
-        "fullHelp": "탁별 상태와 결과 포함"
+        "fullHelp": "탁별 상태와 결과 포함",
+        "tableImage": "표 이미지",
+        "tableImageHelp": "행과 열이 있는 PNG, 앱 색상",
+        "tableText": "표 텍스트",
+        "tableTextHelp": "선이 있는 고정폭 글자, 복사 가능",
+        "imageCta": "{{app}}(으)로 추첨한 탁입니다. 여러분의 클럽도 정리해 보세요."
       },
       "meeting": "클럽 모임",
       "redraw": "다시 추첨",

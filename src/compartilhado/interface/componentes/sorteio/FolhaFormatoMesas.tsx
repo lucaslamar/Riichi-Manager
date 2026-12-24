@@ -14,14 +14,17 @@ export default function FolhaFormatoMesas({
   aoEscolher,
   aoFechar,
   completo = false,
+  formatos = ['ventos', 'nomes'],
 }: {
   aoEscolher: (formato: FormatoTextoMesas) => void
   aoFechar: () => void
   /** Torneio sem ventos no app: o texto de sempre é "Completo" (status e resultados). */
   completo?: boolean
+  /** Os que a tela oferece. A tabela, em texto e em imagem, é só do Clube. */
+  formatos?: readonly FormatoTextoMesas[]
 }) {
   const { t } = useI18n()
-  const opcoes: { formato: FormatoTextoMesas; icone: string; rotulo: string; ajuda: string }[] = [
+  const todas: { formato: FormatoTextoMesas; icone: string; rotulo: string; ajuda: string }[] = [
     {
       formato: 'ventos',
       icone: 'fa-compass',
@@ -34,8 +37,23 @@ export default function FolhaFormatoMesas({
       rotulo: t('match.club.shareFormat.names'),
       ajuda: t('match.club.shareFormat.namesHelp'),
     },
+    {
+      formato: 'imagem',
+      icone: 'fa-image',
+      rotulo: t('match.club.shareFormat.tableImage'),
+      ajuda: t('match.club.shareFormat.tableImageHelp'),
+    },
+    {
+      formato: 'tabela',
+      icone: 'fa-table',
+      rotulo: t('match.club.shareFormat.tableText'),
+      ajuda: t('match.club.shareFormat.tableTextHelp'),
+    },
   ]
-  if (lerFormatoTextoMesas() === 'nomes') opcoes.reverse()
+  const ultimo = lerFormatoTextoMesas()
+  const opcoes = todas
+    .filter(({ formato }) => formatos.includes(formato))
+    .sort((uma, outra) => Number(outra.formato === ultimo) - Number(uma.formato === ultimo))
 
   return (
     <Modal
