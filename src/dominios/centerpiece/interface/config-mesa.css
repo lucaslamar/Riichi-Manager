@@ -536,27 +536,29 @@
   font: inherit;
 }
 
-/* Rótulo à esquerda e campo à direita (pao). */
-.fin-linha-campo {
+/* Pao: quem responde pelo yakuman, com os nomes à vista. */
+.pao-rotulo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-}
-
-.fin-linha-campo > span {
-  flex: 1;
-  min-width: 0;
+  gap: 4px;
+  min-height: 44px;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
-.fin-linha-campo > select {
-  max-width: 55%;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 2px solid var(--entrada-borda);
-  border-radius: 10px;
-  color: var(--texto-principal);
-  background: var(--fundo);
-  font: inherit;
+.pao-opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+/* Tsumo: Ninguém e três nomes, dois por linha. */
+.pao-opcoes--pares {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pao-opcoes > .ptd-segmento {
+  min-width: 0;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
 }
