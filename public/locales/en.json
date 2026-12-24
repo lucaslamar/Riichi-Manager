@@ -3219,7 +3219,7 @@
       "rebuild": "Rebuild tables",
       "rebuildHelp": "Table {{table}} fills up with players from Table {{other}}, which keeps the WO.",
       "rebuilt": "Tables rebuilt.",
-      "late": "Lateness (optional)",
+      "late": "Late (min)",
       "lateHelp": "Deducts {{rate}} per minute. Over {{max}} min is a WO.",
       "minutesShort": "{{minutes}} min",
       "lateBy": "{{minutes}} min late",
@@ -3230,7 +3230,9 @@
       "perMinute": "Per minute",
       "whyAbsent": "The −30 for an absence comes from EMA (15,000 points and 15,000 uma per missed session) and equals the 30P of WRC.",
       "whyPresent": "The +10 for each player present is a house rule. With 1 absent the table sums to zero. With more it does not, on purpose, so nobody wins big without playing.",
-      "whyLate": "Lateness follows WRC and EMA: −1 per minute up to 10 minutes. After that it is a WO."
+      "whyLate": "Lateness follows WRC and EMA: −1 per minute up to 10 minutes. After that it is a WO.",
+      "lateLess": "Remove one late minute",
+      "lateMore": "Add one late minute"
     }
   },
   "backup": {

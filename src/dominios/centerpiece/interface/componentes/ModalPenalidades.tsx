@@ -11,12 +11,20 @@ import {
 } from '../../logica/penalidades'
 import BotoesOpcao from './BotoesOpcao'
 
-/** W.O., chombo e penalidade do juiz de um jogador, aberto pela calculadora de pontos. */
+export interface AtrasoDoJogador {
+  minutos: number
+  /** Acima dele é W.O. */
+  limite: number
+  porMinuto: number
+}
+
+/** W.O., atraso, chombo e penalidade do juiz de um jogador, aberto pela calculadora de pontos. */
 export default function ModalPenalidades({
   titulo,
   inicial,
   saiu,
   valorChombo,
+  atraso,
   aoSalvar,
   aoFechar,
 }: {
@@ -26,12 +34,15 @@ export default function ModalPenalidades({
   saiu?: boolean
   /** null: a regra paga o chombo na mesa. */
   valorChombo: number | null
-  aoSalvar: (digitada: PenalidadeDigitada, saiu: boolean) => void
+  /** Ausente: fora do torneio não há atraso. */
+  atraso?: AtrasoDoJogador
+  aoSalvar: (digitada: PenalidadeDigitada, saiu: boolean, minutos: number) => void
   aoFechar: () => void
 }) {
   const { t, numero } = useI18n()
   const [digitada, setDigitada] = useState(inicial)
   const [comWo, setComWo] = useState(!!saiu)
+  const [minutos, setMinutos] = useState(atraso?.minutos ?? 0)
   const somarJuiz = (quanto: number) =>
     setDigitada({ ...digitada, juiz: somarAoJuiz(digitada.juiz, quanto, numero) })
 
@@ -46,7 +57,7 @@ export default function ModalPenalidades({
           <button type="button" className="btn-contorno" onClick={aoFechar}>
             {t('actions.cancel')}
           </button>
-          <button type="button" className="btn-primario" onClick={() => aoSalvar(digitada, comWo)}>
+          <button type="button" className="btn-primario" onClick={() => aoSalvar(digitada, comWo, minutos)}>
             {t('players.save')}
           </button>
         </div>
@@ -66,6 +77,18 @@ export default function ModalPenalidades({
               ]}
             />
           </div>
+        )}
+        {atraso && (
+          <ControleNumericoHanFu
+            rotulo={t('tournament.wo.late')}
+            valor={minutos}
+            minimo={0}
+            maximo={atraso.limite}
+            ariaMenos={t('tournament.wo.lateLess')}
+            ariaMais={t('tournament.wo.lateMore')}
+            aoMudar={setMinutos}
+            descricao={t('tournament.wo.lateHelp', { rate: numero(atraso.porMinuto), max: atraso.limite })}
+          />
         )}
         {valorChombo === null ? (
           <p className="cfg-ajuda">{t('match.penalties.chomboPaid')}</p>

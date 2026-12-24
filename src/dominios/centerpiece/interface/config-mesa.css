@@ -311,15 +311,6 @@
   list-style: none;
 }
 
-/* Registro no torneio: atraso opcional. */
-.fin-atraso > summary {
-  min-height: 44px;
-  padding-block: 12px;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
 /* Salvar para continuar. */
 .fin-andamento {
   display: grid;
@@ -545,20 +536,21 @@
   font: inherit;
 }
 
-.fin-atraso-linha {
+/* Rótulo à esquerda e campo à direita (pao). */
+.fin-linha-campo {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
 }
 
-.fin-atraso-linha > span {
+.fin-linha-campo > span {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.fin-atraso-linha > select {
+.fin-linha-campo > select {
   max-width: 55%;
   min-height: 44px;
   padding: 0 8px;

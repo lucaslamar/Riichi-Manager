@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.30.5 - 2026-12-24
+
+### Alterado
+
+- **Atraso no torneio** agora fica em WO e multas, de cada jogador, com − e + como o chombo. A parte que expandia embaixo dos assentos saiu, e o card do jogador mostra os minutos de atraso.
+
 ## 8.30.4 - 2026-12-24
 
 ### Alterado

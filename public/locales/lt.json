@@ -3307,7 +3307,7 @@
       "rebuild": "Perdėlioti stalus",
       "rebuildHelp": "Stalas {{table}} papildomas žaidėjais iš stalo {{other}}, kuriam lieka WO.",
       "rebuilt": "Stalai perdėlioti.",
-      "late": "Vėlavimas (nebūtina)",
+      "late": "Vėlavimas (min.)",
       "lateHelp": "Minus {{rate}} už minutę. Daugiau nei {{max}} min yra WO.",
       "minutesShort": "{{minutes}} min",
       "lateBy": "Vėlavo {{minutes}} min",
@@ -3318,7 +3318,9 @@
       "perMinute": "Už minutę",
       "whyAbsent": "−30 už nebuvimą ateina iš EMA (15 000 taškų ir 15 000 uma už sesiją) ir atitinka WRC 30P.",
       "whyPresent": "+10 atvykusiems yra namų taisyklė. Trūkstant 1 suma lygi nuliui. Trūkstant daugiau tyčia ne, kad niekas daug nelaimėtų nežaidęs.",
-      "whyLate": "Vėlavimas pagal WRC ir EMA: −1 už minutę iki 10 minučių. Vėliau WO."
+      "whyLate": "Vėlavimas pagal WRC ir EMA: −1 už minutę iki 10 minučių. Vėliau WO.",
+      "lateLess": "Atimti vėlavimo minutę",
+      "lateMore": "Pridėti vėlavimo minutę"
     }
   },
   "backup": {

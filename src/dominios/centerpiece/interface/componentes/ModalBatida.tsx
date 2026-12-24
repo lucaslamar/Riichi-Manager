@@ -49,7 +49,7 @@ function CamposPao({
   const rotulo = t('match.win.pao.label')
   return (
     <>
-      <div className="fin-atraso-linha">
+      <div className="fin-linha-campo">
         <span>
           {rotulo}
           <AjudaCampo rotulo={rotulo}>
@@ -76,7 +76,7 @@ function CamposPao({
         </select>
       </div>
       {pao && yakuman > 1 && (
-        <label className="fin-atraso-linha">
+        <label className="fin-linha-campo">
           <span>{t('match.win.pao.count')}</span>
           <select
             value={pao.yakuman}

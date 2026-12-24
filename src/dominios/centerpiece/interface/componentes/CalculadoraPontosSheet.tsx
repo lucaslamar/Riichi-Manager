@@ -23,7 +23,7 @@ import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
 import type { PenalidadeDigitada } from '../../logica/penalidades'
 import { PROPS_TECLADO_COM_SINAL } from './CampoUma'
-import ModalPenalidades from './ModalPenalidades'
+import ModalPenalidades, { type AtrasoDoJogador } from './ModalPenalidades'
 import './calculadora-pontos.css'
 
 /** Já viu a dica de deslizar para a Han e Fu: ela só aparece na primeira vez. */
@@ -88,13 +88,15 @@ export default function CalculadoraPontosSheet({
    * para gravar antes.
    */
   aoCalcularMao?: (pontos: number | null | undefined) => void
-  /** Chombo e penalidade do juiz dele. Grava no Salvar do modal. Ausente: sem o botão (MCR). */
+  /** Chombo, penalidade do juiz e, no torneio, atraso dele. Grava no Salvar do modal. Ausente: sem o botão (MCR). */
   penalidade?: {
     digitada: PenalidadeDigitada
     valorChombo: number | null
     /** O que já sai do resultado dele. */
     multa: number
-    aoSalvar: (digitada: PenalidadeDigitada) => void
+    /** Só no torneio com regra de atraso. */
+    atraso?: AtrasoDoJogador
+    aoSalvar: (digitada: PenalidadeDigitada, minutos: number) => void
   }
   /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
   aoMostrarCalculadora?: (aberta: boolean) => void
@@ -259,9 +261,12 @@ export default function CalculadoraPontosSheet({
 
   // Um botão só para o que marca a pessoa: W.O. e multas.
   const tituloMultas = t(saiuInicial === undefined ? 'match.penalties.title' : 'match.penalties.withWo')
+  const desconto = penalidade
+    ? penalidade.multa + (penalidade.atraso ? penalidade.atraso.minutos * penalidade.atraso.porMinuto : 0)
+    : 0
   const marcas = [
     saiu && t('match.leftGame.tag'),
-    penalidade && penalidade.multa > 0 && `−${numero(penalidade.multa)}`,
+    desconto > 0 && `−${numero(desconto)}`,
   ]
     .filter(Boolean)
     .join(' · ')
@@ -485,8 +490,9 @@ export default function CalculadoraPontosSheet({
           inicial={penalidade.digitada}
           saiu={saiuInicial === undefined ? undefined : saiu}
           valorChombo={penalidade.valorChombo}
-          aoSalvar={(digitada, comWo) => {
-            penalidade.aoSalvar(digitada)
+          atraso={penalidade.atraso}
+          aoSalvar={(digitada, comWo, minutos) => {
+            penalidade.aoSalvar(digitada, minutos)
             setSaiu(comWo)
             setPenalizando(false)
           }}

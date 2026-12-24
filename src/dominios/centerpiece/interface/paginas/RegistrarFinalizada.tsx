@@ -45,7 +45,6 @@ import {
 } from '../../persistencia/repositorioRegrasRegistro'
 import { completarQuarto, lerPontos } from '../../logica/entradaPontos'
 import CalculadoraPontosSheet from '../componentes/CalculadoraPontosSheet'
-import AtrasoRegistro from '../componentes/AtrasoRegistro'
 import {
   digitarPenalidades,
   PENALIDADE_VAZIA,
@@ -307,6 +306,8 @@ export default function RegistrarFinalizada({
   /** Quanto sai do resultado de quem está no lugar. */
   const multaDe = (lugar: number) =>
     listaPenalidades.reduce((soma, { cadeira, valor }) => soma + (cadeira === lugar ? valor : 0), 0)
+  /** Minutos de atraso de quem está no lugar (torneio). */
+  const atrasoDe = (lugar: number) => (torneio?.atraso && atrasos[assentos[lugar] ?? '']) || 0
   const [escolhendo, setEscolhendo] = useState<number | null>(null)
   /** Torneio: jogador com a calculadora de pontos aberta. */
   const [calculando, setCalculando] = useState<Cadeira | null>(null)
@@ -591,7 +592,13 @@ export default function RegistrarFinalizada({
               : String(lugar + 1)
             const nomeFalado = nomes.apoio ?? nomes.principal
             const multa = multaDe(lugar)
-            const textoMulta = multa > 0 ? t('match.result.penalty', { points: numero(multa) }) : null
+            const minutos = atrasoDe(lugar)
+            const textoMulta = [
+              multa > 0 && t('match.result.penalty', { points: numero(multa) }),
+              minutos > 0 && t('tournament.wo.lateBy', { minutes: minutos }),
+            ]
+              .filter(Boolean)
+              .join(' · ')
             return (
               <CardAssento
                 key={lugar}
@@ -636,16 +643,6 @@ export default function RegistrarFinalizada({
           })}
         </div>
       </>
-
-      {torneio?.atraso && (
-        <AtrasoRegistro
-          jogadores={assentos.flatMap((id) => (id ? [{ id, nome: nomeDe(id) ?? '—' }] : []))}
-          minutos={atrasos}
-          limite={torneio.atraso.limite}
-          porMinuto={torneio.atraso.porMinuto}
-          aoMudar={(id, minutos) => setAtrasos({ ...atrasos, [id]: minutos })}
-        />
-      )}
 
       {/* Só mostra o preset, rente à barra. Quem muda é o ícone de configs dela. */}
       {chines ? (
@@ -856,9 +853,16 @@ export default function RegistrarFinalizada({
                   digitada: penalidades[assentos[calculando] ?? ''] ?? PENALIDADE_VAZIA,
                   valorChombo,
                   multa: multaDe(calculando),
-                  aoSalvar: (digitada) => {
+                  atraso: torneio?.atraso && {
+                    minutos: atrasoDe(calculando),
+                    limite: torneio.atraso.limite,
+                    porMinuto: torneio.atraso.porMinuto,
+                  },
+                  aoSalvar: (digitada, minutos) => {
                     const id = assentos[calculando]
-                    if (id) setPenalidades({ ...penalidades, [id]: digitada })
+                    if (!id) return
+                    setPenalidades({ ...penalidades, [id]: digitada })
+                    if (torneio?.atraso) setAtrasos({ ...atrasos, [id]: minutos })
                   },
                 }
           }

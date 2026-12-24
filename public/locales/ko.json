@@ -3181,7 +3181,7 @@
       "rebuild": "테이블 재편성",
       "rebuildHelp": "테이블 {{other}}의 출석자로 테이블 {{table}}을 채우고 테이블 {{other}}은 부전이 됩니다.",
       "rebuilt": "테이블을 재편성했습니다.",
-      "late": "지각 (선택)",
+      "late": "지각 (분)",
       "lateHelp": "1분마다 {{rate}} 감점. {{max}}분 초과는 부전.",
       "minutesShort": "{{minutes}}분",
       "lateBy": "{{minutes}}분 지각",
@@ -3192,7 +3192,9 @@
       "perMinute": "1분마다",
       "whyAbsent": "결석 −30은 EMA(1회당 15,000점과 우마 15,000)에서 왔으며 WRC의 30P와 같습니다.",
       "whyPresent": "출석자 +10은 하우스 룰입니다. 결석 1명이면 합계 0이고, 더 많으면 일부러 0이 되지 않게 했습니다.",
-      "whyLate": "지각은 WRC와 EMA 기준으로 10분까지 1분당 −1이며, 이후는 부전입니다."
+      "whyLate": "지각은 WRC와 EMA 기준으로 10분까지 1분당 −1이며, 이후는 부전입니다.",
+      "lateLess": "지각 1분 줄이기",
+      "lateMore": "지각 1분 늘리기"
     }
   },
   "backup": {
