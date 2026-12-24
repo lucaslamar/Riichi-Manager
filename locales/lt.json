@@ -1985,18 +1985,6 @@
         "many": "Pirmam stalui trūksta {{count}} žaidėjo",
         "other": "Pirmam stalui trūksta {{count}} žaidėjų"
       },
-      "missing": {
-        "one": "Stalui užpildyti trūksta {{count}} žaidėjo",
-        "few": "Stalui užpildyti trūksta {{count}} žaidėjų",
-        "many": "Stalui užpildyti trūksta {{count}} žaidėjo",
-        "other": "Stalui užpildyti trūksta {{count}} žaidėjų"
-      },
-      "leftover": {
-        "one": "arba lieka {{count}}",
-        "few": "arba lieka {{count}}",
-        "many": "arba lieka {{count}}",
-        "other": "arba lieka {{count}}"
-      },
       "clear": "Išvalyti sąrašą",
       "clearTitle": "Išvalyti sąrašą?",
       "clearHelp": "Vardai ir paskutiniai burtai dings iš šio ekrano. Jau užregistruotos partijos liks istorijoje.",
@@ -2014,6 +2002,20 @@
       "copied": "Nukopijuota į iškarpinę",
       "shareFailed": "Nepavyko pasidalyti.",
       "share": "Dalintis",
+      "shareFormat": {
+        "title": "Kaip dalintis",
+        "winds": "Su vėjais",
+        "windsHelp": "Kiekvienas stalas su kiekvienos vietos vėju",
+        "names": "Tik vardai",
+        "namesHelp": "Kiekvienas stalas su vardais, be vėjų",
+        "full": "Visas",
+        "fullHelp": "Stalai su būsena ir rezultatais",
+        "tableImage": "Lentelė paveikslėlyje",
+        "tableImageHelp": "PNG su eilutėmis ir stulpeliais, programėlės spalvomis",
+        "tableText": "Lentelė tekstu",
+        "tableTextHelp": "Su linijomis, lygiapločiu šriftu, galima kopijuoti",
+        "imageCta": "Stalai ištraukti su {{app}}. Organizuok ir savo klubą."
+      },
       "meeting": "Klubo susitikimas",
       "redraw": "Burti iš naujo",
       "redrawTitle": "Burti iš naujo?",
@@ -2025,7 +2027,47 @@
       "abortMeeting": "Nutraukti susitikimą",
       "abortMeetingTitle": "Nutraukti susitikimą?",
       "abortMeetingHelp": "Burtai atšaukiami, o sąrašą galėsite redaguoti ir burti iš naujo. Jau užregistruotos partijos lieka istorijoje.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "Burtų taisyklės",
+      "drawWinds": "Burti vėjus",
+      "drawWindsHelp": "Išjungus vėjus nusprendžia stalas, o staluose matyti tik vardai",
+      "sanmaLeftover": "Sanma stalas, kai lieka 3",
+      "sanmaLeftoverHelp": "Kai žmonių 7, 11, 15…, 3 žaidžia Sanma. Kai lieka 1 ar 2, jie praleidžia",
+      "readySanma": "{{players}} žaid. · {{tables}} stal. + 1 Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "Sanma rezultatų registruoti dar negalima",
+      "sitOutTitle": {
+        "one": "Praleidžia",
+        "few": "Praleidžia",
+        "many": "Praleidžia",
+        "other": "Praleidžia"
+      },
+      "sitOutHelp": {
+        "one": "Žais kitame rate",
+        "few": "Žais kitame rate",
+        "many": "Žais kitame rate",
+        "other": "Žais kitame rate"
+      },
+      "clockElapsed": {
+        "one": "Ratas vyksta {{count}} min.",
+        "few": "Ratas vyksta {{count}} min.",
+        "many": "Ratas vyksta {{count}} min.",
+        "other": "Ratas vyksta {{count}} min."
+      },
+      "stopwatch": "Rato chronometras",
+      "stopwatchHelp": "Ištrauktų stalų ekrane rodo, kiek laiko jau trunka ratas",
+      "sitOutMore": {
+        "one": "Rodyti dar {{count}}",
+        "few": "Rodyti dar {{count}}",
+        "many": "Rodyti dar {{count}}",
+        "other": "Rodyti dar {{count}}"
+      },
+      "addLate": "Pridėti atvykusį",
+      "formTable": "Sudaryti stalą dabar",
+      "tableFormed": "Stalas {{number}} sudarytas",
+      "addGuest": "Pridėti {{name}} kaip svečią",
+      "sitOutLess": "Rodyti mažiau",
+      "searchOrGuest": "Ieškoti arba pridėti svečią"
     },
     "cards": {
       "honba": {

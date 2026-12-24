@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "最初の卓まであと{{count}}人"
       },
-      "missing": {
-        "other": "卓を組むにはあと{{count}}人"
-      },
-      "leftover": {
-        "other": "または{{count}}人余り"
-      },
       "clear": "リストを消去",
       "clearTitle": "リストを消去しますか？",
       "clearHelp": "名前と前回の抽選がこの画面から消えます。記録済みの対局は履歴に残ります。",
@@ -1957,6 +1951,20 @@
       "copied": "クリップボードにコピーしました",
       "shareFailed": "共有できませんでした。",
       "share": "共有",
+      "shareFormat": {
+        "title": "共有の形式",
+        "winds": "風あり",
+        "windsHelp": "各卓の席ごとの風つき",
+        "names": "名前のみ",
+        "namesHelp": "各卓の名前だけ、風なし",
+        "full": "すべて",
+        "fullHelp": "各卓の状況と結果つき",
+        "tableImage": "表（画像）",
+        "tableImageHelp": "行と列のあるPNG、アプリの配色",
+        "tableText": "表（テキスト）",
+        "tableTextHelp": "罫線つきの等幅文字、コピーできます",
+        "imageCta": "{{app}}で抽選した卓です。あなたのクラブもどうぞ。"
+      },
       "meeting": "クラブ例会",
       "redraw": "もう一度抽選",
       "redrawTitle": "もう一度抽選しますか？",
@@ -1968,7 +1976,35 @@
       "abortMeeting": "集まりを中止",
       "abortMeetingTitle": "集まりを中止しますか？",
       "abortMeetingHelp": "抽選は取り消され、リストを編集して再抽選できます。記録済みの対局は履歴に残ります。",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "抽選のルール",
+      "drawWinds": "風も抽選する",
+      "drawWindsHelp": "オフにすると風は卓で決め、卓は名前だけで表示します",
+      "sanmaLeftover": "3人余ったら三麻卓",
+      "sanmaLeftoverHelp": "7、11、15…人なら3人が三麻。1人か2人余ったら休みです",
+      "readySanma": "{{players}}人 · {{tables}}卓 + 三麻1卓",
+      "sanmaTable": "{{table}}（三麻）",
+      "sanmaNoRegister": "三麻の結果登録はまだありません",
+      "sitOutTitle": {
+        "other": "休み"
+      },
+      "sitOutHelp": {
+        "other": "次のラウンドで打ちます"
+      },
+      "clockElapsed": {
+        "other": "ラウンド開始から{{count}}分"
+      },
+      "stopwatch": "ラウンドのストップウォッチ",
+      "stopwatchHelp": "抽選した卓の画面に、ラウンドの経過時間を表示します",
+      "sitOutMore": {
+        "other": "ほか{{count}}人を表示"
+      },
+      "addLate": "到着した人を追加",
+      "formTable": "今すぐ卓を作る",
+      "tableFormed": "卓{{number}}を作りました",
+      "addGuest": "{{name}}をゲストとして追加",
+      "sitOutLess": "閉じる",
+      "searchOrGuest": "検索またはゲストを追加"
     },
     "cards": {
       "honba": {

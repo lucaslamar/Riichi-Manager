@@ -1953,14 +1953,6 @@
         "one": "{{count}} more player needed for the first table",
         "other": "{{count}} more players needed for the first table"
       },
-      "missing": {
-        "one": "{{count}} more player needed to close the table",
-        "other": "{{count}} more players needed to close the table"
-      },
-      "leftover": {
-        "one": "or {{count}} left over",
-        "other": "or {{count}} left over"
-      },
       "clear": "Clear list",
       "clearTitle": "Clear the list?",
       "clearHelp": "The names and the last draw leave this screen. Games already recorded stay in the history.",
@@ -1976,6 +1968,20 @@
       "copied": "Copied to clipboard",
       "shareFailed": "Could not share.",
       "share": "Share",
+      "shareFormat": {
+        "title": "How to share",
+        "winds": "With winds",
+        "windsHelp": "Each table with the wind of each seat",
+        "names": "Names only",
+        "namesHelp": "Each table with the names, no winds",
+        "full": "Full",
+        "fullHelp": "The tables with status and results",
+        "tableImage": "Table as image",
+        "tableImageHelp": "A PNG with rows and columns, in the app colors",
+        "tableText": "Table as text",
+        "tableTextHelp": "With lines, in monospace, can be copied",
+        "imageCta": "Tables drawn with {{app}}. Organize your club too."
+      },
       "meeting": "Club meeting",
       "redraw": "Draw again",
       "redrawTitle": "Draw again?",
@@ -1987,7 +1993,39 @@
       "abortMeeting": "Abort meeting",
       "abortMeetingTitle": "Abort the meeting?",
       "abortMeetingHelp": "The draw is undone and the list comes back for you to edit and draw again. Games already recorded stay in the history.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "Draw rules",
+      "drawWinds": "Draw the winds",
+      "drawWindsHelp": "Off, each table picks its winds and the tables show only the names",
+      "sanmaLeftover": "Sanma table when 3 are left over",
+      "sanmaLeftoverHelp": "With 7, 11, 15… people, 3 play Sanma. With 1 or 2 left over, they sit out",
+      "readySanma": "{{players}} players · {{tables}} tables + 1 Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "Sanma results can’t be recorded yet",
+      "sitOutTitle": {
+        "one": "Sits out",
+        "other": "Sit out"
+      },
+      "sitOutHelp": {
+        "one": "Plays in the next round",
+        "other": "They play in the next round"
+      },
+      "clockElapsed": {
+        "one": "{{count}} minute into the round",
+        "other": "{{count}} minutes into the round"
+      },
+      "stopwatch": "Round stopwatch",
+      "stopwatchHelp": "Shows on the drawn tables how long the round has lasted",
+      "sitOutMore": {
+        "one": "Show {{count}} more",
+        "other": "Show {{count}} more"
+      },
+      "addLate": "Add someone who arrived",
+      "formTable": "Form a table now",
+      "tableFormed": "Table {{number}} formed",
+      "addGuest": "Add {{name}} as a guest",
+      "sitOutLess": "Show less",
+      "searchOrGuest": "Search or add a guest"
     },
     "cards": {
       "honba": {
