@@ -331,7 +331,7 @@ assert.ok(!podeEncerrar({ status: 'finalizado' }))
 assert.ok(!podeEncerrar({ status: 'em_andamento', transferidoEm: '2026-11-21' }))
 
 {
-  // Compartilhar só os nomes: uma mesa por linha, sem ventos e sem a cadeira vazia do Sanma.
+  // Compartilhar só os nomes: um por linha, sem ventos e sem a cadeira vazia do Sanma.
   const rotulos = {
     titulo: 'Rodada 1',
     mesa: (numero: number) => `Mesa ${numero}`,
@@ -349,12 +349,11 @@ assert.ok(!podeEncerrar({ status: 'em_andamento', transferidoEm: '2026-11-21' })
   }
   assert.equal(
     textoDaRodada(rodada, rotulos),
-    'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D\nMesa 2: Jogador É, Silva, F, Jogador G',
+    'Rodada 1\n\n*Mesa 1*\nJogador A\nJogador B\nJogador C\nJogador D\n\n*Mesa 2*\nJogador É\nSilva, F\nJogador G',
   )
-  assert.equal(textoDaRodada({ ...rodada, mesas: rodada.mesas.slice(0, 1) }, rotulos), 'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D')
   const comVentos = textoDaRodada(rodada, { ...rotulos, ventos: true })
-  assert.ok(comVentos.startsWith('Rodada 1\n\n*Mesa 1*\n東 leste: Jogador A'), 'com ventos continua igual')
-  assert.ok(!comVentos.includes('北 norte: \n') && comVentos.endsWith('西 oeste: Jogador G'), 'Sanma sem o Norte')
+  assert.ok(comVentos.startsWith('Rodada 1\n\n*Mesa 1*\nleste (東): Jogador A'), 'vento (kanji): nome')
+  assert.ok(!comVentos.includes('norte (北): \n') && comVentos.endsWith('oeste (西): Jogador G'), 'Sanma sem o Norte')
 }
 
 console.log('Torneio: modelo, histórico, migração, lista e configurações ok.')

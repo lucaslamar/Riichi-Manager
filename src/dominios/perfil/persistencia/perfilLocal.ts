@@ -1,3 +1,4 @@
+import { nomeProprio } from '@/dominios/jogadores/logica/nomeProprio'
 import {
   criarPerfil,
   definirAvatar,
@@ -63,7 +64,7 @@ export function garantirPerfil() {
 /** Troca o nome (vazio = nome padrão) e marca a pergunta como respondida. */
 export function definirNome(nome: string) {
   const atual = lerPerfil() ?? criarPerfil('', new Date())
-  salvarPerfil({ ...atual, nome: limparNome(nome), nomePerguntado: true })
+  salvarPerfil({ ...atual, nome: nomeProprio(limparNome(nome)), nomePerguntado: true })
 }
 
 /** Pular a pergunta do primeiro acesso: ela não volta, e o nome fica como está. */

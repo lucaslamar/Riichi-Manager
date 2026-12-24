@@ -7,7 +7,6 @@ import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
 import FolhaFormatoMesas from '@/compartilhado/interface/componentes/sorteio/FolhaFormatoMesas'
 import type { FormatoTextoMesas } from '@/compartilhado/interface/componentes/sorteio/formatoTextoMesas'
-import { textoCompactoDasMesas } from '@/compartilhado/sorteio/textoMesas'
 import { ehMesaSanma, RELOGIO_ZERADO, situacaoDoDia, type MesaDoSorteio } from '../../logica/encontroClube'
 import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
 import RelogioLcd from '@/dominios/torneio/interface/componentes/RelogioLcd'
@@ -82,7 +81,7 @@ export default function PaginaMesasSorteadas({
     const entrada = entradaPorChave.get(chave)
     return entrada ? [entrada] : []
   })
-  const nomesDeFora = deFora.map((entrada) => entrada.nome).join(', ')
+  const nomesDeFora = deFora.map((entrada) => entrada.nome)
   /** O Sanma ainda não tem registro: a mesa dele não conta para "encontro concluído". */
   const mesasComRegistro = sorteio.mesas.filter((mesa) => !ehMesaSanma(mesa))
 
@@ -99,23 +98,12 @@ export default function PaginaMesasSorteadas({
   const compartilhar = async (formato: FormatoTextoMesas) => {
     setEscolhendoFormato(false)
     const rotulos = new Map(sorteio.mesas.map((sorteada) => [sorteada.numero, rotuloDaMesa(sorteada)]))
-    const mesas =
-      formato === 'nomes'
-        ? textoCompactoDasMesas(
-            sorteio.mesas.map((sorteada) => ({
-              rotulo: rotulos.get(sorteada.numero)!,
-              nomes: sorteada.assentos.map(({ jogador }) => jogador.nome),
-            })),
-          )
-        : textoDasMesas(sorteio.mesas, {
-            titulo: t('match.club.shareTitle', { date: data }),
-            mesa: (numero) => rotulos.get(numero)!,
-            vento: (vento) => t(CHAVE_VENTO[vento]),
-          })
-    const linhaDeFora = deFora.length
-      ? t('match.club.sitOutLine', { count: deFora.length, names: nomesDeFora })
-      : ''
-    const texto = linhaDeFora ? `${mesas}${formato === 'nomes' ? '\n' : '\n\n'}${linhaDeFora}` : mesas
+    const texto = textoDasMesas(sorteio.mesas, {
+      titulo: t('match.club.shareTitle', { date: data }),
+      mesa: (numero) => rotulos.get(numero)!,
+      vento: formato === 'ventos' ? (vento) => t(CHAVE_VENTO[vento]) : undefined,
+      foraDaRodada: { rotulo: t('match.club.sitOutTitle', { count: deFora.length }), linhas: nomesDeFora },
+    })
     const resultado = await compartilharTexto(texto, t('match.club.resultTitle'))
     if (resultado === 'copiado') mostrar(t('match.club.copied'))
     if (resultado === 'falhou') mostrar(t('match.club.shareFailed'))
@@ -199,7 +187,7 @@ export default function PaginaMesasSorteadas({
       )}
 
       {/* Quem fica de fora vem antes das mesas: é a primeira coisa que o grupo pergunta. */}
-      {deFora.length > 0 && <PainelFicamDeFora nomes={deFora.map((entrada) => entrada.nome)} />}
+      {deFora.length > 0 && <PainelFicamDeFora nomes={nomesDeFora} />}
 
       {dia.estatistica && (
         <QualidadeSorteio

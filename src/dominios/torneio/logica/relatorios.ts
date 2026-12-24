@@ -3,6 +3,7 @@
  * rodada com as mesas e os resultados, e a classificação. Sem tela.
  */
 import { LARGURA_ESQUERDA, type BlocoRelatorio, type LinhaRelatorio, type Relatorio, type TomLinha } from '@/compartilhado/relatorio/relatorio'
+import { linhaComVento } from '@/compartilhado/sorteio/textoMesas'
 import { KANJI_VENTO, ORDEM_VENTOS, type Partida, type Vento } from '@/dominios/centerpiece/logica/partida'
 import {
   candidatosAoPrimeiro,
@@ -104,7 +105,7 @@ export function relatorioDaRodada(
         if (jogadorId === '') return []
         const vento = ORDEM_VENTOS[cadeira]
         const nome = rotulos.nome(jogadorId)
-        return { esquerda: rotulos.ventos ? `${KANJI_VENTO[vento]} ${rotulos.vento(vento)}: ${nome}` : nome }
+        return { esquerda: rotulos.ventos ? linhaComVento(rotulos.vento(vento), KANJI_VENTO[vento], nome) : nome }
       }),
     }
   })

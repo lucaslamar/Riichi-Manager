@@ -32,7 +32,7 @@ export default function FolhaCompartilhar({
   aoAvisar: (mensagem: string) => void
   aoFechar: () => void
   extras?: readonly OpcaoCompartilhar[]
-  /** Nas Mesas: o Texto pergunta antes se vai o de sempre ou só os nomes, uma mesa por linha. */
+  /** Nas Mesas: o Texto pergunta antes se vai o de sempre ou só os nomes. */
   mesasSoNomes?: { texto: () => string; titulo: string; completo: boolean }
 }) {
   const { t } = useI18n()

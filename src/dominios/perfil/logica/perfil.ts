@@ -1,4 +1,5 @@
 import { limparContas, type ContasOnline } from '@/dominios/jogadores/logica/contasOnline'
+import { nomeProprio } from '@/dominios/jogadores/logica/nomeProprio'
 import { LIMITE_MAOS_SALVAS, lerMaoSalva, type MaoSalva } from './maosSalvas'
 
 /**
@@ -80,7 +81,7 @@ export interface IdentidadePerfil {
 
 /** Troca nome, apelido, clube e contas. Campo vazio sai do perfil. */
 export function definirIdentidade(perfil: PerfilJogador, dados: IdentidadePerfil): PerfilJogador {
-  const novo: PerfilJogador = { ...perfil, nome: limparNome(dados.nome), nomePerguntado: true }
+  const novo: PerfilJogador = { ...perfil, nome: nomeProprio(limparNome(dados.nome)), nomePerguntado: true }
   delete novo.apelido
   delete novo.clube
   delete novo.contas
@@ -125,7 +126,7 @@ export function desmarcarMaoMinha(perfil: PerfilJogador, id: string): PerfilJoga
 export function criarPerfil(nome: string, agora: Date): PerfilJogador {
   return {
     versao: 1,
-    nome: limparNome(nome),
+    nome: nomeProprio(limparNome(nome)),
     nomePerguntado: limparNome(nome) !== '',
     criadoEm: agora.toISOString(),
     xp: 0,

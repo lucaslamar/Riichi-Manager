@@ -1956,7 +1956,7 @@
         "winds": "带风位",
         "windsHelp": "每桌附上各座位的风位",
         "names": "只有名字",
-        "namesHelp": "每桌一行，不带风位",
+        "namesHelp": "每桌只列名字，不带风位",
         "full": "完整",
         "fullHelp": "各桌的状态和结果"
       },
@@ -1988,9 +1988,6 @@
       },
       "sitOutHelp": {
         "other": "下一轮上场"
-      },
-      "sitOutLine": {
-        "other": "轮空：{{names}}"
       },
       "clockElapsed": {
         "other": "本轮已进行 {{count}} 分钟"

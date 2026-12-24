@@ -1,15 +1,19 @@
-/** Texto compacto das mesas para o WhatsApp, usado pelo Clube e pelo Torneio. Sem tela. */
+/** Texto das mesas para o WhatsApp, usado pelo Clube e pelo Torneio. Sem tela. */
 
-export interface MesaEmTexto {
-  /** "Mesa 1" ou "Mesa final". */
+export interface GrupoEmTexto {
+  /** "Mesa 1", "Mesa final" ou "Ficam de fora". */
   rotulo: string
-  /** Na ordem das cadeiras do sorteio (Leste primeiro). Nome vazio (cadeira do Sanma) não entra. */
-  nomes: readonly string[]
+  /** Um por linha, já com o vento quando houver. Linha vazia (cadeira do Sanma) não entra. */
+  linhas: readonly string[]
 }
 
-/** Uma mesa por linha, sem os ventos: "Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D". */
-export function textoCompactoDasMesas(mesas: readonly MesaEmTexto[]): string {
-  return mesas
-    .map(({ rotulo, nomes }) => `${rotulo}: ${nomes.filter((nome) => nome !== '').join(', ')}`)
-    .join('\n')
+/** "Leste (東): Jogador A". No idioma em que o vento já é o kanji, só "東: Jogador A". */
+export function linhaComVento(vento: string, kanji: string, nome: string): string {
+  return `${vento === kanji ? kanji : `${vento} (${kanji})`}: ${nome}`
+}
+
+/** O título e um bloco por grupo: o rótulo e, embaixo, um nome por linha. */
+export function textoDosGrupos(titulo: string, grupos: readonly GrupoEmTexto[]): string {
+  const blocos = grupos.map(({ rotulo, linhas }) => [rotulo, ...linhas.filter((linha) => linha !== '')].join('\n'))
+  return [titulo, ...blocos].join('\n\n')
 }

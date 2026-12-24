@@ -1973,7 +1973,7 @@
         "winds": "Com ventos",
         "windsHelp": "Cada mesa com o vento de cada cadeira",
         "names": "Só os nomes",
-        "namesHelp": "Uma mesa por linha, sem os ventos",
+        "namesHelp": "Cada mesa com os nomes, sem os ventos",
         "full": "Completo",
         "fullHelp": "As mesas com o status e os resultados"
       },
@@ -2008,10 +2008,6 @@
       "sitOutHelp": {
         "one": "Joga na próxima rodada",
         "other": "Jogam na próxima rodada"
-      },
-      "sitOutLine": {
-        "one": "Fica de fora: {{names}}",
-        "other": "Ficam de fora: {{names}}"
       },
       "clockElapsed": {
         "one": "{{count}} minuto de rodada",

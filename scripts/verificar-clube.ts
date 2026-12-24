@@ -20,7 +20,7 @@ import {
   type SorteioClube,
 } from '../src/dominios/centerpiece/logica/encontroClube'
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
-import { textoCompactoDasMesas } from '../src/compartilhado/sorteio/textoMesas'
+import { linhaComVento, textoDosGrupos } from '../src/compartilhado/sorteio/textoMesas'
 import { planoDeMesas } from '../src/dominios/centerpiece/logica/ficaDeFora'
 import { iniciar, pausar, segundosCorridos } from '../src/dominios/torneio/logica/relogio'
 import {
@@ -224,27 +224,31 @@ teste('compartilhar: texto simples com kanji, vento e nome', () => {
   )
   assert.equal(
     texto,
-    'Riichi Manager · Mesas do clube · 05/11/2026\n\nMesa 1\n東 Leste: Ana\n南 Sul: Bruno\n西 Oeste: Carla\n北 Norte: Diego',
+    'Riichi Manager · Mesas do clube · 05/11/2026\n\nMesa 1\nLeste (東): Ana\nSul (南): Bruno\nOeste (西): Carla\nNorte (北): Diego',
   )
   assert.equal(KANJI_VENTO.leste, '東')
 })
 
-teste('compartilhar só os nomes: uma mesa por linha, na ordem das cadeiras', () => {
-  const duas = textoCompactoDasMesas([
-    { rotulo: 'Mesa 1', nomes: ['Jogador A', 'Jogador B', 'Jogador C', 'Jogador D'] },
-    { rotulo: 'Mesa 2', nomes: ['Jogador E', 'Jogador F', 'Jogador G', 'Jogador H'] },
-  ])
-  assert.equal(duas, 'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D\nMesa 2: Jogador E, Jogador F, Jogador G, Jogador H')
-  assert.equal(
-    textoCompactoDasMesas([{ rotulo: 'Mesa 1', nomes: ['Jogador A', 'Jogador B', 'Jogador C', 'Jogador D'] }]),
-    'Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D',
-  )
-  assert.equal(
-    textoCompactoDasMesas([{ rotulo: 'Mesa 1', nomes: ['Ána Paula', 'Silva, João', 'Zé', 'Çaio'] }]),
-    'Mesa 1: Ána Paula, Silva, João, Zé, Çaio',
-    'vírgula e acento ficam como foram escritos',
-  )
-  assert.equal(textoCompactoDasMesas([]), '')
+teste('compartilhar só os nomes: como o com ventos, um nome por linha, e quem fica de fora no fim', () => {
+  const mesas = [
+    {
+      numero: 1,
+      assentos: ORDEM_VENTOS.map((vento, indice) => ({ vento, jogador: { nome: `Jogador ${'ABCD'[indice]}` } })),
+    },
+  ]
+  const rotulos = { titulo: 'Mesas do clube', mesa: (numero: number) => `Mesa ${numero}` }
+  const nomes = 'Mesas do clube\n\nMesa 1\nJogador A\nJogador B\nJogador C\nJogador D'
+  assert.equal(textoDasMesas(mesas, rotulos), nomes)
+  assert.equal(textoDasMesas(mesas, { ...rotulos, foraDaRodada: { rotulo: 'Ficam de fora', linhas: [] } }), nomes)
+  const foraDaRodada = { rotulo: 'Ficam de fora', linhas: ['Jogador E', 'Jogador F'] }
+  assert.equal(textoDasMesas(mesas, { ...rotulos, foraDaRodada }), `${nomes}\n\nFicam de fora\nJogador E\nJogador F`)
+  const comVentos = textoDasMesas(mesas, { ...rotulos, vento: (vento) => vento, foraDaRodada })
+  assert.ok(comVentos.endsWith('norte (北): Jogador D\n\nFicam de fora\nJogador E\nJogador F'))
+})
+
+teste('texto das mesas: cadeira vazia não entra e o vento que já é kanji não repete', () => {
+  assert.equal(textoDosGrupos('T', [{ rotulo: 'Mesa 1', linhas: ['Ána', '', 'Silva, João'] }]), 'T\n\nMesa 1\nÁna\nSilva, João')
+  assert.equal(linhaComVento('東', '東', 'Ana'), '東: Ana')
 })
 
 teste('convidado: reconhecido pelo prefixo do id', () => {

@@ -745,7 +745,7 @@ export default function PaginaMesasTorneio({
             completo: !comVentos,
             texto: () =>
               textoDaRodada(rodada, {
-                titulo: torneio.nome,
+                titulo: `*${torneio.nome}*\n_${titulo}_`,
                 mesa: (numeroMesa) =>
                   ehMesaFinal(torneio, rodada)
                     ? t('tournament.tables.finalTable')

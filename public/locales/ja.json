@@ -1956,7 +1956,7 @@
         "winds": "風あり",
         "windsHelp": "各卓の席ごとの風つき",
         "names": "名前のみ",
-        "namesHelp": "1卓を1行で、風なし",
+        "namesHelp": "各卓の名前だけ、風なし",
         "full": "すべて",
         "fullHelp": "各卓の状況と結果つき"
       },
@@ -1988,9 +1988,6 @@
       },
       "sitOutHelp": {
         "other": "次のラウンドで打ちます"
-      },
-      "sitOutLine": {
-        "other": "休み：{{names}}"
       },
       "clockElapsed": {
         "other": "ラウンド開始から{{count}}分"

@@ -1956,7 +1956,7 @@
         "winds": "바람 포함",
         "windsHelp": "탁마다 자리별 바람 포함",
         "names": "이름만",
-        "namesHelp": "한 줄에 한 탁, 바람 없이",
+        "namesHelp": "탁마다 이름만, 바람 없이",
         "full": "전체",
         "fullHelp": "탁별 상태와 결과 포함"
       },
@@ -1988,9 +1988,6 @@
       },
       "sitOutHelp": {
         "other": "다음 라운드에 참여합니다"
-      },
-      "sitOutLine": {
-        "other": "휴식: {{names}}"
       },
       "clockElapsed": {
         "other": "라운드 {{count}}분 경과"

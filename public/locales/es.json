@@ -1980,7 +1980,7 @@
         "winds": "Con vientos",
         "windsHelp": "Cada mesa con el viento de cada asiento",
         "names": "Solo los nombres",
-        "namesHelp": "Una mesa por línea, sin vientos",
+        "namesHelp": "Cada mesa con los nombres, sin vientos",
         "full": "Completo",
         "fullHelp": "Las mesas con el estado y los resultados"
       },
@@ -2015,10 +2015,6 @@
       "sitOutHelp": {
         "one": "Juega en la próxima ronda",
         "other": "Juegan en la próxima ronda"
-      },
-      "sitOutLine": {
-        "one": "Se queda fuera: {{names}}",
-        "other": "Se quedan fuera: {{names}}"
       },
       "clockElapsed": {
         "one": "{{count}} minuto de ronda",

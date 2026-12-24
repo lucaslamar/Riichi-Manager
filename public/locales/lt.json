@@ -2007,7 +2007,7 @@
         "winds": "Su vėjais",
         "windsHelp": "Kiekvienas stalas su kiekvienos vietos vėju",
         "names": "Tik vardai",
-        "namesHelp": "Vienas stalas eilutėje, be vėjų",
+        "namesHelp": "Kiekvienas stalas su vardais, be vėjų",
         "full": "Visas",
         "fullHelp": "Stalai su būsena ir rezultatais"
       },
@@ -2048,12 +2048,6 @@
         "few": "Žais kitame rate",
         "many": "Žais kitame rate",
         "other": "Žais kitame rate"
-      },
-      "sitOutLine": {
-        "one": "Praleidžia: {{names}}",
-        "few": "Praleidžia: {{names}}",
-        "many": "Praleidžia: {{names}}",
-        "other": "Praleidžia: {{names}}"
       },
       "clockElapsed": {
         "one": "Ratas vyksta {{count}} min.",

@@ -1973,7 +1973,7 @@
         "winds": "With winds",
         "windsHelp": "Each table with the wind of each seat",
         "names": "Names only",
-        "namesHelp": "One table per line, no winds",
+        "namesHelp": "Each table with the names, no winds",
         "full": "Full",
         "fullHelp": "The tables with status and results"
       },
@@ -2008,10 +2008,6 @@
       "sitOutHelp": {
         "one": "Plays in the next round",
         "other": "They play in the next round"
-      },
-      "sitOutLine": {
-        "one": "Sits out: {{names}}",
-        "other": "Sit out: {{names}}"
       },
       "clockElapsed": {
         "one": "{{count}} minute into the round",

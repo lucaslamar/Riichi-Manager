@@ -1,5 +1,14 @@
 # Changelog - Riichi Manager
 
+## 8.25.0 - 2026-12-24
+
+### Alterado
+
+- **Compartilhar só os nomes**: o texto sem ventos agora tem o mesmo desenho do texto com ventos, com título, um bloco por mesa e um nome por linha, no clube e no torneio.
+- **Ventos no texto**: cada linha sai como "Leste (東): nome", também na rodada do torneio em texto e em imagem.
+- **Quem fica de fora no texto**: vem num bloco próprio no fim, com um nome por linha, com ou sem ventos.
+- **Nomes com inicial maiúscula**: no cadastro de jogadores e no Perfil, "ana maria" é salvo como "Ana Maria".
+
 ## 8.24.0 - 2026-12-21
 
 ### Alterado

@@ -8,7 +8,7 @@ import {
 
 /**
  * Folha de ações do texto das mesas (Clube e Torneio): o texto de sempre ou só os
- * nomes, uma mesa por linha. A última escolha vem primeiro.
+ * nomes. A última escolha vem primeiro.
  */
 export default function FolhaFormatoMesas({
   aoEscolher,

@@ -6,6 +6,7 @@
  * (em vez de apagar) mantém histórico e ranking inteiros.
  */
 import { limparContas, type ContasOnline } from './contasOnline'
+import { nomeProprio } from './nomeProprio'
 
 export interface Jogador {
   id: string
@@ -140,7 +141,7 @@ export function adicionarJogador(
   const contas = limparContas(dados.contas)
   const jogador: Jogador = {
     id,
-    nome: limpar(dados.nome),
+    nome: nomeProprio(limpar(dados.nome)),
     ...(apelido ? { apelido } : {}),
     ...(clube ? { clube } : {}),
     ...(contas ? { contas } : {}),
@@ -166,7 +167,7 @@ export function editarJogador(
   const contas = limparContas(dados.contas)
   const jogador: Jogador = {
     id: atual.id,
-    nome: limpar(dados.nome),
+    nome: nomeProprio(limpar(dados.nome)),
     ...(apelido ? { apelido } : {}),
     ...(clube ? { clube } : {}),
     ...(contas ? { contas } : {}),
