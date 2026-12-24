@@ -49,46 +49,50 @@ function CamposPao({
   const rotulo = t('match.win.pao.label')
   return (
     <>
-      <div className="fin-linha-campo">
-        <span>
-          {rotulo}
-          <AjudaCampo rotulo={rotulo}>
-            <p>{t('match.win.pao.help')}</p>
-            <p>{t('match.win.pao.helpPayment')}</p>
-            <p>{t('match.win.pao.helpRules')}</p>
-          </AjudaCampo>
-          {vencedor && <small className="ptd-opcao-dica">{vencedor}</small>}
-        </span>
-        <select
-          aria-label={vencedor ? `${rotulo}, ${vencedor}` : rotulo}
-          value={pao?.responsavel ?? ''}
-          onChange={(evento) => {
-            const { value } = evento.target
-            aoMudar(value === '' ? undefined : { responsavel: Number(value) as Cadeira, yakuman: pao?.yakuman ?? 1 })
-          }}
-        >
-          <option value="">{t('match.win.pao.nobody')}</option>
-          {opcoes.map((cadeira) => (
-            <option key={cadeira} value={cadeira}>
-              {nomeDe(cadeira)}
-            </option>
-          ))}
-        </select>
+      <p className="pao-rotulo">
+        <span>{vencedor ? `${rotulo} · ${vencedor}` : rotulo}</span>
+        <AjudaCampo rotulo={rotulo}>
+          <p>{t('match.win.pao.help')}</p>
+          <p>{t('match.win.pao.helpPayment')}</p>
+          <p>{t('match.win.pao.helpRules')}</p>
+        </AjudaCampo>
+      </p>
+      <div
+        className={`pao-opcoes${opcoes.length > 2 ? ' pao-opcoes--pares' : ''}`}
+        role="group"
+        aria-label={vencedor ? `${rotulo}, ${vencedor}` : rotulo}
+      >
+        {[undefined, ...opcoes].map((cadeira) => (
+          <button
+            key={cadeira ?? 'ninguem'}
+            type="button"
+            className={`ptd-segmento${pao?.responsavel === cadeira ? ' ptd-segmento--ativo' : ''}`}
+            aria-pressed={pao?.responsavel === cadeira}
+            onClick={() =>
+              aoMudar(cadeira === undefined ? undefined : { responsavel: cadeira, yakuman: pao?.yakuman ?? 1 })
+            }
+          >
+            {cadeira === undefined ? t('match.win.pao.nobody') : nomeDe(cadeira)}
+          </button>
+        ))}
       </div>
       {pao && yakuman > 1 && (
-        <label className="fin-linha-campo">
-          <span>{t('match.win.pao.count')}</span>
-          <select
-            value={pao.yakuman}
-            onChange={(evento) => aoMudar({ ...pao, yakuman: Number(evento.target.value) })}
-          >
-            {Array.from({ length: yakuman }, (_, indice) => (
-              <option key={indice} value={indice + 1}>
-                {indice + 1}
-              </option>
+        <>
+          <p className="pao-rotulo">{t('match.win.pao.count')}</p>
+          <div className="pao-opcoes" role="group" aria-label={t('match.win.pao.count')}>
+            {Array.from({ length: yakuman }, (_, indice) => indice + 1).map((quantos) => (
+              <button
+                key={quantos}
+                type="button"
+                className={`ptd-segmento${pao.yakuman === quantos ? ' ptd-segmento--ativo' : ''}`}
+                aria-pressed={pao.yakuman === quantos}
+                onClick={() => aoMudar({ ...pao, yakuman: quantos })}
+              >
+                {quantos}
+              </button>
             ))}
-          </select>
-        </label>
+          </div>
+        </>
       )}
     </>
   )

@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.32.2 - 2026-12-24
+
+### Alterado
+
+- **Pao na batida de yakuman**: Ninguém e os jogadores aparecem em botões, no lugar da lista que abria.
+
 ## 8.32.1 - 2026-12-24
 
 ### Alterado

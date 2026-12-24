@@ -298,9 +298,9 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 
 ## Pao na confirmação da batida (8.29.0)
 
-- Só aparece quando a mão tem yakuman: a linha "Pao (responsável)" com um `select` de 44px (Ninguém e os outros jogadores, sem quem venceu e sem quem descartou) e o `?` do `AjudaCampo`. Com dois yakuman ou mais, escolher alguém abre "Quantos yakuman foram dados".
+- Só aparece quando a mão tem yakuman: "Pao (responsável)" com o `?` do `AjudaCampo` e, embaixo, um botão para Ninguém e um para cada jogador, sem quem venceu e sem quem descartou. Eram um `select` até a 8.32.1: com três ou quatro opções ele escondia os nomes e destoava das outras etapas (decisão do usuário em 24/12/2026, 8.32.2). No tsumo os quatro ficam em duas linhas. Com dois yakuman ou mais, escolher alguém abre "Quantos yakuman foram dados".
 - A confirmação tem uma linha "Pagou · nome" por pagante, em vermelho, que muda na hora com o pao. O valor é o mesmo que vai para o placar.
-- No ron duplo, cada linha de pao traz embaixo o nome de quem venceu.
+- No ron duplo, cada pao traz ao lado do rótulo o nome de quem venceu.
 - Histórico das mãos e de ações: "Pao: nome".
 
 ## Penalidades no registro (8.30.0)
