@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.32.3 - 2026-12-24
+
+### Corrigido
+
+- **Confirmar batida**: a mão de yakuman mostra "Yakuman" ou "4× Yakuman", no lugar de "0 Han 0 Fu".
+
 ## 8.32.2 - 2026-12-24
 
 ### Alterado

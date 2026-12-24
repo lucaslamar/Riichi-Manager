@@ -317,9 +317,11 @@ export default function ModalBatida({
               <li key={item.cadeira}>
                 <span>
                   {nomeDe(item.cadeira)}
-                  {item.resultado.han != null && item.resultado.fu != null
-                    ? ` · ${t('calculator.hanFuSummary', { han: item.resultado.han, fu: item.resultado.fu })}`
-                    : ''}
+                  {item.resultado.yakuman
+                    ? ` · ${t('hanFu.limitYakumanTimes', { count: item.resultado.yakuman })}`
+                    : item.resultado.han != null && item.resultado.fu != null
+                      ? ` · ${t('calculator.hanFuSummary', { han: item.resultado.han, fu: item.resultado.fu })}`
+                      : ''}
                 </span>
                 <strong className="ptd-positivo">+{numero(item.variacao[item.cadeira])}</strong>
               </li>
