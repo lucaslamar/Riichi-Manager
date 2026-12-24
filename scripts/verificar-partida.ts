@@ -12,6 +12,7 @@ import {
   lerPenalidades,
   penalidadesDaMesa,
   penalidadesDaPartida,
+  somarAoJuiz,
   valorDigitavel,
   valorDoChombo,
   type Penalidade,
@@ -670,6 +671,14 @@ teste('penalidade: Mangan reverso não desconta o chombo, só o juiz', () => {
 teste('penalidade: o campo aceita até 999 com uma casa', () => {
   for (const bom of ['', '5', '20', '999', '7,', '7,5', '7.5']) assert.ok(valorDigitavel(bom), bom)
   for (const ruim of ['-5', '1000', '7,55', 'a', ',5']) assert.ok(!valorDigitavel(ruim), ruim)
+})
+
+teste('penalidade: − e + do juiz vão de 0 a 999 e aceitam o valor digitado', () => {
+  assert.equal(somarAoJuiz('', 5, String), '5')
+  assert.equal(somarAoJuiz('7,5', 5, String), '12.5')
+  assert.equal(somarAoJuiz('5', -5, String), '')
+  assert.equal(somarAoJuiz('2', -5, String), '')
+  assert.equal(somarAoJuiz('998', 5, String), '999')
 })
 
 teste('penalidade: lista salva inválida não derruba nada', () => {

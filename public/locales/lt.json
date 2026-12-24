@@ -2604,7 +2604,10 @@
       "withWo": "WO ir baudos",
       "left": "Išėjo per partiją (WO)",
       "chomboLess": "Atimti chombo",
-      "chomboMore": "Pridėti chombo"
+      "chomboMore": "Pridėti chombo",
+      "judgeLess": "Sumažinti baudą {{points}}",
+      "judgeMore": "Padidinti baudą {{points}}",
+      "judgeType": "Palieskite skaičių, kad įrašytumėte."
     }
   },
   "spokenTiles": {

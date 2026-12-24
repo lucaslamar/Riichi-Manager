@@ -491,6 +491,28 @@
   font: inherit;
 }
 
+/* O número da penalidade é o do controle, mas dá para digitar. */
+.fin-penalidade-numero {
+  width: 5ch;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: center;
+}
+
+.fin-penalidade-numero::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.fin-penalidade-numero:focus::placeholder {
+  opacity: 0.35;
+}
+
 /* W.O. e multas: um campo embaixo do outro. */
 .fin-penalidade {
   display: flex;
@@ -512,7 +534,7 @@
   font-weight: 700;
 }
 
-.fin-penalidade input {
+.fin-penalidade input:not(.fin-penalidade-numero) {
   width: 100%;
   min-height: 44px;
   padding: 0 10px;

@@ -2554,7 +2554,10 @@
       "withWo": "WO & penalties",
       "left": "Left mid-game (WO)",
       "chomboLess": "Remove a chombo",
-      "chomboMore": "Add a chombo"
+      "chomboMore": "Add a chombo",
+      "judgeLess": "Take {{points}} off the penalty",
+      "judgeMore": "Add {{points}} to the penalty",
+      "judgeType": "Tap the number to type."
     }
   },
   "spokenTiles": {

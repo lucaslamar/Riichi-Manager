@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { compartilharTexto } from '@/compartilhado/adaptadores/compartilhar'
 import CardMesa from '@/dominios/centerpiece/interface/componentes/CardMesa'
-import TabelaResultado from '@/dominios/centerpiece/interface/componentes/TabelaResultado'
+import ListaResultado from '@/dominios/centerpiece/interface/componentes/ListaResultado'
 import {
   ListaMaos,
   ModalConfirmacao,
@@ -95,7 +95,7 @@ export default function HistoricoPlacarMcr({
           }).format(new Date(aberto.finalizadoEm ?? aberto.criadoEm))}
           aoVoltar={() => setAbertoId(null)}
         />
-        <TabelaResultado linhas={partida.resultado ?? []} nomeDe={nomeNa} />
+        <ListaResultado linhas={partida.resultado ?? []} nomeDe={nomeNa} />
         {/* Registrada só com os totais, a partida não tem mãos para listar. */}
         {!aberto.pontosRegistrados && (
           <>

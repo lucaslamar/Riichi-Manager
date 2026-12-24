@@ -185,11 +185,7 @@ export default function ConfirmarRegistro({
       </ol>
       {mudancas.length > 0 && <p className="cfg-ajuda fin-legenda">{t(tituloRanking)}</p>}
       {aviso && <p className="cfg-ajuda fin-legenda">{aviso}</p>}
-      {apostas && (
-        <div className="ptd-planilha">
-          <TransferenciasAcerto linhas={resultado} apostas={apostas} nomeDe={nomeDe} />
-        </div>
-      )}
+      {apostas && <TransferenciasAcerto linhas={resultado} apostas={apostas} nomeDe={nomeDe} />}
     </Modal>
   )
 }

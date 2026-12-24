@@ -36,6 +36,15 @@ export const valorDigitavel = (texto: string) => /^(\d{1,3}([.,]\d?)?)?$/.test(t
 
 const lerValor = (texto: string) => Number(texto.replace(',', '.')) || 0
 
+/** Quanto o − e o + mudam na penalidade do juiz. Outro valor, a pessoa digita. */
+export const PASSO_JUIZ = 5
+
+/** Soma ao texto do campo, de 0 a 999. Zero deixa o campo vazio. */
+export function somarAoJuiz(texto: string, quanto: number, escrever: (valor: number) => string): string {
+  const valor = Math.min(999, Math.max(0, lerValor(texto) + quanto))
+  return valor === 0 ? '' : escrever(valor)
+}
+
 /** Do formulário para a partida, na ordem dos lugares. */
 export function penalidadesDaMesa(
   digitadas: PenalidadesDigitadas,

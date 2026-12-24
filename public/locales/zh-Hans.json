@@ -2529,7 +2529,10 @@
       "withWo": "WO与处罚",
       "left": "中途离场（WO）",
       "chomboLess": "减少错和",
-      "chomboMore": "增加错和"
+      "chomboMore": "增加错和",
+      "judgeLess": "处罚减少{{points}}",
+      "judgeMore": "处罚增加{{points}}",
+      "judgeType": "点按数字可直接输入。"
     }
   },
   "spokenTiles": {

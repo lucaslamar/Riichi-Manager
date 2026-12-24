@@ -2529,7 +2529,10 @@
       "withWo": "WO·페널티",
       "left": "중도 퇴장 (WO)",
       "chomboLess": "촌보 줄이기",
-      "chomboMore": "촌보 늘리기"
+      "chomboMore": "촌보 늘리기",
+      "judgeLess": "페널티 {{points}} 줄이기",
+      "judgeMore": "페널티 {{points}} 늘리기",
+      "judgeType": "숫자를 눌러 입력하세요."
     }
   },
   "spokenTiles": {

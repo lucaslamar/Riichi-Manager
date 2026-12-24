@@ -2561,7 +2561,10 @@
       "withWo": "WO y multas",
       "left": "Salió a mitad (WO)",
       "chomboLess": "Quitar un chombo",
-      "chomboMore": "Sumar un chombo"
+      "chomboMore": "Sumar un chombo",
+      "judgeLess": "Quitar {{points}} de la penalización",
+      "judgeMore": "Sumar {{points}} a la penalización",
+      "judgeType": "Toca el número para escribir."
     }
   },
   "spokenTiles": {

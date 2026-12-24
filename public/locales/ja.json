@@ -2529,7 +2529,10 @@
       "withWo": "WO・ペナルティ",
       "left": "途中退席（WO）",
       "chomboLess": "チョンボを減らす",
-      "chomboMore": "チョンボを増やす"
+      "chomboMore": "チョンボを増やす",
+      "judgeLess": "ペナルティを{{points}}減らす",
+      "judgeMore": "ペナルティを{{points}}増やす",
+      "judgeType": "数字をタップして入力できます。"
     }
   },
   "spokenTiles": {

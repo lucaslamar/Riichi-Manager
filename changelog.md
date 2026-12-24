@@ -1,5 +1,14 @@
 # Changelog - Riichi Manager
 
+## 8.30.3 - 2026-12-24
+
+### Alterado
+
+- **Resultado** agora é uma lista no jeito do iPhone: nome e pontuação final em destaque, a conta embaixo e, com aposta, o saldo em RC. Quem paga quem vem no grupo seguinte.
+- **Como foi calculado**, **Compartilhar acerto** e **Histórico de ações** viraram ícones na barra do título. Editar aposta é uma linha no fim da lista.
+- **Penalidade do juiz** com − e +, de 5 em 5, como o chombo. Tocar no número deixa digitar outro valor.
+- **Registrar partida finalizada**: no celular os assentos crescem até o resumo das regras, sem vão no meio.
+
 ## 8.30.2 - 2026-12-24
 
 ### Alterado

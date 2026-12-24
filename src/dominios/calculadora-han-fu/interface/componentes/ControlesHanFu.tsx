@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import {
@@ -29,6 +30,8 @@ interface PropsControleNumerico {
   desabilitarControle?: boolean
   descricao?: string | null
   valorExibido?: string
+  /** Campo de digitar no lugar do número. */
+  campo?: ReactNode
   /** Correção (Treino): borda verde ou vermelha, com o valor certo ao lado quando errou. */
   correcao?: CorrecaoControle
 }
@@ -55,6 +58,7 @@ export function ControleNumericoHanFu({
   desabilitarControle,
   descricao,
   valorExibido,
+  campo,
   correcao,
 }: PropsControleNumerico) {
   const travado = desabilitarControle || correcao !== undefined
@@ -78,7 +82,7 @@ export function ControleNumericoHanFu({
         >
           <span aria-hidden="true">-</span>
         </button>
-        <strong>{valorExibido ?? valor}</strong>
+        <strong>{campo ?? valorExibido ?? valor}</strong>
         <button
           type="button"
           className="botao-stepper-han-fu"

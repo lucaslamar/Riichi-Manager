@@ -2,7 +2,13 @@ import { useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { ControleNumericoHanFu } from '@/dominios/calculadora-han-fu/interface/componentes/ControlesHanFu'
-import { MAXIMO_CHOMBOS, valorDigitavel, type PenalidadeDigitada } from '../../logica/penalidades'
+import {
+  MAXIMO_CHOMBOS,
+  PASSO_JUIZ,
+  somarAoJuiz,
+  valorDigitavel,
+  type PenalidadeDigitada,
+} from '../../logica/penalidades'
 import BotoesOpcao from './BotoesOpcao'
 
 /** W.O., chombo e penalidade do juiz de um jogador, aberto pela calculadora de pontos. */
@@ -26,6 +32,8 @@ export default function ModalPenalidades({
   const { t, numero } = useI18n()
   const [digitada, setDigitada] = useState(inicial)
   const [comWo, setComWo] = useState(!!saiu)
+  const somarJuiz = (quanto: number) =>
+    setDigitada({ ...digitada, juiz: somarAoJuiz(digitada.juiz, quanto, numero) })
 
   return (
     <Modal
@@ -73,19 +81,33 @@ export default function ModalPenalidades({
             descricao={t('match.penalties.chomboFixed', { points: numero(valorChombo) })}
           />
         )}
-        <label className="fin-penalidade-campo">
-          <span>{t('match.penalties.judge')} (−)</span>
-          <input
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            placeholder="0"
-            value={digitada.juiz}
-            onChange={(evento) => {
-              if (valorDigitavel(evento.target.value)) setDigitada({ ...digitada, juiz: evento.target.value })
-            }}
-          />
-        </label>
+        <ControleNumericoHanFu
+          rotulo={`${t('match.penalties.judge')} (−)`}
+          valor={0}
+          minimo={0}
+          maximo={999}
+          ariaMenos={t('match.penalties.judgeLess', { points: PASSO_JUIZ })}
+          ariaMais={t('match.penalties.judgeMore', { points: PASSO_JUIZ })}
+          desabilitarMenos={digitada.juiz === ''}
+          aoMudar={() => {}}
+          aoDiminuir={() => somarJuiz(-PASSO_JUIZ)}
+          aoAumentar={() => somarJuiz(PASSO_JUIZ)}
+          descricao={t('match.penalties.judgeType')}
+          campo={
+            <input
+              className="fin-penalidade-numero"
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="0"
+              aria-label={t('match.penalties.judge')}
+              value={digitada.juiz}
+              onChange={(evento) => {
+                if (valorDigitavel(evento.target.value)) setDigitada({ ...digitada, juiz: evento.target.value })
+              }}
+            />
+          }
+        />
         {/* Sem valor, o motivo não teria o que explicar. */}
         {digitada.juiz !== '' && (
           <label className="fin-penalidade-campo">

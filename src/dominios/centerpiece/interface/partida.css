@@ -575,81 +575,100 @@
   gap: 12px;
 }
 
-/* Resultado final em tabela, com o acerto da aposta na mesma moldura. */
-.ptd-planilha {
-  overflow: hidden;
-  border: 1px solid var(--linha-divisoria);
-  border-radius: 10px;
+/* Lista agrupada do iPhone: fundo próprio, sem grade, com a linha recuada entre os itens. */
+.ptd-grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.ptd-planilha table {
+.ptd-grupo-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ptd-grupo {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: var(--superficie);
+  list-style: none;
+}
+
+.ptd-grupo-linha {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
   width: 100%;
-  border-collapse: collapse;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
   color: var(--texto-principal);
-  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.ptd-planilha :is(th, td) {
-  border-bottom: 1px solid var(--linha-divisoria);
-  border-left: 1px solid var(--linha-divisoria);
-  padding: 10px 6px;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.ptd-planilha :is(th, td):first-child {
-  border-left: 0;
-  padding-left: 10px;
+button.ptd-grupo-linha {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
   text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 
-.ptd-planilha tbody:last-child > tr:last-child > :is(th, td) {
-  border-bottom: 0;
+button.ptd-grupo-linha:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: -2px;
 }
 
-.ptd-planilha table:not(:last-child) tbody > tr:last-child > :is(th, td) {
-  border-bottom: 1px solid var(--linha-divisoria);
-}
-
-.ptd-planilha thead th {
+button.ptd-grupo-linha > i {
   color: var(--texto-apoio);
-  background: var(--superficie);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ptd-grupo-linha + .ptd-grupo-linha::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 14px;
+  height: 1px;
+  background: var(--linha-divisoria);
+  content: '';
+}
+
+.ptd-grupo-linha:has(> .ptd-resultado-lugar) + .ptd-grupo-linha::before {
+  left: 52px;
+}
+
+.ptd-grupo-titulo,
+.ptd-grupo-rodape {
+  margin: 0;
+  padding-inline: 14px;
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.ptd-grupo-titulo {
   font-weight: 700;
 }
 
-.ptd-planilha-lugar {
-  color: var(--texto-apoio);
-  font-weight: 800;
+.ptd-grupo-linha > .ptd-resultado-lugar {
+  min-width: 26px;
 }
 
-.ptd-planilha .ptd-planilha-com-nota > :is(th, td) {
-  border-bottom: 0;
-  padding-bottom: 4px;
+.ptd-resultado-valores {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
-.ptd-planilha .ptd-planilha-nota > td {
-  padding-block: 0 8px;
-  color: var(--texto-apoio);
-  font-size: 0.8125rem;
-}
-
-/* 320px: com oka e aposta são seis colunas. */
-@media (max-width: 374px) {
-  .ptd-planilha table {
-    font-size: 0.75rem;
-  }
-
-  .ptd-planilha :is(th, td) {
-    padding-inline: 4px;
-  }
-
-  .ptd-planilha thead th {
-    font-size: 0.6875rem;
-  }
+.ptd-resultado-valores > strong {
+  font-size: 1.125rem;
 }
 
 .ptd-resultado-lugar {

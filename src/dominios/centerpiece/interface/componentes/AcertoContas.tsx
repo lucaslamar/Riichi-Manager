@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { compartilharTexto } from '@/compartilhado/adaptadores/compartilhar'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
@@ -29,37 +30,36 @@ function useAcerto({ linhas, apostas, nomeDe }: PropsAcerto) {
   return { acerto, nome, dinheiro, taxa, frase }
 }
 
-/** "Quem paga quem", continuação da tabela do resultado. */
+/** "Quem paga quem", o grupo seguinte ao do resultado, com a taxa no rodapé. */
 export function TransferenciasAcerto(props: PropsAcerto) {
   const { t } = useI18n()
   const { acerto, nome, dinheiro, taxa, frase } = useAcerto(props)
 
   return (
-    <>
-      <h3 className="apc-subtitulo">
-        {t('bets.whoPaysWhom')} <span className="ptd-apoio">{taxa}</span>
-      </h3>
+    <section className="ptd-grupo-secao">
+      <h3 className="ptd-grupo-titulo">{t('bets.whoPaysWhom')}</h3>
       {acerto.transferencias.length === 0 ? (
-        <p className="ptd-apoio apc-ninguem">{t('bets.noTransfers')}</p>
+        <p className="ptd-grupo ptd-grupo-linha">{t('bets.noTransfers')}</p>
       ) : (
-        <ul className="apc-transferencias">
+        <ul className="ptd-grupo">
           {acerto.transferencias.map((item) => (
-            <li key={`${item.de}-${item.para}`} aria-label={frase(item)}>
+            <li key={`${item.de}-${item.para}`} className="ptd-grupo-linha" aria-label={frase(item)}>
               <span className="apc-nomes" aria-hidden="true">
-                <strong>{nome(item.de)}</strong>
+                <span>{nome(item.de)}</span>
                 <i className="fas fa-arrow-right" />
-                <strong>{nome(item.para)}</strong>
+                <span>{nome(item.para)}</span>
               </span>
               <strong aria-hidden="true">{dinheiro(item.centavos)}</strong>
             </li>
           ))}
         </ul>
       )}
-    </>
+      <p className="ptd-grupo-rodape">{taxa}</p>
+    </section>
   )
 }
 
-/** Compartilhar e a explicação da conta, com texto, junto dos outros botões da tela. */
+/** A explicação da conta e o compartilhar, como ícones na barra do título. */
 export function AcoesAcerto(props: PropsAcerto) {
   const { t } = useI18n()
   const { aviso, mostrar } = useAviso()
@@ -79,14 +79,25 @@ export function AcoesAcerto(props: PropsAcerto) {
 
   return (
     <>
-      <div className="ptd-acoes-folha apc-acoes">
-        <button type="button" className="btn-contorno" onClick={() => setExplicacaoAberta(true)}>
-          {t('bets.howTitle')}
-        </button>
-        <button type="button" className="btn-contorno" onClick={compartilhar}>
-          {t('bets.share')}
-        </button>
-      </div>
+      <button
+        type="button"
+        className="botao-voltar-tela botao-acao-tela"
+        aria-label={t('bets.howTitle')}
+        title={t('bets.howTitle')}
+        aria-haspopup="dialog"
+        onClick={() => setExplicacaoAberta(true)}
+      >
+        <i className="fas fa-circle-info" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className="botao-voltar-tela botao-acao-tela"
+        aria-label={t('bets.share')}
+        title={t('bets.share')}
+        onClick={compartilhar}
+      >
+        <i className="fas fa-share-from-square" aria-hidden="true" />
+      </button>
       {explicacaoAberta && (
         <FolhaComoFoiCalculado
           acerto={acerto}
@@ -97,11 +108,14 @@ export function AcoesAcerto(props: PropsAcerto) {
           aoFechar={() => setExplicacaoAberta(false)}
         />
       )}
-      {aviso && (
-        <p className="ptd-aviso" role="status">
-          {aviso}
-        </p>
-      )}
+      {aviso &&
+        // Fora da barra: ela prenderia o aviso no topo.
+        createPortal(
+          <p className="ptd-aviso" role="status">
+            {aviso}
+          </p>,
+          document.body,
+        )}
     </>
   )
 }

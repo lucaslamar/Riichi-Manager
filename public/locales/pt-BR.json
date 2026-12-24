@@ -2554,7 +2554,10 @@
       "withWo": "WO e multas",
       "left": "Saiu no meio (WO)",
       "chomboLess": "Tirar um chombo",
-      "chomboMore": "Somar um chombo"
+      "chomboMore": "Somar um chombo",
+      "judgeLess": "Tirar {{points}} da penalidade",
+      "judgeMore": "Somar {{points}} à penalidade",
+      "judgeType": "Toque no número para digitar."
     }
   },
   "spokenTiles": {

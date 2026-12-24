@@ -67,60 +67,6 @@
   margin: 0;
 }
 
-/* Cabeçalho de seção dentro da tabela do resultado. */
-.apc-subtitulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 8px;
-  margin: 0;
-  padding: 10px;
-  color: var(--texto-principal);
-  background: var(--superficie);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.apc-subtitulo > .ptd-apoio:not(#_) {
-  font-size: inherit;
-  font-weight: 400;
-}
-
-/* Botões de apoio, menores que os da tela. */
-.ptd-detalhe-historico > .apc-acoes:not(#_) {
-  margin-block: 10px;
-}
-
-.apc-acoes > .btn-contorno {
-  min-height: 44px;
-  padding: 6px;
-  font-size: 0.75rem;
-}
-
-.apc-ninguem {
-  margin: 0;
-  padding: 10px;
-}
-
-.apc-transferencias {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.apc-transferencias > li {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid var(--linha-divisoria);
-  padding: 6px 10px;
-  color: var(--texto-principal);
-  font-variant-numeric: tabular-nums;
-}
-
 .apc-nomes {
   display: flex;
   min-width: 0;
@@ -132,10 +78,6 @@
 .apc-nomes > i {
   color: var(--texto-apoio);
   font-size: 0.8rem;
-}
-
-.apc-transferencias > li > strong:last-child {
-  flex: 0 0 auto;
 }
 
 .apc-explicacao {
