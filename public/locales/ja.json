@@ -1977,9 +1977,6 @@
       "drawWindsHelp": "オフにすると風は卓で決め、卓は名前だけで表示します",
       "sanmaLeftover": "3人余ったら三麻卓",
       "sanmaLeftoverHelp": "7、11、15…人なら3人が三麻。1人か2人余ったら休みです",
-      "readySitOut": {
-        "other": "{{players}}人 · {{tables}}卓 · {{count}}人休み"
-      },
       "readySanma": "{{players}}人 · {{tables}}卓 + 三麻1卓",
       "sanmaTable": "{{table}}（三麻）",
       "sanmaNoRegister": "三麻の結果登録はまだありません",
@@ -1999,7 +1996,6 @@
       },
       "addLate": "到着した人を追加",
       "formTable": "今すぐ卓を作る",
-      "canFormTable": "卓を1つ作れます。上の「もう一度抽選」なら全員で組み直します。",
       "tableFormed": "卓{{number}}を作りました",
       "addGuest": "{{name}}をゲストとして追加",
       "sitOutLess": "閉じる"

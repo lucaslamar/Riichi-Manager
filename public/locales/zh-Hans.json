@@ -1977,9 +1977,6 @@
       "drawWindsHelp": "关闭后由各桌自己定风位，牌桌只显示名字",
       "sanmaLeftover": "剩 3 人时开三麻桌",
       "sanmaLeftoverHelp": "7、11、15…人时，3 人打三麻。剩 1 或 2 人时轮空",
-      "readySitOut": {
-        "other": "{{players}} 人 · {{tables}} 桌 · {{count}} 人轮空"
-      },
       "readySanma": "{{players}} 人 · {{tables}} 桌 + 1 桌三麻",
       "sanmaTable": "{{table}}（三麻）",
       "sanmaNoRegister": "三麻的成绩还不能登记",
@@ -1999,7 +1996,6 @@
       },
       "addLate": "添加刚到的人",
       "formTable": "现在组一桌",
-      "canFormTable": "已经可以组一桌。上方的“重新抽签”会让所有人重新分桌。",
       "tableFormed": "第 {{number}} 桌已组成",
       "addGuest": "将 {{name}} 添加为访客",
       "sitOutLess": "收起"

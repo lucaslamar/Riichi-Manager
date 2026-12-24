@@ -23,12 +23,15 @@ export default function PainelFicamDeFora({
 }) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState(false)
-  const botaoAdicionar = (
-    <button type="button" className="btn-contorno clb-mesa-botao" aria-haspopup="dialog" onClick={aoAdicionar}>
-      <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.addLate')}
-    </button>
-  )
-  if (entradas.length === 0) return <div className="clb-de-fora">{botaoAdicionar}</div>
+  if (entradas.length === 0) {
+    return (
+      <div className="clb-de-fora">
+        <button type="button" className="btn-contorno clb-mesa-botao" aria-haspopup="dialog" onClick={aoAdicionar}>
+          <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.addLate')}
+        </button>
+      </div>
+    )
+  }
 
   const escondidos = entradas.length - NOMES_A_VISTA
   const visiveis = aberto ? entradas : entradas.slice(0, NOMES_A_VISTA)
@@ -36,9 +39,21 @@ export default function PainelFicamDeFora({
 
   return (
     <section className="clb-mesa clb-de-fora" aria-label={titulo}>
-      <h3 className="clb-mesa-titulo">
-        {titulo} ({entradas.length})
-      </h3>
+      <div className="clb-de-fora-topo">
+        <h3 className="clb-mesa-titulo">
+          {titulo} ({entradas.length})
+        </h3>
+        <button
+          type="button"
+          className="cm-btn-icone"
+          aria-label={t('match.club.addLate')}
+          title={t('match.club.addLate')}
+          aria-haspopup="dialog"
+          onClick={aoAdicionar}
+        >
+          <i className="fas fa-user-plus" aria-hidden="true" />
+        </button>
+      </div>
       <ul className="clb-mesa-assentos" aria-label={titulo}>
         {visiveis.map((entrada, indice) => (
           <li key={indice} className="clb-assento clb-assento--sem-vento">
@@ -47,20 +62,26 @@ export default function PainelFicamDeFora({
         ))}
       </ul>
       {escondidos > 0 && (
-        <button type="button" className="clb-de-fora-expandir" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-          {aberto ? t('match.club.sitOutLess') : t('match.club.sitOutMore', { count: escondidos })}
-          <i className={`fas fa-chevron-${aberto ? 'up' : 'down'}`} aria-hidden="true" />
+        <button
+          type="button"
+          className="clb-de-fora-expandir"
+          aria-label={aberto ? t('match.club.sitOutLess') : t('match.club.sitOutMore', { count: escondidos })}
+          aria-expanded={aberto}
+          onClick={() => setAberto(!aberto)}
+        >
+          <span>
+            {!aberto && `+${escondidos}`}
+            <i className={`fas fa-chevron-${aberto ? 'up' : 'down'}`} aria-hidden="true" />
+          </span>
         </button>
       )}
-      <p className="clb-mesa-aviso clb-de-fora-ajuda">
-        {podeFormarMesa ? t('match.club.canFormTable') : t('match.club.sitOutHelp', { count: entradas.length })}
-      </p>
-      {podeFormarMesa && (
+      {podeFormarMesa ? (
         <button type="button" className="btn-primario clb-mesa-botao" onClick={aoFormarMesa}>
           <i className="fas fa-shuffle" aria-hidden="true" /> {t('match.club.formTable')}
         </button>
+      ) : (
+        <p className="clb-mesa-aviso clb-de-fora-ajuda">{t('match.club.sitOutHelp', { count: entradas.length })}</p>
       )}
-      {botaoAdicionar}
     </section>
   )
 }

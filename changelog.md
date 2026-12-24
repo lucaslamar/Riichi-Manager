@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.26.1 - 2026-12-24
+
+### Alterado
+
+- **Ficam de fora mais limpo**: o texto longo saiu, adicionar virou um ícone no canto e o "Ver mais" virou uma pílula pequena com quantos faltam mostrar.
+- **Rodapé da lista do clube**: quem fica de fora aparece como ícone com o número, ao lado dos jogadores e das mesas, sem a frase repetida.
+
 ## 8.26.0 - 2026-12-24
 
 ### Adicionado

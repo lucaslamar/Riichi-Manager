@@ -286,21 +286,27 @@ export default function PaginaListaClube({
                 <strong aria-hidden="true">{numero(totalDeMesas)}</strong>
                 <span className="sr-only">{t('match.club.tables', { count: totalDeMesas })}</span>
               </span>
+              {plano.podeSortear && plano.ficamDeFora > 0 && (
+                <>
+                  <span className="clb-barra" aria-hidden="true" />
+                  <span title={t('match.club.sitOutTitle', { count: plano.ficamDeFora })}>
+                    <i className="fas fa-user-clock" aria-hidden="true" />
+                    <strong aria-hidden="true">{numero(plano.ficamDeFora)}</strong>
+                    <span className="sr-only">
+                      {t('match.club.sitOutTitle', { count: plano.ficamDeFora })}: {numero(plano.ficamDeFora)}
+                    </span>
+                  </span>
+                </>
+              )}
             </span>
-            {plano.podeSortear ? (
+            {/* Os ícones já dizem jogadores, mesas e quem fica de fora. Texto só para o Sanma e o que falta. */}
+            {plano.sanma && (
               <span className="trn-status trn-status--ok">
-                {plano.sanma
-                  ? t('match.club.readySanma', { players: entradas.length, tables: plano.mesas })
-                  : plano.ficamDeFora > 0
-                    ? t('match.club.readySitOut', {
-                        players: entradas.length,
-                        tables: plano.mesas,
-                        count: plano.ficamDeFora,
-                      })
-                    : t('tournament.list.ready', { players: entradas.length, tables: plano.mesas })}{' '}
+                {t('match.club.readySanma', { players: entradas.length, tables: plano.mesas })}{' '}
                 <i className="fas fa-check" aria-hidden="true" />
               </span>
-            ) : (
+            )}
+            {!plano.podeSortear && (
               <span className="clb-falta">{t('match.club.minimum', { count: 4 - entradas.length })}</span>
             )}
           </p>

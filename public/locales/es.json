@@ -2001,10 +2001,6 @@
       "drawWindsHelp": "Apagado, cada mesa decide los vientos y las mesas salen solo con los nombres",
       "sanmaLeftover": "Mesa de Sanma cuando sobran 3",
       "sanmaLeftoverHelp": "Con 7, 11, 15… personas, 3 juegan Sanma. Si sobran 1 o 2, se quedan fuera",
-      "readySitOut": {
-        "one": "{{players}} jugadores · {{tables}} mesas · {{count}} se queda fuera",
-        "other": "{{players}} jugadores · {{tables}} mesas · {{count}} se quedan fuera"
-      },
       "readySanma": "{{players}} jugadores · {{tables}} mesas + 1 de Sanma",
       "sanmaTable": "{{table}} (Sanma)",
       "sanmaNoRegister": "El registro de Sanma todavía no existe",
@@ -2028,7 +2024,6 @@
       },
       "addLate": "Añadir a quien llegó",
       "formTable": "Formar mesa ahora",
-      "canFormTable": "Ya se puede formar una mesa. Sortear de nuevo, arriba, mezcla a todos.",
       "tableFormed": "Mesa {{number}} formada",
       "addGuest": "Añadir a {{name}} como invitado",
       "sitOutLess": "Ver menos"

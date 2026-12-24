@@ -347,6 +347,28 @@ body.teclado-aberto .clb-enviar {
   transform: rotate(20deg);
 }
 
+/* Celular estreito: três contadores ao lado dos ícones, sem encostar neles. */
+@media (max-width: 400px) {
+  .clb-contadores {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .clb-contadores {
+    font-size: 0.9375rem;
+  }
+
+  .clb-contadores > span {
+    gap: 4px;
+  }
+
+  .clb-contadores > .clb-barra {
+    display: none;
+  }
+}
+
 .clb-falta {
   color: var(--texto-aviso);
   font-size: 0.875rem;
@@ -1119,17 +1141,41 @@ body.teclado-aberto .clb-enviar {
   text-align: center;
 }
 
+/* Título no centro, como nas mesas, e o botão de adicionar no canto. */
+.clb-de-fora-topo {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+}
+
+.clb-de-fora-topo .clb-mesa-titulo {
+  grid-column: 2;
+}
+
+/* A pílula é pequena, mas a área de toque tem 44px. */
 .clb-de-fora-expandir {
   display: flex;
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  margin-block: -6px;
   border: 0;
-  color: var(--primario);
   background: transparent;
   cursor: pointer;
   font: inherit;
+}
+
+.clb-de-fora-expandir > span {
+  display: inline-flex;
+  min-width: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
   font-weight: 700;
 }
 

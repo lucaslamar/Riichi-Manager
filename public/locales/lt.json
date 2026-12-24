@@ -2028,12 +2028,6 @@
       "drawWindsHelp": "Išjungus vėjus nusprendžia stalas, o staluose matyti tik vardai",
       "sanmaLeftover": "Sanma stalas, kai lieka 3",
       "sanmaLeftoverHelp": "Kai žmonių 7, 11, 15…, 3 žaidžia Sanma. Kai lieka 1 ar 2, jie praleidžia",
-      "readySitOut": {
-        "one": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
-        "few": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
-        "many": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia",
-        "other": "{{players}} žaid. · {{tables}} stal. · {{count}} praleidžia"
-      },
       "readySanma": "{{players}} žaid. · {{tables}} stal. + 1 Sanma",
       "sanmaTable": "{{table}} (Sanma)",
       "sanmaNoRegister": "Sanma rezultatų registruoti dar negalima",
@@ -2065,7 +2059,6 @@
       },
       "addLate": "Pridėti atvykusį",
       "formTable": "Sudaryti stalą dabar",
-      "canFormTable": "Jau galima sudaryti stalą. „Burti iš naujo“ viršuje sumaišo visus.",
       "tableFormed": "Stalas {{number}} sudarytas",
       "addGuest": "Pridėti {{name}} kaip svečią",
       "sitOutLess": "Rodyti mažiau"
