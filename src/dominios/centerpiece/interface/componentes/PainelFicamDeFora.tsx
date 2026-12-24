@@ -39,6 +39,9 @@ export default function PainelFicamDeFora({
       <h3 className="clb-mesa-titulo">
         {titulo} ({entradas.length})
       </h3>
+      {!podeFormarMesa && (
+        <p className="clb-mesa-aviso clb-de-fora-ajuda">{t('match.club.sitOutHelp', { count: entradas.length })}</p>
+      )}
       <ul className="clb-mesa-assentos" aria-label={titulo}>
         {visiveis.map((entrada, indice) => (
           <li key={indice} className="clb-assento clb-assento--sem-vento">
@@ -60,12 +63,10 @@ export default function PainelFicamDeFora({
           </span>
         </button>
       )}
-      {podeFormarMesa ? (
+      {podeFormarMesa && (
         <button type="button" className="btn-primario clb-mesa-botao" onClick={aoFormarMesa}>
           <i className="fas fa-shuffle" aria-hidden="true" /> {t('match.club.formTable')}
         </button>
-      ) : (
-        <p className="clb-mesa-aviso clb-de-fora-ajuda">{t('match.club.sitOutHelp', { count: entradas.length })}</p>
       )}
       {botaoAdicionar}
     </section>

@@ -1,5 +1,11 @@
 # Changelog - Riichi Manager
 
+## 8.26.3 - 2026-12-24
+
+### Alterado
+
+- **Ficam de fora**: "Jogam na próxima rodada" agora fica logo abaixo do título.
+
 ## 8.26.2 - 2026-12-24
 
 ### Alterado

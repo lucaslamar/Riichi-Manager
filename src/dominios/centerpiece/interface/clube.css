@@ -1146,8 +1146,10 @@ body.teclado-aberto .clb-enviar {
   margin-bottom: 12px;
 }
 
+/* Subtítulo: colado no título. */
 .clb-de-fora-ajuda {
   min-height: 0;
+  margin-top: -8px;
   justify-content: center;
   text-align: center;
 }
