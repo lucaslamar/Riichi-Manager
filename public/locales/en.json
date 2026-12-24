@@ -2019,7 +2019,8 @@
       "formTable": "Form a table now",
       "tableFormed": "Table {{number}} formed",
       "addGuest": "Add {{name}} as a guest",
-      "sitOutLess": "Show less"
+      "sitOutLess": "Show less",
+      "searchOrGuest": "Search or add a guest"
     },
     "cards": {
       "honba": {

@@ -2019,7 +2019,8 @@
       "formTable": "Formar mesa agora",
       "tableFormed": "Mesa {{number}} formada",
       "addGuest": "Adicionar {{name}} como convidado",
-      "sitOutLess": "Ver menos"
+      "sitOutLess": "Ver menos",
+      "searchOrGuest": "Buscar ou adicionar convidado"
     },
     "cards": {
       "honba": {

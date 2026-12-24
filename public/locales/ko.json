@@ -1998,7 +1998,8 @@
       "formTable": "지금 탁 만들기",
       "tableFormed": "{{number}}번 탁을 만들었습니다",
       "addGuest": "{{name}} 게스트로 추가",
-      "sitOutLess": "접기"
+      "sitOutLess": "접기",
+      "searchOrGuest": "검색 또는 게스트 추가"
     },
     "cards": {
       "honba": {

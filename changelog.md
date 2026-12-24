@@ -1,5 +1,15 @@
 # Changelog - Riichi Manager
 
+## 8.26.4 - 2026-12-24
+
+### Alterado
+
+- **Adicionar quem chegou**: o campo agora diz "Buscar ou adicionar convidado", e dá para marcar jogadores do cadastro e vários convidados de uma vez.
+
+### Corrigido
+
+- Adicionar um convidado não perde mais os jogadores que já estavam marcados.
+
 ## 8.26.3 - 2026-12-24
 
 ### Alterado

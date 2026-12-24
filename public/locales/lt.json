@@ -2061,7 +2061,8 @@
       "formTable": "Sudaryti stalą dabar",
       "tableFormed": "Stalas {{number}} sudarytas",
       "addGuest": "Pridėti {{name}} kaip svečią",
-      "sitOutLess": "Rodyti mažiau"
+      "sitOutLess": "Rodyti mažiau",
+      "searchOrGuest": "Ieškoti arba pridėti svečią"
     },
     "cards": {
       "honba": {

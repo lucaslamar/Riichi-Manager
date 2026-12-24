@@ -1998,7 +1998,8 @@
       "formTable": "现在组一桌",
       "tableFormed": "第 {{number}} 桌已组成",
       "addGuest": "将 {{name}} 添加为访客",
-      "sitOutLess": "收起"
+      "sitOutLess": "收起",
+      "searchOrGuest": "搜索或添加访客"
     },
     "cards": {
       "honba": {

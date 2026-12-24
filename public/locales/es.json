@@ -2026,7 +2026,8 @@
       "formTable": "Formar mesa ahora",
       "tableFormed": "Mesa {{number}} formada",
       "addGuest": "Añadir a {{name}} como invitado",
-      "sitOutLess": "Ver menos"
+      "sitOutLess": "Ver menos",
+      "searchOrGuest": "Buscar o añadir invitado"
     },
     "cards": {
       "honba": {

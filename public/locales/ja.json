@@ -1998,7 +1998,8 @@
       "formTable": "今すぐ卓を作る",
       "tableFormed": "卓{{number}}を作りました",
       "addGuest": "{{name}}をゲストとして追加",
-      "sitOutLess": "閉じる"
+      "sitOutLess": "閉じる",
+      "searchOrGuest": "検索またはゲストを追加"
     },
     "cards": {
       "honba": {

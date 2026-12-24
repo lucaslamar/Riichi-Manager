@@ -13,7 +13,6 @@ import RelogioLcd from '@/dominios/torneio/interface/componentes/RelogioLcd'
 import { estaRodando } from '@/dominios/torneio/logica/relogio'
 import { acrescentarNomes, chaveDaEntrada, entradasDaLista, textoDasMesas } from '../../logica/listaClube'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
-import { nomeExibido } from '@/dominios/jogadores/logica/jogadores'
 import { CHAVE_VENTO, KANJI_VENTO } from '../../logica/partida'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
@@ -295,10 +294,8 @@ export default function PaginaMesasSorteadas({
       {adicionando && (
         <FolhaCadastrados
           idsNaLista={new Set(sorteio.encontro.jogadores.flatMap(({ jogadorId }) => jogadorId ?? []))}
-          comConvidado
           aoFechar={() => setAdicionando(false)}
-          aoConfirmar={(escolhidos) => chegaram(escolhidos.map(nomeExibido))}
-          aoUsarNomes={chegaram}
+          aoAdicionar={chegaram}
         />
       )}
 
