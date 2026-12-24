@@ -337,6 +337,17 @@ body.teclado-aberto .clb-enviar {
   color: var(--primario);
 }
 
+/* Pessoa com ampulheta: quem fica esperando. */
+.clb-icone-espera {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.clb-icone-espera .fa-hourglass-half {
+  margin-left: 1px;
+  font-size: 0.7em;
+}
+
 /* Barra inclinada entre jogadores e mesas, como em "4 / 1". */
 .clb-barra {
   width: 2px;
@@ -1139,17 +1150,6 @@ body.teclado-aberto .clb-enviar {
   min-height: 0;
   justify-content: center;
   text-align: center;
-}
-
-/* Título no centro, como nas mesas, e o botão de adicionar no canto. */
-.clb-de-fora-topo {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-}
-
-.clb-de-fora-topo .clb-mesa-titulo {
-  grid-column: 2;
 }
 
 /* A pílula é pequena, mas a área de toque tem 44px. */

@@ -280,17 +280,14 @@ export default function PaginaListaClube({
                   {t('match.club.players', { count: entradas.length })}
                 </span>
               </span>
-              <span className="clb-barra" aria-hidden="true" />
-              <span>
-                <IconeMenu icone="centerpiece" />
-                <strong aria-hidden="true">{numero(totalDeMesas)}</strong>
-                <span className="sr-only">{t('match.club.tables', { count: totalDeMesas })}</span>
-              </span>
               {plano.podeSortear && plano.ficamDeFora > 0 && (
                 <>
                   <span className="clb-barra" aria-hidden="true" />
                   <span title={t('match.club.sitOutTitle', { count: plano.ficamDeFora })}>
-                    <i className="fas fa-user-clock" aria-hidden="true" />
+                    <span className="clb-icone-espera" aria-hidden="true">
+                      <i className="fas fa-user" />
+                      <i className="fas fa-hourglass-half" />
+                    </span>
                     <strong aria-hidden="true">{numero(plano.ficamDeFora)}</strong>
                     <span className="sr-only">
                       {t('match.club.sitOutTitle', { count: plano.ficamDeFora })}: {numero(plano.ficamDeFora)}
@@ -298,6 +295,12 @@ export default function PaginaListaClube({
                   </span>
                 </>
               )}
+              <span className="clb-barra" aria-hidden="true" />
+              <span>
+                <IconeMenu icone="centerpiece" />
+                <strong aria-hidden="true">{numero(totalDeMesas)}</strong>
+                <span className="sr-only">{t('match.club.tables', { count: totalDeMesas })}</span>
+              </span>
             </span>
             {/* Os ícones já dizem jogadores, mesas e quem fica de fora. Texto só para o Sanma e o que falta. */}
             {plano.sanma && (

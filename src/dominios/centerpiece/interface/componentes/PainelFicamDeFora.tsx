@@ -23,15 +23,12 @@ export default function PainelFicamDeFora({
 }) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState(false)
-  if (entradas.length === 0) {
-    return (
-      <div className="clb-de-fora">
-        <button type="button" className="btn-contorno clb-mesa-botao" aria-haspopup="dialog" onClick={aoAdicionar}>
-          <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.addLate')}
-        </button>
-      </div>
-    )
-  }
+  const botaoAdicionar = (
+    <button type="button" className="btn-contorno clb-mesa-botao" aria-haspopup="dialog" onClick={aoAdicionar}>
+      <i className="fas fa-user-plus" aria-hidden="true" /> {t('match.club.addLate')}
+    </button>
+  )
+  if (entradas.length === 0) return <div className="clb-de-fora">{botaoAdicionar}</div>
 
   const escondidos = entradas.length - NOMES_A_VISTA
   const visiveis = aberto ? entradas : entradas.slice(0, NOMES_A_VISTA)
@@ -39,21 +36,9 @@ export default function PainelFicamDeFora({
 
   return (
     <section className="clb-mesa clb-de-fora" aria-label={titulo}>
-      <div className="clb-de-fora-topo">
-        <h3 className="clb-mesa-titulo">
-          {titulo} ({entradas.length})
-        </h3>
-        <button
-          type="button"
-          className="cm-btn-icone"
-          aria-label={t('match.club.addLate')}
-          title={t('match.club.addLate')}
-          aria-haspopup="dialog"
-          onClick={aoAdicionar}
-        >
-          <i className="fas fa-user-plus" aria-hidden="true" />
-        </button>
-      </div>
+      <h3 className="clb-mesa-titulo">
+        {titulo} ({entradas.length})
+      </h3>
       <ul className="clb-mesa-assentos" aria-label={titulo}>
         {visiveis.map((entrada, indice) => (
           <li key={indice} className="clb-assento clb-assento--sem-vento">
@@ -82,6 +67,7 @@ export default function PainelFicamDeFora({
       ) : (
         <p className="clb-mesa-aviso clb-de-fora-ajuda">{t('match.club.sitOutHelp', { count: entradas.length })}</p>
       )}
+      {botaoAdicionar}
     </section>
   )
 }

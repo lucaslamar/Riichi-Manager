@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.26.2 - 2026-12-24
+
+### Alterado
+
+- **Adicionar quem chegou**: o botão agora tem o mesmo estilo do Registrar resultado.
+- **Contagem da lista do clube**: quem fica esperando aparece com uma pessoa e uma ampulheta, ao lado do total de pessoas, e o número de mesas vem por último.
+
 ## 8.26.1 - 2026-12-24
 
 ### Alterado
