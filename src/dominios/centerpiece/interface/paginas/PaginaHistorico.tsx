@@ -11,6 +11,7 @@ import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import type { Cadeira, Partida } from '../../logica/partida'
 import { partidasDoHistorico } from '../../logica/ranking'
 import { cadeirasDaPartida } from '../../logica/partida'
+import { penalidadesDaPartida } from '../../logica/penalidades'
 import { filtrarHistorico, type FiltroTipoMesa } from '../../logica/tipoDaMesa'
 import FiltroTipo from '../componentes/FiltroTipo'
 import BuscaFiltrosLista from '../componentes/BuscaFiltrosLista'
@@ -135,7 +136,11 @@ export default function PaginaHistorico({
     return (
       <section className="ptd-inicio ptd-detalhe-historico">
         <TituloTela titulo={data(aberta.finalizadaEm)} aoVoltar={() => setAbertaId(null)} />
-        <ListaResultado linhas={aberta.resultado ?? []} nomeDe={nomeNa(aberta)} />
+        <ListaResultado
+          linhas={aberta.resultado ?? []}
+          nomeDe={nomeNa(aberta)}
+          penalidades={penalidadesDaPartida(aberta)}
+        />
         {apostasLigadas(aberta.apostas) && (
           <CardAcertoContas linhas={aberta.resultado ?? []} apostas={aberta.apostas} nomeDe={nomeNa(aberta)} />
         )}

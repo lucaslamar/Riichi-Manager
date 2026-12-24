@@ -2305,7 +2305,7 @@
       "title": "Final result",
       "place": "#{{place}}",
       "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "bauda {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2591,6 +2591,17 @@
       "resume": "Tęsti",
       "edit": "Keisti raundą, honba ir dalytoją",
       "discardTitle": "Atmesti šią išsaugotą partiją?"
+    },
+    "penalties": {
+      "title": "Baudos (nebūtina)",
+      "help": "Atimamos iš galutinio rezultato po uma ir nekeičia užimtos vietos.",
+      "chomboFixed": "Kiekvienas chombo atima {{points}}.",
+      "chomboPaid": "Pagal šias taisykles chombo sumokamas prie stalo ir jau yra taškuose.",
+      "chombo": "Chombo",
+      "judge": "Teisėjo bauda",
+      "reason": "Priežastis (nebūtina)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Teisėjas: {{reason}}"
     }
   },
   "spokenTiles": {

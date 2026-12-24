@@ -3,6 +3,8 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import type { MudancaRanking } from '../../logica/ranking'
 import type { Cadeira, ResultadoFinal } from '../../logica/partida'
+import type { Penalidade } from '../../logica/penalidades'
+import { useTextoPenalidades } from '../hooks/useTextoPenalidades'
 import { acertoDoResultado } from '@/dominios/apostas/logica/acerto'
 import { formatarDinheiro, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import CardAcertoContas from './CardAcertoContas'
@@ -14,6 +16,7 @@ import CardAcertoContas from './CardAcertoContas'
  */
 export default function ConfirmarRegistro({
   resultado,
+  penalidades,
   nomeDe,
   mudancas,
   semUma = false,
@@ -25,6 +28,7 @@ export default function ConfirmarRegistro({
   aoFechar,
 }: {
   resultado: readonly ResultadoFinal[]
+  penalidades?: readonly Penalidade[]
   nomeDe: (cadeira: Cadeira) => string
   /** No ranking geral, convidados (fora do cadastro) não têm linha aqui. */
   mudancas: readonly MudancaRanking[]
@@ -42,6 +46,7 @@ export default function ConfirmarRegistro({
   aoFechar: () => void
 }) {
   const { t, numero, idioma } = useI18n()
+  const textoPenalidades = useTextoPenalidades()
   const comSinal = (valor: number) => `${valor > 0 ? '+' : ''}${numero(valor)}`
   const lugar = (posicao: number) => t('match.result.place', { place: posicao })
   const linhas = [...resultado].sort((uma, outra) => uma.colocacao - outra.colocacao)
@@ -104,9 +109,15 @@ export default function ConfirmarRegistro({
                     </>
                   )}
                 </strong>
-                {linha.saiu && linha.multa > 0 && (
+                {/* No W.O. a multa já traz a penalidade da saída: uma linha só. */}
+                {linha.multa > 0 && (
                   <span className="ptd-apoio">
-                    {t('match.result.penalty', { points: numero(linha.multa) })}
+                    {[
+                      t('match.result.penalty', { points: numero(linha.multa) }),
+                      textoPenalidades(penalidades, linha.cadeira),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </span>
                 )}
                 {/* Pontos, uma e oka em colunas pequenas, com o título em cima. */}

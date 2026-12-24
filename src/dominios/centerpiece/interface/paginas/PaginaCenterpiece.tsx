@@ -18,6 +18,8 @@ import { useNomeNoTorneio } from '@/dominios/torneio/interface/hooks/useNomeNoTo
 import { mudancaAoRegistrar } from '@/dominios/torneio/logica/ranking'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { mesasRegistradas, type MesaDoSorteio } from '../../logica/encontroClube'
+import { CADEIRAS } from '../../logica/partida'
+import { penalidadesDaPartida } from '../../logica/penalidades'
 import { usoDoJogadorNasPartidas } from '../../logica/ranking'
 import { useClube } from '../hooks/useClube'
 import { usePartidas } from '../hooks/usePartidas'
@@ -391,6 +393,10 @@ function TelasCenterpiece({
                 )
               : undefined,
             saidasIniciais: substituir?.saidas,
+            penalidadesIniciais: substituir && {
+              lista: penalidadesDaPartida(substituir),
+              jogadorIds: CADEIRAS.map((cadeira) => substituir.assentos[cadeira].jogadorId),
+            },
             atraso: regrasWo
               ? {
                   limite: regrasWo.toleranciaMinutos,

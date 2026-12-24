@@ -1,5 +1,14 @@
 # Changelog - Riichi Manager
 
+## 8.30.0 - 2026-12-24
+
+### Adicionado
+
+- **Penalidades no resultado**: ao registrar uma partida finalizada, avulsa, do clube ou do torneio, dá para lançar chombo e penalidade do juiz, com motivo opcional. Saem do resultado final e não mudam a colocação.
+- Quando a regra paga o chombo na mesa, como no Mangan reverso, só aparece a penalidade do juiz.
+- A multa aparece na confirmação, no histórico, na mesa do torneio e no texto e na imagem da rodada. O motivo fica só no app.
+- Corrigir uma mesa do torneio e Salvar para continuar guardam as penalidades.
+
 ## 8.29.0 - 2026-12-24
 
 ### Adicionado

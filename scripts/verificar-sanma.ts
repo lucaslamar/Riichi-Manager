@@ -409,6 +409,25 @@ caso('partida sanma: pao no ron divide entre os dois', () => {
   )
   assert.deepEqual(depois.placar.pontos, { 0: 19000, 1: 67000, 2: 19000, 3: 0 })
 })
+caso('partida sanma: chombo e juiz saem do final sem mudar a colocação', () => {
+  const dados = {
+    jogadorIds: ['a', 'b', 'c'] as const,
+    nomes: ['a', 'b', 'c'],
+    pontos: [45000, 35000, 25000] as const,
+    pontosPartida: 35000,
+    pontosRetorno: 40000,
+    uma: configSanma.uma,
+    sanma: { regras: REGRAS_SANMA_PADRAO },
+  }
+  const antes = criarPartidaManual('p', configSanma, dados, 'agora').resultado!
+  const penalidades = [
+    { cadeira: 0, tipo: 'chombo', valor: 20 },
+    { cadeira: 0, tipo: 'juiz', valor: 5 },
+  ] as const
+  const depois = criarPartidaManual('p', configSanma, { ...dados, penalidades }, 'agora').resultado!
+  assert.deepEqual(depois.map(({ colocacao }) => colocacao), antes.map(({ colocacao }) => colocacao))
+  assert.deepEqual(depois.map(({ final }, i) => antes[i].final - final), [25, 0, 0])
+})
 caso('partida sanma: resultado final soma zero, só 3 linhas', () => {
   let partida = registrarTsumo(novaSanma(), { vencedor: 1, pagamentoDealer: 4000, pagamentoNaoDealer: 2000 }, ctx())
   partida = { ...partida, placar: { ...partida.placar } }

@@ -6,6 +6,17 @@
  */
 import assert from 'node:assert/strict'
 import { configDoPreset, alterarConfig, type ConfigMesa } from '../src/dominios/centerpiece/logica/configMesa'
+import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
+import {
+  digitarPenalidades,
+  lerPenalidades,
+  penalidadesDaMesa,
+  penalidadesDaPartida,
+  valorDigitavel,
+  valorDoChombo,
+  type Penalidade,
+} from '../src/dominios/centerpiece/logica/penalidades'
+import { dividirPartida, montarPartida } from '../src/services/storage/partidaArmazenada'
 import { umaFixa } from '../src/dominios/centerpiece/logica/uma'
 import {
   ajustarHonba,
@@ -590,6 +601,88 @@ teste('pao aparece no histórico de ações e sobrevive ao JSON', () => {
   )
   assert.deepEqual(historicoDe(anotarHistorico(antes, depois, 'a')).at(-1)?.pao, [3])
   assert.deepEqual(JSON.parse(JSON.stringify(depois)).eventos.at(-1).detalhe.pao, [{ vencedor: 1, responsavel: 3, yakuman: 1 }])
+})
+
+// ─── Chombo e penalidade do juiz no resultado final ──────────────────────────
+
+const EMA = configDoPreset('ema')
+function manual(penalidades: Penalidade[], extra: { config?: ConfigMesa; saidas?: (0 | 1 | 2 | 3)[] } = {}) {
+  const config = extra.config ?? EMA
+  return criarPartidaManual(
+    'm',
+    config,
+    {
+      jogadorIds: IDS,
+      nomes: IDS,
+      pontos: [45000, 35000, 25000, 15000],
+      pontosPartida: 30000,
+      pontosRetorno: 30000,
+      uma: config.uma,
+      saidas: extra.saidas,
+      penalidades,
+    },
+    CTX.agora,
+  )
+}
+const finaisDe = (p: Partida) => [...p.resultado!].sort((a, b) => a.cadeira - b.cadeira).map(({ final }) => final)
+const chombo = (cadeira: 0 | 1 | 2 | 3, valor = 20): Penalidade => ({ cadeira, tipo: 'chombo', valor })
+
+teste('penalidade: sem nenhuma, a partida é a mesma de antes', () => {
+  assert.deepEqual(finaisDe(manual([])), [30, 10, -10, -30])
+  assert.equal('penalidades' in manual([]), false)
+})
+
+teste('penalidade: chombo fixo ×1 e ×2 e juiz saem do final, sem mudar a colocação', () => {
+  assert.deepEqual(finaisDe(manual([chombo(0)])), [10, 10, -10, -30])
+  const duas = manual([chombo(0), chombo(0), { cadeira: 1, tipo: 'juiz', valor: 7.5, motivo: 'x' }])
+  assert.deepEqual(finaisDe(duas), [-10, 2.5, -10, -30])
+  assert.deepEqual(duas.resultado!.map(({ cadeira, colocacao }) => [cadeira, colocacao]), [[0, 1], [1, 2], [2, 3], [3, 4]])
+  assert.deepEqual(duas.resultado!.map(({ multa }) => multa), [40, 7.5, 0, 0])
+})
+
+teste('penalidade: soma com a do W.O.', () => {
+  const config = { ...EMA, saida: { ficaEmUltimo: true, penalidade: 5 } }
+  const linha = manual([chombo(3), { cadeira: 3, tipo: 'juiz', valor: 10 }], { config, saidas: [3] }).resultado!.at(-1)!
+  assert.equal(linha.multa, 35)
+  assert.equal(linha.final, -65)
+})
+
+teste('penalidade: do formulário para a partida e de volta', () => {
+  const digitadas = { a: { chombos: 2, juiz: '', motivo: '' }, c: { chombos: 0, juiz: '7,5', motivo: ' demora ' } }
+  const lista = penalidadesDaMesa(digitadas, IDS, valorDoChombo(EMA))
+  assert.deepEqual(lista, [chombo(0), chombo(0), { cadeira: 2, tipo: 'juiz', valor: 7.5, motivo: 'demora' }])
+  const escrever = (valor: number) => String(valor).replace('.', ',')
+  assert.deepEqual(digitarPenalidades(lista, IDS, escrever).a, digitadas.a)
+  assert.deepEqual(digitarPenalidades(lista, IDS, escrever).c, { chombos: 0, juiz: '7,5', motivo: 'demora' })
+  // Trocar de lugar leva a penalidade junto.
+  assert.deepEqual(penalidadesDaMesa(digitadas, ['c', 'b', 'a', 'd'], 20).map(({ cadeira }) => cadeira), [0, 2, 2])
+  // Quem saiu da mesa não leva penalidade para a partida.
+  assert.deepEqual(penalidadesDaMesa(digitadas, ['b', 'd', null, null], 20), [])
+})
+
+teste('penalidade: Mangan reverso não desconta o chombo, só o juiz', () => {
+  const clube = configDoPreset('padrao')
+  assert.equal(valorDoChombo(clube), null)
+  const digitadas = { a: { chombos: 3, juiz: '10', motivo: '' } }
+  assert.deepEqual(penalidadesDaMesa(digitadas, IDS, valorDoChombo(clube)), [{ cadeira: 0, tipo: 'juiz', valor: 10 }])
+})
+
+teste('penalidade: o campo aceita até 999 com uma casa', () => {
+  for (const bom of ['', '5', '20', '999', '7,', '7,5', '7.5']) assert.ok(valorDigitavel(bom), bom)
+  for (const ruim of ['-5', '1000', '7,55', 'a', ',5']) assert.ok(!valorDigitavel(ruim), ruim)
+})
+
+teste('penalidade: lista salva inválida não derruba nada', () => {
+  assert.deepEqual(lerPenalidades(undefined), [])
+  assert.deepEqual(lerPenalidades([null, { cadeira: 7, tipo: 'juiz', valor: 1 }, { cadeira: 1, tipo: 'x', valor: 1 }, chombo(1)]), [chombo(1)])
+})
+
+teste('penalidade: fica quando o mão a mão é podado, e corrigir traz o chombo da mesa', () => {
+  const partida = manual([chombo(0)])
+  assert.deepEqual(montarPartida(dividirPartida(partida).resumo).penalidades, [chombo(0)])
+  const aoVivo = registrarChombo(criarPartida('p', EMA, IDS, CTX.agora), 2, CTX)
+  assert.deepEqual(penalidadesDaPartida(aoVivo), [chombo(2)])
+  assert.equal(calcularResultado(aoVivo).find(({ cadeira }) => cadeira === 2)?.multa, 20)
 })
 
 console.log(`Partida ok: ${testes} testes.`)

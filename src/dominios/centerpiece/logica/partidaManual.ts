@@ -5,6 +5,7 @@
 import type { RegrasSanma } from '@/compartilhado/mahjong/variante'
 import { alterarConfig, type ConfigMesa } from './configMesa'
 import { calcularResultado, criarPartida, type Cadeira, type Partida } from './partida'
+import type { Penalidade } from './penalidades'
 import type { UmaMesa } from './uma'
 
 interface DadosPartidaManual {
@@ -19,6 +20,8 @@ interface DadosPartidaManual {
   ordemDosVentos?: boolean
   /** W.O.: quem saiu no meio. */
   saidas?: readonly Cadeira[]
+  /** Chombo e penalidade do juiz. */
+  penalidades?: readonly Penalidade[]
   /** Sticks que ficaram na mesa, fora dos pontos de cada um. */
   palitos?: number
   /** Mesa de 3: as regras ficam copiadas na partida, e o 4º lugar, vazio. */
@@ -55,6 +58,7 @@ export function criarPartidaManual(
     registradaManual: true,
     ordemDosVentos: !!dados.ordemDosVentos,
     ...(dados.saidas?.length ? { saidas: [...dados.saidas] } : {}),
+    ...(dados.penalidades?.length ? { penalidades: [...dados.penalidades] } : {}),
   }
   return { ...comPontos, resultado: calcularResultado(comPontos) }
 }

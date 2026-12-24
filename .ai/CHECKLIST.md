@@ -13,6 +13,7 @@
 
 Escolha os testes conforme o impacto; os comandos completos estão em `package.json`.
 
+- Chombo e penalidade do juiz: `npm run test:partida`, `test:sanma`, `test:torneio` (WRC 30, EMA 20, corrigir mantém), `test:exportacao`, `test:backup` e `test:partida-pausada`. No navegador, em 320px, lance um chombo numa mesa de torneio EMA, registre, corrija e veja se o valor volta.
 - Pao: `npm run test:partida` (dealer com 1 honba: 48.300 no tsumo e 24.000 + 24.300 no ron, dois yakuman com um alimentado, ron duplo com varetas) e `npm run test:sanma` (os dois modos de tsumo). No navegador, registre um yakuman pelo Han e Fu e confira a confirmação em 320px.
 - Partidas, ranking e clubes: `npm run test:partida`, `npm run test:ranking` e `npm run test:clube`.
 - Torneios e formatos: `npm run test:torneio` e `npm run test:formatos`.

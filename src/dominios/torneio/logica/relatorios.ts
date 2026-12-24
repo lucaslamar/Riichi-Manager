@@ -4,7 +4,7 @@
  */
 import { LARGURA_ESQUERDA, type BlocoRelatorio, type LinhaRelatorio, type Relatorio, type TomLinha } from '@/compartilhado/relatorio/relatorio'
 import { linhaComVento } from '@/compartilhado/sorteio/textoMesas'
-import { KANJI_VENTO, ORDEM_VENTOS, type Partida, type Vento } from '@/dominios/centerpiece/logica/partida'
+import { KANJI_VENTO, ORDEM_VENTOS, type Partida, type ResultadoFinal, type Vento } from '@/dominios/centerpiece/logica/partida'
 import {
   candidatosAoPrimeiro,
   compararCom,
@@ -14,6 +14,7 @@ import {
   vizinhosDoJogador,
   type DistanciaAlvo,
 } from './distanciaPodio'
+import { penalidadesDaPartida } from '@/dominios/centerpiece/logica/penalidades'
 import { ehMesaFinal } from './formatos/eliminatorio'
 import type { ResultadoPremiacao } from './premiacao'
 import type { LinhaRankingTorneio } from './ranking'
@@ -57,6 +58,8 @@ export function relatorioDaRodada(
     wo: string
     /** Quem saiu no meio: "W.O.". */
     saiu?: string
+    /** Chombo e penalidade do juiz: "multa 20". O motivo nunca sai daqui. */
+    multa?: (valor: number) => string
     /** "5 min". */
     atraso: (minutos: number) => string
   },
@@ -81,21 +84,40 @@ export function relatorioDaRodada(
       return { ...cabecalho, tabela: true, larguraEsquerda: LARGURA_ESQUERDA + 5, linhas }
     }
     if (partida?.resultado?.length) {
+      const penalidades = penalidadesDaPartida(partida)
+      const marcasDe = (resultado: ResultadoFinal) => {
+        // Só o que foi lançado: a penalidade da saída já vai na marca do W.O.
+        const multa = penalidades
+          .filter(({ cadeira }) => cadeira === resultado.cadeira)
+          .reduce((soma, { valor }) => soma + valor, 0)
+        return [
+          resultado.saiu && rotulos.saiu,
+          multa > 0 && rotulos.multa?.(multa),
+          resultado.atraso && rotulos.atraso(resultado.atraso),
+        ]
+          .filter(Boolean)
+          .map((marca) => ` (${marca})`)
+          .join('')
+      }
       const linhas: LinhaRelatorio[] = [...partida.resultado]
         .sort((a, b) => a.colocacao - b.colocacao)
         .map((resultado) => ({
-          esquerda: `${rotulos.colocacao(resultado.colocacao)} ${rotulos.nome(mesa.assentos[resultado.cadeira])}${resultado.saiu && rotulos.saiu ? ` (${rotulos.saiu})` : ''}${resultado.atraso ? ` (${rotulos.atraso(resultado.atraso)})` : ''}`,
+          esquerda: `${rotulos.colocacao(resultado.colocacao)} ${rotulos.nome(mesa.assentos[resultado.cadeira])}${marcasDe(resultado)}`,
           direita: [rotulos.pontosDaMesa(resultado.pontosBrutos), rotulos.pontos(resultado.final)],
           ...tomDe(resultado.final),
         }))
-      const comObservacao = partida.resultado.some(
+      const comObservacao = penalidades.length > 0 || partida.resultado.some(
         (resultado) => resultado.atraso || resultado.saiu,
       )
+      // As marcas não podem ser cortadas junto com um nome longo.
+      const espacoDasMarcas = penalidades.length > 0
+        ? Math.max(9, ...partida.resultado.map((resultado) => marcasDe(resultado).length))
+        : 9
       return {
         ...cabecalho,
         tabela: true,
         corSoNaUltima: true,
-        ...(comObservacao ? { larguraEsquerda: LARGURA_ESQUERDA + 9 } : {}),
+        ...(comObservacao ? { larguraEsquerda: LARGURA_ESQUERDA + espacoDasMarcas } : {}),
         linhas,
       }
     }

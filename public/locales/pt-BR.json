@@ -2541,6 +2541,17 @@
       "resume": "Retomar",
       "edit": "Editar rodada, honba e dealer",
       "discardTitle": "Descartar esta partida salva?"
+    },
+    "penalties": {
+      "title": "Penalidades (opcional)",
+      "help": "Saem do resultado final, depois da uma, e não mudam a colocação.",
+      "chomboFixed": "Cada chombo tira {{points}}.",
+      "chomboPaid": "Nesta regra o chombo é pago na mesa e já está nos pontos.",
+      "chombo": "Chombo",
+      "judge": "Penalidade do juiz",
+      "reason": "Motivo (opcional)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Juiz: {{reason}}"
     }
   },
   "spokenTiles": {

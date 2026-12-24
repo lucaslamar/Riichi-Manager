@@ -2541,6 +2541,17 @@
       "resume": "Resume",
       "edit": "Edit round, honba and dealer",
       "discardTitle": "Discard this saved game?"
+    },
+    "penalties": {
+      "title": "Penalties (optional)",
+      "help": "They come off the final result, after uma, and do not change the placement.",
+      "chomboFixed": "Each chombo takes {{points}}.",
+      "chomboPaid": "With these rules the chombo is paid at the table and is already in the points.",
+      "chombo": "Chombo",
+      "judge": "Referee penalty",
+      "reason": "Reason (optional)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Referee: {{reason}}"
     }
   },
   "spokenTiles": {

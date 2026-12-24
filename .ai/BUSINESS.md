@@ -177,6 +177,19 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Ron duplo: cada vencedor tem o seu pao.
 - Varetas, repetição do dealer, honba e tobi não mudam. Deal-in é só de quem descartou.
 
+### Chombo e penalidade do juiz no resultado (pedido do usuário em 24/12/2026, 8.30.0)
+
+- Vale no Registrar partida finalizada do Riichi: avulsa, clube (também a mesa de Sanma) e torneio. No MCR não aparece.
+- Decidido com o usuário: a penalidade sai do resultado final, depois da uma, não muda a colocação e não vai para os outros jogadores.
+- Chombo: o valor fixo da regra vezes quantos a pessoa fez (0 a 9). WRC tira 30 e EMA tira 20. No torneio vale a regra dele.
+- Mangan ou Yakuman reverso: o chombo já foi pago na mesa e está nos pontos, então o contador some para não descontar duas vezes.
+- Juiz: valor livre em pontos do ranking (até 999, com uma casa) e motivo opcional.
+- Soma com a penalidade do W.O. e com o atraso, que não mudam.
+- A penalidade é da pessoa: trocar de lugar leva junto. Limpar apaga.
+- Aposta (decidido com o usuário): o acerto usa o resultado final já com a penalidade. Como o 1º sempre fica com o que falta para a soma dar zero, a penalidade de outro jogador vai para o 1º no acerto, e a do próprio 1º não muda o acerto.
+- O motivo aparece só no app, nunca no texto nem na imagem da rodada.
+- Corrigir a mesa traz as penalidades salvas e os chombos de valor fixo de uma partida jogada mão a mão.
+
 ### Negativado: tobi (pedido do usuário em 22/11/2026)
 
 - Há mesa em que a partida não acaba quando alguém fica negativado. A escolha (Acaba ou Continua) fica no Registrar partida finalizada, no clube e no torneio, e é copiada para cada partida.

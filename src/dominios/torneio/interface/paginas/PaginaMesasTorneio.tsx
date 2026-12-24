@@ -10,6 +10,8 @@ import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/M
 import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
 import { usePartidasDoTorneio } from '@/dominios/torneio/interface/hooks/usePartidasDoTorneio'
 import { CHAVE_VENTO, KANJI_VENTO, ORDEM_VENTOS, type Partida } from '@/dominios/centerpiece/logica/partida'
+import { penalidadesDaPartida } from '@/dominios/centerpiece/logica/penalidades'
+import { useTextoPenalidades } from '@/dominios/centerpiece/interface/hooks/useTextoPenalidades'
 import { estatisticaDoTorneio } from '../../logica/estatisticaGrade'
 import { deveLembrarBackup, type ModoExportacao } from '../../logica/exportacao'
 import { ACRESCIMO_SEGUNDOS } from '../../logica/configuracao'
@@ -82,6 +84,7 @@ export default function PaginaMesasTorneio({
   aoAbrirEstatisticas: () => void
 } & AcoesMesa) {
   const { t, idioma, numero } = useI18n()
+  const textoPenalidades = useTextoPenalidades()
   const { salvar, definirLista, finalizar, marcarTransferido, torneios } = useTorneios()
   const { partidas, descartarDoTorneio, adicionar, descartar } = usePartidasDoTorneio()
   /** Número da mesa com a folha de ausência aberta. */
@@ -180,6 +183,7 @@ export default function PaginaMesasTorneio({
       status: (status) => t(`tournament.tables.status.${status}`),
       wo: t('tournament.wo.tag'),
       saiu: t('match.leftGame.tag'),
+      multa: (valor) => t('match.result.penalty', { points: numero(valor) }),
       atraso: (minutos) => t('tournament.wo.minutesShort', { minutes: minutos }),
       vento: (vento) => t(CHAVE_VENTO[vento]),
       nome: nomeDe,
@@ -423,6 +427,16 @@ export default function PaginaMesasTorneio({
                           )}
                           {linha.final > 0 ? '+' : ''}
                           {new Intl.NumberFormat(idioma, { maximumFractionDigits: 1 }).format(linha.final)}
+                          {linha.multa > 0 && (
+                            <small className="trn-atraso">
+                              {[
+                                t('match.result.penalty', { points: numero(linha.multa) }),
+                                textoPenalidades(partida && penalidadesDaPartida(partida), linha.cadeira),
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </small>
+                          )}
                           {!!linha.atraso && (
                             <small className="trn-atraso">{t('tournament.wo.lateBy', { minutes: linha.atraso })}</small>
                           )}

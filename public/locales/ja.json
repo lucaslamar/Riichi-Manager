@@ -2236,7 +2236,7 @@
       "title": "Final result",
       "place": "#{{place}}",
       "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "ペナルティ{{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2516,6 +2516,17 @@
       "resume": "再開",
       "edit": "局・本場・親を編集",
       "discardTitle": "この保存した対局を破棄しますか？"
+    },
+    "penalties": {
+      "title": "ペナルティ（任意）",
+      "help": "ウマ適用後の最終成績から引かれ、順位は変わりません。",
+      "chomboFixed": "チョンボ1回につき{{points}}引かれます。",
+      "chomboPaid": "このルールではチョンボは卓上で支払い済みで、点数に含まれています。",
+      "chombo": "チョンボ",
+      "judge": "審判のペナルティ",
+      "reason": "理由（任意）",
+      "chomboTimes": "チョンボ×{{times}}",
+      "judgeReason": "審判：{{reason}}"
     }
   },
   "spokenTiles": {

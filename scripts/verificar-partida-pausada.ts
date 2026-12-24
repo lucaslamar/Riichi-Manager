@@ -64,6 +64,17 @@ async function principal() {
     assert.deepEqual(SALVA.assentos.map((item) => item.vento), ['leste', 'sul', 'oeste', 'norte'])
   })
 
+  await teste('penalidades: vão e voltam, e a salva antiga abre sem elas', () => {
+    const penalidades = [
+      { cadeira: 1 as const, tipo: 'chombo' as const, valor: 30 },
+      { cadeira: 1 as const, tipo: 'juiz' as const, valor: 5, motivo: 'demora' },
+    ]
+    const com = { ...SALVA, penalidades }
+    assert.deepEqual(lerPartidaPausada(JSON.parse(JSON.stringify(com))), com)
+    assert.equal('penalidades' in lerPartidaPausada(SALVA)!, false)
+    assert.deepEqual(lerPartidaPausada({ ...SALVA, penalidades: 'x' }), SALVA)
+  })
+
   await teste('o dealer sai da rodada', () => {
     assert.deepEqual(([1, 2, 3, 4] as const).map(dealerDaRodada), [0, 1, 2, 3])
   })

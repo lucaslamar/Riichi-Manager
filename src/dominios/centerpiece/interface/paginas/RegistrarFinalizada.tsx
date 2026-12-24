@@ -46,6 +46,14 @@ import {
 import { completarQuarto, lerPontos } from '../../logica/entradaPontos'
 import CalculadoraPontosSheet from '../componentes/CalculadoraPontosSheet'
 import AtrasoRegistro from '../componentes/AtrasoRegistro'
+import PenalidadesRegistro from '../componentes/PenalidadesRegistro'
+import {
+  digitarPenalidades,
+  penalidadesDaMesa,
+  valorDoChombo,
+  type Penalidade,
+  type PenalidadesDigitadas,
+} from '../../logica/penalidades'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import RodapeRegistro from '../componentes/RodapeRegistro'
 import CardAssento from '../componentes/CardAssento'
@@ -133,6 +141,8 @@ export default function RegistrarFinalizada({
     pontosIniciais?: readonly number[]
     /** Corrigir: quem saiu no meio (W.O.). */
     saidasIniciais?: readonly Cadeira[]
+    /** Corrigir: chombo e penalidade do juiz, e quem estava em cada lugar. */
+    penalidadesIniciais?: { lista: readonly Penalidade[]; jogadorIds: readonly string[] }
     atraso?: {
       limite: number
       porMinuto: number
@@ -282,6 +292,18 @@ export default function RegistrarFinalizada({
     ),
   )
   const [atrasos, setAtrasos] = useState<Readonly<Record<string, number>>>(() => torneio?.atraso?.iniciais ?? {})
+  /** Por jogador, para trocar de lugar sem perder. */
+  const [penalidades, setPenalidades] = useState<PenalidadesDigitadas>(() => {
+    const iniciais = retomada?.penalidades
+      ? { lista: retomada.penalidades, jogadorIds: retomada.assentos.map(({ jogadorId }) => jogadorId) }
+      : torneio?.penalidadesIniciais
+    return iniciais ? digitarPenalidades(iniciais.lista, iniciais.jogadorIds, numero) : {}
+  })
+  const valorChombo = valorDoChombo(base)
+  const listaPenalidades = useMemo(
+    () => penalidadesDaMesa(penalidades, assentosRiichi, valorChombo),
+    [penalidades, assentosRiichi, valorChombo],
+  )
   const [escolhendo, setEscolhendo] = useState<number | null>(null)
   /** Torneio: jogador com a calculadora de pontos aberta. */
   const [calculando, setCalculando] = useState<Cadeira | null>(null)
@@ -329,6 +351,7 @@ export default function RegistrarFinalizada({
               uma,
               ordemDosVentos,
               saidas: cadeirasQueSairam,
+              penalidades: listaPenalidades,
               // Os sticks salvos só contam se ainda faltam na soma.
               palitos:
                 andamento.palitos > 0 && fechamento.depositosNaMesa === andamento.palitos
@@ -340,7 +363,7 @@ export default function RegistrarFinalizada({
         : null,
     // A prévia só depende do que foi digitado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [completo, assentos, efetivos.join(), pontosPartida, pontosRetorno, uma, base, ordemDosVentos, saidas, regraSaida, andamento.palitos, regrasSanma],
+    [completo, assentos, efetivos.join(), pontosPartida, pontosRetorno, uma, base, ordemDosVentos, saidas, listaPenalidades, regraSaida, andamento.palitos, regrasSanma],
   )
 
   const previaMcr =
@@ -402,6 +425,7 @@ export default function RegistrarFinalizada({
   ]
     .filter(Boolean)
     .join(' · ')
+  const sentados = assentos.flatMap((id) => (id ? [{ id, nome: nomeDe(id) ?? '—' }] : []))
   const nomeDaPrevia = (cadeira: number) => nomeDe(assentos[cadeira]) ?? '—'
   const mudarSaida = (lugar: number, saiu: boolean) =>
     setSaidas((atuais) => atuais.map((atual, indice) => (indice === lugar ? saiu : atual)))
@@ -433,6 +457,7 @@ export default function RegistrarFinalizada({
           saiu: saidas[lugar],
         })),
         ...(encontro ? { encontro } : {}),
+        ...(listaPenalidades.length ? { penalidades: listaPenalidades } : {}),
       }),
     )
     setFolhaAndamento(null)
@@ -446,6 +471,7 @@ export default function RegistrarFinalizada({
     pontos.some(Boolean) ||
     cadeirasQueSairam.length > 0 ||
     Object.values(atrasos).some(Boolean) ||
+    Object.values(penalidades).some(({ chombos, juiz }) => chombos > 0 || juiz !== '') ||
     (!lugaresDoSorteio && assentos.some(Boolean))
   const limparMesa = () => {
     const vazios = lugares.map(() => null)
@@ -460,6 +486,7 @@ export default function RegistrarFinalizada({
       setPontos(lugares.map(() => ''))
       setSaidas(lugares.map(() => false))
       setAtrasos({})
+      setPenalidades({})
       setAndamento(ANDAMENTO_INICIAL)
     }
     setLimpando(false)
@@ -602,11 +629,20 @@ export default function RegistrarFinalizada({
 
       {torneio?.atraso && (
         <AtrasoRegistro
-          jogadores={assentos.flatMap((id) => (id ? [{ id, nome: nomeDe(id) ?? '—' }] : []))}
+          jogadores={sentados}
           minutos={atrasos}
           limite={torneio.atraso.limite}
           porMinuto={torneio.atraso.porMinuto}
           aoMudar={(id, minutos) => setAtrasos({ ...atrasos, [id]: minutos })}
+        />
+      )}
+
+      {!chines && sentados.length > 0 && (
+        <PenalidadesRegistro
+          jogadores={sentados}
+          digitadas={penalidades}
+          valorChombo={valorChombo}
+          aoMudar={(id, digitada) => setPenalidades({ ...penalidades, [id]: digitada })}
         />
       )}
 
@@ -746,6 +782,7 @@ export default function RegistrarFinalizada({
       {confirmando && previa?.resultado && (
         <ConfirmarRegistro
           resultado={previa.resultado}
+          penalidades={previa.penalidades}
           nomeDe={nomeDaPrevia}
           semUma={chines}
           comPontos={!!mesaMcr?.torneio}

@@ -9,6 +9,7 @@ import type { EntradaHistorico } from './historicoAcoes'
 import type { ResumoMaos } from './resumoPartida'
 import { valorPorHonba } from '@/compartilhado/mahjong/pontuacao'
 import { pagamentosChombo } from './aplicarChombo'
+import { penalidadesDaPartida, type Penalidade } from './penalidades'
 import { paoVale, variacaoDaVitoria, type Pao } from './pao'
 import { calcularOka, type ConfigMesa } from './configMesa'
 import { desmarcarRiichi, type Lance, type RegistroMao } from './descartes'
@@ -123,6 +124,8 @@ export interface Partida {
   vez: EstadoVez
   /** Linha do tempo da mão atual; só existe com "Registrar descartes" em uso. */
   registro?: RegistroMao
+  /** Chombo e penalidade do juiz lançados no resultado final. Ausente = nenhuma. */
+  penalidades?: Penalidade[]
   status: 'em_andamento' | 'finalizada'
   criadaEm: string
   finalizadaEm?: string
@@ -696,13 +699,20 @@ export function sortearAssentos<T>(itens: readonly T[], aleatorio: () => number)
 
 const arredondar = (valor: number) => Math.round(valor * 100) / 100
 
+/** O que sai do resultado de cada um, em pontos do ranking. */
+function multasDaPartida(partida: Partida): PorCadeira<number> {
+  const multas = porCadeira(() => 0)
+  for (const { cadeira, valor } of penalidadesDaPartida(partida)) multas[cadeira] += valor
+  return multas
+}
+
 /**
  * Pontuação final. Empate de pontos divide a uma (e a oka) entre os empatados e
  * eles ficam com a mesma colocação; palitos que sobram vão para o 1º conforme a regra.
  */
 export function calcularResultado(partida: Partida): ResultadoFinal[] {
   if (partida.variante === 'sanma') return calcularResultadoSanma(partida)
-  const { placar, config, assentos, eventos, saidas = [] } = partida
+  const { placar, config, assentos, saidas = [] } = partida
   const pontos = { ...placar.pontos }
   const regraSaida = config.saida ?? REGRA_SAIDA_PADRAO
   const paraColocar = (cadeira: Cadeira) =>
@@ -723,11 +733,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
     CADEIRAS.map((cadeira) => pontos[cadeira]),
     CADEIRAS.map((cadeira) => colocar[cadeira]),
   )
-  const multas = porCadeira(() => 0)
-  for (const evento of eventos) {
-    const multa = evento.detalhe?.multa
-    if (multa) multas[multa.cadeira] += multa.valor
-  }
+  const multas = multasDaPartida(partida)
 
   return ordenadas.map((cadeira) => {
     const empatadas = ordenadas.filter((outra) => colocar[outra] === colocar[cadeira])
@@ -735,7 +741,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
     const uma = umas[cadeira]
     const okaAqui = inicio === 0 ? oka / empatadas.length : 0
     const saiu = saidas.includes(cadeira)
-    const multa = multas[cadeira] / 1000 + (saiu ? regraSaida.penalidade : 0)
+    const multa = multas[cadeira] + (saiu ? regraSaida.penalidade : 0)
     return {
       ...(saiu ? { saiu: true as const } : {}),
       cadeira,
@@ -755,7 +761,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
  * entre as 3 cadeiras. Palitos e chombo de valor fixo seguem a regra da mesa.
  */
 function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
-  const { placar, config, assentos, eventos } = partida
+  const { placar, config, assentos } = partida
   const regras = regrasSanmaDa(partida)
   const pontos = { ...placar.pontos }
 
@@ -766,11 +772,7 @@ function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
     for (const cadeira of primeiros) pontos[cadeira] += parte
   }
 
-  const multas = porCadeira(() => 0)
-  for (const evento of eventos) {
-    const multa = evento.detalhe?.multa
-    if (multa) multas[multa.cadeira] += multa.valor
-  }
+  const multas = multasDaPartida(partida)
 
   const finais = calcularResultadoFinal(
     CADEIRAS_SANMA.map((cadeira) => pontos[cadeira]),
@@ -778,7 +780,7 @@ function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
   )
   return CADEIRAS_SANMA.map((cadeira, indice) => {
     const linha = finais[indice]
-    const multa = multas[cadeira] / 1000
+    const multa = multas[cadeira]
     return {
       cadeira,
       jogadorId: assentos[cadeira].jogadorId,

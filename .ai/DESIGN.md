@@ -297,6 +297,13 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 - No ron duplo, cada linha de pao traz embaixo o nome de quem venceu.
 - Histórico das mãos e de ações: "Pao: nome".
 
+## Penalidades no registro (8.30.0)
+
+- Seção fechada "Penalidades (opcional)" logo depois do Atraso, no mesmo padrão. Só aparece com alguém sentado e abre sozinha quando já tem valor.
+- Por jogador, um `fieldset` com o nome em cima, Chombo (`select` de 0 a 9) e Penalidade do juiz lado a lado, campos de 44px. O motivo ocupa a linha de baixo e só aparece depois do valor.
+- Duas linhas de ajuda: de onde sai o desconto e quanto vale cada chombo (ou que ele já foi pago na mesa).
+- Resultado: "multa 25 · Chombo ×1 · Juiz: motivo" na confirmação e no card da mesa do torneio. No Histórico, a multa fica na linha dos pontos e o detalhe embaixo. Texto e imagem da rodada: só "(multa 25)" depois do nome.
+
 ## Apostas (8.20.0)
 
 - Na Nova partida, a aposta é a última aba da folha de regras da mesa ("Apostas"), para não mexer no grid da tela, travado no iPad. Ligada, o resumo das regras ganha uma linha "Apostas · R$ 0,25 a cada 1.000 pontos". Desligada, a tela fica igual à de antes. O Torneio não tem a aba.

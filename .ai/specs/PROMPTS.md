@@ -433,6 +433,43 @@ Strings in the 7 locales, aria-labels, 44px. Update BUSINESS, DESIGN, ARCHITECTU
 Commit: "feat: adiciona pao na batida de yakuman".
 ```
 
+## ✅ 46 · Registro final: chombo e penalidade do juiz
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/penalidades-registro. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 46, add "## 46 · Registro final: chombo e penalidade do juiz" with this prompt after step 45, then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: with no penalty, results, ranking, exports and bets are identical to today. Late minutes (atraso), WO and W.O. no meio da partida keep their rules and values. The MCR path does not change.
+
+Context: a chombo only exists in the hand-by-hand match (`registrarChombo`). Tournament tables and "Registrar partida finalizada" save only the final score, so the organizer cannot record a chombo or a referee penalty there.
+
+CONFIRM WITH LUCAS BEFORE CODING (ask once; these defaults are a proposal):
+  a) The penalty is subtracted from the final score after uma, never changes the placement at the table and is not given to the other players (default: yes, as the fixed chombo works today).
+  b) With a bet on, the settlement uses the final score with the penalty included (default: yes, BUSINESS says the base is `final`).
+  c) A referee penalty has a free value in ranking points and an optional short reason (default: yes).
+
+1. Data: optional `penalidades` in `Partida`, a list of { cadeira, tipo: 'chombo' | 'juiz', valor, motivo? }, with `valor` in ranking points (20 = −20,0). Keep it at the top level of the game and NOT in `eventos`: old games lose the hand-by-hand details (partidaArmazenada.ts), and the penalty must survive. `calcularResultado` and `calcularResultadoSanma` add it to the existing `multa`. Missing = none.
+2. Chombo value:
+   - Rule with fixed chombo: use `config.chombo.valor / 1000`, multiplied by how many chombo the player made.
+   - Rule with mangan or yakuman reverso: the points were already paid at the table and are inside the final score. Do not subtract again: hide the chombo counter and explain it in one line. The referee penalty stays available.
+   - The tournament uses the chombo of its own `config`. Check that WRC gives 30 and EMA gives 20.
+3. UI in RegistrarFinalizada (avulsa, clube and torneio, Riichi only): a closed "Penalidades" section next to the late minutes, following the AtrasoRegistro pattern. One line per player: chombo counter (0 to 9) and referee penalty (value and reason). Opens by itself when there is a value.
+   The penalty belongs to the person: key it by player id, so swapping seats carries it along, as `atrasos` does. "Limpar" clears it, and it counts as "something typed".
+4. Correcting a tournament table must reload the saved penalties (`penalidadesIniciais`, like `saidasIniciais`). "Salvar para continuar" stores them in an optional field of PartidaPausada; old saved games load without it.
+5. Show it everywhere the result appears:
+   - ConfirmarRegistro today shows `multa` only when `linha.saiu`: show it for any penalty. Do not show the same value twice for someone with W.O.
+   - Histórico, tournament table card and the round text and image (`relatorioDaRodada` only marks atraso and saiu).
+   - The reason is visible in the app only, never in the shared text or image.
+6. Export/import of the tournament and backup carry the field; old files load without it, with no schema bump.
+7. Tests:
+   - verificar-partida.ts: fixed chombo ×1 and ×2, referee penalty, both together with W.O., placement unchanged, Sanma.
+   - verificar-torneio.ts: the ranking drops by the penalty, correcting a table keeps it, WRC = 30 and EMA = 20, mangan reverso does not subtract twice.
+   - verificar-exportacao.ts, verificar-backup.ts and verificar-partida-pausada.ts: round trip with and without the field.
+
+Strings in the 7 locales, aria-labels, 44px. Update BUSINESS (Torneio and Registro), DESIGN, ARCHITECTURE and CHECKLIST. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: registra chombo e penalidade no resultado final".
+```
+
 ---
 
 ## 30 · Melhor descarte: confirmar e correção na mão
