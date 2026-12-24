@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.30.1 - 2026-12-24
+
+### Alterado
+
+- **Penalidades** agora fica na calculadora de pontos de cada jogador e abre numa janela só dele, no lugar da seção que expandia na tela do registro.
+- O lugar do jogador mostra a multa embaixo dos pontos.
+
 ## 8.30.0 - 2026-12-24
 
 ### Adicionado

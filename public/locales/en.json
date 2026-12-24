@@ -2543,7 +2543,7 @@
       "discardTitle": "Discard this saved game?"
     },
     "penalties": {
-      "title": "Penalties (optional)",
+      "title": "Penalties",
       "help": "They come off the final result, after uma, and do not change the placement.",
       "chomboFixed": "Each chombo takes {{points}}.",
       "chomboPaid": "With these rules the chombo is paid at the table and is already in the points.",

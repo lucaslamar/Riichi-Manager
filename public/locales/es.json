@@ -2550,7 +2550,7 @@
       "discardTitle": "¿Descartar esta partida guardada?"
     },
     "penalties": {
-      "title": "Penalizaciones (opcional)",
+      "title": "Penalizaciones",
       "help": "Se descuentan del resultado final, después de la uma, y no cambian la posición.",
       "chomboFixed": "Cada chombo resta {{points}}.",
       "chomboPaid": "Con esta regla el chombo se paga en la mesa y ya está en los puntos.",

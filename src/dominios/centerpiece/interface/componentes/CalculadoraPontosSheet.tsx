@@ -55,6 +55,8 @@ export default function CalculadoraPontosSheet({
   aoConfirmar,
   aoNavegar,
   aoCalcularMao,
+  aoPenalizar,
+  multa = 0,
   aoMostrarCalculadora,
   aoFechar,
   sanma = false,
@@ -85,6 +87,10 @@ export default function CalculadoraPontosSheet({
    * para gravar antes.
    */
   aoCalcularMao?: (pontos: number | null | undefined) => void
+  /** Abre as penalidades do jogador. Ausente: sem o botão (MCR). */
+  aoPenalizar?: () => void
+  /** O que as penalidades já tiram do resultado dele. */
+  multa?: number
   /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
   aoMostrarCalculadora?: (aberta: boolean) => void
   aoFechar: () => void
@@ -415,6 +421,18 @@ export default function CalculadoraPontosSheet({
             <i className="fas fa-calculator" aria-hidden="true" />{' '}
             {t('tournament.points.calculateHand')}
           </button>
+          {aoPenalizar && (
+            <button
+              type="button"
+              className={`btn-contorno cpt-calcular cpt-penalidade${multa > 0 ? ' cpt-wo--ativo' : ''}`}
+              aria-haspopup="dialog"
+              aria-label={[t('match.penalties.title'), multa > 0 && `−${numero(multa)}`].filter(Boolean).join(', ')}
+              onClick={aoPenalizar}
+            >
+              <i className="fas fa-gavel" aria-hidden="true" />{' '}
+              <span>{multa > 0 ? `−${numero(multa)}` : t('match.penalties.title')}</span>
+            </button>
+          )}
 
           <div className={`cpt-teclado${comZeros ? '' : ' cpt-teclado--sem-zeros'}`}>
             {tecla('C', t('tournament.points.clear'), () => setExpressao(''), ' cpt-tecla--acao')}

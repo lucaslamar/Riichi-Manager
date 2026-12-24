@@ -2518,7 +2518,7 @@
       "discardTitle": "放弃这场已保存的对局？"
     },
     "penalties": {
-      "title": "处罚（可选）",
+      "title": "处罚",
       "help": "在计算马点后从最终成绩中扣除，不改变名次。",
       "chomboFixed": "每次错和扣{{points}}。",
       "chomboPaid": "按此规则，错和已在牌桌上支付，并已计入点数。",

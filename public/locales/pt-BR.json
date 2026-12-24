@@ -2543,7 +2543,7 @@
       "discardTitle": "Descartar esta partida salva?"
     },
     "penalties": {
-      "title": "Penalidades (opcional)",
+      "title": "Penalidades",
       "help": "Saem do resultado final, depois da uma, e não mudam a colocação.",
       "chomboFixed": "Cada chombo tira {{points}}.",
       "chomboPaid": "Nesta regra o chombo é pago na mesa e já está nos pontos.",

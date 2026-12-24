@@ -46,9 +46,10 @@ import {
 import { completarQuarto, lerPontos } from '../../logica/entradaPontos'
 import CalculadoraPontosSheet from '../componentes/CalculadoraPontosSheet'
 import AtrasoRegistro from '../componentes/AtrasoRegistro'
-import PenalidadesRegistro from '../componentes/PenalidadesRegistro'
+import ModalPenalidades from '../componentes/ModalPenalidades'
 import {
   digitarPenalidades,
+  PENALIDADE_VAZIA,
   penalidadesDaMesa,
   valorDoChombo,
   type Penalidade,
@@ -304,6 +305,11 @@ export default function RegistrarFinalizada({
     () => penalidadesDaMesa(penalidades, assentosRiichi, valorChombo),
     [penalidades, assentosRiichi, valorChombo],
   )
+  /** Quanto sai do resultado de quem está no lugar. */
+  const multaDe = (lugar: number) =>
+    listaPenalidades.reduce((soma, { cadeira, valor }) => soma + (cadeira === lugar ? valor : 0), 0)
+  /** Por cima da calculadora de pontos, só com o jogador dela. */
+  const [penalizando, setPenalizando] = useState(false)
   const [escolhendo, setEscolhendo] = useState<number | null>(null)
   /** Torneio: jogador com a calculadora de pontos aberta. */
   const [calculando, setCalculando] = useState<Cadeira | null>(null)
@@ -425,7 +431,6 @@ export default function RegistrarFinalizada({
   ]
     .filter(Boolean)
     .join(' · ')
-  const sentados = assentos.flatMap((id) => (id ? [{ id, nome: nomeDe(id) ?? '—' }] : []))
   const nomeDaPrevia = (cadeira: number) => nomeDe(assentos[cadeira]) ?? '—'
   const mudarSaida = (lugar: number, saiu: boolean) =>
     setSaidas((atuais) => atuais.map((atual, indice) => (indice === lugar ? saiu : atual)))
@@ -588,6 +593,8 @@ export default function RegistrarFinalizada({
               ? t(`winds.${['east', 'south', 'west', 'north'][lugar]}`)
               : String(lugar + 1)
             const nomeFalado = nomes.apoio ?? nomes.principal
+            const multa = multaDe(lugar)
+            const textoMulta = multa > 0 ? t('match.result.penalty', { points: numero(multa) }) : null
             return (
               <CardAssento
                 key={lugar}
@@ -596,27 +603,33 @@ export default function RegistrarFinalizada({
                 principal={nomes.principal}
                 apoio={nomes.apoio}
                 ocupado={valor !== null}
-                rotulo={
+                rotulo={[
                   valor === null
                     ? t('tournament.points.seatEmpty', { wind: vento, name: nomeFalado })
                     : t(saidas[lugar] ? 'match.leftGame.seat' : 'tournament.points.seatFilled', {
                         wind: vento,
                         name: nomeFalado,
                         points: numero(valor),
-                      })
-                }
+                      }),
+                  textoMulta,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
                 destaque={
-                  saidas[lugar] ? (
-                    <span className="ptd-assento-pontos ptd-assento-pontos--wo">
-                      {t('match.leftGame.tag')}
-                    </span>
-                  ) : (
-                    <span
-                      className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
-                    >
-                      {valor === null ? t('tournament.points.points') : numero(valor)}
-                    </span>
-                  )
+                  <>
+                    {saidas[lugar] ? (
+                      <span className="ptd-assento-pontos ptd-assento-pontos--wo">
+                        {t('match.leftGame.tag')}
+                      </span>
+                    ) : (
+                      <span
+                        className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
+                      >
+                        {valor === null ? t('tournament.points.points') : numero(valor)}
+                      </span>
+                    )}
+                    {textoMulta && <span className="ptd-assento-apoio fin-negativo">{textoMulta}</span>}
+                  </>
                 }
                 aoTocar={() => setCalculando(lugar)}
                 // Trocar alguém da mesa: toque longo.
@@ -629,20 +642,11 @@ export default function RegistrarFinalizada({
 
       {torneio?.atraso && (
         <AtrasoRegistro
-          jogadores={sentados}
+          jogadores={assentos.flatMap((id) => (id ? [{ id, nome: nomeDe(id) ?? '—' }] : []))}
           minutos={atrasos}
           limite={torneio.atraso.limite}
           porMinuto={torneio.atraso.porMinuto}
           aoMudar={(id, minutos) => setAtrasos({ ...atrasos, [id]: minutos })}
-        />
-      )}
-
-      {!chines && sentados.length > 0 && (
-        <PenalidadesRegistro
-          jogadores={sentados}
-          digitadas={penalidades}
-          valorChombo={valorChombo}
-          aoMudar={(id, digitada) => setPenalidades({ ...penalidades, [id]: digitada })}
         />
       )}
 
@@ -848,6 +852,8 @@ export default function RegistrarFinalizada({
           // No Sanma o resultado não olha quem saiu.
           saiu={chines || sanma ? undefined : saidas[calculando]}
           sanma={sanma}
+          multa={multaDe(calculando)}
+          aoPenalizar={chines ? undefined : () => setPenalizando(true)}
           aoCalcularMao={
             chines
               ? (valor) => {
@@ -877,6 +883,20 @@ export default function RegistrarFinalizada({
               : undefined
             setCalculando(proximo === undefined ? null : (proximo as Cadeira))
           }}
+        />
+      )}
+
+      {penalizando && calculando !== null && assentos[calculando] && (
+        <ModalPenalidades
+          nome={nomeDaPrevia(calculando)}
+          inicial={penalidades[assentos[calculando]] ?? PENALIDADE_VAZIA}
+          valorChombo={valorChombo}
+          aoSalvar={(digitada) => {
+            const id = assentos[calculando]
+            if (id) setPenalidades({ ...penalidades, [id]: digitada })
+            setPenalizando(false)
+          }}
+          aoFechar={() => setPenalizando(false)}
         />
       )}
 

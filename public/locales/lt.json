@@ -2593,7 +2593,7 @@
       "discardTitle": "Atmesti šią išsaugotą partiją?"
     },
     "penalties": {
-      "title": "Baudos (nebūtina)",
+      "title": "Baudos",
       "help": "Atimamos iš galutinio rezultato po uma ir nekeičia užimtos vietos.",
       "chomboFixed": "Kiekvienas chombo atima {{points}}.",
       "chomboPaid": "Pagal šias taisykles chombo sumokamas prie stalo ir jau yra taškuose.",

@@ -299,8 +299,8 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 
 ## Penalidades no registro (8.30.0)
 
-- Seção fechada "Penalidades (opcional)" logo depois do Atraso, no mesmo padrão. Só aparece com alguém sentado e abre sozinha quando já tem valor.
-- Por jogador, um `fieldset` com o nome em cima, Chombo (`select` de 0 a 9) e Penalidade do juiz lado a lado, campos de 44px. O motivo ocupa a linha de baixo e só aparece depois do valor.
+- Botão "Penalidades" (martelo) na calculadora de pontos, ao lado do Calcular mão, que abre um modal só daquele jogador (pedido do usuário em 24/12/2026, 8.30.1, no lugar da seção que expandia: passava despercebida). Com multa, o botão fica marcado e mostra "−27,5", e o card do lugar mostra "multa 27,5" embaixo dos pontos. Em telas de até 600px de altura vira só o ícone.
+- No modal, Chombo (`select` de 0 a 9) e Penalidade do juiz lado a lado, campos de 44px. O motivo ocupa a linha de baixo e só aparece depois do valor. Cancelar descarta e Salvar grava, sem depender do OK dos pontos.
 - Duas linhas de ajuda: de onde sai o desconto e quanto vale cada chombo (ou que ele já foi pago na mesa).
 - Resultado: "multa 25 · Chombo ×1 · Juiz: motivo" na confirmação e no card da mesa do torneio. No Histórico, a multa fica na linha dos pontos e o detalhe embaixo. Texto e imagem da rodada: só "(multa 25)" depois do nome.
 
