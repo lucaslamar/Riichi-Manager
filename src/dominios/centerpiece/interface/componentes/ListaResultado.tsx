@@ -1,50 +1,78 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
+import { acertoDoResultado } from '@/dominios/apostas/logica/acerto'
+import { formatarDinheiro, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
 import type { Cadeira, ResultadoFinal } from '../../logica/partida'
+import type { Penalidade } from '../../logica/penalidades'
+import { useTextoPenalidades } from '../hooks/useTextoPenalidades'
+import { TransferenciasAcerto } from './AcertoContas'
 
-/** Colocação, pontos brutos, uma/oka aplicados e pontuação final. */
+const corDo = (valor: number) => (valor < 0 ? 'ptd-negativo' : valor > 0 ? 'ptd-positivo' : undefined)
+
+/**
+ * Resultado final em lista agrupada: nome e pontuação final em destaque, a conta
+ * embaixo e, com aposta, o saldo em RC e quem paga quem no grupo seguinte.
+ */
 export default function ListaResultado({
   linhas,
   nomeDe,
+  penalidades,
+  apostas,
 }: {
   linhas: readonly ResultadoFinal[]
   nomeDe: (cadeira: Cadeira) => string
+  penalidades?: readonly Penalidade[]
+  /** Só quando a aposta está ligada. */
+  apostas?: ConfigApostas
 }) {
-  const { t, numero } = useI18n()
-  const chines = useModoJogoAtual() === 'mcr'
+  const { t, numero, idioma } = useI18n()
+  const textoPenalidades = useTextoPenalidades()
+  // No MCR o total já é o ponto da mesa, sem uma nem oka.
+  const comUma = useModoJogoAtual() !== 'mcr'
   const comSinal = (valor: number) => `${valor > 0 ? '+' : ''}${numero(valor)}`
+  const saldos = apostas ? acertoDoResultado(linhas, apostas).linhas : []
 
   return (
-    <ol className="ptd-resultado-lista">
-      {linhas.map((linha) => (
-        <li key={linha.cadeira}>
-          <span className="ptd-resultado-lugar">
-            {t('match.result.place', { place: linha.colocacao })}
-          </span>
-          <div className="ptd-resultado-dados">
-            <strong>{nomeDe(linha.cadeira)}</strong>
-            <span className="ptd-apoio">
-              {chines
-                ? t('placar.mcr.qtdPontos', { pontos: numero(linha.pontosBrutos) })
-                : t('match.result.breakdown', {
-                    raw: numero(linha.pontosBrutos),
-                    uma: comSinal(linha.uma),
-                    oka: comSinal(linha.oka),
-                  })}
-              {linha.multa > 0
-                ? ` · ${t('match.result.penalty', { points: numero(linha.multa) })}`
-                : ''}
-            </span>
-            {linha.saiu && <span className="ptd-apoio">{t('match.leftGame.tag')}</span>}
-            {!!linha.atraso && (
-              <span className="ptd-apoio">{t('tournament.wo.lateBy', { minutes: linha.atraso })}</span>
-            )}
-          </div>
-          <strong className={linha.final < 0 ? 'ptd-negativo' : 'ptd-positivo'}>
-            {comSinal(linha.final)}
-          </strong>
-        </li>
-      ))}
-    </ol>
+    <div className="ptd-grupos">
+      <ol className="ptd-grupo">
+        {linhas.map((linha) => {
+          const saldo = saldos.find(({ id }) => id === String(linha.cadeira))?.centavos ?? 0
+          const conta = [
+            comUma && `${t('tableConfig.umaLabel')}\u00a0${comSinal(linha.uma)}`,
+            comUma && linha.oka !== 0 && `${t('tableConfig.okaLabel')}\u00a0${comSinal(linha.oka)}`,
+          ].filter(Boolean)
+          const nota = [
+            linha.saiu && t('match.leftGame.tag'),
+            linha.multa > 0 && t('match.result.penalty', { points: numero(linha.multa) }),
+            textoPenalidades(penalidades, linha.cadeira),
+            linha.atraso && t('tournament.wo.lateBy', { minutes: linha.atraso }),
+          ].filter(Boolean)
+          return (
+            <li key={linha.cadeira} className="ptd-grupo-linha">
+              <span className="ptd-resultado-lugar">
+                {t('match.result.place', { place: linha.colocacao })}
+              </span>
+              <div className="ptd-resultado-dados">
+                <strong>{nomeDe(linha.cadeira)}</strong>
+                <span className="ptd-apoio">
+                  {t('match.cards.pointsSpoken', { points: numero(linha.pontosBrutos) })}
+                </span>
+                {conta.length > 0 && <span className="ptd-apoio">{conta.join(' · ')}</span>}
+                {nota.length > 0 && <span className="ptd-apoio">{nota.join(' · ')}</span>}
+              </div>
+              <div className="ptd-resultado-valores">
+                <strong className={corDo(linha.final)}>{comSinal(linha.final)}</strong>
+                {apostas && (
+                  <span className="ptd-apoio">
+                    {`${saldo > 0 ? '+' : ''}${formatarDinheiro(saldo, idioma)}`}
+                  </span>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      {apostas && <TransferenciasAcerto linhas={linhas} apostas={apostas} nomeDe={nomeDe} />}
+    </div>
   )
 }

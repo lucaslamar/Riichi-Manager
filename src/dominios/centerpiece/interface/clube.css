@@ -728,6 +728,10 @@ body.teclado-aberto .clb-enviar {
   background: var(--cor-superficie-alt, var(--fundo));
 }
 
+.cm-celula--sem-vento {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
 /* Faixa lateral do dealer (em andamento) ou do 1º lugar (histórico). */
 .cm-celula--destaque {
   box-shadow: inset 4px 0 0 var(--primario);
@@ -1130,6 +1134,18 @@ body.teclado-aberto .clb-enviar {
   min-height: 48px;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto;
+}
+
+.clb-de-fora-pessoa {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: 0;
+}
+
+.clb-de-fora-pessoa > .cm-btn-icone {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-end: -8px;
 }
 
 .clb-mesa-aviso {

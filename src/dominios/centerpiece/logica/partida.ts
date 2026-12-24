@@ -7,7 +7,10 @@
  */
 import type { EntradaHistorico } from './historicoAcoes'
 import type { ResumoMaos } from './resumoPartida'
+import { valorPorHonba } from '@/compartilhado/mahjong/pontuacao'
 import { pagamentosChombo } from './aplicarChombo'
+import { penalidadesDaPartida, type Penalidade } from './penalidades'
+import { paoVale, variacaoDaVitoria, type Pao } from './pao'
 import { calcularOka, type ConfigMesa } from './configMesa'
 import { desmarcarRiichi, type Lance, type RegistroMao } from './descartes'
 import { pontosParaColocacao, REGRA_SAIDA_PADRAO } from './saidaDaPartida'
@@ -75,6 +78,8 @@ interface DetalheEvento {
   maosMontadas?: { cadeira: Cadeira; montada: MaoMontada }[]
   /** Chombo de valor fixo: sai da pontuação final, depois da uma. */
   multa?: { cadeira: Cadeira; valor: number }
+  /** Quem respondeu pelo yakuman, por vencedor. Ausente = sem pao. */
+  pao?: (Pao & { vencedor: Cadeira })[]
 }
 
 export interface EventoPartida {
@@ -119,6 +124,8 @@ export interface Partida {
   vez: EstadoVez
   /** Linha do tempo da mão atual; só existe com "Registrar descartes" em uso. */
   registro?: RegistroMao
+  /** Chombo e penalidade do juiz lançados no resultado final. Ausente = nenhuma. */
+  penalidades?: Penalidade[]
   status: 'em_andamento' | 'finalizada'
   criadaEm: string
   finalizadaEm?: string
@@ -358,6 +365,66 @@ interface VencedorRon {
   fu?: number
   yakuman?: number
   montada?: MaoMontada
+  pao?: Pao
+  /** Honba dentro de `pontos`. Ausente = o da mesa. */
+  honba?: number
+}
+
+interface VitoriaTsumo {
+  vencedor: Cadeira
+  /** Já com o honba. Com o dealer vencendo, todos pagam `pagamentoNaoDealer`. */
+  pagamentoDealer: number
+  pagamentoNaoDealer: number
+  han?: number
+  fu?: number
+  yakuman?: number
+  montada?: MaoMontada
+  pao?: Pao
+  /** Honba dentro dos pagamentos. Ausente = o da mesa. */
+  honba?: number
+}
+
+type MesaDaVitoria = Pick<Partida, 'placar' | 'config' | 'variante'>
+
+/** Quem paga e quem recebe por um dos vencedores do ron, sem os palitos. */
+export function variacaoDoRon(partida: MesaDaVitoria, pagador: Cadeira, vencedor: VencedorRon): PorCadeira<number> {
+  return variacaoDaVitoria({
+    vencedor: vencedor.cadeira,
+    pagador,
+    pagamentos: porCadeira((cadeira) => (cadeira === pagador ? vencedor.pontos : 0)),
+    honbaPorPagante: (vencedor.honba ?? partida.placar.honba) * valorPorHonba(partida.config.regrasCalculo),
+    yakuman: vencedor.yakuman ?? 0,
+    pao: vencedor.pao,
+  })
+}
+
+/** Quem paga e quem recebe no tsumo, sem os palitos. No Sanma só as 3 cadeiras pagam. */
+export function variacaoDoTsumo(partida: MesaDaVitoria, dados: VitoriaTsumo): PorCadeira<number> {
+  const { vencedor } = dados
+  const cadeiras = cadeirasDaPartida(partida)
+  return variacaoDaVitoria({
+    vencedor,
+    pagamentos: porCadeira((cadeira) => {
+      if (cadeira === vencedor || !cadeiras.includes(cadeira)) return 0
+      return cadeira === partida.placar.cadeiraDealer ? dados.pagamentoDealer : dados.pagamentoNaoDealer
+    }),
+    honbaPorPagante: ((dados.honba ?? partida.placar.honba) * valorPorHonba(partida.config.regrasCalculo)) / 3,
+    yakuman: dados.yakuman ?? 0,
+    pao: dados.pao,
+  })
+}
+
+/** O pao que valeu em cada vitória, para o evento. Sem nenhum, o campo nem existe. */
+function paoDosVencedores(
+  vencedores: readonly { cadeira: Cadeira; yakuman?: number; pao?: Pao }[],
+  pagador?: Cadeira,
+) {
+  const lista = vencedores.flatMap(({ cadeira, yakuman = 0, pao }) =>
+    pao && paoVale({ vencedor: cadeira, pagador, yakuman, pao })
+      ? [{ vencedor: cadeira, responsavel: pao.responsavel, yakuman: Math.min(pao.yakuman, yakuman) }]
+      : [],
+  )
+  return lista.length > 0 ? { pao: lista } : {}
 }
 
 /**
@@ -373,11 +440,9 @@ export function registrarRon(
   const { pagador, vencedores } = dados
   if (vencedores.length === 0) return partida
 
-  const variacao = porCadeira(() => 0)
-  for (const { cadeira, pontos } of vencedores) {
-    variacao[cadeira] += pontos
-    variacao[pagador] -= pontos
-  }
+  const variacao = vencedores
+    .map((vencedor) => variacaoDoRon(partida, pagador, vencedor))
+    .reduce(somar, porCadeira(() => 0))
 
   const cadeiras = vencedores.map((vencedor) => vencedor.cadeira)
   const proprios = cadeiras.filter((cadeira) => antes.riichi.includes(cadeira))
@@ -399,6 +464,7 @@ export function registrarRon(
         vencedores: cadeiras,
         pagador,
         ...(unico ? { han: unico.han, fu: unico.fu, yakuman: unico.yakuman } : {}),
+        ...paoDosVencedores(vencedores, pagador),
         ...maosDosVencedores(vencedores),
       },
     },
@@ -416,28 +482,13 @@ function maosDosVencedores(vencedores: readonly { cadeira: Cadeira; montada?: Ma
 
 export function registrarTsumo(
   partida: Partida,
-  dados: {
-    vencedor: Cadeira
-    /** Já com o honba. Com o dealer vencendo, todos pagam `pagamentoNaoDealer`. */
-    pagamentoDealer: number
-    pagamentoNaoDealer: number
-    han?: number
-    fu?: number
-    yakuman?: number
-    montada?: MaoMontada
-  },
+  dados: VitoriaTsumo,
   contexto: Contexto,
 ): Partida {
   const antes = partida.placar
   const { vencedor } = dados
-  const cadeiras = cadeirasDaPartida(partida)
-  // Sanma: só as 3 cadeiras pagam; o valor de cada uma já vem das calculadoras de Sanma.
-  const variacao = porCadeira((cadeira) => {
-    if (cadeira === vencedor || !cadeiras.includes(cadeira)) return 0
-    return -(cadeira === antes.cadeiraDealer ? dados.pagamentoDealer : dados.pagamentoNaoDealer)
-  })
-  variacao[vencedor] =
-    -CADEIRAS.reduce<number>((soma, cadeira) => soma + variacao[cadeira], 0) + antes.palitos * 1000
+  const variacao = variacaoDoTsumo(partida, dados)
+  variacao[vencedor] += antes.palitos * 1000
 
   const dealerVenceu = vencedor === antes.cadeiraDealer
   return fecharMao(
@@ -450,6 +501,7 @@ export function registrarTsumo(
         han: dados.han,
         fu: dados.fu,
         yakuman: dados.yakuman,
+        ...paoDosVencedores([{ cadeira: vencedor, yakuman: dados.yakuman, pao: dados.pao }]),
         ...maosDosVencedores([{ cadeira: vencedor, montada: dados.montada }]),
       },
     },
@@ -647,13 +699,20 @@ export function sortearAssentos<T>(itens: readonly T[], aleatorio: () => number)
 
 const arredondar = (valor: number) => Math.round(valor * 100) / 100
 
+/** O que sai do resultado de cada um, em pontos do ranking. */
+function multasDaPartida(partida: Partida): PorCadeira<number> {
+  const multas = porCadeira(() => 0)
+  for (const { cadeira, valor } of penalidadesDaPartida(partida)) multas[cadeira] += valor
+  return multas
+}
+
 /**
  * Pontuação final. Empate de pontos divide a uma (e a oka) entre os empatados e
  * eles ficam com a mesma colocação; palitos que sobram vão para o 1º conforme a regra.
  */
 export function calcularResultado(partida: Partida): ResultadoFinal[] {
   if (partida.variante === 'sanma') return calcularResultadoSanma(partida)
-  const { placar, config, assentos, eventos, saidas = [] } = partida
+  const { placar, config, assentos, saidas = [] } = partida
   const pontos = { ...placar.pontos }
   const regraSaida = config.saida ?? REGRA_SAIDA_PADRAO
   const paraColocar = (cadeira: Cadeira) =>
@@ -674,11 +733,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
     CADEIRAS.map((cadeira) => pontos[cadeira]),
     CADEIRAS.map((cadeira) => colocar[cadeira]),
   )
-  const multas = porCadeira(() => 0)
-  for (const evento of eventos) {
-    const multa = evento.detalhe?.multa
-    if (multa) multas[multa.cadeira] += multa.valor
-  }
+  const multas = multasDaPartida(partida)
 
   return ordenadas.map((cadeira) => {
     const empatadas = ordenadas.filter((outra) => colocar[outra] === colocar[cadeira])
@@ -686,7 +741,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
     const uma = umas[cadeira]
     const okaAqui = inicio === 0 ? oka / empatadas.length : 0
     const saiu = saidas.includes(cadeira)
-    const multa = multas[cadeira] / 1000 + (saiu ? regraSaida.penalidade : 0)
+    const multa = multas[cadeira] + (saiu ? regraSaida.penalidade : 0)
     return {
       ...(saiu ? { saiu: true as const } : {}),
       cadeira,
@@ -706,7 +761,7 @@ export function calcularResultado(partida: Partida): ResultadoFinal[] {
  * entre as 3 cadeiras. Palitos e chombo de valor fixo seguem a regra da mesa.
  */
 function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
-  const { placar, config, assentos, eventos } = partida
+  const { placar, config, assentos } = partida
   const regras = regrasSanmaDa(partida)
   const pontos = { ...placar.pontos }
 
@@ -717,11 +772,7 @@ function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
     for (const cadeira of primeiros) pontos[cadeira] += parte
   }
 
-  const multas = porCadeira(() => 0)
-  for (const evento of eventos) {
-    const multa = evento.detalhe?.multa
-    if (multa) multas[multa.cadeira] += multa.valor
-  }
+  const multas = multasDaPartida(partida)
 
   const finais = calcularResultadoFinal(
     CADEIRAS_SANMA.map((cadeira) => pontos[cadeira]),
@@ -729,7 +780,7 @@ function calcularResultadoSanma(partida: Partida): ResultadoFinal[] {
   )
   return CADEIRAS_SANMA.map((cadeira, indice) => {
     const linha = finais[indice]
-    const multa = multas[cadeira] / 1000
+    const multa = multas[cadeira]
     return {
       cadeira,
       jogadorId: assentos[cadeira].jogadorId,

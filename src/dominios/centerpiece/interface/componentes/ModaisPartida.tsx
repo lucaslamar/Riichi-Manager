@@ -405,6 +405,11 @@ export function ListaMaos({ partida, nomeDe }: { partida: Partida; nomeDe: NomeD
               </li>
             ))}
           </ul>
+          {evento.detalhe?.pao?.map(({ vencedor, responsavel }) => (
+            <p key={vencedor} className="ptd-apoio">
+              {t('match.win.pao.of', { name: nomeDe(responsavel) })}
+            </p>
+          ))}
           {evento.detalhe?.maosMontadas?.map(({ cadeira, montada }) => (
             <MaoDoHistorico
               key={cadeira}

@@ -289,6 +289,13 @@ export function importarTorneio(
       : {}),
     rodadas: pacote.torneio.rodadas.map((rodada) => ({
       ...rodada,
+      ...(rodada.anotacoes
+        ? {
+            anotacoes: Object.fromEntries(
+              Object.entries(rodada.anotacoes).map(([id, anotacao]) => [trocar(id), anotacao]),
+            ),
+          }
+        : {}),
       mesas: rodada.mesas.map((mesa) => ({
         ...mesa,
         assentos: mesa.assentos.map(trocar) as typeof mesa.assentos,

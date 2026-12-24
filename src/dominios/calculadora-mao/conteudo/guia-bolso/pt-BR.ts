@@ -629,6 +629,17 @@ export const conteudo: ConteudoGuiaBolso = {
           ],
           aliases: ['chombo'],
         },
+        pao: {
+          nome: 'Pao',
+          texto:
+            'Responsabilidade por um yakuman: quem deu a última trinca visível que completa Daisangen (três dragões) ou Daisuushii (quatro ventos) responde pelo pagamento dele.',
+          topicos: [
+            'No tsumo, o responsável paga sozinho o valor do yakuman.',
+            'No ron de outra pessoa, o responsável e quem descartou pagam metade cada um, e o honba fica com quem descartou.',
+            'Algumas regras incluem Suukantsu. Combine antes de jogar.',
+          ],
+          aliases: ['pao', 'sekinin barai'],
+        },
         tobi: {
           nome: 'Tobi',
           texto:

@@ -2008,7 +2008,6 @@
       "sanmaLeftoverHelp": "Con 7, 11, 15… personas, 3 juegan Sanma. Si sobran 1 o 2, se quedan fuera",
       "readySanma": "{{players}} jugadores · {{tables}} mesas + 1 de Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "El registro de Sanma todavía no existe",
       "sitOutTitle": {
         "one": "Se queda fuera",
         "other": "Se quedan fuera"
@@ -2032,7 +2031,11 @@
       "tableFormed": "Mesa {{number}} formada",
       "addGuest": "Añadir a {{name}} como invitado",
       "sitOutLess": "Ver menos",
-      "searchOrGuest": "Buscar o añadir invitado"
+      "searchOrGuest": "Buscar o añadir invitado",
+      "sitOutRemove": "Quitar a {{name}}",
+      "sitOutRemoveTitle": "¿Quitar a {{name}}?",
+      "sitOutRemoveHelp": "Sale del encuentro y de la lista de asistencia. Si vuelve, basta con añadir a la persona de nuevo.",
+      "sitOutRemoveConfirm": "Quitar"
     },
     "cards": {
       "honba": {
@@ -2200,7 +2203,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "Pao (responsable)",
+        "nobody": "Nadie",
+        "of": "Pao: {{name}}",
+        "count": "Cuántos yakuman se dieron",
+        "help": "Quien dio el último trío visible de Daisangen o Daisuushii responde por ese yakuman.",
+        "helpPayment": "En tsumo paga todo, y en un ron de otra persona los dos se reparten el valor y solo quien descartó paga el honba.",
+        "helpRules": "El Suukantsu depende de las reglas de la mesa, y un yakuman que vale doble cuenta 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2257,8 +2269,7 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "penalización {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2480,7 +2491,9 @@
       "clearHelp": "Quita jugadores, puntos y WO de esta pantalla. Las reglas y lo guardado se conservan.",
       "clearHelpSeated": "Quita puntos, WO y retrasos de esta pantalla. Los jugadores del sorteo se conservan.",
       "tapHint": "Toca para registrar jugadores y puntos. Mantén pulsado para cambiar el jugador.",
-      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador."
+      "tapHintMouse": "Haz clic para registrar jugadores y puntos. Clic derecho para cambiar el jugador.",
+      "sanmaRules": "Las reglas vienen de Ajustes, en Reglas de Sanma.",
+      "sanmaNoRanking": "Las partidas de Sanma no cuentan en el Ranking general."
     },
     "listFilters": {
       "search": "Buscar mesas, encuentros y torneos",
@@ -2513,7 +2526,6 @@
       "withTag": "Con WO",
       "needPoints": "WO: puntos al salir",
       "sumFree": "Con WO, la suma no necesita cuadrar.",
-      "seat": "{{wind}}, {{name}}, WO con {{points}} puntos",
       "settings": "WO durante la partida",
       "last": "Queda 4.º",
       "byPoints": "Por puntos",
@@ -2538,6 +2550,25 @@
       "resume": "Retomar",
       "edit": "Editar ronda, honba y dealer",
       "discardTitle": "¿Descartar esta partida guardada?"
+    },
+    "penalties": {
+      "title": "Penalizaciones",
+      "help": "Se descuentan del resultado final, después de la uma, y no cambian la posición.",
+      "chomboFixed": "Cada chombo resta {{points}}.",
+      "chomboPaid": "Con esta regla el chombo se paga en la mesa y ya está en los puntos.",
+      "chombo": "Chombo",
+      "judge": "Penalización del árbitro",
+      "reason": "Motivo (opcional)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Árbitro: {{reason}}",
+      "withWo": "WO y multas",
+      "left": "Salió a mitad (WO)",
+      "chomboLess": "Quitar un chombo",
+      "chomboMore": "Sumar un chombo",
+      "judgeLess": "Quitar {{points}} de la penalización",
+      "judgeMore": "Sumar {{points}} a la penalización",
+      "judgeType": "Toca el número para escribir.",
+      "leftShort": "Se fue antes"
     }
   },
   "spokenTiles": {
@@ -2807,7 +2838,10 @@
       "secondsLeft": {
         "one": "Falta {{count}} segundo",
         "other": "Faltan {{count}} segundos"
-      }
+      },
+      "paused": "En pausa",
+      "soundOff": "Silenciar el reloj",
+      "soundOn": "Activar el sonido del reloj"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3210,7 +3244,7 @@
       "rebuild": "Rearmar mesas",
       "rebuildHelp": "La Mesa {{table}} se completa con los presentes de la Mesa {{other}}, que queda con el WO.",
       "rebuilt": "Mesas rearmadas.",
-      "late": "Retraso (opcional)",
+      "late": "Retraso (min)",
       "lateHelp": "Descuenta {{rate}} por minuto. Más de {{max}} min es WO.",
       "minutesShort": "{{minutes}} min",
       "lateBy": "Retraso de {{minutes}} min",
@@ -3221,7 +3255,10 @@
       "perMinute": "Por minuto",
       "whyAbsent": "Los −30 de quien falta vienen de EMA (15.000 puntos y 15.000 de uma por sesión perdida) y equivalen a los 30P de WRC.",
       "whyPresent": "Los +10 de cada presente son regla de la casa. Con 1 ausente la mesa cierra en cero. Con más no cierra, a propósito, para que nadie gane mucho sin jugar.",
-      "whyLate": "El retraso sigue WRC y EMA: −1 por minuto hasta 10 minutos. Después es WO."
+      "whyLate": "El retraso sigue WRC y EMA: −1 por minuto hasta 10 minutos. Después es WO.",
+      "lateLess": "Quitar un minuto de retraso",
+      "lateMore": "Sumar un minuto de retraso",
+      "missedHelp": "Quien falta no juega. Después de guardar, toca Confirmar WO en la mesa."
     }
   },
   "backup": {

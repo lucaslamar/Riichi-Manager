@@ -115,6 +115,19 @@ teste('exportar e ler de volta: ida e volta sem perda', () => {
   })
 })
 
+teste('penalidades da partida vão no backup, e sem elas o campo não aparece', () => {
+  const cheio = aparelhoCheio()
+  const penalidades = [{ cadeira: 0 as const, tipo: 'chombo' as const, valor: 20 }]
+  const [primeira, ...resto] = cheio.partidas
+  const dados = { ...cheio, partidas: [{ ...primeira, penalidades }, ...resto] }
+  const lido = validarBackup(JSON.stringify(montarBackup(dados, '8.30.0', AGORA)))
+  assert.ok(lido.ok)
+  assert.deepEqual(lido.backup.dados.partidas[0].penalidades, penalidades)
+  assert.equal('penalidades' in lido.backup.dados.partidas[1], false)
+  const mesclada = mesclarBackup({ ...cheio, partidas: [] }, lido.backup.dados).partidas
+  assert.deepEqual(mesclada.find(({ id }) => id === primeira.id)?.penalidades, penalidades)
+})
+
 teste('arquivos inválidos dão o erro certo', () => {
   assert.deepEqual(validarBackup('{nada'), { ok: false, erro: 'naoEhJson' })
   assert.deepEqual(validarBackup('{"app":"outro"}'), { ok: false, erro: 'naoEhBackup' })

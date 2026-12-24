@@ -6,6 +6,7 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 
 - **WRC Rules 2025**: presets de mesa, com os links em `centerpiece/logica/configMesa.ts`. É a edição que o app usa.
 - **EMA Riichi Rules 2016**: preset de mesa.
+- **WRC Rules 2022** (9.1.1 e 11.2.1) e **Riichi Rulebook 2025 v1.1** (3.3.7): quem responde pelo yakuman no pao e como o pagamento é dividido. Texto do app escrito do zero.
 - **MCR (EMA)**: pontos de mesa 4, 2, 1, 0 no torneio, ainda a conferir no regulamento.
 
 - **EMA e WRC, WO e atraso**: −30 por sessão perdida e −1 por minuto de atraso, como citados no brief, ainda a conferir nos regulamentos. O +10 por presente é regra da casa.

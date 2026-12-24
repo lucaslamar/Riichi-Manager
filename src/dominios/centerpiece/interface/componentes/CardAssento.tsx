@@ -11,18 +11,19 @@ const TOQUE_LONGO_MS = 550
  */
 export default function CardAssento({
   cadeira,
-  marca,
+  semVento = false,
   principal,
   apoio,
   destaque,
   ocupado,
+  comWo = false,
   rotulo,
   aoTocar,
   aoTocarLongo,
 }: {
   cadeira: Cadeira
-  /** No lugar do kanji (ex.: o número do lugar, quando a ordem dos ventos não é conhecida). */
-  marca?: ReactNode
+  /** A ordem dos ventos não é conhecida: só o nome, sem nada no lugar do kanji. */
+  semVento?: boolean
   /** Apelido (ou nome) em destaque. */
   principal: ReactNode
   /** Nome completo embaixo do apelido. */
@@ -30,6 +31,8 @@ export default function CardAssento({
   /** Linha extra abaixo do nome, como os pontos. */
   destaque?: ReactNode
   ocupado: boolean
+  /** Saiu no meio: o card fica avermelhado, como na mesa sorteada. */
+  comWo?: boolean
   rotulo: string
   aoTocar: () => void
   aoTocarLongo?: () => void
@@ -44,7 +47,7 @@ export default function CardAssento({
   return (
     <button
       type="button"
-      className={`ptd-assento${ocupado ? ' ptd-assento--ocupado' : ''}`}
+      className={`ptd-assento${ocupado ? ' ptd-assento--ocupado' : ''}${comWo ? ' ptd-assento--wo' : ''}`}
       aria-label={rotulo}
       onPointerDown={
         aoTocarLongo
@@ -83,9 +86,11 @@ export default function CardAssento({
         aoTocar()
       }}
     >
-      <span className="ptd-assento-kanji" aria-hidden="true">
-        {marca ?? KANJI_VENTO[ORDEM_VENTOS[cadeira]]}
-      </span>
+      {!semVento && (
+        <span className="ptd-assento-kanji" aria-hidden="true">
+          {KANJI_VENTO[ORDEM_VENTOS[cadeira]]}
+        </span>
+      )}
       <span className="ptd-assento-nomes">
         <span className="ptd-assento-nome">{principal}</span>
         {apoio && <span className="ptd-assento-apoio">{apoio}</span>}

@@ -362,6 +362,114 @@ Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-sanma-sobra-3. Lucas appro
 Update BUSINESS (Clube), DESIGN (Ajustes), ROADMAP. Commit: "feat: mesa de sanma no clube quando sobram 3". Minor version.
 ```
 
+## ✅ 44 · Clube: registrar a mesa de Sanma
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/registrar-sanma-clube. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 44, add "## 44 · Clube: registrar a mesa de Sanma" with this prompt under "Gestão de mesas do clube", then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: every 4-player path of RegistrarFinalizada (avulsa, clube, torneio) and the whole MCR path stay exactly as they are. The Tournament stays 4 only. Sanma stays out of the Ranking geral and its statistics (current rule in filtrosRanking.ts and ranking.ts). Calculadora de Mão is closed. Saved data is never rewritten.
+
+Context: since 8.22.0 the club draw can create one Sanma table (3 seats, `ehMesaSanma` in encontroClube.ts), but PaginaMesasSorteadas shows "O registro de Sanma ainda não existe" instead of the button. The engine is ready: `criarPartida(..., { regras })` creates a Sanma game with an empty 4th id, and `calcularResultado` already handles Sanma (`calcularResultadoSanma`). What is missing is the form and `criarPartidaManual`.
+
+Scope: ONLY the Sanma table that comes from the club draw. Registering a loose Sanma game is out of this step.
+
+1. `criarPartidaManual`: optional Sanma rules. With them it creates the game with `variante: 'sanma'` + `regrasSanma`, 3 real seats and '' in seat 3, points of seat 3 = 0. Without them, identical to today.
+2. RegistrarFinalizada, when the club table has 3 seats:
+   - Show only Leste, Sul and Oeste. `LUGARES`, the "next seat" loops (`% 4`), the table total and "completo" are hardcoded for 4: derive them from the number of seats instead of scattering `if sanma`.
+   - Rules come from `useConfigSanma()` (starting points, return, uma), copied into the game on save. Table total = starting points × 3.
+   - `completarQuarto` only works with 4 fields: generalize it so that with 2 filled the 3rd gets the rest. The 4-player tests must pass unchanged.
+   - The rules card is read-only: "Sanma" + starting points, return and uma, and says the rules come from Ajustes. Hide the presets (Clube/EMA/WRC) and the rules icon in the footer.
+   - Hide W.O. no meio da partida and "Salvar para continuar": `calcularResultadoSanma` ignores who left, and the paused game does not store the variant. Hide the bet too in this step.
+3. ConfirmarRegistro: 3 lines with points, uma and oka. `mudancaNoRanking` returns [] for Sanma, so show one line: "Partidas de Sanma não contam no Ranking geral."
+4. PaginaMesasSorteadas: replace the notice with the same "Registrar resultado" button and the same registered state. Remove `mesasComRegistro`: the Sanma table now counts for "encontro concluído". Delete `match.club.sanmaNoRegister` from the 7 locales.
+5. Check, and fix only if broken: the registered Sanma game in the Histórico (list, detail, delete, backup and restore), the day rotation (`historicoDoDia` must count the draw as played when only the Sanma table was registered) and the achievements based on finished games.
+6. New strings in the 7 locales (`test:i18n`). aria-labels, 44px, 3 seats comfortable at 320px and on iPad portrait.
+7. Tests:
+   - verificar-sanma.ts: manual game with default rules (105.000 total). 45.000 / 35.000 / 25.000 must give +35 / −5 / −30 (return 40.000, uma +15/0/−15, oka +15 to 1st). Also a tie for 1st and a negative score.
+   - verificar-clube.ts: 7 people, both tables registered = encontro concluído; only the Sanma table registered = the draw counts in the day rotation.
+   - verificar-ranking.ts: the manual Sanma game does not change the Ranking.
+
+Update BUSINESS (Clube: remove "A mesa de Sanma não tem Registrar resultado" and write the new rule), DESIGN, ARCHITECTURE, CHECKLIST, and remove the item from ROADMAP. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: registra o resultado da mesa de sanma no clube".
+```
+
+## ✅ 45 · Partida: pao (responsabilidade no yakuman)
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/pao. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 45, add "## 45 · Partida: pao" with this prompt after step 44, then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: without pao, `registrarRon` and `registrarTsumo` return exactly the same result as today. Calculadora de Mão and Han e Fu are not touched: pao is chosen in the win flow of the match (ModalBatida), never in the calculators. Riichi only (Yonma and Sanma); the MCR Placar has no pao.
+
+Rule, written in our own words (sources to list in REFERENCES.md: WRC Rules 2022, 9.1.1 and 11.2.1; Riichi Rulebook 2025 v1.1, 3.3.7):
+- Whoever feeds the last visible set that completes Daisangen (3rd dragon set) or Daisuushii (4th wind set) becomes responsible for that yakuman. WRC 2022 also includes Suukantsu; other rule sets do not.
+- Tsumo: the responsible player alone pays the full value of that yakuman, honba included.
+- Ron on another player: the responsible player and the discarder pay half each of that yakuman. Only the discarder pays the honba.
+- Ron on the responsible player: normal ron.
+- Several yakuman in the hand: pao covers only the fed yakuman. The others are paid normally. Honba is paid once: on tsumo each payer pays their own share (the responsible player pays theirs), on ron the discarder pays it.
+- Riichi sticks, dealer repeat, honba count and tobi follow the same path as today.
+
+1. Pure logic in a new file, centerpiece/logica/pao.ts: from winner, discarder (ron), responsible player, total yakuman count, fed yakuman count, honba and the normal payments, return the variation per seat. `registrarRon` and `registrarTsumo` receive an optional `pao` per winner and use it. Always zero-sum before the sticks.
+   Sanma: on tsumo, the responsible player pays the sum of what the 2 payers would pay for the fed yakuman, respecting `pagamentoTsumo` (tsumo-son or divisao-norte).
+2. ModalBatida, confirmation step: only for a winner with `resultado.yakuman >= 1`, a row "Pao (responsável)" with "Ninguém" (default) and the other players at the table, except the winner. On ron, picking the discarder changes nothing: leave that player out of the list. If the hand has 2 or more yakuman, also ask how many were fed (default 1).
+   A ? explains the rule in 2 or 3 short sentences and says that Suukantsu depends on the rules of the table.
+   With double ron, each winner has their own pao.
+3. The confirmation shows who pays how much before Aplicar, calculated by the same pure function used to register.
+   Existing bug to fix here: `totalRecebido` always counts 3 payers on tsumo, so in Sanma the confirmation shows more than what is actually registered. Derive the number from the real variation.
+4. Save it in the event as an optional `detalhe.pao` (winner, responsible player, fed yakuman). Old games simply do not have it. The hand history and the action log show "Pao: <name>". Undo works as today.
+5. Statistics: the deal-in still belongs only to the discarder. Pao does not count as deal-in.
+6. Glossary: add a "Pao" entry to the Guia de bolso (Riichi) in the 7 languages, text written from scratch.
+7. Tests in verificar-partida.ts and verificar-sanma.ts:
+   - Dealer Daisangen, tsumo, 1 honba: responsible pays 48.300, the others 0.
+   - Dealer Daisangen, ron on another player, 1 honba: responsible 24.000, discarder 24.300.
+   - Dealer Daisangen + Tsuuiisou, tsumo, 1 honba, 1 fed yakuman: responsible 64.100, the others 16.100 each.
+   - Same hand by ron: responsible 24.000, discarder 72.300.
+   - Non-dealer, tsumo, no honba: responsible pays 32.000. Non-dealer, ron: 16.000 + 16.000.
+   - Responsible = discarder: same as a normal ron.
+   - Riichi sticks on the table, double ron with pao on one winner, Sanma with both tsumo modes, undo restores the score.
+
+Strings in the 7 locales, aria-labels, 44px. Update BUSINESS, DESIGN, ARCHITECTURE, CHECKLIST and REFERENCES. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: adiciona pao na batida de yakuman".
+```
+
+## ✅ 46 · Registro final: chombo e penalidade do juiz
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/penalidades-registro. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 46, add "## 46 · Registro final: chombo e penalidade do juiz" with this prompt after step 45, then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: with no penalty, results, ranking, exports and bets are identical to today. Late minutes (atraso), WO and W.O. no meio da partida keep their rules and values. The MCR path does not change.
+
+Context: a chombo only exists in the hand-by-hand match (`registrarChombo`). Tournament tables and "Registrar partida finalizada" save only the final score, so the organizer cannot record a chombo or a referee penalty there.
+
+CONFIRM WITH LUCAS BEFORE CODING (ask once; these defaults are a proposal):
+  a) The penalty is subtracted from the final score after uma, never changes the placement at the table and is not given to the other players (default: yes, as the fixed chombo works today).
+  b) With a bet on, the settlement uses the final score with the penalty included (default: yes, BUSINESS says the base is `final`).
+  c) A referee penalty has a free value in ranking points and an optional short reason (default: yes).
+
+1. Data: optional `penalidades` in `Partida`, a list of { cadeira, tipo: 'chombo' | 'juiz', valor, motivo? }, with `valor` in ranking points (20 = −20,0). Keep it at the top level of the game and NOT in `eventos`: old games lose the hand-by-hand details (partidaArmazenada.ts), and the penalty must survive. `calcularResultado` and `calcularResultadoSanma` add it to the existing `multa`. Missing = none.
+2. Chombo value:
+   - Rule with fixed chombo: use `config.chombo.valor / 1000`, multiplied by how many chombo the player made.
+   - Rule with mangan or yakuman reverso: the points were already paid at the table and are inside the final score. Do not subtract again: hide the chombo counter and explain it in one line. The referee penalty stays available.
+   - The tournament uses the chombo of its own `config`. Check that WRC gives 30 and EMA gives 20.
+3. UI in RegistrarFinalizada (avulsa, clube and torneio, Riichi only): a closed "Penalidades" section next to the late minutes, following the AtrasoRegistro pattern. One line per player: chombo counter (0 to 9) and referee penalty (value and reason). Opens by itself when there is a value.
+   The penalty belongs to the person: key it by player id, so swapping seats carries it along, as `atrasos` does. "Limpar" clears it, and it counts as "something typed".
+4. Correcting a tournament table must reload the saved penalties (`penalidadesIniciais`, like `saidasIniciais`). "Salvar para continuar" stores them in an optional field of PartidaPausada; old saved games load without it.
+5. Show it everywhere the result appears:
+   - ConfirmarRegistro today shows `multa` only when `linha.saiu`: show it for any penalty. Do not show the same value twice for someone with W.O.
+   - Histórico, tournament table card and the round text and image (`relatorioDaRodada` only marks atraso and saiu).
+   - The reason is visible in the app only, never in the shared text or image.
+6. Export/import of the tournament and backup carry the field; old files load without it, with no schema bump.
+7. Tests:
+   - verificar-partida.ts: fixed chombo ×1 and ×2, referee penalty, both together with W.O., placement unchanged, Sanma.
+   - verificar-torneio.ts: the ranking drops by the penalty, correcting a table keeps it, WRC = 30 and EMA = 20, mangan reverso does not subtract twice.
+   - verificar-exportacao.ts, verificar-backup.ts and verificar-partida-pausada.ts: round trip with and without the field.
+
+Strings in the 7 locales, aria-labels, 44px. Update BUSINESS (Torneio and Registro), DESIGN, ARCHITECTURE and CHECKLIST. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: registra chombo e penalidade no resultado final".
+```
+
 ---
 
 ## 30 · Melhor descarte: confirmar e correção na mão

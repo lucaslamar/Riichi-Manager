@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7、11、15…人时，3 人打三麻。剩 1 或 2 人时轮空",
       "readySanma": "{{players}} 人 · {{tables}} 桌 + 1 桌三麻",
       "sanmaTable": "{{table}}（三麻）",
-      "sanmaNoRegister": "三麻的成绩还不能登记",
       "sitOutTitle": {
         "other": "轮空"
       },
@@ -2004,7 +2003,11 @@
       "tableFormed": "第 {{number}} 桌已组成",
       "addGuest": "将 {{name}} 添加为访客",
       "sitOutLess": "收起",
-      "searchOrGuest": "搜索或添加访客"
+      "searchOrGuest": "搜索或添加访客",
+      "sitOutRemove": "移除{{name}}",
+      "sitOutRemoveTitle": "要移除{{name}}吗？",
+      "sitOutRemoveHelp": "将从本次聚会和出席名单中移除。如果回来，重新添加即可。",
+      "sitOutRemoveConfirm": "移除"
     },
     "cards": {
       "honba": {
@@ -2170,7 +2173,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "包牌（责任支付）",
+        "nobody": "无",
+        "of": "包牌：{{name}}",
+        "count": "对应的役满数",
+        "help": "让人鸣出大三元或大四喜最后一组明刻的人，要对该役满负责。",
+        "helpPayment": "自摸时由其支付全额，荣和他人时与放铳者各付一半，本场只由放铳者支付。",
+        "helpRules": "四杠子取决于牌桌规则，双倍役满算作2。"
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2227,8 +2239,7 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "罚{{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2448,7 +2459,9 @@
       "clearHelp": "清除本页的玩家、点数和WO。规则与已保存内容保留。",
       "clearHelpSeated": "清除本页的点数、WO与迟到。抽签玩家保留。",
       "tapHint": "点击登记玩家和点数。长按更换玩家。",
-      "tapHintMouse": "点击登记玩家和点数。右键更换玩家。"
+      "tapHintMouse": "点击登记玩家和点数。右键更换玩家。",
+      "sanmaRules": "规则来自设置中的三麻规则。",
+      "sanmaNoRanking": "三麻对局不计入总排名。"
     },
     "listFilters": {
       "search": "搜索牌桌、聚会和比赛",
@@ -2481,7 +2494,6 @@
       "withTag": "含WO",
       "needPoints": "WO：离场时点数",
       "sumFree": "有WO时，总分无需相符。",
-      "seat": "{{wind}}，{{name}}，WO，{{points}}点",
       "settings": "中途WO",
       "last": "判为第4名",
       "byPoints": "按点数",
@@ -2506,6 +2518,25 @@
       "resume": "继续",
       "edit": "编辑局数、本场和庄家",
       "discardTitle": "放弃这场已保存的对局？"
+    },
+    "penalties": {
+      "title": "处罚",
+      "help": "在计算马点后从最终成绩中扣除，不改变名次。",
+      "chomboFixed": "每次错和扣{{points}}。",
+      "chomboPaid": "按此规则，错和已在牌桌上支付，并已计入点数。",
+      "chombo": "错和",
+      "judge": "裁判处罚",
+      "reason": "原因（可选）",
+      "chomboTimes": "错和×{{times}}",
+      "judgeReason": "裁判：{{reason}}",
+      "withWo": "WO与处罚",
+      "left": "中途离场（WO）",
+      "chomboLess": "减少错和",
+      "chomboMore": "增加错和",
+      "judgeLess": "处罚减少{{points}}",
+      "judgeMore": "处罚增加{{points}}",
+      "judgeType": "点按数字可直接输入。",
+      "leftShort": "中途离开"
     }
   },
   "spokenTiles": {
@@ -2773,7 +2804,10 @@
       },
       "secondsLeft": {
         "other": "剩余 {{count}} 秒"
-      }
+      },
+      "paused": "已暂停",
+      "soundOff": "时钟静音",
+      "soundOn": "开启时钟声音"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3154,7 +3188,7 @@
       "rebuild": "重组牌桌",
       "rebuildHelp": "用{{other}}号桌的出席者补齐{{table}}号桌，{{other}}号桌记为弃权。",
       "rebuilt": "牌桌已重组。",
-      "late": "迟到（可选）",
+      "late": "迟到（分钟）",
       "lateHelp": "每分钟扣{{rate}}分。超过{{max}}分钟记为弃权。",
       "minutesShort": "{{minutes}}分钟",
       "lateBy": "迟到{{minutes}}分钟",
@@ -3165,7 +3199,10 @@
       "perMinute": "每分钟",
       "whyAbsent": "缺席−30源自EMA（每场15,000点加15,000马点），相当于WRC的30P。",
       "whyPresent": "出席者+10为自定规则。缺1人时合计为零。缺更多人时特意不归零，避免未对局却大量得分。",
-      "whyLate": "迟到遵循WRC与EMA：10分钟内每分钟−1，之后记为弃权。"
+      "whyLate": "迟到遵循WRC与EMA：10分钟内每分钟−1，之后记为弃权。",
+      "lateLess": "减少1分钟迟到",
+      "lateMore": "增加1分钟迟到",
+      "missedHelp": "缺席者不参赛。保存后请点击牌桌上的确认按钮。"
     }
   },
   "backup": {

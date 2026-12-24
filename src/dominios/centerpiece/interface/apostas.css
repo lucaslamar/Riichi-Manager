@@ -67,71 +67,6 @@
   margin: 0;
 }
 
-.apc-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.apc-cabecalho {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.apc-cabecalho > div {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.apc-cabecalho h3 {
-  margin: 0;
-  color: var(--texto-principal);
-  font-size: 1.0625rem;
-}
-
-.apc-cabecalho p {
-  margin: 2px 0 0;
-}
-
-.apc-subtitulo {
-  margin: 8px 0 0;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.apc-saldos,
-.apc-transferencias {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.apc-saldos > li,
-.apc-transferencias > li {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--linha-divisoria);
-  padding: 6px 0;
-  color: var(--texto-principal);
-  font-variant-numeric: tabular-nums;
-}
-
-.apc-saldos > li:last-child,
-.apc-transferencias > li:last-child {
-  border-bottom: 0;
-}
-
-.apc-saldos > li > strong:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .apc-nomes {
   display: flex;
   min-width: 0;
@@ -143,10 +78,6 @@
 .apc-nomes > i {
   color: var(--texto-apoio);
   font-size: 0.8rem;
-}
-
-.apc-transferencias > li > strong:last-child {
-  flex: 0 0 auto;
 }
 
 .apc-explicacao {

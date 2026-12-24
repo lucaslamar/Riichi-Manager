@@ -105,6 +105,9 @@ export function ListaHistoricoAcoes({ historico, nomeDe }: Omit<Props, 'aoFechar
                     {delta !== undefined && delta !== 0 && (
                       <strong className={delta > 0 ? 'ptd-historico-ganho' : 'ptd-historico-perda'}> · {pontos(delta)}</strong>
                     )}
+                    {entrada.pao?.map((cadeira, indice) => (
+                      <span key={indice}> · {t('match.win.pao.of', { name: nomeDe(cadeira) })}</span>
+                    ))}
                   </span>
                 </div>
               </li>

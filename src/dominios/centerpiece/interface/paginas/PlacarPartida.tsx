@@ -40,7 +40,7 @@ import MesaQuadrada from '../componentes/MesaQuadrada'
 import PlacaJogador from '../componentes/PlacaJogador'
 import JogarDados from '../componentes/JogarDados'
 import ListaResultado from '../componentes/ListaResultado'
-import CardAcertoContas from '../componentes/CardAcertoContas'
+import { AcoesAcerto } from '../componentes/AcertoContas'
 import { apostasLigadas } from '@/dominios/apostas/logica/apostas'
 import ModalBatida from '../componentes/ModalBatida'
 import ModalRio from '../componentes/ModalRio'
@@ -48,6 +48,8 @@ import RecursosDaMesa from '../componentes/RecursosDaMesa'
 import { ModalAvisoFuriten, ModalChecarFuriten } from '../componentes/ModaisFuriten'
 import ModalDescartes, { type DecisaoDescarte } from '../componentes/ModalDescartes'
 import {
+  dadosDoRon,
+  dadosDoTsumo,
   iniciarBatida,
   iniciarRonDoDescarte,
   iniciarTsumoDaVez,
@@ -239,35 +241,14 @@ export default function PlacarPartida({ partida, aoSair, aoTrocarDeMesa, aoFinal
             : chamarPedra(atual, ordemDescarte, { cadeira: vencedores[0].cadeira, tipo: 'ron' }),
           {
             pagador,
-            vencedores: vencedores.map(({ cadeira, resultado }) => ({
-              cadeira,
-              pontos: resultado.pontosRon ?? 0,
-              han: resultado.han,
-              fu: resultado.fu,
-              yakuman: resultado.yakuman,
-              montada: resultado.maoMontada,
-            })),
+            vencedores: vencedores.map(dadosDoRon),
           },
           contexto(),
         ),
       )
     } else if (tipo === 'tsumo' && vencedores[0]) {
-      const { cadeira, resultado } = vencedores[0]
-      atualizar((atual) =>
-        registrarTsumo(
-          atual,
-          {
-            vencedor: cadeira,
-            pagamentoDealer: resultado.pagamentoDealer ?? 0,
-            pagamentoNaoDealer: resultado.pagamentoNaoDealer ?? 0,
-            han: resultado.han,
-            fu: resultado.fu,
-            yakuman: resultado.yakuman,
-            montada: resultado.maoMontada,
-          },
-          contexto(),
-        ),
-      )
+      const tsumo = dadosDoTsumo(vencedores[0])
+      atualizar((atual) => registrarTsumo(atual, tsumo, contexto()))
     }
     setBatida(null)
   }
@@ -741,13 +722,22 @@ function ResultadoFinalTela({
 }) {
   const { t } = useI18n()
   const resultado = calcularResultado(partida)
+  const apostas = apostasLigadas(partida.apostas) ? partida.apostas : undefined
 
   return (
-    <>
     <section className="card ptd-resultado">
-      <h2>{t('match.result.title')}</h2>
+      <TituloTela
+        titulo={t('match.result.title')}
+        acoes={
+          apostas && (
+            <span className="clb-acoes-titulo">
+              <AcoesAcerto linhas={resultado} apostas={apostas} nomeDe={nomeDe} />
+            </span>
+          )
+        }
+      />
       <p className="ptd-apoio">{t(`match.result.reason.${partida.fim}`)}</p>
-      <ListaResultado linhas={resultado} nomeDe={nomeDe} />
+      <ListaResultado linhas={resultado} nomeDe={nomeDe} apostas={apostas} />
       <div className="ptd-acoes-folha">
         <button type="button" className="btn-contorno" onClick={aoCorrigir}>
           {t('match.result.correct')}
@@ -757,9 +747,5 @@ function ResultadoFinalTela({
         </button>
       </div>
     </section>
-    {apostasLigadas(partida.apostas) && (
-      <CardAcertoContas linhas={resultado} apostas={partida.apostas} nomeDe={nomeDe} />
-    )}
-    </>
   )
 }

@@ -63,6 +63,21 @@ const partida: Partida = {
 const outra = criarPartida('p-solta', torneio.config, mesa.assentos, agora)
 const dados = { partidas: [partida, outra], jogadores, temporadas: [] }
 
+// Penalidades: vão e voltam no arquivo e no código. Sem elas, o campo nem existe.
+{
+  const penalidades = [{ cadeira: 1 as const, tipo: 'juiz' as const, valor: 10, motivo: 'atraso' }]
+  const comPenalidade = exportarTorneio(
+    torneio,
+    { ...dados, partidas: [{ ...partida, penalidades }] },
+    { modo: 'transferencia', agora },
+  )
+  const lido = validarPacote(JSON.parse(JSON.stringify(comPenalidade)))
+  assert.ok(lido.ok)
+  assert.deepEqual(lido.pacote.partidas[0].penalidades, penalidades)
+  const sem = exportarTorneio(torneio, dados, { modo: 'transferencia', agora })
+  assert.equal('penalidades' in sem.partidas[0], false)
+}
+
 // Exportar: só as partidas do torneio, sem a marca de transferido.
 const pacote = exportarTorneio(torneio, dados, { modo: 'transferencia', agora })
 assert.equal(pacote.partidas.length, 1)
@@ -164,6 +179,22 @@ assert.ok(
     (item) => item.vinculoTorneio?.torneioId === ambos.torneio.id && item.id !== 'p1',
   ),
 )
+
+// WO e penalidades anotados seguem a pessoa, com o id daqui.
+{
+  const comAnotacao = {
+    ...pacote,
+    torneio: {
+      ...pacote.torneio,
+      rodadas: pacote.torneio.rodadas.map((rodada) => ({
+        ...rodada,
+        anotacoes: Object.fromEntries(pacote.torneio.jogadorIds.map((id) => [id, { atraso: 2 }])),
+      })),
+    },
+  }
+  const { torneio: comIds } = importarTorneio(comAnotacao, plano, { conflito: 'substituir', sufixoImportado: '' }, { gerarId, agora })
+  assert.deepEqual(Object.keys(comIds.rodadas[0].anotacoes ?? {}).sort(), [...comIds.jogadorIds].sort())
+}
 
 // Relógios seguem do instante salvo.
 assert.deepEqual(limpo.torneio.rodadas[0].relogio, pacote.torneio.rodadas[0].relogio)

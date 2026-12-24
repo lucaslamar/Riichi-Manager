@@ -1,5 +1,103 @@
 # Changelog - Riichi Manager
 
+## 8.32.1 - 2026-12-24
+
+### Alterado
+
+- **Sem ventos, só o nome**: os números 1 a 4 e o ícone de pessoa saíram dos cards quando o app não sabe quem é Leste.
+- **WO ao registrar**: o card de quem saiu no meio segue o desenho dos outros, com fundo avermelhado e uma linha só para WO, multa e atraso. "A soma não precisa fechar" só aparece com os pontos de todos lançados.
+
+## 8.32.0 - 2026-12-24
+
+### Adicionado
+
+- **Penalidades na mesa sorteada**, no torneio e no clube: tocar na pessoa abre o WO e as penalidades dela, antes mesmo do resultado. O card mostra quanto já sai e fica vermelho com WO. Ao registrar, tudo já vem preenchido.
+- **Som do relógio**: 3 bipes a cada 10 minutos e um botão para silenciar. O timer do torneio começa com som e o cronômetro do clube começa mudo.
+- **Ficam de fora** (clube): lixeira para tirar quem foi embora.
+
+### Alterado
+
+- Quem faltou é marcado no card da pessoa, no lugar do ícone ao lado de Registrar resultado. Com alguém marcado, o botão da mesa vira Confirmar WO.
+
+## 8.31.0 - 2026-12-24
+
+### Adicionado
+
+- **Tempo da rodada ao registrar** (torneio): o relógio aparece pequeno no título da tela e embaixo do título das janelas que ela abre. Só para ver: iniciar, pausar e somar 5 minutos continuam na tela das mesas.
+
+### Corrigido
+
+- O alarme de tempo esgotado também toca enquanto o resultado de uma mesa é registrado.
+
+## 8.30.5 - 2026-12-24
+
+### Alterado
+
+- **Atraso no torneio** agora fica em WO e multas, de cada jogador, com − e + como o chombo. A parte que expandia embaixo dos assentos saiu, e o card do jogador mostra os minutos de atraso.
+
+## 8.30.4 - 2026-12-24
+
+### Alterado
+
+- **Editar aposta** no Histórico virou um ícone de lápis na barra do título, junto dos outros. Sem aposta, o ícone é o das moedas.
+- **Resultado**: a uma e a oka ficam na linha de baixo dos pontos.
+
+## 8.30.3 - 2026-12-24
+
+### Alterado
+
+- **Resultado** agora é uma lista no jeito do iPhone: nome e pontuação final em destaque, a conta embaixo e, com aposta, o saldo em RC. Quem paga quem vem no grupo seguinte.
+- **Como foi calculado**, **Compartilhar acerto** e **Histórico de ações** viraram ícones na barra do título. Editar aposta é uma linha no fim da lista.
+- **Penalidade do juiz** com − e +, de 5 em 5, como o chombo. Tocar no número deixa digitar outro valor.
+- **Registrar partida finalizada**: no celular os assentos crescem até o resumo das regras, sem vão no meio.
+
+## 8.30.2 - 2026-12-24
+
+### Alterado
+
+- **Resultado em tabela**: pontos, uma, oka, final e o valor da aposta em RC ficam na mesma tabela, com quem paga quem logo embaixo. Os ícones soltos viraram botões com texto, junto dos outros.
+- **WO e multas** agora são um botão só na calculadora de pontos. Na janela, os campos ficam um embaixo do outro e o chombo usa − e +.
+
+## 8.30.1 - 2026-12-24
+
+### Alterado
+
+- **Penalidades** agora fica na calculadora de pontos de cada jogador e abre numa janela só dele, no lugar da seção que expandia na tela do registro.
+- O lugar do jogador mostra a multa embaixo dos pontos.
+
+## 8.30.0 - 2026-12-24
+
+### Adicionado
+
+- **Penalidades no resultado**: ao registrar uma partida finalizada, avulsa, do clube ou do torneio, dá para lançar chombo e penalidade do juiz, com motivo opcional. Saem do resultado final e não mudam a colocação.
+- Quando a regra paga o chombo na mesa, como no Mangan reverso, só aparece a penalidade do juiz.
+- A multa aparece na confirmação, no histórico, na mesa do torneio e no texto e na imagem da rodada. O motivo fica só no app.
+- Corrigir uma mesa do torneio e Salvar para continuar guardam as penalidades.
+
+## 8.29.0 - 2026-12-24
+
+### Adicionado
+
+- **Pao na batida de yakuman**: ao registrar um yakuman no placar, dá para escolher quem deu a última trinca. No tsumo ele paga tudo, e no ron de outra pessoa os dois dividem o valor.
+- Com dois yakuman ou mais na mão, a tela pergunta quantos foram dados. O resto é pago normalmente.
+- A confirmação da batida mostra quem paga e quanto antes de aplicar, e o pao aparece no histórico das mãos e no de ações.
+- **Pao** no Guia de bolso.
+
+### Corrigido
+
+- No Sanma, a confirmação do tsumo somava um pagador a mais. O placar já saía certo.
+
+## 8.28.0 - 2026-12-24
+
+### Adicionado
+
+- **Registrar a mesa de Sanma do clube**: a mesa de 3 agora tem o mesmo Registrar resultado das outras, com Leste, Sul e Oeste e as Regras de Sanma dos Ajustes (pontos iniciais, retorno e uma).
+- Com dois lugares preenchidos, o terceiro recebe os pontos que faltam.
+
+### Alterado
+
+- O encontro do clube só fica concluído quando a mesa de Sanma também é registrada.
+
 ## 8.27.0 - 2026-12-24
 
 ### Adicionado

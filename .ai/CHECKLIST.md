@@ -13,6 +13,8 @@
 
 Escolha os testes conforme o impacto; os comandos completos estão em `package.json`.
 
+- Chombo e penalidade do juiz: `npm run test:partida`, `test:sanma`, `test:torneio` (WRC 30, EMA 20, corrigir mantém), `test:exportacao`, `test:backup` e `test:partida-pausada`. No navegador, em 320px, lance um chombo numa mesa de torneio EMA, registre, corrija e veja se o valor volta.
+- Pao: `npm run test:partida` (dealer com 1 honba: 48.300 no tsumo e 24.000 + 24.300 no ron, dois yakuman com um alimentado, ron duplo com varetas) e `npm run test:sanma` (os dois modos de tsumo). No navegador, registre um yakuman pelo Han e Fu e confira a confirmação em 320px.
 - Partidas, ranking e clubes: `npm run test:partida`, `npm run test:ranking` e `npm run test:clube`.
 - Torneios e formatos: `npm run test:torneio` e `npm run test:formatos`.
 - Quem chega depois do sorteio: `npm run test:clube` confere a espera, a mesa formada com 4 e que as outras mesas não mudam.
@@ -32,6 +34,7 @@ Escolha os testes conforme o impacto; os comandos completos estão em `package.j
 - Identidade e foto do Perfil: `npm run test:perfil` e `npm run test:jogadores`. No navegador, o Editar abre Quem é você nas partidas?, nome, apelido, clube e os nicks nos sites. Escolher um jogador preenche o formulário com os dados dele, o Perfil passa a mostrá-los e `riichi-perfil-v1-antes-de-unir` guarda o Perfil de antes. Salvar com jogador grava também no cadastro dele. Com apelido, ele vira o título e o nome e o clube vão para baixo. Os nicks preenchidos aparecem no cartão "Nicks nos sites". Tocar no avatar abre as fotos, e tocar numa troca e fecha. Confira a pedra, o tarô, um animal, a bandeira e o logo do CMC no círculo, nos temas claro e escuro. No cadastro de jogadores, os nicks salvam e aparecem na tela do jogador.
 - Toda tarefa: registre no `.ai` regras, mudanças de UX, ideias adiadas e inspirações, sem dados de pessoas reais.
 - Variantes e yakus locais: `npm run test:sanma` e `npm run test:yakus-locais`.
+- Registro da mesa de Sanma do clube: `npm run test:sanma` (45.000 / 35.000 / 25.000 dá +35 / −5 / −30, empate e negativo), `test:clube` (encontro concluído e rodízio) e `test:ranking` (o Ranking não muda). No navegador, com 7 pessoas e a opção de Sanma ligada, registre a Mesa 2 em 320px e no iPad em pé e veja a partida no Histórico.
 - Modo Chinês (motor de fan e pagamento MCR): `npm run test:fan-mcr` (inclui os 81 fan do guia do CMC), `npm run test:placar-mcr` e `npm run test:tutorial-mcr`. Ao mexer em componente compartilhado, confira o Riichi no navegador e procure termos do Riichi nas telas do MCR. Regra nova no Tutorial sem base no guia do CMC entra em [REFERENCIAS-MCR.md](REFERENCIAS-MCR.md).
 - Persistência e backup: `npm run test:armazenamento` e `npm run test:backup`.
 - Apostas: `npm run test:apostas`. Com a aposta desligada (o padrão), nada muda: Nova partida, resultado, Histórico, ranking e exportação iguais aos de antes. No navegador, ligue na aba Apostas da Nova partida, confira o resumo, termine uma partida e veja o card e o "Como foi calculado". No Histórico, ligue numa partida antiga e confira que os pontos não mudaram. Valor vazio ou zero desliga o Feito e o Salvar. Tema claro e escuro e 320px.

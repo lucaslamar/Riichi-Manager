@@ -529,6 +529,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Tempo da rodada no registro: no título da tela e embaixo do título das modais. */
+.trn-tempo-rodada {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.titulo-tela + .trn-tempo-rodada {
+  margin-inline: auto 4px;
+  padding-inline-start: 8px;
+}
+
+.barra-tela-pc > .titulo-tela + .trn-tempo-rodada {
+  margin-inline-end: 20px;
+}
+
+.trn-tempo-rodada--alerta {
+  color: var(--texto-principal);
+  font-weight: 800;
+}
+
+.trn-tempo-rodada--esgotado {
+  color: var(--texto-erro);
+  font-weight: 800;
+}
+
 /* ─── Ranking do torneio ──────────────────────────────────────────────────── */
 .trn-tabela-ranking abbr {
   text-decoration: none;
@@ -795,12 +828,6 @@
   .trn-mesas .clb-mesa-assentos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* Ventos na mesa: no lugar do kanji, um marcador neutro. */
-.trn-sem-vento {
-  color: var(--texto-apoio);
-  font-size: 1.125rem;
 }
 
 /* Rodapé da Lista: Listas salvas, Jogadores cadastrados e Limpar lista. */
@@ -1386,6 +1413,76 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   min-height: 44px;
 }
 
+/* O card da pessoa abre o WO e as penalidades dela. O martelo mostra o que já tem. */
+.clb-mesas .clb-assento:has(> .trn-assento-toque) {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.clb-mesas .clb-assento--sem-vento:has(> .trn-assento-toque) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.trn-assento-toque {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.trn-assento-toque:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .clb-assento:has(> .trn-assento-toque:hover) {
+    outline: 1px solid color-mix(in srgb, var(--primario) 50%, transparent);
+  }
+}
+
+.trn-multas {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clb-assento--sem-vento > .trn-multas {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.trn-multas--ativas {
+  color: var(--texto-erro);
+}
+
+/* Ventos na mesa: só o nome, no meio do card até sair o resultado. */
+.trn-mesa .clb-assento.trn-sem-vento {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.trn-sem-vento > :is(.clb-assento-nome, .trn-assento-pontos) {
+  grid-column: 1;
+}
+
+.trn-sem-vento > .trn-multas {
+  grid-column: 2;
+}
+
+.trn-sem-vento:not(:has(.trn-assento-pontos)) > .clb-assento-nome {
+  grid-row: 1 / span 2;
+}
+
+.clb-mesas .trn-assento--wo {
+  background: color-mix(in srgb, var(--texto-erro) 18%, var(--cor-superficie-alt, var(--fundo)));
+}
+
 .trn-atraso,
 .trn-wo-linha {
   display: block;
@@ -1616,6 +1713,22 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1;
+}
+
+/* Som em cima e iniciar embaixo: lado a lado não caberiam no celular com a hora. */
+.lcd-botoes {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.lcd-botoes > .lcd-alternar {
+  flex: 1;
+}
+
+.lcd-botoes > .lcd-som {
+  padding: 4px 0 0;
+  font-size: 1rem;
 }
 
 .lcd-alternar {

@@ -11,3 +11,6 @@ export interface TelaModal {
  * modal, com botão de voltar. Fora de uma Modal é `null`.
  */
 export const ContextoNavegacaoModal = createContext<((tela: TelaModal) => void) | null>(null)
+
+/** Linha pequena embaixo do título de toda modal aberta pela tela (ex.: o tempo da rodada). */
+export const ContextoLinhaModal = createContext<ReactNode>(null)

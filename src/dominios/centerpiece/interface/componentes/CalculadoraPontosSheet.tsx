@@ -21,7 +21,10 @@ import {
 } from '../../logica/expressaoPontos'
 import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
+import { ContextoLinhaModal } from '@/compartilhado/interface/componentes/modal/navegacaoModal'
+import type { PenalidadeDigitada } from '../../logica/penalidades'
 import { PROPS_TECLADO_COM_SINAL } from './CampoUma'
+import ModalPenalidades, { type AtrasoDoJogador } from './ModalPenalidades'
 import './calculadora-pontos.css'
 
 /** Já viu a dica de deslizar para a Han e Fu: ela só aparece na primeira vez. */
@@ -31,12 +34,12 @@ const CHAVE_DICA_HAN_FU = 'riichi-manager-dica-deslize-han-fu'
 const DIGITOS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 
 /** Quanto o vencedor ganhou na mão calculada (honba incluído). */
-function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece): number {
+function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece, jogadores: 3 | 4): number {
   if (resultado.tipoVitoria === 'ron') return resultado.pontosRon ?? 0
   const naoDealer = resultado.pagamentoNaoDealer ?? 0
   return resultado.vencedorEhLeste
-    ? naoDealer * 3
-    : (resultado.pagamentoDealer ?? 0) + naoDealer * 2
+    ? naoDealer * (jogadores - 1)
+    : (resultado.pagamentoDealer ?? 0) + naoDealer * (jogadores - 2)
 }
 
 /**
@@ -45,7 +48,7 @@ function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece): number {
  */
 export default function CalculadoraPontosSheet({
   cadeira,
-  marca,
+  semVento = false,
   nome,
   inicial,
   saiu: saiuInicial,
@@ -55,12 +58,14 @@ export default function CalculadoraPontosSheet({
   aoConfirmar,
   aoNavegar,
   aoCalcularMao,
+  penalidade,
   aoMostrarCalculadora,
   aoFechar,
+  sanma = false,
 }: {
   cadeira: Cadeira
-  /** No lugar do kanji, quando a ordem dos ventos não é conhecida. */
-  marca?: ReactNode
+  /** A ordem dos ventos não é conhecida: só o nome no título. */
+  semVento?: boolean
   nome: string
   /** Pontos já lançados. null: o visor mostra 0 só como placeholder. */
   inicial: number | null
@@ -84,9 +89,21 @@ export default function CalculadoraPontosSheet({
    * para gravar antes.
    */
   aoCalcularMao?: (pontos: number | null | undefined) => void
+  /** Chombo, penalidade do juiz e, no torneio, atraso dele. Grava no Salvar do modal. Ausente: sem o botão (MCR). */
+  penalidade?: {
+    digitada: PenalidadeDigitada
+    valorChombo: number | null
+    /** O que já sai do resultado dele. */
+    multa: number
+    /** Só no torneio com regra de atraso. */
+    atraso?: AtrasoDoJogador
+    aoSalvar: (digitada: PenalidadeDigitada, minutos: number) => void
+  }
   /** A Calculadora de Mão ocupa o lugar da tela de quem chama, como na mesa. */
   aoMostrarCalculadora?: (aberta: boolean) => void
   aoFechar: () => void
+  /** Mesa de 3: o Calcular mão abre direto na Han e Fu, com os pagamentos do Sanma. */
+  sanma?: boolean
 }) {
   const { t, numero } = useI18n()
   // No MCR os pontos são pequenos: sem 00 e 000, com − e + maiores.
@@ -112,6 +129,7 @@ export default function CalculadoraPontosSheet({
     !mexeu && expressao === '' && baseDaConta !== undefined ? String(baseDaConta) : expressao
   const somarNoVisor = () => setExpressao(operar(inicioDaConta(), '+'))
   const [saiu, setSaiu] = useState(!!saiuInicial)
+  const [penalizando, setPenalizando] = useState(false)
   /** Visor tocado: vira campo e chama o teclado do sistema. */
   const [editando, setEditando] = useState(false)
   const campo = useRef<HTMLInputElement | null>(null)
@@ -152,7 +170,7 @@ export default function CalculadoraPontosSheet({
     aoDeslizarEsquerda: () => setCalculandoMao(null),
   })
   const usarMao = (calculado: ResultadoCalculoParaCenterpiece) => {
-    setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado)))
+    setExpressao(inserirValor(inicioDaConta(), ganhoDaMao(calculado, sanma ? 3 : 4)))
     setCalculandoMao(null)
   }
   const resultado = avaliar(expressao)
@@ -242,6 +260,18 @@ export default function CalculadoraPontosSheet({
       }
     : {}
 
+  // Um botão só para o que marca a pessoa: W.O. e multas.
+  const tituloMultas = t(saiuInicial === undefined ? 'match.penalties.title' : 'match.penalties.withWo')
+  const desconto = penalidade
+    ? penalidade.multa + (penalidade.atraso ? penalidade.atraso.minutos * penalidade.atraso.porMinuto : 0)
+    : 0
+  const marcas = [
+    saiu && t('match.leftGame.tag'),
+    desconto > 0 && `−${numero(desconto)}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
   const tecla = (rotulo: string, falado: string, acao: () => void, classe = '') => (
     <button type="button" className={`cpt-tecla${classe}`} aria-label={falado} onClick={acao}>
       {rotulo}
@@ -251,7 +281,8 @@ export default function CalculadoraPontosSheet({
   if (comCalculadora) {
     // O CSS das calculadoras conta com elas como filhas diretas do `main`.
     return createPortal(
-      <>
+      // As modais das calculadoras não são do registro.
+      <ContextoLinhaModal.Provider value={null}>
         <PaginaCalculadoraMao
           visivel={calculandoMao === 'pedras'}
           aoUsarResultado={usarMao}
@@ -279,11 +310,12 @@ export default function CalculadoraPontosSheet({
             <PaginaCalculadoraHanFu
               comSeletores
               rotuloUsar={t('tournament.points.useHand')}
+              variante={sanma ? 'sanma' : undefined}
               aoUsarResultado={usarMao}
             />
           </>
         )}
-      </>,
+      </ContextoLinhaModal.Provider>,
       document.querySelector('main.conteudo-principal') ?? document.body,
     )
   }
@@ -293,7 +325,8 @@ export default function CalculadoraPontosSheet({
       <Modal
         titulo={
           <span className="cpt-titulo">
-            <span aria-hidden="true">{marca ?? KANJI_VENTO[ORDEM_VENTOS[cadeira]]}</span> {nome}
+            {!semVento && <span aria-hidden="true">{KANJI_VENTO[ORDEM_VENTOS[cadeira]]} </span>}
+            {nome}
           </span>
         }
         aoFechar={aoFechar}
@@ -379,15 +412,15 @@ export default function CalculadoraPontosSheet({
             )}
           </div>
 
-          {saiuInicial !== undefined && (
+          {penalidade && (
             <button
               type="button"
-              className={`btn-contorno cpt-calcular cpt-wo${saiu ? ' cpt-wo--ativo' : ''}`}
-              aria-pressed={saiu}
-              onClick={() => setSaiu(!saiu)}
+              className={`btn-contorno cpt-calcular cpt-wo${marcas ? ' cpt-wo--ativo' : ''}`}
+              aria-haspopup="dialog"
+              aria-label={[tituloMultas, marcas].filter(Boolean).join(', ')}
+              onClick={() => setPenalizando(true)}
             >
-              <i className={`fas ${saiu ? 'fa-check' : 'fa-user-slash'}`} aria-hidden="true" />{' '}
-              {t('match.leftGame.tag')}
+              <i className="fas fa-gavel" aria-hidden="true" /> {marcas || tituloMultas}
             </button>
           )}
           {pontosIniciais !== undefined && (
@@ -405,7 +438,7 @@ export default function CalculadoraPontosSheet({
             type="button"
             className="btn-contorno cpt-calcular"
             onClick={() =>
-              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao('pedras')
+              aoCalcularMao ? aoCalcularMao(mexeu ? resultado : undefined) : setCalculandoMao(sanma ? 'hanFu' : 'pedras')
             }
           >
             <i className="fas fa-calculator" aria-hidden="true" />{' '}
@@ -454,6 +487,21 @@ export default function CalculadoraPontosSheet({
           </div>
         </div>
       </Modal>
+      {penalizando && penalidade && (
+        <ModalPenalidades
+          titulo={`${tituloMultas} · ${nome}`}
+          inicial={penalidade.digitada}
+          wo={saiuInicial === undefined ? undefined : saiu ? 'saiu' : 'nao'}
+          valorChombo={penalidade.valorChombo}
+          atraso={penalidade.atraso}
+          aoSalvar={(digitada, wo, minutos) => {
+            penalidade.aoSalvar(digitada, minutos)
+            setSaiu(wo === 'saiu')
+            setPenalizando(false)
+          }}
+          aoFechar={() => setPenalizando(false)}
+        />
+      )}
     </>
   )
 }

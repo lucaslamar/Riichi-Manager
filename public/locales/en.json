@@ -2001,7 +2001,6 @@
       "sanmaLeftoverHelp": "With 7, 11, 15… people, 3 play Sanma. With 1 or 2 left over, they sit out",
       "readySanma": "{{players}} players · {{tables}} tables + 1 Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "Sanma results can’t be recorded yet",
       "sitOutTitle": {
         "one": "Sits out",
         "other": "Sit out"
@@ -2025,7 +2024,11 @@
       "tableFormed": "Table {{number}} formed",
       "addGuest": "Add {{name}} as a guest",
       "sitOutLess": "Show less",
-      "searchOrGuest": "Search or add a guest"
+      "searchOrGuest": "Search or add a guest",
+      "sitOutRemove": "Remove {{name}}",
+      "sitOutRemoveTitle": "Remove {{name}}?",
+      "sitOutRemoveHelp": "They leave the meeting and the attendance list. If they come back, just add them again.",
+      "sitOutRemoveConfirm": "Remove"
     },
     "cards": {
       "honba": {
@@ -2193,7 +2196,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "Pao (responsible)",
+        "nobody": "Nobody",
+        "of": "Pao: {{name}}",
+        "count": "How many yakuman were fed",
+        "help": "Whoever fed the last visible set of Daisangen or Daisuushii answers for that yakuman.",
+        "helpPayment": "On a tsumo they pay everything, and on a ron off someone else the two split the value and only the discarder pays the honba.",
+        "helpRules": "Suukantsu depends on the rules of the table, and a yakuman worth double counts as 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2250,7 +2262,6 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
       "penalty": "penalty {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
@@ -2473,7 +2484,9 @@
       "clearHelp": "Removes players, points and WO from this screen. Rules and saved data stay.",
       "clearHelpSeated": "Removes points, WO and lateness from this screen. Drawn players stay.",
       "tapHint": "Tap to enter players and points. Long press swaps the player.",
-      "tapHintMouse": "Click to enter players and points. Right-click swaps the player."
+      "tapHintMouse": "Click to enter players and points. Right-click swaps the player.",
+      "sanmaRules": "The rules come from Settings, under Sanma rules.",
+      "sanmaNoRanking": "Sanma games do not count toward the overall Ranking."
     },
     "listFilters": {
       "search": "Search tables, meetups and tournaments",
@@ -2506,7 +2519,6 @@
       "withTag": "With WO",
       "needPoints": "WO: points on leaving",
       "sumFree": "With a WO, the sum does not need to match.",
-      "seat": "{{wind}}, {{name}}, WO with {{points}} points",
       "settings": "WO during a game",
       "last": "Finishes 4th",
       "byPoints": "By points",
@@ -2531,6 +2543,25 @@
       "resume": "Resume",
       "edit": "Edit round, honba and dealer",
       "discardTitle": "Discard this saved game?"
+    },
+    "penalties": {
+      "title": "Penalties",
+      "help": "They come off the final result, after uma, and do not change the placement.",
+      "chomboFixed": "Each chombo takes {{points}}.",
+      "chomboPaid": "With these rules the chombo is paid at the table and is already in the points.",
+      "chombo": "Chombo",
+      "judge": "Referee penalty",
+      "reason": "Reason (optional)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Referee: {{reason}}",
+      "withWo": "WO & penalties",
+      "left": "Left mid-game (WO)",
+      "chomboLess": "Remove a chombo",
+      "chomboMore": "Add a chombo",
+      "judgeLess": "Take {{points}} off the penalty",
+      "judgeMore": "Add {{points}} to the penalty",
+      "judgeType": "Tap the number to type.",
+      "leftShort": "Left midway"
     }
   },
   "spokenTiles": {
@@ -2800,7 +2831,10 @@
       "secondsLeft": {
         "one": "{{count}} second left",
         "other": "{{count}} seconds left"
-      }
+      },
+      "paused": "Paused",
+      "soundOff": "Mute the clock",
+      "soundOn": "Unmute the clock"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3192,7 +3226,7 @@
       "rebuild": "Rebuild tables",
       "rebuildHelp": "Table {{table}} fills up with players from Table {{other}}, which keeps the WO.",
       "rebuilt": "Tables rebuilt.",
-      "late": "Lateness (optional)",
+      "late": "Late (min)",
       "lateHelp": "Deducts {{rate}} per minute. Over {{max}} min is a WO.",
       "minutesShort": "{{minutes}} min",
       "lateBy": "{{minutes}} min late",
@@ -3203,7 +3237,10 @@
       "perMinute": "Per minute",
       "whyAbsent": "The −30 for an absence comes from EMA (15,000 points and 15,000 uma per missed session) and equals the 30P of WRC.",
       "whyPresent": "The +10 for each player present is a house rule. With 1 absent the table sums to zero. With more it does not, on purpose, so nobody wins big without playing.",
-      "whyLate": "Lateness follows WRC and EMA: −1 per minute up to 10 minutes. After that it is a WO."
+      "whyLate": "Lateness follows WRC and EMA: −1 per minute up to 10 minutes. After that it is a WO.",
+      "lateLess": "Remove one late minute",
+      "lateMore": "Add one late minute",
+      "missedHelp": "A no-show doesn’t play. After saving, tap Confirm WO on the table."
     }
   },
   "backup": {

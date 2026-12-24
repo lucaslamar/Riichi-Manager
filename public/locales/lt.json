@@ -2035,7 +2035,6 @@
       "sanmaLeftoverHelp": "Kai žmonių 7, 11, 15…, 3 žaidžia Sanma. Kai lieka 1 ar 2, jie praleidžia",
       "readySanma": "{{players}} žaid. · {{tables}} stal. + 1 Sanma",
       "sanmaTable": "{{table}} (Sanma)",
-      "sanmaNoRegister": "Sanma rezultatų registruoti dar negalima",
       "sitOutTitle": {
         "one": "Praleidžia",
         "few": "Praleidžia",
@@ -2067,7 +2066,11 @@
       "tableFormed": "Stalas {{number}} sudarytas",
       "addGuest": "Pridėti {{name}} kaip svečią",
       "sitOutLess": "Rodyti mažiau",
-      "searchOrGuest": "Ieškoti arba pridėti svečią"
+      "searchOrGuest": "Ieškoti arba pridėti svečią",
+      "sitOutRemove": "Pašalinti: {{name}}",
+      "sitOutRemoveTitle": "Pašalinti: {{name}}?",
+      "sitOutRemoveHelp": "Pašalinama iš susitikimo ir dalyvių sąrašo. Jei sugrįš, tiesiog pridėkite iš naujo.",
+      "sitOutRemoveConfirm": "Pašalinti"
     },
     "cards": {
       "honba": {
@@ -2239,7 +2242,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "Pao (atsakingas)",
+        "nobody": "Niekas",
+        "of": "Pao: {{name}}",
+        "count": "Kiek yakuman atiduota",
+        "help": "Kas atidavė paskutinį matomą Daisangen ar Daisuushii trejetą, atsako už tą yakuman.",
+        "helpPayment": "Per tsumo jis sumoka viską, o per ron nuo kito žaidėjo vertė dalijama per pusę ir honba moka tik išmetęs plytelę.",
+        "helpRules": "Suukantsu priklauso nuo stalo taisyklių, o dvigubas yakuman skaičiuojamas kaip 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2296,8 +2308,7 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "bauda {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2523,7 +2534,9 @@
       "clearHelp": "Pašalina žaidėjus, taškus ir WO iš šio ekrano. Taisyklės ir išsaugoti duomenys lieka.",
       "clearHelpSeated": "Pašalina taškus, WO ir vėlavimus. Ištraukti žaidėjai lieka.",
       "tapHint": "Bakstelėkite žaidėjams ir taškams įvesti. Ilgas paspaudimas pakeičia žaidėją.",
-      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją."
+      "tapHintMouse": "Spustelėkite žaidėjams ir taškams įvesti. Dešinysis spustelėjimas pakeičia žaidėją.",
+      "sanmaRules": "Taisyklės imamos iš nustatymų, iš Sanma taisyklių.",
+      "sanmaNoRanking": "Sanma partijos į bendrąjį reitingą neįskaičiuojamos."
     },
     "listFilters": {
       "search": "Ieškoti stalų, susitikimų ir turnyrų",
@@ -2556,7 +2569,6 @@
       "withTag": "Su WO",
       "needPoints": "WO: taškai išeinant",
       "sumFree": "Su WO suma neturi sutapti.",
-      "seat": "{{wind}}, {{name}}, WO, taškai: {{points}}",
       "settings": "WO partijos metu",
       "last": "Lieka 4-as",
       "byPoints": "Pagal taškus",
@@ -2581,6 +2593,25 @@
       "resume": "Tęsti",
       "edit": "Keisti raundą, honba ir dalytoją",
       "discardTitle": "Atmesti šią išsaugotą partiją?"
+    },
+    "penalties": {
+      "title": "Baudos",
+      "help": "Atimamos iš galutinio rezultato po uma ir nekeičia užimtos vietos.",
+      "chomboFixed": "Kiekvienas chombo atima {{points}}.",
+      "chomboPaid": "Pagal šias taisykles chombo sumokamas prie stalo ir jau yra taškuose.",
+      "chombo": "Chombo",
+      "judge": "Teisėjo bauda",
+      "reason": "Priežastis (nebūtina)",
+      "chomboTimes": "Chombo ×{{times}}",
+      "judgeReason": "Teisėjas: {{reason}}",
+      "withWo": "WO ir baudos",
+      "left": "Išėjo per partiją (WO)",
+      "chomboLess": "Atimti chombo",
+      "chomboMore": "Pridėti chombo",
+      "judgeLess": "Sumažinti baudą {{points}}",
+      "judgeMore": "Padidinti baudą {{points}}",
+      "judgeType": "Palieskite skaičių, kad įrašytumėte.",
+      "leftShort": "Išėjo anksčiau"
     }
   },
   "spokenTiles": {
@@ -2866,7 +2897,10 @@
         "few": "Liko {{count}} sekundės",
         "many": "Liko {{count}} sekundės",
         "other": "Liko {{count}} sekundžių"
-      }
+      },
+      "paused": "Pristabdyta",
+      "soundOff": "Nutildyti laikrodį",
+      "soundOn": "Įjungti laikrodžio garsą"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3280,7 +3314,7 @@
       "rebuild": "Perdėlioti stalus",
       "rebuildHelp": "Stalas {{table}} papildomas žaidėjais iš stalo {{other}}, kuriam lieka WO.",
       "rebuilt": "Stalai perdėlioti.",
-      "late": "Vėlavimas (nebūtina)",
+      "late": "Vėlavimas (min.)",
       "lateHelp": "Minus {{rate}} už minutę. Daugiau nei {{max}} min yra WO.",
       "minutesShort": "{{minutes}} min",
       "lateBy": "Vėlavo {{minutes}} min",
@@ -3291,7 +3325,10 @@
       "perMinute": "Už minutę",
       "whyAbsent": "−30 už nebuvimą ateina iš EMA (15 000 taškų ir 15 000 uma už sesiją) ir atitinka WRC 30P.",
       "whyPresent": "+10 atvykusiems yra namų taisyklė. Trūkstant 1 suma lygi nuliui. Trūkstant daugiau tyčia ne, kad niekas daug nelaimėtų nežaidęs.",
-      "whyLate": "Vėlavimas pagal WRC ir EMA: −1 už minutę iki 10 minučių. Vėliau WO."
+      "whyLate": "Vėlavimas pagal WRC ir EMA: −1 už minutę iki 10 minučių. Vėliau WO.",
+      "lateLess": "Atimti vėlavimo minutę",
+      "lateMore": "Pridėti vėlavimo minutę",
+      "missedHelp": "Neatvykęs nežaidžia. Išsaugoję paspauskite patvirtinimo mygtuką prie stalo."
     }
   },
   "backup": {

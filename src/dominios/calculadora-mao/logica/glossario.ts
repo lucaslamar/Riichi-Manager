@@ -213,6 +213,7 @@ const SECOES_BASE: SecaoBase[] = [
       { id: 'empate', kanji: '流局' },
       { id: 'empate-abortivo', kanji: '途中流局', sub: true },
       { id: 'chombo', kanji: '錯和' },
+      { id: 'pao', kanji: '包' },
       { id: 'tobi', kanji: '飛び' },
       { id: 'tonpuusen', kanji: '東風戦' },
       { id: 'hanchan', kanji: '半荘' },

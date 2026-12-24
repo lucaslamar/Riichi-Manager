@@ -11,6 +11,7 @@ import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import type { Cadeira, Partida } from '../../logica/partida'
 import { partidasDoHistorico } from '../../logica/ranking'
 import { cadeirasDaPartida } from '../../logica/partida'
+import { penalidadesDaPartida } from '../../logica/penalidades'
 import { filtrarHistorico, type FiltroTipoMesa } from '../../logica/tipoDaMesa'
 import FiltroTipo from '../componentes/FiltroTipo'
 import BuscaFiltrosLista from '../componentes/BuscaFiltrosLista'
@@ -21,7 +22,7 @@ import {
 } from '../../logica/filtrosAndamento'
 import CardMesa from '../componentes/CardMesa'
 import ListaResultado from '../componentes/ListaResultado'
-import CardAcertoContas from '../componentes/CardAcertoContas'
+import { AcoesAcerto } from '../componentes/AcertoContas'
 import FolhaApostas from '../componentes/FolhaApostas'
 import { apostasLigadas, apostasPadrao } from '@/dominios/apostas/logica/apostas'
 import { ListaMaos, ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -84,6 +85,18 @@ export default function PaginaHistorico({
           new Date(iso),
         )
       : ''
+  /** No título, ao lado dos ícones: o ano só aparece quando não é o atual. */
+  const dataCurta = (iso: string | undefined) => {
+    if (!iso) return ''
+    const dia = new Date(iso)
+    return new Intl.DateTimeFormat(idioma, {
+      day: '2-digit',
+      month: '2-digit',
+      ...(dia.getFullYear() === new Date().getFullYear() ? {} : { year: '2-digit' }),
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(dia)
+  }
   /** Torneio com rodada e mesa, mesa do encontro do clube, ou o tipo da avulsa. */
   const tituloDa = (partida: Partida) => {
     const vinculo = partida.vinculoTorneio
@@ -134,30 +147,58 @@ export default function PaginaHistorico({
   if (aberta) {
     return (
       <section className="ptd-inicio ptd-detalhe-historico">
-        <TituloTela titulo={data(aberta.finalizadaEm)} aoVoltar={() => setAbertaId(null)} />
-        <ListaResultado linhas={aberta.resultado ?? []} nomeDe={nomeNa(aberta)} />
-        {apostasLigadas(aberta.apostas) && (
-          <CardAcertoContas linhas={aberta.resultado ?? []} apostas={aberta.apostas} nomeDe={nomeNa(aberta)} />
-        )}
-        <button type="button" className="btn-contorno ptd-btn-largo" onClick={() => setApostasAbertas(true)}>
-          <i className="fas fa-coins" aria-hidden="true" />{' '}
-          {t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
-        </button>
+        <TituloTela
+          titulo={dataCurta(aberta.finalizadaEm)}
+          aoVoltar={() => setAbertaId(null)}
+          acoes={
+            <span className="clb-acoes-titulo ptd-acoes-detalhe">
+              <button
+                type="button"
+                className="botao-voltar-tela botao-acao-tela"
+                aria-label={t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
+                title={t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
+                aria-haspopup="dialog"
+                onClick={() => setApostasAbertas(true)}
+              >
+                <i
+                  className={`fas ${apostasLigadas(aberta.apostas) ? 'fa-pen' : 'fa-coins'}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {/* O histórico de ações fica salvo com a partida. */}
+              {!aberta.registradaManual && (
+                <button
+                  type="button"
+                  className="botao-voltar-tela botao-acao-tela"
+                  aria-label={t('match.history.title')}
+                  title={t('match.history.title')}
+                  aria-haspopup="dialog"
+                  onClick={() => setAcoesAbertas(true)}
+                >
+                  <i className="fas fa-clock-rotate-left" aria-hidden="true" />
+                </button>
+              )}
+              {apostasLigadas(aberta.apostas) && (
+                <AcoesAcerto
+                  linhas={aberta.resultado ?? []}
+                  apostas={aberta.apostas}
+                  nomeDe={nomeNa(aberta)}
+                />
+              )}
+            </span>
+          }
+        />
+        <ListaResultado
+          linhas={aberta.resultado ?? []}
+          nomeDe={nomeNa(aberta)}
+          penalidades={penalidadesDaPartida(aberta)}
+          apostas={apostasLigadas(aberta.apostas) ? aberta.apostas : undefined}
+        />
         <h3 className="ptd-rotulo">{t('match.hands.title')}</h3>
         {aberta.registradaManual ? (
           <p className="ptd-vazio">{t('match.manual.noHands')}</p>
         ) : (
-          <>
-            <ListaMaos partida={aberta} nomeDe={nomeNa(aberta)} />
-            {/* O histórico de ações fica salvo com a partida. */}
-            <button
-              type="button"
-              className="btn-contorno ptd-btn-largo"
-              onClick={() => setAcoesAbertas(true)}
-            >
-              <i className="fas fa-file-pen" aria-hidden="true" /> {t('match.history.title')}
-            </button>
-          </>
+          <ListaMaos partida={aberta} nomeDe={nomeNa(aberta)} />
         )}
         {apostasAbertas && (
           <FolhaApostas

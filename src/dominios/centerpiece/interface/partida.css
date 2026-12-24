@@ -339,6 +339,11 @@
   background: var(--superficie);
 }
 
+.ptd-assento--wo {
+  border-color: color-mix(in srgb, var(--texto-erro) 60%, transparent);
+  background: color-mix(in srgb, var(--texto-erro) 18%, var(--superficie));
+}
+
 .ptd-assento-kanji {
   font-size: clamp(2.25rem, 11vw, 3.25rem);
   line-height: 1;
@@ -575,21 +580,82 @@
   gap: 12px;
 }
 
-.ptd-resultado-lista {
+/* Lista agrupada do iPhone: fundo próprio, sem grade, com a linha recuada entre os itens. */
+.ptd-grupos {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.ptd-grupo-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ptd-grupo {
+  overflow: hidden;
   margin: 0;
+  border-radius: 12px;
   padding: 0;
+  background: var(--superficie);
   list-style: none;
 }
 
-.ptd-resultado-lista > li {
+.ptd-grupo-linha {
+  position: relative;
   display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--linha-divisoria);
-  padding: 10px 0;
+  padding: 10px 14px;
+  color: var(--texto-principal);
   font-variant-numeric: tabular-nums;
+}
+
+.ptd-grupo-linha + .ptd-grupo-linha::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 14px;
+  height: 1px;
+  background: var(--linha-divisoria);
+  content: '';
+}
+
+.ptd-grupo-linha:has(> .ptd-resultado-lugar) + .ptd-grupo-linha::before {
+  left: 52px;
+}
+
+.ptd-grupo-titulo,
+.ptd-grupo-rodape {
+  margin: 0;
+  padding-inline: 14px;
+  color: var(--texto-apoio);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.ptd-grupo-titulo {
+  font-weight: 700;
+}
+
+.ptd-grupo-linha > .ptd-resultado-lugar {
+  min-width: 26px;
+}
+
+.ptd-resultado-valores {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ptd-resultado-valores > strong {
+  font-size: 1.125rem;
 }
 
 .ptd-resultado-lugar {
@@ -658,6 +724,17 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* Até quatro ícones ao lado da data. */
+.ptd-acoes-detalhe {
+  gap: 0;
+}
+
+@media (max-width: 359px) {
+  .ptd-acoes-detalhe > .botao-acao-tela {
+    width: 38px;
+  }
 }
 
 .ptd-detalhe-historico .ptd-rotulo {

@@ -1,9 +1,46 @@
 import type { Cadeira } from '../../logica/partida'
+import type { Pao } from '../../logica/pao'
 import type { ResultadoCalculoParaCenterpiece } from '../../logica/tipos-integracao'
 
 export const MAXIMO_VENCEDORES = { atamaHane: 1, duploTriploAborta: 2, duploTriploPermitidos: 3 }
 
 export type PassoBatida = 'tipo' | 'vencedor' | 'pagador' | 'calculo' | 'confirmacao'
+
+export interface VencedorCalculado {
+  cadeira: Cadeira
+  resultado: ResultadoCalculoParaCenterpiece
+  /** Só com yakuman: quem deu a última trinca. */
+  pao?: Pao
+}
+
+/** Um vencedor do ron, como `registrarRon` recebe. */
+export function dadosDoRon({ cadeira, resultado, pao }: VencedorCalculado) {
+  return {
+    cadeira,
+    pontos: resultado.pontosRon ?? 0,
+    han: resultado.han,
+    fu: resultado.fu,
+    yakuman: resultado.yakuman,
+    montada: resultado.maoMontada,
+    honba: resultado.honbaUsado,
+    pao,
+  }
+}
+
+/** O tsumo, como `registrarTsumo` recebe. */
+export function dadosDoTsumo({ cadeira, resultado, pao }: VencedorCalculado) {
+  return {
+    vencedor: cadeira,
+    pagamentoDealer: resultado.pagamentoDealer ?? 0,
+    pagamentoNaoDealer: resultado.pagamentoNaoDealer ?? 0,
+    han: resultado.han,
+    fu: resultado.fu,
+    yakuman: resultado.yakuman,
+    montada: resultado.maoMontada,
+    honba: resultado.honbaUsado,
+    pao,
+  }
+}
 
 export interface EstadoBatida {
   tipo: 'ron' | 'tsumo'
@@ -12,7 +49,7 @@ export interface EstadoBatida {
   pagador: Cadeira | null
   /** Abre a calculadora no lugar da mesa: Han e Fu, teclado de pedras ou notação MPSZ. */
   calculadora: 'hanFu' | 'pedras' | 'notacao' | null
-  vencedores: { cadeira: Cadeira; resultado: ResultadoCalculoParaCenterpiece }[]
+  vencedores: VencedorCalculado[]
   /** Ron vindo do descarte: quem falta calcular e a pedra que fica marcada. */
   pendentes?: Cadeira[]
   ordemDescarte?: number

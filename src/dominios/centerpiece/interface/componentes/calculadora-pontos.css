@@ -118,7 +118,7 @@
   margin-bottom: 10px;
 }
 
-/* O texto é sempre WO: ligado se vê pelo fundo, pela borda e pelo ✓. */
+/* Com W.O. ou multa: fundo, borda e o que há no lugar do título. */
 .cpt-calcular.cpt-wo--ativo:not(#_) {
   border-color: var(--texto-aviso);
   color: var(--texto-aviso);
@@ -214,9 +214,16 @@
   }
 }
 
+.cpt-wo,
 .cpt-inicial {
   padding-inline: 8px;
   white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .cpt-calcular:not(#_) {
+    font-size: 0.8125rem;
+  }
 }
 
 .cpt-soma--aviso {
@@ -319,6 +326,12 @@
 .trn-mesa-assentos .ptd-assento {
   gap: 6px;
   aspect-ratio: 1;
+}
+
+/* Sanma: o Oeste ocupa a linha toda, sem virar um quadrado gigante. */
+.trn-mesa-assentos.ptd-assentos--sanma > :last-child {
+  min-height: 120px;
+  aspect-ratio: auto;
 }
 
 .trn-mesa-assentos .ptd-assento-kanji {
@@ -429,7 +442,12 @@
 }
 
 /* Selo do W.O., no lugar dos pontos e ao lado de quem saiu. */
-.ptd-assento-pontos.ptd-assento-pontos--wo,
+/* WO, multa e atraso de quem está no lugar, numa linha só. */
+.ptd-assento-apoio.fin-assento-marcas {
+  color: var(--texto-erro);
+  font-weight: 700;
+}
+
 .fin-selo-wo {
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -473,6 +491,18 @@
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.3;
+}
+
+/* Celular em pé: os assentos crescem até o resumo das regras, sem vão no meio. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .fin-tela > .trn-mesa-assentos {
+    flex: 1 0 auto;
+    grid-auto-rows: minmax(112px, 1fr);
+  }
+
+  .fin-tela > .trn-mesa-assentos > .ptd-assento {
+    aspect-ratio: auto;
+  }
 }
 
 /* Tablet e PC: a tela ocupa a altura livre, os assentos crescem e o Registrar fecha embaixo. */

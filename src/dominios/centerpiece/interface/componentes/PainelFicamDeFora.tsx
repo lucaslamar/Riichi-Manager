@@ -15,11 +15,14 @@ export default function PainelFicamDeFora({
   podeFormarMesa,
   aoAdicionar,
   aoFormarMesa,
+  aoTirar,
 }: {
   entradas: readonly EntradaLista[]
   podeFormarMesa: boolean
   aoAdicionar: () => void
   aoFormarMesa: () => void
+  /** A pessoa foi embora. */
+  aoTirar: (entrada: EntradaLista) => void
 }) {
   const { t } = useI18n()
   const [aberto, setAberto] = useState(false)
@@ -44,8 +47,18 @@ export default function PainelFicamDeFora({
       )}
       <ul className="clb-mesa-assentos" aria-label={titulo}>
         {visiveis.map((entrada, indice) => (
-          <li key={indice} className="clb-assento clb-assento--sem-vento">
+          <li key={indice} className="clb-assento clb-assento--sem-vento clb-de-fora-pessoa">
             <NomeDoAssento entrada={entrada} />
+            <button
+              type="button"
+              className="cm-btn-icone"
+              aria-label={t('match.club.sitOutRemove', { name: entrada.nome })}
+              title={t('match.club.sitOutRemove', { name: entrada.nome })}
+              aria-haspopup="dialog"
+              onClick={() => aoTirar(entrada)}
+            >
+              <i className="fas fa-trash" aria-hidden="true" />
+            </button>
           </li>
         ))}
       </ul>

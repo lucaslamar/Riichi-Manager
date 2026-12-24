@@ -613,6 +613,17 @@ export const conteudo: ConteudoGuiaBolso = {
           ],
           aliases: ['chombo'],
         },
+        pao: {
+          nome: 'Pao',
+          texto:
+            'Responsibility for a yakuman: whoever feeds the last visible set that completes Daisangen (three dragons) or Daisuushii (four winds) answers for its payment.',
+          topicos: [
+            'On a tsumo, the responsible player pays the whole yakuman alone.',
+            'On a ron off someone else, the responsible player and the discarder pay half each, and the discarder covers the honba.',
+            'Some rules include Suukantsu. Agree on it before you play.',
+          ],
+          aliases: ['pao', 'sekinin barai'],
+        },
         tobi: {
           nome: 'Tobi',
           texto:

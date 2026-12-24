@@ -1,4 +1,5 @@
 import {
+  useContext,
   useEffect,
   useId,
   useRef,
@@ -11,7 +12,7 @@ import { createPortal } from 'react-dom'
 import { traduzirGlobal } from '@/compartilhado/i18n/tradutorGlobal'
 import { useDeslizePaginas } from '../../hooks/useDeslizePaginas'
 import { useDeslizeParaFechar } from '../../hooks/useDeslizeParaFechar'
-import { ContextoNavegacaoModal, type TelaModal } from './navegacaoModal'
+import { ContextoLinhaModal, ContextoNavegacaoModal, type TelaModal } from './navegacaoModal'
 import { empilharCamada } from './pilhaCamadas'
 import './modal.css'
 
@@ -129,6 +130,7 @@ export default function Modal({
   fechaParaOLado = false,
   children,
 }: PropsModal) {
+  const linhaDaTela = useContext(ContextoLinhaModal)
   const id = useId()
   const idTitulo = `${id}-titulo`
   const idSubtitulo = `${id}-subtitulo`
@@ -374,6 +376,7 @@ export default function Modal({
                 {subtitulo}
               </p>
             )}
+            {linhaDaTela}
           </div>
           {acoes && !navegando && <div className="modal-acoes">{acoes}</div>}
           {/* Nas telas internas as `acoes` somem, então o X volta mesmo com `semBotaoFechar`. */}

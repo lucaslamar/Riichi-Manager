@@ -311,15 +311,6 @@
   list-style: none;
 }
 
-/* Registro no torneio: atraso opcional. */
-.fin-atraso > summary {
-  min-height: 44px;
-  padding-block: 12px;
-  color: var(--texto-apoio);
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
 /* Salvar para continuar. */
 .fin-andamento {
   display: grid;
@@ -491,20 +482,76 @@
   font: inherit;
 }
 
-.fin-atraso-linha {
+/* O número da penalidade é o do controle, mas dá para digitar. */
+.fin-penalidade-numero {
+  width: 5ch;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: center;
+}
+
+.fin-penalidade-numero::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.fin-penalidade-numero:focus::placeholder {
+  opacity: 0.35;
+}
+
+/* W.O. e multas: um campo embaixo do outro. */
+.fin-penalidade {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fin-penalidade > .cfg-ajuda {
+  margin: 0;
+}
+
+.fin-penalidade-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fin-penalidade-campo > span {
+  font-weight: 700;
+}
+
+.fin-penalidade input:not(.fin-penalidade-numero) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--entrada-borda);
+  border-radius: 10px;
+  color: var(--texto-principal);
+  background: var(--fundo);
+  font: inherit;
+}
+
+/* Rótulo à esquerda e campo à direita (pao). */
+.fin-linha-campo {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
 }
 
-.fin-atraso-linha > span {
+.fin-linha-campo > span {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.fin-atraso-linha > select {
+.fin-linha-campo > select {
+  max-width: 55%;
   min-height: 44px;
   padding: 0 8px;
   border: 2px solid var(--entrada-borda);

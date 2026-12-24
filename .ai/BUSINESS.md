@@ -64,9 +64,10 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Sortear de novo antes de alguma mesa começar mantém os mesmos de fora. Se chegou gente depois do sorteio, não: entra todo mundo, das mesas e da espera, e quem fica de fora é escolhido de novo.
 - Quem chega depois do sorteio (8.26.0, decisão do usuário em 24/12/2026): o botão "Adicionar quem chegou", na tela das mesas, põe jogadores do cadastro ou um convidado na espera, junto de quem ficou de fora, e também na lista de presença. Com 4 esperando aparece "Formar mesa agora": uma mesa nova com os 4 que esperam há mais tempo, com os ventos sorteados, sem mexer nas outras mesas. Nada é formado sozinho.
 - Cronômetro da rodada do clube (8.23.0, decisão do usuário em 21/12/2026): é uma opção das Regras do sorteio, desligada por padrão (8.24.0). Um só para todas as mesas, contando para cima a partir de 0:00, sem tempo-limite. Serve para saber quanto as mesas duram. Cada sorteio novo começa zerado. As mesas do clube não têm relógio próprio.
+- Quem está em Ficam de fora e foi embora sai pela lixeira (pedido do usuário em 24/12/2026, 8.32.0): deixa o encontro e a lista de presença. Quem já está numa mesa não sai por ali.
 - Quem fica de fora aparece num cartão em cima das mesas e num último bloco do texto compartilhado ("Ficam de fora" e um nome por linha), nos dois formatos.
 - Mesa de Sanma: só quando sobram exatamente 3 (3, 7, 11, 15…). Sobrando 1 ou 2, eles ficam de fora. Nunca mais de uma mesa de 3. Quem vai para ela sai em rodízio no dia (quem já jogou Sanma hoje vai menos). Ela é a última mesa, "Mesa 4 (Sanma)", com Leste, Sul e Oeste.
-- A mesa de Sanma não tem "Registrar resultado": o Registrar partida finalizada ainda é só de 4. Ela mostra o aviso e não conta para o encontro concluído. Levar o registro para 3 fica para um passo próprio.
+- Registrar a mesa de Sanma do clube (8.28.0, pedido do usuário em 24/12/2026): o mesmo Registrar resultado, com 3 lugares (Leste, Sul e Oeste). As regras são as Regras de Sanma dos Ajustes (pontos iniciais, retorno e uma), só para ler na tela e copiadas para a partida ao registrar. O total da mesa é o inicial × 3, e com dois lugares preenchidos o terceiro recebe o resto. Sem W.O. no meio, sem Salvar para continuar e sem aposta neste passo. A mesa conta para o encontro concluído e para o rodízio do dia, mas a partida não entra no Ranking geral. Partida avulsa de Sanma continua sem registro manual.
 - Tabela das mesas do clube (8.27.0, decisão do usuário em 24/12/2026: os dois jeitos, além dos formatos de antes): Tabela em imagem (PNG, uma coluna por mesa e quem fica de fora na última) e Tabela em texto (bloco monoespaçado do WhatsApp com linhas, que não tem tabela de verdade). As duas levam o vento quando ele foi sorteado. No texto, nome comprido é cortado para a linha não quebrar no celular.
 - Compartilhar as mesas (8.21.0, refeito na 8.25.0 a pedido do usuário em 24/12/2026, Clube e Torneio, Riichi e MCR): os dois formatos têm título, um bloco por mesa e um nome por linha, na ordem das cadeiras do sorteio. Com ventos (padrão) a linha é "Leste (東): Jogador A". Só os nomes é igual, sem o vento. Se o idioma já escreve o vento em kanji, ele não se repete. No Sanma a cadeira vazia não entra. O app lembra a última escolha. No torneio, Só os nomes não leva status nem resultado, e sem ventos no app a primeira opção se chama Completo.
 
@@ -154,6 +155,10 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Os valores mudam por torneio, na aba Pontuação. O encontro novo herda os do Brasileirão.
 - WO soma pontos e conta como partida no torneio (e no mínimo do Brasileirão), mas não entra na média de colocação, na melhor rodada do "Ainda alcança", no histórico nem no Ranking geral.
 - O desconto de atraso faz parte do resultado da partida, então vale também no Ranking geral.
+- WO, atraso, chombo e penalidade do juiz podem ser anotados na mesa antes do resultado (pedido do usuário em 24/12/2026, 8.32.0). Ficam na rodada (`anotacoes`), por pessoa, seguem com ela ao sortear de novo e já vêm preenchidos ao registrar. Depois do resultado vale o que está na partida. Quem faltou não soma outros descontos.
+- No clube valem o "Saiu no meio" e as penalidades. Faltou e atraso não têm regra de pontos lá. O chombo só aparece ao registrar com EMA, WRC ou M.League, porque a mesa do clube começa nas regras do Clube, que pagam o chombo na mesa.
+- Relógio avisa com 3 bipes a cada 10 minutos corridos, também na tela de registrar do torneio. O timer do torneio começa com som e o cronômetro do clube começa mudo (decisão do usuário). O mudo vale por aparelho, um para cada tipo, e cala também o alarme do fim, que segue vibrando.
+- Registrar o resultado de uma mesa não para o tempo da rodada, e o alarme de tempo esgotado toca também nessa tela (pedido do usuário em 24/12/2026, 8.31.0).
 - Remontar: com outra mesa em WO na rodada, os presentes dela completam a mesa atual e os ausentes vão para ela.
 - Faltar ao encontro inteiro não é WO: a pessoa só não entra na lista do dia.
 
@@ -166,6 +171,29 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Forçado em 4º, a uma, a oka e os sticks que sobram seguem a colocação nova. A uma flutuante continua contando os acima do retorno pelos pontos reais.
 - Suposição a confirmar: dois ou mais W.O. ocupam os últimos lugares, ordenados pelos pontos entre si.
 - Com W.O. a soma não precisa fechar. Só no Riichi de 4: o Chinês não tem valores definidos.
+
+### Pao na batida de yakuman (pedido do usuário em 24/12/2026, 8.29.0)
+
+- Quem dá a última trinca visível de Daisangen ou Daisuushii responde por esse yakuman. Incluir o Suukantsu depende das regras da mesa, e é a mesa que decide: o app não confere a mão, só pergunta quem é o responsável.
+- Vale no placar do Riichi, de 4 e de 3. Fica fora do MCR e das calculadoras soltas.
+- Tsumo: o responsável paga sozinho o valor do yakuman, com o honba. No Sanma, a soma do que os dois pagariam, no modo de tsumo da mesa.
+- Ron em outra pessoa: metade do yakuman de cada um, e só quem descartou paga o honba. Se o responsável é quem descartou, é um ron normal, e o pao nem é salvo.
+- Mais de um yakuman: a pessoa diz quantos foram dados (padrão 1). O pao cobre só esses, e o resto, com o honba, é pago como sempre. Yakuman que vale dobrado conta 2.
+- Ron duplo: cada vencedor tem o seu pao.
+- Varetas, repetição do dealer, honba e tobi não mudam. Deal-in é só de quem descartou.
+
+### Chombo e penalidade do juiz no resultado (pedido do usuário em 24/12/2026, 8.30.0)
+
+- Vale no Registrar partida finalizada do Riichi: avulsa, clube (também a mesa de Sanma) e torneio. No MCR não aparece.
+- Decidido com o usuário: a penalidade sai do resultado final, depois da uma, não muda a colocação e não vai para os outros jogadores.
+- Chombo: o valor fixo da regra vezes quantos a pessoa fez (0 a 9). WRC tira 30 e EMA tira 20. No torneio vale a regra dele.
+- Mangan ou Yakuman reverso: o chombo já foi pago na mesa e está nos pontos, então o contador some para não descontar duas vezes.
+- Juiz: valor livre em pontos do ranking (até 999, com uma casa) e motivo opcional.
+- Soma com a penalidade do W.O. e com o atraso, que não mudam.
+- A penalidade é da pessoa: trocar de lugar leva junto. Limpar apaga.
+- Aposta (decidido com o usuário): o acerto usa o resultado final já com a penalidade. Como o 1º sempre fica com o que falta para a soma dar zero, a penalidade de outro jogador vai para o 1º no acerto, e a do próprio 1º não muda o acerto.
+- O motivo aparece só no app, nunca no texto nem na imagem da rodada.
+- Corrigir a mesa traz as penalidades salvas e os chombos de valor fixo de uma partida jogada mão a mão.
 
 ### Negativado: tobi (pedido do usuário em 22/11/2026)
 

@@ -32,13 +32,18 @@ import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import { numerosDaParede, paredeDaSoma } from '../src/dominios/centerpiece/logica/dados'
 import { analisarLista } from '../src/dominios/torneio/logica/listaTorneio'
 import { computeRanking, FILTROS_PADRAO } from '../src/dominios/centerpiece/logica/filtrosRanking'
+import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
+import { completarQuarto } from '../src/dominios/centerpiece/logica/entradaPontos'
 import { mudancaNoRanking } from '../src/dominios/centerpiece/logica/ranking'
+import { dividirPartida, montarPartida } from '../src/services/storage/partidaArmazenada'
 import { gerarRodizioSanma } from '../src/dominios/torneio/logica/formatos'
 import { rodadaAleatoria } from '../src/dominios/torneio/logica/formatos/rodadaAleatoria'
 import {
   cadeirasDaPartida,
   calcularResultado,
   criarPartida,
+  desfazer,
+  registrarRon,
   registrarRyukyoku,
   registrarTsumo,
   ventoDaCadeira,
@@ -381,6 +386,48 @@ caso('partida sanma: noten 1 tenpai recebe 2000', () => {
   const partida = registrarRyukyoku(novaSanma(), { tenpai: [2] }, ctx())
   assert.deepEqual(partida.placar.pontos, { 0: 34000, 1: 34000, 2: 37000, 3: 0 })
 })
+caso('partida sanma: pao no tsumo cobra o que os dois pagariam, nos dois modos', () => {
+  for (const pagamentoTsumo of ['tsumo-son', 'divisao-norte'] as const) {
+    const regras = { ...REGRAS_SANMA_PADRAO, pagamentoTsumo }
+    const antes = criarPartida('p', configSanma, ['a', 'b', 'c', ''], 'agora', undefined, { regras })
+    const { tsumo, total } = calcularPagamentos({ variante: 'sanma', regras, dealer: false, tipo: 'tsumo', han: 13, fu: 30, honba: 0, base: 8000 })
+    const depois = registrarTsumo(
+      antes,
+      { vencedor: 1, pagamentoDealer: tsumo!.dealer, pagamentoNaoDealer: tsumo!.naoDealer, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } },
+      ctx(),
+    )
+    assert.equal(total, pagamentoTsumo === 'tsumo-son' ? 24000 : 32000)
+    assert.deepEqual(depois.placar.pontos, { 0: 35000, 1: 35000 + total, 2: 35000 - total, 3: 0 })
+    assert.deepEqual(desfazer(depois).placar.pontos, antes.placar.pontos)
+  }
+})
+caso('partida sanma: pao no ron divide entre os dois', () => {
+  const depois = registrarRon(
+    novaSanma(),
+    { pagador: 0, vencedores: [{ cadeira: 1, pontos: 32000, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } }] },
+    ctx(),
+  )
+  assert.deepEqual(depois.placar.pontos, { 0: 19000, 1: 67000, 2: 19000, 3: 0 })
+})
+caso('partida sanma: chombo e juiz saem do final sem mudar a colocação', () => {
+  const dados = {
+    jogadorIds: ['a', 'b', 'c'] as const,
+    nomes: ['a', 'b', 'c'],
+    pontos: [45000, 35000, 25000] as const,
+    pontosPartida: 35000,
+    pontosRetorno: 40000,
+    uma: configSanma.uma,
+    sanma: { regras: REGRAS_SANMA_PADRAO },
+  }
+  const antes = criarPartidaManual('p', configSanma, dados, 'agora').resultado!
+  const penalidades = [
+    { cadeira: 0, tipo: 'chombo', valor: 20 },
+    { cadeira: 0, tipo: 'juiz', valor: 5 },
+  ] as const
+  const depois = criarPartidaManual('p', configSanma, { ...dados, penalidades }, 'agora').resultado!
+  assert.deepEqual(depois.map(({ colocacao }) => colocacao), antes.map(({ colocacao }) => colocacao))
+  assert.deepEqual(depois.map(({ final }, i) => antes[i].final - final), [25, 0, 0])
+})
 caso('partida sanma: resultado final soma zero, só 3 linhas', () => {
   let partida = registrarTsumo(novaSanma(), { vencedor: 1, pagamentoDealer: 4000, pagamentoNaoDealer: 2000 }, ctx())
   partida = { ...partida, placar: { ...partida.placar } }
@@ -457,6 +504,68 @@ caso('dados no Sanma: Leste 4/7/10, Sul 2/5/8/11, Oeste 3/6/9/12', () => {
   assert.equal(paredeDaSoma(8, 3), 'direita')
   assert.equal(paredeDaSoma(9, 3), 'esquerda')
   assert.deepEqual(numerosDaParede(0), [1, 5, 9])
+})
+
+// ─── Registrar a mesa de Sanma do clube ──────────────────────────────────────
+
+const manualSanma = (pontos: [number, number, number], regras = REGRAS_SANMA_PADRAO) => {
+  const config = configDoPreset('padrao')
+  return criarPartidaManual(
+    's',
+    config,
+    {
+      jogadorIds: ['a', 'b', 'c'],
+      nomes: ['A', 'B', 'C'],
+      pontos,
+      pontosPartida: regras.pontosIniciais,
+      pontosRetorno: regras.pontosRetorno,
+      uma: config.uma,
+      ordemDosVentos: true,
+      sanma: { regras },
+    },
+    '2026-12-24T12:00:00.000Z',
+  )
+}
+const finais = (partida: ReturnType<typeof manualSanma>) =>
+  partida.resultado?.map(({ jogadorId, colocacao, final }) => [jogadorId, colocacao, final])
+
+caso('registro de Sanma: 45.000 / 35.000 / 25.000 dá +35 / −5 / −30', () => {
+  const partida = manualSanma([45000, 35000, 25000])
+  assert.deepEqual(finais(partida), [
+    ['a', 1, 35],
+    ['b', 2, -5],
+    ['c', 3, -30],
+  ])
+  assert.deepEqual(partida.resultado?.map((linha) => linha.oka), [15, 0, 0])
+  assert.equal(partida.variante, 'sanma')
+  assert.deepEqual(partida.regrasSanma, REGRAS_SANMA_PADRAO)
+  assert.equal(partida.assentos[3].jogadorId, '')
+  assert.equal(partida.placar.pontos[3], 0)
+})
+caso('registro de Sanma: empate em 1º divide uma e oka', () => {
+  assert.deepEqual(finais(manualSanma([40000, 40000, 25000])), [
+    ['a', 1, 15],
+    ['b', 1, 15],
+    ['c', 3, -30],
+  ])
+})
+caso('registro de Sanma: pontos negativos', () => {
+  assert.deepEqual(finais(manualSanma([80000, 30000, -5000])), [
+    ['a', 1, 70],
+    ['b', 2, -10],
+    ['c', 3, -60],
+  ])
+})
+caso('registro de Sanma: com dois lugares preenchidos, o terceiro recebe o resto', () => {
+  assert.deepEqual(completarQuarto(['45000', '', '25000'], 105000), ['45000', '35000', '25000'])
+  assert.equal(completarQuarto(['45000', '', ''], 105000), null)
+})
+caso('registro de Sanma: sem os detalhes (podada), continua de 3 e com o resultado', () => {
+  const partida = manualSanma([45000, 35000, 25000])
+  const { resumo } = dividirPartida(partida)
+  const lida = montarPartida(JSON.parse(JSON.stringify(resumo)))
+  assert.equal(cadeirasDaPartida(lida).length, 3)
+  assert.deepEqual(calcularResultado(lida), partida.resultado)
 })
 
 let falhas = 0

@@ -25,6 +25,16 @@ import {
 } from '../src/dominios/torneio/logica/torneio'
 import type { Torneio } from '../src/dominios/torneio/logica/tipos'
 import { mudancaAoRegistrar, mudancasDoRanking, rankingDoTorneio } from '../src/dominios/torneio/logica/ranking'
+import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
+import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
+import {
+  digitarPenalidades,
+  penalidadesDaMesa,
+  penalidadesDaPartida,
+  valorDoChombo,
+  type Penalidade,
+} from '../src/dominios/centerpiece/logica/penalidades'
+import { relatorioDaRodada } from '../src/dominios/torneio/logica/relatorios'
 import type { Partida } from '../src/dominios/centerpiece/logica/partida'
 import { partidasDoTorneioMcr } from '../src/dominios/placar-mcr/logica/torneio'
 import { carregarTorneios, renomearPadraoAntigo, salvarTorneios } from '../src/dominios/torneio/persistencia/repositorioTorneios'
@@ -354,6 +364,83 @@ assert.ok(!podeEncerrar({ status: 'em_andamento', transferidoEm: '2026-11-21' })
   const comVentos = textoDaRodada(rodada, { ...rotulos, ventos: true })
   assert.ok(comVentos.startsWith('Rodada 1\n\n*Mesa 1*\nleste (東): Jogador A'), 'vento (kanji): nome')
   assert.ok(!comVentos.includes('norte (北): \n') && comVentos.endsWith('oeste (西): Jogador G'), 'Sanma sem o Norte')
+}
+
+// Chombo e penalidade do juiz no resultado da mesa.
+{
+  assert.equal(valorDoChombo(configDoPreset('wrc')), 30)
+  assert.equal(valorDoChombo(configDoPreset('ema')), 20)
+  assert.equal(valorDoChombo(configDoPreset('padrao')), null, 'Mangan reverso: já pago na mesa')
+
+  const ids = ['ana', 'bia', 'caio', 'duda'] as const
+  const configEma = configDoPreset('ema')
+  const torneioPenal: Torneio = {
+    ...rascunho,
+    id: 'pen',
+    status: 'em_andamento',
+    config: configEma,
+    jogadorIds: [...ids],
+    rodadas: [{ numero: 1, geradaEm: agora.toISOString(), mesas: [{ numero: 1, assentos: [...ids] }] }],
+  } as Torneio
+  const registrar = (penalidades: readonly Penalidade[], config = configEma, saidas?: 0[]): Partida => ({
+    ...criarPartidaManual(
+      'mesa',
+      config,
+      {
+        jogadorIds: ids,
+        nomes: ids,
+        pontos: [45000, 35000, 25000, 15000],
+        pontosPartida: 30000,
+        pontosRetorno: 30000,
+        uma: config.uma,
+        penalidades,
+        saidas,
+      },
+      agora.toISOString(),
+    ),
+    vinculoTorneio: { torneioId: 'pen', rodada: 0, mesa: 0, guardada: true },
+  })
+  const pontosDe = (partida: Partida) =>
+    Object.fromEntries(rankingDoTorneio(torneioPenal, [partida]).map((linha) => [linha.jogadorId, linha.pontos]))
+  const lista = penalidadesDaMesa(
+    { ana: { chombos: 1, juiz: '5', motivo: 'segredo' } },
+    ids,
+    valorDoChombo(torneioPenal.config),
+  )
+  const com = registrar(lista)
+  assert.deepEqual(pontosDe(registrar([])), { ana: 30, bia: 10, caio: -10, duda: -30 })
+  assert.deepEqual(pontosDe(com), { ana: 5, bia: 10, caio: -10, duda: -30 }, 'só quem levou cai')
+
+  // Corrigir a mesa: volta para o formulário e é salva igual.
+  const reaberta = digitarPenalidades(penalidadesDaPartida(com), ids, String)
+  assert.deepEqual(registrar(penalidadesDaMesa(reaberta, ids, 20)), com)
+
+  // Mangan reverso: o contador não desconta de novo.
+  const clube = configDoPreset('padrao')
+  assert.deepEqual(penalidadesDaMesa({ ana: { chombos: 2, juiz: '', motivo: '' } }, ids, valorDoChombo(clube)), [])
+
+  const relatorio = (partida: Partida) =>
+    relatorioDaRodada(torneioPenal, torneioPenal.rodadas[0], [partida], {
+      titulo: 'T',
+      mesa: String,
+      mesaFinal: 'Final',
+      status: String,
+      vento: String,
+      nome: (id) => id,
+      ventos: false,
+      colocacao: (colocacao) => `${colocacao}º`,
+      pontos: String,
+      pontosDaMesa: String,
+      wo: 'WO',
+      saiu: 'WO',
+      multa: (valor) => `multa ${valor}`,
+      atraso: (minutos) => `${minutos} min`,
+    }).blocos[0]
+  assert.equal(relatorio(com).linhas[0].esquerda, '1º ana (multa 25)')
+  assert.ok(!JSON.stringify(relatorio(com)).includes('segredo'), 'o motivo não sai do app')
+  assert.equal(relatorio(registrar([])).larguraEsquerda, undefined, 'sem penalidade, igual a antes')
+  const comSaida = { ...configEma, saida: { ficaEmUltimo: false, penalidade: 5 } }
+  assert.equal(relatorio(registrar([], comSaida, [0])).linhas[0].esquerda, '1º ana (WO)')
 }
 
 console.log('Torneio: modelo, histórico, migração, lista e configurações ok.')

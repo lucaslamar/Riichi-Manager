@@ -37,15 +37,13 @@ export default function CardPausada({
         {pausada.assentos.map(({ cadeira, vento, pontos, saiu }) => (
           <li
             key={cadeira}
-            className={`cm-celula${cadeira === pausada.cadeiraDealer ? ' cm-celula--destaque' : ''}`}
+            className={`cm-celula${pausada.ordemDosVentos ? '' : ' cm-celula--sem-vento'}${cadeira === pausada.cadeiraDealer ? ' cm-celula--destaque' : ''}`}
           >
-            {pausada.ordemDosVentos ? (
+            {pausada.ordemDosVentos && (
               <span className="cm-posicao">
                 <span aria-hidden="true">{KANJI_VENTO[vento]}</span>
                 <span className="sr-only">{t(CHAVE_VENTO[vento])}</span>
               </span>
-            ) : (
-              <span className="cm-posicao">{cadeira + 1}</span>
             )}
             <span className="cm-nome">
               <span className="cm-nome-texto">{nomeDe(cadeira)}</span>

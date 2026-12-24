@@ -21,6 +21,7 @@ export default function FolhaAusencia({
   mesa,
   partida,
   partidas,
+  marcados,
   regras,
   nome,
   aoAplicar,
@@ -32,13 +33,15 @@ export default function FolhaAusencia({
   /** O WO que está sendo corrigido. */
   partida?: Partida
   partidas: readonly Partida[]
+  /** Quem já foi marcado como ausente na mesa. */
+  marcados: readonly Cadeira[]
   regras: RegrasWo
   nome: (jogadorId: string) => string
   aoAplicar: (mudanca: MudancaWo) => void
   aoFechar: () => void
 }) {
   const { t, idioma } = useI18n()
-  const [ausentes, setAusentes] = useState<Cadeira[]>(partida?.wo?.ausentes ?? [])
+  const [ausentes, setAusentes] = useState<Cadeira[]>(partida?.wo?.ausentes ?? [...marcados])
   const remontagem = remontagemPossivel(torneio, partidas, rodada, mesa, ausentes)
   const pontos = new Intl.NumberFormat(idioma, {
     minimumFractionDigits: 1,

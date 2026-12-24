@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7、11、15…人なら3人が三麻。1人か2人余ったら休みです",
       "readySanma": "{{players}}人 · {{tables}}卓 + 三麻1卓",
       "sanmaTable": "{{table}}（三麻）",
-      "sanmaNoRegister": "三麻の結果登録はまだありません",
       "sitOutTitle": {
         "other": "休み"
       },
@@ -2004,7 +2003,11 @@
       "tableFormed": "卓{{number}}を作りました",
       "addGuest": "{{name}}をゲストとして追加",
       "sitOutLess": "閉じる",
-      "searchOrGuest": "検索またはゲストを追加"
+      "searchOrGuest": "検索またはゲストを追加",
+      "sitOutRemove": "{{name}}を外す",
+      "sitOutRemoveTitle": "{{name}}を外しますか？",
+      "sitOutRemoveHelp": "集まりと出席リストから外れます。戻ってきたら、もう一度追加できます。",
+      "sitOutRemoveConfirm": "外す"
     },
     "cards": {
       "honba": {
@@ -2170,7 +2173,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "包（責任払い）",
+        "nobody": "なし",
+        "of": "包：{{name}}",
+        "count": "対象の役満の数",
+        "help": "大三元または大四喜を確定させる最後の刻子を鳴かせた人が、その役満の責任を負います。",
+        "helpPayment": "ツモなら全額を1人で払い、ほかの人からのロンなら放銃者と折半して、本場は放銃者だけが払います。",
+        "helpRules": "四槓子は卓のルール次第で、ダブル役満は2と数えます。"
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2227,8 +2239,7 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "ペナルティ{{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2448,7 +2459,9 @@
       "clearHelp": "この画面のプレイヤー、点数、WOを消します。ルールと保存済みのデータは残ります。",
       "clearHelpSeated": "この画面の点数、WO、遅刻を消します。抽選のプレイヤーは残ります。",
       "tapHint": "タップしてプレイヤーと点数を登録。長押しでプレイヤーを交代。",
-      "tapHintMouse": "クリックしてプレイヤーと点数を登録。右クリックでプレイヤーを交代。"
+      "tapHintMouse": "クリックしてプレイヤーと点数を登録。右クリックでプレイヤーを交代。",
+      "sanmaRules": "ルールは設定の三麻ルールに従います。",
+      "sanmaNoRanking": "三麻の対局は総合ランキングに含まれません。"
     },
     "listFilters": {
       "search": "卓・集まり・大会を検索",
@@ -2481,7 +2494,6 @@
       "withTag": "WOあり",
       "needPoints": "WO：退席時の点数",
       "sumFree": "WOがある場合、合計は一致しなくても登録できます。",
-      "seat": "{{wind}}、{{name}}、WO、{{points}}点",
       "settings": "対局中のWO",
       "last": "4着になる",
       "byPoints": "点数どおり",
@@ -2506,6 +2518,25 @@
       "resume": "再開",
       "edit": "局・本場・親を編集",
       "discardTitle": "この保存した対局を破棄しますか？"
+    },
+    "penalties": {
+      "title": "ペナルティ",
+      "help": "ウマ適用後の最終成績から引かれ、順位は変わりません。",
+      "chomboFixed": "チョンボ1回につき{{points}}引かれます。",
+      "chomboPaid": "このルールではチョンボは卓上で支払い済みで、点数に含まれています。",
+      "chombo": "チョンボ",
+      "judge": "審判のペナルティ",
+      "reason": "理由（任意）",
+      "chomboTimes": "チョンボ×{{times}}",
+      "judgeReason": "審判：{{reason}}",
+      "withWo": "WO・ペナルティ",
+      "left": "途中退席（WO）",
+      "chomboLess": "チョンボを減らす",
+      "chomboMore": "チョンボを増やす",
+      "judgeLess": "ペナルティを{{points}}減らす",
+      "judgeMore": "ペナルティを{{points}}増やす",
+      "judgeType": "数字をタップして入力できます。",
+      "leftShort": "途中退席"
     }
   },
   "spokenTiles": {
@@ -2773,7 +2804,10 @@
       },
       "secondsLeft": {
         "other": "残り{{count}}秒"
-      }
+      },
+      "paused": "一時停止中",
+      "soundOff": "時計を消音",
+      "soundOn": "時計の音を出す"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3154,7 +3188,7 @@
       "rebuild": "卓を組み直す",
       "rebuildHelp": "卓{{other}}の出席者で卓{{table}}を埋め、卓{{other}}が不戦になります。",
       "rebuilt": "卓を組み直しました。",
-      "late": "遅刻（任意）",
+      "late": "遅刻（分）",
       "lateHelp": "1分ごとに{{rate}}減点。{{max}}分を超えると不戦。",
       "minutesShort": "{{minutes}}分",
       "lateBy": "{{minutes}}分遅刻",
@@ -3165,7 +3199,10 @@
       "perMinute": "1分ごと",
       "whyAbsent": "欠席の−30はEMA（1回につき15,000点とウマ15,000）に基づき、WRCの30Pに相当します。",
       "whyPresent": "出席者の+10はハウスルールです。欠席1人なら合計0になります。2人以上で0にならないのは、対局せずに大きく稼がないためです。",
-      "whyLate": "遅刻はWRCとEMAに従い、10分まで1分ごとに−1。それを超えると不戦です。"
+      "whyLate": "遅刻はWRCとEMAに従い、10分まで1分ごとに−1。それを超えると不戦です。",
+      "lateLess": "遅刻を1分減らす",
+      "lateMore": "遅刻を1分増やす",
+      "missedHelp": "欠席者は対局しません。保存後、卓の「不戦を確定」ボタンを押してください。"
     }
   },
   "backup": {

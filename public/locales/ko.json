@@ -1984,7 +1984,6 @@
       "sanmaLeftoverHelp": "7, 11, 15…명이면 3명이 삼마를 합니다. 1~2명 남으면 쉽니다",
       "readySanma": "{{players}}명 · {{tables}}탁 + 삼마 1탁",
       "sanmaTable": "{{table}} (삼마)",
-      "sanmaNoRegister": "삼마 결과 기록은 아직 없습니다",
       "sitOutTitle": {
         "other": "휴식"
       },
@@ -2004,7 +2003,11 @@
       "tableFormed": "{{number}}번 탁을 만들었습니다",
       "addGuest": "{{name}} 게스트로 추가",
       "sitOutLess": "접기",
-      "searchOrGuest": "검색 또는 게스트 추가"
+      "searchOrGuest": "검색 또는 게스트 추가",
+      "sitOutRemove": "{{name}} 빼기",
+      "sitOutRemoveTitle": "{{name}} 님을 뺄까요?",
+      "sitOutRemoveHelp": "모임과 참석 명단에서 빠집니다. 돌아오면 다시 추가하면 됩니다.",
+      "sitOutRemoveConfirm": "빼기"
     },
     "cards": {
       "honba": {
@@ -2170,7 +2173,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "파오 (책임 지불)",
+        "nobody": "없음",
+        "of": "파오: {{name}}",
+        "count": "해당하는 역만 수",
+        "help": "대삼원이나 대사희를 확정하는 마지막 커쯔를 울게 해 준 사람이 그 역만을 책임집니다.",
+        "helpPayment": "쯔모면 전액을 혼자 내고, 다른 사람에게서 론이면 방총자와 반씩 내며 본장은 방총자만 냅니다.",
+        "helpRules": "스깡쯔는 테이블 규칙에 따르고, 더블 역만은 2로 셉니다."
+      }
     },
     "draw": {
       "title": "Ryukyoku",
@@ -2227,8 +2239,7 @@
     "result": {
       "title": "Final result",
       "place": "#{{place}}",
-      "breakdown": "{{raw}} points · uma {{uma}} · oka {{oka}}",
-      "penalty": "penalty {{points}}",
+      "penalty": "페널티 {{points}}",
       "correct": "Go back and fix",
       "finish": "Finish",
       "reason": {
@@ -2448,7 +2459,9 @@
       "clearHelp": "이 화면의 플레이어, 점수, WO를 지웁니다. 규칙과 저장된 데이터는 유지됩니다.",
       "clearHelpSeated": "이 화면의 점수, WO, 지각을 지웁니다. 추첨된 플레이어는 유지됩니다.",
       "tapHint": "눌러서 플레이어와 점수를 기록하세요. 길게 누르면 플레이어를 바꿉니다.",
-      "tapHintMouse": "눌러서 플레이어와 점수를 기록하세요. 오른쪽 클릭하면 플레이어를 바꿉니다."
+      "tapHintMouse": "눌러서 플레이어와 점수를 기록하세요. 오른쪽 클릭하면 플레이어를 바꿉니다.",
+      "sanmaRules": "규칙은 설정의 삼마 규칙을 따릅니다.",
+      "sanmaNoRanking": "삼마 대국은 전체 랭킹에 포함되지 않습니다."
     },
     "listFilters": {
       "search": "테이블, 모임, 대회 검색",
@@ -2481,7 +2494,6 @@
       "withTag": "WO 있음",
       "needPoints": "WO: 퇴장 시 점수",
       "sumFree": "WO가 있으면 합계가 맞지 않아도 됩니다.",
-      "seat": "{{wind}}, {{name}}, WO, {{points}}점",
       "settings": "대국 중 WO",
       "last": "4위 처리",
       "byPoints": "점수순",
@@ -2506,6 +2518,25 @@
       "resume": "이어하기",
       "edit": "국, 본장, 오야 수정",
       "discardTitle": "저장한 대국을 삭제할까요?"
+    },
+    "penalties": {
+      "title": "페널티",
+      "help": "우마 적용 후 최종 결과에서 빠지며 순위는 바뀌지 않습니다.",
+      "chomboFixed": "촌보 1회마다 {{points}} 감점.",
+      "chomboPaid": "이 룰에서는 촌보를 테이블에서 지불하므로 이미 점수에 들어 있습니다.",
+      "chombo": "촌보",
+      "judge": "심판 페널티",
+      "reason": "사유 (선택)",
+      "chomboTimes": "촌보 ×{{times}}",
+      "judgeReason": "심판: {{reason}}",
+      "withWo": "WO·페널티",
+      "left": "중도 퇴장 (WO)",
+      "chomboLess": "촌보 줄이기",
+      "chomboMore": "촌보 늘리기",
+      "judgeLess": "페널티 {{points}} 줄이기",
+      "judgeMore": "페널티 {{points}} 늘리기",
+      "judgeType": "숫자를 눌러 입력하세요.",
+      "leftShort": "중도 퇴장"
     }
   },
   "spokenTiles": {
@@ -2773,7 +2804,10 @@
       },
       "secondsLeft": {
         "other": "{{count}}초 남음"
-      }
+      },
+      "paused": "일시정지됨",
+      "soundOff": "시계 음소거",
+      "soundOn": "시계 소리 켜기"
     },
     "ranking": {
       "title": "Tournament ranking",
@@ -3154,7 +3188,7 @@
       "rebuild": "테이블 재편성",
       "rebuildHelp": "테이블 {{other}}의 출석자로 테이블 {{table}}을 채우고 테이블 {{other}}은 부전이 됩니다.",
       "rebuilt": "테이블을 재편성했습니다.",
-      "late": "지각 (선택)",
+      "late": "지각 (분)",
       "lateHelp": "1분마다 {{rate}} 감점. {{max}}분 초과는 부전.",
       "minutesShort": "{{minutes}}분",
       "lateBy": "{{minutes}}분 지각",
@@ -3165,7 +3199,10 @@
       "perMinute": "1분마다",
       "whyAbsent": "결석 −30은 EMA(1회당 15,000점과 우마 15,000)에서 왔으며 WRC의 30P와 같습니다.",
       "whyPresent": "출석자 +10은 하우스 룰입니다. 결석 1명이면 합계 0이고, 더 많으면 일부러 0이 되지 않게 했습니다.",
-      "whyLate": "지각은 WRC와 EMA 기준으로 10분까지 1분당 −1이며, 이후는 부전입니다."
+      "whyLate": "지각은 WRC와 EMA 기준으로 10분까지 1분당 −1이며, 이후는 부전입니다.",
+      "lateLess": "지각 1분 줄이기",
+      "lateMore": "지각 1분 늘리기",
+      "missedHelp": "결석자는 대국하지 않습니다. 저장한 뒤 테이블의 ‘부전 확정’ 버튼을 누르세요."
     }
   },
   "backup": {

@@ -9,7 +9,7 @@ import { estatisticaDaGrade, type EstatisticaDaGrade } from '@/compartilhado/sor
 import { sortearRodada } from '@/compartilhado/sorteio/rodada'
 import { embaralhar, inteiroAleatorioSeguro } from '@/compartilhado/sorteio/aleatorio'
 import { normalizarTexto } from '@/dominios/jogadores/logica/jogadores'
-import type { Relogio } from '@/dominios/torneio/logica/tipos'
+import type { AnotacaoJogador, Relogio } from '@/dominios/torneio/logica/tipos'
 import { chaveDaEntrada, type EntradaLista } from './listaClube'
 import { ORDEM_VENTOS, type Partida } from './partida'
 import { contarVezes, escolherEmRodizio, planoDeMesas } from './ficaDeFora'
@@ -43,6 +43,8 @@ export interface SorteioClube {
   mesas: MesaDoSorteio[]
   /** Cronômetro da rodada, contando para cima. Ausente = parado em zero. */
   relogio?: Relogio
+  /** WO e penalidades antes do resultado, por `chaveDaEntrada`. */
+  anotacoes?: Readonly<Record<string, AnotacaoJogador>>
 }
 
 export const RELOGIO_ZERADO: Relogio = { totalSegundos: 0, acrescimoSegundos: 0, corridoSegundos: 0, iniciadoEm: null }
@@ -306,6 +308,21 @@ export function adicionarNaEspera(sorteio: SorteioClube, chegaram: readonly Entr
       jogadores: [...encontro.jogadores, ...novos],
       ficaramDeFora: [...(encontro.ficaramDeFora ?? []), ...novos.map(chaveDaEntrada)],
       chegouGente: true,
+    },
+  }
+}
+
+/** Quem foi embora sem jogar sai do encontro. Quem está numa mesa não sai por aqui. */
+export function tirarDaEspera(sorteio: SorteioClube, chave: string): SorteioClube {
+  const { encontro } = sorteio
+  const espera = encontro.ficaramDeFora ?? []
+  if (!espera.includes(chave)) return sorteio
+  return {
+    ...sorteio,
+    encontro: {
+      ...encontro,
+      jogadores: encontro.jogadores.filter((entrada) => chaveDaEntrada(entrada) !== chave),
+      ficaramDeFora: espera.filter((item) => item !== chave),
     },
   }
 }

@@ -5,6 +5,7 @@
  */
 import { normalizarConfig, type ConfigMesa } from './configMesa'
 import { ORDEM_VENTOS, type Cadeira, type Vento } from './partida'
+import { lerPenalidades, type Penalidade } from './penalidades'
 import { CONJUNTOS_REGISTRO, type ConjuntoRegistro } from './regrasPontuacao'
 
 const VERSAO = 1
@@ -41,6 +42,8 @@ export interface PartidaPausada extends Andamento {
   config: ConfigMesa
   /** Mesa sorteada do clube. */
   encontro?: { id: string; mesa: number }
+  /** Chombo e penalidade do juiz já lançados. */
+  penalidades?: Penalidade[]
 }
 
 export const ANDAMENTO_INICIAL: Andamento = {
@@ -92,5 +95,11 @@ export function lerPartidaPausada(valor: unknown): PartidaPausada | null {
   if (!inteiro(lida.cadeiraDealer, 0, 3)) return null
   if (!Array.isArray(assentos) || assentos.length !== 4 || !assentos.every(assentoValido)) return null
   if (!CONJUNTOS_REGISTRO.includes(lida.conjunto as ConjuntoRegistro) || !lida.config) return null
-  return { ...(lida as PartidaPausada), config: normalizarConfig(lida.config) }
+  const { penalidades, ...salva } = lida as PartidaPausada
+  const lidas = lerPenalidades(penalidades)
+  return {
+    ...salva,
+    config: normalizarConfig(lida.config),
+    ...(lidas.length ? { penalidades: lidas } : {}),
+  }
 }

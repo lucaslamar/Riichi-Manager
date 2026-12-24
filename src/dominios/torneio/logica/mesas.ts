@@ -14,7 +14,7 @@ export function relogioDaRodada(torneio: Torneio, rodada: RodadaTorneio): Relogi
 }
 
 /** O relógio já foi ligado alguma vez (correndo ou pausado depois de começar). */
-function relogioComecou(relogio: Relogio | null): boolean {
+export function relogioComecou(relogio: Relogio | null): boolean {
   return !!relogio && (relogio.iniciadoEm !== null || relogio.corridoSegundos > 0)
 }
 
@@ -98,6 +98,23 @@ export function sortearDeNovo(
   partidas: readonly Partida[],
   agora: string,
   temporada: readonly RodadaDoSorteio[] = [],
+): Torneio {
+  const novo = novoSorteio(torneio, partidas, agora, temporada)
+  // Atraso e penalidade são da pessoa: seguem com ela para a mesa nova.
+  return {
+    ...novo,
+    rodadas: novo.rodadas.map((rodada) => {
+      const anotacoes = torneio.rodadas.find((item) => item.numero === rodada.numero)?.anotacoes
+      return anotacoes ? { ...rodada, anotacoes } : rodada
+    }),
+  }
+}
+
+function novoSorteio(
+  torneio: Torneio,
+  partidas: readonly Partida[],
+  agora: string,
+  temporada: readonly RodadaDoSorteio[],
 ): Torneio {
   const temPartida = partidas.some((partida) => partida.vinculoTorneio?.torneioId === torneio.id)
   if (!temPartida) {

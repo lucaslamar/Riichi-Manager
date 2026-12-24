@@ -8,6 +8,9 @@ import { regrasDoModo } from '../src/compartilhado/modo-jogo/regrasDoModo'
 import { criarPartidaManual } from '../src/dominios/centerpiece/logica/partidaManual'
 import { partidasDoHistorico } from '../src/dominios/centerpiece/logica/ranking'
 import type { Cadeira } from '../src/dominios/centerpiece/logica/partida'
+import { anotacaoDe, anotar, descontoAnotado } from '../src/dominios/torneio/logica/anotacoes'
+import { sortearDeNovo } from '../src/dominios/torneio/logica/mesas'
+import { avisosTocados, passouDoAviso } from '../src/dominios/torneio/logica/relogio'
 import { classificar } from '../src/dominios/torneio/logica/classificacao'
 import { novoEncontro, criarTemporada } from '../src/dominios/torneio/logica/temporada'
 import { criarRascunho } from '../src/dominios/torneio/logica/torneio'
@@ -120,6 +123,30 @@ teste('fora do histórico e preservado ao guardar', () => {
 teste('encontro novo herda o WO da temporada', () => {
   const temporada = { ...criarTemporada({ id: 's', nome: 'S', inicio: '', fim: '', agora: AGORA }), wo: { ...REGRAS, presente: 8 } }
   assert.equal(novoEncontro(temporada, { id: 'n', agora: new Date(AGORA), nome: 'N' }).wo?.presente, 8)
+})
+
+teste('anotação na mesa: guarda só o que tem valor e soma o desconto', () => {
+  const vazia = { chombos: 0, juiz: '', motivo: '', atraso: 0, wo: undefined }
+  const rodada = anotar(RODADA, 'a', { ...vazia, chombos: 2, juiz: '7,5', atraso: 3 })
+  assert.deepEqual(anotacaoDe(rodada, 'a'), { chombos: 2, juiz: '7,5', atraso: 3 })
+  assert.equal(descontoAnotado(anotacaoDe(rodada, 'a'), 20, 1), 50.5)
+  // Chombo pago na mesa não desconta de novo.
+  assert.equal(descontoAnotado(anotacaoDe(rodada, 'a'), null, 1), 10.5)
+  assert.equal(descontoAnotado({ wo: 'faltou', chombos: 1 }, 20, 1), 0)
+  assert.deepEqual(anotar(rodada, 'a', vazia).anotacoes, {})
+  assert.equal(RODADA.anotacoes, undefined)
+})
+
+teste('sortear de novo leva as anotações da rodada', () => {
+  const anotado: Torneio = { ...TORNEIO, rodadas: [anotar(RODADA, 'a', { atraso: 4 })] }
+  assert.deepEqual(sortearDeNovo(anotado, [], AGORA).rodadas[0].anotacoes, { a: { atraso: 4 } })
+})
+
+teste('relógio avisa a cada 10 minutos corridos, sem avisar atrasado', () => {
+  const relogio = { totalSegundos: 3600, acrescimoSegundos: 300, corridoSegundos: 0, iniciadoEm: 0 }
+  assert.deepEqual([599, 600, 1199, 1200].map((seg) => avisosTocados(relogio, seg * 1000)), [0, 1, 1, 2])
+  assert.equal(passouDoAviso(relogio, 605_000), false)
+  assert.equal(passouDoAviso(relogio, 900_000), true)
 })
 
 console.log(`WO: ${testes} testes passaram.`)

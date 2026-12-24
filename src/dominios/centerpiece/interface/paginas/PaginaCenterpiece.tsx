@@ -9,6 +9,7 @@ import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
 import { nomeExibido } from '@/dominios/jogadores/logica/jogadores'
 import PaginaJogadores from '@/dominios/jogadores/interface/paginas/PaginaJogadores'
+import { penalidadeDaAnotacao } from '@/dominios/torneio/logica/anotacoes'
 import { aplicarAtrasos, regrasWoDe } from '@/dominios/torneio/logica/wo'
 import { acoesTorneios, useTorneios } from '@/dominios/torneio/interface/hooks/useTorneios'
 import PaginaTemporada from '@/dominios/torneio/interface/paginas/PaginaTemporada'
@@ -18,6 +19,8 @@ import { useNomeNoTorneio } from '@/dominios/torneio/interface/hooks/useNomeNoTo
 import { mudancaAoRegistrar } from '@/dominios/torneio/logica/ranking'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { mesasRegistradas, type MesaDoSorteio } from '../../logica/encontroClube'
+import { CADEIRAS } from '../../logica/partida'
+import { penalidadesDaPartida } from '../../logica/penalidades'
 import { usoDoJogadorNasPartidas } from '../../logica/ranking'
 import { useClube } from '../hooks/useClube'
 import { usePartidas } from '../hooks/usePartidas'
@@ -222,7 +225,7 @@ function TelasCenterpiece({
     return (
       <RegistrarFinalizada
         key={`${tela.encontroId}-${tela.mesa.numero}`}
-        clube={{ mesa: tela.mesa, encontroId: tela.encontroId }}
+        clube={{ mesa: tela.mesa, encontroId: tela.encontroId, anotacoes: sorteio?.anotacoes }}
         aoVoltar={voltar}
         aoVerSalvas={() => trocar({ nome: 'andamento' })}
         aoRegistrar={(id) => {
@@ -361,9 +364,9 @@ function TelasCenterpiece({
   }
   if (tela.nome === 'registrarTorneio') {
     const torneio = torneios.find((item) => item.id === tela.torneioId)
-    const mesa = torneio?.rodadas
-      .find((item) => item.numero === tela.rodada)
-      ?.mesas.find((item) => item.numero === tela.mesa)
+    const rodada = torneio?.rodadas.find((item) => item.numero === tela.rodada)
+    const mesa = rodada?.mesas.find((item) => item.numero === tela.mesa)
+    const anotacoes = rodada?.anotacoes ?? {}
     const substituir = partidas.find((item) => item.id === tela.substituirId)
     if (torneio && mesa) {
       const regrasWo = regrasWoDe(torneio)
@@ -390,13 +393,24 @@ function TelasCenterpiece({
                       ?.pontosBrutos ?? substituir.placar.pontos[cadeira as 0 | 1 | 2 | 3],
                 )
               : undefined,
-            saidasIniciais: substituir?.saidas,
+            saidasIniciais: substituir
+              ? substituir.saidas
+              : CADEIRAS.filter((cadeira) => anotacoes[mesa.assentos[cadeira]]?.wo === 'saiu'),
+            penalidadesAnotadas: Object.fromEntries(
+              Object.entries(anotacoes).map(([id, anotacao]) => [id, penalidadeDaAnotacao(anotacao)]),
+            ),
+            penalidadesIniciais: substituir && {
+              lista: penalidadesDaPartida(substituir),
+              jogadorIds: CADEIRAS.map((cadeira) => substituir.assentos[cadeira].jogadorId),
+            },
             atraso: regrasWo
               ? {
                   limite: regrasWo.toleranciaMinutos,
                   porMinuto: regrasWo.porMinuto,
                   iniciais: Object.fromEntries(
-                    (substituir?.resultado ?? []).map((linha) => [linha.jogadorId, linha.atraso ?? 0]),
+                    substituir
+                      ? (substituir.resultado ?? []).map((linha) => [linha.jogadorId, linha.atraso ?? 0])
+                      : Object.entries(anotacoes).map(([id, { atraso }]) => [id, atraso ?? 0]),
                   ),
                   aplicar: (previa, minutos) => aplicarAtrasos(previa, minutos, regrasWo),
                 }
