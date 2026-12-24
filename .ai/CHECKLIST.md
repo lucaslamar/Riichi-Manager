@@ -13,6 +13,7 @@
 
 Escolha os testes conforme o impacto; os comandos completos estão em `package.json`.
 
+- Pao: `npm run test:partida` (dealer com 1 honba: 48.300 no tsumo e 24.000 + 24.300 no ron, dois yakuman com um alimentado, ron duplo com varetas) e `npm run test:sanma` (os dois modos de tsumo). No navegador, registre um yakuman pelo Han e Fu e confira a confirmação em 320px.
 - Partidas, ranking e clubes: `npm run test:partida`, `npm run test:ranking` e `npm run test:clube`.
 - Torneios e formatos: `npm run test:torneio` e `npm run test:formatos`.
 - Quem chega depois do sorteio: `npm run test:clube` confere a espera, a mesa formada com 4 e que as outras mesas não mudam.

@@ -167,6 +167,16 @@ Para detalhes, consulte [regras de negócio](../docs/regras-de-negocio.md) e [fl
 - Suposição a confirmar: dois ou mais W.O. ocupam os últimos lugares, ordenados pelos pontos entre si.
 - Com W.O. a soma não precisa fechar. Só no Riichi de 4: o Chinês não tem valores definidos.
 
+### Pao na batida de yakuman (pedido do usuário em 24/12/2026, 8.29.0)
+
+- Quem dá a última trinca visível de Daisangen ou Daisuushii responde por esse yakuman. Incluir o Suukantsu depende das regras da mesa, e é a mesa que decide: o app não confere a mão, só pergunta quem é o responsável.
+- Vale no placar do Riichi, de 4 e de 3. Fica fora do MCR e das calculadoras soltas.
+- Tsumo: o responsável paga sozinho o valor do yakuman, com o honba. No Sanma, a soma do que os dois pagariam, no modo de tsumo da mesa.
+- Ron em outra pessoa: metade do yakuman de cada um, e só quem descartou paga o honba. Se o responsável é quem descartou, é um ron normal, e o pao nem é salvo.
+- Mais de um yakuman: a pessoa diz quantos foram dados (padrão 1). O pao cobre só esses, e o resto, com o honba, é pago como sempre. Yakuman que vale dobrado conta 2.
+- Ron duplo: cada vencedor tem o seu pao.
+- Varetas, repetição do dealer, honba e tobi não mudam. Deal-in é só de quem descartou.
+
 ### Negativado: tobi (pedido do usuário em 22/11/2026)
 
 - Há mesa em que a partida não acaba quando alguém fica negativado. A escolha (Acaba ou Continua) fica no Registrar partida finalizada, no clube e no torneio, e é copiada para cada partida.

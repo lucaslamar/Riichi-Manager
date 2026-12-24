@@ -556,6 +556,18 @@ export const conteudo: ConteudoGuiaBolso = {
           ],
           aliases: ['错和', '诈和'],
         },
+        pao: {
+          nome: '包牌',
+          leitura: 'pao',
+          texto:
+            '役满的责任支付：让人鸣出大三元的第三组三元牌，或大四喜的第四组风牌并使其确定的人，要负责该役满的支付。',
+          topicos: [
+            '自摸时，责任者独自支付役满全额。',
+            '荣和他人时，责任者与放铳者各付一半，本场由放铳者支付。',
+            '有些规则也包括四杠子。开始前先约定好。',
+          ],
+          aliases: ['包牌', '责任支付', 'pao'],
+        },
         tobi: {
           nome: '击飞',
           leitura: 'tobi',

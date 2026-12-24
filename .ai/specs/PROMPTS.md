@@ -394,6 +394,45 @@ Update BUSINESS (Clube: remove "A mesa de Sanma não tem Registrar resultado" an
 Commit: "feat: registra o resultado da mesa de sanma no clube".
 ```
 
+## ✅ 45 · Partida: pao (responsabilidade no yakuman)
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/pao. User request 24/12/2026.
+If .ai/specs/PROMPTS.md has no step 45, add "## 45 · Partida: pao" with this prompt after step 44, then mark it ✅ when done.
+
+⚠️ NON-REGRESSION: without pao, `registrarRon` and `registrarTsumo` return exactly the same result as today. Calculadora de Mão and Han e Fu are not touched: pao is chosen in the win flow of the match (ModalBatida), never in the calculators. Riichi only (Yonma and Sanma); the MCR Placar has no pao.
+
+Rule, written in our own words (sources to list in REFERENCES.md: WRC Rules 2022, 9.1.1 and 11.2.1; Riichi Rulebook 2025 v1.1, 3.3.7):
+- Whoever feeds the last visible set that completes Daisangen (3rd dragon set) or Daisuushii (4th wind set) becomes responsible for that yakuman. WRC 2022 also includes Suukantsu; other rule sets do not.
+- Tsumo: the responsible player alone pays the full value of that yakuman, honba included.
+- Ron on another player: the responsible player and the discarder pay half each of that yakuman. Only the discarder pays the honba.
+- Ron on the responsible player: normal ron.
+- Several yakuman in the hand: pao covers only the fed yakuman. The others are paid normally. Honba is paid once: on tsumo each payer pays their own share (the responsible player pays theirs), on ron the discarder pays it.
+- Riichi sticks, dealer repeat, honba count and tobi follow the same path as today.
+
+1. Pure logic in a new file, centerpiece/logica/pao.ts: from winner, discarder (ron), responsible player, total yakuman count, fed yakuman count, honba and the normal payments, return the variation per seat. `registrarRon` and `registrarTsumo` receive an optional `pao` per winner and use it. Always zero-sum before the sticks.
+   Sanma: on tsumo, the responsible player pays the sum of what the 2 payers would pay for the fed yakuman, respecting `pagamentoTsumo` (tsumo-son or divisao-norte).
+2. ModalBatida, confirmation step: only for a winner with `resultado.yakuman >= 1`, a row "Pao (responsável)" with "Ninguém" (default) and the other players at the table, except the winner. On ron, picking the discarder changes nothing: leave that player out of the list. If the hand has 2 or more yakuman, also ask how many were fed (default 1).
+   A ? explains the rule in 2 or 3 short sentences and says that Suukantsu depends on the rules of the table.
+   With double ron, each winner has their own pao.
+3. The confirmation shows who pays how much before Aplicar, calculated by the same pure function used to register.
+   Existing bug to fix here: `totalRecebido` always counts 3 payers on tsumo, so in Sanma the confirmation shows more than what is actually registered. Derive the number from the real variation.
+4. Save it in the event as an optional `detalhe.pao` (winner, responsible player, fed yakuman). Old games simply do not have it. The hand history and the action log show "Pao: <name>". Undo works as today.
+5. Statistics: the deal-in still belongs only to the discarder. Pao does not count as deal-in.
+6. Glossary: add a "Pao" entry to the Guia de bolso (Riichi) in the 7 languages, text written from scratch.
+7. Tests in verificar-partida.ts and verificar-sanma.ts:
+   - Dealer Daisangen, tsumo, 1 honba: responsible pays 48.300, the others 0.
+   - Dealer Daisangen, ron on another player, 1 honba: responsible 24.000, discarder 24.300.
+   - Dealer Daisangen + Tsuuiisou, tsumo, 1 honba, 1 fed yakuman: responsible 64.100, the others 16.100 each.
+   - Same hand by ron: responsible 24.000, discarder 72.300.
+   - Non-dealer, tsumo, no honba: responsible pays 32.000. Non-dealer, ron: 16.000 + 16.000.
+   - Responsible = discarder: same as a normal ron.
+   - Riichi sticks on the table, double ron with pao on one winner, Sanma with both tsumo modes, undo restores the score.
+
+Strings in the 7 locales, aria-labels, 44px. Update BUSINESS, DESIGN, ARCHITECTURE, CHECKLIST and REFERENCES. Bump package.json (minor) and add the changelog.md entry in the same commit.
+Commit: "feat: adiciona pao na batida de yakuman".
+```
+
 ---
 
 ## 30 · Melhor descarte: confirmar e correção na mão

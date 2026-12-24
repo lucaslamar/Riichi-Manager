@@ -290,6 +290,13 @@ Os simuladores só trazem o iPad mini e o Pro 13, e a classe do meio (a mais com
 
 - A folha de regras do Registrar partida finalizada se chama "Regras da partida" (tipo de partida, ventos, pontuação e W.O.). Tocar no resumo das regras, acima da barra de baixo, também abre a folha, além do ícone de controles. No torneio o resumo continua só visual.
 
+## Pao na confirmação da batida (8.29.0)
+
+- Só aparece quando a mão tem yakuman: a linha "Pao (responsável)" com um `select` de 44px (Ninguém e os outros jogadores, sem quem venceu e sem quem descartou) e o `?` do `AjudaCampo`. Com dois yakuman ou mais, escolher alguém abre "Quantos yakuman foram dados".
+- A confirmação tem uma linha "Pagou · nome" por pagante, em vermelho, que muda na hora com o pao. O valor é o mesmo que vai para o placar.
+- No ron duplo, cada linha de pao traz embaixo o nome de quem venceu.
+- Histórico das mãos e de ações: "Pao: nome".
+
 ## Apostas (8.20.0)
 
 - Na Nova partida, a aposta é a última aba da folha de regras da mesa ("Apostas"), para não mexer no grid da tela, travado no iPad. Ligada, o resumo das regras ganha uma linha "Apostas · R$ 0,25 a cada 1.000 pontos". Desligada, a tela fica igual à de antes. O Torneio não tem a aba.

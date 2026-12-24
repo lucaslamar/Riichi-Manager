@@ -2169,7 +2169,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "包（責任払い）",
+        "nobody": "なし",
+        "of": "包：{{name}}",
+        "count": "対象の役満の数",
+        "help": "大三元または大四喜を確定させる最後の刻子を鳴かせた人が、その役満の責任を負います。",
+        "helpPayment": "ツモなら全額を1人で払い、ほかの人からのロンなら放銃者と折半して、本場は放銃者だけが払います。",
+        "helpRules": "四槓子は卓のルール次第で、ダブル役満は2と数えます。"
+      }
     },
     "draw": {
       "title": "Ryukyoku",

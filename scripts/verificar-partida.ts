@@ -31,6 +31,8 @@ import {
   registrarRon,
   registrarRyukyoku,
   registrarTsumo,
+  variacaoDoRon,
+  variacaoDoTsumo,
   ventoDaCadeira,
   type Partida,
 } from '../src/dominios/centerpiece/logica/partida'
@@ -492,6 +494,102 @@ teste('Paarenchan: conta as vitórias seguidas do mesmo jogador e anota no hist�
   }
   assert.equal(historicoDe(p).at(-1)?.tipo, 'paarenchan')
   assert.equal(sequenciaPaarenchan(p, 3)?.quantas, 8)
+})
+
+// ─── Pao ─────────────────────────────────────────────────────────────────────
+
+/** Leva a mesa ao dealer 0 com o honba pedido, sem mexer nos pontos. */
+const comHonba = (honba: number, palitos = 0): Partida => {
+  const p = nova()
+  return { ...p, placar: { ...p.placar, honba, palitos } }
+}
+const ganhos = (antes: Partida, depois: Partida) => pontos(depois).map((valor, indice) => valor - pontos(antes)[indice])
+
+teste('pao no tsumo do dealer: o responsável paga tudo, com o honba', () => {
+  const antes = comHonba(1)
+  const dados = { vencedor: 0, pagamentoDealer: 0, pagamentoNaoDealer: 16100, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } } as const
+  const depois = registrarTsumo(antes, dados, CTX)
+  assert.deepEqual(ganhos(antes, depois), [48300, 0, -48300, 0])
+  assert.deepEqual(depois.eventos.at(-1)?.detalhe?.pao, [{ vencedor: 0, responsavel: 2, yakuman: 1 }])
+  assert.equal(depois.placar.honba, 2)
+  assert.equal(depois.placar.cadeiraDealer, 0)
+})
+
+teste('pao no ron do dealer em outra pessoa: metade cada, honba de quem descartou', () => {
+  const antes = comHonba(1)
+  const vencedores = [{ cadeira: 0, pontos: 48300, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } }] as const
+  const depois = registrarRon(antes, { pagador: 1, vencedores: [...vencedores] }, CTX)
+  assert.deepEqual(ganhos(antes, depois), [48300, -24300, -24000, 0])
+  // Deal-in continua só de quem descartou.
+  assert.equal(depois.eventos.at(-1)?.detalhe?.pagador, 1)
+})
+
+teste('pao com dois yakuman e um alimentado: o outro é pago normalmente', () => {
+  const antes = comHonba(1)
+  const pao = { responsavel: 2, yakuman: 1 } as const
+  const tsumo = registrarTsumo(antes, { vencedor: 0, pagamentoDealer: 0, pagamentoNaoDealer: 32100, yakuman: 2, pao }, CTX)
+  assert.deepEqual(ganhos(antes, tsumo), [96300, -16100, -64100, -16100])
+  const ron = registrarRon(antes, { pagador: 1, vencedores: [{ cadeira: 0, pontos: 96300, yakuman: 2, pao }] }, CTX)
+  assert.deepEqual(ganhos(antes, ron), [96300, -72300, -24000, 0])
+})
+
+teste('pao de quem não é dealer: 32.000 no tsumo e 16.000 cada no ron', () => {
+  const antes = nova()
+  const pao = { responsavel: 3, yakuman: 1 } as const
+  const tsumo = registrarTsumo(antes, { vencedor: 1, pagamentoDealer: 16000, pagamentoNaoDealer: 8000, yakuman: 1, pao }, CTX)
+  assert.deepEqual(ganhos(antes, tsumo), [0, 32000, 0, -32000])
+  const ron = registrarRon(antes, { pagador: 2, vencedores: [{ cadeira: 1, pontos: 32000, yakuman: 1, pao }] }, CTX)
+  assert.deepEqual(ganhos(antes, ron), [0, 32000, -16000, -16000])
+})
+
+teste('pao que não vale: responsável é quem descartou, ou a mão não é yakuman', () => {
+  const antes = comHonba(1)
+  const ron = (extra: object) =>
+    registrarRon(antes, { pagador: 1, vencedores: [{ cadeira: 0, pontos: 48300, yakuman: 1, ...extra }] }, CTX)
+  assert.deepEqual(ron({ pao: { responsavel: 1, yakuman: 1 } }), ron({}))
+  assert.deepEqual(ron({ yakuman: 0, pao: { responsavel: 2, yakuman: 1 } }), ron({ yakuman: 0 }))
+  assert.equal('pao' in (ron({}).eventos.at(-1)?.detalhe ?? {}), false)
+})
+
+teste('pao com varetas na mesa e ron duplo: só a mão com pao divide', () => {
+  const antes = comHonba(1, 2)
+  const depois = registrarRon(
+    antes,
+    {
+      pagador: 1,
+      vencedores: [
+        { cadeira: 0, pontos: 48300, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } },
+        { cadeira: 3, pontos: 8300 },
+      ],
+    },
+    CTX,
+  )
+  assert.equal(ganhos(antes, depois)[1], -24300 - 8300)
+  assert.equal(ganhos(antes, depois)[2], -24000)
+  assert.equal(ganhos(antes, depois).reduce((a, b) => a + b, 0), 2000)
+  assert.equal(soma(depois), soma(antes))
+  assert.deepEqual(depois.eventos.at(-1)?.detalhe?.pao?.map(({ vencedor }) => vencedor), [0])
+  assert.deepEqual(pontos(desfazer(depois)), pontos(antes))
+})
+
+teste('pao: a conta da confirmação é a do registro, e o honba mudado na calculadora vale', () => {
+  const antes = comHonba(1)
+  const pao = { responsavel: 2, yakuman: 1 } as const
+  const tsumo = { vencedor: 0, pagamentoDealer: 0, pagamentoNaoDealer: 16100, yakuman: 1, pao } as const
+  assert.deepEqual(Object.values(variacaoDoTsumo(antes, tsumo)), ganhos(antes, registrarTsumo(antes, tsumo, CTX)))
+  const ron = variacaoDoRon(antes, 1, { cadeira: 0, pontos: 48900, yakuman: 1, honba: 3, pao })
+  assert.deepEqual(Object.values(ron), [48900, -24900, -24000, 0])
+})
+
+teste('pao aparece no histórico de ações e sobrevive ao JSON', () => {
+  const antes = nova()
+  const depois = registrarRon(
+    antes,
+    { pagador: 2, vencedores: [{ cadeira: 1, pontos: 32000, yakuman: 1, pao: { responsavel: 3, yakuman: 1 } }] },
+    CTX,
+  )
+  assert.deepEqual(historicoDe(anotarHistorico(antes, depois, 'a')).at(-1)?.pao, [3])
+  assert.deepEqual(JSON.parse(JSON.stringify(depois)).eventos.at(-1).detalhe.pao, [{ vencedor: 1, responsavel: 3, yakuman: 1 }])
 })
 
 console.log(`Partida ok: ${testes} testes.`)

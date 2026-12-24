@@ -646,6 +646,17 @@ export const conteudo: ConteudoGuiaBolso = {
           ],
           aliases: ['chombo'],
         },
+        pao: {
+          nome: 'Pao',
+          texto:
+            'Atsakomybė už yakuman: kas atiduoda paskutinį matomą trejetą, užbaigiantį Daisangen (trys drakonai) arba Daisuushii (keturi vėjai), atsako už jo apmokėjimą.',
+          topicos: [
+            'Per tsumo atsakingas žaidėjas vienas sumoka visą yakuman.',
+            'Per ron nuo kito žaidėjo atsakingas ir išmetęs plytelę moka po pusę, o honba moka išmetęs.',
+            'Kai kurios taisyklės įtraukia ir Suukantsu. Susitarkite prieš žaisdami.',
+          ],
+          aliases: ['pao', 'sekinin barai'],
+        },
         tobi: {
           nome: 'Tobi',
           texto:

@@ -1,5 +1,18 @@
 # Changelog - Riichi Manager
 
+## 8.29.0 - 2026-12-24
+
+### Adicionado
+
+- **Pao na batida de yakuman**: ao registrar um yakuman no placar, dá para escolher quem deu a última trinca. No tsumo ele paga tudo, e no ron de outra pessoa os dois dividem o valor.
+- Com dois yakuman ou mais na mão, a tela pergunta quantos foram dados. O resto é pago normalmente.
+- A confirmação da batida mostra quem paga e quanto antes de aplicar, e o pao aparece no histórico das mãos e no de ações.
+- **Pao** no Guia de bolso.
+
+### Corrigido
+
+- No Sanma, a confirmação do tsumo somava um pagador a mais. O placar já saía certo.
+
 ## 8.28.0 - 2026-12-24
 
 ### Adicionado

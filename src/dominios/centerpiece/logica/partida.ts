@@ -7,7 +7,9 @@
  */
 import type { EntradaHistorico } from './historicoAcoes'
 import type { ResumoMaos } from './resumoPartida'
+import { valorPorHonba } from '@/compartilhado/mahjong/pontuacao'
 import { pagamentosChombo } from './aplicarChombo'
+import { paoVale, variacaoDaVitoria, type Pao } from './pao'
 import { calcularOka, type ConfigMesa } from './configMesa'
 import { desmarcarRiichi, type Lance, type RegistroMao } from './descartes'
 import { pontosParaColocacao, REGRA_SAIDA_PADRAO } from './saidaDaPartida'
@@ -75,6 +77,8 @@ interface DetalheEvento {
   maosMontadas?: { cadeira: Cadeira; montada: MaoMontada }[]
   /** Chombo de valor fixo: sai da pontuação final, depois da uma. */
   multa?: { cadeira: Cadeira; valor: number }
+  /** Quem respondeu pelo yakuman, por vencedor. Ausente = sem pao. */
+  pao?: (Pao & { vencedor: Cadeira })[]
 }
 
 export interface EventoPartida {
@@ -358,6 +362,66 @@ interface VencedorRon {
   fu?: number
   yakuman?: number
   montada?: MaoMontada
+  pao?: Pao
+  /** Honba dentro de `pontos`. Ausente = o da mesa. */
+  honba?: number
+}
+
+interface VitoriaTsumo {
+  vencedor: Cadeira
+  /** Já com o honba. Com o dealer vencendo, todos pagam `pagamentoNaoDealer`. */
+  pagamentoDealer: number
+  pagamentoNaoDealer: number
+  han?: number
+  fu?: number
+  yakuman?: number
+  montada?: MaoMontada
+  pao?: Pao
+  /** Honba dentro dos pagamentos. Ausente = o da mesa. */
+  honba?: number
+}
+
+type MesaDaVitoria = Pick<Partida, 'placar' | 'config' | 'variante'>
+
+/** Quem paga e quem recebe por um dos vencedores do ron, sem os palitos. */
+export function variacaoDoRon(partida: MesaDaVitoria, pagador: Cadeira, vencedor: VencedorRon): PorCadeira<number> {
+  return variacaoDaVitoria({
+    vencedor: vencedor.cadeira,
+    pagador,
+    pagamentos: porCadeira((cadeira) => (cadeira === pagador ? vencedor.pontos : 0)),
+    honbaPorPagante: (vencedor.honba ?? partida.placar.honba) * valorPorHonba(partida.config.regrasCalculo),
+    yakuman: vencedor.yakuman ?? 0,
+    pao: vencedor.pao,
+  })
+}
+
+/** Quem paga e quem recebe no tsumo, sem os palitos. No Sanma só as 3 cadeiras pagam. */
+export function variacaoDoTsumo(partida: MesaDaVitoria, dados: VitoriaTsumo): PorCadeira<number> {
+  const { vencedor } = dados
+  const cadeiras = cadeirasDaPartida(partida)
+  return variacaoDaVitoria({
+    vencedor,
+    pagamentos: porCadeira((cadeira) => {
+      if (cadeira === vencedor || !cadeiras.includes(cadeira)) return 0
+      return cadeira === partida.placar.cadeiraDealer ? dados.pagamentoDealer : dados.pagamentoNaoDealer
+    }),
+    honbaPorPagante: ((dados.honba ?? partida.placar.honba) * valorPorHonba(partida.config.regrasCalculo)) / 3,
+    yakuman: dados.yakuman ?? 0,
+    pao: dados.pao,
+  })
+}
+
+/** O pao que valeu em cada vitória, para o evento. Sem nenhum, o campo nem existe. */
+function paoDosVencedores(
+  vencedores: readonly { cadeira: Cadeira; yakuman?: number; pao?: Pao }[],
+  pagador?: Cadeira,
+) {
+  const lista = vencedores.flatMap(({ cadeira, yakuman = 0, pao }) =>
+    pao && paoVale({ vencedor: cadeira, pagador, yakuman, pao })
+      ? [{ vencedor: cadeira, responsavel: pao.responsavel, yakuman: Math.min(pao.yakuman, yakuman) }]
+      : [],
+  )
+  return lista.length > 0 ? { pao: lista } : {}
 }
 
 /**
@@ -373,11 +437,9 @@ export function registrarRon(
   const { pagador, vencedores } = dados
   if (vencedores.length === 0) return partida
 
-  const variacao = porCadeira(() => 0)
-  for (const { cadeira, pontos } of vencedores) {
-    variacao[cadeira] += pontos
-    variacao[pagador] -= pontos
-  }
+  const variacao = vencedores
+    .map((vencedor) => variacaoDoRon(partida, pagador, vencedor))
+    .reduce(somar, porCadeira(() => 0))
 
   const cadeiras = vencedores.map((vencedor) => vencedor.cadeira)
   const proprios = cadeiras.filter((cadeira) => antes.riichi.includes(cadeira))
@@ -399,6 +461,7 @@ export function registrarRon(
         vencedores: cadeiras,
         pagador,
         ...(unico ? { han: unico.han, fu: unico.fu, yakuman: unico.yakuman } : {}),
+        ...paoDosVencedores(vencedores, pagador),
         ...maosDosVencedores(vencedores),
       },
     },
@@ -416,28 +479,13 @@ function maosDosVencedores(vencedores: readonly { cadeira: Cadeira; montada?: Ma
 
 export function registrarTsumo(
   partida: Partida,
-  dados: {
-    vencedor: Cadeira
-    /** Já com o honba. Com o dealer vencendo, todos pagam `pagamentoNaoDealer`. */
-    pagamentoDealer: number
-    pagamentoNaoDealer: number
-    han?: number
-    fu?: number
-    yakuman?: number
-    montada?: MaoMontada
-  },
+  dados: VitoriaTsumo,
   contexto: Contexto,
 ): Partida {
   const antes = partida.placar
   const { vencedor } = dados
-  const cadeiras = cadeirasDaPartida(partida)
-  // Sanma: só as 3 cadeiras pagam; o valor de cada uma já vem das calculadoras de Sanma.
-  const variacao = porCadeira((cadeira) => {
-    if (cadeira === vencedor || !cadeiras.includes(cadeira)) return 0
-    return -(cadeira === antes.cadeiraDealer ? dados.pagamentoDealer : dados.pagamentoNaoDealer)
-  })
-  variacao[vencedor] =
-    -CADEIRAS.reduce<number>((soma, cadeira) => soma + variacao[cadeira], 0) + antes.palitos * 1000
+  const variacao = variacaoDoTsumo(partida, dados)
+  variacao[vencedor] += antes.palitos * 1000
 
   const dealerVenceu = vencedor === antes.cadeiraDealer
   return fecharMao(
@@ -450,6 +498,7 @@ export function registrarTsumo(
         han: dados.han,
         fu: dados.fu,
         yakuman: dados.yakuman,
+        ...paoDosVencedores([{ cadeira: vencedor, yakuman: dados.yakuman, pao: dados.pao }]),
         ...maosDosVencedores([{ cadeira: vencedor, montada: dados.montada }]),
       },
     },

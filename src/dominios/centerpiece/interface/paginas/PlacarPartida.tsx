@@ -48,6 +48,8 @@ import RecursosDaMesa from '../componentes/RecursosDaMesa'
 import { ModalAvisoFuriten, ModalChecarFuriten } from '../componentes/ModaisFuriten'
 import ModalDescartes, { type DecisaoDescarte } from '../componentes/ModalDescartes'
 import {
+  dadosDoRon,
+  dadosDoTsumo,
   iniciarBatida,
   iniciarRonDoDescarte,
   iniciarTsumoDaVez,
@@ -239,35 +241,14 @@ export default function PlacarPartida({ partida, aoSair, aoTrocarDeMesa, aoFinal
             : chamarPedra(atual, ordemDescarte, { cadeira: vencedores[0].cadeira, tipo: 'ron' }),
           {
             pagador,
-            vencedores: vencedores.map(({ cadeira, resultado }) => ({
-              cadeira,
-              pontos: resultado.pontosRon ?? 0,
-              han: resultado.han,
-              fu: resultado.fu,
-              yakuman: resultado.yakuman,
-              montada: resultado.maoMontada,
-            })),
+            vencedores: vencedores.map(dadosDoRon),
           },
           contexto(),
         ),
       )
     } else if (tipo === 'tsumo' && vencedores[0]) {
-      const { cadeira, resultado } = vencedores[0]
-      atualizar((atual) =>
-        registrarTsumo(
-          atual,
-          {
-            vencedor: cadeira,
-            pagamentoDealer: resultado.pagamentoDealer ?? 0,
-            pagamentoNaoDealer: resultado.pagamentoNaoDealer ?? 0,
-            han: resultado.han,
-            fu: resultado.fu,
-            yakuman: resultado.yakuman,
-            montada: resultado.maoMontada,
-          },
-          contexto(),
-        ),
-      )
+      const tsumo = dadosDoTsumo(vencedores[0])
+      atualizar((atual) => registrarTsumo(atual, tsumo, contexto()))
     }
     setBatida(null)
   }

@@ -2192,7 +2192,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "Pao (responsible)",
+        "nobody": "Nobody",
+        "of": "Pao: {{name}}",
+        "count": "How many yakuman were fed",
+        "help": "Whoever fed the last visible set of Daisangen or Daisuushii answers for that yakuman.",
+        "helpPayment": "On a tsumo they pay everything, and on a ron off someone else the two split the value and only the discarder pays the honba.",
+        "helpRules": "Suukantsu depends on the rules of the table, and a yakuman worth double counts as 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",

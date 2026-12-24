@@ -2192,7 +2192,16 @@
       "apply": "Aplicar resultado",
       "paidBy": "Pagou",
       "sticks": "Palitos de Riichi",
-      "addWinner": "Mais um vencedor"
+      "addWinner": "Mais um vencedor",
+      "pao": {
+        "label": "Pao (responsável)",
+        "nobody": "Ninguém",
+        "of": "Pao: {{name}}",
+        "count": "Quantos yakuman foram dados",
+        "help": "Quem deu a última trinca visível de Daisangen ou Daisuushii responde por esse yakuman.",
+        "helpPayment": "No tsumo ele paga tudo, e no ron de outra pessoa os dois dividem o valor e só quem descartou paga o honba.",
+        "helpRules": "O Suukantsu depende das regras da mesa, e um yakuman que vale dobrado conta 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",

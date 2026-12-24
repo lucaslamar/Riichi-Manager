@@ -1,25 +1,98 @@
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
+import AjudaCampo from '@/compartilhado/interface/componentes/AjudaCampo'
 import {
   cadeirasDaPartida,
   jogadoresNaMesa,
   KANJI_VENTO,
+  variacaoDoRon,
+  variacaoDoTsumo,
   ventoDaCadeira,
   type Cadeira,
   type Partida,
 } from '../../logica/partida'
+import type { Pao } from '../../logica/pao'
 import {
+  dadosDoRon,
+  dadosDoTsumo,
   MAXIMO_VENCEDORES,
   type EstadoBatida,
   type PassoBatida,
 } from '../hooks/estadoBatida'
 import type { NomeDaCadeira } from './ModaisPartida'
+import '../config-mesa.css'
 
 const FORMAS_DE_CALCULAR = [
   { calculadora: 'hanFu', icone: 'fa-calculator', rotulo: 'match.win.byHanFu', dica: 'match.win.byHanFuHelp' },
   { calculadora: 'pedras', icone: 'fa-hand', rotulo: 'match.win.byTiles', dica: 'match.win.byTilesHelp' },
   { calculadora: 'notacao', icone: 'fa-keyboard', rotulo: 'match.win.byNotation', dica: 'match.win.byNotationHelp' },
 ] as const
+
+/** Yakuman: quem deu a última trinca responde pelo pagamento (pao). */
+function CamposPao({
+  vencedor,
+  yakuman,
+  opcoes,
+  nomeDe,
+  pao,
+  aoMudar,
+}: {
+  vencedor?: string
+  yakuman: number
+  opcoes: readonly Cadeira[]
+  nomeDe: NomeDaCadeira
+  pao?: Pao
+  aoMudar: (pao: Pao | undefined) => void
+}) {
+  const { t } = useI18n()
+  if (yakuman < 1) return null
+  const rotulo = t('match.win.pao.label')
+  return (
+    <>
+      <div className="fin-atraso-linha">
+        <span>
+          {rotulo}
+          <AjudaCampo rotulo={rotulo}>
+            <p>{t('match.win.pao.help')}</p>
+            <p>{t('match.win.pao.helpPayment')}</p>
+            <p>{t('match.win.pao.helpRules')}</p>
+          </AjudaCampo>
+          {vencedor && <small className="ptd-opcao-dica">{vencedor}</small>}
+        </span>
+        <select
+          aria-label={vencedor ? `${rotulo}, ${vencedor}` : rotulo}
+          value={pao?.responsavel ?? ''}
+          onChange={(evento) => {
+            const { value } = evento.target
+            aoMudar(value === '' ? undefined : { responsavel: Number(value) as Cadeira, yakuman: pao?.yakuman ?? 1 })
+          }}
+        >
+          <option value="">{t('match.win.pao.nobody')}</option>
+          {opcoes.map((cadeira) => (
+            <option key={cadeira} value={cadeira}>
+              {nomeDe(cadeira)}
+            </option>
+          ))}
+        </select>
+      </div>
+      {pao && yakuman > 1 && (
+        <label className="fin-atraso-linha">
+          <span>{t('match.win.pao.count')}</span>
+          <select
+            value={pao.yakuman}
+            onChange={(evento) => aoMudar({ ...pao, yakuman: Number(evento.target.value) })}
+          >
+            {Array.from({ length: yakuman }, (_, indice) => (
+              <option key={indice} value={indice + 1}>
+                {indice + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </>
+  )
+}
 
 /** Registro de batida em etapas, com indicador 1/4. */
 export default function ModalBatida({
@@ -91,14 +164,23 @@ export default function ModalBatida({
     vencedores.length < MAXIMO_VENCEDORES[config.ronMultiplo] &&
     vencedores.length < 3
 
-  const totalRecebido = (item: EstadoBatida['vencedores'][number]) => {
-    const { resultado, cadeira } = item
-    if (resultado.tipoVitoria === 'ron') return resultado.pontosRon ?? 0
-    const ehDealer = cadeira === placar.cadeiraDealer
-    return ehDealer
-      ? (resultado.pagamentoNaoDealer ?? 0) * 3
-      : (resultado.pagamentoDealer ?? 0) + (resultado.pagamentoNaoDealer ?? 0) * 2
-  }
+  // A mesma conta do registro: o que aparece aqui é o que vai para o placar.
+  const vitorias = vencedores.map((item) => ({
+    ...item,
+    variacao:
+      tipo === 'ron' && pagador !== null
+        ? variacaoDoRon(partida, pagador, dadosDoRon(item))
+        : variacaoDoTsumo(partida, dadosDoTsumo(item)),
+  }))
+  const pagantes = cadeirasDaPartida(partida).flatMap((cadeira) => {
+    const pago = vitorias.reduce((soma, { variacao }) => soma + Math.max(0, -variacao[cadeira]), 0)
+    return pago > 0 ? [{ cadeira, pago }] : []
+  })
+  const mudarPao = (vencedor: Cadeira, pao: Pao | undefined) =>
+    aoMudar({
+      ...batida,
+      vencedores: vencedores.map((item) => (item.cadeira === vencedor ? { ...item, pao } : item)),
+    })
 
   const proximoHabilitado =
     passo === 'tipo' ||
@@ -227,13 +309,7 @@ export default function ModalBatida({
         <>
           <p className="ptd-rotulo">{t(`calculator.${tipo}`)}</p>
           <ul className="ptd-linhas">
-            {pagador !== null && (
-              <li>
-                <span>{t('match.win.paidBy')}</span>
-                <strong>{nomeDe(pagador)}</strong>
-              </li>
-            )}
-            {vencedores.map((item) => (
+            {vitorias.map((item) => (
               <li key={item.cadeira}>
                 <span>
                   {nomeDe(item.cadeira)}
@@ -241,7 +317,15 @@ export default function ModalBatida({
                     ? ` · ${t('calculator.hanFuSummary', { han: item.resultado.han, fu: item.resultado.fu })}`
                     : ''}
                 </span>
-                <strong className="ptd-positivo">+{numero(totalRecebido(item))}</strong>
+                <strong className="ptd-positivo">+{numero(item.variacao[item.cadeira])}</strong>
+              </li>
+            ))}
+            {pagantes.map(({ cadeira, pago }) => (
+              <li key={`pagante-${cadeira}`}>
+                <span>
+                  {t('match.win.paidBy')} · {nomeDe(cadeira)}
+                </span>
+                <strong className="ptd-negativo">−{numero(pago)}</strong>
               </li>
             ))}
             {placar.palitos > 0 && (
@@ -251,6 +335,20 @@ export default function ModalBatida({
               </li>
             )}
           </ul>
+          {vencedores.map((item) => (
+            <CamposPao
+              key={item.cadeira}
+              // Com mais de um vencedor, diz de quem é a mão.
+              vencedor={vencedores.length > 1 ? nomeDe(item.cadeira) : undefined}
+              yakuman={item.resultado.yakuman ?? 0}
+              opcoes={cadeirasDaPartida(partida).filter(
+                (cadeira) => cadeira !== item.cadeira && cadeira !== pagador,
+              )}
+              nomeDe={nomeDe}
+              pao={item.pao}
+              aoMudar={(pao) => mudarPao(item.cadeira, pao)}
+            />
+          ))}
           {podeAdicionar && (
             <button
               type="button"

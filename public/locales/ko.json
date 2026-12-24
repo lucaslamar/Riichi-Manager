@@ -2169,7 +2169,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "파오 (책임 지불)",
+        "nobody": "없음",
+        "of": "파오: {{name}}",
+        "count": "해당하는 역만 수",
+        "help": "대삼원이나 대사희를 확정하는 마지막 커쯔를 울게 해 준 사람이 그 역만을 책임집니다.",
+        "helpPayment": "쯔모면 전액을 혼자 내고, 다른 사람에게서 론이면 방총자와 반씩 내며 본장은 방총자만 냅니다.",
+        "helpRules": "스깡쯔는 테이블 규칙에 따르고, 더블 역만은 2로 셉니다."
+      }
     },
     "draw": {
       "title": "Ryukyoku",

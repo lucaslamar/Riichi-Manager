@@ -2169,7 +2169,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "包牌（责任支付）",
+        "nobody": "无",
+        "of": "包牌：{{name}}",
+        "count": "对应的役满数",
+        "help": "让人鸣出大三元或大四喜最后一组明刻的人，要对该役满负责。",
+        "helpPayment": "自摸时由其支付全额，荣和他人时与放铳者各付一半，本场只由放铳者支付。",
+        "helpRules": "四杠子取决于牌桌规则，双倍役满算作2。"
+      }
     },
     "draw": {
       "title": "Ryukyoku",

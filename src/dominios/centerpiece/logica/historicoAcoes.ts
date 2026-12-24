@@ -25,6 +25,8 @@ export interface EntradaHistorico {
   han?: number
   fu?: number
   yakuman?: number
+  /** Quem respondeu pelo yakuman (pao). */
+  pao?: Cadeira[]
   /** Desfazer: qual ação voltou. */
   alvo?: TipoAcao
   desfeita?: boolean
@@ -45,6 +47,7 @@ function entradaDoEvento(evento: EventoPartida): EntradaHistorico {
     han: detalhe?.han,
     fu: detalhe?.fu,
     yakuman: detalhe?.yakuman,
+    ...(detalhe?.pao ? { pao: detalhe.pao.map(({ responsavel }) => responsavel) } : {}),
   }
 }
 

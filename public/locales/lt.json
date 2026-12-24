@@ -2238,7 +2238,16 @@
       "apply": "Apply result",
       "paidBy": "Paid by",
       "sticks": "Riichi sticks",
-      "addWinner": "One more winner"
+      "addWinner": "One more winner",
+      "pao": {
+        "label": "Pao (atsakingas)",
+        "nobody": "Niekas",
+        "of": "Pao: {{name}}",
+        "count": "Kiek yakuman atiduota",
+        "help": "Kas atidavė paskutinį matomą Daisangen ar Daisuushii trejetą, atsako už tą yakuman.",
+        "helpPayment": "Per tsumo jis sumoka viską, o per ron nuo kito žaidėjo vertė dalijama per pusę ir honba moka tik išmetęs plytelę.",
+        "helpRules": "Suukantsu priklauso nuo stalo taisyklių, o dvigubas yakuman skaičiuojamas kaip 2."
+      }
     },
     "draw": {
       "title": "Ryukyoku",

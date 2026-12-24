@@ -42,6 +42,8 @@ import {
   cadeirasDaPartida,
   calcularResultado,
   criarPartida,
+  desfazer,
+  registrarRon,
   registrarRyukyoku,
   registrarTsumo,
   ventoDaCadeira,
@@ -383,6 +385,29 @@ caso('partida sanma: Leste apenas acaba depois do 3º dealer', () => {
 caso('partida sanma: noten 1 tenpai recebe 2000', () => {
   const partida = registrarRyukyoku(novaSanma(), { tenpai: [2] }, ctx())
   assert.deepEqual(partida.placar.pontos, { 0: 34000, 1: 34000, 2: 37000, 3: 0 })
+})
+caso('partida sanma: pao no tsumo cobra o que os dois pagariam, nos dois modos', () => {
+  for (const pagamentoTsumo of ['tsumo-son', 'divisao-norte'] as const) {
+    const regras = { ...REGRAS_SANMA_PADRAO, pagamentoTsumo }
+    const antes = criarPartida('p', configSanma, ['a', 'b', 'c', ''], 'agora', undefined, { regras })
+    const { tsumo, total } = calcularPagamentos({ variante: 'sanma', regras, dealer: false, tipo: 'tsumo', han: 13, fu: 30, honba: 0, base: 8000 })
+    const depois = registrarTsumo(
+      antes,
+      { vencedor: 1, pagamentoDealer: tsumo!.dealer, pagamentoNaoDealer: tsumo!.naoDealer, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } },
+      ctx(),
+    )
+    assert.equal(total, pagamentoTsumo === 'tsumo-son' ? 24000 : 32000)
+    assert.deepEqual(depois.placar.pontos, { 0: 35000, 1: 35000 + total, 2: 35000 - total, 3: 0 })
+    assert.deepEqual(desfazer(depois).placar.pontos, antes.placar.pontos)
+  }
+})
+caso('partida sanma: pao no ron divide entre os dois', () => {
+  const depois = registrarRon(
+    novaSanma(),
+    { pagador: 0, vencedores: [{ cadeira: 1, pontos: 32000, yakuman: 1, pao: { responsavel: 2, yakuman: 1 } }] },
+    ctx(),
+  )
+  assert.deepEqual(depois.placar.pontos, { 0: 19000, 1: 67000, 2: 19000, 3: 0 })
 })
 caso('partida sanma: resultado final soma zero, só 3 linhas', () => {
   let partida = registrarTsumo(novaSanma(), { vencedor: 1, pagamentoDealer: 4000, pagamentoNaoDealer: 2000 }, ctx())
