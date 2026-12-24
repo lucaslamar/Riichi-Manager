@@ -728,6 +728,10 @@ body.teclado-aberto .clb-enviar {
   background: var(--cor-superficie-alt, var(--fundo));
 }
 
+.cm-celula--sem-vento {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
 /* Faixa lateral do dealer (em andamento) ou do 1º lugar (histórico). */
 .cm-celula--destaque {
   box-shadow: inset 4px 0 0 var(--primario);

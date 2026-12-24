@@ -2569,7 +2569,6 @@
       "withTag": "Su WO",
       "needPoints": "WO: taškai išeinant",
       "sumFree": "Su WO suma neturi sutapti.",
-      "seat": "{{wind}}, {{name}}, WO, taškai: {{points}}",
       "settings": "WO partijos metu",
       "last": "Lieka 4-as",
       "byPoints": "Pagal taškus",

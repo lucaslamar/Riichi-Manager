@@ -48,7 +48,7 @@ function ganhoDaMao(resultado: ResultadoCalculoParaCenterpiece, jogadores: 3 | 4
  */
 export default function CalculadoraPontosSheet({
   cadeira,
-  marca,
+  semVento = false,
   nome,
   inicial,
   saiu: saiuInicial,
@@ -64,8 +64,8 @@ export default function CalculadoraPontosSheet({
   sanma = false,
 }: {
   cadeira: Cadeira
-  /** No lugar do kanji, quando a ordem dos ventos não é conhecida. */
-  marca?: ReactNode
+  /** A ordem dos ventos não é conhecida: só o nome no título. */
+  semVento?: boolean
   nome: string
   /** Pontos já lançados. null: o visor mostra 0 só como placeholder. */
   inicial: number | null
@@ -325,7 +325,8 @@ export default function CalculadoraPontosSheet({
       <Modal
         titulo={
           <span className="cpt-titulo">
-            <span aria-hidden="true">{marca ?? KANJI_VENTO[ORDEM_VENTOS[cadeira]]}</span> {nome}
+            {!semVento && <span aria-hidden="true">{KANJI_VENTO[ORDEM_VENTOS[cadeira]]} </span>}
+            {nome}
           </span>
         }
         aoFechar={aoFechar}

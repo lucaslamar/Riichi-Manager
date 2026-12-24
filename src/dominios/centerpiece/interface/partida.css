@@ -339,6 +339,11 @@
   background: var(--superficie);
 }
 
+.ptd-assento--wo {
+  border-color: color-mix(in srgb, var(--texto-erro) 60%, transparent);
+  background: color-mix(in srgb, var(--texto-erro) 18%, var(--superficie));
+}
+
 .ptd-assento-kanji {
   font-size: clamp(2.25rem, 11vw, 3.25rem);
   line-height: 1;

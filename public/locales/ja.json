@@ -2494,7 +2494,6 @@
       "withTag": "WOあり",
       "needPoints": "WO：退席時の点数",
       "sumFree": "WOがある場合、合計は一致しなくても登録できます。",
-      "seat": "{{wind}}、{{name}}、WO、{{points}}点",
       "settings": "対局中のWO",
       "last": "4着になる",
       "byPoints": "点数どおり",

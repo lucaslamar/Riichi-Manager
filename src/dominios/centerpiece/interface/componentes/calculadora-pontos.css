@@ -442,7 +442,12 @@
 }
 
 /* Selo do W.O., no lugar dos pontos e ao lado de quem saiu. */
-.ptd-assento-pontos.ptd-assento-pontos--wo,
+/* WO, multa e atraso de quem está no lugar, numa linha só. */
+.ptd-assento-apoio.fin-assento-marcas {
+  color: var(--texto-erro);
+  font-weight: 700;
+}
+
 .fin-selo-wo {
   border: 1px solid currentColor;
   border-radius: 999px;

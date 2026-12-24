@@ -604,7 +604,7 @@ export default function RegistrarFinalizada({
                   <CardAssento
                     key={lugar}
                     cadeira={lugar}
-                    marca={ordemDosVentos ? undefined : lugar + 1}
+                    semVento={!ordemDosVentos}
                     principal={t('match.setup.assign')}
                     ocupado={false}
                     rotulo={t('match.manual.choosePlayer', { number: lugar + 1 })}
@@ -623,7 +623,8 @@ export default function RegistrarFinalizada({
               const nomeFalado = nomes.apoio ?? nomes.principal
               const multa = multaDe(lugar)
               const minutos = atrasoDe(lugar)
-              const textoMulta = [
+              const marcas = [
+                saidas[lugar] && t('match.leftGame.tag'),
                 multa > 0 && t('match.result.penalty', { points: numero(multa) }),
                 minutos > 0 && t('tournament.wo.lateBy', { minutes: minutos }),
               ]
@@ -633,42 +634,31 @@ export default function RegistrarFinalizada({
                 <CardAssento
                   key={lugar}
                   cadeira={lugar}
-                  marca={ordemDosVentos ? undefined : lugar + 1}
+                  semVento={!ordemDosVentos}
                   principal={nomes.principal}
                   apoio={nomes.apoio}
                   ocupado={valor !== null}
+                  comWo={saidas[lugar]}
                   rotulo={[
                     valor === null
                       ? t('tournament.points.seatEmpty', { wind: vento, name: nomeFalado })
-                      : t(saidas[lugar] ? 'match.leftGame.seat' : 'tournament.points.seatFilled', {
+                      : t('tournament.points.seatFilled', {
                           wind: vento,
                           name: nomeFalado,
                           points: numero(valor),
                         }),
-                    textoMulta,
+                    marcas,
                   ]
                     .filter(Boolean)
                     .join(', ')}
                   destaque={
                     <>
-                      {saidas[lugar] ? (
-                        <span className="ptd-assento-pontos ptd-assento-pontos--wo">
-                          {t('match.leftGame.tag')}
-                        </span>
-                      ) : (
-                        <span
-                          className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
-                        >
-                          {valor === null ? t('tournament.points.points') : numero(valor)}
-                        </span>
-                      )}
-                      {/* WO marcado na mesa: ainda faltam os pontos da saída. */}
-                      {saidas[lugar] && (
-                        <span className="ptd-assento-apoio">
-                          {valor === null ? t('match.leftGame.needPoints') : numero(valor)}
-                        </span>
-                      )}
-                      {textoMulta && <span className="ptd-assento-apoio fin-negativo">{textoMulta}</span>}
+                      <span
+                        className={`ptd-assento-pontos${valor === null ? ' ptd-assento-pontos--vazio' : valor < 0 ? ' fin-negativo' : ''}`}
+                      >
+                        {valor === null ? t('tournament.points.points') : numero(valor)}
+                      </span>
+                      {marcas && <span className="ptd-assento-apoio fin-assento-marcas">{marcas}</span>}
                     </>
                   }
                   aoTocar={() => setCalculando(lugar)}
@@ -801,7 +791,8 @@ export default function RegistrarFinalizada({
         <RodapeRegistro
           soma={soma}
           total={totalMesa}
-          fechamento={fechamento}
+          // Com WO a soma é livre, mas só depois que todos têm pontos.
+          fechamento={pontosCompletos ? fechamento : fechar(soma, false)}
           podeRegistrar={!!previa}
           aoRegistrar={() => setConfirmando(true)}
           salvar={
@@ -866,7 +857,7 @@ export default function RegistrarFinalizada({
         {calculando !== null && (
           <CalculadoraPontosSheet
             cadeira={calculando}
-            marca={ordemDosVentos ? undefined : calculando + 1}
+            semVento={!ordemDosVentos}
             nome={(() => {
               const cadastrado = jogadores.find((item) => item.id === assentos[calculando])
               return cadastrado

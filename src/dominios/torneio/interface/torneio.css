@@ -830,12 +830,6 @@
   }
 }
 
-/* Ventos na mesa: no lugar do kanji, um marcador neutro. */
-.trn-sem-vento {
-  color: var(--texto-apoio);
-  font-size: 1.125rem;
-}
-
 /* Rodapé da Lista: Listas salvas, Jogadores cadastrados e Limpar lista. */
 .trn-rodape-icones {
   display: inline-flex;
@@ -1468,8 +1462,20 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   color: var(--texto-erro);
 }
 
-/* Sem vento e sem resultado, o nome fica no meio do card. */
-.trn-mesa .clb-assento:has(.trn-sem-vento):not(:has(.trn-assento-pontos)) :is(.clb-assento-kanji, .clb-assento-nome) {
+/* Ventos na mesa: só o nome, no meio do card até sair o resultado. */
+.trn-mesa .clb-assento.trn-sem-vento {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.trn-sem-vento > :is(.clb-assento-nome, .trn-assento-pontos) {
+  grid-column: 1;
+}
+
+.trn-sem-vento > .trn-multas {
+  grid-column: 2;
+}
+
+.trn-sem-vento:not(:has(.trn-assento-pontos)) > .clb-assento-nome {
   grid-row: 1 / span 2;
 }
 

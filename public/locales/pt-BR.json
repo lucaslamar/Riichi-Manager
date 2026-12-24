@@ -2519,7 +2519,6 @@
       "withTag": "Com WO",
       "needPoints": "WO: pontos na saída",
       "sumFree": "Com WO, a soma não precisa fechar.",
-      "seat": "{{wind}}, {{name}}, WO com {{points}} pontos",
       "settings": "WO no meio da partida",
       "last": "Fica em 4º",
       "byPoints": "Pelos pontos",

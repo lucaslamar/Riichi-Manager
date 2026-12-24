@@ -2494,7 +2494,6 @@
       "withTag": "WO 있음",
       "needPoints": "WO: 퇴장 시 점수",
       "sumFree": "WO가 있으면 합계가 맞지 않아도 됩니다.",
-      "seat": "{{wind}}, {{name}}, WO, {{points}}점",
       "settings": "대국 중 WO",
       "last": "4위 처리",
       "byPoints": "점수순",

@@ -2494,7 +2494,6 @@
       "withTag": "含WO",
       "needPoints": "WO：离场时点数",
       "sumFree": "有WO时，总分无需相符。",
-      "seat": "{{wind}}，{{name}}，WO，{{points}}点",
       "settings": "中途WO",
       "last": "判为第4名",
       "byPoints": "按点数",

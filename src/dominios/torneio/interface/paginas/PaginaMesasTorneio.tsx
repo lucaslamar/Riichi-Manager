@@ -409,8 +409,8 @@ export default function PaginaMesasTorneio({
                   const anotacao = partida ? {} : anotacaoDe(rodada, jogadorId)
                   const comWo = !!anotacao.wo || !!linha?.saiu || !!partida?.wo?.ausentes.includes(indice as 0 | 1 | 2 | 3)
                   return (
-                    <li key={vento} className={`clb-assento${comWo ? ' trn-assento--wo' : ''}`}>
-                      {comVentos ? (
+                    <li key={vento} className={`clb-assento${comVentos ? '' : ' trn-sem-vento'}${comWo ? ' trn-assento--wo' : ''}`}>
+                      {comVentos && (
                         <>
                           <span className={`clb-assento-kanji trn-kanji trn-kanji--${vento}`} aria-hidden="true">
                             {KANJI_VENTO[vento]}
@@ -418,10 +418,6 @@ export default function PaginaMesasTorneio({
                           <span className="clb-assento-vento">{t(CHAVE_VENTO[vento])}</span>
                           <span className="sr-only">: </span>
                         </>
-                      ) : (
-                        <span className="clb-assento-kanji trn-sem-vento" aria-hidden="true">
-                          <i className="fas fa-user" />
-                        </span>
                       )}
                       <strong className="clb-assento-nome">{nomeDe(jogadorId)}</strong>
                       {podeAnotar && !partida && (

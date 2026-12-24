@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.32.1 - 2026-12-24
+
+### Alterado
+
+- **Sem ventos, só o nome**: os números 1 a 4 e o ícone de pessoa saíram dos cards quando o app não sabe quem é Leste.
+- **WO ao registrar**: o card de quem saiu no meio segue o desenho dos outros, com fundo avermelhado e uma linha só para WO, multa e atraso. "A soma não precisa fechar" só aparece com os pontos de todos lançados.
+
 ## 8.32.0 - 2026-12-24
 
 ### Adicionado

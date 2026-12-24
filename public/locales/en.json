@@ -2519,7 +2519,6 @@
       "withTag": "With WO",
       "needPoints": "WO: points on leaving",
       "sumFree": "With a WO, the sum does not need to match.",
-      "seat": "{{wind}}, {{name}}, WO with {{points}} points",
       "settings": "WO during a game",
       "last": "Finishes 4th",
       "byPoints": "By points",
