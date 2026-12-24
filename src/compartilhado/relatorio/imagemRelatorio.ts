@@ -1,5 +1,6 @@
 import { gerarQr } from '@/compartilhado/adaptadores/qr'
 import { URL_DO_APP } from '@/compartilhado/marca/url-app'
+import { faixasDaTabela, type GrupoDaTabela } from '@/compartilhado/sorteio/tabelaMesas'
 import { colunasDaDireita, type Relatorio } from './relatorio'
 
 const LARGURA = 1080
@@ -79,14 +80,28 @@ function carregarImagem(endereco: string): Promise<HTMLImageElement> {
   })
 }
 
+interface RodapeDaImagem {
+  nomeDoApp: string
+  comQr: boolean
+}
+
+interface Pincel {
+  contexto: CanvasRenderingContext2D
+  fonte: string
+  cores: Record<'fundo' | 'cartao' | 'borda' | 'primario' | 'texto' | 'apoio' | 'positivo' | 'negativo', string>
+  larguraUtil: number
+}
+
 /**
- * Desenha o relatório numa imagem PNG (1080 px de largura), nas cores do tema:
- * título no roxo do app, um cartão por bloco e os valores em verde ou vermelho.
+ * Moldura das imagens PNG (1080 px de largura), nas cores do tema: título no roxo do app,
+ * o miolo desenhado por quem chama e o rodapé com o QR ou o nome do app.
  * No React Native, trocar por react-native-view-shot.
  */
-export async function imagemDoRelatorio(
-  relatorio: Relatorio,
-  rodape: { nomeDoApp: string; comQr: boolean },
+async function desenharImagem(
+  topo: Pick<Relatorio, 'titulo' | 'subtitulo' | 'chamada'>,
+  rodape: RodapeDaImagem,
+  alturaMiolo: number,
+  desenharMiolo: (pincel: Pincel, inicio: number) => void,
 ): Promise<Blob> {
   await document.fonts?.ready
   const qr = rodape.comQr ? await carregarImagem(await gerarQr(URL_DO_APP, LADO_QR, CORES_QR)) : null
@@ -102,14 +117,9 @@ export async function imagemDoRelatorio(
     negativo: corDoTema('--texto-erro', '#f07a8a'),
   }
 
-  const alturaTopo = 72 + (relatorio.subtitulo ? 44 : 0) + 24
-  const alturaBloco = (bloco: Relatorio['blocos'][number]) =>
-    RESPIRO_CARTAO * 2 + (bloco.titulo ? ALTURA_TITULO_BLOCO : 0) + bloco.linhas.length * ALTURA_LINHA
-  // Blocos só do texto (ex.: o pódio) não entram na imagem.
-  const blocosDaImagem = relatorio.blocos.filter((bloco) => bloco.so !== 'texto')
-  const alturaBlocos = blocosDaImagem.reduce((soma, bloco) => soma + alturaBloco(bloco) + ESPACO_BLOCOS, 0)
+  const alturaTopo = 72 + (topo.subtitulo ? 44 : 0) + 24
   const alturaRodape = qr ? LADO_QR : ALTURA_RODAPE_SIMPLES
-  const altura = MARGEM + alturaTopo + alturaBlocos + alturaRodape + MARGEM
+  const altura = MARGEM + alturaTopo + alturaMiolo + alturaRodape + MARGEM
 
   const tela = document.createElement('canvas')
   tela.width = LARGURA
@@ -125,73 +135,18 @@ export async function imagemDoRelatorio(
   const larguraUtil = LARGURA - MARGEM * 2
   contexto.fillStyle = cores.primario
   contexto.font = `800 48px ${fonte}`
-  contexto.fillText(caber(contexto, relatorio.titulo, larguraUtil), MARGEM, y + 32)
+  contexto.fillText(caber(contexto, topo.titulo, larguraUtil), MARGEM, y + 32)
   y += 72
-  if (relatorio.subtitulo) {
+  if (topo.subtitulo) {
     contexto.fillStyle = cores.apoio
     contexto.font = `600 30px ${fonte}`
-    contexto.fillText(caber(contexto, relatorio.subtitulo, larguraUtil), MARGEM, y + 20)
+    contexto.fillText(caber(contexto, topo.subtitulo, larguraUtil), MARGEM, y + 20)
     y += 44
   }
   y += 24
 
-  for (const bloco of blocosDaImagem) {
-    const alturaCartao = alturaBloco(bloco)
-    retanguloArredondado(contexto, MARGEM, y, larguraUtil, alturaCartao, 24)
-    contexto.fillStyle = cores.cartao
-    contexto.fill()
-    contexto.strokeStyle = cores.borda
-    contexto.lineWidth = 2
-    contexto.stroke()
-
-    const xTexto = MARGEM + RESPIRO_CARTAO
-    const xDireita = MARGEM + larguraUtil - RESPIRO_CARTAO
-    let yLinha = y + RESPIRO_CARTAO
-    if (bloco.titulo) {
-      contexto.textAlign = 'left'
-      contexto.fillStyle = cores.primario
-      contexto.font = `800 36px ${fonte}`
-      contexto.fillText(bloco.titulo, xTexto, yLinha + 24)
-      if (bloco.detalhe) {
-        contexto.textAlign = 'right'
-        contexto.fillStyle = cores.apoio
-        contexto.font = `700 26px ${fonte}`
-        contexto.fillText(bloco.detalhe, xDireita, yLinha + 24)
-      }
-      yLinha += ALTURA_TITULO_BLOCO
-    }
-    bloco.linhas.forEach((linha, indice) => {
-      if (indice > 0) {
-        contexto.fillStyle = cores.borda
-        contexto.fillRect(xTexto, yLinha, xDireita - xTexto, 2)
-      }
-      const meio = yLinha + ALTURA_LINHA / 2
-      contexto.textAlign = 'right'
-      contexto.font = `800 32px ${fonte}`
-      const corDoTom =
-        linha.tom === 'positivo' ? cores.positivo : linha.tom === 'negativo' ? cores.negativo : cores.texto
-      const colunas = colunasDaDireita(linha)
-      let larguraDireita = 0
-      if (bloco.corSoNaUltima) {
-        for (let coluna = colunas.length - 1; coluna >= 0; coluna--) {
-          contexto.fillStyle = coluna === colunas.length - 1 ? corDoTom : cores.apoio
-          contexto.fillText(colunas[coluna], xDireita - larguraDireita, meio)
-          larguraDireita += LARGURA_COLUNA
-        }
-      } else if (colunas.length) {
-        const direita = colunas.join('   ')
-        contexto.fillStyle = corDoTom
-        contexto.fillText(direita, xDireita, meio)
-        larguraDireita = contexto.measureText(direita).width + 24
-      }
-      contexto.textAlign = 'left'
-      contexto.fillStyle = cores.texto
-      contexto.font = `${linha.destaque ? 800 : 600} 32px ${fonte}`
-      contexto.fillText(caber(contexto, linha.esquerda, xDireita - xTexto - larguraDireita), xTexto, meio)
-      yLinha += ALTURA_LINHA
-    })
-    y += alturaCartao + ESPACO_BLOCOS
-  }
+  desenharMiolo({ contexto, fonte, cores, larguraUtil }, y)
+  y += alturaMiolo
 
   if (qr) {
     // Só o QR tem fundo claro: o texto fica no fundo da imagem, na cor de apoio.
@@ -206,7 +161,7 @@ export async function imagemDoRelatorio(
     contexto.textAlign = 'left'
     contexto.fillStyle = cores.apoio
     contexto.font = `600 26px ${fonte}`
-    const linhas = (relatorio.chamada ?? rodape.nomeDoApp)
+    const linhas = (topo.chamada ?? rodape.nomeDoApp)
       .split(FIM_DE_FRASE)
       .flatMap((frase) => quebrar(contexto, frase, larguraChamada))
       .slice(0, 3)
@@ -228,4 +183,139 @@ export async function imagemDoRelatorio(
   return new Promise((resolver, rejeitar) =>
     tela.toBlob((blob) => (blob ? resolver(blob) : rejeitar(new Error('Imagem vazia'))), 'image/png'),
   )
+}
+
+/** O relatório em imagem: um cartão por bloco e os valores em verde ou vermelho. */
+export function imagemDoRelatorio(relatorio: Relatorio, rodape: RodapeDaImagem): Promise<Blob> {
+  const alturaBloco = (bloco: Relatorio['blocos'][number]) =>
+    RESPIRO_CARTAO * 2 + (bloco.titulo ? ALTURA_TITULO_BLOCO : 0) + bloco.linhas.length * ALTURA_LINHA
+  // Blocos só do texto (ex.: o pódio) não entram na imagem.
+  const blocosDaImagem = relatorio.blocos.filter((bloco) => bloco.so !== 'texto')
+  const alturaBlocos = blocosDaImagem.reduce((soma, bloco) => soma + alturaBloco(bloco) + ESPACO_BLOCOS, 0)
+
+  return desenharImagem(relatorio, rodape, alturaBlocos, ({ contexto, fonte, cores, larguraUtil }, inicio) => {
+    let y = inicio
+    for (const bloco of blocosDaImagem) {
+      const alturaCartao = alturaBloco(bloco)
+      retanguloArredondado(contexto, MARGEM, y, larguraUtil, alturaCartao, 24)
+      contexto.fillStyle = cores.cartao
+      contexto.fill()
+      contexto.strokeStyle = cores.borda
+      contexto.lineWidth = 2
+      contexto.stroke()
+
+      const xTexto = MARGEM + RESPIRO_CARTAO
+      const xDireita = MARGEM + larguraUtil - RESPIRO_CARTAO
+      let yLinha = y + RESPIRO_CARTAO
+      if (bloco.titulo) {
+        contexto.textAlign = 'left'
+        contexto.fillStyle = cores.primario
+        contexto.font = `800 36px ${fonte}`
+        contexto.fillText(bloco.titulo, xTexto, yLinha + 24)
+        if (bloco.detalhe) {
+          contexto.textAlign = 'right'
+          contexto.fillStyle = cores.apoio
+          contexto.font = `700 26px ${fonte}`
+          contexto.fillText(bloco.detalhe, xDireita, yLinha + 24)
+        }
+        yLinha += ALTURA_TITULO_BLOCO
+      }
+      bloco.linhas.forEach((linha, indice) => {
+        if (indice > 0) {
+          contexto.fillStyle = cores.borda
+          contexto.fillRect(xTexto, yLinha, xDireita - xTexto, 2)
+        }
+        const meio = yLinha + ALTURA_LINHA / 2
+        contexto.textAlign = 'right'
+        contexto.font = `800 32px ${fonte}`
+        const corDoTom =
+          linha.tom === 'positivo' ? cores.positivo : linha.tom === 'negativo' ? cores.negativo : cores.texto
+        const colunas = colunasDaDireita(linha)
+        let larguraDireita = 0
+        if (bloco.corSoNaUltima) {
+          for (let coluna = colunas.length - 1; coluna >= 0; coluna--) {
+            contexto.fillStyle = coluna === colunas.length - 1 ? corDoTom : cores.apoio
+            contexto.fillText(colunas[coluna], xDireita - larguraDireita, meio)
+            larguraDireita += LARGURA_COLUNA
+          }
+        } else if (colunas.length) {
+          const direita = colunas.join('   ')
+          contexto.fillStyle = corDoTom
+          contexto.fillText(direita, xDireita, meio)
+          larguraDireita = contexto.measureText(direita).width + 24
+        }
+        contexto.textAlign = 'left'
+        contexto.fillStyle = cores.texto
+        contexto.font = `${linha.destaque ? 800 : 600} 32px ${fonte}`
+        contexto.fillText(caber(contexto, linha.esquerda, xDireita - xTexto - larguraDireita), xTexto, meio)
+        yLinha += ALTURA_LINHA
+      })
+      y += alturaCartao + ESPACO_BLOCOS
+    }
+  })
+}
+
+const ALTURA_CELULA = 68
+
+/** As mesas em tabela, com linhas e colunas: uma coluna por grupo, em faixas lado a lado. */
+export function imagemDaTabela(
+  tabela: Pick<Relatorio, 'titulo' | 'subtitulo' | 'chamada'> & { grupos: readonly GrupoDaTabela[] },
+  rodape: RodapeDaImagem,
+): Promise<Blob> {
+  const faixas = faixasDaTabela(tabela.grupos).map((colunas) => ({
+    colunas,
+    linhas: Math.max(...colunas.map(({ pessoas }) => pessoas.length)),
+  }))
+  const alturaFaixa = (linhas: number) => (linhas + 1) * ALTURA_CELULA
+  const altura = faixas.reduce((soma, { linhas }) => soma + alturaFaixa(linhas) + ESPACO_BLOCOS, 0)
+
+  return desenharImagem(tabela, rodape, altura, ({ contexto, fonte, cores, larguraUtil }, inicio) => {
+    // A última faixa pode ter menos colunas: elas mantêm a largura das de cima.
+    const larguraColuna = larguraUtil / faixas[0].colunas.length
+    const respiro = 20
+    let y = inicio
+    for (const { colunas, linhas } of faixas) {
+      const largura = larguraColuna * colunas.length
+      contexto.fillStyle = cores.cartao
+      contexto.fillRect(MARGEM, y, largura, alturaFaixa(linhas))
+      contexto.fillStyle = cores.primario
+      contexto.fillRect(MARGEM, y, largura, ALTURA_CELULA)
+
+      colunas.forEach(({ rotulo, pessoas }, coluna) => {
+        const x = MARGEM + coluna * larguraColuna
+        contexto.textAlign = 'center'
+        contexto.fillStyle = cores.fundo
+        contexto.font = `800 32px ${fonte}`
+        contexto.fillText(caber(contexto, rotulo, larguraColuna - respiro * 2), x + larguraColuna / 2, y + ALTURA_CELULA / 2)
+        contexto.textAlign = 'left'
+        pessoas.forEach(({ nome, kanji }, linha) => {
+          const meio = y + (linha + 1.5) * ALTURA_CELULA
+          let xNome = x + respiro
+          if (kanji) {
+            contexto.fillStyle = cores.primario
+            contexto.font = `800 32px ${fonte}`
+            contexto.fillText(kanji, xNome, meio)
+            xNome += 46
+          }
+          contexto.fillStyle = cores.texto
+          contexto.font = `600 32px ${fonte}`
+          contexto.fillText(caber(contexto, nome, x + larguraColuna - respiro - xNome), xNome, meio)
+        })
+      })
+
+      contexto.strokeStyle = cores.apoio
+      contexto.lineWidth = 2
+      contexto.beginPath()
+      for (let linha = 0; linha <= linhas + 1; linha++) {
+        contexto.moveTo(MARGEM, y + linha * ALTURA_CELULA)
+        contexto.lineTo(MARGEM + largura, y + linha * ALTURA_CELULA)
+      }
+      for (let coluna = 0; coluna <= colunas.length; coluna++) {
+        contexto.moveTo(MARGEM + coluna * larguraColuna, y)
+        contexto.lineTo(MARGEM + coluna * larguraColuna, y + alturaFaixa(linhas))
+      }
+      contexto.stroke()
+      y += alturaFaixa(linhas) + ESPACO_BLOCOS
+    }
+  })
 }

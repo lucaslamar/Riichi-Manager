@@ -32,7 +32,7 @@ git checkout -b <branch from the prompt>
 ## "Vamos pra próxima funcionalidade"
 When Lucas says this (or similar: "próxima", "próximo prompt"), it means the PR was merged. Then:
 1. Do NOT start coding the next step in this session
-2. Read `.ai/specs/PROMPTS.md`, find the **first step without ✅**
+2. Read `.ai/specs/PROMPTS.md`, find the **first step without ✅**, skipping steps marked ⏸ (Claude suggestions Lucas has not approved yet)
 3. Reply only with that step's prompt inside a code block, ready to copy, plus one line: "Cole este prompt em uma nova sessão."
 4. If all steps have ✅, say that the plan is complete
 

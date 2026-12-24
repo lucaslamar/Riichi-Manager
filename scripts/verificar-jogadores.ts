@@ -23,6 +23,7 @@ import {
   tirarPreCadastrados,
   type Jogador,
 } from '../src/dominios/jogadores/logica/jogadores'
+import { nomeProprio } from '../src/dominios/jogadores/logica/nomeProprio'
 import {
   carregarJogadores,
   salvarJogadores,
@@ -263,6 +264,18 @@ teste('nicks nos sites: lidos do armazenamento sem o que não é texto', () => {
   const [ana, bia] = carregarJogadores(memoria(salvo))
   assert.deepEqual(ana.contas, { tenhou: { nick: 'ana' } })
   assert.equal('contas' in bia, false)
+})
+
+teste('nome próprio: inicial maiúscula em cada palavra, sem mexer no resto', () => {
+  assert.equal(nomeProprio('ana maria'), 'Ana Maria')
+  assert.equal(nomeProprio('érica da silva e souza'), 'Érica da Silva e Souza')
+  assert.equal(nomeProprio('da silva'), 'Da Silva')
+  assert.equal(nomeProprio("shigeru McKay (akagi)"), 'Shigeru McKay (Akagi)')
+  assert.equal(nomeProprio('赤木'), '赤木')
+  const criado = adicionarJogador([], { nome: ' ana  maria ', apelido: 'aninha' }, 'a', DATA)
+  assert.ok(criado.ok && criado.jogador.nome === 'Ana Maria' && criado.jogador.apelido === 'aninha')
+  const editado = editarJogador(criar(['Bia']), '0', { nome: 'bia lima' })
+  assert.ok(editado.ok && editado.jogador.nome === 'Bia Lima')
 })
 
 console.log(`Jogadores ok: ${testes} testes.`)

@@ -4,6 +4,7 @@ import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import QualidadeSorteio from '@/compartilhado/interface/componentes/sorteio/QualidadeSorteio'
 import { compararSorteios, type Comparacao } from '@/compartilhado/sorteio/estatistica'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { useAgora } from '@/compartilhado/interface/hooks/useAgora'
 import RelogioLcd from '../componentes/RelogioLcd'
 import { ModalConfirmacao } from '@/dominios/centerpiece/interface/componentes/ModaisPartida'
 import { useAviso } from '@/dominios/centerpiece/interface/hooks/useAviso'
@@ -22,6 +23,7 @@ import {
   reiniciarSorteio,
   sortearDeNovo,
   statusNaTela,
+  textoDaRodada,
   trocarMesa,
   trocarRodada,
 } from '../../logica/mesas'
@@ -49,17 +51,6 @@ import { regrasWoDe } from '../../logica/wo'
 import FolhaAusencia from '../componentes/FolhaAusencia'
 import { useEnviarRelatorio } from '../hooks/useEnviarRelatorio'
 import { useCompartilharResultado } from '../hooks/useCompartilharResultado'
-
-/** Agora, atualizado a cada segundo enquanto algum relógio corre. */
-function useAgora(ativo: boolean) {
-  const [agora, setAgora] = useState(() => Date.now())
-  useEffect(() => {
-    if (!ativo) return
-    const intervalo = window.setInterval(() => setAgora(Date.now()), 1000)
-    return () => window.clearInterval(intervalo)
-  }, [ativo])
-  return ativo ? agora : Date.now()
-}
 
 export interface AcoesMesa {
   /** Registrar partida finalizada com a mesa travada; `corrigir` traz a partida a substituir. */
@@ -749,6 +740,21 @@ export default function PaginaMesasTorneio({
           nomeArquivo={nomeDeArquivo(torneio.nome, t('tournament.tables.round', { round: rodada.numero }))}
           aoAvisar={mostrar}
           aoFechar={() => setCompartilhando(false)}
+          mesasSoNomes={{
+            titulo: torneio.nome,
+            completo: !comVentos,
+            texto: () =>
+              textoDaRodada(rodada, {
+                titulo: `*${torneio.nome}*\n_${titulo}_`,
+                mesa: (numeroMesa) =>
+                  ehMesaFinal(torneio, rodada)
+                    ? t('tournament.tables.finalTable')
+                    : t('match.table.number', { number: numeroMesa }),
+                vento: (vento) => t(CHAVE_VENTO[vento]),
+                nome: nomeDe,
+                ventos: false,
+              }),
+          }}
           extras={[
             {
               icone: 'fa-file-export',

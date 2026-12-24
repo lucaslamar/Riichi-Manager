@@ -29,15 +29,20 @@ export function useEnviarRelatorio({
   const { qrNasImagens } = usePreferencias()
   const nomeDoApp = nomeApp(useModoJogoAtual())
 
-  const texto = async () => {
-    const atual = relatorio()
-    const resultado = await compartilharTexto(
-      textoDoRelatorio(atual, t('tournament.share.linkLine', { app: nomeDoApp, url: URL_DO_APP })),
-      atual.titulo,
-    )
+  /** Texto já pronto (ex.: as mesas só com os nomes), com os mesmos avisos. */
+  const enviarTexto = async (conteudo: string, titulo: string) => {
+    const resultado = await compartilharTexto(conteudo, titulo)
     if (resultado === 'copiado') aoAvisar(t('match.club.copied'))
     if (resultado === 'falhou') aoAvisar(t('match.club.shareFailed'))
     if (resultado !== 'cancelado') aoFechar()
+  }
+
+  const texto = () => {
+    const atual = relatorio()
+    return enviarTexto(
+      textoDoRelatorio(atual, t('tournament.share.linkLine', { app: nomeDoApp, url: URL_DO_APP })),
+      atual.titulo,
+    )
   }
 
   const imagem = async () => {
@@ -59,5 +64,5 @@ export function useEnviarRelatorio({
     }
   }
 
-  return { texto, imagem, gerando }
+  return { texto, enviarTexto, imagem, gerando }
 }
