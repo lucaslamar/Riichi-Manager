@@ -337,6 +337,17 @@ body.teclado-aberto .clb-enviar {
   color: var(--primario);
 }
 
+/* Pessoa com ampulheta: quem fica esperando. */
+.clb-icone-espera {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.clb-icone-espera .fa-hourglass-half {
+  margin-left: 1px;
+  font-size: 0.7em;
+}
+
 /* Barra inclinada entre jogadores e mesas, como em "4 / 1". */
 .clb-barra {
   width: 2px;
@@ -345,6 +356,28 @@ body.teclado-aberto .clb-enviar {
   background: var(--texto-apoio);
   opacity: 0.6;
   transform: rotate(20deg);
+}
+
+/* Celular estreito: três contadores ao lado dos ícones, sem encostar neles. */
+@media (max-width: 400px) {
+  .clb-contadores {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .clb-contadores {
+    font-size: 0.9375rem;
+  }
+
+  .clb-contadores > span {
+    gap: 4px;
+  }
+
+  .clb-contadores > .clb-barra {
+    display: none;
+  }
 }
 
 .clb-falta {
@@ -448,7 +481,8 @@ body.teclado-aberto .clb-enviar {
 
 .clb-mesa-assentos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Um nome embaixo do outro, na ordem das cadeiras (pedido do usuário em 21/12/2026). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -929,9 +963,6 @@ body.teclado-aberto .clb-enviar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .clb-mesa-assentos {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (min-width: 900px) {
@@ -1092,4 +1123,73 @@ body.teclado-aberto .clb-enviar {
     overflow-wrap: anywhere;
     line-height: 1.2;
   }
+}
+
+/* ─── Sorteio sem ventos, mesa de Sanma e quem fica de fora ─── */
+.clb-assento--sem-vento {
+  min-height: 48px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+
+.clb-mesa-aviso {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+}
+
+.clb-de-fora {
+  margin-bottom: 12px;
+}
+
+/* Subtítulo: colado no título. */
+.clb-de-fora-ajuda {
+  min-height: 0;
+  margin-top: -8px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* A pílula é pequena, mas a área de toque tem 44px. */
+.clb-de-fora-expandir {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-block: -6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.clb-de-fora-expandir > span {
+  display: inline-flex;
+  min-width: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--linha-divisoria);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--texto-apoio);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Tela larga: o cartão ocupa a linha toda, então os nomes ficam lado a lado. */
+@media (min-width: 560px) {
+  .clb-de-fora .clb-mesa-assentos {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+.clb-regras-sorteio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }

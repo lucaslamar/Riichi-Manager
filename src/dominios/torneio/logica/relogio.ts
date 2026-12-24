@@ -5,7 +5,8 @@
  */
 import type { Relogio } from './tipos'
 
-function segundosCorridos(relogio: Relogio, agora: number): number {
+/** Quanto já correu, com o trecho em andamento. O cronômetro do clube mostra isso. */
+export function segundosCorridos(relogio: Relogio, agora: number): number {
   const rodando = relogio.iniciadoEm === null ? 0 : Math.max(0, (agora - relogio.iniciadoEm) / 1000)
   return relogio.corridoSegundos + rodando
 }

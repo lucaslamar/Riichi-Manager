@@ -1,10 +1,112 @@
 # Changelog - Riichi Manager
 
+## 8.27.0 - 2026-12-24
+
+### Adicionado
+
+- **Tabela em imagem**: as mesas do clube saem num PNG com linhas e colunas, uma coluna por mesa e quem fica de fora na última.
+- **Tabela em texto**: as mesas em letra de máquina, com linhas, prontas para colar no WhatsApp.
+
+## 8.26.4 - 2026-12-24
+
+### Alterado
+
+- **Adicionar quem chegou**: o campo agora diz "Buscar ou adicionar convidado", e dá para marcar jogadores do cadastro e vários convidados de uma vez.
+
+### Corrigido
+
+- Adicionar um convidado não perde mais os jogadores que já estavam marcados.
+
+## 8.26.3 - 2026-12-24
+
+### Alterado
+
+- **Ficam de fora**: "Jogam na próxima rodada" agora fica logo abaixo do título.
+
+## 8.26.2 - 2026-12-24
+
+### Alterado
+
+- **Adicionar quem chegou**: o botão agora tem o mesmo estilo do Registrar resultado.
+- **Contagem da lista do clube**: quem fica esperando aparece com uma pessoa e uma ampulheta, ao lado do total de pessoas, e o número de mesas vem por último.
+
+## 8.26.1 - 2026-12-24
+
+### Alterado
+
+- **Ficam de fora mais limpo**: o texto longo saiu, adicionar virou um ícone no canto e o "Ver mais" virou uma pílula pequena com quantos faltam mostrar.
+- **Rodapé da lista do clube**: quem fica de fora aparece como ícone com o número, ao lado dos jogadores e das mesas, sem a frase repetida.
+
+## 8.26.0 - 2026-12-24
+
+### Adicionado
+
+- **Adicionar quem chegou**: nas mesas sorteadas do clube, quem aparece depois do sorteio entra na espera, do cadastro ou como convidado.
+- **Formar mesa agora**: com 4 pessoas esperando, dá para sortear uma mesa nova só com elas, sem mexer nas outras. O Sortear novamente mistura todo mundo, das mesas e da espera.
+
+### Alterado
+
+- **Quem fica de fora**: o cartão agora tem o mesmo desenho das mesas, com um nome embaixo do outro. Aparecem 4 nomes, e um botão mostra o resto.
+
+## 8.25.0 - 2026-12-24
+
+### Alterado
+
+- **Compartilhar só os nomes**: o texto sem ventos agora tem o mesmo desenho do texto com ventos, com título, um bloco por mesa e um nome por linha, no clube e no torneio.
+- **Ventos no texto**: cada linha sai como "Leste (東): nome", também na rodada do torneio em texto e em imagem.
+- **Quem fica de fora no texto**: vem num bloco próprio no fim, com um nome por linha, com ou sem ventos.
+- **Nomes com inicial maiúscula**: no cadastro de jogadores e no Perfil, "ana maria" é salvo como "Ana Maria".
+
+## 8.24.0 - 2026-12-21
+
+### Alterado
+
+- **Cronômetro como opção**: o cronômetro da rodada do clube agora é uma opção das Regras do sorteio, desligada por padrão.
+- **Quem fica de fora**: o cartão ganhou o jeito do painel de qualidade do sorteio, com a quantidade numa pílula. Até 4 nomes ficam à vista, e com mais dá para abrir a lista inteira.
+- **Regras do sorteio no rodapé**: o ícone saiu do topo e foi para o rodapé da lista do clube, ao lado da lixeira, como no torneio.
+
+## 8.23.0 - 2026-12-21
+
+### Adicionado
+
+- **Cronômetro da rodada no clube**: as mesas sorteadas ganharam o mesmo visor de relógio do torneio, contando para cima a partir de 0:00, para saber quanto as mesas já duram. Toque no play para começar e pause quando quiser. No celular, o toque no visor abre em tela cheia.
+
+### Alterado
+
+- **Um nome embaixo do outro**: nas mesas sorteadas do clube, os jogadores de cada mesa aparecem em coluna, na ordem das cadeiras.
+
+## 8.22.1 - 2026-12-21
+
+### Alterado
+
+- **Quem fica de fora em cima**: nas mesas sorteadas do clube, o cartão de quem fica de fora agora vem logo abaixo da faixa do encontro, antes das mesas.
+
+## 8.22.0 - 2026-12-21
+
+### Adicionado
+
+- **Regras do sorteio do clube**: um ícone novo na lista do clube abre "Sortear os ventos" e, no Riichi, "Mesa de Sanma quando sobram 3".
+- **Sorteio sem ventos**: com a opção desligada, as mesas saem só com os nomes e a mesa decide os ventos. O Compartilhar manda direto uma mesa por linha.
+- **Qualquer número de pessoas**: o clube sorteia a partir de 4 pessoas, e quem não fecha mesa fica de fora. No mesmo dia é rodízio: quem ficou de fora joga a próxima rodada, e quem ficou menos vezes sai antes. Os nomes aparecem embaixo das mesas e no fim do texto compartilhado.
+- **Mesa de Sanma quando sobram 3**: com a opção ligada, 7, 11 ou 15 pessoas formam uma mesa de 3 no fim, e ninguém fica de fora. Sobrando 1 ou 2, eles ficam de fora. O registro do resultado de Sanma ainda não existe.
+
+## 8.21.0 - 2026-12-21
+
+### Adicionado
+
+- **Copiar as mesas só com os nomes**: no resultado do sorteio do clube e no Compartilhar > Texto da rodada do torneio, dá para escolher entre "Com ventos", o texto de sempre, e "Só os nomes", uma mesa por linha ("Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D"), pronto para colar no WhatsApp. O app lembra a última escolha. No PC, o texto é copiado.
+
+## 8.20.1 - 2026-12-20
+
+### Corrigido
+
+- **Riichi Coin depois do valor**: as apostas mostram "760,00 RC" em vez de "RC 760,00", e o valor não quebra mais em duas linhas na estimativa.
+
 ## 8.20.0 - 2026-12-20
 
 ### Adicionado
 
-- **Apostas e acerto de contas**: a Nova partida ganhou a aba Apostas nas regras da mesa, desligada por padrão. Com ela ligada, a mesa diz quanto vale cada tanto de pontos em Riichi Coin, a moeda do app (por exemplo RC 0,25 a cada 1.000) e, no fim, o card "Acerto de contas" mostra o saldo de cada um e quem paga quem, com o menor número de transferências. A conta usa a pontuação final com uma e oka, arredonda para cima como o fu e deixa a diferença com o 1º. O ⓘ explica a conta com os números da partida, e o botão de compartilhar manda o texto pronto para o WhatsApp.
+- **Apostas e acerto de contas**: a Nova partida ganhou a aba Apostas nas regras da mesa, desligada por padrão. Com ela ligada, a mesa diz quanto vale cada tanto de pontos em Riichi Coin, a moeda do app (por exemplo 0,25 RC a cada 1.000) e, no fim, o card "Acerto de contas" mostra o saldo de cada um e quem paga quem, com o menor número de transferências. A conta usa a pontuação final com uma e oka, arredonda para cima como o fu e deixa a diferença com o 1º. O ⓘ explica a conta com os números da partida, e o botão de compartilhar manda o texto pronto para o WhatsApp.
 - **Aposta no Registrar partida finalizada**: a folha, agora chamada Regras da partida, ganhou a aposta no topo, desligada por padrão. Ligada, o resumo das regras mostra a taxa, o Confirmar resultado mostra o valor de cada um na própria linha, junto com o ranking, e quem paga quem embaixo e a partida entra no Histórico com ele.
 - **Aviso de jogo responsável:** ao ligar a aposta, a folha avisa que é só para maiores de 18 anos, que os valores são em Riichi Coin e o app não recebe nem paga nada, para conferir as leis do seu país e que não recomendamos ligar para quem tem tendência a apostar.
 - **Quanto pode ganhar ou perder:** ao ligar a aposta, a folha mostra quanto paga o 4º que termina negativado, quanto paga quem toma um double yakuman e quanto recebe o 1º com 40.000 a mais, com as regras e a taxa da mesa.

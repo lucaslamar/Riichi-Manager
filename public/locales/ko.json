@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "첫 탁까지 {{count}}명 더 필요해요"
       },
-      "missing": {
-        "other": "탁을 채우려면 {{count}}명 더 필요해요"
-      },
-      "leftover": {
-        "other": "또는 {{count}}명 남아요"
-      },
       "clear": "명단 지우기",
       "clearTitle": "명단을 지울까요?",
       "clearHelp": "이름과 지난 추첨이 이 화면에서 사라져요. 이미 기록한 대국은 기록에 남아요.",
@@ -1957,6 +1951,20 @@
       "copied": "클립보드에 복사했어요",
       "shareFailed": "공유하지 못했어요.",
       "share": "공유",
+      "shareFormat": {
+        "title": "공유 방식",
+        "winds": "바람 포함",
+        "windsHelp": "탁마다 자리별 바람 포함",
+        "names": "이름만",
+        "namesHelp": "탁마다 이름만, 바람 없이",
+        "full": "전체",
+        "fullHelp": "탁별 상태와 결과 포함",
+        "tableImage": "표 이미지",
+        "tableImageHelp": "행과 열이 있는 PNG, 앱 색상",
+        "tableText": "표 텍스트",
+        "tableTextHelp": "선이 있는 고정폭 글자, 복사 가능",
+        "imageCta": "{{app}}(으)로 추첨한 탁입니다. 여러분의 클럽도 정리해 보세요."
+      },
       "meeting": "클럽 모임",
       "redraw": "다시 추첨",
       "redrawTitle": "다시 추첨할까요?",
@@ -1968,7 +1976,35 @@
       "abortMeeting": "모임 중단",
       "abortMeetingTitle": "모임을 중단할까요?",
       "abortMeetingHelp": "추첨이 취소되고 명단을 수정해 다시 추첨할 수 있습니다. 이미 기록된 대국은 기록에 남습니다.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "추첨 규칙",
+      "drawWinds": "바람도 추첨",
+      "drawWindsHelp": "끄면 바람은 탁에서 정하고 탁에는 이름만 나옵니다",
+      "sanmaLeftover": "3명 남으면 삼마 탁",
+      "sanmaLeftoverHelp": "7, 11, 15…명이면 3명이 삼마를 합니다. 1~2명 남으면 쉽니다",
+      "readySanma": "{{players}}명 · {{tables}}탁 + 삼마 1탁",
+      "sanmaTable": "{{table}} (삼마)",
+      "sanmaNoRegister": "삼마 결과 기록은 아직 없습니다",
+      "sitOutTitle": {
+        "other": "휴식"
+      },
+      "sitOutHelp": {
+        "other": "다음 라운드에 참여합니다"
+      },
+      "clockElapsed": {
+        "other": "라운드 {{count}}분 경과"
+      },
+      "stopwatch": "라운드 스톱워치",
+      "stopwatchHelp": "추첨된 탁 화면에 라운드가 얼마나 지났는지 보여 줍니다",
+      "sitOutMore": {
+        "other": "{{count}}명 더 보기"
+      },
+      "addLate": "도착한 사람 추가",
+      "formTable": "지금 탁 만들기",
+      "tableFormed": "{{number}}번 탁을 만들었습니다",
+      "addGuest": "{{name}} 게스트로 추가",
+      "sitOutLess": "접기",
+      "searchOrGuest": "검색 또는 게스트 추가"
     },
     "cards": {
       "honba": {

@@ -3,19 +3,28 @@ import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import {
+  adicionarNaEspera,
   comecarDiaDoZero,
+  formarMesaDaEspera,
+  historicoDoDia,
   marcarMesaRegistrada,
   mesasParaGuardar,
-  rodadasDoDia,
   sortearDoDia,
   type EncontroClube,
   type MesaDoSorteio,
   type SorteioClube,
 } from '../../logica/encontroClube'
-import { PREFIXO_CONVIDADO, type EntradaLista } from '../../logica/listaClube'
+import { chaveDaEntrada, PREFIXO_CONVIDADO, type EntradaLista } from '../../logica/listaClube'
 import { lerPlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
 import { lerPartidas } from './usePartidas'
 import { carregarClube, salvarClube, type EstadoClube } from '../../persistencia/repositorioClube'
+import type { Relogio } from '@/dominios/torneio/logica/tipos'
+
+/** Regras do sorteio vindas das configurações do clube. */
+export interface RegrasDoSorteio {
+  comVentos: boolean
+  sanma: boolean
+}
 
 /** Ids e nomes dos 4 assentos; quem não tem cadastro ganha um id de convidado. */
 export function assentosDaMesa(mesa: MesaDoSorteio) {
@@ -51,13 +60,28 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
     }
   }
 
+  /** Troca o sorteio atual e a cópia dele na lista de encontros, que conta no rodízio do dia. */
+  function trocarSorteio(sorteio: SorteioClube, lista = lerEstado().lista) {
+    const atual = lerEstado()
+    if (sorteio === atual.sorteio) return
+    const mesas = mesasParaGuardar(sorteio.mesas)
+    definir({
+      ...atual,
+      lista,
+      sorteio,
+      encontros: atual.encontros.map((item) =>
+        item.id === sorteio.encontro.id ? { ...item, ...sorteio.encontro, mesas } : item,
+      ),
+    })
+  }
+
   const acoesClube = {
     definirLista(lista: string) {
       const atual = lerEstado()
       if (atual.lista !== lista) definir({ ...atual, lista })
     },
-    /** Novo encontro com a lista dada; devolve false se a conta de mesas não fecha. */
-    sortear(jogadores: EntradaLista[]): boolean {
+    /** Novo encontro com a lista dada; devolve false se não fecha nenhuma mesa. */
+    sortear(jogadores: EntradaLista[], regras: RegrasDoSorteio, manterFora?: readonly string[]): boolean {
       const atual = lerEstado()
       const jogadas = lerJogadas()
       const anterior = atual.sorteio
@@ -67,11 +91,23 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
         anterior.mesas.every((mesa) => !mesa.partidaId) &&
         jogadas.every((jogada) => jogada.encontro?.id !== anterior.encontro.id)
       const agora = new Date()
-      const anteriores = rodadasDoDia(atual.encontros, jogadas, agora, jogadores)
+      const anteriores = historicoDoDia(atual.encontros, jogadas, agora, jogadores)
       const evitar = naoComecou && anterior ? mesasParaGuardar(anterior.mesas) : undefined
-      const resultado = sortearDoDia(jogadores, anteriores, { evitar })
+      const resultado = sortearDoDia(jogadores, anteriores, {
+        evitar,
+        comVentos: regras.comVentos,
+        sanma: regras.sanma,
+        manterFora: naoComecou ? manterFora : undefined,
+      })
       if (!resultado.ok) return false
-      const encontro = { id: gerarId(), criadoEm: agora.toISOString(), jogadores }
+      const ficaramDeFora = resultado.ficamDeFora.map(chaveDaEntrada)
+      const encontro: EncontroClube = {
+        id: gerarId(),
+        criadoEm: agora.toISOString(),
+        jogadores,
+        ...(ficaramDeFora.length > 0 ? { ficaramDeFora } : {}),
+        ...(regras.comVentos ? {} : { semVentos: true as const }),
+      }
       const sorteio: SorteioClube = { encontro, mesas: resultado.mesas }
       const encontros = atual.encontros.filter((item) => !(naoComecou && item.id === anterior?.encontro.id))
       definir({
@@ -81,10 +117,25 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
       })
       return true
     },
-    /** "Novo sorteio" de um encontro: mesma lista, próxima rodada. */
-    sortearDeNovo(encontroId: string): boolean {
+    /**
+     * "Novo sorteio" de um encontro: mesma lista, próxima rodada. Se nenhuma mesa
+     * começou, quem estava de fora continua de fora, a não ser que tenha chegado gente.
+     */
+    sortearDeNovo(encontroId: string, regras: RegrasDoSorteio): boolean {
       const encontro = lerEstado().encontros.find((item) => item.id === encontroId)
-      return encontro ? acoesClube.sortear(encontro.jogadores) : false
+      if (!encontro) return false
+      const manterFora = encontro.chegouGente ? undefined : (encontro.ficaramDeFora ?? [])
+      return acoesClube.sortear(encontro.jogadores, regras, manterFora)
+    },
+    /** Quem chegou depois do sorteio espera com quem ficou de fora. `lista`: a de presença, já com eles. */
+    adicionarNaEspera(chegaram: readonly EntradaLista[], lista: string) {
+      const { sorteio } = lerEstado()
+      if (sorteio) trocarSorteio(adicionarNaEspera(sorteio, chegaram), lista)
+    },
+    /** Mesa nova com os 4 primeiros da espera, sem mexer nas outras. */
+    formarMesaDaEspera() {
+      const { sorteio } = lerEstado()
+      if (sorteio) trocarSorteio(formarMesaDaEspera(sorteio))
     },
     /** O próximo sorteio não considera quem já jogou junto hoje. */
     comecarDoZero() {
@@ -130,6 +181,11 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
           ? atual.encontros.filter((item) => item.id !== sorteio.encontro.id)
           : atual.encontros,
       })
+    },
+    /** Cronômetro da rodada: inicia, pausa e volta a correr do mesmo ponto. */
+    salvarRelogio(relogio: Relogio) {
+      const atual = lerEstado()
+      if (atual.sorteio) definir({ ...atual, sorteio: { ...atual.sorteio, relogio } })
     },
     /** A mesa já teve a partida registrada: o card mostra isso em vez do botão. */
     marcarRegistrada(numero: number, partidaId: string) {

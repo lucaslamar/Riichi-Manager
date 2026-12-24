@@ -13,7 +13,7 @@ export { embaralhar, inteiroAleatorioSeguro, type InteiroAleatorio }
 export interface MesaSorteada<T> {
   /** A partir de 1, como aparece na tela. */
   numero: number
-  /** Sempre 4, na ordem Leste, Sul, Oeste, Norte. */
+  /** 4, na ordem Leste, Sul, Oeste, Norte. A mesa de Sanma do clube tem 3 (sem o Norte). */
   assentos: { vento: Vento; jogador: T }[]
 }
 

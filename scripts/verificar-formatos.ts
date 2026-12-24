@@ -298,7 +298,7 @@ for (const total of [8, 12, 16]) {
     vento: (vento) => vento,
     nome: (id) => id.toUpperCase(),
   })
-  assert.ok(texto.startsWith('Rodada 1\n\n*Mesa 1*\n東 leste: '), 'texto para WhatsApp')
+  assert.ok(texto.startsWith('Rodada 1\n\n*Mesa 1*\nleste (東): '), 'texto para WhatsApp')
 
   // Exportar a rodada: mesa com resultado vem na ordem de colocação, com os pontos.
   const relatorio = relatorioDaRodada(torneio, torneio.rodadas[0], partidas, {

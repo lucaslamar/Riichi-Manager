@@ -6,8 +6,13 @@
 import assert from 'node:assert/strict'
 import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import {
+  adicionarNaEspera,
   agruparAbertas,
   comecarDiaDoZero,
+  ehMesaSanma,
+  formarMesaDaEspera,
+  historicoDoDia,
+  RELOGIO_ZERADO,
   marcarMesaRegistrada,
   mesasParaGuardar,
   rodadasDoDia,
@@ -17,6 +22,10 @@ import {
   type SorteioClube,
 } from '../src/dominios/centerpiece/logica/encontroClube'
 import { contarPares, contarVentos, jogadoresDaChave } from '../src/compartilhado/sorteio/contagens'
+import { faixasDaTabela, tabelaEmTexto } from '../src/compartilhado/sorteio/tabelaMesas'
+import { linhaComVento, textoDosGrupos } from '../src/compartilhado/sorteio/textoMesas'
+import { planoDeMesas } from '../src/dominios/centerpiece/logica/ficaDeFora'
+import { iniciar, pausar, segundosCorridos } from '../src/dominios/torneio/logica/relogio'
 import {
   acrescentarNomes,
   chaveDaEntrada,
@@ -25,7 +34,9 @@ import {
   jogadorDaLinha,
   limparLista,
   sugestoesParaLinha,
+  gruposDaTabela,
   textoDasMesas,
+  type EntradaLista,
 } from '../src/dominios/centerpiece/logica/listaClube'
 import {
   criarPartida,
@@ -217,9 +228,65 @@ teste('compartilhar: texto simples com kanji, vento e nome', () => {
   )
   assert.equal(
     texto,
-    'Riichi Manager · Mesas do clube · 05/11/2026\n\nMesa 1\n東 Leste: Ana\n南 Sul: Bruno\n西 Oeste: Carla\n北 Norte: Diego',
+    'Riichi Manager · Mesas do clube · 05/11/2026\n\nMesa 1\nLeste (東): Ana\nSul (南): Bruno\nOeste (西): Carla\nNorte (北): Diego',
   )
   assert.equal(KANJI_VENTO.leste, '東')
+})
+
+teste('compartilhar só os nomes: como o com ventos, um nome por linha, e quem fica de fora no fim', () => {
+  const mesas = [
+    {
+      numero: 1,
+      assentos: ORDEM_VENTOS.map((vento, indice) => ({ vento, jogador: { nome: `Jogador ${'ABCD'[indice]}` } })),
+    },
+  ]
+  const rotulos = { titulo: 'Mesas do clube', mesa: (numero: number) => `Mesa ${numero}` }
+  const nomes = 'Mesas do clube\n\nMesa 1\nJogador A\nJogador B\nJogador C\nJogador D'
+  assert.equal(textoDasMesas(mesas, rotulos), nomes)
+  assert.equal(textoDasMesas(mesas, { ...rotulos, foraDaRodada: { rotulo: 'Ficam de fora', linhas: [] } }), nomes)
+  const foraDaRodada = { rotulo: 'Ficam de fora', linhas: ['Jogador E', 'Jogador F'] }
+  assert.equal(textoDasMesas(mesas, { ...rotulos, foraDaRodada }), `${nomes}\n\nFicam de fora\nJogador E\nJogador F`)
+  const comVentos = textoDasMesas(mesas, { ...rotulos, vento: (vento) => vento, foraDaRodada })
+  assert.ok(comVentos.endsWith('norte (北): Jogador D\n\nFicam de fora\nJogador E\nJogador F'))
+})
+
+teste('tabela em texto: linhas alinhadas, vento, quem fica de fora e nome comprido cortado', () => {
+  const mesas = [
+    {
+      numero: 1,
+      assentos: ORDEM_VENTOS.map((vento, indice) => ({ vento, jogador: { nome: ['Ana', 'Zé', 'Jogador C', 'D'][indice] } })),
+    },
+  ]
+  const mesa = (numero: number) => `Mesa ${numero}`
+  const foraDaRodada = { rotulo: 'Fica de fora', linhas: ['Eva'] }
+  assert.equal(
+    tabelaEmTexto('T', gruposDaTabela(mesas, { mesa, foraDaRodada })),
+    [
+      'T', '', '```',
+      '+--------------+', '| Mesa 1       |', '+--------------+',
+      '| Ana          |', '| Zé           |', '| Jogador C    |', '| D            |',
+      '+--------------+', '| Fica de fora |', '+--------------+', '| Eva          |', '+--------------+',
+      '```',
+    ].join('\n'),
+  )
+  const comVentos = tabelaEmTexto('T', gruposDaTabela(mesas, { mesa, vento: (vento) => vento, foraDaRodada: { rotulo: '', linhas: [] } }))
+  assert.ok(comVentos.includes('| leste | Ana       |') && comVentos.includes('| sul   | Zé        |'), comVentos)
+
+  const comprida = tabelaEmTexto('T', [{ rotulo: 'Mesa 1', pessoas: [{ nome: 'Nome muito comprido de alguém ```' }, { nome: '赤木しげる' }] }])
+  const linhas = comprida.split('```')[1].trim().split('\n')
+  assert.ok(linhas.every((linha) => [...linha].length <= 28) && comprida.includes('…'))
+  assert.equal(comprida.split('```').length, 3, 'a crase do nome não fecha o bloco')
+  assert.equal([...linhas[4]].length, 28 - 5, 'kanji conta duas casas')
+})
+
+teste('tabela em imagem: até 3 colunas por faixa, 4 viram 2 e 2', () => {
+  const tamanhos = (total: number) => faixasDaTabela(Array.from({ length: total }, (_, indice) => indice)).map((faixa) => faixa.length)
+  assert.deepEqual([1, 2, 3, 4, 5, 7].map(tamanhos), [[1], [2], [3], [2, 2], [3, 2], [3, 3, 1]])
+})
+
+teste('texto das mesas: cadeira vazia não entra e o vento que já é kanji não repete', () => {
+  assert.equal(textoDosGrupos('T', [{ rotulo: 'Mesa 1', linhas: ['Ána', '', 'Silva, João'] }]), 'T\n\nMesa 1\nÁna\nSilva, João')
+  assert.equal(linhaComVento('東', '東', 'Ana'), '東: Ana')
 })
 
 teste('convidado: reconhecido pelo prefixo do id', () => {
@@ -421,6 +488,172 @@ teste('clube: convidado com o mesmo nome é a mesma pessoa', () => {
     assert.ok(sentados.includes(chaveDaEntrada(entrada)), entrada.nome)
     assert.ok(!sentados.includes(''))
   }
+})
+
+// ─── Quem fica de fora e mesa de Sanma ─────────────────────────────────────
+/** Aleatório com semente, para o mesmo sorteio sair sempre igual. */
+function semeado(semente: number) {
+  let estado = semente
+  return (limite: number) => {
+    estado = (estado * 1103515245 + 12345) % 2147483648
+    return estado % limite
+  }
+}
+const pessoas = (quantidade: number) =>
+  Array.from({ length: quantidade }, (_, indice) => ({ nome: `Jogador ${indice + 1}`, jogadorId: `j${indice + 1}` }))
+
+teste('plano de mesas: quem fica de fora e Sanma só quando sobram 3', () => {
+  assert.deepEqual(planoDeMesas(12, false), { mesas: 3, sanma: false, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(13, false), { mesas: 3, sanma: false, ficamDeFora: 1, podeSortear: true })
+  assert.deepEqual(planoDeMesas(15, false), { mesas: 3, sanma: false, ficamDeFora: 3, podeSortear: true })
+  assert.deepEqual(planoDeMesas(15, true), { mesas: 3, sanma: true, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(14, true), { mesas: 3, sanma: false, ficamDeFora: 2, podeSortear: true })
+  assert.deepEqual(planoDeMesas(3, true), { mesas: 0, sanma: true, ficamDeFora: 0, podeSortear: true })
+  assert.deepEqual(planoDeMesas(3, false), { mesas: 0, sanma: false, ficamDeFora: 3, podeSortear: false })
+})
+
+/** Rodadas de um dia, guardadas como o hook guarda, com quem ficou de fora. */
+function diaDeClube(lista: EntradaLista[], rodadas: number, opcoes: { sanma?: boolean; semente?: number } = {}) {
+  const encontros: EncontroClube[] = []
+  const jogadas: { encontro: { id: string } }[] = []
+  const resultados = []
+  for (let rodada = 0; rodada < rodadas; rodada++) {
+    const anteriores = historicoDoDia(encontros, jogadas, DIA, lista)
+    const resultado = sortearDoDia(lista, anteriores, {
+      sanma: opcoes.sanma,
+      aleatorio: opcoes.semente === undefined ? undefined : semeado(opcoes.semente + rodada),
+    })
+    assert.ok(resultado.ok)
+    const id = `d${rodada}`
+    encontros.push({
+      id,
+      criadoEm: DIA.toISOString(),
+      jogadores: lista,
+      mesas: mesasParaGuardar(resultado.mesas),
+      ficaramDeFora: resultado.ficamDeFora.map(chaveDaEntrada),
+    })
+    jogadas.push({ encontro: { id } })
+    resultados.push(resultado)
+  }
+  return resultados
+}
+
+teste('fica de fora: 13, 14, 15 e 17 pessoas, ninguém repetido nem perdido', () => {
+  for (const [total, fora] of [[13, 1], [14, 2], [15, 3], [17, 1], [12, 0]] as const) {
+    const lista = pessoas(total)
+    const [resultado] = diaDeClube(lista, 1)
+    assert.ok(resultado.ok)
+    assert.equal(resultado.ficamDeFora.length, fora, `${total}`)
+    assert.equal(resultado.mesas.length, Math.floor(total / 4))
+    assert.ok(resultado.mesas.every((mesa) => mesa.assentos.length === 4))
+    const todos = [...resultado.mesas.flatMap((mesa) => mesa.assentos.map(({ jogador }) => jogador.nome)), ...resultado.ficamDeFora.map((entrada) => entrada.nome)]
+    assert.equal(new Set(todos).size, total)
+  }
+})
+
+teste('fica de fora: quem ficou de fora joga a próxima e o rodízio passa por todos', () => {
+  for (let vez = 0; vez < 20; vez++) {
+    const lista = pessoas(13)
+    const resultados = diaDeClube(lista, 13)
+    const fora = resultados.map((resultado) => (resultado.ok ? resultado.ficamDeFora[0].nome : ''))
+    for (let rodada = 1; rodada < fora.length; rodada++) assert.notEqual(fora[rodada], fora[rodada - 1], 'joga a próxima')
+    assert.equal(new Set(fora).size, 13, 'ninguém fica de fora duas vezes antes de todos ficarem uma')
+  }
+  const tres = diaDeClube(pessoas(13), 3).map((resultado) => (resultado.ok ? resultado.ficamDeFora[0].nome : ''))
+  assert.equal(new Set(tres).size, 3)
+})
+
+teste('chegou depois do sorteio: espera com quem ficou de fora, e 4 esperando formam mesa', () => {
+  const lista = pessoas(6)
+  const resultado = sortearDoDia(lista, [])
+  assert.ok(resultado.ok)
+  const sorteio: SorteioClube = {
+    encontro: { id: 'x', criadoEm: DIA.toISOString(), jogadores: lista, ficaramDeFora: resultado.ficamDeFora.map(chaveDaEntrada) },
+    mesas: resultado.mesas,
+  }
+  assert.equal(formarMesaDaEspera(sorteio), sorteio, 'com 2 esperando não forma')
+  assert.equal(adicionarNaEspera(sorteio, [lista[0]]), sorteio, 'quem já está não entra de novo')
+  const novos = ['X', 'Y', 'Z', 'X'].map((letra) => ({ nome: `Convidado ${letra}` }))
+  const cheio = adicionarNaEspera(sorteio, novos)
+  assert.equal(cheio.encontro.jogadores.length, 9)
+  assert.equal(cheio.encontro.ficaramDeFora?.length, 5)
+  assert.equal(cheio.encontro.chegouGente, true)
+  assert.equal(sorteio.encontro.jogadores.length, 6, 'o original não muda')
+
+  const formado = formarMesaDaEspera(cheio)
+  assert.deepEqual(formado.mesas.slice(0, 1), sorteio.mesas, 'a mesa que já existia não muda')
+  assert.equal(formado.mesas[1].numero, 2)
+  assert.deepEqual(formado.mesas[1].assentos.map(({ vento }) => vento), [...ORDEM_VENTOS])
+  assert.deepEqual(
+    formado.mesas[1].assentos.map(({ jogador }) => chaveDaEntrada(jogador)).sort(),
+    cheio.encontro.ficaramDeFora?.slice(0, 4).sort(),
+    'os 4 que esperam há mais tempo',
+  )
+  assert.deepEqual(formado.encontro.ficaramDeFora, cheio.encontro.ficaramDeFora?.slice(4))
+})
+
+teste('fica de fora: com a mesma semente, o mesmo sorteio', () => {
+  const um = diaDeClube(pessoas(14), 2, { semente: 7 })
+  const outro = diaDeClube(pessoas(14), 2, { semente: 7 })
+  assert.deepEqual(um, outro)
+})
+
+teste('fica de fora: sortear de novo mantém os mesmos de fora', () => {
+  const lista = pessoas(14)
+  const primeiro = sortearDoDia(lista, [])
+  assert.ok(primeiro.ok)
+  const chaves = primeiro.ficamDeFora.map(chaveDaEntrada)
+  for (let vez = 0; vez < 10; vez++) {
+    const deNovo = sortearDoDia(lista, [], { manterFora: chaves })
+    assert.ok(deNovo.ok)
+    assert.deepEqual(deNovo.ficamDeFora.map(chaveDaEntrada).sort(), [...chaves].sort())
+  }
+})
+
+teste('Sanma: 7, 11 e 15 com a opção ligada fazem uma mesa de 3 e ninguém fica de fora', () => {
+  for (const total of [3, 7, 11, 15]) {
+    const [resultado] = diaDeClube(pessoas(total), 1, { sanma: true })
+    assert.ok(resultado.ok)
+    assert.equal(resultado.ficamDeFora.length, 0)
+    const sanma = resultado.mesas.filter(ehMesaSanma)
+    assert.equal(sanma.length, 1, `${total}`)
+    assert.equal(resultado.mesas[resultado.mesas.length - 1], sanma[0], 'a mesa de Sanma é a última')
+    assert.deepEqual(sanma[0].assentos.map((assento) => assento.vento), ['leste', 'sul', 'oeste'])
+  }
+  for (const total of [13, 14]) {
+    const [resultado] = diaDeClube(pessoas(total), 1, { sanma: true })
+    assert.ok(resultado.ok)
+    assert.equal(resultado.mesas.filter(ehMesaSanma).length, 0, 'sobra 1 ou 2: fica de fora')
+    assert.equal(resultado.ficamDeFora.length, total % 4)
+  }
+  const [desligado] = diaDeClube(pessoas(11), 1)
+  assert.ok(desligado.ok)
+  assert.equal(desligado.ficamDeFora.length, 3, 'opção desligada: os 3 ficam de fora')
+})
+
+teste('Sanma: no mesmo dia, quem já jogou Sanma joga menos', () => {
+  const resultados = diaDeClube(pessoas(11), 3, { sanma: true })
+  const naSanma = resultados.flatMap((resultado) =>
+    resultado.ok ? resultado.mesas.filter(ehMesaSanma).flatMap((mesa) => mesa.assentos.map(({ jogador }) => jogador.nome)) : [],
+  )
+  assert.equal(new Set(naSanma).size, 9, '3 rodadas, 9 pessoas diferentes')
+})
+
+teste('Sanma: guardada com o Norte vazio e o histórico continua lendo', () => {
+  const [resultado] = diaDeClube(pessoas(7), 1, { sanma: true })
+  assert.ok(resultado.ok)
+  const guardadas = mesasParaGuardar(resultado.mesas)
+  assert.ok(guardadas.every((mesa) => mesa.assentos.length === 4))
+  assert.equal(guardadas[1].assentos[3], '')
+})
+
+teste('cronômetro da rodada: conta para cima e pausa sem perder o tempo', () => {
+  assert.equal(segundosCorridos(RELOGIO_ZERADO, 1_000_000), 0, 'parado em zero')
+  const correndo = iniciar(RELOGIO_ZERADO, 1_000_000)
+  assert.equal(segundosCorridos(correndo, 1_000_000 + 90_000), 90)
+  const pausado = pausar(correndo, 1_000_000 + 600_000)
+  assert.equal(segundosCorridos(pausado, 9_999_999_999), 600, 'pausado não anda')
+  assert.equal(segundosCorridos(iniciar(pausado, 2_000_000), 2_000_000 + 60_000), 660, 'volta do mesmo ponto')
 })
 
 console.log(`Clube: ${testes} testes passaram.`)

@@ -13,6 +13,7 @@ import {
   fracaoRestante,
   iniciar,
   pausar,
+  segundosCorridos,
   segundosRestantes,
 } from '../../logica/relogio'
 import type { Relogio } from '../../logica/tipos'
@@ -33,6 +34,7 @@ export default function RelogioLcd({
   agora,
   somenteLeitura,
   aoSalvar,
+  crescente = false,
 }: {
   rodada: number
   relogio: Relogio
@@ -40,16 +42,18 @@ export default function RelogioLcd({
   agora: number
   somenteLeitura: boolean
   aoSalvar: (relogio: Relogio) => void
+  /** Cronômetro (Clube): conta para cima, sem tempo-limite, sem alarme e sem o +5. */
+  crescente?: boolean
 }) {
   const { t } = useI18n()
   const noPc = useMediaQuery('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const segundos = segundosRestantes(relogio, agora)
+  const segundos = crescente ? Math.floor(segundosCorridos(relogio, agora)) : segundosRestantes(relogio, agora)
   const rodando = estaRodando(relogio)
-  const esgotado = acabou(relogio, agora)
-  const alerta = !esgotado && segundos <= ALERTA_SEGUNDOS
+  const esgotado = !crescente && acabou(relogio, agora)
+  const alerta = !crescente && !esgotado && segundos <= ALERTA_SEGUNDOS
   const tempo = formatarRelogio(segundos)
   const estado = esgotado ? ' lcd--esgotado' : alerta ? ' lcd--alerta' : ''
-  const estilo = { '--fracao': fracaoRestante(relogio, agora) } as CSSProperties
+  const estilo = { '--fracao': crescente ? 1 : fracaoRestante(relogio, agora) } as CSSProperties
 
   const [acrescimo, setAcrescimo] = useState(false)
   const [telaCheia, setTelaCheia] = useState(false)
@@ -108,7 +112,9 @@ export default function RelogioLcd({
   }, [telaCheia])
 
   // Leitor de tela: avisa a cada minuto e, nos últimos 10 s, a cada segundo.
-  const anuncio = esgotado
+  const anuncio = crescente
+    ? t('match.club.clockElapsed', { count: Math.floor(segundos / 60) })
+    : esgotado
     ? t('tournament.tables.timeUp')
     : segundos <= 10
       ? t('tournament.clock.secondsLeft', { count: segundos })
@@ -150,17 +156,19 @@ export default function RelogioLcd({
             </span>
           )}
         </div>
-        <button
-          type="button"
-          className="lcd-mais"
-          disabled={somenteLeitura}
-          aria-label={t('tournament.tables.addTimeAll')}
-          title={t('tournament.tables.addTimeAll')}
-          onClick={maisCinco}
-        >
-          +5
-          <small>min</small>
-        </button>
+        {!crescente && (
+          <button
+            type="button"
+            className="lcd-mais"
+            disabled={somenteLeitura}
+            aria-label={t('tournament.tables.addTimeAll')}
+            title={t('tournament.tables.addTimeAll')}
+            onClick={maisCinco}
+          >
+            +5
+            <small>min</small>
+          </button>
+        )}
         <span className="sr-only" aria-live="polite">
           {anuncio}
         </span>
@@ -188,15 +196,17 @@ export default function RelogioLcd({
           >
             <i className={iconeAlternar} aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            className="lcd-mini-botao"
-            disabled={somenteLeitura}
-            aria-label={t('tournament.tables.addTimeAll')}
-            onClick={maisCinco}
-          >
-            +5
-          </button>
+          {!crescente && (
+            <button
+              type="button"
+              className="lcd-mini-botao"
+              disabled={somenteLeitura}
+              aria-label={t('tournament.tables.addTimeAll')}
+              onClick={maisCinco}
+            >
+              +5
+            </button>
+          )}
         </div>
       )}
 
@@ -232,14 +242,16 @@ export default function RelogioLcd({
             <button type="button" disabled={somenteLeitura || esgotado} aria-label={rotuloAlternar} onClick={alternar}>
               <i className={iconeAlternar} aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              disabled={somenteLeitura}
-              aria-label={t('tournament.tables.addTimeAll')}
-              onClick={maisCinco}
-            >
-              +5 <small>min</small>
-            </button>
+            {!crescente && (
+              <button
+                type="button"
+                disabled={somenteLeitura}
+                aria-label={t('tournament.tables.addTimeAll')}
+                onClick={maisCinco}
+              >
+                +5 <small>min</small>
+              </button>
+            )}
           </div>
           {acrescimo && (
             <span className="lcd-acrescimo" aria-hidden="true">

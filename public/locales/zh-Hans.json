@@ -1937,12 +1937,6 @@
       "minimum": {
         "other": "第一桌还差 {{count}} 人"
       },
-      "missing": {
-        "other": "凑满一桌还差 {{count}} 人"
-      },
-      "leftover": {
-        "other": "或多出 {{count}} 人"
-      },
       "clear": "清空名单",
       "clearTitle": "清空名单？",
       "clearHelp": "名字和上次抽签会从这个页面移除。已记录的对局仍在历史中。",
@@ -1957,6 +1951,20 @@
       "copied": "已复制到剪贴板",
       "shareFailed": "无法分享。",
       "share": "分享",
+      "shareFormat": {
+        "title": "分享方式",
+        "winds": "带风位",
+        "windsHelp": "每桌附上各座位的风位",
+        "names": "只有名字",
+        "namesHelp": "每桌只列名字，不带风位",
+        "full": "完整",
+        "fullHelp": "各桌的状态和结果",
+        "tableImage": "表格图片",
+        "tableImageHelp": "带行列的 PNG，使用应用配色",
+        "tableText": "表格文字",
+        "tableTextHelp": "带线条的等宽文字，可以复制",
+        "imageCta": "牌桌由 {{app}} 抽签。也来组织你的俱乐部吧。"
+      },
       "meeting": "俱乐部聚会",
       "redraw": "重新抽签",
       "redrawTitle": "重新抽签？",
@@ -1968,7 +1976,35 @@
       "abortMeeting": "中止聚会",
       "abortMeetingTitle": "中止这次聚会？",
       "abortMeetingHelp": "抽签将被撤销，名单可以重新编辑并再次抽签。已记录的对局仍保留在历史中。",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "抽签规则",
+      "drawWinds": "抽签决定风位",
+      "drawWindsHelp": "关闭后由各桌自己定风位，牌桌只显示名字",
+      "sanmaLeftover": "剩 3 人时开三麻桌",
+      "sanmaLeftoverHelp": "7、11、15…人时，3 人打三麻。剩 1 或 2 人时轮空",
+      "readySanma": "{{players}} 人 · {{tables}} 桌 + 1 桌三麻",
+      "sanmaTable": "{{table}}（三麻）",
+      "sanmaNoRegister": "三麻的成绩还不能登记",
+      "sitOutTitle": {
+        "other": "轮空"
+      },
+      "sitOutHelp": {
+        "other": "下一轮上场"
+      },
+      "clockElapsed": {
+        "other": "本轮已进行 {{count}} 分钟"
+      },
+      "stopwatch": "本轮计时",
+      "stopwatchHelp": "在抽好的牌桌页面显示本轮已经进行了多久",
+      "sitOutMore": {
+        "other": "再显示 {{count}} 人"
+      },
+      "addLate": "添加刚到的人",
+      "formTable": "现在组一桌",
+      "tableFormed": "第 {{number}} 桌已组成",
+      "addGuest": "将 {{name}} 添加为访客",
+      "sitOutLess": "收起",
+      "searchOrGuest": "搜索或添加访客"
     },
     "cards": {
       "honba": {

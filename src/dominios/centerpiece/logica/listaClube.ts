@@ -6,6 +6,8 @@
  * apelido ou nome exibido, sem acento e sem diferença de maiúsculas). As outras
  * entram como convidados: jogam, mas não vão para o cadastro nem para o ranking.
  */
+import type { GrupoDaTabela } from '@/compartilhado/sorteio/tabelaMesas'
+import { linhaComVento, textoDosGrupos, type GrupoEmTexto } from '@/compartilhado/sorteio/textoMesas'
 import { nomeExibido, normalizarTexto, type Jogador } from '@/dominios/jogadores/logica/jogadores'
 import { KANJI_VENTO, type Vento } from './partida'
 import type { MesaSorteada } from './sorteioClube'
@@ -121,18 +123,44 @@ export function acrescentarNomes(
   return { texto: juntos.texto, repetidos: juntos.repetidos }
 }
 
-/** Texto simples para compartilhar o resultado do sorteio. */
+/** As mesas e, no fim, quem fica de fora, para a tabela em texto ou em imagem. */
+export function gruposDaTabela(
+  mesas: readonly MesaSorteada<EntradaLista>[],
+  rotulos: {
+    mesa: (numero: number) => string
+    /** Sem ele, só os nomes. */
+    vento?: (vento: Vento) => string
+    foraDaRodada: GrupoEmTexto
+  },
+): GrupoDaTabela[] {
+  const grupos = mesas.map((mesa) => ({
+    rotulo: rotulos.mesa(mesa.numero),
+    pessoas: mesa.assentos.map(({ vento, jogador }) => ({
+      nome: jogador.nome,
+      ...(rotulos.vento ? { vento: rotulos.vento(vento), kanji: KANJI_VENTO[vento] } : {}),
+    })),
+  }))
+  const { rotulo, linhas } = rotulos.foraDaRodada
+  return linhas.length ? [...grupos, { rotulo, pessoas: linhas.map((nome) => ({ nome })) }] : grupos
+}
+
+/** Texto para compartilhar o sorteio: um bloco por mesa e, no fim, quem fica de fora. */
 export function textoDasMesas(
   mesas: readonly MesaSorteada<EntradaLista>[],
-  rotulos: { titulo: string; mesa: (numero: number) => string; vento: (vento: Vento) => string },
+  rotulos: {
+    titulo: string
+    mesa: (numero: number) => string
+    /** Sem ele, só os nomes. */
+    vento?: (vento: Vento) => string
+    foraDaRodada?: GrupoEmTexto
+  },
 ) {
-  const blocos = mesas.map((mesa) =>
-    [
-      rotulos.mesa(mesa.numero),
-      ...mesa.assentos.map(
-        ({ vento, jogador }) => `${KANJI_VENTO[vento]} ${rotulos.vento(vento)}: ${jogador.nome}`,
-      ),
-    ].join('\n'),
-  )
-  return [rotulos.titulo, ...blocos].join('\n\n')
+  const { titulo, mesa: rotuloDaMesa, vento: nomeDoVento, foraDaRodada } = rotulos
+  const grupos = mesas.map((mesa) => ({
+    rotulo: rotuloDaMesa(mesa.numero),
+    linhas: mesa.assentos.map(({ vento, jogador }) =>
+      nomeDoVento ? linhaComVento(nomeDoVento(vento), KANJI_VENTO[vento], jogador.nome) : jogador.nome,
+    ),
+  }))
+  return textoDosGrupos(titulo, foraDaRodada?.linhas.length ? [...grupos, foraDaRodada] : grupos)
 }

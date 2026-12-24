@@ -37,9 +37,9 @@ teste('exemplo do pedido: RC 0,25 a cada 1.000 pontos', () => {
   assert.deepEqual(linhas.map((linha) => linha.centavos), [1000, 225, -300, -925])
   assert.equal(soma(linhas.map((linha) => linha.centavos)), 0)
   assert.ok(transferencias.length <= 3)
-  assert.equal(formatarDinheiro(225, 'pt-BR'), 'RC 2,25')
-  assert.equal(formatarDinheiro(-1234567, 'pt-BR'), '-RC 12.345,67')
-  assert.equal(formatarDinheiro(50, 'en'), 'RC 0.50')
+  assert.equal(formatarDinheiro(225, 'pt-BR'), '2,25\u00a0RC')
+  assert.equal(formatarDinheiro(-1234567, 'pt-BR'), '-12.345,67\u00a0RC')
+  assert.equal(formatarDinheiro(50, 'en'), '0.50\u00a0RC')
 })
 
 teste('múltiplo exato não arredonda e negativo sobe rumo a +∞', () => {

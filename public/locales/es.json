@@ -1960,14 +1960,6 @@
         "one": "Falta {{count}} jugador para la primera mesa",
         "other": "Faltan {{count}} jugadores para la primera mesa"
       },
-      "missing": {
-        "one": "Falta {{count}} jugador para cerrar la mesa",
-        "other": "Faltan {{count}} jugadores para cerrar la mesa"
-      },
-      "leftover": {
-        "one": "o sobra {{count}}",
-        "other": "o sobran {{count}}"
-      },
       "clear": "Vaciar lista",
       "clearTitle": "¿Vaciar la lista?",
       "clearHelp": "Los nombres y el último sorteo salen de esta pantalla. Las partidas ya registradas siguen en el historial.",
@@ -1983,6 +1975,20 @@
       "copied": "Copiado al portapapeles",
       "shareFailed": "No se pudo compartir.",
       "share": "Compartir",
+      "shareFormat": {
+        "title": "Cómo compartir",
+        "winds": "Con vientos",
+        "windsHelp": "Cada mesa con el viento de cada asiento",
+        "names": "Solo los nombres",
+        "namesHelp": "Cada mesa con los nombres, sin vientos",
+        "full": "Completo",
+        "fullHelp": "Las mesas con el estado y los resultados",
+        "tableImage": "Tabla en imagen",
+        "tableImageHelp": "Un PNG con filas y columnas, con los colores de la app",
+        "tableText": "Tabla en texto",
+        "tableTextHelp": "Con líneas, en letra de máquina, se puede copiar",
+        "imageCta": "Mesas sorteadas en {{app}}. Organiza tu club también."
+      },
       "meeting": "Encuentro del club",
       "redraw": "Sortear de nuevo",
       "redrawTitle": "¿Sortear de nuevo?",
@@ -1994,7 +2000,39 @@
       "abortMeeting": "Abortar encuentro",
       "abortMeetingTitle": "¿Abortar el encuentro?",
       "abortMeetingHelp": "El sorteo se deshace y la lista vuelve para que la edites y sortees de nuevo. Las partidas ya registradas siguen en el historial.",
-      "meetingDone": "done"
+      "meetingDone": "done",
+      "drawRules": "Reglas del sorteo",
+      "drawWinds": "Sortear los vientos",
+      "drawWindsHelp": "Apagado, cada mesa decide los vientos y las mesas salen solo con los nombres",
+      "sanmaLeftover": "Mesa de Sanma cuando sobran 3",
+      "sanmaLeftoverHelp": "Con 7, 11, 15… personas, 3 juegan Sanma. Si sobran 1 o 2, se quedan fuera",
+      "readySanma": "{{players}} jugadores · {{tables}} mesas + 1 de Sanma",
+      "sanmaTable": "{{table}} (Sanma)",
+      "sanmaNoRegister": "El registro de Sanma todavía no existe",
+      "sitOutTitle": {
+        "one": "Se queda fuera",
+        "other": "Se quedan fuera"
+      },
+      "sitOutHelp": {
+        "one": "Juega en la próxima ronda",
+        "other": "Juegan en la próxima ronda"
+      },
+      "clockElapsed": {
+        "one": "{{count}} minuto de ronda",
+        "other": "{{count}} minutos de ronda"
+      },
+      "stopwatch": "Cronómetro de la ronda",
+      "stopwatchHelp": "Muestra en las mesas sorteadas cuánto lleva la ronda",
+      "sitOutMore": {
+        "one": "Ver {{count}} más",
+        "other": "Ver {{count}} más"
+      },
+      "addLate": "Añadir a quien llegó",
+      "formTable": "Formar mesa ahora",
+      "tableFormed": "Mesa {{number}} formada",
+      "addGuest": "Añadir a {{name}} como invitado",
+      "sitOutLess": "Ver menos",
+      "searchOrGuest": "Buscar o añadir invitado"
     },
     "cards": {
       "honba": {

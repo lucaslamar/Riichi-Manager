@@ -13,12 +13,14 @@ import {
   linhasDoTexto,
   sugestoesParaLinha,
 } from '../../logica/listaClube'
-import { contagemDeMesas } from '../../logica/sorteioClube'
+import { planoDeMesas } from '../../logica/ficaDeFora'
 import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfiguracoes'
 import '@/dominios/torneio/interface/torneio.css'
 import FolhaListasSalvas from '@/dominios/torneio/interface/componentes/FolhaListasSalvas'
 import { useTorneios } from '@/dominios/torneio/interface/hooks/useTorneios'
 import FolhaCadastrados from '../componentes/FolhaCadastrados'
+import FolhaRegrasSorteio from '../componentes/FolhaRegrasSorteio'
+import { useRegrasDoSorteio } from '../hooks/useConfigClube'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
 import { useClube } from '../hooks/useClube'
@@ -61,6 +63,8 @@ export default function PaginaListaClube({
   const [inserirApos, setInserirApos] = useState<number | null>(null)
   const [limpando, setLimpando] = useState(false)
   const [listasSalvas, setListasSalvas] = useState(false)
+  const [regrasAbertas, setRegrasAbertas] = useState(false)
+  const regras = useRegrasDoSorteio()
   const { listas, guardarLista, excluirLista } = useTorneios()
 
   const linhas = useMemo(() => linhasDoTexto(lista), [lista])
@@ -69,7 +73,8 @@ export default function PaginaListaClube({
     () => new Set(entradas.flatMap((entrada) => (entrada.jogadorId ? [entrada.jogadorId] : []))),
     [entradas],
   )
-  const contagem = contagemDeMesas(entradas.length)
+  const plano = planoDeMesas(entradas.length, regras.sanma)
+  const totalDeMesas = plano.mesas + (plano.sanma ? 1 : 0)
   const vinculos = useMemo(
     () => linhas.map((linha) => jogadorDaLinha(jogadores, linha)),
     [linhas, jogadores],
@@ -132,7 +137,7 @@ export default function PaginaListaClube({
   const iniciarSorteio = () => {
     const limpa = limparLista(lista, jogadores)
     if (limpa.texto !== lista) definirLista(limpa.texto)
-    if (sortear(entradasDaLista(limpa.texto, jogadores))) aoSortear()
+    if (sortear(entradasDaLista(limpa.texto, jogadores), regras)) aoSortear()
   }
 
   /** Nomes escolhidos (cadastrados ou do último encontro) entram no fim da lista. */
@@ -275,24 +280,37 @@ export default function PaginaListaClube({
                   {t('match.club.players', { count: entradas.length })}
                 </span>
               </span>
+              {plano.podeSortear && plano.ficamDeFora > 0 && (
+                <>
+                  <span className="clb-barra" aria-hidden="true" />
+                  <span title={t('match.club.sitOutTitle', { count: plano.ficamDeFora })}>
+                    <span className="clb-icone-espera" aria-hidden="true">
+                      <i className="fas fa-user" />
+                      <i className="fas fa-hourglass-half" />
+                    </span>
+                    <strong aria-hidden="true">{numero(plano.ficamDeFora)}</strong>
+                    <span className="sr-only">
+                      {t('match.club.sitOutTitle', { count: plano.ficamDeFora })}: {numero(plano.ficamDeFora)}
+                    </span>
+                  </span>
+                </>
+              )}
               <span className="clb-barra" aria-hidden="true" />
               <span>
                 <IconeMenu icone="centerpiece" />
-                <strong aria-hidden="true">{numero(contagem.mesas)}</strong>
-                <span className="sr-only">{t('match.club.tables', { count: contagem.mesas })}</span>
+                <strong aria-hidden="true">{numero(totalDeMesas)}</strong>
+                <span className="sr-only">{t('match.club.tables', { count: totalDeMesas })}</span>
               </span>
             </span>
-            {contagem.podeSortear ? (
+            {/* Os ícones já dizem jogadores, mesas e quem fica de fora. Texto só para o Sanma e o que falta. */}
+            {plano.sanma && (
               <span className="trn-status trn-status--ok">
-                {t('tournament.list.ready', { players: entradas.length, tables: contagem.mesas })}{' '}
+                {t('match.club.readySanma', { players: entradas.length, tables: plano.mesas })}{' '}
                 <i className="fas fa-check" aria-hidden="true" />
               </span>
-            ) : (
-              <span className="clb-falta">
-                {entradas.length < 4
-                  ? t('match.club.minimum', { count: 4 - entradas.length })
-                  : `${t('match.club.missing', { count: contagem.faltam })}, ${t('match.club.leftover', { count: contagem.sobram })}`}
-              </span>
+            )}
+            {!plano.podeSortear && (
+              <span className="clb-falta">{t('match.club.minimum', { count: 4 - entradas.length })}</span>
             )}
           </p>
           <span className="trn-rodape-icones">
@@ -305,6 +323,17 @@ export default function PaginaListaClube({
               onClick={() => setLimpando(true)}
             >
               <i className="fas fa-trash" aria-hidden="true" />
+            </button>
+            {/* Regras do sorteio junto das ações da lista, como as configurações do torneio. */}
+            <button
+              type="button"
+              className="trn-adicionar-cadastro"
+              aria-label={t('match.club.drawRules')}
+              title={t('match.club.drawRules')}
+              aria-haspopup="dialog"
+              onClick={() => setRegrasAbertas(true)}
+            >
+              <i className="fas fa-sliders" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -321,7 +350,7 @@ export default function PaginaListaClube({
               className="trn-adicionar-cadastro clb-enviar"
               aria-label={t('match.club.draw')}
               title={t('match.club.draw')}
-              disabled={!contagem.podeSortear}
+              disabled={!plano.podeSortear}
               onClick={iniciarSorteio}
             >
               {/* Seta deitada, como a de enviar do WhatsApp (o avião do Font Awesome é inclinado). */}
@@ -334,7 +363,7 @@ export default function PaginaListaClube({
         <button
           type="button"
           className="btn-primario ptd-btn-largo clb-sortear"
-          disabled={!contagem.podeSortear}
+          disabled={!plano.podeSortear}
           onClick={iniciarSorteio}
         >
           <i className="fas fa-shuffle" aria-hidden="true" /> {t('match.club.draw')}
@@ -346,6 +375,8 @@ export default function PaginaListaClube({
           {aviso}
         </p>
       )}
+
+      {regrasAbertas && <FolhaRegrasSorteio aoFechar={() => setRegrasAbertas(false)} />}
 
       {inserirApos !== null && (
         <FolhaCadastrados

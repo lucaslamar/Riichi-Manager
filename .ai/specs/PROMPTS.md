@@ -235,6 +235,135 @@ Check iPhone SE portrait, Android landscape, iPad Mini (locked reference), deskt
 Commit: "style: mao do descarte em uma linha e placar compacto no treino". Minor version.
 ```
 
+---
+
+# Gestão de mesas do clube (pedido do usuário em 21/12/2026)
+
+Ideias do Lucas: copiar as mesas sem os ventos, sortear quem fica de fora, staff para fechar mesa no torneio e relógio estilo xadrez. Prioridade do usuário (21/12/2026): os passos 34 a 38 vêm ANTES dos passos abertos 30, 31 e 33, para sair ainda em dezembro.
+
+> ## ⚠️ NON-REGRESSION, READ BEFORE EVERY PROMPT ⚠️
+>
+> - **Calculadora de Mão is closed.** Import its engine read-only. Never change its state, calculation or layout.
+> - Every other module is extended by a **thin layer**: optional props, a hook in the new domain, styles in the new domain's CSS (`.ai/PATTERNS.md`, "Módulos fechados"). If a change needs to alter state, calculation or layout of an existing module, **STOP and ask Lucas**.
+> - **Riichi and Chinese (MCR) share every feature.** Same screens, same components; only scoring and yaku/fan change. Never build a separate version for one mode.
+> - Never wipe or rewrite saved data (`localStorage`, IndexedDB, backups). New fields are optional: missing = old behavior.
+> - Locked visual references: iPad mini and iPad Pro 13 (`npm run test:ipad` screenshots must stay identical unless the prompt says otherwise). iPad 10.2" to 11" is the most common club device: every main action must stay visible in portrait.
+> - Inspiration only: Riichi Book I, the Feljong manual and the club pocket guide are **never copied** (no text, art, layout, numbering or specific systems). Write everything from scratch in the app's voice.
+> - The repo is public: no names or results of real people in code, tests, `.ai` or changelog (use placeholders like "Jogador A").
+
+Every step below also: updates the `.ai` files, bumps `package.json` and adds the `changelog.md` entry in the same commit.
+
+## ✅ 34 · Copy tables without winds
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/copiar-mesas-sem-ventos. User request 21/12/2026.
+
+⚠️ NON-REGRESSION: the current share text (with winds) stays exactly as it is and stays the default. Riichi and MCR share this feature (the club pages are the same in both modes). Do not touch the draw logic.
+
+Context: the club result (PaginaMesasSorteadas) shares `textoDasMesas` (listaClube.ts) with winds only. The tournament already has `textoDaRodada(..., { ventos: false })` (torneio/logica/mesas.ts) but prints one bullet per line.
+
+Goal: a compact text to paste in WhatsApp, one table per line, no winds:
+  Mesa 1: Jogador A, Jogador B, Jogador C, Jogador D
+  Mesa 2: Jogador E, Jogador F, Jogador G, Jogador H
+
+1. One pure function for both screens (e.g. `textoCompactoDasMesas` in src/compartilhado/relatorio or src/compartilhado/sorteio), receiving tables as lists of names in seat order plus labels. The club and the tournament call it; do not duplicate the format in two places. Names keep the seat order of the draw (so East is still first, without saying it).
+2. Club result: the share button opens a small action sheet (HIG action sheet, 44px rows) with "Com ventos" (today's text) and "Só os nomes" (compact). Remember the last choice in localStorage (versioned key, e.g. `riichi-manager-formato-texto-mesas-v1`) and show it first. Same sheet in the tournament round share (Compartilhar > texto), replacing the bullet-per-line "sem ventos" with the compact line format.
+3. Desktop / no Web Share: it copies and shows the existing "copiado" toast.
+4. Strings in the 7 locales (`test:i18n`). aria-labels.
+5. Tests in scripts/verificar-clube.ts and verificar-torneio.ts: compact text for 2 tables, 1 table, names with commas/accents, Sanma table in tournament (empty North seat skipped).
+
+Commit: "feat: copia mesas sem os ventos no clube e no torneio". Minor version.
+```
+
+## ✅ 35 · Club: draw who sits out
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-fica-de-fora. User request 21/12/2026 ("se tiver 13 pessoas, sortear alguém pra ficar de fora").
+
+⚠️ NON-REGRESSION: with a multiple of 4 nothing changes (same screen, same draw, same history). The mitigated draw (src/compartilhado/sorteio) is reused, never forked. Riichi and MCR share it.
+
+Context: today `sortearMesas` refuses when the list is not a multiple of 4 (`naoMultiplo`) and the footer only says "faltam N, sobram M".
+
+DECIDED by Lucas (21/12/2026): whoever sits out waits and plays in the next round, guaranteed. Within the same club day, people who sat out fewer times are drawn first to sit out; whoever sat out in the previous round can never sit out again in the next one (ties random).
+CONFIRM WITH LUCAS BEFORE CODING (ask once; defaults below are a proposal):
+  b) "Não sortear" marks: the organizer can mark people who must play (e.g. who came from far) or volunteers who prefer to sit out (default: both exist, as a long-press/⋯ on the name line).
+  c) Sitting out shows in the shared text as a last line "Fica de fora: Jogador M" (default: yes).
+
+1. When the list has 5+ people and is not a multiple of 4, the footer shows "13 pessoas · 3 mesas · 1 fica de fora" and the Sortear button stays enabled.
+2. Pure logic in centerpiece/logica (e.g. `quemFicaDeFora.ts`): picks `total % 4` people using the rules above and an injected `InteiroAleatorio`; then the remaining list goes to the existing draw unchanged.
+3. The result screen shows a "Fica de fora" card under the tables (name + "Sortear de novo quem fica de fora" secondary action, only before any table starts). The re-draw of the tables keeps the same people out unless the person asks to redraw who sits out.
+4. The day history stores who sat out in each round (optional field in the meeting; old data = nobody sat out), so rule (a) works across rounds of the same day. "Começar do zero" also resets it.
+5. Backup: the field is optional, no schema bump.
+6. Tests in verificar-clube.ts: 13, 14, 15 and 17 people; whoever sat out plays the next round; rotation across 3 rounds of 13 (nobody sits out twice before everyone sat out once); marks respected; seed determinism.
+
+Update BUSINESS (Clube), DESIGN, ROADMAP (remove the idea). Commit: "feat: sorteia quem fica de fora no clube". Minor version.
+```
+
+## 36 · Tournament: staff to complete tables
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/torneio-staff. User request 21/12/2026 ("indicar pessoas da staff caso precise fechar").
+
+⚠️ NON-REGRESSION: tournaments without staff behave exactly as today (formats, grids, ranking, prize, WO, export). Grids keep the rule: never permute seats inside a table. Riichi and MCR share it.
+
+Context: the tournament is always 4 per table (8, 12, 16…). With 13 entrants or a no-show the organizer has nothing but WO.
+
+CONFIRM WITH LUCAS BEFORE CODING (defaults are a proposal):
+  a) Staff results: the staff member's game counts normally for the other 3 players (their score, uma, placement). The staff member does NOT appear in the tournament ranking, prize or podium distance (default).
+  b) Ranking geral (club ranking): staff game counts like any other game for everyone, staff included (default) — or not?
+  c) Staff can be swapped between rounds (default: yes, the app suggests whoever played fewer staff games).
+
+1. Tournament config: a "Staff" list (players from the register or guests), optional, empty by default. Field optional in `Torneio` (missing = no staff).
+2. When generating a round and the active entrants are not a multiple of 4, the round sheet proposes: "Faltam 3 para fechar a mesa 5: chamar staff?" with the staff names to pick (or auto-pick, rule c). Also offered in the existing WO/"Remontar" flow as an alternative to WO.
+3. Staff seats are marked with a small "Staff" badge (text + icon, never color only) on the table card, the round text/image and exports.
+4. Ranking, prize, podium distance and season logic skip staff ids (pure filter in torneio/logica, tested).
+5. Export/import package and backup carry the field; old packages load without staff.
+6. Tests in verificar-torneio.ts / verificar-wo.ts: 13 entrants + 3 staff, staff excluded from classification and prize, others' results unchanged, swap suggestion, old package import.
+
+Update BUSINESS (Torneio), DESIGN, ARCHITECTURE. Commit: "feat: staff completa mesas no torneio". Minor version.
+```
+
+## 37 · Chess-style clock at the table
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/relogio-xadrez. User request 21/12/2026 ("cronômetro estilo xadrez").
+
+⚠️ NON-REGRESSION: today's per-turn timer (`timerVez`, centerpiece/logica/vez.ts, `useRelogioVez`) stays the default and stays identical. The tournament round clock (RelogioLcd) is not touched. Riichi table, Centerpiece simples and the MCR Placar all get the new option through the same hook.
+
+Context: today the table has a shot clock (each turn restarts the same countdown). A chess clock gives each player their own time reserve.
+
+CONFIRM WITH LUCAS BEFORE CODING (defaults are a proposal):
+  a) Model: "delay" clock. Each turn has N free seconds (default 5) that do not touch the reserve; after that the player's reserve (default 3:00 for the whole game, configurable 1 to 10 min) starts draining.
+  b) Out of reserve: only warns (alarm + vibration + red seat), never penalizes or ends the game, same principle as the tournament "fim do tempo" rule.
+  c) Reserve per game or refilled each hand (default: per game).
+
+1. Timer config gets a segmented control "Por vez" (current) | "Xadrez". Chess shows the two fields (free seconds, reserve).
+2. Pure logic in a new file (e.g. centerpiece/logica/relogioXadrez.ts), same stored-instant pattern as vez.ts/relogio.ts (never accumulate with setInterval): 3 or 4 reserves, active seat, `passarPara(cadeira)`, `pausar`, `retomar`, `restante(cadeira, agora)`. Survives closing the app.
+3. Interaction (HIG: big targets, one action per tap): tapping the active player's plate passes to the next seat in turn order; for Pon/Chi/Kan, tapping any other seat's plate passes straight to that seat (calls skip players). Pause pauses everyone. Opening the score/hand modals pauses, like today.
+4. Each plate shows its own reserve (mm:ss, tabular digits), the active one highlighted (outline + "Vez" text, not color only); last 30 s in the alert tone; `aria-live` only every 30 s and the last 10 s.
+5. Saved with the paused game (optional field). Sanma: 3 reserves.
+6. Tests: new scripts/verificar-relogio-xadrez.ts (delay does not consume reserve, reserve drains, pass to called seat, pause/resume across "app closed", Sanma) and add it to `npm test`.
+
+Update BUSINESS, DESIGN (seat states), PATTERNS (clock pattern now in 3 places). Commit: "feat: relogio estilo xadrez na mesa". Minor version.
+```
+
+## ✅ 38 · Club: Sanma table when exactly 3 are left over (setting)
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/clube-sanma-sobra-3. Lucas approved on 21/12/2026 as an OPTION in Ajustes, off by default. Needs step 35.
+
+⚠️ NON-REGRESSION: with the option off (default) nothing changes: leftovers sit out (step 35). Tournament stays 4 only (BUSINESS: confirmed 22/11/2026, do not change). Riichi only: in MCR the option is hidden (no 3-player rules) and the club behaves as off.
+
+1. New switch in Ajustes, near the Sanma settings: "Clube: mesa de Sanma quando sobrarem 3" (off by default, saved with a versioned key, e.g. `riichi-manager-clube-sanma-sobra-v1`). The ? explains: only when exactly 3 people are left over; with 1 or 2 left over they sit out as usual.
+2. Club draw with the switch on and `total % 4 === 3` (e.g. 7, 11, 15): the 3 extra form ONE Sanma table and nobody sits out. Any other remainder: step 35 rules, unchanged. Do not generalize to several tables of 3.
+3. Who goes to the Sanma table is drawn by the shared mitigated draw (src/compartilhado/sorteio already accepts 3-seat tables), with the same day rotation idea as step 35: who already played Sanma today has the lowest chance of playing it again.
+4. The Sanma table uses the Sanma rules from Ajustes (`useConfigSanma`), saved in the game at creation like today. Result screen, shared text (step 34) and telão show it as "Mesa 4 (Sanma)".
+5. Pure function + tests in verificar-clube.ts: 7, 11, 15 with switch on (1 Sanma table, nobody out), 13 and 14 with switch on (sit out, no Sanma), switch off (identical to step 35), rotation across rounds, MCR ignores the switch.
+Update BUSINESS (Clube), DESIGN (Ajustes), ROADMAP. Commit: "feat: mesa de sanma no clube quando sobram 3". Minor version.
+```
+
+---
+
 ## 30 · Melhor descarte: confirmar e correção na mão
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/descarte-confirmar. Needs step 29.
@@ -278,4 +407,81 @@ Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/ja-sei-jogar. User request 17/12
 5. Persist in the progress file (export/import keeps it), migrate with backup, never wipe existing progress.
 Update BUSINESS (placement rules), DESIGN, ARCHITECTURE, CHECKLIST.
 Commit: "feat: adiciona teste ja sei jogar no aprender". Minor version.
+```
+
+---
+
+# Sugestões do Claude (21/12/2026), aguardando aprovação
+
+Passos com ⏸ são sugestões que o Lucas ainda não aprovou: pule todos eles. Quando ele aprovar um, ele tira o ⏸ do título e preenche a data.
+
+
+## ⏸ 39 · "Telão" mode for club nights and tournaments
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/modo-telao. Claude suggestion approved by Lucas on <date>.
+
+⚠️ NON-REGRESSION: read-only view; nothing in the club or tournament flow changes. Riichi and MCR share it.
+
+Goal: a full-screen view for a TV, projector or a tablet on a stand, so players find their table without asking.
+1. Entry: "Mostrar no telão" in the ⋯ menu of the club result and of the tournament round.
+2. Layout (HIG: large type, high contrast, no interaction needed): title + round, tables in a grid (auto 2 to 4 columns by width), names in seat order at ≥ 28px on a 1080p screen; tournament shows the round clock (reuse RelogioLcd "tela cheia" variant) and who sits out / staff when steps 35/36 exist.
+3. Uses the existing full-screen and keep-awake adapters (telaCheia.ts, telaAcesa.ts). Exit with X, Esc or swipe down. Respects reduced motion.
+4. Updates live when the round changes in the same device.
+Update DESIGN. Commit: "feat: modo telao para mesas do clube e do torneio". Minor version.
+```
+
+## ⏸ 40 · HIG polish: Undo instead of confirm for reversible actions
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: feat/desfazer. Claude suggestion approved by Lucas on <date>.
+
+⚠️ NON-REGRESSION: destructive actions that cannot be rebuilt (delete tournament, wipe progress, import over data) KEEP their confirmation. Only list edits that are trivially reversible change.
+
+Apple HIG: prefer undo over confirmation for actions people take often.
+1. Inventory (report the list to Lucas before coding): removing a name from the club list, removing a player from a table seat, clearing a seat's points, removing a staff member, etc.
+2. For the approved ones: act immediately and show a toast "Removido · Desfazer" for 5 s (above the bottom bar, as PATTERNS "Aviso passageiro"), keyboard reachable, announced to screen readers.
+3. One shared hook/component in src/compartilhado/interface (no copy per screen).
+Update DESIGN, PATTERNS. Commit: "feat: desfazer em vez de confirmar nas listas". Minor version.
+```
+
+## ⏸ 41 · HIG polish: text size and contrast audit
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: fix/tamanho-texto-contraste. Claude suggestion approved by Lucas on <date>.
+
+⚠️ NON-REGRESSION: locked screenshots (iPad mini, Pro 13) may only change where a contrast/size bug is fixed; list every changed screenshot in the reply.
+
+1. Browser text zoom at 200% (and Android "large font"): Torneio mesas, Clube lista/resultado, Ranking, Registrar finalizada and Perfil must not cut or overlap text; fix with rem/clamp, never with fixed px heights.
+2. Contrast: every text/background pair from the tokens in the 3 themes (claro, escuro, azul) reaches WCAG AA (4.5:1 text, 3:1 large text and icons). Add a check to scripts/verificar-tema.ts that computes the ratios from tokens.css/tema-*.css.
+3. Numbers that change (clocks, points, RC values) use tabular figures (`font-variant-numeric: tabular-nums`) so they don't jump.
+Update DESIGN (Acessibilidade). Commit: "fix: tamanho de texto e contraste nos temas". Patch version.
+```
+
+## ⏸ 42 · Code quality: one test runner + CI on pull requests
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: chore/testes-e-ci. Claude suggestion approved by Lucas on <date>.
+
+⚠️ NON-REGRESSION: no test is removed, skipped or weakened. Deploy (gh-pages) is NOT touched: the CI never pushes and never deploys (GitHub Pages had conflicts with automatic workflows before).
+
+1. `npm test` today chains ~45 scripts with `&&` and stops at the first failure. Replace with scripts/rodar-testes.ts that reads the `test:*` scripts from package.json, runs all of them, prints a summary (passed / failed with names and time) and exits 1 if any failed. Keep each `test:*` script runnable alone.
+2. Add .github/workflows/verificar.yml: on pull_request to main, Node LTS, `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. No secrets, no deploy, no write permissions (`permissions: contents: read`).
+3. Document in ARCHITECTURE and CHECKLIST.
+Commit: "chore: roda todos os testes com resumo e verifica PRs no CI". Patch version.
+```
+
+## ⏸ 43 · Docs: split the big `.ai` files by domain
+
+```
+Follow .ai/specs/REGRAS-PROMPT.md. Branch: docs/ai-por-dominio. Claude suggestion approved by Lucas on <date>.
+
+⚠️ NON-REGRESSION: docs only, zero code change. No rule is dropped: every line of the old files must exist in the new ones (verify with a script that compares the sets of lines).
+
+Why: BUSINESS.md (~105 KB) and DESIGN.md (~83 KB) are read at the start of every small prompt and eat a large part of the context.
+1. Keep BUSINESS.md and DESIGN.md as short indexes (principles + one line per domain file).
+2. Move sections to .ai/business/<dominio>.md and .ai/design/<dominio>.md (calculadoras, mesa-e-partida, clube, torneio, ranking-e-estatisticas, apostas, aprender-quiz-treino, perfil-e-gamificacao, mcr, compartilhar).
+3. ARCHITECTURE: drop the long version history line (changelog.md is the source); keep only "current version comes from package.json".
+4. Update CLAUDE.md and REGRAS-PROMPT.md: read the index + only the domain files the prompt names.
+Commit: "docs: divide os arquivos .ai por dominio". Patch version.
 ```
