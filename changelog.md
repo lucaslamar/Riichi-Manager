@@ -1,5 +1,12 @@
 # Changelog - Riichi Manager
 
+## 8.30.4 - 2026-12-24
+
+### Alterado
+
+- **Editar aposta** no Histórico virou um ícone de lápis na barra do título, junto dos outros. Sem aposta, o ícone é o das moedas.
+- **Resultado**: a uma e a oka ficam na linha de baixo dos pontos.
+
 ## 8.30.3 - 2026-12-24
 
 ### Alterado

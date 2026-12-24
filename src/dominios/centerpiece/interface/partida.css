@@ -611,24 +611,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-button.ptd-grupo-linha {
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-}
-
-button.ptd-grupo-linha:focus-visible {
-  outline: 2px solid var(--primario);
-  outline-offset: -2px;
-}
-
-button.ptd-grupo-linha > i {
-  color: var(--texto-apoio);
-  font-size: 0.8rem;
-}
-
 .ptd-grupo-linha + .ptd-grupo-linha::before {
   position: absolute;
   top: 0;
@@ -737,6 +719,17 @@ button.ptd-grupo-linha > i {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* Até quatro ícones ao lado da data. */
+.ptd-acoes-detalhe {
+  gap: 0;
+}
+
+@media (max-width: 359px) {
+  .ptd-acoes-detalhe > .botao-acao-tela {
+    width: 38px;
+  }
 }
 
 .ptd-detalhe-historico .ptd-rotulo {

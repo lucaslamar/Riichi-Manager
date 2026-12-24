@@ -85,6 +85,18 @@ export default function PaginaHistorico({
           new Date(iso),
         )
       : ''
+  /** No título, ao lado dos ícones: o ano só aparece quando não é o atual. */
+  const dataCurta = (iso: string | undefined) => {
+    if (!iso) return ''
+    const dia = new Date(iso)
+    return new Intl.DateTimeFormat(idioma, {
+      day: '2-digit',
+      month: '2-digit',
+      ...(dia.getFullYear() === new Date().getFullYear() ? {} : { year: '2-digit' }),
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(dia)
+  }
   /** Torneio com rodada e mesa, mesa do encontro do clube, ou o tipo da avulsa. */
   const tituloDa = (partida: Partida) => {
     const vinculo = partida.vinculoTorneio
@@ -136,10 +148,23 @@ export default function PaginaHistorico({
     return (
       <section className="ptd-inicio ptd-detalhe-historico">
         <TituloTela
-          titulo={data(aberta.finalizadaEm)}
+          titulo={dataCurta(aberta.finalizadaEm)}
           aoVoltar={() => setAbertaId(null)}
           acoes={
-            <span className="clb-acoes-titulo">
+            <span className="clb-acoes-titulo ptd-acoes-detalhe">
+              <button
+                type="button"
+                className="botao-voltar-tela botao-acao-tela"
+                aria-label={t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
+                title={t(apostasLigadas(aberta.apostas) ? 'bets.edit' : 'bets.add')}
+                aria-haspopup="dialog"
+                onClick={() => setApostasAbertas(true)}
+              >
+                <i
+                  className={`fas ${apostasLigadas(aberta.apostas) ? 'fa-pen' : 'fa-coins'}`}
+                  aria-hidden="true"
+                />
+              </button>
               {/* O histórico de ações fica salvo com a partida. */}
               {!aberta.registradaManual && (
                 <button
@@ -168,7 +193,6 @@ export default function PaginaHistorico({
           nomeDe={nomeNa(aberta)}
           penalidades={penalidadesDaPartida(aberta)}
           apostas={apostasLigadas(aberta.apostas) ? aberta.apostas : undefined}
-          aoEditarAposta={() => setApostasAbertas(true)}
         />
         <h3 className="ptd-rotulo">{t('match.hands.title')}</h3>
         {aberta.registradaManual ? (
