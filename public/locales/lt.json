@@ -2058,11 +2058,17 @@
       "stopwatch": "Rato chronometras",
       "stopwatchHelp": "Ištrauktų stalų ekrane rodo, kiek laiko jau trunka ratas",
       "sitOutMore": {
-        "one": "ir dar {{count}}",
-        "few": "ir dar {{count}}",
-        "many": "ir dar {{count}}",
-        "other": "ir dar {{count}}"
-      }
+        "one": "Rodyti dar {{count}}",
+        "few": "Rodyti dar {{count}}",
+        "many": "Rodyti dar {{count}}",
+        "other": "Rodyti dar {{count}}"
+      },
+      "addLate": "Pridėti atvykusį",
+      "formTable": "Sudaryti stalą dabar",
+      "canFormTable": "Jau galima sudaryti stalą. „Burti iš naujo“ viršuje sumaišo visus.",
+      "tableFormed": "Stalas {{number}} sudarytas",
+      "addGuest": "Pridėti {{name}} kaip svečią",
+      "sitOutLess": "Rodyti mažiau"
     },
     "cards": {
       "honba": {

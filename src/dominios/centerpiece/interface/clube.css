@@ -1109,17 +1109,35 @@ body.teclado-aberto .clb-enviar {
   font-size: 0.875rem;
 }
 
-.clb-de-fora-cabecalho {
-  cursor: default;
+.clb-de-fora {
+  margin-bottom: 12px;
 }
 
-.clb-pilula-de-fora {
-  background: var(--primario);
+.clb-de-fora-ajuda {
+  min-height: 0;
+  justify-content: center;
+  text-align: center;
 }
 
-.clb-de-fora-nomes {
+.clb-de-fora-expandir {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  color: var(--primario);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
   font-weight: 700;
-  overflow-wrap: anywhere;
+}
+
+/* Tela larga: o cartão ocupa a linha toda, então os nomes ficam lado a lado. */
+@media (min-width: 560px) {
+  .clb-de-fora .clb-mesa-assentos {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
 }
 
 .clb-regras-sorteio {

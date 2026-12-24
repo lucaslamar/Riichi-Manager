@@ -2023,9 +2023,15 @@
       "stopwatch": "Cronómetro de la ronda",
       "stopwatchHelp": "Muestra en las mesas sorteadas cuánto lleva la ronda",
       "sitOutMore": {
-        "one": "y {{count}} más",
-        "other": "y {{count}} más"
-      }
+        "one": "Ver {{count}} más",
+        "other": "Ver {{count}} más"
+      },
+      "addLate": "Añadir a quien llegó",
+      "formTable": "Formar mesa ahora",
+      "canFormTable": "Ya se puede formar una mesa. Sortear de nuevo, arriba, mezcla a todos.",
+      "tableFormed": "Mesa {{number}} formada",
+      "addGuest": "Añadir a {{name}} como invitado",
+      "sitOutLess": "Ver menos"
     },
     "cards": {
       "honba": {

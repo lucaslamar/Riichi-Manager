@@ -1995,8 +1995,14 @@
       "stopwatch": "本轮计时",
       "stopwatchHelp": "在抽好的牌桌页面显示本轮已经进行了多久",
       "sitOutMore": {
-        "other": "等另外 {{count}} 人"
-      }
+        "other": "再显示 {{count}} 人"
+      },
+      "addLate": "添加刚到的人",
+      "formTable": "现在组一桌",
+      "canFormTable": "已经可以组一桌。上方的“重新抽签”会让所有人重新分桌。",
+      "tableFormed": "第 {{number}} 桌已组成",
+      "addGuest": "将 {{name}} 添加为访客",
+      "sitOutLess": "收起"
     },
     "cards": {
       "honba": {

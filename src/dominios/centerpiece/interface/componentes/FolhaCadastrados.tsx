@@ -9,6 +9,7 @@ import {
   partesDoNome,
   type Jogador,
 } from '@/dominios/jogadores/logica/jogadores'
+import { jogadorDaLinha } from '../../logica/listaClube'
 import '../clube.css'
 
 /** Folha inferior com o cadastro: busca e seleção de vários de uma vez. */
@@ -19,6 +20,7 @@ export default function FolhaCadastrados({
   aoFechar,
   aoConfirmar,
   aoUsarNomes,
+  comConvidado = false,
 }: {
   idsNaLista: ReadonlySet<string>
   /** Nomes do encontro mais recente, para repetir a lista de uma vez. */
@@ -28,6 +30,8 @@ export default function FolhaCadastrados({
   aoFechar: () => void
   aoConfirmar: (jogadores: Jogador[]) => void
   aoUsarNomes: (nomes: string[]) => void
+  /** O nome buscado que não está no cadastro pode entrar como convidado. */
+  comConvidado?: boolean
 }) {
   const { t, idioma } = useI18n()
   const { jogadores } = useJogadores()
@@ -45,6 +49,9 @@ export default function FolhaCadastrados({
       ),
     [jogadores, busca, idioma],
   )
+
+  const convidado = busca.trim().replace(/\s+/g, ' ')
+  const podeConvidar = comConvidado && convidado !== '' && !jogadorDaLinha(jogadores, convidado)
 
   const alternar = (id: string) =>
     setEscolhidos((atuais) => (atuais.includes(id) ? atuais.filter((item) => item !== id) : [...atuais, id]))
@@ -117,6 +124,14 @@ export default function FolhaCadastrados({
         autoComplete="off"
         onChange={(evento) => setBusca(evento.target.value)}
       />
+      {podeConvidar && (
+        <button type="button" className="clb-ultimo-encontro" onClick={() => aoUsarNomes([convidado])}>
+          <i className="fas fa-user-plus" aria-hidden="true" />
+          <span className="clb-ultimo-encontro-texto">
+            <strong>{t('match.club.addGuest', { name: convidado })}</strong>
+          </span>
+        </button>
+      )}
       {visiveis.length === 0 ? (
         <p className="vazio-jogadores">{busca ? t('players.noResults') : t('players.empty')}</p>
       ) : (

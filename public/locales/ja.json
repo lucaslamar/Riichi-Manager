@@ -1995,8 +1995,14 @@
       "stopwatch": "ラウンドのストップウォッチ",
       "stopwatchHelp": "抽選した卓の画面に、ラウンドの経過時間を表示します",
       "sitOutMore": {
-        "other": "ほか{{count}}人"
-      }
+        "other": "ほか{{count}}人を表示"
+      },
+      "addLate": "到着した人を追加",
+      "formTable": "今すぐ卓を作る",
+      "canFormTable": "卓を1つ作れます。上の「もう一度抽選」なら全員で組み直します。",
+      "tableFormed": "卓{{number}}を作りました",
+      "addGuest": "{{name}}をゲストとして追加",
+      "sitOutLess": "閉じる"
     },
     "cards": {
       "honba": {

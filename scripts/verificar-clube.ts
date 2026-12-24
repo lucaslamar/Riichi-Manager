@@ -6,9 +6,11 @@
 import assert from 'node:assert/strict'
 import { configDoPreset } from '../src/dominios/centerpiece/logica/configMesa'
 import {
+  adicionarNaEspera,
   agruparAbertas,
   comecarDiaDoZero,
   ehMesaSanma,
+  formarMesaDaEspera,
   historicoDoDia,
   RELOGIO_ZERADO,
   marcarMesaRegistrada,
@@ -523,6 +525,35 @@ teste('fica de fora: quem ficou de fora joga a próxima e o rodízio passa por t
   }
   const tres = diaDeClube(pessoas(13), 3).map((resultado) => (resultado.ok ? resultado.ficamDeFora[0].nome : ''))
   assert.equal(new Set(tres).size, 3)
+})
+
+teste('chegou depois do sorteio: espera com quem ficou de fora, e 4 esperando formam mesa', () => {
+  const lista = pessoas(6)
+  const resultado = sortearDoDia(lista, [])
+  assert.ok(resultado.ok)
+  const sorteio: SorteioClube = {
+    encontro: { id: 'x', criadoEm: DIA.toISOString(), jogadores: lista, ficaramDeFora: resultado.ficamDeFora.map(chaveDaEntrada) },
+    mesas: resultado.mesas,
+  }
+  assert.equal(formarMesaDaEspera(sorteio), sorteio, 'com 2 esperando não forma')
+  assert.equal(adicionarNaEspera(sorteio, [lista[0]]), sorteio, 'quem já está não entra de novo')
+  const novos = ['X', 'Y', 'Z', 'X'].map((letra) => ({ nome: `Convidado ${letra}` }))
+  const cheio = adicionarNaEspera(sorteio, novos)
+  assert.equal(cheio.encontro.jogadores.length, 9)
+  assert.equal(cheio.encontro.ficaramDeFora?.length, 5)
+  assert.equal(cheio.encontro.chegouGente, true)
+  assert.equal(sorteio.encontro.jogadores.length, 6, 'o original não muda')
+
+  const formado = formarMesaDaEspera(cheio)
+  assert.deepEqual(formado.mesas.slice(0, 1), sorteio.mesas, 'a mesa que já existia não muda')
+  assert.equal(formado.mesas[1].numero, 2)
+  assert.deepEqual(formado.mesas[1].assentos.map(({ vento }) => vento), [...ORDEM_VENTOS])
+  assert.deepEqual(
+    formado.mesas[1].assentos.map(({ jogador }) => chaveDaEntrada(jogador)).sort(),
+    cheio.encontro.ficaramDeFora?.slice(0, 4).sort(),
+    'os 4 que esperam há mais tempo',
+  )
+  assert.deepEqual(formado.encontro.ficaramDeFora, cheio.encontro.ficaramDeFora?.slice(4))
 })
 
 teste('fica de fora: com a mesma semente, o mesmo sorteio', () => {

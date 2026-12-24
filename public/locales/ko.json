@@ -1995,8 +1995,14 @@
       "stopwatch": "라운드 스톱워치",
       "stopwatchHelp": "추첨된 탁 화면에 라운드가 얼마나 지났는지 보여 줍니다",
       "sitOutMore": {
-        "other": "외 {{count}}명"
-      }
+        "other": "{{count}}명 더 보기"
+      },
+      "addLate": "도착한 사람 추가",
+      "formTable": "지금 탁 만들기",
+      "canFormTable": "탁을 하나 만들 수 있습니다. 위의 '다시 추첨'은 모두를 섞습니다.",
+      "tableFormed": "{{number}}번 탁을 만들었습니다",
+      "addGuest": "{{name}} 게스트로 추가",
+      "sitOutLess": "접기"
     },
     "cards": {
       "honba": {

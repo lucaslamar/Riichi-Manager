@@ -26,6 +26,8 @@ export interface EncontroClube {
   foraDoDia?: boolean
   /** Quem ficou de fora nesta rodada, por `chaveDaEntrada`. Encontros antigos não têm (ninguém). */
   ficaramDeFora?: string[]
+  /** Alguém chegou depois do sorteio: sortear de novo escolhe de novo quem fica de fora. */
+  chegouGente?: true
   /** Sorteado com "Sortear ventos" desligado: a mesa decide os ventos. */
   semVentos?: true
 }
@@ -280,6 +282,50 @@ export function situacaoDoDia(
           !sorteio.encontro.semVentos,
         )
       : null,
+  }
+}
+
+/**
+ * Quem chegou depois do sorteio entra no encontro e espera com quem ficou de fora.
+ * Quem já está no encontro não entra de novo.
+ */
+export function adicionarNaEspera(sorteio: SorteioClube, chegaram: readonly EntradaLista[]): SorteioClube {
+  const { encontro } = sorteio
+  const vistos = new Set(encontro.jogadores.map(chaveDaEntrada))
+  const novos = chegaram.filter((entrada) => {
+    const chave = chaveDaEntrada(entrada)
+    if (vistos.has(chave)) return false
+    vistos.add(chave)
+    return true
+  })
+  if (novos.length === 0) return sorteio
+  return {
+    ...sorteio,
+    encontro: {
+      ...encontro,
+      jogadores: [...encontro.jogadores, ...novos],
+      ficaramDeFora: [...(encontro.ficaramDeFora ?? []), ...novos.map(chaveDaEntrada)],
+      chegouGente: true,
+    },
+  }
+}
+
+/** Mesa nova com os 4 primeiros da espera, com os ventos sorteados. As outras mesas não mudam. */
+export function formarMesaDaEspera(
+  sorteio: SorteioClube,
+  aleatorio: InteiroAleatorio = inteiroAleatorioSeguro,
+): SorteioClube {
+  const { encontro, mesas } = sorteio
+  const espera = encontro.ficaramDeFora ?? []
+  const porChave = new Map(encontro.jogadores.map((entrada) => [chaveDaEntrada(entrada), entrada]))
+  const primeiros = espera.slice(0, 4).flatMap((chave) => porChave.get(chave) ?? [])
+  const nova = sortearMesas(primeiros, aleatorio)
+  if (!nova.ok) return sorteio
+  const numero = Math.max(0, ...mesas.map((mesa) => mesa.numero)) + 1
+  return {
+    ...sorteio,
+    encontro: { ...encontro, ficaramDeFora: espera.slice(4) },
+    mesas: [...mesas, { ...nova.mesas[0], numero }],
   }
 }
 

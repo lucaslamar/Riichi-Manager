@@ -3,7 +3,9 @@ import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { gerarId } from '@/compartilhado/adaptadores/identificador'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import {
+  adicionarNaEspera,
   comecarDiaDoZero,
+  formarMesaDaEspera,
   historicoDoDia,
   marcarMesaRegistrada,
   mesasParaGuardar,
@@ -58,6 +60,21 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
     }
   }
 
+  /** Troca o sorteio atual e a cópia dele na lista de encontros, que conta no rodízio do dia. */
+  function trocarSorteio(sorteio: SorteioClube, lista = lerEstado().lista) {
+    const atual = lerEstado()
+    if (sorteio === atual.sorteio) return
+    const mesas = mesasParaGuardar(sorteio.mesas)
+    definir({
+      ...atual,
+      lista,
+      sorteio,
+      encontros: atual.encontros.map((item) =>
+        item.id === sorteio.encontro.id ? { ...item, ...sorteio.encontro, mesas } : item,
+      ),
+    })
+  }
+
   const acoesClube = {
     definirLista(lista: string) {
       const atual = lerEstado()
@@ -102,11 +119,23 @@ function criarClube(sufixo: string, lerJogadas: () => readonly { encontro?: { id
     },
     /**
      * "Novo sorteio" de um encontro: mesma lista, próxima rodada. Se nenhuma mesa
-     * começou, quem estava de fora continua de fora.
+     * começou, quem estava de fora continua de fora, a não ser que tenha chegado gente.
      */
     sortearDeNovo(encontroId: string, regras: RegrasDoSorteio): boolean {
       const encontro = lerEstado().encontros.find((item) => item.id === encontroId)
-      return encontro ? acoesClube.sortear(encontro.jogadores, regras, encontro.ficaramDeFora ?? []) : false
+      if (!encontro) return false
+      const manterFora = encontro.chegouGente ? undefined : (encontro.ficaramDeFora ?? [])
+      return acoesClube.sortear(encontro.jogadores, regras, manterFora)
+    },
+    /** Quem chegou depois do sorteio espera com quem ficou de fora. `lista`: a de presença, já com eles. */
+    adicionarNaEspera(chegaram: readonly EntradaLista[], lista: string) {
+      const { sorteio } = lerEstado()
+      if (sorteio) trocarSorteio(adicionarNaEspera(sorteio, chegaram), lista)
+    },
+    /** Mesa nova com os 4 primeiros da espera, sem mexer nas outras. */
+    formarMesaDaEspera() {
+      const { sorteio } = lerEstado()
+      if (sorteio) trocarSorteio(formarMesaDaEspera(sorteio))
     },
     /** O próximo sorteio não considera quem já jogou junto hoje. */
     comecarDoZero() {

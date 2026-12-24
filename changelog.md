@@ -1,5 +1,16 @@
 # Changelog - Riichi Manager
 
+## 8.26.0 - 2026-12-24
+
+### Adicionado
+
+- **Adicionar quem chegou**: nas mesas sorteadas do clube, quem aparece depois do sorteio entra na espera, do cadastro ou como convidado.
+- **Formar mesa agora**: com 4 pessoas esperando, dá para sortear uma mesa nova só com elas, sem mexer nas outras. O Sortear novamente mistura todo mundo, das mesas e da espera.
+
+### Alterado
+
+- **Quem fica de fora**: o cartão agora tem o mesmo desenho das mesas, com um nome embaixo do outro. Aparecem 4 nomes, e um botão mostra o resto.
+
 ## 8.25.0 - 2026-12-24
 
 ### Alterado

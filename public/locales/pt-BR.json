@@ -2016,9 +2016,15 @@
       "stopwatch": "Cronômetro da rodada",
       "stopwatchHelp": "Mostra nas mesas sorteadas quanto tempo a rodada já durou",
       "sitOutMore": {
-        "one": "e mais {{count}}",
-        "other": "e mais {{count}}"
-      }
+        "one": "Ver mais {{count}}",
+        "other": "Ver mais {{count}}"
+      },
+      "addLate": "Adicionar quem chegou",
+      "formTable": "Formar mesa agora",
+      "canFormTable": "Já dá para formar uma mesa. Sortear novamente, lá em cima, mistura todo mundo.",
+      "tableFormed": "Mesa {{number}} formada",
+      "addGuest": "Adicionar {{name}} como convidado",
+      "sitOutLess": "Ver menos"
     },
     "cards": {
       "honba": {

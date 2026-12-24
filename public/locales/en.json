@@ -2016,9 +2016,15 @@
       "stopwatch": "Round stopwatch",
       "stopwatchHelp": "Shows on the drawn tables how long the round has lasted",
       "sitOutMore": {
-        "one": "and {{count}} more",
-        "other": "and {{count}} more"
-      }
+        "one": "Show {{count}} more",
+        "other": "Show {{count}} more"
+      },
+      "addLate": "Add someone who arrived",
+      "formTable": "Form a table now",
+      "canFormTable": "Enough for a table. Draw again, at the top, mixes everyone.",
+      "tableFormed": "Table {{number}} formed",
+      "addGuest": "Add {{name}} as a guest",
+      "sitOutLess": "Show less"
     },
     "cards": {
       "honba": {
