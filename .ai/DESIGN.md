@@ -15,6 +15,8 @@ O Riichi Manager é web e roda em qualquer celular. Por isso valem os princípio
 
 ## Acessibilidade (bloqueante)
 
+As regras fixas e os ajustes por pessoa estão em `ACESSIBILIDADE.md`.
+
 - Texto: padrão de 17px no celular e mínimo de 11px. Evite pesos finos em textos pequenos. Use unidades que acompanhem o zoom e o tamanho de fonte do sistema (`rem`).
 - Contraste: 4,5:1 para texto comum e 3:1 para texto a partir de 18px ou em negrito, nos temas claro e escuro.
 - Alvos de toque: padrão de 44×44px e mínimo de 28×28px, com espaço entre controles vizinhos.

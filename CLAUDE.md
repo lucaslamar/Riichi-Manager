@@ -61,6 +61,7 @@
     - BUSINESS.md: Contém as regras de negócio e lógica específica do domínio do Riichi Mahjong.
     - PATTERNS.md: Contém os padrões de desenvolvimento adotados no projeto, como convenções de código e boas práticas.
     - DESIGN.md: Contém as diretrizes de design de interface mobile baseadas no Human Interface Guidelines da Apple (skill `.claude/skills/apple-design`).
+    - ACESSIBILIDADE.md: Contém as regras fixas de acessibilidade e o que fica nos ajustes. Consulte antes de criar ou mudar qualquer tela.
     - REFERENCES.md: Fontes e inspirações usadas em regras e telas (regulamentos oficiais, artigos, apps de referência), com o que foi aproveitado de cada uma.
     - ROADMAP.md: Ideias discutidas e ainda não implementadas, decisões adiadas e propostas aguardando aprovação.
     - CHECKLIST.md: Contém uma lista de verificação para garantir que atendeu a todos os critérios de aceitação e convenções de desenvolvimento do projeto ao realizar alterações na _codebase_.

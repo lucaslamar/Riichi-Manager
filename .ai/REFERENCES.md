@@ -72,3 +72,9 @@ Fontes usadas em regras e telas. Ao usar uma fonte nova, registre aqui. O reposi
 ## Treino
 
 - **Shanten Training do mjlab** (mjlab.app/en/training/shanten, mostrado pelo usuário em 03/12/2026): a ideia do treino sem fim, em que cada resposta traz outra mão em vez de uma sessão com fim, e dos ajustes de pedras (Normal, No Honor e Two Suit, que viraram Todas, Sem honras e Só man e pin). Do Simples do mjlab, que já mostra mão de um naipe só com várias esperas, veio a mistura sem escolha de dificuldade e a opção Um naipe só (03/12/2026). Ficaram de fora o modo contra o tempo e o placar dos jogadores. Nada de layout, textos ou mãos copiados.
+
+## Acessibilidade
+
+- **eMAG Conteudista, "Módulo 2, Web Acessível"** (Enap, novembro de 2016): curso que serviu de roteiro para as 12 regras fixas de `ACESSIBILIDADE.md`. Ele ensina a WCAG 2.0. Onde está mais antigo, vale a WCAG 2.2 AA. Regras reescritas com as palavras do app, nada copiado.
+- **WCAG 2.2 nível AA** e **ABNT NBR 17225:2025**: contraste, alvo de toque, foco, nomes e títulos.
+- **axe-core** (MPL-2.0): conferência automática em `npm run test:a11y`. É dependência só de desenvolvimento e não entra no app publicado.
