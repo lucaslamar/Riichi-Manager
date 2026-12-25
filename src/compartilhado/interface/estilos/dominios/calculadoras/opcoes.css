@@ -633,7 +633,7 @@
 
 .barra-resumo-rotulo {
   min-width: 56px;
-  color: color-mix(in srgb, var(--cor-texto, #000000) 40%, transparent);
+  color: var(--texto-apoio);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;

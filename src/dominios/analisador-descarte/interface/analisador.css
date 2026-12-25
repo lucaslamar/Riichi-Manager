@@ -192,7 +192,7 @@
 
 .selo-shanten--tenpai {
   background: var(--cor-sucesso, #1a7f37);
-  color: #ffffff;
+  color: var(--sobre-primario);
 }
 
 .linha-status-descarte-espera {

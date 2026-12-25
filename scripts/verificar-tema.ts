@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  TEMA_AZUL,
   TEMA_CLARO,
   VELVET_DARKNESS,
   VELVET_DARKNESS_ALTO_CONTRASTE,
@@ -127,6 +128,44 @@ function pares(paleta: PaletaTema, nome: string) {
 
 pares(VELVET_DARKNESS, 'Velvet Darkness')
 pares(TEMA_CLARO, 'Tema claro')
+
+/** Cor declarada numa regra de um arquivo do app. */
+function corDaRegra(arquivo: string, seletor: string) {
+  const texto = readFileSync(resolve(import.meta.dirname, '../src', arquivo), 'utf8')
+  const inicio = texto.indexOf(`\n${seletor} {`)
+  return texto.slice(inicio, texto.indexOf('}', inicio)).match(/\n\s+color:\s*([^;]+);/)?.[1]
+}
+
+function conferirPar(nome: string, frente: string, fundo: string, minimo = TEXTO) {
+  const razao = contraste(frente, fundo)
+  if (razao < minimo) erros.push(`${nome} = ${razao.toFixed(2)}:1 (mínimo ${minimo}:1)`)
+}
+
+/** Pares fora da paleta: +5 min do relógio, selo de tenpai e rótulo da mão. */
+const TINTA_LED = corDaRegra('dominios/torneio/interface/torneio.css', '.lcd-mais') ?? ''
+const LED = [...readFileSync(resolve(import.meta.dirname, '../src/compartilhado/interface/estilos/base/tokens.css'), 'utf8')
+  .matchAll(/--led-timer:\s*(#[0-9a-f]{6})/g)].map((achado) => achado[1])
+if (!/^#[0-9a-f]{6}$/.test(TINTA_LED)) erros.push('.lcd-mais: a cor precisa ser uma tinta fixa')
+else {
+  for (const led of LED) {
+    // O botão é um degradê até 80% do LED sobre preto.
+    const base = `#${[1, 3, 5].map((i) => Math.round(parseInt(led.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('')}`
+    conferirPar(`.lcd-mais sobre ${led}`, TINTA_LED, led)
+    conferirPar(`.lcd-mais sobre ${base}`, TINTA_LED, base)
+  }
+}
+if (corDaRegra('dominios/analisador-descarte/interface/analisador.css', '.selo-shanten--tenpai') !== 'var(--sobre-primario)') {
+  erros.push('.selo-shanten--tenpai: a cor precisa ser var(--sobre-primario)')
+}
+if (corDaRegra('compartilhado/interface/estilos/dominios/calculadoras/opcoes.css', '.barra-resumo-rotulo') !== 'var(--texto-apoio)') {
+  erros.push('.barra-resumo-rotulo: a cor precisa ser var(--texto-apoio)')
+}
+for (const [nome, paleta] of [['escuro', VELVET_DARKNESS], ['claro', TEMA_CLARO], ['azul', TEMA_AZUL]] as const) {
+  conferirPar(`Tenpai no tema ${nome}`, paleta.onPrimary, paleta.success)
+  for (const fundo of ['background', 'surface', 'surfaceAlt'] as const) {
+    conferirPar(`Rótulo da mão no tema ${nome} (${fundo})`, paleta.textMuted, paleta[fundo])
+  }
+}
 const comAltoContraste = { ...VELVET_DARKNESS, ...VELVET_DARKNESS_ALTO_CONTRASTE }
 pares(comAltoContraste, 'Velvet Darkness + Alto contraste')
 if (contraste(comAltoContraste.border, comAltoContraste.surface) < NAO_TEXTO) {
