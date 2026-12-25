@@ -1018,6 +1018,16 @@ body.teclado-aberto .barra-navegacao-inferior {
     white-space: nowrap;
   }
 
+  /* Sem a seta, o título começa onde o conteúdo começa. */
+  #barra-tela-pc > .titulo-tela:first-child {
+    padding-left: 16px;
+  }
+
+  /* A montagem da mão já recua a barra 12px. */
+  body:has(.card-mao-completa.etapa-montagem) #barra-tela-pc > .titulo-tela:first-child {
+    padding-left: 4px;
+  }
+
   .barra-tela-pc > :not(.botao-voltar-tela, .titulo-tela) {
     display: flex;
     flex: none;

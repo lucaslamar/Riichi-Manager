@@ -213,15 +213,6 @@ export default function PaginaMesasSorteadas({
             <button
               type="button"
               className="cm-btn-icone"
-              aria-label={t('match.club.abortMeeting')}
-              title={t('match.club.abortMeeting')}
-              onClick={() => setAbortandoEncontro(true)}
-            >
-              <i className="fas fa-ban" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="cm-btn-icone"
               aria-label={t('match.club.share')}
               title={t('match.club.share')}
               aria-haspopup="dialog"
@@ -424,6 +415,19 @@ export default function PaginaMesasSorteadas({
               >
                 <i className="fas fa-arrow-rotate-left" aria-hidden="true" />
                 <span>{t('match.clubDay.resetDay')}</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="trn-menu--perigo"
+                onClick={() => {
+                  setMenu(false)
+                  setAbortandoEncontro(true)
+                }}
+              >
+                <i className="fas fa-ban" aria-hidden="true" />
+                <span>{t('match.club.abortMeeting')}</span>
               </button>
             </li>
           </ul>

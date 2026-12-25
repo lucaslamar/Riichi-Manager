@@ -2070,3 +2070,16 @@ body:has(.ptd-modulo) {
     content: '';
   }
 }
+
+/* Em pé: Iniciar mesa na mesma coluna dos assentos e das regras (616px, 856px no iPad grande). */
+@media (min-width: 641px) and (orientation: portrait) {
+  .ptd-setup > .ptd-rodape-fixo {
+    padding-inline: max(32px, calc((100% - 616px) / 2));
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 1000px) and (orientation: portrait) {
+  .ptd-setup > .ptd-rodape-fixo {
+    padding-inline: max(32px, calc((100% - 856px) / 2));
+  }
+}
