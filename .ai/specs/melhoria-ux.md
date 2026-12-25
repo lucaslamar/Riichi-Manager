@@ -8,7 +8,7 @@ Travados: iPhone 390×844 (só muda pelos objetivos 5 a 12), iPad mini e Pro 13 
 
 - [x] 0 · Capturas dos iPads em dia com o menu atual
 - [x] 1 · Celular estreito (320 a 374px): nada cortado nem sobreposto
-- [ ] 2 · PC com a janela em pé: título, voltar e ações
+- [x] 2 · PC com a janela em pé: título, voltar e ações
 - [ ] 3 · Tablet em pé: tabela de Han e Fu dentro da célula
 - [ ] 4 · Celular deitado e dobráveis
 - [ ] 5 · Contraste AA do +5, do tenpai e do rótulo da mão

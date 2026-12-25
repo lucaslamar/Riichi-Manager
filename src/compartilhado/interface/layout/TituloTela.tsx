@@ -9,7 +9,8 @@ export const ID_TITULO_TELA = 'cabecalho-tela'
 /** No PC com mouse, o título e as ações vão para a barra de ferramentas no topo do conteúdo. */
 export const ID_BARRA_TELA = 'barra-tela-pc'
 export const SELETOR_TITULO_TELA = `#${ID_TITULO_TELA} .titulo-tela, #${ID_BARRA_TELA} .titulo-tela`
-const CONSULTA_PC = '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+/** A mesma de `#barra-tela-pc` em cabecalho.css: com a janela em pé, o título fica no cabeçalho. */
+const CONSULTA_PC = '(min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine)'
 
 // Só depois do primeiro toque ou tecla: ao abrir o app, o foco fica onde o sistema pôs.
 let pessoaInteragiu = false
