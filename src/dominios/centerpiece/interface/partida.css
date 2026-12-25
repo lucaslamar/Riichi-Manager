@@ -64,6 +64,15 @@
   text-align: center;
 }
 
+.ptd-estado-vazio {
+  display: grid;
+  justify-items: center;
+}
+
+.ptd-estado-vazio > button {
+  min-height: 44px;
+}
+
 .ptd-rotulo {
   margin: 12px 0 8px;
   color: var(--texto-principal);

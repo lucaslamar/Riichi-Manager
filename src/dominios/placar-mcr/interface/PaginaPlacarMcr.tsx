@@ -397,6 +397,7 @@ export default function PaginaPlacarMcr() {
         aoAbrir={abrir}
         aoAbrirTorneio={(id) => setVista({ tipo: 'torneio', id })}
         aoAbrirTemporada={(id) => setVista({ tipo: 'temporada', id })}
+        aoRegistrarPartida={() => setVista({ tipo: 'registrar' })}
       />
     )
   }
@@ -408,6 +409,7 @@ export default function PaginaPlacarMcr() {
         aoAbrirMesa={abrir}
         aoAbrirSorteio={() => setVista({ tipo: 'mesasClube' })}
         aoAbrirTorneio={(id) => setVista({ tipo: 'torneio', id })}
+        aoNovaPartida={() => setVista({ tipo: 'novo' })}
       />
     )
   }

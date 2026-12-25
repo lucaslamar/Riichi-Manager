@@ -13,6 +13,7 @@ import { partidasDoHistorico } from '../../logica/ranking'
 import { cadeirasDaPartida } from '../../logica/partida'
 import { penalidadesDaPartida } from '../../logica/penalidades'
 import { filtrarHistorico, type FiltroTipoMesa } from '../../logica/tipoDaMesa'
+import EstadoVazio from '../componentes/EstadoVazio'
 import FiltroTipo from '../componentes/FiltroTipo'
 import BuscaFiltrosLista from '../componentes/BuscaFiltrosLista'
 import {
@@ -268,7 +269,11 @@ export default function PaginaHistorico({
           filtrosLista={filtrosLista}
         />
       ) : historico.length === 0 ? (
-        <p className="ptd-vazio">{t('match.history.empty')}</p>
+        <EstadoVazio
+          texto={t('match.history.none')}
+          rotuloAcao={t('match.manual.title')}
+          aoAgir={aoRegistrarPartida}
+        />
       ) : (
         <>
           {filtrado.length === 0 && <p className="ptd-vazio">{t('match.history.noMatch')}</p>}

@@ -12,6 +12,7 @@ import { useTorneios } from '@/dominios/torneio/interface/hooks/useTorneios'
 import { useSubtituloTorneio } from '@/dominios/torneio/interface/textoTorneio'
 import { mesasRegistradas } from '../../logica/encontroClube'
 import type { FiltroTipoMesa } from '../../logica/tipoDaMesa'
+import EstadoVazio from '../componentes/EstadoVazio'
 import FiltroTipo from '../componentes/FiltroTipo'
 import BuscaFiltrosLista from '../componentes/BuscaFiltrosLista'
 import {
@@ -46,12 +47,14 @@ export default function PaginaEmAndamento({
   aoAbrirMesa,
   aoAbrirSorteio,
   aoAbrirTorneio,
+  aoNovaPartida,
   aoRetomar,
 }: {
   aoVoltar: () => void
   aoAbrirMesa: (id: string) => void
   aoAbrirSorteio: () => void
   aoAbrirTorneio: (id: string) => void
+  aoNovaPartida: () => void
   /** Retomar uma salva para continuar. Sem ela (MCR), a lista não mostra salvas. */
   aoRetomar?: (id: string) => void
 }) {
@@ -277,7 +280,11 @@ export default function PaginaEmAndamento({
       )}
       {!nada && <FiltroTipo valor={filtro} aoMudar={setFiltro} />}
       {nada ? (
-        <p className="ptd-vazio">{t('match.home.noneOpen')}</p>
+        <EstadoVazio
+          texto={t('match.home.noneOpen')}
+          rotuloAcao={t('match.home.newGame')}
+          aoAgir={aoNovaPartida}
+        />
       ) : visiveis.length === 0 ? (
         <p className="ptd-vazio">{t('match.listFilters.noResults')}</p>
       ) : (

@@ -49,6 +49,9 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
           }),
         ]
 
+  // "0 de 0 certas" não diz nada: a linha aparece na primeira resposta, sem a tela pular.
+  const semResposta = modo !== 'pontos' && treino.respondidas === 0
+
   if (jogando) return <TelaSimulador maoInicial={jogando} aoSair={() => setJogando(null)} />
 
   return (
@@ -65,7 +68,7 @@ export function SessaoTreino({ modo, aoSair }: { modo: ModoComPerguntas; aoSair:
         }
       />
       {/* Placar numa linha discreta (pedido do usuário em 17/12/2026). O leitor de tela ouve a frase inteira. */}
-      <p className="treino-placar" role="status">
+      <p className={`treino-placar${semResposta ? ' treino-placar--vazio' : ''}`} role="status">
         <span className="sr-only">
           {placar.join(', ')}
           {treino.sequencia > 0 && `, ${t('training.stats.streak', { n: treino.sequencia })}`}

@@ -2277,7 +2277,8 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "none": "終了した対局はまだありません。"
     },
     "ranking": {
       "period": "Period",
@@ -4523,7 +4524,7 @@
       "lead": "あなたのリード:{{name}}が追いつくには",
       "missing": "比較するには、二人とも現在のフィルターでランキングに入っている必要があります。",
       "mark": "自分を設定すると{{name}}と比較できます。",
-      "markHow": "プロフィールの実績で、自分が誰かを選んでください。",
+      "markHow": "プロフィールの「編集」ボタンで選んでください。",
       "markButton": "プロフィールへ"
     },
     "yaku": {

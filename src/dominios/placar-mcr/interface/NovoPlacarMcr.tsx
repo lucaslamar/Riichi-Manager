@@ -18,6 +18,7 @@ import {
 } from '../logica/placar'
 import { CHAVES_VENTO } from './nomes'
 import { acoesPlacaresMcr } from './usePlacaresMcr'
+import { tituloVento } from '@/dominios/centerpiece/interface/tituloVento'
 // O mesmo visual da Nova partida do Riichi (assentos, resumo das regras e rodapé).
 import '@/dominios/centerpiece/interface/partida.css'
 
@@ -122,7 +123,7 @@ export default function NovoPlacarMcr({
 
       {escolhendo !== null && (
         <SeletorJogador
-          titulo={KANJI_VENTO[ORDEM_VENTOS[escolhendo]]}
+          titulo={tituloVento(t(CHAVES_VENTO[escolhendo]), KANJI_VENTO[ORDEM_VENTOS[escolhendo]])}
           idsEscolhidos={preenchidos}
           aoFechar={() => setEscolhendo(null)}
           // Como na Nova partida do Riichi: tocar em quem está na mesa tira a pessoa do lugar.

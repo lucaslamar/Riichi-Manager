@@ -14,6 +14,7 @@ import { partidaDoHistoricoMcr } from '../logica/rankingMcr'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import BuscaFiltrosLista from '@/dominios/centerpiece/interface/componentes/BuscaFiltrosLista'
+import EstadoVazio from '@/dominios/centerpiece/interface/componentes/EstadoVazio'
 import FiltroTipo from '@/dominios/centerpiece/interface/componentes/FiltroTipo'
 import {
   FILTROS_LISTA_PADRAO,
@@ -42,12 +43,14 @@ export default function HistoricoPlacarMcr({
   aoAbrir,
   aoAbrirTorneio,
   aoAbrirTemporada,
+  aoRegistrarPartida,
 }: {
   finalizados: readonly PlacarMcr[]
   aoVoltar: () => void
   aoAbrir: (id: string) => void
   aoAbrirTorneio: (id: string) => void
   aoAbrirTemporada: (id: string) => void
+  aoRegistrarPartida: () => void
 }) {
   const { t, idioma, numero } = useI18n()
   const { torneios } = useTorneios()
@@ -154,7 +157,11 @@ export default function HistoricoPlacarMcr({
           filtrosLista={filtros}
         />
       ) : finalizados.length === 0 ? (
-        <p className="ptd-vazio">{t('match.history.empty')}</p>
+        <EstadoVazio
+          texto={t('match.history.none')}
+          rotuloAcao={t('match.manual.title')}
+          aoAgir={aoRegistrarPartida}
+        />
       ) : (
         <>
           {lista.length === 0 && <p className="ptd-vazio">{t('match.history.noMatch')}</p>}

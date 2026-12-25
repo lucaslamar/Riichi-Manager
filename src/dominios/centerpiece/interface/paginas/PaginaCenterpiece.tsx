@@ -452,6 +452,7 @@ function TelasCenterpiece({
         aoVoltar={voltar}
         aoAbrirMesa={(id) => abrirMesa({ nome: 'mesa', id })}
         aoAbrirSorteio={() => abrir({ nome: 'mesasSorteadas' })}
+        aoNovaPartida={() => abrir({ nome: 'setup' })}
         aoRetomar={(id) => abrir({ nome: 'retomar', id })}
         aoAbrirTorneio={(id) => abrir({ nome: 'torneio', id })}
       />

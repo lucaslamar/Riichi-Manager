@@ -21,6 +21,7 @@ import {
   formatarDinheiro,
   type ConfigApostas,
 } from '@/dominios/apostas/logica/apostas'
+import { tituloVento } from '../tituloVento'
 
 /** Setup: tipo de partida, assentos 2×2, resumo das regras e "Iniciar mesa". */
 export default function SetupPartida({
@@ -165,7 +166,10 @@ export default function SetupPartida({
 
       {escolhendo !== null && (
         <SeletorJogador
-          titulo={KANJI_VENTO[ORDEM_VENTOS[escolhendo]]}
+          titulo={tituloVento(
+            t(`winds.${['east', 'south', 'west', 'north'][escolhendo]}`),
+            KANJI_VENTO[ORDEM_VENTOS[escolhendo]],
+          )}
           idsEscolhidos={preenchidos}
           aoFechar={() => setEscolhendo(null)}
           // Tocar em quem já está na mesa tira essa pessoa do lugar; o lugar fica livre.

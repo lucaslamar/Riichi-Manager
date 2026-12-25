@@ -2277,7 +2277,8 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "none": "还没有已结束的对局。"
     },
     "ranking": {
       "period": "Period",
@@ -4523,7 +4524,7 @@
       "lead": "你的领先:{{name}}追上你还需要",
       "missing": "要比较,两人都需要在当前筛选的排名中。",
       "mark": "标记你是谁,即可与{{name}}比较。",
-      "markHow": "在个人资料的成就中选择你是谁。",
+      "markHow": "在个人中用“编辑”按钮选择。",
       "markButton": "前往个人资料"
     },
     "yaku": {

@@ -2307,7 +2307,8 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "none": "Todavía no hay partidas terminadas."
     },
     "ranking": {
       "period": "Period",
@@ -4593,7 +4594,7 @@
       "lead": "Tu ventaja: lo que le falta a {{name}} para alcanzarte",
       "missing": "Para comparar, los dos deben aparecer en el Ranking con los filtros actuales.",
       "mark": "Marca quién eres para compararte con {{name}}.",
-      "markHow": "Elige quién eres en el Perfil, en Logros.",
+      "markHow": "Elígelo en Perfil, con el botón Editar.",
       "markButton": "Ir al Perfil"
     },
     "yaku": {

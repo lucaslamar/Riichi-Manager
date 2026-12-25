@@ -11,6 +11,7 @@ import { useRankingGeral } from '../hooks/useRankingGeral'
 import { useEu } from '@/dominios/jogadores/interface/hooks/useEu'
 import ModalFiltrosRanking from '../componentes/ModalFiltrosRanking'
 import BlocoConfrontos from '../componentes/BlocoConfrontos'
+import EstadoVazio from '../componentes/EstadoVazio'
 import { nomesNoRanking } from '../componentes/nomesNoRanking'
 import '../componentes/ranking-filtros.css'
 import FerramentasDev from '../componentes/FerramentasDev'
@@ -242,8 +243,18 @@ export default function PaginaRanking({
         />
       )}
 
-      {linhas.length === 0 ? (
-        <p className="ptd-vazio">{t('match.ranking.empty')}</p>
+      {linhas.length === 0 && ativos.length === 0 ? (
+        <EstadoVazio
+          texto={t('match.history.none')}
+          rotuloAcao={t('match.manual.title')}
+          aoAgir={aoRegistrarPartida}
+        />
+      ) : linhas.length === 0 ? (
+        <EstadoVazio
+          texto={t('match.ranking.empty')}
+          rotuloAcao={t('match.ranking.filters.clear')}
+          aoAgir={() => setFiltros(FILTROS_PADRAO)}
+        />
       ) : (
         <ol className="ptd-ranking">
           {linhas.map((linha, indice) => {

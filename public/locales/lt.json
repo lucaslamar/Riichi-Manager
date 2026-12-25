@@ -2346,7 +2346,8 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "none": "Baigtų partijų dar nėra."
     },
     "ranking": {
       "period": "Period",
@@ -4676,7 +4677,7 @@
       "lead": "Jūsų persvara: ko reikia {{name}}, kad pavytų",
       "missing": "Kad palygintumėte, abu turite būti reitinge su dabartiniais filtrais.",
       "mark": "Pažymėkite, kas esate, kad palygintumėte save su {{name}}.",
-      "markHow": "Pasirinkite, kas jūs esate, profilio pasiekimuose.",
+      "markHow": "Pasirinkite skiltyje Profilis, mygtuku Keisti.",
       "markButton": "Į profilį"
     },
     "yaku": {

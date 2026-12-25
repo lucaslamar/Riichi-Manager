@@ -2300,7 +2300,8 @@
         "paarenchan": "Paarenchan",
         "desfazer": "Undo",
         "legado": "Older action"
-      }
+      },
+      "none": "No finished games yet."
     },
     "ranking": {
       "period": "Period",
@@ -4570,7 +4571,7 @@
       "lead": "Your lead: what {{name}} needs to catch you",
       "missing": "To compare, both of you need to show up in the Ranking with the current filters.",
       "mark": "Mark who you are to compare yourself with {{name}}.",
-      "markHow": "Choose who you are in the Profile, under Achievements.",
+      "markHow": "Choose it in Profile, with the Edit button.",
       "markButton": "Go to the Profile"
     },
     "yaku": {

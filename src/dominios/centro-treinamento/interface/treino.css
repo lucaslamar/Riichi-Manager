@@ -112,6 +112,10 @@
   font-weight: 700;
 }
 
+.treino-placar--vazio {
+  visibility: hidden;
+}
+
 .treino-placar-separador {
   margin: 0 6px;
 }
