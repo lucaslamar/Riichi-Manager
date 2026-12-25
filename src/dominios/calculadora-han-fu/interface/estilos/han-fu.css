@@ -1118,3 +1118,11 @@
     font-size: 2.1rem;
   }
 }
+
+/* Tablet em pé: Tsumo embaixo de Ron, para "2.000-4.000" caber na célula. */
+@media (min-width: 768px) and (max-width: 899px) and (min-height: 561px) and (orientation: portrait) {
+  .tabela-referencia-han-fu.transposta .pagamentos-referencia-han-fu {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+}
