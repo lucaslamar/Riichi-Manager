@@ -5601,3 +5601,11 @@
     box-shadow: 0 -8px 16px -8px rgb(0 0 0 / 0.35);
   }
 }
+
+/* Dobráveis em pé: o cabeçalho tem 75px, não os 67px do tablet. Até 743px, para
+   não mexer no iPad mini (744px). */
+@media (min-width: 641px) and (max-width: 743px) and (orientation: portrait) {
+  body:has(.card-mao-completa.etapa-montagem) main.conteudo-principal {
+    height: calc(100dvh - 75px - 56px - env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -436,6 +436,16 @@
     aspect-ratio: auto;
   }
 
+  /* O que falta fica na linha de cima e os ícones embaixo, sem um cobrir o outro. */
+  .fin-rodape > .trn-rodape-topo {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .fin-rodape > .trn-rodape-topo > .clb-contagem {
+    flex: 1 0 100%;
+  }
+
   .fin-rodape > .ptd-btn-largo {
     padding-inline: 8px;
     font-size: 0.875rem;

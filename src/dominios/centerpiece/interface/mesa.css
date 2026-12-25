@@ -40,6 +40,13 @@
   }
 }
 
+/* Dobráveis em pé: 75px. Até 743px, para não mexer no iPad mini (744px). */
+@media (min-width: 641px) and (max-width: 743px) and (orientation: portrait) {
+  .mesa-tela {
+    --mesa-altura-cabecalho: 75px;
+  }
+}
+
 /* O simples tem mais botões: a mesa encolhe, sem passar do mínimo legível. */
 .mesa-tela--simples {
   /* Reserva a faixa roxa, para a mesa encolher em vez de passar da tela. */
