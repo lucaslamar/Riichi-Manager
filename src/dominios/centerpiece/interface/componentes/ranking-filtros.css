@@ -474,8 +474,15 @@
     font-size: 1rem;
   }
 
-  .ptd-filtro-historico button {
+  .ptd-filtro-historico button,
+  .ptd-filtro-tipo-opcao {
     min-height: 44px;
+  }
+
+  .cm-lista .cm-btn-icone,
+  .cm-grupos .cm-btn-icone {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -484,5 +491,27 @@
   .anl-densidade .ptd-segmento,
   .anl-tela .anl-compartilhar {
     min-height: 44px;
+  }
+}
+
+/* Celular: alvo de 44px, com o ícone do mesmo tom dos outros. */
+@media (max-width: 640px) {
+  .rkf-icone {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+    opacity: 1;
+  }
+}
+
+/* Os seis ícones do Ranking numa linha só. */
+@media (max-width: 359px) {
+  .rkf-barra {
+    column-gap: 0;
+  }
+
+  .rkf-separador {
+    display: none;
   }
 }

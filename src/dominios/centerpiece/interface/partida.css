@@ -2051,3 +2051,22 @@ body:has(.ptd-modulo) {
     letter-spacing: -0.01em;
   }
 }
+
+/* Celular: a etiqueta segue pequena e a área de toque em volta tem 44px. */
+@media (max-width: 640px) {
+  .ptd-filtro-tipo {
+    row-gap: 12px;
+    margin-block: 6px 10px;
+  }
+
+  .ptd-filtro-tipo-opcao {
+    position: relative;
+    min-height: 32px;
+  }
+
+  .ptd-filtro-tipo-opcao::after {
+    position: absolute;
+    inset: -6px 0;
+    content: '';
+  }
+}

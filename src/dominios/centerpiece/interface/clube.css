@@ -912,7 +912,8 @@ body.teclado-aberto .clb-enviar {
   }
 
   .cm-expandir::after {
-    inset: -12px -14px;
+    /* 44px para a esquerda: à direita já começa o botão de compartilhar. */
+    inset: -12px -8px -12px -20px;
   }
 
   .cm-apoio {
@@ -1208,4 +1209,14 @@ body.teclado-aberto .clb-enviar {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* Celular: alvo de 44px nos ícones dos cards. */
+@media (max-width: 640px) {
+  .cm-lista .cm-btn-icone,
+  .cm-grupos .cm-btn-icone {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
 }
