@@ -1091,3 +1091,30 @@
     min-height: 44px;
   }
 }
+
+/* Celular estreito: o botão + não cobre o número, nem com Fu 110. */
+@media (max-width: 374px) {
+  .controle-han-fu {
+    padding-inline: 8px;
+  }
+
+  .controle-han-fu-corpo {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0;
+  }
+
+  .controle-han-fu-corpo strong {
+    min-width: 0;
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .controles-principais-han-fu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controle-han-fu-corpo strong {
+    font-size: 2.1rem;
+  }
+}

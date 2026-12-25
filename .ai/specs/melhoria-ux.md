@@ -7,7 +7,7 @@ Travados: iPhone 390×844 (só muda pelos objetivos 5 a 12), iPad mini e Pro 13 
 ## Parte A · UX
 
 - [x] 0 · Capturas dos iPads em dia com o menu atual
-- [ ] 1 · Celular estreito (320 a 374px): nada cortado nem sobreposto
+- [x] 1 · Celular estreito (320 a 374px): nada cortado nem sobreposto
 - [ ] 2 · PC com a janela em pé: título, voltar e ações
 - [ ] 3 · Tablet em pé: tabela de Han e Fu dentro da célula
 - [ ] 4 · Celular deitado e dobráveis

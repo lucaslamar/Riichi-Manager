@@ -232,7 +232,7 @@ export default function PaginaMesasTorneio({
             {podeEncerrar(torneio) && (
               <button
                 type="button"
-                className="cm-btn-icone"
+                className="cm-btn-icone trn-acao-no-menu"
                 aria-label={t('tournament.ranking.finish')}
                 title={t('tournament.ranking.finish')}
                 aria-haspopup="dialog"
@@ -252,7 +252,7 @@ export default function PaginaMesasTorneio({
             </button>
             <button
               type="button"
-              className="cm-btn-icone"
+              className="cm-btn-icone trn-acao-no-menu"
               aria-label={t('tournament.share.title')}
               title={t('tournament.share.title')}
               aria-haspopup="dialog"

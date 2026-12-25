@@ -2038,3 +2038,16 @@ body:has(.ptd-modulo) {
   }
 }
 
+
+/* Celular muito estreito: as porcentagens do Ranking não encostam umas nas outras. */
+@media (max-width: 359px) {
+  .ptd-metricas {
+    grid-template-columns: 1.1fr 0.9fr 1.1fr 1.1fr 1fr;
+    gap: 2px;
+  }
+
+  .ptd-metricas dd {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
+}

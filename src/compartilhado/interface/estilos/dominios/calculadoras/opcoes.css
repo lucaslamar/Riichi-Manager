@@ -1221,3 +1221,28 @@
     }
   }
 }
+
+/* Celular muito estreito: as pedras quebram linha em vez de alargar a página. */
+@media (max-width: 359px) {
+  .barra-resumo-mao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .barra-resumo-linha {
+    min-width: 0;
+  }
+
+  .barra-resumo-tiles {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .barra-resumo-tile .tile-img {
+    width: 13px;
+    height: 18px;
+  }
+
+  .barra-resumo-rotulo {
+    min-width: 40px;
+  }
+}

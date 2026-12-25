@@ -1983,3 +1983,23 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
     filter: brightness(1.04);
   }
 }
+
+/* Celular estreito: a hora cheia cabe ao lado do iniciar. */
+@media (max-width: 374px) {
+  .lcd-digitos {
+    font-size: 2.125rem;
+  }
+}
+
+/* Celular: Encerrar e Compartilhar ficam só no menu ⋮, e o título da rodada cabe. */
+@media (max-width: 379px) {
+  .trn-acoes-rodada .trn-acao-no-menu {
+    display: none;
+  }
+
+  /* "Mesas sorteadas" em até duas linhas, inteiro mesmo a 320px. */
+  .cabecalho-tela:has(> .trn-acoes-rodada) > .titulo-tela {
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
