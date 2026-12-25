@@ -571,6 +571,26 @@
   }
 }
 
+/* Folha que sobe de baixo: o traço no topo mostra que dá para arrastar. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .modal {
+    position: relative;
+  }
+
+  .modal::before {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--texto-apoio) 40%, transparent);
+    content: '';
+    pointer-events: none;
+  }
+}
+
 /* ─── Celular deitado: painel à direita, com a altura toda ────────────────── */
 @media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
   .modal-fundo {

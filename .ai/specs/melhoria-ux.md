@@ -15,7 +15,7 @@ Travados: iPhone 390×844 (só muda pelos objetivos 5 a 12), iPad mini e Pro 13 
 - [x] 6 · Toque de 44px no celular
 - [x] 7 · Colunas, margens e menu iguais entre as telas
 - [x] 8 · Textos e estados vazios com o próximo passo
-- [ ] 9 · Indicador de arrastar nas folhas
+- [x] 9 · Indicador de arrastar nas folhas
 
 ## Parte B · Acessibilidade
 
