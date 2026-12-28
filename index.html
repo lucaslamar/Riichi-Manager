@@ -39,6 +39,12 @@
           'data-pedras',
           pedras === 'brancas' || pedras === 'pretas' ? pedras : escuro ? 'brancas' : 'pretas',
         )
+        // Ajustes › Acessibilidade: tamanho do texto e cores para daltonismo.
+        try {
+          var texto = localStorage.getItem('riichi-manager-tamanho-texto')
+          if (texto === 'grande' || texto === 'maior' || texto === 'maximo') raiz.setAttribute('data-texto', texto)
+          if (localStorage.getItem('riichi-manager-daltonismo') === 'true') raiz.setAttribute('data-daltonismo', '')
+        } catch (erro) {}
         raiz.style.colorScheme = escuro ? 'dark' : 'light'
         if (escuro) {
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B090F')
@@ -62,13 +68,24 @@
   <body>
     <!-- Preferências de uso antes da primeira pintura (ver PreferenciasProvider). -->
     <script>
-      ;['alto-contraste', 'modo-compacto', 'toque-ampliado'].forEach(function (classe) {
-        try {
-          if (localStorage.getItem('riichi-manager-' + classe) === 'true') {
-            document.body.classList.add(classe)
+      ;(function () {
+        function ler(nome) {
+          try {
+            return localStorage.getItem('riichi-manager-' + nome)
+          } catch (erro) {
+            return null
           }
-        } catch (erro) {}
-      })
+        }
+        // Sem o ajuste novo, vale o alto contraste antigo.
+        var contraste = ler('contraste') || (ler('alto-contraste') === 'true' ? 'ligado' : 'automatico')
+        var classes = {
+          'alto-contraste': contraste === 'ligado',
+          'menos-movimento': ler('movimento') === 'reduzido',
+          'modo-compacto': ler('modo-compacto') === 'true',
+          'toque-ampliado': ler('toque-ampliado') === 'true',
+        }
+        for (var classe in classes) if (classes[classe]) document.body.classList.add(classe)
+      })()
     </script>
     <!-- React monta aqui. Sem JavaScript o app não funciona. -->
     <div id="app"></div>

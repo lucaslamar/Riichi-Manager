@@ -23,7 +23,7 @@ const CHAVE_NARRACAO = 'riichi-manager-narracao'
 export const VELOCIDADE_MINIMA = 0.5
 export const VELOCIDADE_MAXIMA = 2
 const VELOCIDADE_PADRAO = 1.2
-const PADRAO: ConfigNarracao = {
+export const NARRACAO_PADRAO: ConfigNarracao = {
   ativa: false,
   velocidade: VELOCIDADE_PADRAO,
   idiomaPedras: 'pt',
@@ -43,11 +43,11 @@ function lerConfig(): ConfigNarracao {
       saida: salvo.saida === 'leitor' ? 'leitor' : 'voz',
     }
   } catch {
-    return PADRAO
+    return NARRACAO_PADRAO
   }
 }
 
-let config: ConfigNarracao = typeof window === 'undefined' ? PADRAO : lerConfig()
+let config: ConfigNarracao = typeof window === 'undefined' ? NARRACAO_PADRAO : lerConfig()
 const ouvintes = new Set<() => void>()
 
 export const lerNarracao = () => config

@@ -7,7 +7,7 @@ import type { PreferenciaTema } from '@/compartilhado/tema/temas'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
 import { CHAVE_LIMITE_DETALHES } from '@/services/storage/armazenamentoDados'
 import { lerLimiteDetalhes } from '@/services/storage/partidaArmazenada'
-import CartaoNarracao from './CartaoNarracao'
+import GrupoAcessibilidade from './GrupoAcessibilidade'
 import CartaoModoMahjong from './CartaoModoMahjong'
 import './pagina-regras.css'
 
@@ -113,13 +113,8 @@ export default function ListaAjustesApp({ antesDaTela }: {
         </div>
       </div>
 
-      <CartaoSwitch
-        icone="fa-circle-half-stroke"
-        titulo={t('pages.highContrast')}
-        descricao={t('pages.highContrastHelp')}
-        ligado={preferencias.altoContraste}
-        aoMudar={(ligado) => preferencias.alterar('altoContraste', ligado)}
-      />
+      <GrupoAcessibilidade />
+
       <CartaoSwitch
         icone="fa-compress"
         titulo={t('pages.compactMode')}
@@ -127,14 +122,6 @@ export default function ListaAjustesApp({ antesDaTela }: {
         ligado={preferencias.modoCompacto}
         aoMudar={(ligado) => preferencias.alterar('modoCompacto', ligado)}
       />
-      <CartaoSwitch
-        icone="fa-hand-pointer"
-        titulo={t('pages.largeTouchTargets')}
-        descricao={t('pages.largeTouchTargetsHelp')}
-        ligado={preferencias.toqueAmpliado}
-        aoMudar={(ligado) => preferencias.alterar('toqueAmpliado', ligado)}
-      />
-      <CartaoNarracao />
 
       {antesDaTela}
       {temTelaCheia && (
