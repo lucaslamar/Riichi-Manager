@@ -1026,16 +1026,6 @@ body.teclado-aberto .barra-navegacao-inferior {
     white-space: nowrap;
   }
 
-  /* Sem a seta, o título começa onde o conteúdo começa. */
-  #barra-tela-pc > .titulo-tela:first-child {
-    padding-left: 16px;
-  }
-
-  /* A montagem da mão já recua a barra 12px. */
-  body:has(.card-mao-completa.etapa-montagem) #barra-tela-pc > .titulo-tela:first-child {
-    padding-left: 4px;
-  }
-
   .barra-tela-pc > :not(.botao-voltar-tela, .titulo-tela) {
     display: flex;
     flex: none;
@@ -1068,6 +1058,19 @@ body.teclado-aberto .barra-navegacao-inferior {
   .barra-tela-pc > :not(.botao-voltar-tela, .titulo-tela) button[title]:hover {
     color: var(--cor-texto, #0f172a);
     background: color-mix(in srgb, var(--cor-texto, #000000) 6%, transparent);
+  }
+}
+
+/* No PC, sem a seta, o título começa onde o conteúdo começa. As faixas deixam de fora os iPads deitados, travados. */
+@media (min-width: 1377px) and (orientation: landscape) and (hover: hover) and (pointer: fine),
+  (min-width: 1024px) and (max-height: 743px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  #barra-tela-pc > .titulo-tela:first-child {
+    padding-left: 16px;
+  }
+
+  /* A montagem da mão já recua a barra 12px. */
+  body:has(.card-mao-completa.etapa-montagem) #barra-tela-pc > .titulo-tela:first-child {
+    padding-left: 4px;
   }
 }
 
