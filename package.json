@@ -69,7 +69,9 @@
     "test:fan-mcr": "tsx scripts/verificar-fan-mcr.ts",
     "test:placar-mcr": "tsx scripts/verificar-placar-mcr.ts",
     "test:tutorial-mcr": "tsx scripts/verificar-tutorial-mcr.ts",
-    "test:ipad": "playwright test"
+    "test:ipad": "playwright test tests/ipad.spec.ts",
+    "test:ux": "playwright test tests/ux-layout.spec.ts --fully-parallel",
+    "test:a11y": "playwright test tests/acessibilidade.spec.ts --fully-parallel"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.5.2",
@@ -93,6 +95,7 @@
     "@types/react-dom": "^18.2.0",
     "@vitejs/plugin-basic-ssl": "^1.2.0",
     "@vitejs/plugin-react": "^4.2.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.0.0",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.0",
