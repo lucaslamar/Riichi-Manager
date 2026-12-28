@@ -486,7 +486,11 @@ export default function ConstrutorMao({
         linhaAnalise={
           <>
             {desfazerDescarte.pedra && (
-              <AvisoDesfazerDescarte pedra={desfazerDescarte.pedra} aoDesfazer={desfazerDescarte.desfazer} />
+              <AvisoDesfazerDescarte
+                pedra={desfazerDescarte.pedra}
+                aoDesfazer={desfazerDescarte.desfazer}
+                aoFechar={desfazerDescarte.dispensar}
+              />
             )}
             {analise.resultado ? (
               <LinhaStatusDescarte

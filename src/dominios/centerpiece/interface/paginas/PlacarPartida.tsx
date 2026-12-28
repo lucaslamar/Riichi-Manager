@@ -71,6 +71,8 @@ import {
   sequenciaPaarenchan,
 } from '../../logica/historicoAcoes'
 import { lerYakusLocais, useYakusLocais } from '@/compartilhado/configuracoes/useYakusLocais'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import { usePartidas } from '../hooks/usePartidas'
 import { useTimerVez } from '../hooks/useTimerVez'
 
@@ -194,12 +196,12 @@ export default function PlacarPartida({ partida, aoSair, aoTrocarDeMesa, aoFinal
         : ''
 
   useEffect(() => () => temporizadoresAviso.current.forEach((id) => window.clearTimeout(id)), [])
+  const fecharAviso = (id: number) => setAvisos((atuais) => atuais.filter((aviso) => aviso.id !== id))
   const mostrarAviso = (texto: string) => {
     const id = (proximoAviso.current += 1)
     setAvisos((atuais) => [...atuais.slice(-2), { id, texto }])
-    temporizadoresAviso.current.push(
-      window.setTimeout(() => setAvisos((atuais) => atuais.filter((aviso) => aviso.id !== id)), DURACAO_AVISO_MS),
-    )
+    const temporizador = agendarFimDoAviso(() => fecharAviso(id), DURACAO_AVISO_MS)
+    if (temporizador) temporizadoresAviso.current.push(temporizador)
   }
 
   const aoEscolherNoMenu = (
@@ -329,6 +331,7 @@ export default function PlacarPartida({ partida, aoSair, aoTrocarDeMesa, aoFinal
               {avisos.map((aviso) => (
                 <p key={aviso.id} className="ptd-aviso ptd-aviso--mesa">
                   {aviso.texto}
+                  <BotaoFecharAviso aoFechar={() => fecharAviso(aviso.id)} />
                 </p>
               ))}
             </div>

@@ -17,6 +17,7 @@ import {
 } from '@/dominios/centerpiece/logica/listaClube'
 import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import { nomeExibido, partesDoNome, type Jogador } from '@/dominios/jogadores/logica/jogadores'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import { rodadasIniciais } from '../../logica/formatos'
 import { formatoValido } from '../../logica/configuracao'
 import { analisarLista, entradasDoTorneio, limparColagem, type StatusLista } from '../../logica/listaTorneio'
@@ -61,7 +62,7 @@ export default function PaginaListaTorneio({
   const emJogo = [...torneios]
     .filter((item) => item.status === 'em_andamento' && !item.transferidoEm && item.id !== torneio.id)
     .sort((um, outro) => outro.atualizadoEm.localeCompare(um.atualizadoEm))[0]
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const { partidas } = usePartidasDoTorneio()
   const raiz = useRef<HTMLElement | null>(null)
   const campo = useRef<HTMLTextAreaElement | null>(null)
@@ -388,6 +389,7 @@ export default function PaginaListaTorneio({
       {aviso && (
         <p className="ptd-aviso clb-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

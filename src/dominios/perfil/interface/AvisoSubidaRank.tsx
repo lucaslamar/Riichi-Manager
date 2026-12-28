@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
+import { usePreferencias } from '@/compartilhado/preferencias/PreferenciasProvider'
 import { assinarConquistasNovas, assinarSubidaRank } from '../persistencia/xpLocal'
 import { nomeDoRank } from './nomeRank'
 import { nomeDaConquista } from './textoConquista'
@@ -24,6 +26,7 @@ let proximaChave = 0
  */
 export default function AvisoSubidaRank() {
   const { t } = useI18n()
+  const { tempoAvisos } = usePreferencias()
   const [fila, setFila] = useState<Aviso[]>([])
   const atual = fila[0]
 
@@ -51,7 +54,7 @@ export default function AvisoSubidaRank() {
 
   useEffect(() => {
     if (!atual) return
-    const tempo = window.setTimeout(() => setFila((anterior) => anterior.slice(1)), TEMPO_AVISO)
+    const tempo = agendarFimDoAviso(() => setFila((anterior) => anterior.slice(1)), TEMPO_AVISO)
     return () => window.clearTimeout(tempo)
   }, [atual])
 
@@ -67,6 +70,7 @@ export default function AvisoSubidaRank() {
         >
           <i className={`fas ${atual.icone}`} aria-hidden="true" />
           <span>{atual.texto}</span>
+          {tempoAvisos === 'manual' && <i className="fas fa-xmark aviso-subida-rank__fechar" aria-hidden="true" />}
         </button>
       )}
     </div>,

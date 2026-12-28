@@ -34,6 +34,7 @@ import '@/dominios/centerpiece/interface/componentes/ranking-filtros.css'
 import FolhaCompartilhar from '../componentes/FolhaCompartilhar'
 import SetaPosicao from '../componentes/SetaPosicao'
 import { nomeDeArquivo, type Relatorio } from '@/compartilhado/relatorio/relatorio'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import type { Torneio } from '../../logica/tipos'
 import { useTorneios } from '../hooks/useTorneios'
 import '../torneio.css'
@@ -64,7 +65,7 @@ export default function PaginaRankingTorneio({
   const { finalizar, salvar } = useTorneios()
   const emMoeda = useDinheiro()
   const [vendoPremiacao, setVendoPremiacao] = useState(false)
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [encerrando, setEncerrando] = useState(false)
   const [compartilhando, setCompartilhando] = useState<{ relatorio: () => Relatorio; arquivo: string } | null>(null)
   const [filtros, setFiltros] = useState<FiltrosRankingTorneio>(() => {
@@ -505,6 +506,7 @@ export default function PaginaRankingTorneio({
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

@@ -47,6 +47,8 @@ import FolhaExportar from '../componentes/FolhaExportar'
 import FolhaCompartilhar from '../componentes/FolhaCompartilhar'
 import { nomeDeArquivo } from '@/compartilhado/relatorio/relatorio'
 import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
 import { relatorioDaRodada } from '../../logica/relatorios'
 import { useTorneios } from '../hooks/useTorneios'
 import '@/dominios/centerpiece/interface/clube.css'
@@ -96,7 +98,7 @@ export default function PaginaMesasTorneio({
   /** Id de quem está com as penalidades abertas. */
   const [penalizando, setPenalizando] = useState<string | null>(null)
   const nomeDoTorneio = useNomeNoTorneio()
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const emJogo = rodadaAtual(torneio, partidas)
   const [abaRodada, setAbaRodada] = useState(emJogo?.numero ?? 1)
   const rodada = torneio.rodadas.find((item) => item.numero === abaRodada) ?? emJogo
@@ -126,7 +128,7 @@ export default function PaginaMesasTorneio({
 
   useEffect(() => {
     if (!comparacao) return
-    const espera = window.setTimeout(() => setComparacao(null), DURACAO_COMPARACAO_MS)
+    const espera = agendarFimDoAviso(() => setComparacao(null), DURACAO_COMPARACAO_MS)
     return () => window.clearTimeout(espera)
   }, [comparacao])
 
@@ -568,12 +570,14 @@ export default function PaginaMesasTorneio({
           <button type="button" aria-label={t('tournament.gridStats.undoLabel')} onClick={voltarSorteio}>
             {t('tournament.gridStats.undo')}
           </button>
+          <BotaoFecharAviso aoFechar={() => setComparacao(null)} />
         </p>
       )}
 
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

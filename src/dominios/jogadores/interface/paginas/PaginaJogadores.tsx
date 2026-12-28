@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import {
   buscarJogadores,
   linhaDeApoio,
@@ -87,7 +89,7 @@ export default function PaginaJogadores({
     setParaExcluir(null)
     setExcluido(jogador)
     window.clearTimeout(temporizador.current)
-    temporizador.current = window.setTimeout(() => setExcluido(null), DURACAO_DESFAZER_MS)
+    temporizador.current = agendarFimDoAviso(() => setExcluido(null), DURACAO_DESFAZER_MS)
   }
 
   const finalizadas = paraExcluir ? usoDoJogador(paraExcluir.id).partidasFinalizadas : 0
@@ -369,6 +371,7 @@ export default function PaginaJogadores({
           >
             {t('players.undoDelete')}
           </button>
+          <BotaoFecharAviso aoFechar={() => setExcluido(null)} />
         </div>
       )}
     </section>

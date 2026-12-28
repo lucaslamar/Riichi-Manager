@@ -26,6 +26,7 @@ import ListaResultado from '../componentes/ListaResultado'
 import { AcoesAcerto } from '../componentes/AcertoContas'
 import FolhaApostas from '../componentes/FolhaApostas'
 import { apostasLigadas, apostasPadrao } from '@/dominios/apostas/logica/apostas'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import { ListaMaos, ModalConfirmacao } from '../componentes/ModaisPartida'
 import { useAviso } from '../hooks/useAviso'
 import ModalHistoricoAcoes from '../componentes/ModalHistoricoAcoes'
@@ -52,7 +53,7 @@ export default function PaginaHistorico({
   const { t, idioma, numero } = useI18n()
   const { partidas, descartar, atualizar } = usePartidas()
   const { jogadores } = useJogadores()
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [abertaId, setAbertaId] = useState<string | null>(null)
   const [paraExcluir, setParaExcluir] = useState<string | null>(null)
   const [acoesAbertas, setAcoesAbertas] = useState(false)
@@ -299,6 +300,7 @@ export default function PaginaHistorico({
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

@@ -18,6 +18,7 @@ import BotaoConfiguracoes from '@/dominios/configuracoes/interface/BotaoConfigur
 import '@/dominios/torneio/interface/torneio.css'
 import FolhaListasSalvas from '@/dominios/torneio/interface/componentes/FolhaListasSalvas'
 import { useTorneios } from '@/dominios/torneio/interface/hooks/useTorneios'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import FolhaCadastrados from '../componentes/FolhaCadastrados'
 import FolhaRegrasSorteio from '../componentes/FolhaRegrasSorteio'
 import { useRegrasDoSorteio } from '../hooks/useConfigClube'
@@ -46,7 +47,7 @@ export default function PaginaListaClube({
   const { lista, sorteio, encontros, definirLista, sortear, limpar } = useClube()
   // O encontro mais recente segue guardado mesmo depois de limpar a lista.
   const ultimoEncontro = encontros[encontros.length - 1] as (typeof encontros)[number] | undefined
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const campo = useRef<HTMLTextAreaElement | null>(null)
 
   // Como no Samsung Notes: folha vazia abre com o cursor pronto. Com nomes, abre
@@ -373,6 +374,7 @@ export default function PaginaListaClube({
       {aviso && (
         <p className="ptd-aviso clb-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

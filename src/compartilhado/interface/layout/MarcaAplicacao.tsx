@@ -12,6 +12,9 @@ import { nomeApp } from '@/compartilhado/marca/nome-app'
 import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { armazenamentoLocal } from '@/compartilhado/persistencia/armazenamento'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
+import { usePreferencias } from '@/compartilhado/preferencias/PreferenciasProvider'
 
 const CHAVE_DICA_VISTA = 'riichi-manager-dica-tela-cheia'
 const DURACAO_DICA_MS = 6000
@@ -24,6 +27,7 @@ const DURACAO_DICA_MS = 6000
 export default function MarcaAplicacao() {
   const { t } = useI18n()
   const { modo } = useModoJogo()
+  const { tempoAvisos } = usePreferencias()
   const [ativa, setAtiva] = useState(estaEmTelaCheia)
   const [instrucaoAberta, setInstrucaoAberta] = useState(false)
   const [dicaVisivel, setDicaVisivel] = useState(false)
@@ -45,9 +49,9 @@ export default function MarcaAplicacao() {
 
   useEffect(() => {
     if (!dicaVisivel) return
-    const timer = window.setTimeout(() => setDicaVisivel(false), DURACAO_DICA_MS)
+    const timer = agendarFimDoAviso(() => setDicaVisivel(false), DURACAO_DICA_MS)
     return () => window.clearTimeout(timer)
-  }, [dicaVisivel])
+  }, [dicaVisivel, tempoAvisos])
 
   const nome = nomeApp(modo)
   // O `h1` da página fica no Cabecalho, sempre presente. Aqui é só o visual.
@@ -84,6 +88,7 @@ export default function MarcaAplicacao() {
       {dicaVisivel && (
         <span className="dica-tela-cheia" role="status">
           {t('pages.fullscreenHeaderHint')}
+          <BotaoFecharAviso aoFechar={() => setDicaVisivel(false)} />
         </span>
       )}
 

@@ -25,6 +25,8 @@ import { ehDan, nomeRank, rankDaParte, rankPorConcluidos, type RankGuia } from '
 import { lerProgressoGuia, salvarProgressoGuia } from '../persistencia/progressoGuia'
 import { eventosDoTutorial } from '@/dominios/gamificacao/logica/xp'
 import { ganharXp } from '@/dominios/perfil/persistencia/xpLocal'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import BlocosGuia from './componentes/BlocosGuia'
 import IndiceGuia from './componentes/IndiceGuia'
 // Mesma animação de página da Modal em páginas (modal-pagina--avancar/voltar).
@@ -137,7 +139,7 @@ export default function GuiaAprender({
   }, [degrau, nivel, concluidos])
   useEffect(() => {
     if (!aviso) return
-    const tempo = window.setTimeout(() => setAviso(null), TEMPO_RANK)
+    const tempo = agendarFimDoAviso(() => setAviso(null), TEMPO_RANK)
     return () => window.clearTimeout(tempo)
   }, [aviso])
 
@@ -813,6 +815,7 @@ export default function GuiaAprender({
                 {nomeRank(aviso.rank, conteudo.ranks)}
               </strong>
             </span>
+            <BotaoFecharAviso aoFechar={() => setAviso(null)} />
           </div>
         )}
       </div>

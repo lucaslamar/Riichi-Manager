@@ -42,6 +42,7 @@ import PainelFicamDeFora from '../componentes/PainelFicamDeFora'
 import { useClube } from '../hooks/useClube'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { usePlacaresMcr } from '@/dominios/placar-mcr/interface/usePlacaresMcr'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import { usePartidas } from '../hooks/usePartidas'
 
 /** O registro da mesa do clube começa nas regras do Clube. */
@@ -90,7 +91,7 @@ export default function PaginaMesasSorteadas({
   const partidas = chines
     ? placaresMcr.filter((placar) => placar.finalizadoEm !== null)
     : partidasRiichi
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [refazendo, setRefazendo] = useState(false)
   /** Quem está saindo da espera, até confirmar. */
   const [saindo, setSaindo] = useState<EntradaLista | null>(null)
@@ -349,6 +350,7 @@ export default function PaginaMesasSorteadas({
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

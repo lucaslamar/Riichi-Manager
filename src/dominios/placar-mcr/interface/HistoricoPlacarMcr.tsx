@@ -26,6 +26,7 @@ import { useJogadores } from '@/dominios/jogadores/interface/hooks/useJogadores'
 import HistoricoTorneios, {
   FORMATOS_TORNEIO,
 } from '@/dominios/torneio/interface/componentes/HistoricoTorneios'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import type { PlacarMcr } from '../logica/placar'
 import { nomeDaCadeira } from './nomes'
 import { acoesPlacaresMcr } from './usePlacaresMcr'
@@ -54,7 +55,7 @@ export default function HistoricoPlacarMcr({
 }) {
   const { t, idioma, numero } = useI18n()
   const { torneios } = useTorneios()
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [paraExcluir, setParaExcluir] = useState<string | null>(null)
   const [abertoId, setAbertoId] = useState<string | null>(null)
   const { jogadores } = useJogadores()
@@ -215,6 +216,7 @@ export default function HistoricoPlacarMcr({
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

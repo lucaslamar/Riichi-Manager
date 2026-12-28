@@ -5,6 +5,7 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
 import { acertoDoResultado, type Acerto } from '@/dominios/apostas/logica/acerto'
 import { formatarDinheiro, type ConfigApostas } from '@/dominios/apostas/logica/apostas'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import type { Cadeira, ResultadoFinal } from '../../logica/partida'
 import { useAviso } from '../hooks/useAviso'
 import '../apostas.css'
@@ -62,7 +63,7 @@ export function TransferenciasAcerto(props: PropsAcerto) {
 /** A explicação da conta e o compartilhar, como ícones na barra do título. */
 export function AcoesAcerto(props: PropsAcerto) {
   const { t } = useI18n()
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [explicacaoAberta, setExplicacaoAberta] = useState(false)
   const { acerto, nome, dinheiro, taxa, frase } = useAcerto(props)
   const comSinal = (centavos: number) => `${centavos > 0 ? '+' : ''}${dinheiro(centavos)}`
@@ -113,6 +114,7 @@ export function AcoesAcerto(props: PropsAcerto) {
         createPortal(
           <p className="ptd-aviso" role="status">
             {aviso}
+            <BotaoFecharAviso aoFechar={fecharAviso} />
           </p>,
           document.body,
         )}

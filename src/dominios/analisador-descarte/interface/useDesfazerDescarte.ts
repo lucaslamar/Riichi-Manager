@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Updater } from 'use-immer'
 import type { Mao } from '@/dominios/calculadora-mao/logica/tipos'
+import { agendarFimDoAviso } from '@/compartilhado/preferencias/tempoDosAvisos'
 
 /** Quanto tempo o "Desfazer" fica na tela. */
 const DURACAO_MS = 6000
@@ -22,8 +23,8 @@ export function useDesfazerDescarte(mao: Mao, atualizarMao: Updater<Mao>) {
 
   useEffect(() => {
     if (!ultimo) return
-    const temporizador = setTimeout(() => setUltimo(null), DURACAO_MS)
-    return () => clearTimeout(temporizador)
+    const temporizador = agendarFimDoAviso(() => setUltimo(null), DURACAO_MS)
+    return () => window.clearTimeout(temporizador)
   }, [ultimo])
 
   // Vale só enquanto a mão é a que ficou logo depois do descarte.
@@ -55,5 +56,5 @@ export function useDesfazerDescarte(mao: Mao, atualizarMao: Updater<Mao>) {
     setUltimo(null)
   }
 
-  return { pedra: valido ? (ultimo?.pedra ?? null) : null, registrar, desfazer }
+  return { pedra: valido ? (ultimo?.pedra ?? null) : null, registrar, desfazer, dispensar: () => setUltimo(null) }
 }

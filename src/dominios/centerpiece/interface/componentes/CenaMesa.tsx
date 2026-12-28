@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
-import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import { useMovimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import '../cena-mesa.css'

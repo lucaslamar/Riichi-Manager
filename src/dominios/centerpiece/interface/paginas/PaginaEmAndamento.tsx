@@ -22,6 +22,7 @@ import {
 } from '../../logica/filtrosAndamento'
 import { nomeNoTorneio } from '@/dominios/torneio/logica/torneio'
 import type { ReactNode } from 'react'
+import BotaoFecharAviso from '@/compartilhado/interface/componentes/BotaoFecharAviso'
 import type { Cadeira, Partida } from '../../logica/partida'
 import CardMesa from '../componentes/CardMesa'
 import { ModalConfirmacao } from '../componentes/ModaisPartida'
@@ -93,7 +94,7 @@ export default function PaginaEmAndamento({
   const salvas = aoRetomar && !chines ? pausadas : []
   const textoAndamento = useTextoAndamento()
   const [pausadaParaDescartar, setPausadaParaDescartar] = useState<string | null>(null)
-  const { aviso, mostrar } = useAviso()
+  const { aviso, mostrar, fechar: fecharAviso } = useAviso()
   const [paraDescartar, setParaDescartar] = useState<string | null>(null)
 
   // Nome completo e apelido do cadastro: a busca acha por qualquer um dos dois.
@@ -303,6 +304,7 @@ export default function PaginaEmAndamento({
       {aviso && (
         <p className="ptd-aviso" role="status">
           {aviso}
+          <BotaoFecharAviso aoFechar={fecharAviso} />
         </p>
       )}
 

@@ -39,10 +39,12 @@
           'data-pedras',
           pedras === 'brancas' || pedras === 'pretas' ? pedras : escuro ? 'brancas' : 'pretas',
         )
-        // Ajustes › Acessibilidade: tamanho do texto e cores para daltonismo.
+        // Ajustes › Acessibilidade: tamanho do texto, tempo dos avisos e cores para daltonismo.
         try {
           var texto = localStorage.getItem('riichi-manager-tamanho-texto')
           if (texto === 'grande' || texto === 'maior' || texto === 'maximo') raiz.setAttribute('data-texto', texto)
+          var avisos = localStorage.getItem('riichi-manager-tempo-avisos')
+          if (avisos === 'dobro' || avisos === 'manual') raiz.setAttribute('data-avisos', avisos)
           if (localStorage.getItem('riichi-manager-daltonismo') === 'true') raiz.setAttribute('data-daltonismo', '')
         } catch (erro) {}
         raiz.style.colorScheme = escuro ? 'dark' : 'light'
