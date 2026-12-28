@@ -97,7 +97,7 @@ export default function PaginaCalculadoraHanFu({
   }
 
   return (
-    <main className="calculadora-han-fu">
+    <section className="calculadora-han-fu">
       {/* Engrenagem no cabeçalho do app (aberta pelo Centerpiece, a tela é da mesa). */}
       {!aoUsarResultado && (
         <TituloTela titulo={t('menu.quickCalculatorShort')} acoes={<BotaoConfiguracoes />} />
@@ -142,6 +142,6 @@ export default function PaginaCalculadoraHanFu({
       </section>
 
       <TabelaReferenciaRapida referencia={referenciaRapida} />
-    </main>
+    </section>
   )
 }

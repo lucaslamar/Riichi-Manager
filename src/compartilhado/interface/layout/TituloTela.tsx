@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { narrar } from '@/compartilhado/adaptadores/voz'
 import { traduzirGlobal } from '@/compartilhado/i18n/tradutorGlobal'
+import { definirTelaNoTitulo } from '@/compartilhado/marca/titulo-documento'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 
 /** Espaço no Cabecalho que recebe o título da tela aberta. */
@@ -63,6 +64,12 @@ export default function TituloTela({
   useEffect(() => {
     if (destino && textoTitulo) focarTituloTela()
   }, [destino, textoTitulo])
+
+  useEffect(() => {
+    if (!textoTitulo) return
+    definirTelaNoTitulo(textoTitulo)
+    return () => definirTelaNoTitulo('')
+  }, [textoTitulo])
 
   if (!destino) return null
 

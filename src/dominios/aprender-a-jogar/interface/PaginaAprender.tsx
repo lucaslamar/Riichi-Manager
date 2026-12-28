@@ -20,8 +20,6 @@ interface EntradaHub {
   icone: string
   titulo: string
   texto: string
-  /** Rótulo acessível quando o título sozinho não basta. */
-  rotulo?: string
   aoTocar?: () => void
   /** "?" no canto do cartão, para explicar o modo do Treino. */
   ajuda?: ReactNode
@@ -91,7 +89,6 @@ export default function PaginaAprender({
       icone: 'fa-graduation-cap',
       titulo: t('learnHub.pocketGuide'),
       texto: t('learnHub.pocketGuideHelp'),
-      rotulo: t('calculator.pocketGuide'),
       aoTocar: () => setGuiaBolso(true),
     },
     ...(isChines
@@ -125,7 +122,6 @@ export default function PaginaAprender({
             <button
               type="button"
               className="ptd-card-inicio"
-              aria-label={entrada.rotulo}
               aria-haspopup={entrada.chave === 'guia-bolso' ? 'dialog' : undefined}
               disabled={!entrada.aoTocar}
               onClick={entrada.aoTocar}

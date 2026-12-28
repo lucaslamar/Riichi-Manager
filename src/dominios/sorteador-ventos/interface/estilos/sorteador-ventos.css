@@ -237,6 +237,7 @@ body:has(.sorteador-ventos-page) {
 /* ── Palco: gato de boné de hélice ───────────────────────── */
 
 .sorteio-palco {
+  position: relative;
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
@@ -248,7 +249,18 @@ body:has(.sorteador-ventos-page) {
   outline: none;
 }
 
-.sorteio-palco:focus-visible {
+.sorteio-palco__tocar:not(#_) {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  cursor: inherit;
+}
+
+.sorteio-palco:has(> .sorteio-palco__tocar:focus-visible) {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primario, #2196f3) 35%, transparent);
 }
 

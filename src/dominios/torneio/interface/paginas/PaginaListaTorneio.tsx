@@ -194,10 +194,6 @@ export default function PaginaListaTorneio({
         <button
           type="button"
           className="trn-selo-em-jogo"
-          aria-label={t('match.types.openTournamentFormat', {
-            name: emJogo.nome,
-            format: t(`tournament.formatsShort.${emJogo.formato.tipo}`),
-          })}
           onClick={() => aoAbrirTorneio(emJogo.id)}
         >
           <i className="fas fa-circle-play" aria-hidden="true" />

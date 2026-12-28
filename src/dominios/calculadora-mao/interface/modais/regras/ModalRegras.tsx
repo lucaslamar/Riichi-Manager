@@ -10,6 +10,7 @@ import { REGRAS_SANMA_PADRAO, type RegrasSanma, type Variante } from '@/comparti
 import TextoGlossario from '../glossario/TextoGlossario'
 import CampoBusca from '@/compartilhado/interface/componentes/busca/CampoBusca'
 import SecaoYakusLocais from './SecaoYakusLocais'
+import VoltarAoSumario from '../VoltarAoSumario'
 import './modal-regras.css'
 
 /** Sem acento e sem maiúscula, para a busca das regras. */
@@ -30,6 +31,13 @@ function irPara(id: string) {
   alvo.style.scrollMarginTop = `${(topo?.offsetHeight ?? 0) + 12}px`
   const reduzir = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   alvo.scrollIntoView({ block: 'start', behavior: reduzir ? 'auto' : 'smooth' })
+}
+
+/** O foco vai junto, para o teclado e o leitor de tela continuarem do primeiro link. */
+function voltarAoSumario() {
+  const sumario = document.querySelector<HTMLElement>('.regras-sumario')
+  sumario?.closest('.modal-corpo')?.scrollTo({ top: 0 })
+  sumario?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
 }
 
 const CHAVES_REGRAS: Record<
@@ -184,7 +192,9 @@ export default function ModalRegras({
         </nav>
       )}
       <ListaRegrasCalculo configuracao={configuracao} aoMudar={aoMudar} mostrar={mostrar} />
+      {!busca && <VoltarAoSumario aoVoltar={voltarAoSumario} />}
       <SecaoYakusLocais mostrar={mostrar} />
+      {!busca && <VoltarAoSumario aoVoltar={voltarAoSumario} />}
     </>
   )
   // Restaurar padrão vale para a aba aberta. Na de regras, volta também os Yakus locais.

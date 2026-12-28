@@ -154,7 +154,7 @@ export default function CenterpieceSimples({
       <button
         type="button"
         className={`${classe} mesa-placa--botao`}
-        aria-label={`${descricao}. ${t(vez.comecou ? 'match.simple.timerPass' : 'match.simple.timerStart')}`}
+        aria-label={`${KANJI_VENTO[vento]} ${numeros}, ${t(CHAVE_VENTO[vento])}. ${t(vez.comecou ? 'match.simple.timerPass' : 'match.simple.timerStart')}`}
         onClick={(evento) => {
           evento.stopPropagation()
           timer.reiniciar()

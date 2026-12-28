@@ -8,7 +8,8 @@
     "navigation": "Navegación principal",
     "currentModule": "Módulo actual",
     "tagline": "Ecosistema de Riichi Mahjong",
-    "adHidden": "Espacio publicitario no disponible"
+    "adHidden": "Espacio publicitario no disponible",
+    "skipToContent": "Saltar al contenido"
   },
   "profile": {
     "defaultName": "Jugador",
@@ -1624,7 +1625,8 @@
       "mangan": "Mangan or more",
       "yakuman": "Yakuman",
       "double": "Double Yakuman"
-    }
+    },
+    "backToSummary": "Volver al índice"
   },
   "notation": {
     "toggle": "MPSZ",

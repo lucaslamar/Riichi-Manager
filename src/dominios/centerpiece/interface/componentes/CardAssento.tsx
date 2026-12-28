@@ -48,7 +48,6 @@ export default function CardAssento({
     <button
       type="button"
       className={`ptd-assento${ocupado ? ' ptd-assento--ocupado' : ''}${comWo ? ' ptd-assento--wo' : ''}`}
-      aria-label={rotulo}
       onPointerDown={
         aoTocarLongo
           ? () => {
@@ -87,7 +86,7 @@ export default function CardAssento({
       }}
     >
       {!semVento && (
-        <span className="ptd-assento-kanji" aria-hidden="true">
+        <span className="ptd-assento-kanji">
           {KANJI_VENTO[ORDEM_VENTOS[cadeira]]}
         </span>
       )}
@@ -96,6 +95,7 @@ export default function CardAssento({
         {apoio && <span className="ptd-assento-apoio">{apoio}</span>}
       </span>
       {destaque}
+      <span className="sr-only">, {rotulo}</span>
     </button>
   )
 }

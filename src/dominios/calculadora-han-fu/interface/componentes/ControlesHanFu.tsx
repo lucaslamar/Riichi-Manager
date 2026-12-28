@@ -388,7 +388,7 @@ export function TabelaReferenciaRapida({ referencia }: { referencia: ReferenciaR
           )}
         </div>
         <section className="bloco-limites-han-fu" aria-label={t('hanFu.limitReference')}>
-          <h4>{t('hanFu.limitReference')}</h4>
+          <h3>{t('hanFu.limitReference')}</h3>
           <div className="limites-referencia-han-fu">
             {referencia.limites.map((limite) => (
               <LimiteReferencia

@@ -17,6 +17,7 @@ import {
   type DestinoNavegacao,
   type DestinoTela,
 } from './navegacao'
+import { nomeApp } from '@/compartilhado/marca/nome-app'
 import MarcaAplicacao from './MarcaAplicacao'
 import { ID_TITULO_TELA } from './TituloTela'
 
@@ -122,7 +123,7 @@ export default function Cabecalho({
       ref={botaoMaisRef}
       className={`item-tab-inferior item-tab-mais${naMais ? ' ativo' : ''}`}
       type="button"
-      aria-label={t('menu.moreOptions')}
+      aria-label={`${t('menu.more')}, ${t('menu.moreOptions')}`}
       aria-haspopup="dialog"
       aria-expanded={maisAberto}
       title={t('menu.moreOptions')}
@@ -215,14 +216,17 @@ export default function Cabecalho({
       <div className="barra-pagina">
         {barra.map((item) => {
           const ativo = item.destino === telaAtual
+          // O nome lido começa pelo texto da barra: "Han Fu, Calculadora de Han e Fu".
+          const nome = t(item.chave)
+          const curto = t(item.chaveMinima ?? item.chaveCurta ?? item.chave)
           return (
             <button
               key={item.destino}
               className={`item-tab-inferior ${ativo ? 'ativo' : ''}`}
               type="button"
               aria-current={ativo ? 'page' : undefined}
-              aria-label={t(item.chave)}
-              title={t(item.chave)}
+              aria-label={curto === nome ? nome : `${curto}, ${nome}`}
+              title={nome}
               onClick={() => escolher(item.destino)}
             >
               <IconeMenu icone={item.icone} />
@@ -286,6 +290,7 @@ export default function Cabecalho({
   return (
     <>
       <header className="cabecalho-principal">
+        <h1 className="sr-only">{nomeApp(modo)}</h1>
         <div className="conteudo-cabecalho">
           <div className="barra-marca-aplicacao">
             <div className="marca-aplicacao">

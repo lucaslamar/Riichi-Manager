@@ -16,7 +16,7 @@ import {
   type SimulationNodeDatum,
 } from 'd3-force'
 import type { NoRede, RedeConfrontos } from '../../../logica/analiseJogador'
-import { corDoSaldo, truncar } from './formatacao'
+import { corDoSaldo, tracoDoSaldo, truncar } from './formatacao'
 
 const TAMANHO_MAPA = 340
 const RAIO_CENTRO = 28
@@ -104,7 +104,7 @@ const MapaConfrontos = forwardRef<
       ref={ref}
       className="anl-mapa"
       viewBox={`${-meio} ${-meio} ${TAMANHO_MAPA} ${TAMANHO_MAPA}`}
-      role="img"
+      role="group"
       aria-label={descricao}
       fontSize="11"
     >
@@ -148,16 +148,16 @@ const MapaConfrontos = forwardRef<
             onClick={() => aoTocar(no.adversarioId)}
             role="button"
             tabIndex={0}
-            aria-label={`${nome}: ${no.vitorias}–${no.derrotas}`}
             onKeyDown={(evento) => {
               if (evento.key === 'Enter' || evento.key === ' ') aoTocar(no.adversarioId)
             }}
             style={{ cursor: 'pointer' }}
           >
+            {/* O título é também o nome lido do botão. */}
             <title>{`${nome} · ${no.vitorias}–${no.derrotas} · ${no.partidas}`}</title>
             {/* Alvo de toque maior que o nó. */}
             <circle r={Math.max(raio, 20)} fill="transparent" />
-            <circle r={raio} fill="var(--superficie)" stroke={corDoSaldo(no.saldo)} strokeWidth={2.5} />
+            <circle r={raio} fill="var(--superficie)" stroke={corDoSaldo(no.saldo)} strokeWidth={2.5} strokeDasharray={tracoDoSaldo(no.saldo)} strokeLinecap="round" />
             <text textAnchor="middle" dominantBaseline="central" fill="var(--texto-principal)" fontWeight="700" fontSize={raio > 15 ? 11 : 9}>
               {iniciais(nome)}
             </text>

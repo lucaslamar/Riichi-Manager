@@ -8,7 +8,8 @@
     "navigation": "Pagrindinė navigacija",
     "currentModule": "Dabartinis modulis",
     "tagline": "Riichi Mahjong ekosistema",
-    "adHidden": "Reklamos vieta neprieinama"
+    "adHidden": "Reklamos vieta neprieinama",
+    "skipToContent": "Pereiti prie turinio"
   },
   "profile": {
     "defaultName": "Žaidėjas",
@@ -1633,7 +1634,8 @@
       "mangan": "Mangan or more",
       "yakuman": "Yakuman",
       "double": "Double Yakuman"
-    }
+    },
+    "backToSummary": "Grįžti į turinį"
   },
   "notation": {
     "toggle": "MPSZ",

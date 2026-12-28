@@ -910,6 +910,13 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   font-weight: 600;
 }
 
+/* No fundo duplo da pílula o primário puro fica em 4,06:1 no tema claro. */
+@media (max-width: 743px) {
+  :root[data-tema='claro'] .trn-selo-em-jogo small {
+    color: color-mix(in srgb, var(--primario) 75%, var(--cor-texto));
+  }
+}
+
 /* Torneio transferido: notificação compacta, com o Desfazer pequeno à direita. */
 .cfg-aviso.trn-aviso-transferido {
   display: flex;

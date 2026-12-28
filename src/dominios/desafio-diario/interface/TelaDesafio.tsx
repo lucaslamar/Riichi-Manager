@@ -201,6 +201,7 @@ export function TelaDesafio({ data, aoSair }: { data: string; aoSair: () => void
         </span>
         <span
           className="desafio-relogio"
+          role="timer"
           aria-label={t('daily.timer', { time: tempoCurto(dia.tempoMs) })}
         >
           <i className="fas fa-stopwatch" aria-hidden="true" />{' '}

@@ -457,7 +457,7 @@ export default function GuiaAprender({
         return (
           <div className="guia-capa">
             <i className="fas fa-book-open guia-capa__icone" aria-hidden="true" />
-            <h1 className="guia-capa__titulo">{t('learn.title')}</h1>
+            <h2 className="guia-capa__titulo">{t('learn.title')}</h2>
             <section className="guia-capa__como-usar" aria-labelledby="guia-como-usar">
               <h2 id="guia-como-usar">{t('learn.howToUse')}</h2>
               <ul>
@@ -510,7 +510,7 @@ export default function GuiaAprender({
         return (
           <div className="guia-capitulo guia-parte__marco">
             <i className="fas fa-trophy guia-capa__icone" aria-hidden="true" />
-            <h1 className="guia-capitulo__titulo">{pagina.parte.milestone?.title}</h1>
+            <h2 className="guia-capitulo__titulo">{pagina.parte.milestone?.title}</h2>
             <BlocosGuia
               blocos={[{ type: 'text', md: pagina.parte.milestone?.md ?? '' }]}
               aoAbrirFerramenta={abrirFerramenta}
@@ -522,11 +522,11 @@ export default function GuiaAprender({
           <div className="guia-capitulo guia-parte">
             <i className="fas fa-medal guia-capa__icone guia-parte__medalha" aria-hidden="true" />
             <span className="guia-parte__rotulo">{pagina.parte.optional ?? t('learn.rankTier')}</span>
-            <h1 className="guia-capitulo__titulo">
+            <h2 className="guia-capitulo__titulo">
               {pagina.parte.optional
                 ? pagina.parte.title
                 : rankDaParte(pagina.parte.number - 1, conteudo.ranks)}
-            </h1>
+            </h2>
             <p className="guia-parte__nome">
               {t('learn.part', { number: pagina.parte.number })} · {pagina.parte.title}
             </p>
@@ -543,7 +543,7 @@ export default function GuiaAprender({
         return (
           <div className="guia-capitulo">
             <span className="guia-capitulo__numero">{pagina.modulo.number}</span>
-            <h1 className="guia-capitulo__titulo">{pagina.modulo.title}</h1>
+            <h2 className="guia-capitulo__titulo">{pagina.modulo.title}</h2>
             <p className="guia-capitulo__frase">{pagina.modulo.cover}</p>
             {pagina.modulo.coverTip && (
               <div className="guia-capitulo__dica">
@@ -560,7 +560,7 @@ export default function GuiaAprender({
       case 'leitura':
         return (
           <>
-            <h1 className="guia-titulo">{pagina.pagina.title}</h1>
+            <h2 className="guia-titulo">{pagina.pagina.title}</h2>
             <BlocosGuia
               blocos={pagina.pagina.blocks}
               termos={pagina.pagina.termos}
@@ -572,7 +572,7 @@ export default function GuiaAprender({
         return (
           <div className="guia-capitulo">
             <i className="fas fa-trophy guia-capa__icone" aria-hidden="true" />
-            <h1 className="guia-capitulo__titulo">{t('learn.conclusionTitle')}</h1>
+            <h2 className="guia-capitulo__titulo">{t('learn.conclusionTitle')}</h2>
             <p className="guia-capitulo__frase">{conteudo.textoConclusao ?? t('learn.conclusionText')}</p>
             {/* O Guia de bolso (chapéu de formatura) é para as dúvidas rápidas durante o jogo. */}
             <p className="guia-conclusao__bolso">
@@ -603,7 +603,7 @@ export default function GuiaAprender({
   const conteudoConsulta = () => {
     return (
       <>
-        <h1 className="guia-titulo">{t('learn.glossary')}</h1>
+        <h2 className="guia-titulo">{t('learn.glossary')}</h2>
         <dl className="guia-glossario">
           {conteudo.glossary.map(({ term, definition }) => (
             <div key={term} className="guia-glossario__item">

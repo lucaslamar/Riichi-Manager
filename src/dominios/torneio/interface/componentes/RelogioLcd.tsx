@@ -113,6 +113,7 @@ export default function RelogioLcd({
       ? t('tournament.clock.secondsLeft', { count: segundos })
       : t('tournament.clock.minutesLeft', { count: Math.ceil(segundos / 60) })
 
+  const rotuloMaisCinco = `+5 min, ${t('tournament.tables.addTimeAll')}`
   const rotuloAlternar = t(rodando ? 'tournament.tables.pause' : 'tournament.tables.start')
   const iconeAlternar = `fas ${rodando ? 'fa-pause' : 'fa-play'}`
   const botaoSom = (classe?: string) => {
@@ -133,13 +134,14 @@ export default function RelogioLcd({
             type="button"
             className="lcd-tempo"
             disabled={somenteLeitura && noPc}
-            aria-label={noPc ? rotuloAlternar : t('tournament.clock.openFullscreen')}
             onClick={noPc ? alternar : () => setTelaCheia(true)}
           >
             <span className="lcd-rodada">{t('tournament.tables.round', { round: rodada })}</span>
-            <span className="lcd-digitos" role="timer" aria-label={`${t('tournament.tables.round', { round: rodada })}: ${tempo}`}>
+            <span className="lcd-digitos" role="timer">
               {tempo}
             </span>
+            {/* O nome lido começa pelo que se vê: rodada, tempo e o que o toque faz. */}
+            <span className="sr-only">, {noPc ? rotuloAlternar : t('tournament.clock.openFullscreen')}</span>
           </button>
           <span className="lcd-botoes">
             {botaoSom('lcd-alternar lcd-som')}
@@ -165,11 +167,11 @@ export default function RelogioLcd({
             type="button"
             className="lcd-mais"
             disabled={somenteLeitura}
-            aria-label={t('tournament.tables.addTimeAll')}
+            aria-label={rotuloMaisCinco}
             title={t('tournament.tables.addTimeAll')}
             onClick={maisCinco}
           >
-            +5
+            +5{' '}
             <small>min</small>
           </button>
         )}
@@ -205,7 +207,7 @@ export default function RelogioLcd({
               type="button"
               className="lcd-mini-botao"
               disabled={somenteLeitura}
-              aria-label={t('tournament.tables.addTimeAll')}
+              aria-label={rotuloMaisCinco}
               onClick={maisCinco}
             >
               +5
@@ -251,7 +253,7 @@ export default function RelogioLcd({
               <button
                 type="button"
                 disabled={somenteLeitura}
-                aria-label={t('tournament.tables.addTimeAll')}
+                aria-label={rotuloMaisCinco}
                 onClick={maisCinco}
               >
                 +5 <small>min</small>

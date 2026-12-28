@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { nomeApp } from '@/compartilhado/marca/nome-app'
+import { definirNomeDoApp } from '@/compartilhado/marca/titulo-documento'
 import { CHAVE_MODO_JOGO, lerModoJogo, type ModoJogo } from './tipos'
 
 interface ContextoModoJogo {
@@ -25,7 +26,7 @@ export function ModoJogoProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.modo = modo
-    document.title = nomeApp(modo)
+    definirNomeDoApp(nomeApp(modo))
     try {
       window.localStorage.setItem(CHAVE_MODO_JOGO, modo)
     } catch {

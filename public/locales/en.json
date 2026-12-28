@@ -8,7 +8,8 @@
     "navigation": "Main navigation",
     "currentModule": "Current module",
     "tagline": "Riichi Mahjong ecosystem",
-    "adHidden": "Ad space unavailable"
+    "adHidden": "Ad space unavailable",
+    "skipToContent": "Skip to content"
   },
   "profile": {
     "defaultName": "Player",
@@ -1617,7 +1618,8 @@
       "mangan": "Mangan or more",
       "yakuman": "Yakuman",
       "double": "Double Yakuman"
-    }
+    },
+    "backToSummary": "Back to summary"
   },
   "notation": {
     "toggle": "MPSZ",

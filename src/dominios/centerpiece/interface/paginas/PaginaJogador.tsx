@@ -23,7 +23,7 @@ import { useModoJogo } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useRankingGeral } from '../hooks/useRankingGeral'
 import { nomesNoRanking } from '../componentes/nomesNoRanking'
 import MapaConfrontos from '../componentes/analise/MapaConfrontos'
-import { corDoSaldo } from '../componentes/analise/formatacao'
+import AnelLegenda from '../componentes/analise/AnelLegenda'
 import FolhaConfronto from '../componentes/analise/FolhaConfronto'
 import EstatisticasJogador from '@/dominios/estatisticas/interface/EstatisticasJogador'
 import { SecaoYakuDoJogador } from '@/dominios/estatisticas/interface/SecaoYakuDoJogador'
@@ -248,15 +248,15 @@ export default function PaginaJogador({
             />
             <ul className="anl-legenda">
               <li>
-                <span style={{ background: corDoSaldo(-1) }} />
+                <AnelLegenda saldo={-1} />
                 {t('match.player.map.rival')}
               </li>
               <li>
-                <span style={{ background: corDoSaldo(1) }} />
+                <AnelLegenda saldo={1} />
                 {t('match.player.map.customer')}
               </li>
               <li>
-                <span style={{ background: corDoSaldo(0) }} />
+                <AnelLegenda saldo={0} />
                 {t('match.player.map.even')}
               </li>
             </ul>

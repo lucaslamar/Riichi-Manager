@@ -379,9 +379,25 @@
   border-color: var(--primario);
 }
 
-.ptd-linha-ranking--toque:focus-visible {
+.ptd-linha-ranking--toque:has(.ptd-ranking-abrir:focus-visible) {
   outline: 2px solid var(--primario);
   outline-offset: 2px;
+}
+
+/* Só o nome: a área de toque é o card. */
+.ptd-ranking-abrir:not(#_) {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: inherit;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: none;
+  cursor: pointer;
 }
 
 .rkf-confrontos-topo {

@@ -3,6 +3,7 @@ import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import CartaoRiichiBook from '@/compartilhado/interface/componentes/riichi-book/CartaoRiichiBook'
 import { secoesGlossario, type SecaoGlossario } from '../../../logica/glossario'
 import BlocoGlossario from '../glossario/BlocoGlossario'
+import VoltarAoSumario from '../VoltarAoSumario'
 import './aba-glossario.css'
 
 /** Respiro entre a fileira de abas (presa no topo) e o título do assunto. */
@@ -49,6 +50,12 @@ export default function AbaGlossario({
     })
   }
 
+  // O foco vai junto: o teclado e o leitor de tela continuam do primeiro assunto.
+  const voltarAoSumario = () => {
+    raizRef.current?.closest('.modal-corpo')?.scrollTo({ top: 0 })
+    raizRef.current?.querySelector<HTMLElement>('.aba-glossario__sumario button')?.focus({ preventScroll: true })
+  }
+
   return (
     <div ref={raizRef} className="aba-glossario">
       <nav className="aba-glossario__sumario" aria-label={t('pocketGuide.glossaryTopics')}>
@@ -67,7 +74,10 @@ export default function AbaGlossario({
         )}
       </nav>
       {secoes.map((secao) => (
-        <BlocoGlossario key={secao.id} secao={secao} />
+        <div key={secao.id}>
+          <BlocoGlossario secao={secao} />
+          <VoltarAoSumario aoVoltar={voltarAoSumario} />
+        </div>
       ))}
       {comLivro && (
         <section className="glossario-bloco glossario-bloco--cartao" data-secao={SECAO_LIVRO}>
@@ -75,6 +85,7 @@ export default function AbaGlossario({
           <div className="aba-glossario__livro">
             <CartaoRiichiBook />
           </div>
+          <VoltarAoSumario aoVoltar={voltarAoSumario} />
         </section>
       )}
     </div>

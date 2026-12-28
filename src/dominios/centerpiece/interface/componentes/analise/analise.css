@@ -121,12 +121,6 @@
   gap: 6px;
 }
 
-.anl-legenda span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
 .anl-compartilhar {
   align-self: center;
   min-height: 40px;

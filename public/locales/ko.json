@@ -8,7 +8,8 @@
     "navigation": "주 메뉴",
     "currentModule": "현재 모듈",
     "tagline": "리치 마작 생태계",
-    "adHidden": "광고 영역을 사용할 수 없습니다"
+    "adHidden": "광고 영역을 사용할 수 없습니다",
+    "skipToContent": "본문으로 건너뛰기"
   },
   "profile": {
     "defaultName": "플레이어",
@@ -1609,7 +1610,8 @@
       "mangan": "Mangan or more",
       "yakuman": "Yakuman",
       "double": "Double Yakuman"
-    }
+    },
+    "backToSummary": "목차로 돌아가기"
   },
   "notation": {
     "toggle": "MPSZ",

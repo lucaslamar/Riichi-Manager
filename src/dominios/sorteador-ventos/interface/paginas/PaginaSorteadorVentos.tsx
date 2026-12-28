@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
@@ -83,14 +83,6 @@ export default function PaginaSorteadorVentos({
     } else proximo()
   }
 
-  const teclarPalco = (evento: KeyboardEvent<HTMLDivElement>) => {
-    // O pirulito é um botão dentro do palco: as teclas dele são dele.
-    if (evento.target !== evento.currentTarget) return
-    if (evento.key !== 'Enter' && evento.key !== ' ') return
-    evento.preventDefault()
-    tocar()
-  }
-
   return (
     <section
       ref={paginaRef}
@@ -130,14 +122,15 @@ export default function PaginaSorteadorVentos({
 
       <ResultadoVentos ventosRevelados={ventosRevelados} completo={concluido} total={total} />
 
-      <div
-        className="sorteio-palco"
-        role="button"
-        tabIndex={podeTocar ? 0 : -1}
-        aria-disabled={!podeTocar}
-        aria-label={rotuloAcessivel}
-        onKeyDown={teclarPalco}
-      >
+      <div className="sorteio-palco">
+        {/* O clique sobe para a página, que sorteia. O botão é para o teclado e o leitor de tela. */}
+        <button
+          type="button"
+          className="sorteio-palco__tocar"
+          tabIndex={podeTocar ? 0 : -1}
+          aria-disabled={!podeTocar}
+          aria-label={rotuloAcessivel}
+        />
         <GatoHelice
           rotorRef={rotorRef}
           // No fim a hélice comemora com todas as pedras acesas.

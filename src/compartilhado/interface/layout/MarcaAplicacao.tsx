@@ -50,7 +50,8 @@ export default function MarcaAplicacao() {
   }, [dicaVisivel])
 
   const nome = nomeApp(modo)
-  if (!interativa) return <h1 className="titulo-principal">{nome}</h1>
+  // O `h1` da página fica no Cabecalho, sempre presente. Aqui é só o visual.
+  if (!interativa) return <div className="titulo-principal" aria-hidden="true">{nome}</div>
 
   const rotulo = t(ativa ? 'pages.fullscreenExit' : 'pages.fullscreenEnter')
   const tocar = () => {
@@ -62,11 +63,11 @@ export default function MarcaAplicacao() {
 
   return (
     <>
-      <h1 className="titulo-principal">
+      <div className="titulo-principal">
         <button
           type="button"
           className="botao-marca-tela-cheia"
-          aria-label={soInstrucao ? t('pages.installTitle') : rotulo}
+          aria-label={`${nome}, ${soInstrucao ? t('pages.installTitle') : rotulo}`}
           aria-pressed={soInstrucao ? undefined : ativa}
           title={soInstrucao ? t('pages.installTitle') : rotulo}
           onClick={tocar}
@@ -79,7 +80,7 @@ export default function MarcaAplicacao() {
             aria-hidden="true"
           />
         </button>
-      </h1>
+      </div>
       {dicaVisivel && (
         <span className="dica-tela-cheia" role="status">
           {t('pages.fullscreenHeaderHint')}

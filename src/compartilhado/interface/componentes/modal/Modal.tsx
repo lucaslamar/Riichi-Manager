@@ -355,7 +355,7 @@ export default function Modal({
         aria-labelledby={idTitulo}
         aria-describedby={subtitulo && !navegando ? idSubtitulo : undefined}
       >
-        <header className="modal-cabecalho">
+        <div className="modal-cabecalho">
           {navegando && (
             <button
               className="modal-voltar"
@@ -392,7 +392,7 @@ export default function Modal({
               <i className="fas fa-xmark" aria-hidden="true" />
             </button>
           )}
-        </header>
+        </div>
 
         <ContextoNavegacaoModal.Provider value={abrirTela}>
           <div className={`modal-palco${navegando || saindo ? ' modal-palco--navegando' : ''}`}>

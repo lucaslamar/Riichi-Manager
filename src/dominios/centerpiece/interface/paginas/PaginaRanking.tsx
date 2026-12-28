@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { anunciar } from '@/compartilhado/adaptadores/voz'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import TituloTela from '@/compartilhado/interface/layout/TituloTela'
@@ -265,20 +265,7 @@ export default function PaginaRanking({
               className={`ptd-linha-ranking${aoAbrirJogador ? ' ptd-linha-ranking--toque' : ''}${
                 linha.jogadorId === euId ? ' ptd-linha-ranking--eu' : ''
               }`}
-              {...(aoAbrirJogador
-                ? {
-                    role: 'button',
-                    tabIndex: 0,
-                    'aria-label': t('match.player.open', { name: nomes.principal }),
-                    onClick: () => aoAbrirJogador(linha.jogadorId),
-                    onKeyDown: (evento: KeyboardEvent) => {
-                      if (evento.key === 'Enter' || evento.key === ' ') {
-                        evento.preventDefault()
-                        aoAbrirJogador(linha.jogadorId)
-                      }
-                    },
-                  }
-                : {})}
+              onClick={aoAbrirJogador && (() => aoAbrirJogador(linha.jogadorId))}
             >
               <div className="ptd-linha-ranking-topo">
                 <span className="ptd-resultado-lugar">
@@ -286,7 +273,18 @@ export default function PaginaRanking({
                 </span>
                 <span className="ptd-ranking-nomes">
                   <strong className="ptd-opcao-nome">
-                    {nomes.principal}
+                    {aoAbrirJogador ? (
+                      // O toque é do card inteiro. O botão dá o foco e o nome ao leitor de tela.
+                      <button
+                        type="button"
+                        className="ptd-ranking-abrir"
+                        aria-label={`${nomes.principal}, ${t('match.player.open', { name: nomes.principal })}`}
+                      >
+                        {nomes.principal}
+                      </button>
+                    ) : (
+                      nomes.principal
+                    )}
                     {linha.jogadorId === euId && <span className="selo-eu">{t('players.me')}</span>}
                   </strong>
                   {nomes.apoio && <small className="ptd-ranking-nome-completo">{nomes.apoio}</small>}

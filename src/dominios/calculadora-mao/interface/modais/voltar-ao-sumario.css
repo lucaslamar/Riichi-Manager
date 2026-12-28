@@ -1,0 +1,11 @@
+.voltar-ao-sumario {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--primario);
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
