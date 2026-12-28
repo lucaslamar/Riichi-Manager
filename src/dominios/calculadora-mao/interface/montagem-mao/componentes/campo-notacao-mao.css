@@ -342,7 +342,7 @@
 }
 
 .opcoes-chi-notacao > span {
-  color: var(--cor-sucesso, #43a047);
+  color: var(--cor-chi, #43a047);
   font-size: 0.75rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -358,7 +358,7 @@
   display: inline-flex;
   gap: 3px;
   min-height: 44px;
-  border: 1px solid var(--cor-sucesso, #43a047);
+  border: 1px solid var(--cor-chi, #43a047);
   border-radius: 10px;
   padding: 5px 7px;
   background: transparent;
@@ -367,7 +367,7 @@
 }
 
 .opcao-chi-notacao:active {
-  background: var(--cor-sucesso-suave, #e8f5e9);
+  background: var(--cor-chi-suave, #e8f5e9);
 }
 
 /* Mesma faixa do "Escolha o chi"; se não couber, rola para o lado. */

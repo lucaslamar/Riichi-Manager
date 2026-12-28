@@ -1,0 +1,49 @@
+/*
+ * Ajustes › Acessibilidade › Cores para daltonismo: ganho e certo em azul, perda e
+ * erro em laranja. Só o par verde e vermelho muda: ventos, pedras, Chi, Pon e Kan
+ * ficam como estão. Valores em `temas.ts` (CORES_DALTONISMO).
+ */
+:root {
+  /* O Chi é verde sempre. */
+  --cor-chi: var(--cor-sucesso);
+  --cor-chi-suave: var(--cor-sucesso-suave);
+  --cor-chi-borda: var(--cor-sucesso-borda);
+}
+
+:root[data-daltonismo] {
+  --cor-sucesso-suave: color-mix(in srgb, var(--cor-sucesso) 14%, var(--cor-superficie));
+  --cor-sucesso-borda: color-mix(in srgb, var(--cor-sucesso) 45%, var(--cor-superficie));
+  --cor-perigo-suave: color-mix(in srgb, var(--cor-perigo) 14%, var(--cor-superficie));
+  --cor-perigo-borda: color-mix(in srgb, var(--cor-perigo) 45%, var(--cor-superficie));
+}
+
+:root[data-daltonismo][data-tema='escuro'] {
+  --cor-sucesso: #7cc4ff;
+  --cor-perigo: #ffb067;
+  --cor-chi: #6fd6a8;
+  --cor-chi-suave: #10241c;
+  --cor-chi-borda: #255c45;
+}
+
+:root[data-daltonismo][data-tema='claro'] {
+  --cor-sucesso: #0b5cad;
+  --cor-perigo: #944500;
+  --cor-chi: #17683f;
+  --cor-chi-suave: #dcefdf;
+  --cor-chi-borda: #9cc8a8;
+}
+
+/* Com Contraste ligado, o par do tema claro escurece até 7:1. O do escuro já passa. */
+:root[data-daltonismo][data-tema='escuro']:has(body.alto-contraste) {
+  --cor-perigo: #ffb067;
+}
+
+:root[data-daltonismo][data-tema='claro']:has(body.alto-contraste) {
+  --cor-sucesso: #084683;
+  --cor-perigo: #703400;
+}
+
+/* Certo e errado do guia usam as cores antigas do app. */
+:root[data-daltonismo] .guia-quiz {
+  --leste: var(--cor-perigo);
+}

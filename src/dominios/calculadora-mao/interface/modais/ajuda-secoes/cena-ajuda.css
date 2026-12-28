@@ -102,7 +102,7 @@
 
 .cena-ajuda__meld--chi,
 .cena-ajuda__chamada--chi {
-  --action-color: var(--cor-sucesso, #43a047);
+  --action-color: var(--cor-chi, #43a047);
 }
 
 .cena-ajuda__meld--pon,

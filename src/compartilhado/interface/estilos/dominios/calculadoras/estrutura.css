@@ -254,13 +254,13 @@
   display: grid;
   gap: 6px;
   padding: 8px;
-  border: 1px solid var(--cor-sucesso-borda, #bbf7d0);
+  border: 1px solid var(--cor-chi-borda, #bbf7d0);
   border-radius: 8px;
-  background: var(--cor-sucesso-suave, #f0fdf4);
+  background: var(--cor-chi-suave, #f0fdf4);
 }
 
 .seletor-chii-pendente > span {
-  color: var(--cor-sucesso, #166534);
+  color: var(--cor-chi, #166534);
   font-size: 0.72rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -278,7 +278,7 @@
   gap: 3px;
   min-height: 42px;
   padding: 4px 7px;
-  border: 1px solid var(--cor-sucesso-borda, #86efac);
+  border: 1px solid var(--cor-chi-borda, #86efac);
   border-radius: 7px;
   background: var(--cor-superficie, #ffffff);
   cursor: pointer;
@@ -288,9 +288,9 @@
 .opcao-chii-pendente:focus-visible,
 .opcao-chii-pendente:active {
   border-width: 2px;
-  border-color: var(--cor-sucesso, #16a34a);
-  background: var(--cor-sucesso-suave, #dcfce7);
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--cor-sucesso, #16a34a) 18%, transparent);
+  border-color: var(--cor-chi, #16a34a);
+  background: var(--cor-chi-suave, #dcfce7);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--cor-chi, #16a34a) 18%, transparent);
   outline: none;
 }
 

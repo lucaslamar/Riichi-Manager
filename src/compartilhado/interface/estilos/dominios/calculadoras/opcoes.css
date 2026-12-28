@@ -201,7 +201,7 @@
 }
 
 .action-tab--chi {
-  --action-color: var(--cor-sucesso, #43a047);
+  --action-color: var(--cor-chi, #43a047);
 }
 
 .action-tab--pon {

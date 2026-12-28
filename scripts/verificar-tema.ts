@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  CORES_DALTONISMO,
   TEMA_AZUL,
   TEMA_AZUL_ALTO_CONTRASTE,
   TEMA_CLARO,
@@ -17,7 +18,7 @@ import {
   type PaletaTema,
 } from '../src/compartilhado/tema/temas'
 
-const css = ['tema-escuro.css', 'tema-claro.css', 'tema-azul.css']
+const css = ['tema-escuro.css', 'tema-claro.css', 'tema-azul.css', 'daltonismo.css']
   .map((arquivo) => readFileSync(resolve(import.meta.dirname, '../src/compartilhado/tema', arquivo), 'utf8'))
   .join('\n')
 const erros: string[] = []
@@ -73,6 +74,9 @@ function conferir(seletor: string, paleta: Partial<PaletaTema>) {
 conferir(":root[data-tema='escuro']", VELVET_DARKNESS)
 conferir(":root[data-tema='escuro']:has(body.alto-contraste)", VELVET_DARKNESS_ALTO_CONTRASTE)
 conferir(":root[data-tema='claro'][data-cor='azul']:has(body.alto-contraste)", TEMA_AZUL_ALTO_CONTRASTE)
+conferir(":root[data-daltonismo][data-tema='escuro']", CORES_DALTONISMO.escuro)
+conferir(":root[data-daltonismo][data-tema='claro']", CORES_DALTONISMO.claro)
+conferir(":root[data-daltonismo][data-tema='claro']:has(body.alto-contraste)", CORES_DALTONISMO.claroComContraste)
 conferir(":root[data-tema='claro']", TEMA_CLARO)
 
 function luminancia(hex: string) {
@@ -194,6 +198,28 @@ const ESCURO_REFORCADO = { ...VELVET_DARKNESS, ...VELVET_DARKNESS_ALTO_CONTRASTE
 const AZUL_REFORCADO = { ...TEMA_AZUL, ...TEMA_AZUL_ALTO_CONTRASTE, navBackground: TEMA_AZUL.surface }
 paresReforcados(ESCURO_REFORCADO, 'Velvet Darkness + Contraste')
 paresReforcados(AZUL_REFORCADO, 'Azul + Contraste')
+
+/** O mesmo `color-mix` em srgb do CSS. */
+function misturar(cor: string, base: string, parte: number) {
+  const canal = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16)
+  return `#${[1, 3, 5].map((i) => Math.round(canal(cor, i) * parte + canal(base, i) * (1 - parte)).toString(16).padStart(2, '0')).join('')}`
+}
+
+/** Cores para daltonismo: o par novo sobre os fundos do tema e sobre o próprio fundo suave. */
+for (const [nome, paleta, par, minimo] of [
+  ['escuro', VELVET_DARKNESS, CORES_DALTONISMO.escuro, TEXTO],
+  ['azul', TEMA_AZUL, CORES_DALTONISMO.claro, TEXTO],
+  ['escuro com Contraste', ESCURO_REFORCADO, CORES_DALTONISMO.escuro, TEXTO_REFORCADO],
+  ['azul com Contraste', AZUL_REFORCADO, CORES_DALTONISMO.claroComContraste, TEXTO_REFORCADO],
+] as const) {
+  for (const papel of ['success', 'danger'] as const) {
+    const cor = par[papel]
+    for (const fundo of [...FUNDOS.map((chave) => paleta[chave]), misturar(cor, paleta.surface, 0.14)]) {
+      conferirPar(`Daltonismo, ${nome}: ${papel} sobre ${fundo}`, cor, fundo, minimo)
+    }
+    conferirPar(`Daltonismo, ${nome}: onPrimary sobre ${papel}`, paleta.onPrimary, cor)
+  }
+}
 
 if (erros.length) {
   console.error(`Tema com problema (${erros.length}):\n${erros.join('\n')}`)

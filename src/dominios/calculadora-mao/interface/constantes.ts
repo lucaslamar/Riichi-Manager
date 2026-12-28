@@ -327,8 +327,8 @@ export const CONFIGURACOES_REGRAS: {
 /** Cores de cada chamada; `rotulo` é a chave i18n do nome. */
 export const ESTILO_MELD: Record<Meld['tipo'], { fundo: string; borda: string; rotulo: string }> = {
   chii: {
-    fundo: 'var(--cor-sucesso-suave, #e8f5e9)',
-    borda: 'var(--cor-sucesso, #4caf50)',
+    fundo: 'var(--cor-chi-suave, #e8f5e9)',
+    borda: 'var(--cor-chi, #4caf50)',
     rotulo: 'melds.chii',
   },
   pon: {

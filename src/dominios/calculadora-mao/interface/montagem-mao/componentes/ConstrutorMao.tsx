@@ -314,7 +314,7 @@ export default function ConstrutorMao({
   }
 
   const rotulosAcaoMobile = {
-    chii: { rotulo: t('melds.chii'), cor: 'var(--cor-sucesso, #4caf50)' },
+    chii: { rotulo: t('melds.chii'), cor: 'var(--cor-chi, #4caf50)' },
     pon: { rotulo: t('melds.pon'), cor: 'var(--cor-primario, #2196f3)' },
     kanAberto: { rotulo: t('melds.kanAberto'), cor: 'var(--cor-destaque, #ba68c8)' },
     kanFechado: { rotulo: t('melds.kanFechado'), cor: 'var(--cor-secundario-texto, #9c27b0)' },

@@ -154,6 +154,13 @@ export const TEMA_AZUL_ALTO_CONTRASTE: Partial<PaletaTema> = {
   warning: '#713E00',
 }
 
+/** Cores para daltonismo: ganho em azul e perda em laranja (`daltonismo.css`). */
+export const CORES_DALTONISMO = {
+  escuro: { success: '#7CC4FF', danger: '#FFB067' },
+  claro: { success: '#0B5CAD', danger: '#944500' },
+  claroComContraste: { success: '#084683', danger: '#703400' },
+} as const
+
 /** `meta theme-color` de cada tema. */
 export const COR_BARRA_NAVEGADOR: Record<TemaEfetivo, string> = {
   claro: TEMA_CLARO.navBackground,
