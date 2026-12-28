@@ -1,0 +1,218 @@
+/*
+ * Ajustes › Acessibilidade › Tamanho do texto. O app mede quase tudo em rem, então a
+ * raiz aumenta os textos. Aqui fica só o que não cabia com o texto maior.
+ */
+html[data-texto='grande'] {
+  font-size: 112.5%;
+}
+
+html[data-texto='maior'] {
+  font-size: 125%;
+}
+
+html[data-texto='maximo'] {
+  font-size: 150%;
+}
+
+/* Barras de cima e de baixo mantêm o tamanho, como no iOS. */
+html[data-texto] .item-tab-inferior span:not(#_) {
+  font-size: 11px;
+}
+
+/* Nomes quebram a linha em vez de serem cortados. */
+html[data-texto]
+  :is(
+    .cm-titulo > strong,
+    .cm-nome-texto,
+    .cm-andamento-titulo > strong,
+    .ptd-ranking-nome-completo,
+    .ptd-faixa-titulo span,
+    .trn-selo-em-jogo span
+  ):not(#_) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+html[data-texto] :is(.ptd-faixa-titulo, .trn-selo-em-jogo, .cm-andamento-titulo) {
+  flex-wrap: wrap;
+}
+
+html[data-texto] :is(.ptd-faixa-titulo, .trn-selo-em-jogo) span {
+  flex-basis: calc(100% - 48px);
+}
+
+html[data-texto] .trn-selo-em-jogo {
+  padding-block: 8px;
+}
+
+/* A lupa cresce com o texto. */
+html[data-texto] .campo-busca input {
+  padding-left: calc(18px + 1rem);
+}
+
+html[data-texto] .busca-jogadores .entrada-jogador {
+  padding-left: calc(24px + 1rem);
+}
+
+@media (max-width: 743px),
+  (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  html[data-texto] .item-tab-inferior i:not(#_) {
+    font-size: 20px;
+  }
+
+  html[data-texto] .cabecalho-principal .titulo-tela:not(#_) {
+    font-size: 17px;
+  }
+
+  html[data-texto] :is(.cabecalho-principal, .menu-mais__topo) button:not(#_) {
+    font-size: 16px;
+  }
+
+  html[data-texto] .cm-andamento-item {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  html[data-texto] .segmentos-tema {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  html[data-texto] .segmentos-tema > * {
+    flex: 1 1 auto;
+  }
+
+  html[data-texto] .perfil-acoes {
+    grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  }
+
+  html[data-texto] :is(.controles-principais-han-fu, .anl-formatos) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:is([data-texto='grande'], [data-texto='maior']) .ptd-metricas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  html[data-texto='maximo'] .ptd-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  /* Já são grandes e têm lugar fixo: o relógio, o balão do sorteio e a mesa. */
+  html[data-texto] .lcd-digitos {
+    font-size: clamp(34px, 26.5vw - 53px, 56px);
+  }
+
+  html[data-texto] .sorteio-balao__fala:not(#_) {
+    font-size: 18px;
+  }
+
+  html[data-texto] .sorteio-variante .seletor-variante__opcao:not(#_) {
+    font-size: 13.5px;
+  }
+
+  html[data-texto] .lcd-alternar {
+    font-size: 20px;
+  }
+
+  html[data-texto] .mesa-placa--simples strong {
+    font-size: max(28px, 9cqw);
+  }
+
+  html[data-texto] .mesa-placa--simples small {
+    font-size: max(12px, 3.6cqw);
+  }
+
+  /* O teclado da mão ocupa a tela inteira: os botões de ação mantêm o tamanho. */
+  html[data-texto] .construtor-mao-montagem .btn-acao-mao:not(#_) {
+    font-size: 12.5px;
+  }
+
+  html[data-texto] .teclado-notacao-mao .rotulo-tecla-notacao-mao:not(#_) {
+    font-size: 21px;
+  }
+
+  html[data-texto] .teclado-notacao-mao .chamada .rotulo-tecla-notacao-mao:not(#_, #_ #_) {
+    font-size: 13.5px;
+  }
+
+  html[data-texto] .teclado-notacao-mao .dica-tecla-notacao-mao:not(#_) {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  html[data-texto='maximo'] .cm-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Cartões em grade crescem com o texto em vez de ficarem quadrados. */
+@media (min-width: 768px) and (min-height: 561px),
+  (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  html[data-texto] .ptd-cards {
+    grid-auto-rows: auto;
+  }
+
+  html[data-texto] .ptd-card-inicio {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  html[data-texto] .trn-rodape-topo {
+    flex-wrap: wrap;
+  }
+
+  html[data-texto] .trn-rodape-topo > .clb-contagem {
+    flex: 1 0 100%;
+  }
+}
+
+@media (min-width: 744px) and (max-width: 1023px) and (min-height: 561px) {
+  html:is([data-texto='maior'], [data-texto='maximo']) .ptd-metricas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  html[data-texto] .seletor-segmentado-han-fu:not(#_) {
+    font-size: 20px;
+  }
+}
+
+/* No computador, a barra lateral alarga junto. */
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  html[data-texto='grande'] {
+    --largura-sidebar: 288px;
+  }
+
+  html[data-texto='maior'] {
+    --largura-sidebar: 320px;
+  }
+
+  html[data-texto='maximo'] {
+    --largura-sidebar: 384px;
+  }
+
+  html:is([data-texto='maior'], [data-texto='maximo']) .cm-celula {
+    grid-template-columns: 1.6em minmax(0, 1fr);
+    gap: 0 6px;
+  }
+
+  html:is([data-texto='maior'], [data-texto='maximo']) .cm-posicao {
+    grid-row: span 2;
+  }
+
+  html:is([data-texto='maior'], [data-texto='maximo']) .cm-pontos {
+    text-align: left;
+  }
+
+  html[data-texto]
+    .barra-tela-pc
+    > :not(.botao-voltar-tela, .titulo-tela)
+    button[title]:not(#_, #_) {
+    font-size: 16px;
+  }
+}

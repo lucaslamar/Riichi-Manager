@@ -95,8 +95,7 @@ body:has(.sorteador-ventos-page) {
  * em pé e nenhuma nos celulares deitados (que usam o menu lateral).
  */
 @media (min-width: 768px) and (max-width: 1023px),
-  (min-width: 375px) and (max-width: 767px) and (orientation: portrait),
-  (max-width: 374px) and (orientation: portrait) and (max-aspect-ratio: 1 / 2) {
+  (max-width: 767px) and (orientation: portrait) {
   .sorteador-ventos-page {
     --sorteio-barra-inferior: 56px;
   }

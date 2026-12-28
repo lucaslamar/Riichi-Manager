@@ -2008,10 +2008,4 @@ body.teclado-aberto .trn-rodape-icones .clb-enviar {
   .trn-acoes-rodada .trn-acao-no-menu {
     display: none;
   }
-
-  /* "Mesas sorteadas" em até duas linhas, inteiro mesmo a 320px. */
-  .cabecalho-tela:has(> .trn-acoes-rodada) > .titulo-tela {
-    line-height: 1.2;
-    white-space: normal;
-  }
 }

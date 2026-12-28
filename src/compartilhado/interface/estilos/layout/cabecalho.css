@@ -897,6 +897,14 @@ body.teclado-aberto .barra-navegacao-inferior {
   }
 }
 
+/* Celular estreito: o título ocupa até duas linhas, inteiro mesmo a 320px. */
+@media (max-width: 379px) {
+  .cabecalho-tela > .titulo-tela {
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
 /* Menu lateral: título comprido quebra linha em vez de cortar o número da mesa. */
 @media (min-width: 1024px) and (orientation: landscape) {
   .barra-marca-aplicacao > .cabecalho-tela > .titulo-tela {

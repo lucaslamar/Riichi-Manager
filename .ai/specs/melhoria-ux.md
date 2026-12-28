@@ -22,7 +22,7 @@ Travados: iPhone 390×844 (só muda pelos objetivos 5 a 12), iPad mini e Pro 13 
 - [x] 10 · `.ai/ACESSIBILIDADE.md`
 - [x] 11 · Regras fixas que falham hoje
 - [x] 12 · Grupo Acessibilidade nos Ajustes
-- [ ] 13 · O que cada ajuste faz (tamanho do texto, contraste, daltonismo, movimento, toque, avisos)
+- [x] 13 · O que cada ajuste faz (tamanho do texto, contraste, daltonismo, movimento, toque, avisos)
 - [ ] 14 · Testes `test:ux` e `test:a11y`
 - [ ] Final · `.ai`, versão, changelog e suíte completa
 
