@@ -89,11 +89,32 @@ main {
   border: 0;
 }
 
-body.alto-contraste {
-  --primario: var(--cor-primario, #005ea8);
-  --primario-escuro: var(--cor-primario, #003f73);
-  --escuro: var(--cor-texto, #0f172a);
-  --fundo: var(--cor-primario-suave, #e8eef7);
+/* Com Contraste, ícone e rótulo ativos não ficam esmaecidos. As cores vêm dos temas. */
+body.alto-contraste
+  :is(
+    .item-menu-sub > i,
+    .drawer-secao h2,
+    .rkf-icone,
+    .rkf-chip > i,
+    .rkf-limpar,
+    .estrela-jogador,
+    .selo-escolhido i,
+    .fin-seta,
+    .guia-rank-aviso__titulo,
+    .ptd-faixa-titulo time,
+    .lcd-rodada,
+    .lcd-mais small,
+    .lcd-mini-tempo > span
+  ):not(#_) {
+  opacity: 1;
+}
+
+body.alto-contraste :is(.clb-campo, .cpt-campo)::placeholder {
+  opacity: 1;
+}
+
+body.alto-contraste .trn-selo-em-jogo small {
+  background: transparent;
 }
 
 body.modo-compacto .card {

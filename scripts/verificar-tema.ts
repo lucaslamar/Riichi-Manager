@@ -10,13 +10,14 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   TEMA_AZUL,
+  TEMA_AZUL_ALTO_CONTRASTE,
   TEMA_CLARO,
   VELVET_DARKNESS,
   VELVET_DARKNESS_ALTO_CONTRASTE,
   type PaletaTema,
 } from '../src/compartilhado/tema/temas'
 
-const css = ['tema-escuro.css', 'tema-claro.css']
+const css = ['tema-escuro.css', 'tema-claro.css', 'tema-azul.css']
   .map((arquivo) => readFileSync(resolve(import.meta.dirname, '../src/compartilhado/tema', arquivo), 'utf8'))
   .join('\n')
 const erros: string[] = []
@@ -70,7 +71,8 @@ function conferir(seletor: string, paleta: Partial<PaletaTema>) {
 }
 
 conferir(":root[data-tema='escuro']", VELVET_DARKNESS)
-conferir(":root[data-tema='escuro'] body.alto-contraste", VELVET_DARKNESS_ALTO_CONTRASTE)
+conferir(":root[data-tema='escuro']:has(body.alto-contraste)", VELVET_DARKNESS_ALTO_CONTRASTE)
+conferir(":root[data-tema='claro'][data-cor='azul']:has(body.alto-contraste)", TEMA_AZUL_ALTO_CONTRASTE)
 conferir(":root[data-tema='claro']", TEMA_CLARO)
 
 function luminancia(hex: string) {
@@ -88,6 +90,8 @@ function contraste(a: string, b: string) {
 
 const TEXTO = 4.5
 const NAO_TEXTO = 3
+/** Texto com Contraste ligado (WCAG AAA). */
+const TEXTO_REFORCADO = 7
 
 function pares(paleta: PaletaTema, nome: string) {
   const verificar: [keyof PaletaTema, keyof PaletaTema, number][] = [
@@ -166,11 +170,30 @@ for (const [nome, paleta] of [['escuro', VELVET_DARKNESS], ['claro', TEMA_CLARO]
     conferirPar(`Rótulo da mão no tema ${nome} (${fundo})`, paleta.textMuted, paleta[fundo])
   }
 }
-const comAltoContraste = { ...VELVET_DARKNESS, ...VELVET_DARKNESS_ALTO_CONTRASTE }
-pares(comAltoContraste, 'Velvet Darkness + Alto contraste')
-if (contraste(comAltoContraste.border, comAltoContraste.surface) < NAO_TEXTO) {
-  erros.push('Velvet Darkness + Alto contraste: border sobre surface abaixo de 3:1')
+
+const FUNDO_SUAVE = { primary: 'primarySoft', accent: 'accentSoft', danger: 'dangerSoft', success: 'successSoft', warning: 'warningSoft' } as const
+const FUNDOS = ['background', 'surface', 'surfaceAlt'] as const
+
+/** Contraste ligado: todo texto da paleta em 7:1, bordas e controles em 3:1. */
+function paresReforcados(paleta: PaletaTema, nome: string) {
+  pares(paleta, nome)
+  for (const texto of ['text', 'textMuted', 'primary', 'secondaryText', 'accent', 'danger', 'success', 'warning'] as const) {
+    const suave = texto in FUNDO_SUAVE ? [FUNDO_SUAVE[texto as keyof typeof FUNDO_SUAVE]] : []
+    for (const fundo of [...FUNDOS, ...suave]) {
+      conferirPar(`${nome}: ${texto} sobre ${fundo}`, paleta[texto], paleta[fundo], TEXTO_REFORCADO)
+    }
+  }
+  conferirPar(`${nome}: textMuted sobre primarySoft`, paleta.textMuted, paleta.primarySoft, TEXTO_REFORCADO)
+  conferirPar(`${nome}: onPrimary sobre primary`, paleta.onPrimary, paleta.primary, TEXTO_REFORCADO)
+  for (const borda of ['border', 'borderControl'] as const) {
+    for (const fundo of FUNDOS) conferirPar(`${nome}: ${borda} sobre ${fundo}`, paleta[borda], paleta[fundo], NAO_TEXTO)
+  }
 }
+
+const ESCURO_REFORCADO = { ...VELVET_DARKNESS, ...VELVET_DARKNESS_ALTO_CONTRASTE }
+const AZUL_REFORCADO = { ...TEMA_AZUL, ...TEMA_AZUL_ALTO_CONTRASTE, navBackground: TEMA_AZUL.surface }
+paresReforcados(ESCURO_REFORCADO, 'Velvet Darkness + Contraste')
+paresReforcados(AZUL_REFORCADO, 'Azul + Contraste')
 
 if (erros.length) {
   console.error(`Tema com problema (${erros.length}):\n${erros.join('\n')}`)

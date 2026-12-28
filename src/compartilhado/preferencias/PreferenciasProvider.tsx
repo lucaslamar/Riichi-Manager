@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
 import {
   COR_BARRA_NAVEGADOR,
   resolverTema,
@@ -92,6 +93,7 @@ interface ContextoPreferencias extends Preferencias {
 const PreferenciasContext = createContext<ContextoPreferencias | null>(null)
 
 const CONSULTA_ESCURO = '(prefers-color-scheme: dark)'
+const CONSULTA_CONTRASTE = '(prefers-contrast: more)'
 
 function lerArmazenado(chave: string) {
   try {
@@ -166,6 +168,13 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
     return () => consulta.removeEventListener('change', aoMudar)
   }, [])
 
+  const aparelhoPedeContraste = useMediaQuery(CONSULTA_CONTRASTE)
+  const altoContraste =
+    preferencias.contraste === 'ligado' || (preferencias.contraste === 'automatico' && aparelhoPedeContraste)
+  useEffect(() => {
+    document.body.classList.toggle('alto-contraste', altoContraste)
+  }, [altoContraste])
+
   const temaEfetivo = resolverTema(preferencias.tema, sistemaEscuro)
   const pedrasEfetivas = resolverPedras(preferencias.pedras, temaEfetivo)
 
@@ -188,7 +197,7 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
   }, [temaEfetivo])
 
   useEffect(() => {
-    const { tamanhoTexto, contraste, daltonismo, movimento, tempoAvisos, modoCompacto, toqueAmpliado } = preferencias
+    const { tamanhoTexto, daltonismo, movimento, tempoAvisos, modoCompacto, toqueAmpliado } = preferencias
     const { dataset } = document.documentElement
     if (tamanhoTexto === 'padrao') delete dataset.texto
     else dataset.texto = tamanhoTexto
@@ -196,7 +205,6 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
     else delete dataset.daltonismo
     if (tempoAvisos === 'padrao') delete dataset.avisos
     else dataset.avisos = tempoAvisos
-    document.body.classList.toggle('alto-contraste', contraste === 'ligado')
     document.body.classList.toggle('menos-movimento', movimento === 'reduzido')
     document.body.classList.toggle('modo-compacto', modoCompacto)
     document.body.classList.toggle('toque-ampliado', toqueAmpliado)

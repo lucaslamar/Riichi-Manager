@@ -81,7 +81,9 @@
         // Sem o ajuste novo, vale o alto contraste antigo.
         var contraste = ler('contraste') || (ler('alto-contraste') === 'true' ? 'ligado' : 'automatico')
         var classes = {
-          'alto-contraste': contraste === 'ligado',
+          'alto-contraste':
+            contraste === 'ligado' ||
+            (contraste !== 'desligado' && !!window.matchMedia && matchMedia('(prefers-contrast: more)').matches),
           'menos-movimento': ler('movimento') === 'reduzido',
           'modo-compacto': ler('modo-compacto') === 'true',
           'toque-ampliado': ler('toque-ampliado') === 'true',

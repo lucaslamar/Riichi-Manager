@@ -35,6 +35,18 @@
   --guia-destaque-suave: color-mix(in srgb, var(--cor-primario) 12%, #f8f6e2);
 }
 
+/* Azul + Contraste: texto em 7:1 e bordas em 3:1. */
+:root[data-tema='claro'][data-cor='azul']:has(body.alto-contraste) {
+  --cor-borda: #8b8a7a;
+  --cor-texto-suave: #43475f;
+  --cor-primario: #1941a5;
+  --cor-destaque: #882422;
+  --cor-perigo: #8a2119;
+  --cor-sucesso: #135735;
+  --cor-aviso: #713e00;
+  --guia-tinta-suave: #43475f;
+}
+
 /* O nome no cabeçalho no azul cheio, como um selo. */
 :root[data-tema='claro'][data-cor='azul'] .cabecalho-principal {
   background: var(--cor-primario);

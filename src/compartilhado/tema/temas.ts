@@ -79,11 +79,14 @@ export const VELVET_DARKNESS: PaletaTema = {
   navBackground: '#070609',
 }
 
-/** Velvet Darkness + Alto contraste: só estes três mudam. */
+/** Velvet Darkness + Contraste: só o que não chegava a 7:1 no texto e 3:1 na borda. */
 export const VELVET_DARKNESS_ALTO_CONTRASTE: Partial<PaletaTema> = {
   text: '#FFFFFF',
   textMuted: '#E2DAF0',
   border: '#8A7AA8',
+  accent: '#E78BC1',
+  danger: '#FF7D8A',
+  warning: '#F384C8',
 }
 
 /** Tema claro: bege da mesa com verde do feltro. */
@@ -138,6 +141,17 @@ export const TEMA_AZUL: PaletaTema = {
   accentBorder: '#E2A29C',
   focus: '#1F4FC9',
   navBackground: '#1F4FC9',
+}
+
+/** Azul + Contraste: texto em 7:1 e bordas em 3:1. */
+export const TEMA_AZUL_ALTO_CONTRASTE: Partial<PaletaTema> = {
+  border: '#8B8A7A',
+  textMuted: '#43475F',
+  primary: '#1941A5',
+  accent: '#882422',
+  danger: '#8A2119',
+  success: '#135735',
+  warning: '#713E00',
 }
 
 /** `meta theme-color` de cada tema. */

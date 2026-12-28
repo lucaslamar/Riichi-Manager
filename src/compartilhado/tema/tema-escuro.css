@@ -79,15 +79,15 @@
   background: var(--cor-fundo);
 }
 
-/* Velvet Darkness + Alto contraste. Fica no body para vencer `body.alto-contraste`. */
-:root[data-tema='escuro'] body.alto-contraste {
+/* Velvet Darkness + Contraste: texto em 7:1 e bordas em 3:1. */
+:root[data-tema='escuro']:has(body.alto-contraste) {
   --cor-texto: #ffffff;
   --cor-texto-suave: #e2daf0;
   --cor-borda: #8a7aa8;
-  --primario: var(--cor-primario);
-  --primario-escuro: #cdbbf0;
-  --escuro: var(--cor-texto);
-  --fundo: var(--cor-fundo);
+  --cor-destaque: #e78bc1;
+  --cor-perigo: #ff7d8a;
+  --cor-aviso: #f384c8;
+  --pedra-texto: #3d3352;
 }
 
 :root[data-tema='escuro'] body {
