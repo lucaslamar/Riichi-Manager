@@ -54,6 +54,10 @@ Estes padrões orientam novas alterações, implementações e refatorações fu
 - Folha com conteúdo longo: cabeçalho fixo e corpo com `overflow-y: auto` e `overscroll-behavior: contain`, com altura máxima pela altura visível.
 - Aviso passageiro (como o de instalar) fica acima da barra inferior e das dicas, nunca por cima de botão principal, e some quando uma folha abre.
 - Tela nova na barra inferior entra em `ITENS_BARRA` (`navegacao.ts`) e a do menu em `ITENS_SO_NO_MENU`. A barra tem 5 telas mais o Mais: outra tela só com nova decisão do usuário.
+- Consulta de mídia no código (`useMediaQuery`) é a mesma do CSS que ela acompanha, letra por letra. Se uma vale e a outra não, a tela fica sem título ou com dois.
+- Ajuste de acessibilidade é aplicado em `html` ou `body` (`data-texto`, `data-daltonismo`, `data-avisos`, `.alto-contraste`, `.menos-movimento`, `.toque-ampliado`) pelo `PreferenciasProvider` e pelo `index.html`. O CSS lê dali. Animação feita em JavaScript pergunta a `movimentoReduzido()`.
+- Aviso que some sozinho usa `agendarFimDoAviso` e o `BotaoFecharAviso`, para respeitar o Tempo dos avisos. Exceções: o aviso de furiten, que mostra a espera de alguém, e os relógios de vez, rodada e desafio.
+- Correção para o texto maior entra em `estilos/tamanho-texto.css`, na faixa de tela em que quebrou.
 - Ajuste para uma classe de iPad entra numa faixa de media query própria, que não alcance as referências travadas (iPad mini e Pro 13). Nada de detectar aparelho pelo navegador.
 
 ## Modos de jogo
@@ -91,7 +95,7 @@ Consulte [arquitetura](../docs/arquitetura.md), [fluxo da calculadora](../docs/c
 
 ## Desktop (≥ 1024px com mouse)
 
-Briefing do usuário de 29/11/2026. Os layouts de desktop valem com `(min-width: 1024px) and (hover: hover) and (pointer: fine)`: o iPad deitado continua com o layout de toque e as capturas travadas não mudam. Abaixo de 1024px nada muda. A exceção é o relógio LCD, que também tem versão para celular.
+Briefing do usuário de 29/11/2026. Os layouts de desktop valem com `(min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine)` (com a janela mais alta que larga, vale o layout em pé, desde a 8.33.0): o iPad deitado continua com o layout de toque e as capturas travadas não mudam. Abaixo de 1024px nada muda. A exceção é o relógio LCD, que também tem versão para celular.
 
 - Painel lateral sticky: coluna de 360px à direita, `position: sticky; top: 24px`. O painel envolve o rodapé que já existe, e abaixo de 1024px fica com `display: contents`, então o celular segue igual. O que só existe no PC entra com `useMediaQuery` (nada de duplicar `id` ou controle).
 - Relógio LCD (`torneio/interface/componentes/RelogioLcd.tsx`): um componente só, com as variantes normal, mini e tela cheia, e o tempo sempre derivado de `iniciadoEm` (logica/relogio.ts), nunca acumulado em `setInterval`. Cores pelos tokens `--lcd-*` dos dois temas. No PC o visor inicia e pausa. No celular o toque no visor abre a tela cheia (com Wake Lock por `manterTelaAcesa`, fechar por X, Esc ou deslize para baixo) e o ▶ é um botão próprio. A mini (44px, abaixo do cabeçalho preso) aparece quando o visor sai da tela, por IntersectionObserver. Últimos 5 min em tom de alerta. No zero, alarme e vibração uma vez e "Tempo esgotado". O +5 mostra "+5:00" por 1,2 s. `role="timer"` e `aria-live` só a cada minuto e nos últimos 10 s.

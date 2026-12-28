@@ -2,9 +2,26 @@
 
 O adaptador `compartilhado/adaptadores/voz.ts` concentra tudo o que o app fala. `anunciar()` manda avisos curtos: com a Narração ligada na voz do app eles são falados, senão vão para uma região `aria-live` única, lida pelo leitor de tela. `narrar()` só fala com a Narração ligada (as pedras da mão). `falar()` usa `speechSynthesis` sempre, com a voz mais natural do aparelho (de preferência a Microsoft Francisca) e a velocidade da Narração.
 
-A Narração fica nas Configurações (`configuracoes/interface/CartaoNarracao.tsx`), com liga/desliga, velocidade, saída (voz do app ou só leitor) e nomes das pedras (idioma do app ou japonês). A narração da mão está em `calculadora-mao/interface/narracao/narrarMao.ts`. Os atalhos (Alt+M mão, Alt+D descartes, Alt+R repetir, Alt+S parar) ficam em `compartilhado/interface/narracao/AtalhosNarracao.tsx`. A leitura dos descartes (Alt+D) ainda não tem tela registrada.
+A Narração fica em Ajustes › Acessibilidade (`configuracoes/interface/CartaoNarracao.tsx`), com liga/desliga, velocidade, saída (voz do app ou só leitor) e nomes das pedras (idioma do app ou japonês). A narração da mão está em `calculadora-mao/interface/narracao/narrarMao.ts`. Os atalhos (Alt+M mão, Alt+D descartes, Alt+R repetir, Alt+S parar) ficam em `compartilhado/interface/narracao/AtalhosNarracao.tsx`. A leitura dos descartes (Alt+D) ainda não tem tela registrada.
 
 Troca de tela não é anúncio: o foco vai para o título da tela nova (`focarTituloTela` em `TituloTela.tsx`, só depois do primeiro toque), que o leitor lê, como o `screenChanged` do iPhone e o `accessibilityPaneTitle` do Android. Só o guia, que não tem título no cabeçalho, tem o nome anunciado. Com a Narração na voz do app, o título também é falado. Hoje são anunciados por `aria-live`: "Mão apagada" ao limpar a mão, o top 3 do Ranking, o tempo da vez de 10 em 10 segundos e a dica e os ventos do Sorteador. O resultado da Calculadora de Mão é sempre falado com `falar()`. O registro de descartes do Centerpiece (Fase 6) deixa a base pronta para anunciar jogadas.
+
+## Ajustes de acessibilidade
+
+O grupo fica em `configuracoes/interface/GrupoAcessibilidade.tsx`, e cada escolha vale na hora e é aplicada antes da primeira pintura (`index.html`).
+
+| Ajuste | Onde é aplicado | Onde está o efeito |
+|---|---|---|
+| Tamanho do texto | `html[data-texto]` | `estilos/tamanho-texto.css` |
+| Contraste | `body.alto-contraste` (Automático segue `prefers-contrast`) | `tema/`, `estilos/base/reset.css` |
+| Cores para daltonismo | `html[data-daltonismo]` | `tema/daltonismo.css` |
+| Movimento | `body.menos-movimento` | `movimentoReduzido()` nas animações em JavaScript |
+| Área de toque ampliada | `body.toque-ampliado` | `estilos/base/reset.css` |
+| Tempo dos avisos | `html[data-avisos]` | `agendarFimDoAviso()` e `BotaoFecharAviso` |
+
+"Voltar ao padrão" volta só este grupo, com a Narração. O aviso de furiten e os relógios não seguem o Tempo dos avisos.
+
+Ao abrir o app, o primeiro Tab mostra "Pular para o conteúdo" (`PularParaConteudo.tsx`). O título da aba do navegador acompanha a tela (`titulo-documento.ts`).
 
 ## O que já está pronto
 

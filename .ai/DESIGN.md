@@ -19,9 +19,11 @@ As regras fixas e os ajustes por pessoa estão em `ACESSIBILIDADE.md`.
 
 - Texto: padrão de 17px no celular e mínimo de 11px. Evite pesos finos em textos pequenos. Use unidades que acompanhem o zoom e o tamanho de fonte do sistema (`rem`).
 - Contraste: 4,5:1 para texto comum e 3:1 para texto a partir de 18px ou em negrito, nos temas claro e escuro.
-- Alvos de toque: padrão de 44×44px e mínimo de 28×28px, com espaço entre controles vizinhos.
+- Alvos de toque: 44×44px nos botões do celular, mesmo com o desenho menor (a área cresce por fora). Fora do celular, mínimo de 28×28px, com espaço entre controles vizinhos. Com a Área de toque ampliada, 48×48px, menos nas pedras, que seguem a grade.
 - Nunca transmita informação só por cor. Botões só com ícone têm `aria-label`.
-- Animações são opcionais e respeitam `prefers-reduced-motion`.
+- Animações são opcionais e respeitam `prefers-reduced-motion` e o ajuste Movimento.
+- Tamanho do texto (8.33.0): Grande 112,5%, Maior 125% e Máximo 150%. A barra inferior e o título da tela ficam no tamanho padrão, como no iOS. Nome de pessoa quebra a linha em vez de ser cortado. O teclado da mão, o relógio e a mesa do Centerpiece também não crescem, porque já ocupam a tela inteira.
+- Cores para daltonismo (8.33.0): ganho e certo em azul, perda e erro em laranja. Ventos, pedras, Chi, Pon e Kan não mudam.
 
 ## Layout no celular
 
@@ -30,6 +32,10 @@ As regras fixas e os ajustes por pessoa estão em `ACESSIBILIDADE.md`.
 - Nada de rolagem horizontal da página. Conteúdo largo rola dentro do próprio bloco.
 - Navegação leva a lugares, botões executam ações. Não misture os dois papéis.
 - Modais: um por vez, com forma clara de sair além do botão de confirmar.
+- Folha que sobe de baixo tem o indicador de arrastar no topo (8.33.0). Ele é só um sinal: o X continua, com nome para o leitor de tela.
+- Estado vazio diz o que falta e traz um botão para o próximo passo (8.33.0, componente `EstadoVazio`), como Nova partida no Histórico sem partidas.
+- Larguras de referência: 320, 344, 360 e 390px em pé, celular deitado até 560px de altura e dobrável aberto de 641 a 743px. O iPad mini começa em 744px e não entra na faixa do dobrável.
+- Abortar encontro fica no menu ⋮ das mesas do clube, por último e em vermelho, como no torneio (8.33.0).
 
 ## iPad e PC
 

@@ -1,5 +1,33 @@
 # Changelog - Riichi Manager
 
+## 8.33.0 - 2026-12-28
+
+### Adicionado
+
+- **Acessibilidade nos Ajustes**: um grupo só com Tamanho do texto, Contraste, Cores para daltonismo, Movimento, Área de toque ampliada, Tempo dos avisos e Narração por voz. "Voltar ao padrão" volta tudo de uma vez.
+- **Tamanho do texto**: Grande, Maior e Máximo aumentam a letra do app inteiro.
+- **Cores para daltonismo**: ganho em azul e perda em laranja.
+- **Tempo dos avisos**: o dobro do tempo ou até você fechar.
+- **Telas vazias com o próximo passo**: Histórico, Em andamento e Ranking sem partidas mostram o botão para começar.
+- **Teclado e leitor de tela**: atalho para pular o menu, títulos em ordem, nomes claros nos botões e o mapa de confrontos também em texto.
+
+### Alterado
+
+- **Contraste** no lugar de Alto contraste: em Automático, segue o aparelho. Quem já usava continua com ele ligado.
+- **Área de toque ampliada**: 48px na largura e na altura.
+- **Abortar encontro** foi para o menu ⋮ das mesas sorteadas.
+- **Nova partida no tablet**: o Iniciar mesa tem a largura dos assentos.
+- As folhas que sobem de baixo mostram o indicador de arrastar.
+
+### Corrigido
+
+- **Celular estreito**: nada cortado nem sobreposto a partir de 320px, inclusive no Han e Fu, no relógio, no Ranking e no Sorteador de Ventos.
+- **Celular deitado e dobráveis**: Registrar partida finalizada cabe na tela.
+- **PC com a janela em pé**: o título e o voltar continuam na tela.
+- **Tablet em pé**: os valores da tabela de Han e Fu ficam dentro da célula.
+- **Botões do celular**: ícones do Ranking e do Histórico mais fáceis de acertar com o polegar.
+- **Contraste** do +5 min, do Tenpai e do rótulo da mão.
+
 ## 8.32.3 - 2026-12-24
 
 ### Corrigido
@@ -1172,13 +1200,13 @@
 
 - Regras de cálculo: opção **Dora flamejante** (logo abaixo de Aka dora, desativada por padrão). Quando o Indicador de Dora é um 5 vermelho, cada Dora daquele indicador vale 2 han. Vale para cada indicador separadamente, incluindo Ura Dora. Depende do Aka dora: com ele desativado, a opção fica apagada e não conta, mas a escolha volta quando o Aka dora é reativado.
 - Regras de cálculo: opção **Basengo** (logo abaixo de Tanyao aberto, desativada por padrão). Cada honba vale 1.500 pontos em vez de 300; no Tsumo, cada jogador paga 500 por honba. Assim como o honba normal, entra depois dos limites (mangan e acima) e não é multiplicado para o dealer.
-- "Restaurar padrão" desativa as duas novas regras. Com elas desativadas, a pontuação continua igual à de antes.
+- "Voltar ao padrão" desativa as duas novas regras. Com elas desativadas, a pontuação continua igual à de antes.
 
 ### Alterado
 
 - No app em português, "Vitória" passou a ser "Batida" (título da seção na finalização, ajuda, avisos e Calculadora de Han e Fu).
 - Finalização da mão: a seção Honba e doras fica antes da Batida. Nos tablets, a Batida continua na coluna da direita.
-- Regras de cálculo: os botões "Restaurar padrão" e "Aplicar" têm a mesma largura e ocupam todo o rodapé. No celular, "Restaurar padrão" quebra em duas linhas.
+- Regras de cálculo: os botões "Voltar ao padrão" e "Aplicar" têm a mesma largura e ocupam todo o rodapé. No celular, "Restaurar padrão" quebra em duas linhas.
 - Ajuda de Riichi e de Condições especiais: em vez de lista com "Termo: texto", cada assunto ganhou um subtítulo com parágrafo, no mesmo padrão da ajuda de Honba e doras. Os textos das outras ajudas não usam mais dois-pontos como separador, e no Furiten cada item da lista virou uma frase completa.
 - Ajuda de Honba e doras: o subtítulo "Indicadores" virou "Indicadores de Dora", e foram adicionados Basengo, Aka Dora e Dora flamejante, cada um explicando como ativar no ícone de engrenagem (⚙) da Calculadora de Mão.
 - Botão do dragão ao lado de "Doras na mão": desligado, fica só o ícone cinza, sem o quadrado; ligado, continua rosa. Leitores de tela agora também recebem se o botão está ligado ou não.

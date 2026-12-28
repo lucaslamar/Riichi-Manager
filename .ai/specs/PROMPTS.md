@@ -555,6 +555,8 @@ Update DESIGN, PATTERNS. Commit: "feat: desfazer em vez de confirmar nas listas"
 
 ## ⏸ 41 · HIG polish: text size and contrast audit
 
+> Note (8.33.0, `feat/melhoria-ux`): the three contrast pairs that failed (+5 min, Tenpai, hand label) are fixed there, and `scripts/verificar-tema.ts` checks the palettes. The 200% text audit stays in this step: that branch covers up to 150% (Ajustes › Acessibilidade › Tamanho do texto).
+
 ```
 Follow .ai/specs/REGRAS-PROMPT.md. Branch: fix/tamanho-texto-contraste. Claude suggestion approved by Lucas on <date>.
 

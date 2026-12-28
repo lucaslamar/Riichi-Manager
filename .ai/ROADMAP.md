@@ -44,6 +44,18 @@ Ideias discutidas e ainda não implementadas. Ao implementar, mova a regra para 
 - **W.O. no meio da partida:** confirmar a ordem com dois ou mais W.O. e definir valores para o Chinês.
 - **Salvar para continuar:** levar ao Chinês (hoje o rascunho dele já salva sozinho, sem rodada nem lista) e ao Finalizar mesa do torneio.
 
+## UX e acessibilidade: opcionais aguardando aprovação (8.33.0)
+
+- **Barra inferior fixa:** os mesmos itens sempre, sem trocar conforme a tela aberta.
+- **Botões sem caixa alta:** "Iniciar mesa" no lugar de "INICIAR MESA".
+- **Barra de ferramentas do iPad deitado:** ações da tela com nome, como no PC.
+- **Barra do Ranking enxuta:** menos ícones, com o resto no ⋯.
+- **Lixeira dos cards dentro do ⋯:** no Histórico e em Em andamento.
+- **Nomes dos temas:** Escuro, Claro e Automático no lugar de Dark e Azul.
+- **Título das seções da barra lateral no PC:** o contraste é 4,05:1 (o mínimo é 4,5:1) com o ajuste Contraste desligado. Corrigir muda as capturas travadas dos iPads deitados.
+- **`viewport-fit=cover`:** testar num iPhone de verdade, com o app instalado, antes de ligar.
+- **Texto a 200%:** fica no passo 41 de `specs/PROMPTS.md`. O app cobre até 150%.
+
 ## Gestão de mesas do clube (ideias do usuário em 21/12/2026)
 
 Viraram os passos 34 a 38 (o 34 saiu na 8.21.0, o 35 e o 38 na 8.22.0) do `specs/PROMPTS.md`. Cada passo lista as decisões que o Claude Code confirma com o usuário antes de codar.
