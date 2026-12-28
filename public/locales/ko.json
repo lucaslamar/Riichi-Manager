@@ -1427,7 +1427,7 @@
     "compactMode": "컴팩트 모드",
     "compactModeHelp": "여백을 줄여 화면에 손패와 키보드를 더 많이 보여 줍니다.",
     "largeTouchTargets": "터치 영역 확대",
-    "largeTouchTargetsHelp": "버튼과 패를 크게 해서 터치를 더 편하게 합니다.",
+    "largeTouchTargetsHelp": "버튼의 터치 영역을 넓힙니다.",
     "versionLine": "Version {{version}} · Made by Lucas Lamar",
     "themeBlue": "블루",
     "narration": "음성 내레이션",

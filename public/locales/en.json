@@ -1434,7 +1434,7 @@
     "compactMode": "Compact mode",
     "compactModeHelp": "Reduces spacing to show more of the hand and keyboard on screen.",
     "largeTouchTargets": "Larger touch targets",
-    "largeTouchTargetsHelp": "Enlarges buttons and tiles for more comfortable touch use.",
+    "largeTouchTargetsHelp": "Enlarges the touch area of buttons.",
     "versionLine": "Version {{version}} · Made by Lucas Lamar",
     "themeBlue": "Blue",
     "narration": "Voice narration",

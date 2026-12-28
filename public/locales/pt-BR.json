@@ -1434,7 +1434,7 @@
     "compactMode": "Modo compacto",
     "compactModeHelp": "Reduz espaçamentos para mostrar mais mão e teclado na tela.",
     "largeTouchTargets": "Área de toque ampliada",
-    "largeTouchTargetsHelp": "Aumenta botões e tiles para uso com mais conforto no toque.",
+    "largeTouchTargetsHelp": "Aumenta a área de toque dos botões.",
     "versionLine": "Versão {{version}} · Feito por Lucas Lamar",
     "themeBlue": "Azul",
     "narration": "Narração por voz",

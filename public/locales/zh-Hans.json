@@ -1427,7 +1427,7 @@
     "compactMode": "紧凑模式",
     "compactModeHelp": "减少间距，在屏幕上显示更多手牌和键盘。",
     "largeTouchTargets": "放大触控区域",
-    "largeTouchTargetsHelp": "放大按钮和牌，触控更舒适。",
+    "largeTouchTargetsHelp": "放大按钮的触控区域。",
     "versionLine": "Version {{version}} · Made by Lucas Lamar",
     "themeBlue": "蓝色",
     "narration": "语音解说",

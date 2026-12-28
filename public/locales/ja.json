@@ -1427,7 +1427,7 @@
     "compactMode": "コンパクトモード",
     "compactModeHelp": "余白を減らして、手牌とキーボードを画面に多く表示します。",
     "largeTouchTargets": "タップ領域を拡大",
-    "largeTouchTargetsHelp": "ボタンと牌を大きくして、タッチ操作を快適にします。",
+    "largeTouchTargetsHelp": "ボタンのタップ領域を広げます。",
     "versionLine": "Version {{version}} · Made by Lucas Lamar",
     "themeBlue": "ブルー",
     "narration": "音声ナレーション",

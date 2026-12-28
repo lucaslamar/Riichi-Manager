@@ -125,8 +125,26 @@ body.modo-compacto .cabecalho-secao {
   margin-bottom: 10px;
 }
 
-body.toque-ampliado button {
-  min-height: 46px;
+/* 48px nos dois eixos. O :not duplo vence as medidas próprias dos componentes. */
+body.toque-ampliado button:not(#_, #_ #_) {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* As pedras seguem a grade: o teclado da mão tem 9 colunas em qualquer largura. */
+body.toque-ampliado :is(.btn-pedra, .chip-pedra, .teclado-selecao-pedra, .tecla-notacao-mao):not(#_, #_ #_) {
+  min-width: 0;
+}
+
+/* O texto manda na largura do segmento, que já passa de 48px. */
+body.toque-ampliado .ptd-segmento:not(#_, #_ #_) {
+  min-width: auto;
+}
+
+/* O toque aqui é do card inteiro. */
+body.toque-ampliado .ptd-ranking-abrir:not(#_, #_ #_) {
+  min-width: 0;
+  min-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1448,7 +1448,7 @@
     "compactMode": "Kompaktiškas režimas",
     "compactModeHelp": "Sumažina tarpus, kad ekrane matytųsi daugiau rankos ir klaviatūros.",
     "largeTouchTargets": "Didesnės lietimo sritys",
-    "largeTouchTargetsHelp": "Padidina mygtukus ir akmenis, kad būtų patogiau liesti.",
+    "largeTouchTargetsHelp": "Padidina mygtukų lietimo sritį.",
     "versionLine": "Version {{version}} · Made by Lucas Lamar",
     "themeBlue": "Mėlyna",
     "narration": "Balso pasakojimas",
