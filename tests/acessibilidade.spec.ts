@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { abrirApp, esperarTela, FOLHAS, prontoParaMedir, TELAS, tocar, type Caminho } from './apoio'
+import { abrirApp, esperarTela, FOLHAS, prontoParaMedir, TELAS, type Caminho } from './apoio'
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
 
@@ -213,16 +213,17 @@ test.describe('ajustes', () => {
       await abrirApp(page, { chaves: { [CHAVES.avisos]: tempo } })
       await TELAS.riichi.Histórico(page)
       await esperarTela(page)
-      await tocar(page, 'Compartilhar')
+      // Relógio parado antes do toque: o tempo do aviso só anda com o runFor.
+      await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 5000)))
+      await page.locator('main button[title="Compartilhar"]').first().click()
       const aviso = page.locator('.ptd-aviso')
       await expect(aviso).toBeVisible()
-      await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)))
       return aviso
     }
 
     test('Padrão some em 2,5 s', async ({ page }) => {
       const aviso = await avisoAoCompartilhar(page, 'padrao')
-      await page.clock.runFor(2500)
+      await page.clock.runFor(2600)
       await expect(aviso).toBeHidden()
     })
 
