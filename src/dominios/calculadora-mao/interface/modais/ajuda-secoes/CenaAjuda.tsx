@@ -3,6 +3,7 @@ import { fanMcrPorId } from '@/compartilhado/mahjong/mcr/fans-mcr'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
+import { useMovimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import type { CodigoPedra } from '../../../logica/mao'
 import { parseMpsz } from '../../../logica/yakus'
 import { nomePedraAcessivel } from '../../constantes'
@@ -47,7 +48,7 @@ export default function CenaAjuda({ nome }: { nome: NomeCena }) {
   const { t } = useI18n()
   const chines = useModoJogoAtual() === 'mcr'
   const { casos } = CENAS_AJUDA[nome]
-  const semMovimento = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const semMovimento = useMovimentoReduzido()
   const [indiceCaso, setIndiceCaso] = useState(0)
   const [indice, setIndice] = useState(0)
   const caso = casos[indiceCaso]

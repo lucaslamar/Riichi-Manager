@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { traduzirGlobal } from '@/compartilhado/i18n/tradutorGlobal'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { useDeslizePaginas } from '../../hooks/useDeslizePaginas'
 import { useDeslizeParaFechar } from '../../hooks/useDeslizeParaFechar'
 import { ContextoLinhaModal, ContextoNavegacaoModal, type TelaModal } from './navegacaoModal'
@@ -199,7 +200,7 @@ export default function Modal({
   const temporizadorFechar = useRef<number | undefined>(undefined)
   const fecharRef = useRef(() => {})
   fecharRef.current = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (movimentoReduzido()) {
       aoFecharRef.current()
       return
     }

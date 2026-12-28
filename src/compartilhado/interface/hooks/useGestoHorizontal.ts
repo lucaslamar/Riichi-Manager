@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { SELETOR_CAMADAS } from '../componentes/modal/pilhaCamadas'
 import { toqueIgnorado } from './useDeslizeHorizontal'
 
@@ -48,7 +49,7 @@ export function useGestoHorizontal({
   useEffect(() => {
     if (!ativo) return
 
-    const semAnimacao = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const semAnimacao = () => movimentoReduzido()
     let toque: { id: number; x: number; y: number; arrastando: boolean; alvo: EventTarget | null } | null = null
 
     const mover = (distancia: number, transicao: boolean) => {

@@ -9,6 +9,7 @@ import { useYakusLocais, YAKUS_LOCAIS_PADRAO } from '@/compartilhado/configuraco
 import { REGRAS_SANMA_PADRAO, type RegrasSanma, type Variante } from '@/compartilhado/mahjong/variante'
 import TextoGlossario from '../glossario/TextoGlossario'
 import CampoBusca from '@/compartilhado/interface/componentes/busca/CampoBusca'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import SecaoYakusLocais from './SecaoYakusLocais'
 import VoltarAoSumario from '../VoltarAoSumario'
 import './modal-regras.css'
@@ -29,7 +30,7 @@ function irPara(id: string) {
   const corpo = alvo.closest('.modal-corpo')
   const topo = corpo?.querySelector<HTMLElement>('.abas-modal__topo, .regras-topo--fixo')
   alvo.style.scrollMarginTop = `${(topo?.offsetHeight ?? 0) + 12}px`
-  const reduzir = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduzir = movimentoReduzido()
   alvo.scrollIntoView({ block: 'start', behavior: reduzir ? 'auto' : 'smooth' })
 }
 

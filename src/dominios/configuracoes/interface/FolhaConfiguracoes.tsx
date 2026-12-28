@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import Modal from '@/compartilhado/interface/componentes/modal/Modal'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import ListaAjustesApp from './ListaAjustesApp'
 import './folha-configuracoes.css'
 
@@ -13,10 +14,6 @@ export interface AbaConfiguracoes {
   conteudo: ReactNode
   /** Rodapé só desta aba (ex.: Restaurar padrão e Aplicar). */
   rodape?: ReactNode
-}
-
-function movimentoReduzido(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
 /**

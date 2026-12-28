@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { ControleFu, ControleHan } from '@/dominios/calculadora-han-fu/interface/componentes/ControlesHanFu'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import '@/dominios/calculadora-han-fu/interface/estilos/han-fu.css'
 import {
   corrigirHanFu,
@@ -62,7 +63,7 @@ export function RespostaPontos({
   useEffect(() => {
     const alvo =
       etapa === 'hanFu' && !semYaku ? controlesRef.current : etapa === 'pontuacao' ? pagamentoRef.current : null
-    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduzido = movimentoReduzido()
     alvo?.scrollIntoView({ block: 'start', behavior: reduzido ? 'auto' : 'smooth' })
   }, [etapa, semYaku])
 

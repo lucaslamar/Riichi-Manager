@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import type { VentoMao } from '../../../calculadora-mao/logica/mao'
 import {
   PedraVento,
@@ -13,10 +14,6 @@ interface PropsResultadoVentos {
   ventosRevelados: VentoMao[]
   /** Sorteio terminado: os balõezinhos crescem para mostrar o nome do vento. */
   completo: boolean
-}
-
-function movimentoReduzido(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
 function BalaoResultado({

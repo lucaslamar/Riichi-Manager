@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 
 /** Distância do dedo, em px, a partir da qual soltar fecha a modal. */
 const LIMIAR_DISTANCIA = 120
@@ -52,10 +53,6 @@ function elastico(distancia: number, limite: number): number {
 /** O modal.css encosta a modal na direita no celular deitado. */
 function painelNaDireita(fundo: HTMLElement): boolean {
   return getComputedStyle(fundo).justifyContent === 'flex-end'
-}
-
-function movimentoReduzido(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
 /**

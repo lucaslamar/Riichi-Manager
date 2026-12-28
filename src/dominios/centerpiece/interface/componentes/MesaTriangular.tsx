@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { CADEIRAS_SANMA, type Cadeira } from '../../logica/partida'
 import '../mesa.css'
 
@@ -32,7 +33,7 @@ export default function MesaTriangular({ cadeiraDealer, placa, domo, giro = 0, a
     dealerAnterior.current = cadeiraDealer
     const peca = pecaRef.current
     if (!passos || !peca || typeof peca.animate !== 'function') return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    if (movimentoReduzido()) return
     peca.animate([{ transform: `rotate(${passos * 120}deg)` }, { transform: 'rotate(0deg)' }], {
       duration: DURACAO_GIRO_MS,
       easing: 'ease-in-out',

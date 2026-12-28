@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 
 const ATRASO_PADRAO_MS = 250
 const ESPERA_FIM_ROLAGEM_MS = 900
@@ -87,9 +88,7 @@ export function useAvancoAutomatico(atraso = ATRASO_PADRAO_MS) {
           return
         }
 
-        const comportamento: ScrollBehavior = window.matchMedia(
-          '(prefers-reduced-motion: reduce)',
-        ).matches
+        const comportamento: ScrollBehavior = movimentoReduzido()
           ? 'auto'
           : 'smooth'
         const rolarAteAlvo = () => {

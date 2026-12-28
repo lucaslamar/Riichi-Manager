@@ -9,6 +9,7 @@ import { correspondeBusca } from '@/dominios/calculadora-mao/logica/glossario'
 import { parseMpszGrupos } from '@/dominios/calculadora-mao/logica/yakus'
 import TextoGlossario from '@/dominios/calculadora-mao/interface/modais/glossario/TextoGlossario'
 import { MaoRotulada } from '@/dominios/calculadora-mao/interface/modais/yakus/PedrasExemplo'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import MultiplicacaoLinhas from './MultiplicacaoLinhas'
 import {
   PAGINAS_TUTORIAL_HAN_FU,
@@ -266,7 +267,7 @@ function PaginaConsulta({
     // A busca fica presa no topo: o assunto para logo abaixo dela.
     const busca =
       raiz.querySelector('.tutorial-consulta__busca')?.getBoundingClientRect().height ?? 0
-    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduzir = movimentoReduzido()
     corpo.scrollTo({
       top:
         corpo.scrollTop +

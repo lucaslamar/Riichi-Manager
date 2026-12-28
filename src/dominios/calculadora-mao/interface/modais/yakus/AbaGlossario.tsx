@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import CartaoRiichiBook from '@/compartilhado/interface/componentes/riichi-book/CartaoRiichiBook'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { secoesGlossario, type SecaoGlossario } from '../../../logica/glossario'
 import BlocoGlossario from '../glossario/BlocoGlossario'
 import VoltarAoSumario from '../VoltarAoSumario'
@@ -38,7 +39,7 @@ export default function AbaGlossario({
     const bloco = raiz?.querySelector(`[data-secao="${secao}"]`)
     if (!corpo || !bloco) return
     const abas = corpo.querySelector('.abas-modal__topo')?.getBoundingClientRect().height ?? 0
-    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduzir = movimentoReduzido()
     corpo.scrollTo({
       top:
         corpo.scrollTop +

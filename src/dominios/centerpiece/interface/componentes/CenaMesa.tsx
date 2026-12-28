@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
 import { useModoJogoAtual } from '@/compartilhado/modo-jogo/ModoJogoProvider'
 import { useMediaQuery } from '@/compartilhado/interface/hooks/useMediaQuery'
+import { useMovimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { KANJI_VENTO, ORDEM_VENTOS, type Cadeira } from '../../logica/partida'
 import '../cena-mesa.css'
 
@@ -72,7 +73,7 @@ export default function CenaMesa({ nome }: { nome: NomeCenaMesa }) {
   const { t } = useI18n()
   const temHonba = useModoJogoAtual() !== 'mcr'
   const quadros = CENAS[nome]
-  const semMovimento = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const semMovimento = useMovimentoReduzido()
   const [indice, setIndice] = useState(0)
   const ultimo = quadros.length - 1
 

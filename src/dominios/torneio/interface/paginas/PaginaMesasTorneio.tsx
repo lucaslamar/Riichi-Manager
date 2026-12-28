@@ -46,6 +46,7 @@ import type { MesaTorneio, Relogio, RodadaTorneio, Torneio } from '../../logica/
 import FolhaExportar from '../componentes/FolhaExportar'
 import FolhaCompartilhar from '../componentes/FolhaCompartilhar'
 import { nomeDeArquivo } from '@/compartilhado/relatorio/relatorio'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { relatorioDaRodada } from '../../logica/relatorios'
 import { useTorneios } from '../hooks/useTorneios'
 import '@/dominios/centerpiece/interface/clube.css'
@@ -140,7 +141,7 @@ export default function PaginaMesasTorneio({
     !!rodada && rodada.numero === torneio.rodadas.length && rodadaFechada(torneio, partidas)
   useEffect(() => {
     if (!ultimaFechada) return
-    const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const semAnimacao = movimentoReduzido()
     document
       .querySelector('.trn-proxima')
       ?.scrollIntoView({ block: 'nearest', behavior: semAnimacao ? 'auto' : 'smooth' })

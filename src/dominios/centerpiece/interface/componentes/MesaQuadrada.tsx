@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useI18n } from '@/compartilhado/i18n/I18nProvider'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import { CADEIRAS, KANJI_VENTO, ventoDaCadeira, type Cadeira } from '../../logica/partida'
 import '../mesa.css'
 
@@ -59,7 +60,7 @@ export default function MesaQuadrada({
     dealerAnterior.current = cadeiraDealer
     const painel = painelRef.current
     if (!passos || !painel || typeof painel.animate !== 'function') return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    if (movimentoReduzido()) return
     painel.animate([{ transform: `rotate(${passos * 90}deg)` }, { transform: 'rotate(0deg)' }], {
       duration: DURACAO_GIRO_MS,
       easing: 'ease-in-out',

@@ -118,3 +118,14 @@ body.toque-ampliado button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Ajustes › Acessibilidade › Movimento reduzido: as mesmas regras do bloco acima. */
+body.menos-movimento,
+body.menos-movimento *,
+body.menos-movimento *::before,
+body.menos-movimento *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

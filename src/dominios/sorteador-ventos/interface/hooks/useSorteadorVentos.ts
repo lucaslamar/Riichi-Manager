@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { movimentoReduzido } from '@/compartilhado/preferencias/movimentoReduzido'
 import type { VentoMao } from '../../../calculadora-mao/logica/mao'
 import { VENTOS_MESA, embaralharVentos } from '../../logica/sortearVento'
 import type { EstadoSorteadorVentos } from '../../logica/tipos'
@@ -39,10 +40,6 @@ export function anguloPa(vento: VentoMao) {
 /** Giro da hélice que deixa a pá deste vento apontando para cima. */
 function giroParaCima(vento: VentoMao) {
   return modulo(-anguloPa(vento), 360)
-}
-
-function movimentoReduzido(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
 function vibrar() {
