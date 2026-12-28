@@ -33,6 +33,8 @@ export function focarTituloTela() {
   if (!pessoaInteragiu) return
   const titulo = document.querySelector<HTMLElement>(SELETOR_TITULO_TELA)
   if (!titulo || document.activeElement === titulo) return
+  // Tab apertado com a primeira tela ainda carregando: o atalho fica com o foco.
+  if (document.activeElement?.matches('.pular-para-conteudo')) return
   titulo.focus({ preventScroll: true })
   narrar(titulo.textContent ?? '')
 }
