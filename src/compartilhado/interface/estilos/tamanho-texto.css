@@ -133,7 +133,7 @@ html[data-texto] .busca-jogadores .entrada-jogador {
     font-size: 21px;
   }
 
-  html[data-texto] .teclado-notacao-mao .chamada .rotulo-tecla-notacao-mao:not(#_, #_ #_) {
+  html[data-texto] .tecla-notacao-mao.chamada .rotulo-tecla-notacao-mao:not(#_, #_ #_) {
     font-size: 13.5px;
   }
 
